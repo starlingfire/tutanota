@@ -13,7 +13,7 @@ import { ServerModelUntypedInstance } from "@tutao/typerefs"
 import { AlarmScheduler } from "../../../../src/common/calendar/date/AlarmScheduler.js"
 import { formatNotificationForDisplay } from "../../../../src/calendar-app/calendar/model/CalendarModel.js"
 import { createTestEntity } from "../../TestUtils"
-import { EncryptedAlarmNotification } from "../../../../src/common/native/common/EncryptedAlarmNotification"
+import { EncryptedAlarmNotification } from "../../../../src/native-bridge/common/EncryptedAlarmNotification"
 import { ClientModelInfo } from "@tutao/typerefs"
 import { sysTypeRefs } from "@tutao/typerefs"
 

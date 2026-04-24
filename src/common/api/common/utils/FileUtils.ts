@@ -1,20 +1,7 @@
 import { assertNotNull, downcast, intersection, toLowerCase } from "@tutao/utils"
-import { DataFile, isSameTypeRef, tutanotaTypeRefs } from "@tutao/typerefs"
-import type { Attachment } from "../../../mailFunctionality/SendMailModel.js"
+import { Attachment, DataFile, FileReference, isSameTypeRef, tutanotaTypeRefs } from "@tutao/typerefs"
 
 type StringPredicate = (arg0: string) => boolean
-
-/**
- * a reference by path to a file on disk
- */
-export interface FileReference {
-	readonly _type: "FileReference"
-	name: string
-	mimeType: string
-	location: string
-	size: number
-	cid?: string
-}
 
 /**
  * Get the file extension of a filename
