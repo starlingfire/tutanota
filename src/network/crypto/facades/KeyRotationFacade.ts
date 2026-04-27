@@ -1,5 +1,5 @@
-import { ShareFacade } from "../../facades/ShareFacade.js"
-import { GroupManagementFacade } from "../../facades/GroupManagementFacade.js"
+import { ShareFacade } from "../../facades/lazy/ShareFacade.js"
+import { GroupManagementFacade } from "../../facades/lazy/GroupManagementFacade.js"
 import { RecipientsNotFoundError } from "../error/RecipientsNotFoundError.js"
 
 import { EntityClient } from "../../EntityClient.js"
@@ -63,7 +63,7 @@ import { PublicKeySignatureFacade } from "./PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "./AdminKeyLoaderFacade"
 import { KeyVerificationMismatchError } from "../error/KeyVerificationMismatchError"
 import { RolloutAction } from "./RolloutFacade"
-import { RecoverCodeFacade } from "../../facades/RecoverCodeFacade"
+import { RecoverCodeFacade } from "../../facades/lazy/RecoverCodeFacade"
 
 assertWorkerOrNode()
 

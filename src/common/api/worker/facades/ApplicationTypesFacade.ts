@@ -15,6 +15,7 @@ import { HttpMethod, MediaType } from "@tutao/rest-client/types"
 import { decompressString } from "@tutao/instance-pipeline"
 import { sha256Hash } from "@tutao/crypto"
 import { ServerModelsUnavailableError } from "../../common/error/ServerModelsUnavailableError"
+import { APPLICATION_TYPES_PATH, APPLICATION_TYPES_PATH_SDK } from "../../../../network/offline/ApplicationTypesCacheEraser"
 
 assertWorkerOrNode()
 
@@ -33,9 +34,6 @@ export class ApplicationTypesFacade {
 
 	private lastInvoked = 0
 	private deferredRequests: Array<DeferredObject<ApplicationTypesGetOut>>
-
-	private readonly APPLICATION_TYPES_PATH: string = "server_type_models.json"
-	private readonly APPLICATION_TYPES_PATH_SDK: string = "server_type_models_sdk.json"
 
 	constructor(
 		private readonly restClient: RestClient,
@@ -97,7 +95,7 @@ export class ApplicationTypesFacade {
 		if (isDesktop() || isApp()) {
 			try {
 				const fileContent = stringToUtf8Uint8Array(newApplicationTypesJsonString)
-				await this.fileFacade.writeToAppDir(fileContent, this.APPLICATION_TYPES_PATH)
+				await this.fileFacade.writeToAppDir(fileContent, APPLICATION_TYPES_PATH)
 			} catch (err_to_ignore) {
 				console.error(`Failed to persist server model: ${err_to_ignore}`)
 			}
@@ -112,7 +110,7 @@ export class ApplicationTypesFacade {
 		// when the web app is started and store it in memory
 		if (isDesktop() || isApp()) {
 			try {
-				const applicationTypesJsonData = await this.fileFacade.readFromAppDir(this.APPLICATION_TYPES_PATH)
+				const applicationTypesJsonData = await this.fileFacade.readFromAppDir(APPLICATION_TYPES_PATH)
 				const applicationTypesHash = this.computeApplicationTypesHash(applicationTypesJsonData)
 				console.log(`initializing server model from local json data. Hash: ${applicationTypesHash}`)
 				const applicationTypesJson = uint8ArrayToString("utf-8", applicationTypesJsonData)
@@ -155,8 +153,8 @@ export class ApplicationTypesFacade {
 
 	async invalidateApplicationTypes() {
 		if (isDesktop() || isApp()) {
-			await this.fileFacade.deleteFromAppDir(this.APPLICATION_TYPES_PATH)
-			await this.fileFacade.deleteFromAppDir(this.APPLICATION_TYPES_PATH_SDK)
+			await this.fileFacade.deleteFromAppDir(APPLICATION_TYPES_PATH)
+			await this.fileFacade.deleteFromAppDir(APPLICATION_TYPES_PATH_SDK)
 		}
 	}
 }

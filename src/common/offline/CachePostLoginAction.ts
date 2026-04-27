@@ -7,10 +7,10 @@ import { ProgressTracker } from "../api/main/ProgressTracker.js"
 import { promiseMap } from "@tutao/utils"
 import { NoopProgressMonitor } from "../api/common/utils/ProgressMonitor.js"
 import { SessionType } from "@tutao/app-env"
-import { ExposedCacheStorage } from "../api/worker/rest/DefaultEntityRestCache.js"
 import { OfflineStorageSettingsModel } from "./OfflineStorageSettingsModel"
 import { SyncDonePriority, SyncTracker } from "../api/main/SyncTracker"
 import { LoggedInEvent } from "@tutao/native-bridge/common"
+import { ExposedCacheStorage } from "../../network/offline/CacheStorage"
 
 export class CachePostLoginAction implements PostLoginAction {
 	constructor(

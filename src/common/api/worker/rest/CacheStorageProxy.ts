@@ -1,10 +1,11 @@
-import { CacheStorage, LastUpdateTime, Range } from "./DefaultEntityRestCache.js"
+import { Range } from "./DefaultEntityRestCache.js"
 import { ProgrammingError } from "@tutao/app-env"
 import { Entity, ListElementEntity, ServerModelParsedInstance, SomeEntity, TypeRef } from "@tutao/typerefs"
 import { Nullable } from "@tutao/utils"
-import { OfflineStorage, OfflineStorageInitArgs } from "../offline/OfflineStorage.js"
+import { OfflineStorage, OfflineStorageInitArgs } from "../../../../network/offline/OfflineStorage.js"
 import { EphemeralCacheStorage, EphemeralStorageInitArgs } from "./EphemeralCacheStorage"
-import { CustomCacheHandlerMap } from "./cacheHandler/CustomCacheHandler.js"
+import { CustomCacheHandlerMap } from "../../../../network/offline/CustomCacheHandler.js"
+import { CacheStorage, LastUpdateTime } from "../../../../network/offline/CacheStorage"
 
 export interface EphemeralStorageArgs extends EphemeralStorageInitArgs {
 	type: "ephemeral"

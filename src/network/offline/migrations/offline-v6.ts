@@ -10,7 +10,7 @@ export const offline6: OfflineMigration = {
 	version: 6,
 	async migrate(storage: OfflineStorage, _: SqlCipherFacade): Promise<void> {
 		if (!isBrowser() && !(env.mode === Mode.Admin)) {
-			const { b64UserIdHash } = await import("../../search/DbFacade.js")
+			const { b64UserIdHash } = await import("../../../common/api/worker/search/DbFacade.js")
 			const userId = storage.getUserId()
 			indexedDB.deleteDatabase(b64UserIdHash(userId))
 		}

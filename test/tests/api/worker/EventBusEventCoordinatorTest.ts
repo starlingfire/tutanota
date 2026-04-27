@@ -12,9 +12,9 @@ import { EventController } from "../../../../src/common/api/main/EventController
 import { KeyRotationFacade } from "../../../../src/network/crypto/facades/KeyRotationFacade.js"
 import { CacheManagementFacade } from "../../../../src/common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { RolloutFacade } from "../../../../src/network/crypto/facades/RolloutFacade"
-import { GroupManagementFacade } from "../../../../src/network/facades/GroupManagementFacade"
+import { GroupManagementFacade } from "../../../../src/network/facades/lazy/GroupManagementFacade"
 import { SyncTracker } from "../../../../src/common/api/main/SyncTracker"
-import { IdentityKeyCreator } from "../../../../src/common/api/worker/facades/lazy/IdentityKeyCreator"
+import { IdentityKeyCreator } from "../../../../src/network/facades/lazy/IdentityKeyCreator"
 
 import { noPatchesAndInstance } from "./EventBusClientTest"
 import { OperationType } from "../../../../src/app-env"

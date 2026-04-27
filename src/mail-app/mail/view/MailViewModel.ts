@@ -7,7 +7,6 @@ import { ConversationPrefProvider, ConversationViewModel, ConversationViewModelF
 import { CreateMailViewerOptions } from "./MailViewer.js"
 import { WsConnectionState } from "../../../common/api/main/WorkerClient.js"
 import { WebsocketConnectivityModel } from "../../../common/misc/WebsocketConnectivityModel.js"
-import { ExposedCacheStorage } from "../../../common/api/worker/rest/DefaultEntityRestCache.js"
 import * as restError from "@tutao/rest-client/error"
 import { UserError } from "../../../common/api/main/UserError.js"
 import { ProgrammingError } from "@tutao/app-env"
@@ -31,6 +30,7 @@ import { locator } from "../../../common/api/main/CommonLocator"
 import { UndoModel } from "../../UndoModel"
 import { MailSetKind, OperationType, SystemFolderType } from "@tutao/app-env"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
+import { ExposedCacheStorage } from "../../../network/offline/CacheStorage"
 
 type Mail = tutanotaTypeRefs.Mail
 type MailSet = tutanotaTypeRefs.MailSet

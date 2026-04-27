@@ -23,7 +23,7 @@ import { lazy, Versioned } from "@tutao/utils"
 import { SigningPublicKey } from "../../../network/crypto/facades/Ed25519Facade"
 import { showInfoSnackbar } from "../../gui/base/SnackBar"
 import { copyToClipboard } from "../../misc/ClipboardUtils"
-import { IdentityKeyCreator } from "../../api/worker/facades/lazy/IdentityKeyCreator"
+import { IdentityKeyCreator } from "../../../network/facades/lazy/IdentityKeyCreator"
 import { entityUpdateUtils, isSameId, sysTypeRefs } from "@tutao/typerefs"
 import { DesktopSystemFacade } from "@tutao/native-bridge/common"
 

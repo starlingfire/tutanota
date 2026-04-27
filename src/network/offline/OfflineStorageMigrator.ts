@@ -1,7 +1,7 @@
 import { OfflineDbMeta, OfflineStorage } from "./OfflineStorage.js"
 import { assertNotNull, last } from "@tutao/utils"
 import { SqlCipherFacade } from "@tutao/native-bridge/common"
-import { OutOfSyncError } from "../../common/error/OutOfSyncError.js"
+import { OutOfSyncError } from "../error/OutOfSyncError.js"
 import { offline5 } from "./migrations/offline-v5"
 import { offline6 } from "./migrations/offline-v6"
 import { offline7 } from "./migrations/offline-v7"
@@ -9,13 +9,13 @@ import { offline8 } from "./migrations/offline-v8"
 import { ProgrammingError } from "@tutao/app-env"
 import { offline9 } from "./migrations/offline-v9"
 import { offline10 } from "./migrations/offline-v10"
-import { ApplicationTypesFacade } from "../facades/ApplicationTypesFacade"
 import { offline11 } from "./migrations/offline-v11"
+import { ApplicationTypesCacheEraser } from "./ApplicationTypesCacheEraser"
 
 export interface OfflineMigration {
 	readonly version: number
 
-	migrate(storage: OfflineStorage, sqlCipherFacade: SqlCipherFacade, applicationTypesFacade: ApplicationTypesFacade): Promise<void>
+	migrate(storage: OfflineStorage, sqlCipherFacade: SqlCipherFacade, applicationTypesFacade: ApplicationTypesCacheEraser): Promise<void>
 }
 
 /**
@@ -46,7 +46,7 @@ export const CURRENT_OFFLINE_VERSION = 11
 export class OfflineStorageMigrator {
 	constructor(
 		private readonly migrations: ReadonlyArray<OfflineMigration>,
-		private readonly applicationTypesFacade: ApplicationTypesFacade,
+		private readonly applicationTypesCacheEraser: ApplicationTypesCacheEraser,
 	) {}
 
 	async migrate(storage: OfflineStorage, sqlCipherFacade: SqlCipherFacade) {
@@ -81,7 +81,7 @@ export class OfflineStorageMigrator {
 		for (const { version, migrate } of this.migrations) {
 			if (currentOfflineVersion < version) {
 				console.log(`running offline db migration from ${currentOfflineVersion} to ${version}`)
-				await migrate(storage, sqlCipherFacade, this.applicationTypesFacade)
+				await migrate(storage, sqlCipherFacade, this.applicationTypesCacheEraser)
 				await storage.setCurrentOfflineSchemaVersion(version)
 				currentOfflineVersion = version
 				console.log(`migration finished to ${currentOfflineVersion}`)

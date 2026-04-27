@@ -5,8 +5,8 @@ import {
 	OFFLINE_STORAGE_MIGRATIONS,
 	OfflineMigration,
 	OfflineStorageMigrator,
-} from "../../../../../src/common/api/worker/offline/OfflineStorageMigrator.js"
-import { OfflineStorage } from "../../../../../src/common/api/worker/offline/OfflineStorage.js"
+} from "../../../../../src/network/offline/OfflineStorageMigrator.js"
+import { OfflineStorage } from "../../../../../src/network/offline/OfflineStorage.js"
 import { func, instance, matchers, object, when } from "testdouble"
 import { verify } from "@tutao/otest"
 import { ProgrammingError } from "@tutao/app-env"

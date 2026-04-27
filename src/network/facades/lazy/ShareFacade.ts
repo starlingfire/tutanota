@@ -1,9 +1,9 @@
-import type { CryptoFacade } from "../crypto/CryptoFacade.js"
+import type { CryptoFacade } from "../../crypto/CryptoFacade.js"
 import { isSameTypeRef, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
 import type { ShareCapability } from "@tutao/app-env"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { neverNull } from "@tutao/utils"
-import { RecipientsNotFoundError } from "../crypto/error/RecipientsNotFoundError.js"
+import { RecipientsNotFoundError } from "../../crypto/error/RecipientsNotFoundError.js"
 import {
 	_encryptBytes,
 	_encryptKeyWithVersionedKey,
@@ -15,11 +15,11 @@ import {
 	uint8ArrayToKey,
 	VersionedKey,
 } from "@tutao/crypto"
-import { IServiceExecutor } from "../ServiceRequest.js"
-import { UserFacade } from "../UserFacade.js"
-import { EntityClient } from "../EntityClient.js"
-import { KeyLoaderFacade } from "../crypto/facades/KeyLoaderFacade.js"
-import { KeyVerificationMismatchError } from "../crypto/error/KeyVerificationMismatchError"
+import { IServiceExecutor } from "../../ServiceRequest.js"
+import { UserFacade } from "../../UserFacade.js"
+import { EntityClient } from "../../EntityClient.js"
+import { KeyLoaderFacade } from "../../crypto/facades/KeyLoaderFacade.js"
+import { KeyVerificationMismatchError } from "../../crypto/error/KeyVerificationMismatchError"
 
 assertWorkerOrNode()
 

@@ -1,7 +1,7 @@
 import { OfflineMigration } from "../OfflineStorageMigrator.js"
 import { OfflineStorage } from "../OfflineStorage.js"
 import { SqlCipherFacade } from "@tutao/native-bridge/common"
-import { ApplicationTypesFacade } from "../../facades/ApplicationTypesFacade"
+import { ApplicationTypesFacade } from "../../../common/api/worker/facades/ApplicationTypesFacade"
 
 export const offline11: OfflineMigration = {
 	version: 11,

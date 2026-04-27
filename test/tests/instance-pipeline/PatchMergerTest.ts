@@ -16,7 +16,7 @@ import { CryptoFacade } from "../../../src/network/crypto/CryptoFacade"
 import { UserFacade } from "../../../src/network/UserFacade"
 import { EntityClient } from "../../../src/network/EntityClient"
 import { ServiceExecutor } from "@tutao/network"
-import { CacheStorage, DefaultEntityRestCache } from "../../../src/common/api/worker/rest/DefaultEntityRestCache"
+import { DefaultEntityRestCache } from "../../../src/common/api/worker/rest/DefaultEntityRestCache"
 import { AsymmetricCryptoFacade } from "../../../src/network/crypto/AsymmetricCryptoFacade"
 import { KeyRotationFacade } from "../../../src/network/crypto/facades/KeyRotationFacade"
 import { AttributeModel, Entity, ModelValue, PatchOperationType, ServerModelParsedInstance, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
@@ -29,12 +29,13 @@ import {
 	modelMapperFromTypeModelResolver,
 	removeOriginals,
 } from "../TestUtils"
-import { CustomCacheHandlerMap } from "../../../src/common/api/worker/rest/cacheHandler/CustomCacheHandler"
+import { CustomCacheHandlerMap } from "../../../src/network/offline/CustomCacheHandler"
 import { EphemeralCacheStorage } from "../../../src/common/api/worker/rest/EphemeralCacheStorage"
 import { createSystemMail } from "../api/common/mail/CommonMailUtilsTest"
 import { EncryptionAuthStatus } from "@tutao/app-env"
 import { PublicEncryptionKeyProvider } from "../../../src/network/crypto/facades/PublicEncryptionKeyProvider"
 import { InstanceSessionKeysCache } from "../../../src/crypto/app-support/InstanceSessionKeysCache"
+import { CacheStorage } from "../../../src/network/offline/CacheStorage"
 
 o.spec("PatchMergerTest", () => {
 	let sk: AesKey

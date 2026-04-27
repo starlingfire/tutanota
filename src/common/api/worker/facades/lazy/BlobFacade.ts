@@ -33,7 +33,7 @@ import {
 import { _encryptBytes, aesDecrypt, AesKey, asyncDecryptBytes, sha256Hash } from "@tutao/crypto"
 import type { FileUri, NativeFileApp } from "@tutao/native-bridge/common"
 import type { AesApp } from "@tutao/native-bridge/worker"
-import { FileReference, splitFileIntoChunks } from "../../../common/utils/FileUtils.js"
+import { splitFileIntoChunks } from "../../../common/utils/FileUtils.js"
 import { doBlobRequestWithRetry, tryServers } from "@tutao/network"
 import { BlobAccessTokenFacade, BlobLoadOptions } from "../../../../../network/facades/BlobAccessTokenFacade.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"

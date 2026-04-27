@@ -19,7 +19,7 @@ import {
 	TypeRef,
 } from "@tutao/typerefs"
 import { delay, identity, lazyAsync, Nullable, ofClass, promiseMap, randomIntFromInterval } from "@tutao/utils"
-import { OutOfSyncError } from "../common/error/OutOfSyncError"
+import { OutOfSyncError } from "../../../network/error/OutOfSyncError"
 import { CancelledError } from "../common/error/CancelledError"
 import { WsConnectionState } from "../main/WorkerClient"
 import { EntityRestCache } from "./rest/DefaultEntityRestCache.js"

@@ -28,7 +28,6 @@ import {
 	untagSqlObject,
 	untagSqlValue,
 } from "@tutao/typerefs"
-import type { CacheStorage, LastUpdateTime } from "../rest/DefaultEntityRestCache.js"
 import * as cborg from "cborg"
 import { EncodeOptions, Token, Type } from "cborg"
 import {
@@ -45,17 +44,18 @@ import {
 	typedEntries,
 	typedValues,
 } from "@tutao/utils"
-import { DateProvider } from "../../../../network/utils/DateProvider.js"
+import { DateProvider } from "../utils/DateProvider.js"
 import { TokenOrNestedTokens } from "cborg/interface"
 import { OfflineStorageMigrator } from "./OfflineStorageMigrator.js"
-import { CustomCacheHandlerMap } from "../rest/cacheHandler/CustomCacheHandler.js"
+import { CustomCacheHandlerMap } from "./CustomCacheHandler.js"
 import { InterWindowEventFacadeSendDispatcher, SqlCipherFacade } from "@tutao/native-bridge/common"
-import { OutOfSyncError } from "../../common/error/OutOfSyncError.js"
+import { OutOfSyncError } from "../error/OutOfSyncError.js"
 import { sql, SqlFragment } from "./Sql.js"
 import { ModelMapper } from "@tutao/instance-pipeline"
 import { collapseId, expandId } from "@tutao/network"
-import { Category, syncMetrics } from "../../../../network/utils/SyncMetrics"
+import { Category, syncMetrics } from "../utils/SyncMetrics"
 import { isBrowser, isDesktop, Mode } from "@tutao/app-env"
+import { CacheStorage, LastUpdateTime } from "./CacheStorage"
 
 /**
  * this is the value of SQLITE_MAX_VARIABLE_NUMBER in sqlite3.c
@@ -153,7 +153,7 @@ export const TableDefinitions = Object.freeze({
 	},
 } as const) satisfies Record<string, OfflineStorageTable>
 
-type Range = { lower: Id; upper: Id }
+export type Range = { lower: Id; upper: Id }
 
 export interface OfflineStorageInitArgs {
 	userId: Id

@@ -1,6 +1,7 @@
 import { entityUpdateUtils, getTypeString, SomeEntity, sysTypeRefs, tutanotaTypeRefs, TypeRef } from "@tutao/typerefs"
 import { freezeMap } from "@tutao/utils"
-import { ExposedCacheStorage } from "../DefaultEntityRestCache.js"
+
+import { ExposedCacheStorage } from "./CacheStorage"
 
 /**
  * update when implementing custom cache handlers.
