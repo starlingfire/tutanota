@@ -26,18 +26,22 @@ o.spec("AesCbcFacadeTest", function () {
 		encryption256Key = aes256RandomKey()
 		authentication256Key = aes256RandomKey()
 		symmetricSubKeys128WithoutAuthenticationKey = {
+			cipherVersion: SymmetricCipherVersion.UnusedReservedUnauthenticated,
 			encryptionKey: encryption128Key,
 			authenticationKey: null,
 		}
 		symmetricSubKeys256WithoutAuthenticationKey = {
+			cipherVersion: SymmetricCipherVersion.UnusedReservedUnauthenticated,
 			encryptionKey: encryption256Key,
 			authenticationKey: null,
 		}
 		symmetricSubKeys128WithAuthenticationKey = {
+			cipherVersion: SymmetricCipherVersion.AesCbcThenHmac,
 			encryptionKey: encryption128Key,
 			authenticationKey: authentication128Key,
 		}
 		symmetricSubKeys256WithAuthenticationKey = {
+			cipherVersion: SymmetricCipherVersion.AesCbcThenHmac,
 			encryptionKey: encryption256Key,
 			authenticationKey: authentication256Key,
 		}

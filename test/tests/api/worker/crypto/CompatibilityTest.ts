@@ -43,6 +43,7 @@ import {
 	Randomizer,
 	rsaDecrypt,
 	rsaEncrypt,
+	SymmetricCipherVersion,
 	SymmetricKeyDeriver,
 	uint8ArrayToKey,
 	verifyHmacSha256,
@@ -54,6 +55,7 @@ import {
 	base64ToUint8Array,
 	byteArraysToBytes,
 	bytesToByteArrays,
+	freshVersioned,
 	hexToUint8Array,
 	neverNull,
 	stringToUtf8Uint8Array,
@@ -216,7 +218,7 @@ o.spec("CompatibilityTest", function () {
 			const aeadFacade = new AeadFacade()
 			const encryptionKey = uint8ArrayToKey(hexToUint8Array(td.encryptionKey))
 			const authenticationKey = uint8ArrayToKey(hexToUint8Array(td.authenticationKey))
-			const keys = { encryptionKey, authenticationKey }
+			const keys = { cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey }, encryptionKey, authenticationKey }
 			const plaintext = base64ToUint8Array(td.plaintextBase64)
 			const associatedData = base64ToUint8Array(td.associatedData)
 			const ciphertext = base64ToUint8Array(td.ciphertextBase64)
@@ -510,21 +512,23 @@ o.spec("CompatibilityTest", function () {
 				const kdfNonce = hexToUint8Array(td.kdfNonceHex)
 				const globalInstanceId = td.globalInstanceTypeId
 				const keysFrom256 = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(
-					uint8ArrayToKey(hexToUint8Array(td.groupKey256Hex)),
+					freshVersioned(uint8ArrayToKey(hexToUint8Array(td.groupKey256Hex))),
 					kdfNonce,
 					globalInstanceId,
 				)
 				o.check(keysFrom256).deepEquals({
+					cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKeyVersion: 0 },
 					encryptionKey: uint8ArrayToKey(hexToUint8Array(td.encryptionKeyFrom256Hex)),
 					authenticationKey: uint8ArrayToKey(hexToUint8Array(td.authenticationKeyFrom256Hex)),
 				})
 
 				const keysFrom128 = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(
-					uint8ArrayToKey(hexToUint8Array(td.groupKey128Hex)),
+					freshVersioned(uint8ArrayToKey(hexToUint8Array(td.groupKey128Hex))),
 					kdfNonce,
 					globalInstanceId,
 				)
 				o.check(keysFrom128).deepEquals({
+					cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKeyVersion: 0 },
 					encryptionKey: uint8ArrayToKey(hexToUint8Array(td.encryptionKeyFrom128Hex)),
 					authenticationKey: uint8ArrayToKey(hexToUint8Array(td.authenticationKeyFrom128Hex)),
 				})
@@ -534,6 +538,7 @@ o.spec("CompatibilityTest", function () {
 					globalInstanceId,
 				)
 				o.check(keysFromSessionKey).deepEquals({
+					cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey },
 					encryptionKey: uint8ArrayToKey(hexToUint8Array(td.encryptionKeyFromSessionKeyHex)),
 					authenticationKey: uint8ArrayToKey(hexToUint8Array(td.authenticationKeyFromSessionKeyHex)),
 				})

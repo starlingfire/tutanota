@@ -1,5 +1,5 @@
 import o, { assertThrows } from "@tutao/otest"
-import { AeadFacade, PADDING_BYTE } from "@tutao/crypto"
+import { AeadFacade, PADDING_BYTE, SymmetricCipherVersion } from "@tutao/crypto"
 import { AeadSubKeys } from "@tutao/crypto/symmetric-key-deriver"
 import { aes256RandomKey, IV_BYTE_LENGTH } from "@tutao/crypto/symmetric-cipher-utils"
 import { _aes128RandomKey } from "./AesTest.js"
@@ -16,7 +16,7 @@ o.spec("AeadFacadeTest", function () {
 		aeadFacade = new AeadFacade()
 		const encryptionKey = aes256RandomKey()
 		const authenticationKey = aes256RandomKey()
-		keys = { encryptionKey, authenticationKey }
+		keys = { cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey }, encryptionKey, authenticationKey }
 	})
 	o("encrypt roundtrip success", function () {
 		const ciphertext = aeadFacade.encrypt(keys, plaintext, associatedData)
@@ -25,12 +25,20 @@ o.spec("AeadFacadeTest", function () {
 	})
 
 	o("encrypt_wrong_key_length", async function () {
-		const subKeys = { encryptionKey: _aes128RandomKey(), authenticationKey: keys.authenticationKey }
+		const subKeys = {
+			cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey },
+			encryptionKey: _aes128RandomKey(),
+			authenticationKey: keys.authenticationKey,
+		}
 		await assertThrows(CryptoError, async () => aeadFacade.encrypt(subKeys, plaintext, associatedData))
 	})
 
 	o("decrypt_wrong_key_length", async function () {
-		const subKeys = { encryptionKey: _aes128RandomKey(), authenticationKey: keys.authenticationKey }
+		const subKeys = {
+			cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey },
+			encryptionKey: _aes128RandomKey(),
+			authenticationKey: keys.authenticationKey,
+		}
 		await assertThrows(CryptoError, async () => aeadFacade.decrypt(subKeys, plaintext, associatedData))
 	})
 

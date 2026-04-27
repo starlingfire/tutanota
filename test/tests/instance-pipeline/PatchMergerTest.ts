@@ -3,13 +3,15 @@ import {
 	aes256RandomKey,
 	AesKey,
 	CryptoWrapper,
+	InstanceDecryptor,
+	SYMMETRIC_CIPHER_FACADE,
+	SymmetricCipherFacade,
+	SymmetricCipherVersion,
+	ValueDecryptor,
 	VersionedEncryptedKey,
 	VersionedKey,
-	InstanceDecryptor,
-	SymmetricCipherFacade,
-	ValueDecryptor,
 } from "@tutao/crypto"
-import { convertJsToDbType, encryptValue, PatchMerger, PatchOperationError, SessionKeyResolver } from "@tutao/instance-pipeline"
+import { convertJsToDbType, PatchMerger, PatchOperationError, SessionKeyResolver } from "@tutao/instance-pipeline"
 import { instance, matchers, object, when } from "testdouble"
 import { KeyLoaderFacade } from "../../../src/common/api/worker/facades/KeyLoaderFacade"
 import { CryptoFacade } from "../../../src/common/api/worker/crypto/CryptoFacade"
@@ -19,16 +21,7 @@ import { ServiceExecutor } from "../../../src/common/api/worker/rest/ServiceExec
 import { CacheStorage, DefaultEntityRestCache } from "../../../src/common/api/worker/rest/DefaultEntityRestCache"
 import { AsymmetricCryptoFacade } from "../../../src/common/api/worker/crypto/AsymmetricCryptoFacade"
 import { KeyRotationFacade } from "../../../src/common/api/worker/facades/KeyRotationFacade"
-import {
-	AttributeModel,
-	EncryptedModelValue,
-	Entity,
-	ModelValue,
-	PatchOperationType,
-	ServerModelParsedInstance,
-	sysTypeRefs,
-	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+import { AttributeModel, EncryptedModelValue, Entity, PatchOperationType, ServerModelParsedInstance, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, base64ToUint8Array, downcast, noOp, Nullable, stringToBase64, stringToUtf8Uint8Array } from "@tutao/utils"
 import { RestClient } from "@tutao/rest-client"
 import {
@@ -200,7 +193,9 @@ o.spec("PatchMergerTest", () => {
 			const subjectAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "subject"))
 			const valueType = mailTypeModel.values[subjectAttributeId] as EncryptedModelValue
 			let plaintext = "new subject"
-			let ciphertext = encryptValue(valueType, plaintext, sk)
+			const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sk }
+			const subKeyProvider = SYMMETRIC_CIPHER_FACADE.getSubKeyProvider(subKeyInfo, object())
+			let ciphertext = patchMerger.instancePipeline.cryptoMapper.encryptValue(valueType, plaintext, subKeyProvider, "")
 			const patches: Array<sysTypeRefs.Patch> = [
 				sysTypeRefs.createPatch({
 					attributePath: subjectAttributeId.toString(),
@@ -233,7 +228,9 @@ o.spec("PatchMergerTest", () => {
 			const encryptionAuthStatusAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "encryptionAuthStatus"))
 			const valueType = mailTypeModel.values[encryptionAuthStatusAttributeId] as EncryptedModelValue
 			const plaintext = EncryptionAuthStatus.TUTACRYPT_AUTHENTICATION_SUCCEEDED
-			const ciphertext = encryptValue(valueType, plaintext, sk)
+			const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sk }
+			const subKeyProvider = SYMMETRIC_CIPHER_FACADE.getSubKeyProvider(subKeyInfo, object())
+			const ciphertext = patchMerger.instancePipeline.cryptoMapper.encryptValue(valueType, plaintext, subKeyProvider, "")
 			const patches: Array<sysTypeRefs.Patch> = [
 				sysTypeRefs.createPatch({
 					attributePath: encryptionAuthStatusAttributeId.toString(),
@@ -265,9 +262,11 @@ o.spec("PatchMergerTest", () => {
 
 			const encryptionAuthStatusAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "encryptionAuthStatus"))
 			const valueType = mailTypeModel.values[encryptionAuthStatusAttributeId] as EncryptedModelValue
+			const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sk }
+			const subKeyProvider = SYMMETRIC_CIPHER_FACADE.getSubKeyProvider(subKeyInfo, object())
 			const encryptionAuthStatusUntypedValue = convertJsToDbType(
 				mailTypeModel.values[encryptionAuthStatusAttributeId].type,
-				encryptValue(valueType, null, sk),
+				patchMerger.instancePipeline.cryptoMapper.encryptValue(valueType, null, subKeyProvider, ""),
 			) as Nullable<string>
 			const patches: Array<sysTypeRefs.Patch> = [
 				sysTypeRefs.createPatch({
@@ -372,7 +371,9 @@ o.spec("PatchMergerTest", () => {
 
 			const pathString = `${senderAttributeId}/senderId/${nameAttributeId}`
 			let plaintext = "new name"
-			const ciphertext = encryptValue(valueType, plaintext, sk)
+			const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sk }
+			const subKeyProvider = SYMMETRIC_CIPHER_FACADE.getSubKeyProvider(subKeyInfo, object())
+			const ciphertext = patchMerger.instancePipeline.cryptoMapper.encryptValue(valueType, plaintext, subKeyProvider, "")
 			const patches: Array<sysTypeRefs.Patch> = [
 				sysTypeRefs.createPatch({
 					attributePath: pathString,

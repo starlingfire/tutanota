@@ -1,23 +1,23 @@
 import o, { assertThrows } from "@tutao/otest"
 import { AesCbcFacade } from "@tutao/crypto/aes-cbc-facade"
 import { SymmetricCipherVersion, symmetricCipherVersionToUint8Array } from "@tutao/crypto/symmetric-cipher-version"
-import { SymmetricCipherFacade, MissingSessionKey, ValueDecryptor } from "@tutao/crypto/symmetric-cipher-facade"
+import { MissingSessionKey, SymmetricCipherFacade, ValueDecryptor } from "@tutao/crypto/symmetric-cipher-facade"
 import { matchers, object, verify, when } from "testdouble"
 import {
 	AeadFacade,
-	AeadSubKeys,
 	Aes128Key,
 	Aes256Key,
 	aes256RandomKey,
+	AesCbcThenHmacSubKeys,
 	FIXED_IV,
 	IV_BYTE_LENGTH,
 	keyToUint8Array,
 	SymmetricKeyDeriver,
-	SymmetricSubKeys,
 } from "@tutao/crypto"
 import { _aes128RandomKey } from "./AesTest.js"
-import { concat, stringToUtf8Uint8Array } from "@tutao/utils"
+import { concat, KeyVersion, stringToUtf8Uint8Array } from "@tutao/utils"
 import { CryptoError } from "@tutao/crypto/error"
+import { AeadWithGroupKeySubKeys } from "@tutao/crypto/symmetric-key-deriver"
 
 o.spec("SymmetricCipherFacade", function () {
 	const customIv = object<Uint8Array>()
@@ -31,8 +31,9 @@ o.spec("SymmetricCipherFacade", function () {
 	let aes128Key: Aes128Key
 	let keyToEncrypt_128: Aes128Key
 	let keyToEncrypt_256: Aes256Key
-	let aes128SubKeys: SymmetricSubKeys
-	let aes256SubKeys: SymmetricSubKeys
+	let aes128SubKeys: AesCbcThenHmacSubKeys
+	let aes256SubKeys: AesCbcThenHmacSubKeys
+	let aeadGroupKey256SubKeys: AeadWithGroupKeySubKeys
 	o.beforeEach(function () {
 		aesCbcFacade = object()
 		aeadFacade = object()
@@ -40,8 +41,13 @@ o.spec("SymmetricCipherFacade", function () {
 		symmetricCipherFacade = new SymmetricCipherFacade(aesCbcFacade, aeadFacade, symmetricKeyDeriver)
 		aes256Key = aes256RandomKey()
 		aes128Key = _aes128RandomKey()
-		aes128SubKeys = { encryptionKey: _aes128RandomKey(), authenticationKey: _aes128RandomKey() }
-		aes256SubKeys = { encryptionKey: aes256RandomKey(), authenticationKey: aes256RandomKey() }
+		aes128SubKeys = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, encryptionKey: _aes128RandomKey(), authenticationKey: _aes128RandomKey() }
+		aes256SubKeys = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, encryptionKey: aes256RandomKey(), authenticationKey: aes256RandomKey() }
+		aeadGroupKey256SubKeys = {
+			cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKeyVersion: 0 },
+			encryptionKey: aes256RandomKey(),
+			authenticationKey: aes256RandomKey(),
+		}
 		when(symmetricKeyDeriver.deriveSubKeys(aes128Key, matchers.anything())).thenReturn(aes128SubKeys)
 		when(symmetricKeyDeriver.deriveSubKeys(aes256Key, matchers.anything())).thenReturn(aes256SubKeys)
 		plainText = keyToUint8Array(aes256RandomKey()) // just 32 random bytes
@@ -224,23 +230,26 @@ o.spec("SymmetricCipherFacade", function () {
 		})
 		o.test("Aead sub-keys get cached", () => {
 			const differentAes256Key = aes256RandomKey()
+			const groupKeyVersion = 42 as KeyVersion
+			const versionedDifferentAes256Key = { object: differentAes256Key, version: groupKeyVersion }
 			const kdfNonce = new Uint8Array(IV_BYTE_LENGTH)
-			when(symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(differentAes256Key, kdfNonce, matchers.anything())).thenReturn(aes256SubKeys as AeadSubKeys)
+			when(symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedDifferentAes256Key, kdfNonce, matchers.anything())).thenReturn(
+				aeadGroupKey256SubKeys,
+			)
 			const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(null, kdfNonce, "")
 			const keyVersionLengthByte = 0
-			const groupKeyVersion = 42
 			const cipherVersion = SymmetricCipherVersion.AeadWithGroupKey
 			const ciphertext = Uint8Array.of(cipherVersion, keyVersionLengthByte, groupKeyVersion)
 			const firstValueDecryptor = instanceDecryptor.getValueDecryptor(ciphertext, "") as ValueDecryptor
-			verify(symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(differentAes256Key, kdfNonce, matchers.anything()), { times: 0 })
+			verify(symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedDifferentAes256Key, kdfNonce, matchers.anything()), { times: 0 })
 			firstValueDecryptor.getValue(differentAes256Key)
-			verify(symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(differentAes256Key, kdfNonce, matchers.anything()), { times: 1 })
+			verify(symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedDifferentAes256Key, kdfNonce, matchers.anything()), { times: 1 })
 			o.check(instanceDecryptor["instanceAeadSubKeyCache"].get({ cipherVersion: cipherVersion, aesKey: differentAes256Key })).equals(
-				aes256SubKeys as AeadSubKeys,
+				aeadGroupKey256SubKeys,
 			)
 			const secondValueDecryptor = instanceDecryptor.getValueDecryptor(ciphertext, "") as ValueDecryptor
 			secondValueDecryptor.getValue(differentAes256Key)
-			verify(symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(differentAes256Key, kdfNonce, matchers.anything()), { times: 1 })
+			verify(symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedDifferentAes256Key, kdfNonce, matchers.anything()), { times: 1 })
 		})
 	})
 })
