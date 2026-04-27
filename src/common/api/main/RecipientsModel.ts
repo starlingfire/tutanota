@@ -10,7 +10,7 @@ import { cleanMailAddress } from "../common/utils/CommonCalendarUtils.js"
 import { createNewContact, isTutaMailAddress } from "../../mailFunctionality/SharedMailUtils.js"
 import { EncryptionKeyVerificationState, PresentableKeyVerificationState, ProgrammingError } from "@tutao/app-env"
 import { KeyVerificationMismatchError } from "../../../network/crypto/error/KeyVerificationMismatchError"
-import { VerifiedPublicEncryptionKey } from "../../../network/crypto/facades/KeyVerificationFacade"
+import { VerifiedPublicEncryptionKey } from "../../../network/crypto/facades/issues/KeyVerificationFacade"
 
 /**
  * A recipient that can be resolved to obtain contact and recipient type

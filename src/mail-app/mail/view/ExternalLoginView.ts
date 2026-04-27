@@ -16,7 +16,7 @@ import { getLoginErrorMessage, handleExpectedLoginError } from "../../../common/
 import type { CredentialsProvider } from "../../../common/misc/credentials/CredentialsProvider.js"
 import { credentialsToUnencrypted } from "../../../common/misc/credentials/Credentials.js"
 import { SessionType } from "../../../app-env/SessionType.js"
-import { ResumeSessionErrorReason } from "../../../common/api/worker/facades/LoginFacade.js"
+import { ResumeSessionErrorReason } from "../../../network/LoginFacade.js"
 import { TopLevelAttrs, TopLevelView } from "../../../TopLevelView.js"
 import { BaseTopLevelView } from "../../../common/gui/BaseTopLevelView.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"

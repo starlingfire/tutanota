@@ -51,7 +51,7 @@ import * as restError from "@tutao/rest-client/error"
 import { UserError } from "../api/main/UserError.js"
 import { getSenderName } from "../misc/MailboxPropertiesUtils.js"
 import { RecipientNotResolvedError } from "../../network/crypto/error/RecipientNotResolvedError.js"
-import { RecipientsNotFoundError } from "../api/common/error/RecipientsNotFoundError.js"
+import { RecipientsNotFoundError } from "../../network/crypto/error/RecipientsNotFoundError.js"
 import { checkApprovalStatus } from "../misc/LoginUtils.js"
 import { FileNotFoundError } from "../api/common/error/FileNotFoundError.js"
 import { MailBodyTooLargeError } from "../api/common/error/MailBodyTooLargeError.js"
@@ -66,7 +66,7 @@ import { SyncTracker } from "../api/main/SyncTracker"
 import { AutosaveFacade } from "../api/worker/facades/lazy/AutosaveFacade"
 import { Time } from "../calendar/date/Time"
 import { UndoModel } from "../../mail-app/UndoModel"
-import { isAliasEnabledForGroupInfo } from "../api/common/utils/GroupUtils"
+import { isAliasEnabledForGroupInfo } from "../../network/GroupUtils"
 
 assertMainOrNode()
 

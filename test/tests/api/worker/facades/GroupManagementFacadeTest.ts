@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { GroupManagementFacade } from "../../../../../src/common/api/worker/facades/lazy/GroupManagementFacade.js"
+import { GroupManagementFacade } from "../../../../../src/network/facades/GroupManagementFacade.js"
 import { UserFacade } from "../../../../../src/network/UserFacade.js"
 import { CounterFacade } from "../../../../../src/common/api/worker/facades/lazy/CounterFacade.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"

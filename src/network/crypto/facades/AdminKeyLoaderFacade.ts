@@ -3,11 +3,11 @@ import { assertNotNull, KeyVersion, lazyAsync } from "@tutao/utils"
 import { EntityClient } from "../../EntityClient.js"
 import { UserFacade } from "../../UserFacade.js"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
-import { CacheManagementFacade } from "../../../common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { AsymmetricCryptoFacade } from "../AsymmetricCryptoFacade.js"
 import { AesKey, cryptoUtils, CryptoWrapper, VersionedEncryptedKey, VersionedKey } from "@tutao/crypto"
 import { brandKeyMac, KeyAuthenticationFacade } from "@tutao/crypto"
 import { sysTypeRefs } from "@tutao/typerefs"
+import { CacheManagementInterface } from "../entityCache/CacheManagementInterface"
 
 assertWorkerOrNode()
 
@@ -16,7 +16,7 @@ export class AdminKeyLoaderFacade {
 		private readonly userFacade: UserFacade,
 		private readonly entityClient: EntityClient,
 		private readonly keyLoaderFacade: KeyLoaderFacade,
-		private readonly cacheManagementFacade: lazyAsync<CacheManagementFacade>,
+		private readonly cacheManagementFacade: lazyAsync<CacheManagementInterface>,
 		private readonly asymmetricCryptoFacade: AsymmetricCryptoFacade,
 		private readonly cryptoWrapper: CryptoWrapper,
 		private readonly keyAuthenticationFacade: KeyAuthenticationFacade,

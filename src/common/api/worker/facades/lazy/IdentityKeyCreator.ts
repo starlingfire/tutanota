@@ -5,13 +5,12 @@ import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { UserFacade } from "../../../../../network/UserFacade.js"
 import { KeyLoaderFacade } from "../../../../../network/crypto/facades/KeyLoaderFacade.js"
-import { CacheManagementFacade } from "./CacheManagementFacade.js"
 import { AsymmetricCryptoFacade } from "../../../../../network/crypto/AsymmetricCryptoFacade.js"
-import { AsymmetricKeyPair, CryptoWrapper, KeyPairType, VersionedKey } from "@tutao/crypto"
-import { KeyAuthenticationFacade } from "@tutao/crypto"
+import { AsymmetricKeyPair, CryptoWrapper, KeyAuthenticationFacade, KeyPairType, VersionedKey } from "@tutao/crypto"
 import { Ed25519Facade } from "../../../../../network/crypto/facades/Ed25519Facade"
 import { PublicKeySignatureFacade } from "../../../../../network/crypto/facades/PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "../../../../../network/crypto/facades/AdminKeyLoaderFacade"
+import { CacheManagementInterface } from "../../../../../network/crypto/entityCache/CacheManagementInterface"
 
 assertWorkerOrNode()
 
@@ -22,7 +21,7 @@ export class IdentityKeyCreator {
 		private readonly serviceExecutor: IServiceExecutor,
 		private readonly keyLoaderFacade: KeyLoaderFacade,
 		private readonly adminKeyLoaderFacade: AdminKeyLoaderFacade,
-		private readonly cacheManagementFacade: CacheManagementFacade,
+		private readonly cacheManagementFacade: CacheManagementInterface,
 		private readonly asymmetricCryptoFacade: AsymmetricCryptoFacade,
 		private readonly cryptoWrapper: CryptoWrapper,
 		private readonly keyAuthenticationFacade: KeyAuthenticationFacade,

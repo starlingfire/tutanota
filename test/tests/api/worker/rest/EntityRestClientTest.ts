@@ -23,7 +23,7 @@ import { AuthDataProvider, UserFacade } from "../../../../../src/network/UserFac
 import { LoginIncompleteError } from "../../../../../src/network/error/LoginIncompleteError.js"
 import { assertNotNull, Base64, base64ToUint8Array, deepEqual, KeyVersion, Mapper, noOp, Nullable, ofClass, promiseMap, uint8ArrayToBase64 } from "@tutao/utils"
 import { ProgrammingError } from "@tutao/app-env"
-import { BlobAccessTokenFacade } from "../../../../../src/network/BlobAccessTokenFacade.js"
+import { BlobAccessTokenFacade } from "../../../../../src/network/facades/BlobAccessTokenFacade.js"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, removeOriginals } from "../../../TestUtils.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { aes256RandomKey, AesKey, CryptoWrapper, decryptKey, VersionedKey } from "@tutao/crypto"

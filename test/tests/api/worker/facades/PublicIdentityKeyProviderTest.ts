@@ -10,11 +10,11 @@ import { PublicKeyIdentifier } from "../../../../../src/network/crypto/facades/P
 import { IdentityKeySourceOfTrust, PublicKeyIdentifierType, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import testData from "../crypto/CompatibilityTestData.json"
-import { PublicIdentityKeyProvider } from "../../../../../src/network/crypto/facades/PublicIdentityKeyProvider"
+import { PublicIdentityKeyProvider } from "../../../../../src/network/crypto/facades/issues/PublicIdentityKeyProvider"
 import { ServiceExecutor } from "@tutao/network"
 import { EntityClient } from "../../../../../src/network/EntityClient"
 import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade"
-import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../../../../src/common/api/worker/facades/IdentityKeyTrustDatabase"
+import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../../../../src/network/offline/IdentityKeyTrustDatabase"
 import { CryptoError } from "@tutao/crypto/error"
 
 o.spec("PublicIdentityKeyProviderTest", function () {

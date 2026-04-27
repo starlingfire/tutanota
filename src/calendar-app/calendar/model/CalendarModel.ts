@@ -107,7 +107,7 @@ import { LanguageViewModel } from "../../../common/misc/LanguageViewModel.js"
 import { NativePushServiceApp } from "../../../common/native/NativePushServiceApp.js"
 import { SyncDonePriority, SyncTracker } from "../../../common/api/main/SyncTracker.js"
 import { CacheMode } from "@tutao/network"
-import { getEnabledMailAddressesForGroupInfo } from "../../../common/api/common/utils/GroupUtils"
+import { getEnabledMailAddressesForGroupInfo } from "../../../network/GroupUtils"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel"
 
 type CalendarEvent = tutanotaTypeRefs.CalendarEvent

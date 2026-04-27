@@ -65,7 +65,7 @@ import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineF
 import { RSA_TEST_KEYPAIR } from "../facades/RsaPqPerformanceTest.js"
 import { DefaultEntityRestCache } from "../../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
 import { AsymmetricCryptoFacade } from "../../../../../src/network/crypto/AsymmetricCryptoFacade.js"
-import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/KeyVerificationFacade"
+import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/issues/KeyVerificationFacade"
 import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade.js"
 import { PublicEncryptionKeyProvider } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
 import { KeyRotationFacade } from "../../../../../src/network/crypto/facades/KeyRotationFacade.js"

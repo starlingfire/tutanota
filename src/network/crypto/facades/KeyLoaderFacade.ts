@@ -16,9 +16,9 @@ import { UserFacade } from "../../UserFacade.js"
 import * as restError from "@tutao/rest-client/error"
 import { getElementId, isSameId, sysTypeRefs, TypeId } from "@tutao/typerefs"
 import { KeyCache } from "@tutao/crypto"
-import { CacheManagementFacade } from "../../../common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { GroupType, ProgrammingError } from "@tutao/app-env"
 import { CryptoError } from "@tutao/crypto/error"
+import { CacheManagementInterface } from "../entityCache/CacheManagementInterface"
 
 function convertCustomIdToKeyVersion(customId: Id): KeyVersion {
 	return cryptoUtils.parseKeyVersion(customIdToString(customId))
@@ -37,7 +37,7 @@ export class KeyLoaderFacade {
 		private readonly keyCache: KeyCache,
 		private readonly userFacade: UserFacade,
 		private readonly entityClient: EntityClient,
-		private readonly cacheManagementFacade: lazyAsync<CacheManagementFacade>,
+		private readonly cacheManagementFacade: lazyAsync<CacheManagementInterface>,
 		private readonly cryptoWrapper: CryptoWrapper,
 	) {}
 

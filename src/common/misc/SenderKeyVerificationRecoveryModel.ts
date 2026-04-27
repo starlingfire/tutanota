@@ -1,5 +1,5 @@
-import type { KeyVerificationFacade } from "../../network/crypto/facades/KeyVerificationFacade"
-import { PublicIdentityKeyProvider } from "../../network/crypto/facades/PublicIdentityKeyProvider"
+import type { KeyVerificationFacade } from "../../network/crypto/facades/issues/KeyVerificationFacade"
+import { PublicIdentityKeyProvider } from "../../network/crypto/facades/issues/PublicIdentityKeyProvider"
 import { MailAddressAndName } from "../api/common/CommonMailUtils"
 import { IdentityKeySourceOfTrust, PublicKeyIdentifierType } from "@tutao/app-env"
 

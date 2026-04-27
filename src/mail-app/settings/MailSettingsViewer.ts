@@ -43,7 +43,7 @@ import { IconButton, IconButtonAttrs } from "../../common/gui/base/IconButton.js
 import { ButtonSize } from "../../common/gui/base/ButtonSize.js"
 import { getReportMovedMailsType } from "../../common/misc/MailboxPropertiesUtils.js"
 import { MailAddressTableModel } from "../../common/settings/mailaddress/MailAddressTableModel.js"
-import { getEnabledMailAddressesForGroupInfo } from "../../common/api/common/utils/GroupUtils.js"
+import { getEnabledMailAddressesForGroupInfo } from "../../network/GroupUtils.js"
 import { formatDate, formatStorageSize } from "../../common/misc/Formatter.js"
 import { getDefaultSenderFromUser, getMailAddressDisplayText } from "../../common/mailFunctionality/SharedMailUtils.js"
 import { UpdatableSettingsViewer } from "../../common/settings/Interfaces.js"

@@ -1,4 +1,9 @@
+import { ShareFacade } from "../../facades/ShareFacade.js"
+import { GroupManagementFacade } from "../../facades/GroupManagementFacade.js"
+import { RecipientsNotFoundError } from "../error/RecipientsNotFoundError.js"
+
 import { EntityClient } from "../../EntityClient.js"
+import { getUserGroupMemberships } from "../../GroupUtils.js"
 import {
 	asPublicKeyIdentifier,
 	assertEnumValue,
@@ -20,6 +25,7 @@ import {
 	Mode,
 	PublicKeyIdentifierType,
 	RolloutType,
+	SessionType,
 	TutanotaError,
 } from "@tutao/app-env"
 import { assertNotNull, downcast, getFirstOrThrow, groupBy, isEmpty, isNotNull, KeyVersion, lazyAsync, promiseMap, Versioned } from "@tutao/utils"
@@ -27,6 +33,7 @@ import {
 	Aes256Key,
 	AesKey,
 	AesKeyLength,
+	brandKeyMac,
 	createAuthVerifier,
 	cryptoUtils,
 	CryptoWrapper,
@@ -34,6 +41,7 @@ import {
 	getAndVerifyAesKeyLength,
 	isEncryptedPqKeyPairs,
 	isVersionedPqPublicKey,
+	KeyAuthenticationFacade,
 	keyToUint8Array,
 	PQKeyPairs,
 	PQPublicKeys,
@@ -47,21 +55,15 @@ import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { PQFacade } from "./PQFacade.js"
 import { IServiceExecutor } from "../../ServiceRequest.js"
 import { CryptoFacade } from "../CryptoFacade.js"
-import { getUserGroupMemberships } from "../../../common/api/common/utils/GroupUtils.js"
-import { RecoverCodeFacade } from "../../../common/api/worker/facades/lazy/RecoverCodeFacade.js"
 import { UserFacade } from "../../UserFacade.js"
-import { ShareFacade } from "../../../common/api/worker/facades/lazy/ShareFacade.js"
-import { GroupManagementFacade } from "../../../common/api/worker/facades/lazy/GroupManagementFacade.js"
-import { RecipientsNotFoundError } from "../../../common/api/common/error/RecipientsNotFoundError.js"
 import * as restError from "@tutao/rest-client/error"
 import { AsymmetricCryptoFacade } from "../AsymmetricCryptoFacade.js"
-import { brandKeyMac, KeyAuthenticationFacade } from "@tutao/crypto"
 import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
 import { PublicKeySignatureFacade } from "./PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "./AdminKeyLoaderFacade"
 import { KeyVerificationMismatchError } from "../error/KeyVerificationMismatchError"
 import { RolloutAction } from "./RolloutFacade"
-import { SessionType } from "../../../../app-env/SessionType"
+import { RecoverCodeFacade } from "../../facades/RecoverCodeFacade"
 
 assertWorkerOrNode()
 

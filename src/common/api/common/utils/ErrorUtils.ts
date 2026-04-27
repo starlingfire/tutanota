@@ -6,7 +6,7 @@ import { LoginIncompleteError } from "../../../../network/error/LoginIncompleteE
 import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { SseError } from "../error/SseError.js"
 import { InvalidModelError, ProgrammingError } from "@tutao/app-env"
-import { RecipientsNotFoundError } from "../error/RecipientsNotFoundError.js"
+import { RecipientsNotFoundError } from "../../../../network/crypto/error/RecipientsNotFoundError.js"
 import { RecipientNotResolvedError } from "../../../../network/crypto/error/RecipientNotResolvedError.js"
 import { OfflineDbClosedError } from "../error/OfflineDbClosedError.js"
 import { OutOfSyncError } from "../error/OutOfSyncError.js"

@@ -1,14 +1,14 @@
 import { IdentityKeySourceOfTrust, isBrowser } from "@tutao/app-env"
 import { TaggedSqlValue } from "@tutao/typerefs"
-import { SigningKeyPairType, SigningPublicKey } from "../../../../network/crypto/facades/Ed25519Facade"
+import { SigningKeyPairType, SigningPublicKey } from "../crypto/facades/Ed25519Facade"
 import { ProgrammingError } from "@tutao/app-env"
 import { bytesToEd25519PublicKey, cryptoUtils, ed25519PublicKeyToBytes } from "@tutao/crypto"
 import { lazy, Versioned } from "@tutao/utils"
-import { sql } from "../offline/Sql"
+import { sql } from "../../common/api/worker/offline/Sql"
 import { SqlCipherFacade } from "@tutao/native-bridge/common"
-import type { OfflineStorageTable } from "../offline/OfflineStorage"
+import type { OfflineStorageTable } from "../../common/api/worker/offline/OfflineStorage"
 import { SessionType } from "@tutao/app-env"
-import { LoginFacade } from "./LoginFacade"
+import { LoginFacade } from "../LoginFacade"
 
 /**
  * Defines tables created for this interface

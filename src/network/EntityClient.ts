@@ -5,7 +5,7 @@ import {
 	EntityRestClientUpdateOptions,
 	EntityRestInterface,
 	OwnerEncSessionKeyProvider,
-} from "./index"
+} from "./EntityRestClient"
 import type { ElementEntity, ListElementEntity, SomeEntity } from "@tutao/typerefs"
 import {
 	ClientTypeModelResolver,

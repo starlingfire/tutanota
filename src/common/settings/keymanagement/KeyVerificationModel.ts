@@ -1,4 +1,4 @@
-import { KeyVerificationFacade } from "../../../network/crypto/facades/KeyVerificationFacade"
+import { KeyVerificationFacade } from "../../../network/crypto/facades/issues/KeyVerificationFacade"
 import { assertNotNull, Hex } from "@tutao/utils"
 import { IdentityKeySourceOfTrust, IdentityKeyVerificationMethod, PublicKeyIdentifierType } from "@tutao/app-env"
 import { MobileSystemFacade } from "@tutao/native-bridge/common"
@@ -6,10 +6,10 @@ import { KeyVerificationScanCompleteMetric, KeyVerificationUsageTestUtils } from
 import { KeyVerificationQrPayload } from "./KeyVerificationQrPayload"
 import { QRCode } from "jsqr"
 import { PermissionType } from "@tutao/native-bridge/common"
-import { PublicIdentityKeyProvider } from "../../../network/crypto/facades/PublicIdentityKeyProvider"
+import { PublicIdentityKeyProvider } from "../../../network/crypto/facades/issues/PublicIdentityKeyProvider"
 import { ProgrammingError } from "@tutao/app-env"
 import { getCleanedMailAddress } from "../../misc/parsing/MailAddressParser"
-import { TrustDBEntry } from "../../api/worker/facades/IdentityKeyTrustDatabase"
+import { TrustDBEntry } from "../../../network/offline/IdentityKeyTrustDatabase"
 import { DesktopSystemFacade } from "@tutao/native-bridge/common"
 import { IdentityKeyQrVerificationResult, isApp, isAppleDevice, isDesktop } from "@tutao/app-env"
 

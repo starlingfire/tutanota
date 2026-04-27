@@ -8,7 +8,7 @@ import { instance, object, when } from "testdouble"
 import { createTestEntity } from "../../../TestUtils.js"
 import { createReferencingInstance, tutanotaTypeRefs } from "@tutao/typerefs"
 import { ArchiveDataType } from "@tutao/app-env"
-import { BlobAccessTokenFacade } from "../../../../../src/network/BlobAccessTokenFacade"
+import { BlobAccessTokenFacade } from "../../../../../src/network/facades/BlobAccessTokenFacade"
 import { SuspensionBehavior } from "@tutao/rest-client/types"
 
 o.spec("MailExportFacade", () => {

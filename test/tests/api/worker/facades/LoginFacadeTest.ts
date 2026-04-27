@@ -15,7 +15,7 @@ import {
 	sha256Hash,
 	uint8ArrayToKey,
 } from "@tutao/crypto"
-import { LoginFacade, LoginListener } from "../../../../../src/common/api/worker/facades/LoginFacade"
+import { LoginFacade, LoginListener } from "../../../../../src/network/LoginFacade"
 import { IServiceExecutor } from "../../../../../src/network/ServiceRequest"
 import { EntityClient } from "../../../../../src/network/EntityClient"
 import { CryptoFacade } from "../../../../../src/network/crypto/CryptoFacade"
@@ -26,7 +26,7 @@ import { defer, DeferredObject, uint8ArrayToBase64 } from "@tutao/utils"
 import { AccountType, Const, DEFAULT_KDF_TYPE, KdfType, RolloutType } from "../../../../../src/app-env"
 import { SessionType } from "../../../../../src/app-env/SessionType"
 import { ConnectMode, EventBusClient } from "../../../../../src/common/api/worker/EventBusClient"
-import { BlobAccessTokenFacade } from "../../../../../src/network/BlobAccessTokenFacade.js"
+import { BlobAccessTokenFacade } from "../../../../../src/network/facades/BlobAccessTokenFacade.js"
 import { EntropyFacade } from "../../../../../src/common/api/worker/facades/EntropyFacade.js"
 import { DatabaseKeyFactory } from "../../../../../src/common/misc/credentials/DatabaseKeyFactory.js"
 import { Argon2idFacade } from "../../../../../src/common/api/worker/facades/Argon2idFacade.js"

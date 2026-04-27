@@ -16,7 +16,7 @@ import { EntityClient } from "../../../../../src/network/EntityClient"
 import { KeyAuthenticationFacade } from "@tutao/crypto"
 import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade"
 import { PublicKeyIdentifierType } from "@tutao/app-env"
-import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/KeyVerificationFacade"
+import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/issues/KeyVerificationFacade"
 import { createTestEntity } from "../../../TestUtils"
 import { PublicEncryptionKeyCache } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyCache"
 

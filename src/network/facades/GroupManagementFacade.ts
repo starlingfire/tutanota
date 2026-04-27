@@ -1,16 +1,16 @@
 import { assertWorkerOrNode, CounterType, GroupType } from "@tutao/app-env"
 import { sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
 import { freshVersioned, getFirstOrThrow, neverNull } from "@tutao/utils"
-import { CounterFacade } from "./CounterFacade.js"
-import { EntityClient } from "../../../../../network/EntityClient.js"
-import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
-import { UserFacade } from "../../../../../network/UserFacade.js"
-import { PQFacade } from "../../../../../network/crypto/facades/PQFacade.js"
-import { KeyLoaderFacade } from "../../../../../network/crypto/facades/KeyLoaderFacade.js"
-import { CacheManagementFacade } from "./CacheManagementFacade.js"
+import { CounterFacade } from "../../common/api/worker/facades/lazy/CounterFacade.js"
+import { EntityClient } from "../EntityClient.js"
+import { IServiceExecutor } from "../ServiceRequest.js"
+import { UserFacade } from "../UserFacade.js"
+import { PQFacade } from "../crypto/facades/PQFacade.js"
+import { KeyLoaderFacade } from "../crypto/facades/KeyLoaderFacade.js"
 import { _encryptKeyWithVersionedKey, _encryptString, AesKey, CryptoWrapper, PQKeyPairs, VersionedKey } from "@tutao/crypto"
-import { IdentityKeyCreator } from "./IdentityKeyCreator"
-import { AdminKeyLoaderFacade } from "../../../../../network/crypto/facades/AdminKeyLoaderFacade"
+import { IdentityKeyCreator } from "../../common/api/worker/facades/lazy/IdentityKeyCreator"
+import { AdminKeyLoaderFacade } from "../crypto/facades/AdminKeyLoaderFacade"
+import { CacheManagementInterface } from "../crypto/entityCache/CacheManagementInterface"
 
 assertWorkerOrNode()
 
@@ -23,7 +23,7 @@ export class GroupManagementFacade {
 		private readonly pqFacade: PQFacade,
 		private readonly keyLoaderFacade: KeyLoaderFacade,
 		private readonly adminKeyLoaderFacade: AdminKeyLoaderFacade,
-		private readonly cacheManagementFacade: CacheManagementFacade,
+		private readonly cacheManagementFacade: CacheManagementInterface,
 		private readonly cryptoWrapper: CryptoWrapper,
 		private readonly identityKeyCreator: IdentityKeyCreator,
 	) {}

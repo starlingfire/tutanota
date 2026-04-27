@@ -80,7 +80,7 @@ import { KeyVerificationMismatchError } from "./error/KeyVerificationMismatchErr
 import { InstanceSessionKeysCache } from "@tutao/crypto"
 import { NotFoundError } from "@tutao/rest-client/error"
 import { isOfflineError } from "../error/NetworkErrorUtils"
-import { OutdatedCacheActions } from "./entityCache/OutdatedCacheActions"
+import { CacheManagementInterface } from "./entityCache/CacheManagementInterface"
 
 assertWorkerOrNode()
 
@@ -96,7 +96,7 @@ export class CryptoFacade implements SessionKeyResolver {
 		private readonly restClient: RestClient,
 		private readonly serviceExecutor: IServiceExecutor,
 		private readonly instancePipeline: InstancePipeline,
-		private readonly cache: OutdatedCacheActions | null,
+		private readonly cache: CacheManagementInterface | null,
 		private readonly keyLoaderFacade: KeyLoaderFacade,
 		private readonly asymmetricCryptoFacade: AsymmetricCryptoFacade,
 		private readonly publicEncryptionKeyProvider: PublicEncryptionKeyProvider,

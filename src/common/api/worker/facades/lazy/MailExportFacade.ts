@@ -14,7 +14,7 @@ import { CryptoFacade } from "../../../../../network/crypto/CryptoFacade.js"
 import { MailExportTokenFacade } from "./MailExportTokenFacade.js"
 import { assertNotNull, isNotNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
-import { BlobAccessTokenFacade } from "../../../../../network/BlobAccessTokenFacade"
+import { BlobAccessTokenFacade } from "../../../../../network/facades/BlobAccessTokenFacade"
 import { SuspensionBehavior } from "@tutao/rest-client/types"
 
 assertWorkerOrNode()

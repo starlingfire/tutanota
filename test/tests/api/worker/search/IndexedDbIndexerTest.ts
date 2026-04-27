@@ -10,7 +10,7 @@ import { MembershipRemovedError } from "../../../../../src/common/api/common/err
 import { defer, downcast, freshVersioned, promiseMap } from "@tutao/utils"
 import { Aes256Key, aes256RandomKey, aesEncrypt, decryptKey, encryptKey, FIXED_IV, VersionedKey } from "@tutao/crypto"
 import { func, matchers, object, verify, when } from "testdouble"
-import { CacheInfo } from "../../../../../src/common/api/worker/facades/LoginFacade.js"
+import { CacheInfo } from "../../../../../src/network/LoginFacade.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { ContactIndexer } from "../../../../../src/mail-app/workerUtils/index/ContactIndexer.js"
 import { InfoMessageHandler } from "../../../../../src/common/gui/InfoMessageHandler.js"

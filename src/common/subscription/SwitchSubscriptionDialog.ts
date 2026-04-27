@@ -53,7 +53,7 @@ import { PlanSelectorHeadline } from "./components/PlanSelectorHeadline"
 import { anyHasGlobalFirstYearCampaign, getDiscountDetails } from "./utils/PlanSelectorUtils"
 import { px } from "../gui/size"
 import { Icons } from "../gui/base/icons/Icons"
-import { getUserGroupMemberships } from "../api/common/utils/GroupUtils"
+import { getUserGroupMemberships } from "../../network/GroupUtils"
 
 /**
  * Allows cancelling the subscription (only private use) and switching the subscription to a different paid subscription.

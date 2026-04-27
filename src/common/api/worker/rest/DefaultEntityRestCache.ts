@@ -42,7 +42,6 @@ import { CustomCacheHandlerMap } from "./cacheHandler/CustomCacheHandler.js"
 import { GetOrPutInstance, PatchMerger } from "@tutao/instance-pipeline"
 import { LastProcessedEventBatchStorageFacade } from "../LastProcessedEventBatchStorageFacade"
 import { isExpectedErrorForSynchronization } from "../../../../network/error/NetworkErrorUtils"
-import { OutdatedCacheActions } from "../../../../network/crypto/cache/OutdatedCacheActions"
 
 assertWorkerOrNode()
 
@@ -83,7 +82,7 @@ const IGNORED_TYPES = [
  */
 const CACHEABLE_CUSTOMID_TYPES = [tutanotaTypeRefs.MailSetEntryTypeRef, sysTypeRefs.GroupKeyTypeRef] as const
 
-export interface EntityRestCache extends EntityRestInterface, OutdatedCacheActions {
+export interface EntityRestCache extends EntityRestInterface {
 	/**
 	 * Clear out the contents of the cache.
 	 */
@@ -108,7 +107,7 @@ export interface EntityRestCache extends EntityRestInterface, OutdatedCacheActio
 	/**
 	 * Delete a cached entity. Sometimes this is necessary to do to ensure you always load the new version
 	 */
-	deleteFromCacheIfExists<T extends SomeEntity>(typeRef: TypeRef<T>, listId: Id | null, elementId: Iterable<Id>): Promise<void>
+	deleteFromCacheIfExists<T extends SomeEntity>(typeRef: TypeRef<T>, listId: Id | null, elementId: Id): Promise<void>
 }
 
 // todo: remove this and use from offlineStorage.ts/Range
