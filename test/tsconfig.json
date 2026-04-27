@@ -28,6 +28,7 @@
 			"@tutao/rest-client": ["../src/rest-client"],
 			"@tutao/rest-client/error": ["../src/rest-client/error.ts"],
 			"@tutao/rest-client/types": ["../src/rest-client/types.d.ts"],
+			"@tutao/network": ["../src/network"],
 			"@tutao/typerefs": ["../src/typerefs"],
 			"@tutao/instance-pipeline": ["../src/instance-pipeline"],
 			"@tutao/native-bridge": ["../src/native-bridge"],

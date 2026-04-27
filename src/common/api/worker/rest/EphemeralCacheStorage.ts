@@ -23,7 +23,7 @@ import { assertNotNull, filterNull, getFromMap, Nullable, remove } from "@tutao/
 import { CustomCacheHandlerMap } from "./cacheHandler/CustomCacheHandler.js"
 import { ProgrammingError } from "@tutao/app-env"
 import { ModelMapper } from "@tutao/instance-pipeline"
-import { expandId } from "./RestClientIdUtils"
+import { expandId } from "@tutao/network"
 import type { SpamClassificationModel } from "../../../../mail-app/workerUtils/spamClassification/SpamClassifier"
 
 /** Cache for a single list. */

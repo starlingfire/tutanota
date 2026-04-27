@@ -1,7 +1,7 @@
 import o, { assertThrows } from "@tutao/otest"
 import { RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
-import { SetupMultipleError } from "../../../../../src/common/api/common/error/SetupMultipleError.js"
+import { SetupMultipleError } from "../../../../../src/network/error/SetupMultipleError.js"
 import {
 	AttributeModel,
 	baseTypeRefs,
@@ -16,24 +16,24 @@ import {
 	TypeModelResolver,
 	TypeRef,
 } from "@tutao/typerefs"
-import { doBlobRequestWithRetry, EntityRestClient, tryServers, typeModelToRestPath } from "../../../../../src/common/api/worker/rest/EntityRestClient.js"
-import { CryptoFacade } from "../../../../../src/common/api/worker/crypto/CryptoFacade.js"
+import { doBlobRequestWithRetry, EntityRestClient, tryServers, typeModelToRestPath } from "@tutao/network"
+import { CryptoFacade } from "../../../../../src/network/crypto/CryptoFacade.js"
 import { func, instance, matchers, object, verify, when } from "testdouble"
-import { AuthDataProvider, UserFacade } from "../../../../../src/common/api/worker/facades/UserFacade.js"
-import { LoginIncompleteError } from "../../../../../src/common/api/common/error/LoginIncompleteError.js"
+import { AuthDataProvider, UserFacade } from "../../../../../src/network/UserFacade.js"
+import { LoginIncompleteError } from "../../../../../src/network/error/LoginIncompleteError.js"
 import { assertNotNull, Base64, base64ToUint8Array, deepEqual, KeyVersion, Mapper, noOp, Nullable, ofClass, promiseMap, uint8ArrayToBase64 } from "@tutao/utils"
 import { ProgrammingError } from "@tutao/app-env"
-import { BlobAccessTokenFacade } from "../../../../../src/common/api/worker/facades/BlobAccessTokenFacade.js"
+import { BlobAccessTokenFacade } from "../../../../../src/network/BlobAccessTokenFacade.js"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, removeOriginals } from "../../../TestUtils.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { aes256RandomKey, AesKey, CryptoWrapper, decryptKey, VersionedKey } from "@tutao/crypto"
-import { EntityClient } from "../../../../../src/common/api/common/EntityClient"
-import { ServiceExecutor } from "../../../../../src/common/api/worker/rest/ServiceExecutor"
+import { EntityClient } from "../../../../../src/network/EntityClient"
+import { ServiceExecutor } from "@tutao/network"
 import { DefaultEntityRestCache } from "../../../../../src/common/api/worker/rest/DefaultEntityRestCache"
-import { KeyLoaderFacade } from "../../../../../src/common/api/worker/facades/KeyLoaderFacade"
-import { AsymmetricCryptoFacade } from "../../../../../src/common/api/worker/crypto/AsymmetricCryptoFacade"
-import { PublicEncryptionKeyProvider } from "../../../../../src/common/api/worker/facades/PublicEncryptionKeyProvider"
-import { KeyRotationFacade } from "../../../../../src/common/api/worker/facades/KeyRotationFacade"
+import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade"
+import { AsymmetricCryptoFacade } from "../../../../../src/network/crypto/AsymmetricCryptoFacade"
+import { PublicEncryptionKeyProvider } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider"
+import { KeyRotationFacade } from "../../../../../src/network/crypto/facades/KeyRotationFacade"
 import { InstanceSessionKeysCache } from "../../../../../src/crypto/app-support/InstanceSessionKeysCache"
 
 const { anything, argThat, captor } = matchers

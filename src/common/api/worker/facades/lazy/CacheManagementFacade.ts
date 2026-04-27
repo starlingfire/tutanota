@@ -1,7 +1,7 @@
 import { isSameId, sysTypeRefs } from "@tutao/typerefs"
-import { EntityClient } from "../../../common/EntityClient.js"
+import { EntityClient } from "../../../../../network/EntityClient.js"
 import { assertWorkerOrNode } from "@tutao/app-env"
-import { UserFacade } from "../UserFacade.js"
+import { UserFacade } from "../../../../../network/UserFacade.js"
 import { DefaultEntityRestCache } from "../../rest/DefaultEntityRestCache.js"
 
 assertWorkerOrNode()

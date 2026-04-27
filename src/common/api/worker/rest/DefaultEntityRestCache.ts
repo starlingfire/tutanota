@@ -1,12 +1,14 @@
 import {
+	collapseId,
 	EntityRestClient,
 	EntityRestClientEraseOptions,
 	EntityRestClientLoadOptions,
 	EntityRestClientSetupOptions,
 	EntityRestInterface,
+	expandId,
 	getCacheModeBehavior,
 	OwnerEncSessionKeyProvider,
-} from "./EntityRestClient"
+} from "@tutao/network"
 import {
 	AttributeModel,
 	CUSTOM_MAX_ID,
@@ -37,10 +39,10 @@ import { assertNotNull, downcast, getFirstOrThrow, isNotEmpty, lastThrow, lazyAs
 import { assertWorkerOrNode, Mode, OperationType, ProgrammingError } from "@tutao/app-env"
 import { ENTITY_EVENT_BATCH_EXPIRE_MS } from "../EventBusClient"
 import { CustomCacheHandlerMap } from "./cacheHandler/CustomCacheHandler.js"
-import { collapseId, expandId } from "./RestClientIdUtils"
 import { GetOrPutInstance, PatchMerger } from "@tutao/instance-pipeline"
-import { isExpectedErrorForSynchronization } from "../../common/utils/ErrorUtils"
 import { LastProcessedEventBatchStorageFacade } from "../LastProcessedEventBatchStorageFacade"
+import { isExpectedErrorForSynchronization } from "../../../../network/error/NetworkErrorUtils"
+import { OutdatedCacheActions } from "../../../../network/crypto/cache/OutdatedCacheActions"
 
 assertWorkerOrNode()
 
@@ -81,7 +83,7 @@ const IGNORED_TYPES = [
  */
 const CACHEABLE_CUSTOMID_TYPES = [tutanotaTypeRefs.MailSetEntryTypeRef, sysTypeRefs.GroupKeyTypeRef] as const
 
-export interface EntityRestCache extends EntityRestInterface {
+export interface EntityRestCache extends EntityRestInterface, OutdatedCacheActions {
 	/**
 	 * Clear out the contents of the cache.
 	 */

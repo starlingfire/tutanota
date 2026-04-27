@@ -1,6 +1,6 @@
 import { entityUpdateUtils, GENERATED_MIN_ID, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, getFirstOrThrow, LazyLoaded, neverNull, promiseMap } from "@tutao/utils"
-import { EntityClient } from "../../../common/api/common/EntityClient.js"
+import { EntityClient } from "../../../network/EntityClient.js"
 import { lang, TranslationKey } from "../../../common/misc/LanguageViewModel.js"
 import { stringValidator } from "../../../common/gui/base/Dialog.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"

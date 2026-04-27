@@ -19,7 +19,7 @@ import { getEnabledMailAddressesForGroupInfo, getGroupInfoDisplayName, isAliasEn
 import { lang, Language, TranslationKey } from "../misc/LanguageViewModel.js"
 import { MailboxDetail } from "./MailboxModel.js"
 import { LoginController } from "../api/main/LoginController.js"
-import { EntityClient } from "../api/common/EntityClient.js"
+import { EntityClient } from "../../network/EntityClient.js"
 import { showFileChooser } from "../file/FileController.js"
 import { Dialog } from "../gui/base/Dialog.js"
 

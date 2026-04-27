@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { UserFacade } from "../../../../../src/common/api/worker/facades/UserFacade.js"
+import { UserFacade } from "../../../../../src/network/UserFacade.js"
 import { KeyCache } from "../../../../../src/crypto/app-support/KeyCache.js"
 import { matchers, object, verify, when } from "testdouble"
 import { createTestEntity } from "../../../TestUtils.js"

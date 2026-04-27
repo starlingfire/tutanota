@@ -48,7 +48,7 @@ import {
 import { RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod } from "@tutao/rest-client/types"
 import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
-import type { EntityClient } from "../../common/EntityClient"
+import type { EntityClient } from "../EntityClient"
 import {
 	Aes256Key,
 	aes256RandomKey,
@@ -67,20 +67,20 @@ import {
 	VersionedKey,
 	X25519PublicKey,
 } from "@tutao/crypto"
-import { RecipientNotResolvedError } from "../../common/error/RecipientNotResolvedError"
-import { IServiceExecutor } from "../../common/ServiceRequest"
-import { UserFacade } from "../facades/UserFacade"
-import { DefaultEntityRestCache } from "../rest/DefaultEntityRestCache.js"
-import { KeyLoaderFacade } from "../facades/KeyLoaderFacade.js"
+import { RecipientNotResolvedError } from "./error/RecipientNotResolvedError"
+import { IServiceExecutor } from "../ServiceRequest"
+import { UserFacade } from "../UserFacade"
+import { KeyLoaderFacade } from "./facades/KeyLoaderFacade.js"
 import { EntityAdapter, InstancePipeline, SessionKeyResolver } from "@tutao/instance-pipeline"
 import { AsymmetricCryptoFacade, AuthenticateSenderReturnType } from "./AsymmetricCryptoFacade.js"
-import { PublicEncryptionKeyProvider } from "../facades/PublicEncryptionKeyProvider.js"
-import { KeyRotationFacade } from "../facades/KeyRotationFacade.js"
-import { OwnerKeyProvider, typeModelToRestPath } from "../rest/EntityRestClient"
-import { KeyVerificationMismatchError } from "../../common/error/KeyVerificationMismatchError"
+import { PublicEncryptionKeyProvider } from "./facades/PublicEncryptionKeyProvider.js"
+import { KeyRotationFacade } from "./facades/KeyRotationFacade.js"
+import { OwnerKeyProvider, typeModelToRestPath } from "@tutao/network"
+import { KeyVerificationMismatchError } from "./error/KeyVerificationMismatchError"
 import { InstanceSessionKeysCache } from "@tutao/crypto"
-import { isOfflineError } from "../../common/utils/ErrorUtils"
 import { NotFoundError } from "@tutao/rest-client/error"
+import { isOfflineError } from "../error/NetworkErrorUtils"
+import { OutdatedCacheActions } from "./entityCache/OutdatedCacheActions"
 
 assertWorkerOrNode()
 
@@ -96,7 +96,7 @@ export class CryptoFacade implements SessionKeyResolver {
 		private readonly restClient: RestClient,
 		private readonly serviceExecutor: IServiceExecutor,
 		private readonly instancePipeline: InstancePipeline,
-		private readonly cache: DefaultEntityRestCache | null,
+		private readonly cache: OutdatedCacheActions | null,
 		private readonly keyLoaderFacade: KeyLoaderFacade,
 		private readonly asymmetricCryptoFacade: AsymmetricCryptoFacade,
 		private readonly publicEncryptionKeyProvider: PublicEncryptionKeyProvider,

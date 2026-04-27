@@ -1,10 +1,10 @@
 import o from "@tutao/otest"
 import { object } from "testdouble"
 import { KeyVersion } from "@tutao/utils"
-import { MaybeSignedPublicKey, PublicKeyIdentifier } from "../../../../../src/common/api/worker/facades/PublicEncryptionKeyProvider.js"
+import { MaybeSignedPublicKey, PublicKeyIdentifier } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
 import { PublicKeyIdentifierType } from "../../../../../src/app-env"
 import { createTestEntity } from "../../../TestUtils"
-import { PublicEncryptionKeyCache } from "../../../../../src/common/api/worker/facades/PublicEncryptionKeyCache"
+import { PublicEncryptionKeyCache } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyCache"
 import { sysTypeRefs } from "@tutao/typerefs"
 import { SYSTEM_GROUP_MAIL_ADDRESS } from "../../../../../src/app-env"
 

@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
 import { loadUserExportData } from "../../../src/common/settings/UserDataExporter.js"
-import { EntityClient } from "../../../src/common/api/common/EntityClient.js"
+import { EntityClient } from "../../../src/network/EntityClient.js"
 import { LoginController } from "../../../src/common/api/main/LoginController.js"
 import { matchers, object, when } from "testdouble"
 import { formatDateTimeUTC } from "../../../src/calendar-app/calendar/export/CalendarExporter.js"

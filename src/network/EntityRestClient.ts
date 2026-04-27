@@ -1,6 +1,6 @@
 import { type RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod, MediaType, SuspensionBehavior } from "@tutao/rest-client/types"
-import { CryptoFacade } from "../crypto/CryptoFacade"
+import { CryptoFacade } from "./crypto/CryptoFacade"
 import {
 	_verifyType,
 	AttributeModel,
@@ -30,15 +30,15 @@ import {
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { assertNotNull, downcast, KeyVersion, lazy, Mapper, Nullable, ofClass, promiseMap, splitInChunks } from "@tutao/utils"
 import { assertWorkerOrNode } from "@tutao/app-env"
-import { SetupMultipleError } from "../../common/error/SetupMultipleError"
-import { AuthDataProvider } from "../facades/UserFacade"
-import { LoginIncompleteError } from "../../common/error/LoginIncompleteError.js"
-import { BlobAccessTokenFacade } from "../facades/BlobAccessTokenFacade.js"
+import { SetupMultipleError } from "./error/SetupMultipleError"
+import { AuthDataProvider } from "./UserFacade"
+import { LoginIncompleteError } from "./error/LoginIncompleteError.js"
+import { BlobAccessTokenFacade } from "./BlobAccessTokenFacade.js"
 import { AesKey, VersionedEncryptedKey, VersionedKey } from "@tutao/crypto"
-import { isOfflineError } from "../../common/utils/ErrorUtils.js"
+import { isOfflineError } from "./error/NetworkErrorUtils.js"
 import { EntityAdapter, InstancePipeline } from "@tutao/instance-pipeline"
 import { expandId } from "./RestClientIdUtils"
-import { Category, syncMetrics } from "../utils/SyncMetrics"
+import { Category, syncMetrics } from "./utils/SyncMetrics"
 
 assertWorkerOrNode()
 

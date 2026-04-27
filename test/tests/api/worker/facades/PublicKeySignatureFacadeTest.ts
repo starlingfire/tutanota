@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
 import { matchers, object, verify, when } from "testdouble"
-import { DeserializedPublicKeyForSigning, PublicKeySignatureFacade } from "../../../../../src/common/api/worker/facades/PublicKeySignatureFacade"
+import { DeserializedPublicKeyForSigning, PublicKeySignatureFacade } from "../../../../../src/network/crypto/facades/PublicKeySignatureFacade"
 import {
 	CryptoWrapper,
 	Ed25519PrivateKey,
@@ -17,10 +17,10 @@ import {
 	RsaX25519PublicKey,
 } from "@tutao/crypto"
 import { PublicKeySignatureType } from "../../../../../src/app-env"
-import { Ed25519Facade, EncodedEd25519Signature } from "../../../../../src/common/api/worker/facades/Ed25519Facade"
+import { Ed25519Facade, EncodedEd25519Signature } from "../../../../../src/network/crypto/facades/Ed25519Facade"
 import { KeyVersion, Versioned } from "@tutao/utils"
-import { PQFacade } from "../../../../../src/common/api/worker/facades/PQFacade"
-import { WASMKyberFacade } from "../../../../../src/common/api/worker/facades/KyberFacade"
+import { PQFacade } from "../../../../../src/network/crypto/facades/PQFacade"
+import { WASMKyberFacade } from "../../../../../src/network/crypto/facades/KyberFacade"
 import { RSA_TEST_KEYPAIR } from "./RsaPqPerformanceTest"
 import { loadLibOQSWASM } from "../../../crypto/WebAssemblyTestUtils"
 

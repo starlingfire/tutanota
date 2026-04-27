@@ -16,12 +16,12 @@ import {
 } from "@tutao/typerefs"
 import { RestClient } from "@tutao/rest-client"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
-import { ExtraServiceParams, IServiceExecutor } from "../../common/ServiceRequest.js"
+import { ExtraServiceParams, IServiceExecutor } from "./ServiceRequest.js"
 import { lazy } from "@tutao/utils"
-import { CryptoFacade } from "../crypto/CryptoFacade.js"
+import { CryptoFacade } from "./crypto/CryptoFacade.js"
 import { assertWorkerOrNode, ProgrammingError } from "@tutao/app-env"
-import { AuthDataProvider } from "../facades/UserFacade.js"
-import { LoginIncompleteError } from "../../common/error/LoginIncompleteError.js"
+import { AuthDataProvider } from "./UserFacade.js"
+import { LoginIncompleteError } from "./error/LoginIncompleteError.js"
 import { EntityAdapter, InstancePipeline } from "@tutao/instance-pipeline"
 
 assertWorkerOrNode()

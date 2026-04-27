@@ -5,7 +5,7 @@ import { SchedulerImpl, SET_TIMEOUT_LIMIT } from "../../../src/common/api/common
 import type { Thunk } from "@tutao/utils"
 import { assertNotNull, downcast } from "@tutao/utils"
 import { DateTime, Duration } from "luxon"
-import { DateProvider } from "../../../src/common/api/common/DateProvider.js"
+import { DateProvider } from "../../../src/network/utils/DateProvider.js"
 
 o.spec("Scheduler", function () {
 	let dateProvider: DateProvider

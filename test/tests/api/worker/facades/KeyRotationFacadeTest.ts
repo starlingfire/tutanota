@@ -4,8 +4,8 @@ import {
 	KeyRotationRolloutAction,
 	MultiAdminGroupKeyAdminActionPath,
 	PendingKeyRotation,
-} from "../../../../../src/common/api/worker/facades/KeyRotationFacade.js"
-import { EntityClient } from "../../../../../src/common/api/common/EntityClient.js"
+} from "../../../../../src/network/crypto/facades/KeyRotationFacade.js"
+import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { instance, matchers, object, verify, when } from "testdouble"
 import { createTestEntity } from "../../../TestUtils.js"
 import {
@@ -30,10 +30,10 @@ import {
 	VersionedEncryptedKey,
 	VersionedKey,
 } from "@tutao/crypto"
-import { KeyLoaderFacade } from "../../../../../src/common/api/worker/facades/KeyLoaderFacade.js"
-import type { PQFacade } from "../../../../../src/common/api/worker/facades/PQFacade.js"
-import { IServiceExecutor } from "../../../../../src/common/api/common/ServiceRequest.js"
-import { ServiceExecutor } from "../../../../../src/common/api/worker/rest/ServiceExecutor.js"
+import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade.js"
+import type { PQFacade } from "../../../../../src/network/crypto/facades/PQFacade.js"
+import { IServiceExecutor } from "../../../../../src/network/ServiceRequest.js"
+import { ServiceExecutor } from "@tutao/network"
 import {
 	AccountType,
 	CryptoProtocolVersion,
@@ -47,22 +47,22 @@ import {
 	TutanotaError,
 } from "../../../../../src/app-env"
 import { sysServices, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import { CryptoFacade } from "../../../../../src/common/api/worker/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../../../src/network/crypto/CryptoFacade.js"
 import { assertNotNull, concat, findAllAndRemove, lazyAsync, lazyMemoized, Versioned } from "@tutao/utils"
 import { RecoverCodeFacade } from "../../../../../src/common/api/worker/facades/lazy/RecoverCodeFacade.js"
-import { UserFacade } from "../../../../../src/common/api/worker/facades/UserFacade.js"
+import { UserFacade } from "../../../../../src/network/UserFacade.js"
 import { ShareFacade } from "../../../../../src/common/api/worker/facades/lazy/ShareFacade.js"
 import { GroupManagementFacade } from "../../../../../src/common/api/worker/facades/lazy/GroupManagementFacade.js"
 import { RecipientsNotFoundError } from "../../../../../src/common/api/common/error/RecipientsNotFoundError.js"
 import * as restError from "@tutao/rest-client/error"
-import { AsymmetricCryptoFacade, PubEncSymKey } from "../../../../../src/common/api/worker/crypto/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade, PubEncSymKey } from "../../../../../src/network/crypto/AsymmetricCryptoFacade.js"
 import { CryptoError } from "@tutao/crypto/error"
 import { AdminSymKeyAuthenticationParams, brandKeyMac, KeyAuthenticationFacade, PubDistKeyAuthenticationParams } from "@tutao/crypto"
-import { PublicEncryptionKeyProvider } from "../../../../../src/common/api/worker/facades/PublicEncryptionKeyProvider.js"
-import { PublicKeySignatureFacade } from "../../../../../src/common/api/worker/facades/PublicKeySignatureFacade"
-import { AdminKeyLoaderFacade } from "../../../../../src/common/api/worker/facades/AdminKeyLoaderFacade"
-import { VerifiedPublicEncryptionKey } from "../../../../../src/common/api/worker/facades/lazy/KeyVerificationFacade"
-import { KeyVerificationMismatchError } from "../../../../../src/common/api/common/error/KeyVerificationMismatchError"
+import { PublicEncryptionKeyProvider } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
+import { PublicKeySignatureFacade } from "../../../../../src/network/crypto/facades/PublicKeySignatureFacade"
+import { AdminKeyLoaderFacade } from "../../../../../src/network/crypto/facades/AdminKeyLoaderFacade"
+import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/KeyVerificationFacade"
+import { KeyVerificationMismatchError } from "../../../../../src/network/crypto/error/KeyVerificationMismatchError"
 import { SessionType } from "../../../../../src/app-env/SessionType"
 
 const { anything } = matchers

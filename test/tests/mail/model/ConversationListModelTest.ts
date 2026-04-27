@@ -16,7 +16,7 @@ import {
 } from "@tutao/typerefs"
 import { matchers, object, verify, when } from "testdouble"
 import { ConversationPrefProvider } from "../../../../src/mail-app/mail/view/ConversationViewModel"
-import { EntityClient } from "../../../../src/common/api/common/EntityClient"
+import { EntityClient } from "../../../../src/network/EntityClient"
 import { MailModel } from "../../../../src/mail-app/mail/model/MailModel"
 import { ExposedCacheStorage } from "../../../../src/common/api/worker/rest/DefaultEntityRestCache"
 import { PageSize } from "../../../../src/common/gui/base/ListUtils"

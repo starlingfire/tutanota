@@ -25,7 +25,7 @@ import { EventQueue } from "../../../common/api/worker/EventQueue.js"
 import { CancelledError } from "../../../common/api/common/error/CancelledError.js"
 import { MembershipRemovedError } from "../../../common/api/common/error/MembershipRemovedError.js"
 import { InvalidDatabaseStateError } from "../../../common/api/common/error/InvalidDatabaseStateError.js"
-import { EntityClient } from "../../../common/api/common/EntityClient.js"
+import { EntityClient } from "../../../network/EntityClient.js"
 import { deleteObjectStores } from "../../../common/api/worker/utils/DbUtils.js"
 import {
 	_encryptKeyWithVersionedKey,
@@ -50,11 +50,11 @@ import {
 	SearchIndexWordsIndex,
 	SearchTermSuggestionsOS,
 } from "../../../common/api/worker/search/IndexTables.js"
-import { KeyLoaderFacade } from "../../../common/api/worker/facades/KeyLoaderFacade.js"
+import { KeyLoaderFacade } from "../../../network/crypto/facades/KeyLoaderFacade.js"
 import { getIndexerMetaData, updateEncryptionMetadata } from "../../../common/api/worker/facades/lazy/ConfigurationDatabase.js"
 import { Indexer, IndexerInitParams } from "./Indexer"
 import { EncryptedDbWrapper } from "../../../common/api/worker/search/EncryptedDbWrapper"
-import { DateProvider } from "../../../common/api/common/DateProvider"
+import { DateProvider } from "../../../network/utils/DateProvider"
 import { IndexingNotSupportedError } from "../../../common/api/common/error/IndexingNotSupportedError"
 import { OutOfSyncError } from "../../../common/api/common/error/OutOfSyncError"
 

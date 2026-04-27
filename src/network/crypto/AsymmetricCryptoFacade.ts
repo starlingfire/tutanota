@@ -26,16 +26,16 @@ import {
 	X25519PublicKey,
 } from "@tutao/crypto"
 import type { RsaImplementation } from "@tutao/native-bridge/worker"
-import { PQFacade } from "../facades/PQFacade.js"
+import { PQFacade } from "./facades/PQFacade.js"
 import { CryptoError } from "@tutao/crypto/error"
 import { arrayEquals, assertNotNull, KeyVersion, lazy, Versioned } from "@tutao/utils"
-import { KeyLoaderFacade } from "../facades/KeyLoaderFacade.js"
+import { KeyLoaderFacade } from "./facades/KeyLoaderFacade.js"
 import { asCryptoProtoocolVersion, sysServices, sysTypeRefs, TypeId } from "@tutao/typerefs"
-import { IServiceExecutor } from "../../common/ServiceRequest.js"
-import { PublicEncryptionKeyProvider, PublicKeyIdentifier } from "../facades/PublicEncryptionKeyProvider.js"
+import { IServiceExecutor } from "../ServiceRequest.js"
+import { PublicEncryptionKeyProvider, PublicKeyIdentifier } from "./facades/PublicEncryptionKeyProvider.js"
 import { Category, syncMetrics } from "../utils/SyncMetrics"
-import { KeyVerificationMismatchError } from "../../common/error/KeyVerificationMismatchError"
-import { AdminKeyLoaderFacade } from "../facades/AdminKeyLoaderFacade"
+import { KeyVerificationMismatchError } from "./error/KeyVerificationMismatchError"
+import { AdminKeyLoaderFacade } from "./facades/AdminKeyLoaderFacade"
 
 assertWorkerOrNode()
 

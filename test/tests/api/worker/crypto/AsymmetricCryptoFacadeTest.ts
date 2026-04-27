@@ -1,7 +1,7 @@
 import o, { assertThrows } from "@tutao/otest"
-import { AsymmetricCryptoFacade } from "../../../../../src/common/api/worker/crypto/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade } from "../../../../../src/network/crypto/AsymmetricCryptoFacade.js"
 import { RsaImplementation } from "../../../../../src/native-bridge/worker/RsaImplementation.js"
-import { PQFacade } from "../../../../../src/common/api/worker/facades/PQFacade.js"
+import { PQFacade } from "../../../../../src/network/crypto/facades/PQFacade.js"
 import { matchers, object, verify, when } from "testdouble"
 import {
 	CryptoProtocolVersion,
@@ -28,15 +28,15 @@ import {
 	uint8ArrayToBitArray,
 	X25519KeyPair,
 } from "@tutao/crypto"
-import { KeyLoaderFacade } from "../../../../../src/common/api/worker/facades/KeyLoaderFacade.js"
-import { IServiceExecutor } from "../../../../../src/common/api/common/ServiceRequest.js"
+import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade.js"
+import { IServiceExecutor } from "../../../../../src/network/ServiceRequest.js"
 import { KeyVersion, Versioned } from "@tutao/utils"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { ProgrammingError } from "@tutao/app-env"
 import { createTestEntity } from "../../../TestUtils.js"
-import { VerifiedPublicEncryptionKey } from "../../../../../src/common/api/worker/facades/lazy/KeyVerificationFacade"
-import { PublicEncryptionKeyProvider, PublicKeyIdentifier } from "../../../../../src/common/api/worker/facades/PublicEncryptionKeyProvider.js"
-import { AdminKeyLoaderFacade } from "../../../../../src/common/api/worker/facades/AdminKeyLoaderFacade"
+import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/KeyVerificationFacade"
+import { PublicEncryptionKeyProvider, PublicKeyIdentifier } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
+import { AdminKeyLoaderFacade } from "../../../../../src/network/crypto/facades/AdminKeyLoaderFacade"
 
 o.spec("AsymmetricCryptoFacadeTest", function () {
 	let rsa: RsaImplementation

@@ -26,7 +26,7 @@ import { CredentialsProvider } from "../../misc/credentials/CredentialsProvider.
 import { SessionType } from "../../../app-env/SessionType.js"
 import * as restError from "@tutao/rest-client/error"
 import { GiftCardFacade } from "../../api/worker/facades/lazy/GiftCardFacade.js"
-import { EntityClient } from "../../api/common/EntityClient.js"
+import { EntityClient } from "../../../network/EntityClient.js"
 import { countryList } from "@tutao/app-env"
 import { renderCountryDropdown } from "../../gui/base/GuiUtils.js"
 import { UpgradePriceType } from "../FeatureListProvider"

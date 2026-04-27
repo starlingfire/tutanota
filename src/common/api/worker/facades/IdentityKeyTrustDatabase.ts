@@ -1,6 +1,6 @@
 import { IdentityKeySourceOfTrust, isBrowser } from "@tutao/app-env"
 import { TaggedSqlValue } from "@tutao/typerefs"
-import { SigningKeyPairType, SigningPublicKey } from "./Ed25519Facade"
+import { SigningKeyPairType, SigningPublicKey } from "../../../../network/crypto/facades/Ed25519Facade"
 import { ProgrammingError } from "@tutao/app-env"
 import { bytesToEd25519PublicKey, cryptoUtils, ed25519PublicKeyToBytes } from "@tutao/crypto"
 import { lazy, Versioned } from "@tutao/utils"

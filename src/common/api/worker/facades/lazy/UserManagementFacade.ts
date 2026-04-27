@@ -16,13 +16,13 @@ import {
 	random,
 	VersionedKey,
 } from "@tutao/crypto"
-import { IServiceExecutor } from "../../../common/ServiceRequest.js"
-import { UserFacade } from "../UserFacade.js"
+import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
+import { UserFacade } from "../../../../../network/UserFacade.js"
 import { ExposedOperationProgressTracker, OperationId } from "../../../main/OperationProgressTracker.js"
-import { PQFacade } from "../PQFacade.js"
-import { KeyLoaderFacade } from "../KeyLoaderFacade.js"
+import { PQFacade } from "../../../../../network/crypto/facades/PQFacade.js"
+import { KeyLoaderFacade } from "../../../../../network/crypto/facades/KeyLoaderFacade.js"
 import { RecoverCodeFacade, RecoverData } from "./RecoverCodeFacade.js"
-import { AdminKeyLoaderFacade } from "../AdminKeyLoaderFacade"
+import { AdminKeyLoaderFacade } from "../../../../../network/crypto/facades/AdminKeyLoaderFacade"
 import { IdentityKeyCreator } from "./IdentityKeyCreator"
 
 assertWorkerOrNode()

@@ -10,11 +10,11 @@ import { deduplicateFilenames, sanitizeFilename } from "../api/common/utils/File
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade.js"
 import * as restError from "@tutao/rest-client/error"
 import { CryptoError } from "@tutao/crypto/error"
-import { isOfflineError } from "../api/common/utils/ErrorUtils.js"
 import { locator } from "../api/main/CommonLocator.js"
 import { PermissionError } from "../api/common/error/PermissionError.js"
 import { FileNotFoundError } from "../api/common/error/FileNotFoundError.js"
 import { TransferId } from "../api/common/drive/DriveTypes"
+import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 
 assertMainOrNode()
 export const CALENDAR_MIME_TYPE = "text/calendar"

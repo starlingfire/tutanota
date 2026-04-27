@@ -1,4 +1,4 @@
-import { EntityClient } from "../../../api/common/EntityClient.js"
+import { EntityClient } from "../../../../network/EntityClient.js"
 import { validateWebauthnDisplayName, WebauthnClient } from "../../../misc/2fa/webauthn/WebauthnClient.js"
 import type { TotpSecret } from "@tutao/crypto"
 import { assertNotNull, LazyLoaded, neverNull, singleAsync } from "@tutao/utils"

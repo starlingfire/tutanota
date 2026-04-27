@@ -1,4 +1,4 @@
-import { IServiceExecutor } from "../../common/ServiceRequest.js"
+import { IServiceExecutor } from "../../ServiceRequest.js"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import {
 	bytesToKyberPublicKey,
@@ -16,7 +16,7 @@ import { KeyVersion, lazyAsync, uint8ArrayToHex, Versioned } from "@tutao/utils"
 import { PublicKeyIdentifierType } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { CryptoError } from "@tutao/crypto/error"
-import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "./lazy/KeyVerificationFacade"
+import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "./KeyVerificationFacade"
 import { PublicEncryptionKeyCache } from "./PublicEncryptionKeyCache"
 
 export type PublicKeyIdentifier = {

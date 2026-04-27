@@ -1,7 +1,7 @@
 import { LoginController } from "../api/main/LoginController.js"
 import { createDataFile, sysTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, mapNullable, pad, promiseMap, renderCsv, splitInChunks, stringToUtf8Uint8Array } from "@tutao/utils"
-import { EntityClient } from "../api/common/EntityClient.js"
+import { EntityClient } from "../../network/EntityClient.js"
 import { FileController } from "../file/FileController.js"
 import { CounterFacade } from "../api/worker/facades/lazy/CounterFacade.js"
 import { CounterType } from "@tutao/app-env"

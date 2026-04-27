@@ -25,7 +25,7 @@ import {
 	TypeRef,
 } from "@tutao/typerefs"
 import { assertNotNull, downcast, getDayShifted, getFirstOrThrow, lastThrow, mapNullable, promiseMap, typedKeys } from "@tutao/utils"
-import { DateProvider } from "../../../../../src/common/api/common/DateProvider.js"
+import { DateProvider } from "../../../../../src/network/utils/DateProvider.js"
 import { OfflineStorageMigrator } from "../../../../../src/common/api/worker/offline/OfflineStorageMigrator.js"
 import { InterWindowEventFacadeSendDispatcher } from "@tutao/native-bridge"
 import { SqlType, untagSqlObject } from "../../../../../src/typerefs/SqlValue.js"
@@ -37,7 +37,7 @@ import { MailOfflineCleaner } from "../../../../../src/mail-app/workerUtils/offl
 import { CustomCacheHandler, CustomCacheHandlerMap } from "../../../../../src/common/api/worker/rest/cacheHandler/CustomCacheHandler"
 import { ModelMapper } from "@tutao/instance-pipeline"
 import { SqlCipherFacade } from "@tutao/native-bridge"
-import { expandId } from "../../../../../src/common/api/worker/rest/RestClientIdUtils"
+import { expandId } from "@tutao/network"
 import { ApplicationTypesFacade } from "../../../../../src/common/api/worker/facades/ApplicationTypesFacade"
 import { OfflineStorageLastProcessedEventBatchStorageFacade } from "../../../../../src/common/api/worker/LastProcessedEventBatchStorageFacade"
 

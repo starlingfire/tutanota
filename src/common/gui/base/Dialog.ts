@@ -23,10 +23,10 @@ import { $Promisable, assertNotNull, getAsLazy, identity, lazy, mapLazily, Maybe
 import type { DialogInjectionRightAttrs } from "./DialogInjectionRight"
 import { DialogInjectionRight } from "./DialogInjectionRight"
 import { assertMainOrNode } from "@tutao/app-env"
-import { isOfflineError } from "../../api/common/utils/ErrorUtils.js"
 import Stream from "mithril/stream"
 import { client } from "../../misc/ClientDetector"
 import { LoginTextField } from "./LoginTextField"
+import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 
 assertMainOrNode()
 export const INPUT = "input.text, input.tutaui-text-field, textarea, div[contenteditable='true']"

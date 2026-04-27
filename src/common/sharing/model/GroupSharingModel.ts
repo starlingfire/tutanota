@@ -1,7 +1,7 @@
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { EventController } from "../../api/main/EventController"
-import { EntityClient } from "../../api/common/EntityClient"
+import { EntityClient } from "../../../network/EntityClient"
 import { entityUpdateUtils, getElementId, getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { OperationType, ShareCapability } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"

@@ -6,7 +6,7 @@ import {
 	NameValidationStatus,
 	SecondFactorEditModel,
 } from "../../../../../src/common/settings/login/secondfactor/SecondFactorEditModel.js"
-import { EntityClient } from "../../../../../src/common/api/common/EntityClient.js"
+import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { WebauthnClient } from "../../../../../src/common/misc/2fa/webauthn/WebauthnClient.js"
 import { TotpSecret, TotpVerifier } from "@tutao/crypto"
 import { noOp } from "@tutao/utils"

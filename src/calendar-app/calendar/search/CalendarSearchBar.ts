@@ -19,7 +19,7 @@ import { LayerType } from "../../../RootView"
 import { BaseSearchBar, BaseSearchBarAttrs } from "../../../common/gui/base/BaseSearchBar.js"
 import { generateCalendarInstancesInRange, isBirthdayCalendar, retrieveBirthdayEventsForUser } from "../../../common/calendar/date/CalendarUtils.js"
 
-import { loadMultipleFromLists } from "../../../common/api/common/EntityClient.js"
+import { loadMultipleFromLists } from "../../../network/EntityClient.js"
 import { SearchRouter } from "../../../common/search/view/SearchRouter.js"
 import { calendarLocator } from "../../calendarLocator.js"
 import { CalendarSearchBarOverlay } from "./CalendarSearchBarOverlay.js"

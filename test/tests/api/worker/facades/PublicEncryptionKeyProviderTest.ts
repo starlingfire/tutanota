@@ -5,20 +5,20 @@ import {
 	MaybeSignedPublicKey,
 	PublicEncryptionKeyProvider,
 	PublicKeyIdentifier,
-} from "../../../../../src/common/api/worker/facades/PublicEncryptionKeyProvider.js"
-import { ServiceExecutor } from "../../../../../src/common/api/worker/rest/ServiceExecutor.js"
+} from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
+import { ServiceExecutor } from "@tutao/network"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import testData from "../crypto/CompatibilityTestData.json"
 import { bytesToKyberPublicKey, EncryptedPqKeyPairs, hexToRsaPublicKey, KeyPairType, PQPublicKeys, RsaPublicKey } from "@tutao/crypto"
 import { CryptoError } from "@tutao/crypto/error"
 import * as restError from "@tutao/rest-client/error"
-import { EntityClient } from "../../../../../src/common/api/common/EntityClient"
+import { EntityClient } from "../../../../../src/network/EntityClient"
 import { KeyAuthenticationFacade } from "@tutao/crypto"
-import { KeyLoaderFacade } from "../../../../../src/common/api/worker/facades/KeyLoaderFacade"
+import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade"
 import { PublicKeyIdentifierType } from "@tutao/app-env"
-import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../../../../../src/common/api/worker/facades/lazy/KeyVerificationFacade"
+import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/KeyVerificationFacade"
 import { createTestEntity } from "../../../TestUtils"
-import { PublicEncryptionKeyCache } from "../../../../../src/common/api/worker/facades/PublicEncryptionKeyCache"
+import { PublicEncryptionKeyCache } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyCache"
 
 const PUBLIC_KEY_IDENTIFIER_MAIL_ADDRESS = "alice@tuta.com"
 

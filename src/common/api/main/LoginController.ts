@@ -11,7 +11,7 @@ import type { Credentials } from "../../misc/credentials/Credentials"
 import { ExternalUserKeyDeriver } from "../../misc/LoginUtils.js"
 import { LoggedInEvent, UnencryptedCredentials } from "@tutao/native-bridge/common"
 import { PageContextLoginListener } from "./PageContextLoginListener.js"
-import { CacheMode } from "../worker/rest/EntityRestClient.js"
+import { CacheMode } from "@tutao/network"
 import { CustomerFacade } from "../worker/facades/lazy/CustomerFacade"
 
 assertMainOrNodeBoot()

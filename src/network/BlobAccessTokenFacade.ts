@@ -1,13 +1,19 @@
 import { ArchiveDataType, assertWorkerOrNode, BlobAccessTokenKind, ProgrammingError } from "@tutao/app-env"
-import { IServiceExecutor } from "../../common/ServiceRequest"
-import { DateProvider } from "../../common/DateProvider.js"
+import { IServiceExecutor } from "./ServiceRequest"
+import { DateProvider } from "./utils/DateProvider.js"
 import { AuthDataProvider } from "./UserFacade.js"
 import { deduplicate, first, isEmpty, lazyMemoized } from "@tutao/utils"
-import { storageServices, storageTypeRefs, TypeModelResolver, TypeRef } from "@tutao/typerefs"
-import { BlobLoadOptions } from "./lazy/BlobFacade.js"
-import { BlobReferencingInstance } from "@tutao/typerefs"
+import { BlobReferencingInstance, storageServices, storageTypeRefs, TypeModelResolver, TypeRef } from "@tutao/typerefs"
+import { SuspensionBehavior } from "@tutao/rest-client/types"
 
 assertWorkerOrNode()
+
+export interface BlobLoadOptions {
+	extraHeaders?: Dict
+	suspensionBehavior?: SuspensionBehavior
+	/** override origin for the request */
+	baseUrl?: string
+}
 
 /**
  * The BlobAccessTokenFacade requests blobAccessTokens from the BlobAccessTokenService to get or post to the BlobService (binary blobs)

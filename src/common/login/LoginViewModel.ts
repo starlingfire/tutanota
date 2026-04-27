@@ -21,9 +21,9 @@ import { CredentialsInfo } from "@tutao/native-bridge/common"
 import { credentialsToUnencrypted } from "../misc/credentials/Credentials.js"
 import { UnencryptedCredentials } from "@tutao/native-bridge/common"
 import { AppLock } from "./AppLock.js"
-import { isOfflineError } from "../api/common/utils/ErrorUtils.js"
 import { AppLockAuthenticationError } from "../api/common/error/AppLockAuthenticationError"
 import { getWhitelabelRegistrationDomains } from "../misc/WhitelabelCustomizations"
+import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 
 assertMainOrNode()
 

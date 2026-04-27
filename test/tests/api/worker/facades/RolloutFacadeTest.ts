@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
-import { IServiceExecutor } from "../../../../../src/common/api/common/ServiceRequest"
-import { RolloutAction, RolloutFacade } from "../../../../../src/common/api/worker/facades/RolloutFacade"
+import { IServiceExecutor } from "../../../../../src/network/ServiceRequest"
+import { RolloutAction, RolloutFacade } from "../../../../../src/network/crypto/facades/RolloutFacade"
 import { func, matchers, object, verify, when } from "testdouble"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { createTestEntity } from "../../../TestUtils"

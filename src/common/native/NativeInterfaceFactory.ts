@@ -34,11 +34,11 @@ import {
 	ThemeFacadeSendDispatcher,
 	WebGlobalDispatcher,
 } from "@tutao/native-bridge/common"
-import { CryptoFacade } from "../api/worker/crypto/CryptoFacade.js"
-import { EntityClient } from "../api/common/EntityClient.js"
-import { deviceConfig } from "../misc/DeviceConfig.js"
-import { CalendarFacade } from "../api/worker/facades/lazy/CalendarFacade.js"
-import { LoginController } from "../api/main/LoginController.js"
+import { CryptoFacade } from "../../../network/crypto/CryptoFacade.js"
+import { EntityClient } from "../../../network/EntityClient.js"
+import { deviceConfig } from "../../misc/DeviceConfig.js"
+import { CalendarFacade } from "../../api/worker/facades/lazy/CalendarFacade.js"
+import { LoginController } from "../../api/main/LoginController.js"
 import { WebMobileFacade } from "./WebMobileFacade.js"
 
 import { AppType } from "../misc/ClientConstants.js"

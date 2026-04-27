@@ -23,7 +23,7 @@ import { BaseSearchBar, BaseSearchBarAttrs } from "../../common/gui/base/BaseSea
 import { SearchRouter } from "../../common/search/view/SearchRouter.js"
 import { PageSize } from "../../common/gui/base/ListUtils.js"
 import { generateCalendarInstancesInRange, isBirthdayCalendar, retrieveBirthdayEventsForUser } from "../../common/calendar/date/CalendarUtils.js"
-import { loadMultipleFromLists } from "../../common/api/common/EntityClient.js"
+import { loadMultipleFromLists } from "../../network/EntityClient.js"
 import { mailLocator } from "../mailLocator.js"
 import { compareMails } from "../mail/model/MailUtils"
 

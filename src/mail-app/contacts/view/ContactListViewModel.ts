@@ -1,6 +1,6 @@
 import { ListElementListModel } from "../../../common/misc/ListElementListModel.js"
 import { entityUpdateUtils, getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import { EntityClient } from "../../../common/api/common/EntityClient.js"
+import { EntityClient } from "../../../network/EntityClient.js"
 import { GroupManagementFacade } from "../../../common/api/worker/facades/lazy/GroupManagementFacade.js"
 import { LoginController } from "../../../common/api/main/LoginController.js"
 import { arrayEquals, debounce, lazy, lazyMemoized, memoized } from "@tutao/utils"

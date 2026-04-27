@@ -13,9 +13,9 @@ import {
 	keyToUint8Array,
 	VersionedKey,
 } from "@tutao/crypto"
-import { EntityClient } from "../../../common/EntityClient.js"
-import { UserFacade } from "../UserFacade.js"
-import { KeyLoaderFacade } from "../KeyLoaderFacade.js"
+import { EntityClient } from "../../../../../network/EntityClient.js"
+import { UserFacade } from "../../../../../network/UserFacade.js"
+import { KeyLoaderFacade } from "../../../../../network/crypto/facades/KeyLoaderFacade.js"
 import { asKdfType, sysTypeRefs } from "@tutao/typerefs"
 
 assertWorkerOrNode()

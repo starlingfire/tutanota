@@ -29,7 +29,7 @@ import { InstancePipeline, ModelMapper } from "@tutao/instance-pipeline"
 import { dummyResolver } from "./instance-pipeline/InstancePipelineTestUtils"
 import { EncryptedDbWrapper } from "../../src/common/api/worker/search/EncryptedDbWrapper"
 import { ClientPlatform } from "../../src/common/misc/ClientDetector"
-import { KeyLoaderFacade } from "../../src/common/api/worker/facades/KeyLoaderFacade"
+import { KeyLoaderFacade } from "../../src/network/crypto/facades/KeyLoaderFacade"
 
 export const browserDataStub: BrowserData = {
 	needsMicrotaskHack: false,

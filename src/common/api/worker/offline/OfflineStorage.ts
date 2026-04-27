@@ -45,7 +45,7 @@ import {
 	typedEntries,
 	typedValues,
 } from "@tutao/utils"
-import { DateProvider } from "../../common/DateProvider.js"
+import { DateProvider } from "../../../../network/utils/DateProvider.js"
 import { TokenOrNestedTokens } from "cborg/interface"
 import { OfflineStorageMigrator } from "./OfflineStorageMigrator.js"
 import { CustomCacheHandlerMap } from "../rest/cacheHandler/CustomCacheHandler.js"
@@ -53,8 +53,8 @@ import { InterWindowEventFacadeSendDispatcher, SqlCipherFacade } from "@tutao/na
 import { OutOfSyncError } from "../../common/error/OutOfSyncError.js"
 import { sql, SqlFragment } from "./Sql.js"
 import { ModelMapper } from "@tutao/instance-pipeline"
-import { collapseId, expandId } from "../rest/RestClientIdUtils"
-import { Category, syncMetrics } from "../utils/SyncMetrics"
+import { collapseId, expandId } from "@tutao/network"
+import { Category, syncMetrics } from "../../../../network/utils/SyncMetrics"
 import { isBrowser, isDesktop, Mode } from "@tutao/app-env"
 
 /**

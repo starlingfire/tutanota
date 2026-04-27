@@ -1,6 +1,6 @@
 import o, { spy } from "@tutao/otest"
 import { arrayEquals, assertNotNull, hexToUint8Array, KeyVersion, neverNull, noOp, utf8Uint8ArrayToString, Versioned } from "@tutao/utils"
-import { CryptoFacade } from "../../../../../src/common/api/worker/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../../../src/network/crypto/CryptoFacade.js"
 import {
 	BucketPermissionType,
 	CryptoProtocolVersion,
@@ -29,7 +29,7 @@ import {
 } from "@tutao/typerefs"
 import { RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod } from "@tutao/rest-client/types"
-import { EntityClient } from "../../../../../src/common/api/common/EntityClient.js"
+import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import {
 	Aes256Key,
 	aes256RandomKey,
@@ -54,23 +54,23 @@ import {
 	X25519KeyPair,
 	X25519PublicKey,
 } from "@tutao/crypto"
-import { IServiceExecutor } from "../../../../../src/common/api/common/ServiceRequest.js"
+import { IServiceExecutor } from "../../../../../src/network/ServiceRequest.js"
 import { matchers, object, verify, when } from "testdouble"
-import { UserFacade } from "../../../../../src/common/api/worker/facades/UserFacade.js"
+import { UserFacade } from "../../../../../src/network/UserFacade.js"
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
-import { WASMKyberFacade } from "../../../../../src/common/api/worker/facades/KyberFacade.js"
-import { PQFacade } from "../../../../../src/common/api/worker/facades/PQFacade.js"
-import { encodePQMessage, PQBucketKeyEncapsulation } from "../../../../../src/common/api/worker/facades/PQMessage.js"
+import { WASMKyberFacade } from "../../../../../src/network/crypto/facades/KyberFacade.js"
+import { PQFacade } from "../../../../../src/network/crypto/facades/PQFacade.js"
+import { encodePQMessage, PQBucketKeyEncapsulation } from "../../../../../src/network/crypto/facades/PQMessage.js"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver } from "../../../TestUtils.js"
 import { RSA_TEST_KEYPAIR } from "../facades/RsaPqPerformanceTest.js"
 import { DefaultEntityRestCache } from "../../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
-import { AsymmetricCryptoFacade } from "../../../../../src/common/api/worker/crypto/AsymmetricCryptoFacade.js"
-import { VerifiedPublicEncryptionKey } from "../../../../../src/common/api/worker/facades/lazy/KeyVerificationFacade"
-import { KeyLoaderFacade } from "../../../../../src/common/api/worker/facades/KeyLoaderFacade.js"
-import { PublicEncryptionKeyProvider } from "../../../../../src/common/api/worker/facades/PublicEncryptionKeyProvider.js"
-import { KeyRotationFacade } from "../../../../../src/common/api/worker/facades/KeyRotationFacade.js"
+import { AsymmetricCryptoFacade } from "../../../../../src/network/crypto/AsymmetricCryptoFacade.js"
+import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/KeyVerificationFacade"
+import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade.js"
+import { PublicEncryptionKeyProvider } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
+import { KeyRotationFacade } from "../../../../../src/network/crypto/facades/KeyRotationFacade.js"
 import { EntityAdapter } from "@tutao/instance-pipeline"
-import { KeyVerificationMismatchError } from "../../../../../src/common/api/common/error/KeyVerificationMismatchError"
+import { KeyVerificationMismatchError } from "../../../../../src/network/crypto/error/KeyVerificationMismatchError"
 import { InstanceSessionKeysCache } from "@tutao/crypto"
 import { loadLibOQSWASM } from "../../../crypto/WebAssemblyTestUtils"
 

@@ -4,12 +4,12 @@ import { elementIdPart, entityUpdateUtils, isSameId, listIdPart, sysServices, sy
 import * as restError from "@tutao/rest-client/error"
 import { locator } from "./CommonLocator"
 import { getWhitelabelCustomizations } from "../../misc/WhitelabelCustomizations"
-import { EntityClient } from "../common/EntityClient"
+import { EntityClient } from "../../../network/EntityClient"
 import { SessionType } from "../../../app-env/SessionType"
-import { IServiceExecutor } from "../common/ServiceRequest.js"
+import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import { isCustomizationEnabledForCustomer } from "../common/utils/CustomerUtils.js"
 import { isGlobalAdmin, isInternalUser } from "../common/utils/UserUtils.js"
-import { CacheMode } from "../worker/rest/EntityRestClient.js"
+import { CacheMode } from "@tutao/network"
 import { MediaType } from "@tutao/rest-client/types"
 
 assertMainOrNode()

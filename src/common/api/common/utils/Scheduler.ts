@@ -1,5 +1,5 @@
 import type { Thunk } from "@tutao/utils"
-import { DateProvider } from "../DateProvider.js"
+import { DateProvider } from "../../../../network/utils/DateProvider.js"
 import { SystemTimeout } from "../../../../../types"
 
 export type ScheduledTimeoutId = TimeoutID

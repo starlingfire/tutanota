@@ -60,7 +60,7 @@ import {
 import Stream from "mithril/stream"
 import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { LoginController } from "../../../common/api/main/LoginController.js"
-import { EntityClient, loadMultipleFromLists } from "../../../common/api/common/EntityClient.js"
+import { EntityClient, loadMultipleFromLists } from "../../../network/EntityClient.js"
 import { SearchRouter } from "../../../common/search/view/SearchRouter.js"
 import { MailOpenedListener } from "../../mail/view/MailViewModel.js"
 

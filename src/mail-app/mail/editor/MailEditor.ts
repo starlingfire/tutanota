@@ -89,7 +89,6 @@ import { ContentBlockingStatus } from "../view/MailViewerViewModel.js"
 import { canSeeTutaLinks } from "../../../common/gui/base/GuiUtils.js"
 import { BannerButtonAttrs, InfoBanner } from "../../../common/gui/base/InfoBanner.js"
 import { isCustomizationEnabledForCustomer } from "../../../common/api/common/utils/CustomerUtils.js"
-import { isOfflineError } from "../../../common/api/common/utils/ErrorUtils.js"
 import { PasswordField } from "../../../common/misc/passwords/PasswordField.js"
 import { InlineImages } from "../../../common/mailFunctionality/inlineImagesUtils.js"
 import {
@@ -116,6 +115,7 @@ import { showNotAvailableForFreeDialog } from "../../../common/misc/Subscription
 import { deviceConfig } from "../../../common/misc/DeviceConfig"
 import { showInfoSnackbar } from "../../../common/gui/base/SnackBar"
 import { loadMailDetails } from "../view/MailViewerUtils"
+import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 
 // Interval where we save drafts locally.
 //
