@@ -1,7 +1,7 @@
 import o, { assertThrows } from "@tutao/otest"
 import { SqlType, TaggedSqlValue } from "../../../../../src/typerefs/SqlValue"
 import { matchers, object, verify, when } from "testdouble"
-import { TrustedIdentity } from "../../../../../src/network/crypto/facades/issues/KeyVerificationFacade"
+import { TrustedIdentity } from "../../../../../src/network/crypto/facades/KeyVerificationFacade"
 import { SigningKeyPairType } from "../../../../../src/network/crypto/facades/Ed25519Facade"
 import { SqlCipherFacade } from "@tutao/native-bridge"
 import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../../../../src/network/offline/IdentityKeyTrustDatabase"

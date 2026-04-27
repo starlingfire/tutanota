@@ -21,12 +21,10 @@ import {
 import { delay, identity, lazyAsync, Nullable, ofClass, promiseMap, randomIntFromInterval } from "@tutao/utils"
 import { OutOfSyncError } from "../../../network/error/OutOfSyncError"
 import { CancelledError } from "../common/error/CancelledError"
-import { WsConnectionState } from "../main/WorkerClient"
-import { EntityRestCache } from "./rest/DefaultEntityRestCache.js"
 import { SleepDetector } from "./utils/SleepDetector.js"
 import { UserFacade } from "../../../network/UserFacade"
 import { EntityAdapter, InstancePipeline } from "@tutao/instance-pipeline"
-import { CryptoFacade } from "../../../network/crypto/CryptoFacade"
+import { CryptoFacade, WsConnectionState } from "@tutao/network"
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { ProgressMonitorId } from "../common/utils/ProgressMonitor"
 import { WebsocketConnectivityListener } from "../../misc/WebsocketConnectivityModel"
@@ -36,6 +34,9 @@ import { ExposedProgressTracker } from "../main/ProgressTracker"
 import { ProgressMonitorDelegate } from "./ProgressMonitorDelegate"
 import { filterIndexMemberships } from "../common/utils/IndexUtils"
 import { isExpectedErrorForSynchronization } from "../../../network/error/NetworkErrorUtils"
+import { ConnectMode } from "../../../network/Constants"
+import { EntityRestCache } from "../../../network/EntityRestCacheInterface"
+import { EventBusClientInterface } from "../../../network/EventBusClientInterface"
 
 assertWorkerOrNode()
 
@@ -73,11 +74,6 @@ const enum MessageType {
 	InitialSyncWorkEstimate = "initialSyncWorkEstimate",
 }
 
-export const enum ConnectMode {
-	Initial,
-	Reconnect,
-}
-
 export interface EventBusListener {
 	onCounterChanged(counter: sysTypeRefs.WebsocketCounterData): unknown
 
@@ -103,7 +99,7 @@ export interface EventBusListener {
 
 const PROGRESS_SYNC_DONE_TIMEOUT_DEBOUNCE_MS = 1000
 
-export class EventBusClient {
+export class EventBusClient implements EventBusClientInterface {
 	private state: EventBusState
 	private socket: WebSocket | null
 	private immediateReconnect: boolean = false // if true tries to reconnect immediately after the websocket is closed

@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { ApplicationTypesFacade } from "../../../../../src/common/api/worker/facades/ApplicationTypesFacade"
+import { ApplicationTypesFacade } from "../../../../../src/instance-pipeline/ApplicationTypesFacade"
 import { matchers, object, verify, when } from "testdouble"
 import {
 	ApplicationTypesGetOut,

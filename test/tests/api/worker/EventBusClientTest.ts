@@ -1,11 +1,10 @@
 import o from "@tutao/otest"
-import { ConnectMode, EventBusClient, EventBusListener } from "../../../../src/common/api/worker/EventBusClient.js"
+import { EventBusClient, EventBusListener } from "../../../../src/common/api/worker/EventBusClient.js"
 import { entityUpdateUtils, sysTypeRefs, timestampToGeneratedId, TypeModelResolver } from "@tutao/typerefs"
 import { DefaultEntityRestCache } from "../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
 import { OutOfSyncError } from "../../../../src/network/error/OutOfSyncError.js"
 import { matchers, object, verify, when } from "testdouble"
 import { SleepDetector } from "../../../../src/common/api/worker/utils/SleepDetector.js"
-import { WsConnectionState } from "../../../../src/common/api/main/WorkerClient.js"
 import { UserFacade } from "../../../../src/network/UserFacade"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, removeOriginals } from "../../TestUtils.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
@@ -16,6 +15,8 @@ import { ProgrammingError } from "@tutao/app-env"
 import { GroupType, OperationType } from "@tutao/app-env"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { Thunk } from "@tutao/utils"
+import { WsConnectionState } from "@tutao/network"
+import { ConnectMode } from "../../../../src/network/Constants"
 
 export const noPatchesAndInstance: Pick<entityUpdateUtils.EntityUpdateData, "instance" | "patches" | "blobInstance"> = {
 	instance: null,

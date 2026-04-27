@@ -28,14 +28,24 @@ import {
 	tutanotaTypeRefs,
 	TypeModelResolver,
 } from "@tutao/typerefs"
-import { assertWorkerOrNode, CloseEventBusOption, Const, DeactivationReason, DEFAULT_KDF_TYPE, KdfType, ProgrammingError, RolloutType } from "@tutao/app-env"
-import { ConnectMode, EventBusClient } from "../common/api/worker/EventBusClient"
+import {
+	assertWorkerOrNode,
+	CancelledError,
+	CloseEventBusOption,
+	Const,
+	CredentialType,
+	DeactivationReason,
+	DEFAULT_KDF_TYPE,
+	ExternalUserKeyDeriver,
+	KdfType,
+	ProgrammingError,
+	RolloutType,
+	SessionType,
+} from "@tutao/app-env"
 import { CacheMode, EntityRestClient, typeModelToRestPath } from "./index"
 import { RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
-import { CancelledError } from "../common/api/common/error/CancelledError"
 import { EntityClient } from "./EntityClient"
-import type { Credentials } from "../common/misc/credentials/Credentials"
 import {
 	_encryptString,
 	Aes128Key,
@@ -59,22 +69,20 @@ import {
 } from "@tutao/crypto"
 import { CryptoFacade } from "./crypto/CryptoFacade"
 import { IServiceExecutor } from "./ServiceRequest"
-import { SessionType } from "../app-env/SessionType"
-import { CacheStorageLateInitializer } from "../common/api/worker/rest/CacheStorageProxy"
 import { AuthDataProvider, UserFacade } from "./UserFacade"
-import { LoginFailReason } from "../common/api/main/PageContextLoginListener.js"
-import { EntropyFacade } from "../common/api/worker/facades/EntropyFacade.js"
+import { EntropyFacade } from "./crypto/facades/EntropyFacade.js"
 import { BlobAccessTokenFacade } from "./facades/BlobAccessTokenFacade.js"
-import { DatabaseKeyFactory } from "../common/misc/credentials/DatabaseKeyFactory.js"
-import { ExternalUserKeyDeriver } from "../common/misc/LoginUtils.js"
-import { Argon2idFacade } from "../common/api/worker/facades/Argon2idFacade.js"
-import { CredentialType } from "@tutao/app-env"
+import { DatabaseKeyFactory } from "../crypto/app-support/DatabaseKeyFactory.js"
+import { ApplicationTypesFacade } from "../instance-pipeline/ApplicationTypesFacade"
 import { KeyRotationFacade, KeyRotationRolloutAction } from "./crypto/facades/KeyRotationFacade.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
-import { CacheManagementFacade } from "../common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { RolloutFacade } from "./crypto/facades/RolloutFacade"
 import { LoginIncompleteError } from "./error/LoginIncompleteError"
-import { ApplicationTypesFacade } from "../common/api/worker/facades/ApplicationTypesFacade"
+import { ConnectMode, Credentials } from "./Constants"
+import { EventBusClientInterface } from "./EventBusClientInterface"
+import { CacheStorageLateInitializer } from "./offline/CacheStorageInitializer"
+import { Argon2idFacade } from "../crypto/app-support/WasmArgon2idFacade"
+import { CacheManagementInterface } from "./crypto/entityCache/CacheManagementInterface"
 
 assertWorkerOrNode()
 
@@ -139,6 +147,11 @@ export type PassphraseKeyData = {
 	passphrase: string
 }
 
+export const enum LoginFailReason {
+	SessionExpired,
+	Error,
+}
+
 export interface LoginListener {
 	/**
 	 * Partial login reached (offline or online login), user can be accessed but network requests might fail.
@@ -162,7 +175,7 @@ export interface LoginListener {
 }
 
 export class LoginFacade {
-	private eventBusClient!: EventBusClient
+	private eventBusClient!: EventBusClientInterface
 	/**
 	 * Used for cancelling second factor and to not mix different attempts
 	 */
@@ -200,13 +213,13 @@ export class LoginFacade {
 		private readonly argon2idFacade: Argon2idFacade,
 		private readonly noncachingEntityClient: EntityClient,
 		private readonly sendError: (error: Error) => Promise<void>,
-		private readonly cacheManagementFacade: lazyAsync<CacheManagementFacade>,
+		private readonly cacheManagementFacade: lazyAsync<CacheManagementInterface>,
 		private readonly typeModelResolver: TypeModelResolver,
 		private readonly rolloutFacade: RolloutFacade,
 		private readonly applicationTypesFacade: ApplicationTypesFacade,
 	) {}
 
-	init(eventBusClient: EventBusClient) {
+	init(eventBusClient: EventBusClientInterface) {
 		this.eventBusClient = eventBusClient
 	}
 

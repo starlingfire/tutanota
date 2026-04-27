@@ -12,7 +12,7 @@ import { QuotaExceededError } from "../api/common/error/QuotaExceededError"
 import { UserError } from "../api/main/UserError"
 import { showMoreStorageNeededOrderDialog } from "./SubscriptionDialogs"
 import { showSnackBar } from "../gui/base/SnackBar"
-import { Credentials, credentialsToUnencrypted } from "./credentials/Credentials"
+import { credentialsToUnencrypted } from "./credentials/Credentials"
 import { showErrorDialogNotLoggedIn, showErrorNotification } from "./ErrorReporter"
 import { CancelledError } from "../api/common/error/CancelledError"
 
@@ -22,6 +22,7 @@ import { showRequestPasswordDialog } from "./passwords/PasswordRequestDialog.js"
 import { ServerModelsUnavailableError } from "../api/common/error/ServerModelsUnavailableError"
 import { sysTypeRefs } from "@tutao/typerefs"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
+import { Credentials } from "../../network/Constants"
 
 assertMainOrNode()
 

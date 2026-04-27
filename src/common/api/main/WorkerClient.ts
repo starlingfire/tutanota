@@ -7,7 +7,7 @@ import { defer, downcast } from "@tutao/utils"
 import { handleUncaughtError } from "../../misc/ErrorHandler"
 import { DelayedImpls, exposeLocalDelayed, exposeRemote } from "../common/WorkerProxy"
 import type { RestClient } from "@tutao/rest-client"
-import { EntropyDataChunk } from "../worker/facades/EntropyFacade.js"
+import { EntropyDataChunk } from "../../../network/crypto/facades/EntropyFacade.js"
 import { objToError } from "../common/utils/ErrorUtils.js"
 import { CommonLocator } from "./CommonLocator.js"
 import { CommonWorkerInterface, MainInterface } from "../worker/workerInterfaces.js"
@@ -17,12 +17,6 @@ assertMainOrNode()
 
 type ProgressUpdater = (progress: number) => unknown
 type MainRequest = Request<MainRequestType>
-
-export const enum WsConnectionState {
-	connecting,
-	connected,
-	terminated,
-}
 
 export class WorkerClient {
 	private _deferredInitialized: DeferredObject<void> = defer()

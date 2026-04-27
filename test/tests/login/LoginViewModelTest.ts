@@ -4,7 +4,7 @@ import type { LoginController } from "../../../src/common/api/main/LoginControll
 import type { UserController } from "../../../src/common/api/main/UserController.js"
 import { KeyPermanentlyInvalidatedError } from "../../../src/common/api/common/error/KeyPermanentlyInvalidatedError.js"
 import { CredentialAuthenticationError } from "../../../src/common/api/common/error/CredentialAuthenticationError.js"
-import { Credentials, credentialsToUnencrypted } from "../../../src/common/misc/credentials/Credentials.js"
+import { credentialsToUnencrypted } from "../../../src/common/misc/credentials/Credentials.js"
 import { SecondFactorHandler } from "../../../src/common/misc/2fa/SecondFactorHandler"
 import { CredentialsProvider } from "../../../src/common/misc/credentials/CredentialsProvider.js"
 import { SessionType } from "../../../src/app-env/SessionType.js"
@@ -22,6 +22,7 @@ import { stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
 import { AppLock } from "../../../src/common/login/AppLock.js"
 import { lang } from "../../../src/common/misc/LanguageViewModel.js"
 import { sysTypeRefs } from "@tutao/typerefs"
+import { Credentials } from "../../../src/network/Constants"
 
 const { anything } = matchers
 

@@ -1,5 +1,5 @@
-import type { KeyVerificationFacade } from "../../network/crypto/facades/issues/KeyVerificationFacade"
-import { PublicIdentityKeyProvider } from "../../network/crypto/facades/issues/PublicIdentityKeyProvider"
+import type { KeyVerificationFacade } from "../../network/crypto/facades/KeyVerificationFacade"
+import { PublicIdentityKeyProvider } from "../../network/crypto/PublicIdentityKeyProvider"
 import { IdentityKeySourceOfTrust, PublicKeyIdentifierType } from "@tutao/app-env"
 import { ResolvableRecipient } from "../api/main/RecipientsModel"
 import { ProgrammingError } from "@tutao/app-env"

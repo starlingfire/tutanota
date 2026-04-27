@@ -12,10 +12,10 @@ import {
 import { FileFacade } from "@tutao/native-bridge/common"
 import { RestClient } from "@tutao/rest-client"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
-import { decompressString } from "@tutao/instance-pipeline"
+import { decompressString } from "./index"
 import { sha256Hash } from "@tutao/crypto"
-import { ServerModelsUnavailableError } from "../../common/error/ServerModelsUnavailableError"
-import { APPLICATION_TYPES_PATH, APPLICATION_TYPES_PATH_SDK } from "../../../../network/offline/ApplicationTypesCacheEraser"
+import { ServerModelsUnavailableError } from "../common/api/common/error/ServerModelsUnavailableError"
+import { APPLICATION_TYPES_PATH, APPLICATION_TYPES_PATH_SDK } from "../network/offline/ApplicationTypesCacheEraser"
 
 assertWorkerOrNode()
 

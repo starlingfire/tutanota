@@ -1,10 +1,10 @@
 import { _encryptBytes, aesDecrypt, cryptoUtils, EntropySource, random, Randomizer } from "@tutao/crypto"
-import { UserFacade } from "../../../../network/UserFacade.js"
+import { UserFacade } from "../../UserFacade.js"
 import { tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
 import { lazy, noOp, ofClass } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
-import { IServiceExecutor } from "../../../../network/ServiceRequest.js"
-import { KeyLoaderFacade } from "../../../../network/crypto/facades/KeyLoaderFacade.js"
+import { IServiceExecutor } from "../../ServiceRequest.js"
+import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 
 export interface EntropyDataChunk {
 	source: EntropySource

@@ -61,7 +61,7 @@ import { AdminSymKeyAuthenticationParams, brandKeyMac, KeyAuthenticationFacade, 
 import { PublicEncryptionKeyProvider } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
 import { PublicKeySignatureFacade } from "../../../../../src/network/crypto/facades/PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "../../../../../src/network/crypto/facades/AdminKeyLoaderFacade"
-import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/issues/KeyVerificationFacade"
+import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/KeyVerificationFacade"
 import { KeyVerificationMismatchError } from "../../../../../src/network/crypto/error/KeyVerificationMismatchError"
 import { SessionType } from "../../../../../src/app-env/SessionType"
 

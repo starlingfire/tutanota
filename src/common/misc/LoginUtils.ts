@@ -17,7 +17,7 @@ import { LoginState } from "../login/LoginViewModel.js"
 import { showApprovalNeededMessageDialog } from "./ApprovalNeededMessageDialog.js"
 import { deviceConfig } from "./DeviceConfig"
 import { CacheMode } from "@tutao/network"
-import { ApprovalStatus, AvailablePlans, AvailablePlanType, KdfType, NewBusinessPlans, SubscriptionType } from "@tutao/app-env"
+import { ApprovalStatus, AvailablePlans, AvailablePlanType, NewBusinessPlans, SubscriptionType } from "@tutao/app-env"
 
 function getAccountAgeInMs(customer: sysTypeRefs.Customer) {
 	return new Date().getTime() - generatedIdToTimestamp(customer._id)
@@ -290,9 +290,4 @@ export async function showGiftCardDialog(urlHash: string) {
 export async function showRecoverDialog(mailAddress: string, resetAction: ResetAction) {
 	const dialog = await import("../login/recover/RecoverLoginDialog")
 	dialog.show(mailAddress, resetAction)
-}
-
-export type ExternalUserKeyDeriver = {
-	kdfType: KdfType
-	salt: Uint8Array
 }

@@ -1,6 +1,6 @@
 import { RecipientKeyVerificationRecoveryModel } from "../../../src/common/misc/RecipientKeyVerificationRecoveryModel"
-import { KeyVerificationFacade } from "../../../src/network/crypto/facades/issues/KeyVerificationFacade"
-import { PublicIdentityKeyProvider } from "../../../src/network/crypto/facades/issues/PublicIdentityKeyProvider"
+import { KeyVerificationFacade } from "../../../src/network/crypto/facades/KeyVerificationFacade"
+import { PublicIdentityKeyProvider } from "../../../src/network/crypto/PublicIdentityKeyProvider"
 import { ResolvableRecipient } from "../../../src/common/api/main/RecipientsModel"
 import o from "@tutao/otest"
 import { matchers, object, verify, when } from "testdouble"

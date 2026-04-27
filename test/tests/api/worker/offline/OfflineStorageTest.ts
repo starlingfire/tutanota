@@ -38,7 +38,7 @@ import { CustomCacheHandler, CustomCacheHandlerMap } from "../../../../../src/ne
 import { ModelMapper } from "@tutao/instance-pipeline"
 import { SqlCipherFacade } from "@tutao/native-bridge"
 import { expandId } from "@tutao/network"
-import { ApplicationTypesFacade } from "../../../../../src/common/api/worker/facades/ApplicationTypesFacade"
+import { ApplicationTypesFacade } from "../../../../../src/instance-pipeline/ApplicationTypesFacade"
 import { OfflineStorageLastProcessedEventBatchStorageFacade } from "../../../../../src/common/api/worker/LastProcessedEventBatchStorageFacade"
 
 function incrementMailSetEntryId(mailSetEntryId, mailId, ms: number) {

@@ -1,6 +1,6 @@
 //@bundleInto:common
 
-import type { DeviceEncryptionFacade } from "../../api/worker/facades/DeviceEncryptionFacade"
+import type { DeviceEncryptionFacade } from "./DeviceEncryptionFacade"
 import { isBrowser, Mode } from "@tutao/app-env"
 
 /**

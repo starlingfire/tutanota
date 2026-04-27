@@ -1,4 +1,4 @@
-import { Range } from "./DefaultEntityRestCache.js"
+import { Range } from "@tutao/network"
 import { ProgrammingError } from "@tutao/app-env"
 import { Entity, ListElementEntity, ServerModelParsedInstance, SomeEntity, TypeRef } from "@tutao/typerefs"
 import { Nullable } from "@tutao/utils"
@@ -6,6 +6,7 @@ import { OfflineStorage, OfflineStorageInitArgs } from "../../../../network/offl
 import { EphemeralCacheStorage, EphemeralStorageInitArgs } from "./EphemeralCacheStorage"
 import { CustomCacheHandlerMap } from "../../../../network/offline/CustomCacheHandler.js"
 import { CacheStorage, LastUpdateTime } from "../../../../network/offline/CacheStorage"
+import { CacheStorageLateInitializer } from "../../../../network/offline/CacheStorageInitializer"
 
 export interface EphemeralStorageArgs extends EphemeralStorageInitArgs {
 	type: "ephemeral"
@@ -20,12 +21,6 @@ export interface CacheStorageInitReturn {
 	isPersistent: boolean
 	/** If a OfflineStorage was created, whether or not the backing database was created fresh or already existed */
 	isNewOfflineDb: boolean
-}
-
-export interface CacheStorageLateInitializer {
-	initialize(args: OfflineStorageArgs | EphemeralStorageArgs): Promise<CacheStorageInitReturn>
-
-	deInitialize(): Promise<void>
 }
 
 export type SomeStorage = OfflineStorage | EphemeralCacheStorage

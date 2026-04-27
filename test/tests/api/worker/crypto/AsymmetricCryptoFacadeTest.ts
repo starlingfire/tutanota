@@ -34,7 +34,7 @@ import { KeyVersion, Versioned } from "@tutao/utils"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { ProgrammingError } from "@tutao/app-env"
 import { createTestEntity } from "../../../TestUtils.js"
-import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/issues/KeyVerificationFacade"
+import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/KeyVerificationFacade"
 import { PublicEncryptionKeyProvider, PublicKeyIdentifier } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
 import { AdminKeyLoaderFacade } from "../../../../../src/network/crypto/facades/AdminKeyLoaderFacade"
 

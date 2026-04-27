@@ -12,7 +12,7 @@ import { verify } from "@tutao/otest"
 import { ProgrammingError } from "@tutao/app-env"
 import { SqlCipherFacade } from "@tutao/native-bridge"
 import { maxBy } from "@tutao/utils"
-import { ApplicationTypesFacade } from "../../../../../src/common/api/worker/facades/ApplicationTypesFacade"
+import { ApplicationTypesFacade } from "../../../../../src/instance-pipeline/ApplicationTypesFacade"
 
 o.spec("OfflineStorageMigrator", function () {
 	let migrations: OfflineMigration[]

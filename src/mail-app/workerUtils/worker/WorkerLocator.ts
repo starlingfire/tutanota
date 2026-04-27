@@ -1,4 +1,4 @@
-import { CacheInfo, LoginFacade, LoginListener } from "../../../network/LoginFacade.js"
+import { CacheInfo, LoginFacade, LoginFailReason, LoginListener } from "../../../network/LoginFacade.js"
 import type { WorkerImpl } from "./WorkerImpl.js"
 import type { EntityRestInterface } from "@tutao/network"
 import { EntityRestClient } from "@tutao/network"
@@ -30,7 +30,7 @@ import { RestClient, restError, restSuspension as susHandler } from "@tutao/rest
 import { EntityClient } from "../../../network/EntityClient.js"
 import type { GiftCardFacade } from "../../../common/api/worker/facades/lazy/GiftCardFacade.js"
 import type { ConfigurationDatabase } from "../../../common/api/worker/facades/lazy/ConfigurationDatabase.js"
-import { DeviceEncryptionFacade } from "../../../common/api/worker/facades/DeviceEncryptionFacade.js"
+import { DeviceEncryptionFacade } from "../../../crypto/app-support/DeviceEncryptionFacade.js"
 import type { NativeInterface } from "@tutao/native-bridge/common"
 import {
 	ExportFacadeSendDispatcher,
@@ -56,13 +56,12 @@ import { UserFacade } from "../../../network/UserFacade.js"
 import { OFFLINE_STORAGE_MIGRATIONS, OfflineStorageMigrator } from "../../../network/offline/OfflineStorageMigrator.js"
 import { CryptoWrapper, InstanceSessionKeysCache, KeyAuthenticationFacade, KeyCache, random, SYMMETRIC_CIPHER_FACADE } from "@tutao/crypto"
 import { assertNotNull, delay, lazyAsync, lazyMemoized } from "@tutao/utils"
-import { EntropyFacade } from "../../../common/api/worker/facades/EntropyFacade.js"
+import { EntropyFacade } from "../../../network/crypto/facades/EntropyFacade.js"
 import { BlobAccessTokenFacade } from "../../../network/facades/BlobAccessTokenFacade.js"
 import { EventBusEventCoordinator } from "../../../common/api/worker/EventBusEventCoordinator.js"
 import { WorkerFacade } from "../../../common/api/worker/facades/WorkerFacade.js"
 import { ClientModelInfo, ServerModelInfo, sysTypeRefs, tutanotaTypeRefs, TypeModelResolver } from "@tutao/typerefs"
-import { LoginFailReason } from "../../../common/api/main/PageContextLoginListener.js"
-import { Argon2idFacade, NativeArgon2idFacade, WASMArgon2idFacade } from "../../../common/api/worker/facades/Argon2idFacade.js"
+import { NativeArgon2idFacade } from "../../../common/api/worker/facades/NativeArgon2idFacade.js"
 import { DomainConfigProvider } from "../../../common/api/common/DomainConfigProvider.js"
 import { KyberFacade, NativeKyberFacade, WASMKyberFacade } from "../../../network/crypto/facades/KyberFacade.js"
 import { PQFacade } from "../../../network/crypto/facades/PQFacade.js"
@@ -74,15 +73,14 @@ import { InstancePipeline, PatchMerger, UpdateAppTypesHashMiddleware } from "@tu
 import { RecoverCodeFacade } from "../../../network/facades/lazy/RecoverCodeFacade.js"
 import { CacheManagementFacade } from "../../../common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { MailOfflineCleaner } from "../offline/MailOfflineCleaner.js"
-import { Credentials } from "../../../common/misc/credentials/Credentials.js"
 import { AsymmetricCryptoFacade } from "../../../network/crypto/AsymmetricCryptoFacade.js"
-import { KeyVerificationFacade } from "../../../network/crypto/facades/issues/KeyVerificationFacade"
+import { KeyVerificationFacade } from "../../../network/crypto/facades/KeyVerificationFacade"
 import { PublicEncryptionKeyProvider } from "../../../network/crypto/facades/PublicEncryptionKeyProvider.js"
 import { EphemeralCacheStorage } from "../../../common/api/worker/rest/EphemeralCacheStorage.js"
 import { LocalTimeDateProvider } from "../../../common/api/worker/DateProvider.js"
 import type { BulkMailLoader } from "../index/BulkMailLoader.js"
 import type { MailExportFacade } from "../../../common/api/worker/facades/lazy/MailExportFacade"
-import { ApplicationTypesFacade } from "../../../common/api/worker/facades/ApplicationTypesFacade"
+import { ApplicationTypesFacade } from "../../../instance-pipeline/ApplicationTypesFacade"
 import { Ed25519Facade, NativeEd25519Facade, WASMEd25519Facade } from "../../../network/crypto/facades/Ed25519Facade"
 import type { Indexer } from "../index/Indexer"
 import type { SearchFacade } from "../index/SearchFacade"
@@ -99,7 +97,7 @@ import { RolloutFacade } from "../../../network/crypto/facades/RolloutFacade"
 import { PublicKeySignatureFacade } from "../../../network/crypto/facades/PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "../../../network/crypto/facades/AdminKeyLoaderFacade"
 import { IdentityKeyCreator } from "../../../network/facades/lazy/IdentityKeyCreator"
-import { PublicIdentityKeyProvider } from "../../../network/crypto/facades/issues/PublicIdentityKeyProvider"
+import { PublicIdentityKeyProvider } from "../../../network/crypto/PublicIdentityKeyProvider"
 import { type IdentityKeyTrustDatabase, KeyVerificationTableDefinitions } from "../../../network/offline/IdentityKeyTrustDatabase"
 import { AutosaveFacade } from "../../../common/api/worker/facades/lazy/AutosaveFacade"
 import type { SpamClassifier } from "../spamClassification/SpamClassifier"
@@ -115,6 +113,8 @@ import {
 import { OfflineStorage } from "../../../network/offline/OfflineStorage"
 import { AesApp, createRsaImplementation, RsaImplementation } from "@tutao/native-bridge/worker"
 import { CacheStorage } from "../../../network/offline/CacheStorage"
+import { Credentials } from "../../../network/Constants"
+import { Argon2idFacade, WASMArgon2idFacade } from "../../../crypto/app-support/WasmArgon2idFacade"
 
 assertWorkerOrNode()
 
@@ -515,7 +515,7 @@ export async function initLocator(worker: WorkerImpl, browserData: BrowserData) 
 		locator.identityKeyTrustDatabase,
 	)
 	locator.keyVerification = lazyMemoized(async () => {
-		const { KeyVerificationFacade } = await import("../../../network/crypto/facades/issues/KeyVerificationFacade.js")
+		const { KeyVerificationFacade } = await import("../../../network/crypto/facades/KeyVerificationFacade.js")
 		return new KeyVerificationFacade(locator.publicKeySignatureFacade, locator.publicIdentityKeyProvider, locator.identityKeyTrustDatabase)
 	})
 
@@ -662,7 +662,7 @@ export async function initLocator(worker: WorkerImpl, browserData: BrowserData) 
 	}
 
 	locator.deviceEncryptionFacade = new DeviceEncryptionFacade()
-	const { DatabaseKeyFactory } = await import("../../../common/misc/credentials/DatabaseKeyFactory.js")
+	const { DatabaseKeyFactory } = await import("../../../crypto/app-support/DatabaseKeyFactory.js")
 
 	locator.login = new LoginFacade(
 		locator.restClient,
