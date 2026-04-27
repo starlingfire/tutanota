@@ -218,7 +218,7 @@ o.spec("CompatibilityTest", function () {
 			const aeadFacade = new AeadFacade()
 			const encryptionKey = uint8ArrayToKey(hexToUint8Array(td.encryptionKey))
 			const authenticationKey = uint8ArrayToKey(hexToUint8Array(td.authenticationKey))
-			const keys = { cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey }, encryptionKey, authenticationKey }
+			const keys = { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey, encryptionKey, authenticationKey }
 			const plaintext = base64ToUint8Array(td.plaintextBase64)
 			const associatedData = base64ToUint8Array(td.associatedData)
 			const ciphertext = base64ToUint8Array(td.ciphertextBase64)
@@ -517,7 +517,8 @@ o.spec("CompatibilityTest", function () {
 					globalInstanceId,
 				)
 				o.check(keysFrom256).deepEquals({
-					cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKeyVersion: 0 },
+					cipherVersion: SymmetricCipherVersion.AeadWithGroupKey,
+					groupKeyVersion: 0,
 					encryptionKey: uint8ArrayToKey(hexToUint8Array(td.encryptionKeyFrom256Hex)),
 					authenticationKey: uint8ArrayToKey(hexToUint8Array(td.authenticationKeyFrom256Hex)),
 				})
@@ -528,7 +529,8 @@ o.spec("CompatibilityTest", function () {
 					globalInstanceId,
 				)
 				o.check(keysFrom128).deepEquals({
-					cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKeyVersion: 0 },
+					cipherVersion: SymmetricCipherVersion.AeadWithGroupKey,
+					groupKeyVersion: 0,
 					encryptionKey: uint8ArrayToKey(hexToUint8Array(td.encryptionKeyFrom128Hex)),
 					authenticationKey: uint8ArrayToKey(hexToUint8Array(td.authenticationKeyFrom128Hex)),
 				})
@@ -538,7 +540,7 @@ o.spec("CompatibilityTest", function () {
 					globalInstanceId,
 				)
 				o.check(keysFromSessionKey).deepEquals({
-					cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey },
+					cipherVersion: SymmetricCipherVersion.AeadWithSessionKey,
 					encryptionKey: uint8ArrayToKey(hexToUint8Array(td.encryptionKeyFromSessionKeyHex)),
 					authenticationKey: uint8ArrayToKey(hexToUint8Array(td.authenticationKeyFromSessionKeyHex)),
 				})

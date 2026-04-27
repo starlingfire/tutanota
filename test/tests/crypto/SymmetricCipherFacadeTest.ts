@@ -44,7 +44,8 @@ o.spec("SymmetricCipherFacade", function () {
 		aes128SubKeys = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, encryptionKey: _aes128RandomKey(), authenticationKey: _aes128RandomKey() }
 		aes256SubKeys = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, encryptionKey: aes256RandomKey(), authenticationKey: aes256RandomKey() }
 		aeadGroupKey256SubKeys = {
-			cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKeyVersion: 0 },
+			cipherVersion: SymmetricCipherVersion.AeadWithGroupKey,
+			groupKeyVersion: 0,
 			encryptionKey: aes256RandomKey(),
 			authenticationKey: aes256RandomKey(),
 		}

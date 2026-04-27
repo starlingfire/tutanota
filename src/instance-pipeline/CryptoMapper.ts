@@ -32,11 +32,11 @@ import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
 import {
 	AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_GROUP_KEY_DOMAIN,
 	AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_SESSION_KEY_DOMAIN,
+	AeadSubKeys,
 	AesKey,
 	DomainSeparator,
 	InstanceDecryptor,
 	MissingSessionKey,
-	SymmetricAeadCipherVersionMaybeWithGroupKeyVersion,
 	SymmetricCipherFacade,
 	SymmetricCipherVersion,
 	VersionedKey,
@@ -311,28 +311,28 @@ export class CryptoMapper {
 			encryptedBytes = this.symmetricCipherFacade.encryptBytes(subKeys, bytes)
 		} else {
 			let domainSpecifier: DomainSeparator
-			if (subKeys.cipherVersion.cipherVersion === SymmetricCipherVersion.AeadWithGroupKey) {
+			if (subKeys.cipherVersion === SymmetricCipherVersion.AeadWithGroupKey) {
 				domainSpecifier = AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_GROUP_KEY_DOMAIN
 			} else {
 				domainSpecifier = AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_SESSION_KEY_DOMAIN
 			}
 			const associatedData = stringToUtf8Uint8Array(domainSpecifier + fieldPath)
 			encryptedBytes = this.symmetricCipherFacade.encryptBytesWithAead(subKeys, bytes, associatedData)
-			encryptedBytes = concat(this.taggedCiphertextToVersionedCiphertext(subKeys.cipherVersion), encryptedBytes)
+			encryptedBytes = concat(this.taggedCiphertextToVersionedCiphertext(subKeys), encryptedBytes)
 		}
 		return uint8ArrayToBase64(encryptedBytes)
 	}
 
-	private taggedCiphertextToVersionedCiphertext(cipherVersion: SymmetricAeadCipherVersionMaybeWithGroupKeyVersion): Uint8Array {
-		switch (cipherVersion.cipherVersion) {
+	private taggedCiphertextToVersionedCiphertext(subKeys: AeadSubKeys): Uint8Array {
+		switch (subKeys.cipherVersion) {
 			case SymmetricCipherVersion.AeadWithSessionKey:
-				return Uint8Array.of(cipherVersion.cipherVersion)
+				return Uint8Array.of(subKeys.cipherVersion)
 			case SymmetricCipherVersion.AeadWithGroupKey: {
 				const keyVersionLengthByte = 0
-				if (cipherVersion.groupKeyVersion == null) {
+				if (subKeys.groupKeyVersion == null) {
 					throw new ProgrammingError("AEAD encryption with group key requires a group key version")
 				}
-				return Uint8Array.of(cipherVersion.cipherVersion, keyVersionLengthByte, cipherVersion.groupKeyVersion)
+				return Uint8Array.of(subKeys.cipherVersion, keyVersionLengthByte, subKeys.groupKeyVersion)
 			}
 		}
 	}

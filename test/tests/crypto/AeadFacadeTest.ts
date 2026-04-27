@@ -16,7 +16,7 @@ o.spec("AeadFacadeTest", function () {
 		aeadFacade = new AeadFacade()
 		const encryptionKey = aes256RandomKey()
 		const authenticationKey = aes256RandomKey()
-		keys = { cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey }, encryptionKey, authenticationKey }
+		keys = { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey, encryptionKey, authenticationKey }
 	})
 	o("encrypt roundtrip success", function () {
 		const ciphertext = aeadFacade.encrypt(keys, plaintext, associatedData)
@@ -26,7 +26,7 @@ o.spec("AeadFacadeTest", function () {
 
 	o("encrypt_wrong_key_length", async function () {
 		const subKeys = {
-			cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey },
+			cipherVersion: SymmetricCipherVersion.AeadWithSessionKey,
 			encryptionKey: _aes128RandomKey(),
 			authenticationKey: keys.authenticationKey,
 		}
@@ -35,7 +35,7 @@ o.spec("AeadFacadeTest", function () {
 
 	o("decrypt_wrong_key_length", async function () {
 		const subKeys = {
-			cipherVersion: { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey },
+			cipherVersion: SymmetricCipherVersion.AeadWithSessionKey,
 			encryptionKey: _aes128RandomKey(),
 			authenticationKey: keys.authenticationKey,
 		}

@@ -1,16 +1,10 @@
 import { AesKeyLength, getAndVerifyAesKeyLength, getKeyLengthInBytes } from "./AesKeyLength.js"
-import {
-	SymmetricAeadCipherVersionMaybeWithGroupKeyVersion,
-	SymmetricAesCipherVersion,
-	SymmetricCipherVersion,
-	SymmetricCipherVersionAeadWithGroupKey,
-	SymmetricCipherVersionAeadWithSessionKey,
-} from "./SymmetricCipherVersion.js"
+import { SymmetricAeadCipherVersionMaybeWithGroupKeyVersion, SymmetricAesCipherVersion, SymmetricCipherVersion } from "./SymmetricCipherVersion.js"
 import { Aes256Key, AesKey, keyToUint8Array, uint8ArrayToKey } from "./SymmetricCipherUtils.js"
 import { sha256Hash } from "../../hashes/Sha256.js"
 import { sha512Hash } from "../../hashes/Sha512.js"
 import { blake3Kdf } from "../../hashes/Blake3.js"
-import { concat } from "@tutao/utils"
+import { concat, KeyVersion } from "@tutao/utils"
 import { CryptoError } from "../../error.js"
 import { DomainSeparator, UNIT_SEPARATOR_CHAR } from "../../misc/Constants.js"
 import { VersionedKey } from "../../CryptoWrapper"
@@ -30,12 +24,14 @@ export type AesCbcThenHmacSubKeys = {
 export type AesSubKeys = UnusedReservedUnauthenticatedSubKeys | AesCbcThenHmacSubKeys
 
 export type AeadWithGroupKeySubKeys = {
-	cipherVersion: SymmetricCipherVersionAeadWithGroupKey
+	cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey
+	groupKeyVersion: KeyVersion
 	encryptionKey: Aes256Key
 	authenticationKey: Aes256Key
 }
+
 export type AeadWithSessionKeySubKeys = {
-	cipherVersion: SymmetricCipherVersionAeadWithSessionKey
+	cipherVersion: typeof SymmetricCipherVersion.AeadWithSessionKey
 	encryptionKey: Aes256Key
 	authenticationKey: Aes256Key
 }
@@ -111,13 +107,14 @@ export class SymmetricKeyDeriver {
 
 		if (cipherVersion.cipherVersion === SymmetricCipherVersion.AeadWithGroupKey) {
 			return {
-				cipherVersion,
+				cipherVersion: cipherVersion.cipherVersion,
+				groupKeyVersion: cipherVersion.groupKeyVersion,
 				encryptionKey,
 				authenticationKey,
 			}
 		} else {
 			return {
-				cipherVersion,
+				cipherVersion: cipherVersion.cipherVersion,
 				encryptionKey,
 				authenticationKey,
 			}
