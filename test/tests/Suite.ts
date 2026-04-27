@@ -260,7 +260,7 @@ async function setupSuite({ integration }: { integration?: boolean }) {
 	}
 
 	if (typeof process !== "undefined") {
-		// setup the Entropy for all testcases
+		// set up the Entropy for all testcases
 
 		await random.addEntropy([{ data: 36, entropy: 256, source: "key" }])
 		await import("./api/worker/utils/spamClassification/SparseVectorCompressorTest.js")

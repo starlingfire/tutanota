@@ -13,7 +13,6 @@ import {
 	entityUpdateUtils,
 	hasError,
 	isSameId,
-	ModelValue,
 	ParsedAssociation,
 	ParsedInstance,
 	ParsedValue,

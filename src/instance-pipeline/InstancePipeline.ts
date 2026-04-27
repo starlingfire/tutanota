@@ -10,7 +10,7 @@ import {
 } from "@tutao/typerefs"
 import { ModelMapper } from "./ModelMapper"
 import { downcast, lazy, Nullable, TypeRef } from "@tutao/utils"
-import { AesKey, SymmetricCipherFacade } from "@tutao/crypto"
+import { AesKey, SymmetricCipherFacade, SymmetricCipherVersion } from "@tutao/crypto"
 import { isWebClient, ProgrammingError } from "@tutao/app-env"
 import { EntityAdapter } from "./EntityAdapter"
 
@@ -42,14 +42,13 @@ export class InstancePipeline {
 	async mapAndEncrypt<T extends Entity>(
 		typeRef: TypeRef<T>,
 		instance: T,
-		sk: Promise<Nullable<AesKey>> | Nullable<AesKey>,
+		sessionKey: Promise<Nullable<AesKey>> | Nullable<AesKey>,
 	): Promise<ClientModelUntypedInstance> {
 		const typeModel = await this.clientTypeReferenceResolver(typeRef)
 		const parsedInstance: ClientModelParsedInstance = await this.modelMapper.mapToClientModelParsedInstance(downcast(typeRef), instance)
 
-		const sessionKey = sk instanceof Promise ? await sk : sk
-
-		const encryptedParsedInstance = await this.cryptoMapper.encryptParsedInstance(typeModel, parsedInstance, sessionKey)
+		const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: await sessionKey }
+		const encryptedParsedInstance = await this.cryptoMapper.encryptParsedInstance(typeModel, parsedInstance, subKeyInfo)
 		return await this.typeMapper.applyDbTypes(typeModel, encryptedParsedInstance)
 	}
 

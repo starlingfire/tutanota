@@ -221,37 +221,40 @@ export class InstanceDecryptor {
 }
 
 export class SubKeyProvider {
-	getSubKeys = lazyMemoized(() => {
-		switch (this.cipherVersion) {
-			case SymmetricCipherVersion.AesCbcThenHmac: {
-				if (this.sessionKey == null) {
-					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a session key!`)
-				}
-				return this.symmetricKeyDeriver.deriveSubKeys(this.sessionKey, SymmetricCipherVersion.AesCbcThenHmac) as AesCbcThenHmacSubKeys
-			}
-			case SymmetricCipherVersion.AeadWithGroupKey: {
-				if (this.groupKey == null || this.kdfNonce == null) {
-					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a group key and KDF nonce!`)
-				}
-				return this.symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(this.groupKey, this.kdfNonce, this.clientTypeModel.type)
-			}
-			case SymmetricCipherVersion.AeadWithSessionKey: {
-				if (this.sessionKey == null) {
-					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a session key!`)
-				}
-				return this.symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(this.sessionKey, this.clientTypeModel.type)
-			}
-		}
-	})
-
 	constructor(
-		readonly cipherVersion: Exclude<SymmetricCipherVersion, typeof SymmetricCipherVersion.UnusedReservedUnauthenticated>,
-		private readonly sessionKey: Nullable<AesKey>,
-		private readonly groupKey: Nullable<VersionedKey>,
-		private readonly kdfNonce: Nullable<Uint8Array>,
+		private readonly subKeyInfo: Nullable<
+			| { cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac | typeof SymmetricCipherVersion.AeadWithSessionKey; sessionKey: Nullable<AesKey> }
+			| { cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey; groupKey: Nullable<VersionedKey>; kdfNonce: Nullable<Uint8Array> }
+		>,
 		private readonly symmetricKeyDeriver: SymmetricKeyDeriver,
 		private readonly clientTypeModel: ClientTypeModel,
 	) {}
+
+	getSubKeys = lazyMemoized(() => {
+		if (this.subKeyInfo == null) {
+			throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a cipher version and a key!`)
+		}
+		switch (this.subKeyInfo.cipherVersion) {
+			case SymmetricCipherVersion.AesCbcThenHmac: {
+				if (this.subKeyInfo.sessionKey == null) {
+					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a session key!`)
+				}
+				return this.symmetricKeyDeriver.deriveSubKeys(this.subKeyInfo.sessionKey, SymmetricCipherVersion.AesCbcThenHmac) as AesCbcThenHmacSubKeys
+			}
+			case SymmetricCipherVersion.AeadWithGroupKey: {
+				if (this.subKeyInfo.groupKey == null || this.subKeyInfo.kdfNonce == null) {
+					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a group key and KDF nonce!`)
+				}
+				return this.symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(this.subKeyInfo.groupKey, this.subKeyInfo.kdfNonce, this.clientTypeModel.type)
+			}
+			case SymmetricCipherVersion.AeadWithSessionKey: {
+				if (this.subKeyInfo.sessionKey == null) {
+					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a session key!`)
+				}
+				return this.symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(this.subKeyInfo.sessionKey, this.clientTypeModel.type)
+			}
+		}
+	})
 }
 
 /**
@@ -483,13 +486,13 @@ export class SymmetricCipherFacade {
 	}
 
 	getSubKeyProvider(
-		cipherVersion: Exclude<SymmetricCipherVersion, typeof SymmetricCipherVersion.UnusedReservedUnauthenticated>,
-		sessionKey: Nullable<AesKey>,
-		groupKey: Nullable<VersionedKey>,
-		kdfNonce: Nullable<Uint8Array>,
+		subKeyInfo: Nullable<
+			| { cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac | typeof SymmetricCipherVersion.AeadWithSessionKey; sessionKey: Nullable<AesKey> }
+			| { cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey; groupKey: Nullable<VersionedKey>; kdfNonce: Nullable<Uint8Array> }
+		>,
 		clientTypeModel: ClientTypeModel,
 	) {
-		return new SubKeyProvider(cipherVersion, sessionKey, groupKey, kdfNonce, this.symmetricKeyDeriver, clientTypeModel)
+		return new SubKeyProvider(subKeyInfo, this.symmetricKeyDeriver, clientTypeModel)
 	}
 }
 export const SYMMETRIC_CIPHER_FACADE = new SymmetricCipherFacade(AES_CBC_FACADE, AEAD_FACADE, SYMMETRIC_KEY_DERIVER)

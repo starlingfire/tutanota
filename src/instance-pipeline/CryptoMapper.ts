@@ -39,8 +39,6 @@ import {
 	SymmetricAeadCipherVersionMaybeWithGroupKeyVersion,
 	SymmetricCipherFacade,
 	SymmetricCipherVersion,
-	SymmetricSubKeys,
-	UnusedReservedUnauthenticatedSubKeys,
 	VersionedKey,
 } from "@tutao/crypto"
 import { convertDbToJsType, convertJsToDbType, decompressString, ModelMapper, valueToDefault } from "./ModelMapper.js"
@@ -191,23 +189,20 @@ export class CryptoMapper {
 	public async encryptParsedInstance(
 		clientTypeModel: ClientTypeModel,
 		parsedInstance: ClientModelParsedInstance,
-		cipherVersion: Exclude<SymmetricCipherVersion, typeof SymmetricCipherVersion.UnusedReservedUnauthenticated>,
-		sessionKey: Nullable<AesKey>,
-		groupKey: Nullable<VersionedKey>,
-		kdfNonce: Nullable<Uint8Array>,
-		subKeyProvider: Nullable<SubKeyProvider> = null,
-		fieldPathPrefix: string = "",
-
 		subKeyInfo: Nullable<
-			| { cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac | typeof SymmetricCipherVersion.AeadWithSessionKey; sessionKey: AesKey }
-			| { cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey; groupKey: VersionedKey; kdfNonce: Uint8Array }
+			| { cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac | typeof SymmetricCipherVersion.AeadWithSessionKey; sessionKey: Nullable<AesKey> }
+			| { cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey; groupKey: Nullable<VersionedKey>; kdfNonce: Nullable<Uint8Array> }
 			| SubKeyProvider
 		>,
+		fieldPathPrefix: string = "",
 	): Promise<ClientModelEncryptedParsedInstance> {
 		const encrypted: ClientModelEncryptedParsedInstance = {} as ClientModelEncryptedParsedInstance
 
-		if (subKeyProvider == null) {
-			subKeyProvider = this.symmetricCipherFacade.getSubKeyProvider(cipherVersion, sessionKey, groupKey, kdfNonce, clientTypeModel)
+		let subKeyProvider: SubKeyProvider
+		if (subKeyInfo instanceof SubKeyProvider) {
+			subKeyProvider = subKeyInfo
+		} else {
+			subKeyProvider = this.symmetricCipherFacade.getSubKeyProvider(subKeyInfo, clientTypeModel)
 		}
 
 		for (let valueId of Object.keys(clientTypeModel.values).map(Number)) {
@@ -217,7 +212,7 @@ export class CryptoMapper {
 			let encryptedValue
 			if (valueType.encrypted) {
 				const fieldPath = `${fieldPathPrefix}${valueId}`
-				encryptedValue = this.encryptValue(valueType as EncryptedModelValue, value, subKeyProvider.getSubKeys(), fieldPath)
+				encryptedValue = this.encryptValue(valueType as EncryptedModelValue, value, subKeyProvider, fieldPath)
 			} else {
 				encryptedValue = value
 			}
@@ -255,18 +250,7 @@ export class CryptoMapper {
 		for (const aggregate of aggregateValues) {
 			const entityAdapter = await EntityAdapter.from(associationClientTypeModel, aggregate, this.modelMapper)
 			fieldPathPrefix = `${fieldPathPrefix}${entityAdapter._id as Id}/`
-			encryptedAggregates.push(
-				await this.encryptParsedInstance(
-					associationClientTypeModel,
-					aggregate,
-					subKeyProvider.cipherVersion,
-					null,
-					null,
-					null,
-					subKeyProvider,
-					fieldPathPrefix,
-				),
-			)
+			encryptedAggregates.push(await this.encryptParsedInstance(associationClientTypeModel, aggregate, subKeyProvider, fieldPathPrefix))
 		}
 
 		return encryptedAggregates
@@ -313,7 +297,7 @@ export class CryptoMapper {
 			encrypted: true
 		},
 		value: Nullable<ParsedValue>,
-		subKeys: Exclude<SymmetricSubKeys, UnusedReservedUnauthenticatedSubKeys>,
+		subKeyProvider: SubKeyProvider,
 		fieldPath: string,
 	): Nullable<Base64> {
 		if (value == null) {
@@ -321,6 +305,7 @@ export class CryptoMapper {
 		}
 		const dbValue = convertJsToDbType(valueType.type, value)!
 		const bytes = typeof dbValue === "string" ? stringToUtf8Uint8Array(dbValue) : dbValue
+		const subKeys = subKeyProvider.getSubKeys()
 		let encryptedBytes
 		if (subKeys.cipherVersion === SymmetricCipherVersion.AesCbcThenHmac) {
 			encryptedBytes = this.symmetricCipherFacade.encryptBytes(subKeys, bytes)

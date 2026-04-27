@@ -8,6 +8,7 @@ import {
 	random,
 	SYMMETRIC_CIPHER_FACADE,
 	SymmetricCipherFacade,
+	SymmetricCipherVersion,
 	ValueDecryptor,
 } from "@tutao/crypto"
 import { matchers, object, replace, verify, when } from "testdouble"
@@ -17,7 +18,6 @@ import {
 	ClientTypeModel,
 	ClientTypeReferenceResolver,
 	EncryptedModelValue,
-	ModelValue,
 	ServerModelEncryptedParsedInstance,
 	ServerTypeModel,
 	ServerTypeReferenceResolver,
@@ -161,7 +161,9 @@ o.spec("CryptoMapper", () => {
 			const valueType = createEncryptedValueType(ValueType.String, Cardinality.One)
 			const sk = aes256RandomKey()
 			const value = "this is a string value"
-			const encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, sk))
+			const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sk }
+			const subKeyProvider = symmetricCipherFacade.getSubKeyProvider(subKeyInfo, object())
+			const encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, subKeyProvider, ""))
 			const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(sk, null, "")
 			o.check(await cryptoMapper.decryptValue(valueType, encryptedValue, instanceDecryptor, null, "")).equals(value)
 		})
@@ -169,18 +171,22 @@ o.spec("CryptoMapper", () => {
 			const valueType = createEncryptedValueType(ValueType.Boolean, Cardinality.One)
 			const sk = aes256RandomKey()
 			let value = false
-			let encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, sk))
+			const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sk }
+			const subKeyProvider = symmetricCipherFacade.getSubKeyProvider(subKeyInfo, object())
+			let encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, subKeyProvider, ""))
 			const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(sk, null, "")
 			o.check(await cryptoMapper.decryptValue(valueType, encryptedValue, instanceDecryptor, null, "")).equals(false)
 			value = true
-			encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, sk))
+			encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, subKeyProvider, ""))
 			o.check(await cryptoMapper.decryptValue(valueType, encryptedValue, instanceDecryptor, null, "")).equals(true)
 		})
 		o.test("encrypt date value", async () => {
 			const valueType = createEncryptedValueType(ValueType.Date, Cardinality.One)
 			const sk = aes256RandomKey()
 			const value = new Date()
-			const encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, sk))
+			const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sk }
+			const subKeyProvider = symmetricCipherFacade.getSubKeyProvider(subKeyInfo, object())
+			const encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, subKeyProvider, ""))
 			const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(sk, null, "")
 			o.check(await cryptoMapper.decryptValue(valueType, encryptedValue, instanceDecryptor, null, "")).deepEquals(value)
 		})
@@ -188,18 +194,22 @@ o.spec("CryptoMapper", () => {
 			const valueType = createEncryptedValueType(ValueType.Bytes, Cardinality.One)
 			const sk = aes256RandomKey()
 			const value = random.generateRandomData(5)
-			const encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, sk))
+			const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sk }
+			const subKeyProvider = symmetricCipherFacade.getSubKeyProvider(subKeyInfo, object())
+			const encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, subKeyProvider, ""))
 			const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(sk, null, "")
 			const decryptedValue = await cryptoMapper.decryptValue(valueType, encryptedValue, instanceDecryptor, null, "")
 			o.check(Array.from(decryptedValue as Uint8Array)).deepEquals(Array.from(value))
 		})
 		o.test("do not encrypt null values", () => {
 			const sk = aes256RandomKey()
-			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.String, Cardinality.ZeroOrOne), null, sk)).equals(null)
-			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.Date, Cardinality.ZeroOrOne), null, sk)).equals(null)
-			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.Bytes, Cardinality.ZeroOrOne), null, sk)).equals(null)
-			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.Boolean, Cardinality.ZeroOrOne), null, sk)).equals(null)
-			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.Number, Cardinality.ZeroOrOne), null, sk)).equals(null)
+			const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sk }
+			const subKeyProvider = symmetricCipherFacade.getSubKeyProvider(subKeyInfo, object())
+			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.String, Cardinality.ZeroOrOne), null, subKeyProvider, "")).equals(null)
+			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.Date, Cardinality.ZeroOrOne), null, subKeyProvider, "")).equals(null)
+			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.Bytes, Cardinality.ZeroOrOne), null, subKeyProvider, "")).equals(null)
+			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.Boolean, Cardinality.ZeroOrOne), null, subKeyProvider, "")).equals(null)
+			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.Number, Cardinality.ZeroOrOne), null, subKeyProvider, "")).equals(null)
 		})
 	})
 
@@ -232,7 +242,8 @@ o.spec("CryptoMapper", () => {
 			3: [{ 2: "123", 6: "aggregateId", 9: [], 10: [] }],
 			4: ["associatedElementId"],
 		} as unknown as ClientModelParsedInstance
-		const encryptedInstance = await cryptoMapper.encryptParsedInstance(testTypeModel as ClientTypeModel, parsedInstance, sk)
+		const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sk }
+		const encryptedInstance = await cryptoMapper.encryptParsedInstance(testTypeModel as ClientTypeModel, parsedInstance, subKeyInfo)
 
 		const encryptedBytes = base64ToUint8Array(encryptedInstance[1] as string)
 		const decryptedValue = utf8Uint8ArrayToString(aesDecrypt(sk, encryptedBytes))
@@ -265,7 +276,8 @@ o.spec("CryptoMapper", () => {
 			3: [{ 2: "123", 9: [], 10: [] }],
 			4: ["associatedElementId"],
 		} as unknown as ClientModelParsedInstance
-		await assertThrows(CryptoError, () => cryptoMapper.encryptParsedInstance(testTypeModel as ClientTypeModel, parsedInstance, null))
+		const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: null }
+		await assertThrows(CryptoError, () => cryptoMapper.encryptParsedInstance(testTypeModel as ClientTypeModel, parsedInstance, subKeyInfo))
 	})
 
 	o.test("decrypting default values works correctly", async () => {
