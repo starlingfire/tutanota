@@ -9,9 +9,7 @@ import {
 	ServerModelInfo,
 	ServiceDefinition,
 } from "@tutao/typerefs"
-import { FileFacade } from "@tutao/native-bridge/common"
-import { RestClient } from "@tutao/rest-client"
-import { HttpMethod, MediaType } from "@tutao/rest-client/types"
+import { HttpMethod, MediaType, RestClientInterface } from "@tutao/rest-client/types"
 import { decompressString } from "./index"
 import { sha256Hash } from "@tutao/crypto"
 import { ServerModelsUnavailableError } from "../common/api/common/error/ServerModelsUnavailableError"
@@ -19,6 +17,25 @@ import { APPLICATION_TYPES_PATH, APPLICATION_TYPES_PATH_SDK } from "../network/o
 
 assertWorkerOrNode()
 
+/**
+ * This is a subset interface of the FileFacade in Generated IPC {@Link FileFacade}
+ */
+interface SimpleFileFacade {
+	/**
+	 * Save given file in given path relative to app data folder
+	 */
+	writeToAppDir(content: Uint8Array, path: string): Promise<void>
+
+	/**
+	 * Read file from given path relative to app data folder
+	 */
+	readFromAppDir(path: string): Promise<Uint8Array>
+
+	/**
+	 * Delete file from given path relative to app data folder
+	 */
+	deleteFromAppDir(path: string): Promise<void>
+}
 /**
  * Facade to call the ApplicationTypesService, ensuring that multiple
  * request made in quick succession only lead to a single requests within
@@ -36,8 +53,8 @@ export class ApplicationTypesFacade {
 	private deferredRequests: Array<DeferredObject<ApplicationTypesGetOut>>
 
 	constructor(
-		private readonly restClient: RestClient,
-		private readonly fileFacade: FileFacade,
+		private readonly restClient: RestClientInterface,
+		private readonly fileFacade: SimpleFileFacade,
 		private readonly serverModelInfo: ServerModelInfo,
 	) {
 		this.deferredRequests = []
