@@ -16,6 +16,7 @@ import {
 	ClientModelParsedInstance,
 	ClientTypeModel,
 	ClientTypeReferenceResolver,
+	EncryptedModelValue,
 	ModelValue,
 	ServerModelEncryptedParsedInstance,
 	ServerTypeModel,
@@ -302,7 +303,7 @@ o.spec("CryptoMapper", () => {
 	o.spec("decryptValue", () => {
 		let valueDecryptor: ValueDecryptor
 		let instanceDecryptor: InstanceDecryptor
-		let valueType: ModelValue & { encrypted: true }
+		let valueType: EncryptedModelValue
 		let encryptedValue: string
 
 		o.before(() => {

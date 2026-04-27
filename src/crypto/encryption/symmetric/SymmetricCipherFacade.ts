@@ -1,12 +1,14 @@
 import { AesKey, FIXED_IV, generateIV, keyToUint8Array, uint8ArrayToKey } from "./SymmetricCipherUtils.js"
 import { AES_CBC_FACADE, AesCbcFacade } from "./AesCbcFacade.js"
 import { getSymmetricCipherVersion, SymmetricAeadCipherVersion, SymmetricAesCipherVersion, SymmetricCipherVersion } from "./SymmetricCipherVersion.js"
-import { isKeyVersion, KeyVersion, Nullable, stringToUtf8Uint8Array } from "@tutao/utils"
+import { isKeyVersion, KeyVersion, lazyMemoized, Nullable, stringToUtf8Uint8Array } from "@tutao/utils"
 import { AesKeyLength, getAndVerifyAesKeyLength } from "./AesKeyLength"
 import { AEAD_FACADE, AeadFacade } from "./AeadFacade.js"
-import { AeadSubKeys, AesSubKeys, SYMMETRIC_KEY_DERIVER, SymmetricKeyDeriver, SymmetricSubKeys } from "./SymmetricKeyDeriver.js"
+import { AeadSubKeys, AesCbcThenHmacSubKeys, AesSubKeys, SYMMETRIC_KEY_DERIVER, SymmetricKeyDeriver, SymmetricSubKeys } from "./SymmetricKeyDeriver.js"
 import { DomainSeparator, UNIT_SEPARATOR_CHAR } from "../../misc/Constants.js"
 import { CryptoError } from "../../error.js"
+import { ClientTypeModel } from "@tutao/typerefs"
+import { VersionedKey } from "../../CryptoWrapper"
 
 export const AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_GROUP_KEY_DOMAIN: DomainSeparator = `attributeEncGK${UNIT_SEPARATOR_CHAR}`
 export const AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_SESSION_KEY_DOMAIN: DomainSeparator = `attributeEncSK${UNIT_SEPARATOR_CHAR}`
@@ -216,6 +218,40 @@ export class InstanceDecryptor {
 			throw new CryptoError("Unsupported group key version number")
 		}
 	}
+}
+
+export class SubKeyProvider {
+	getSubKeys = lazyMemoized(() => {
+		switch (this.cipherVersion) {
+			case SymmetricCipherVersion.AesCbcThenHmac: {
+				if (this.sessionKey == null) {
+					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a session key!`)
+				}
+				return this.symmetricKeyDeriver.deriveSubKeys(this.sessionKey, SymmetricCipherVersion.AesCbcThenHmac) as AesCbcThenHmacSubKeys
+			}
+			case SymmetricCipherVersion.AeadWithGroupKey: {
+				if (this.groupKey == null || this.kdfNonce == null) {
+					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a group key and KDF nonce!`)
+				}
+				return this.symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(this.groupKey, this.kdfNonce, this.clientTypeModel.type)
+			}
+			case SymmetricCipherVersion.AeadWithSessionKey: {
+				if (this.sessionKey == null) {
+					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a session key!`)
+				}
+				return this.symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(this.sessionKey, this.clientTypeModel.type)
+			}
+		}
+	})
+
+	constructor(
+		readonly cipherVersion: Exclude<SymmetricCipherVersion, typeof SymmetricCipherVersion.UnusedReservedUnauthenticated>,
+		private readonly sessionKey: Nullable<AesKey>,
+		private readonly groupKey: Nullable<VersionedKey>,
+		private readonly kdfNonce: Nullable<Uint8Array>,
+		private readonly symmetricKeyDeriver: SymmetricKeyDeriver,
+		private readonly clientTypeModel: ClientTypeModel,
+	) {}
 }
 
 /**
@@ -444,6 +480,16 @@ export class SymmetricCipherFacade {
 				throw new Error("not yet enabled")
 			}
 		}
+	}
+
+	getSubKeyProvider(
+		cipherVersion: Exclude<SymmetricCipherVersion, typeof SymmetricCipherVersion.UnusedReservedUnauthenticated>,
+		sessionKey: Nullable<AesKey>,
+		groupKey: Nullable<VersionedKey>,
+		kdfNonce: Nullable<Uint8Array>,
+		clientTypeModel: ClientTypeModel,
+	) {
+		return new SubKeyProvider(cipherVersion, sessionKey, groupKey, kdfNonce, this.symmetricKeyDeriver, clientTypeModel)
 	}
 }
 export const SYMMETRIC_CIPHER_FACADE = new SymmetricCipherFacade(AES_CBC_FACADE, AEAD_FACADE, SYMMETRIC_KEY_DERIVER)

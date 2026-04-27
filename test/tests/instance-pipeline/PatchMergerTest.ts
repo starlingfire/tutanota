@@ -19,7 +19,16 @@ import { ServiceExecutor } from "../../../src/common/api/worker/rest/ServiceExec
 import { CacheStorage, DefaultEntityRestCache } from "../../../src/common/api/worker/rest/DefaultEntityRestCache"
 import { AsymmetricCryptoFacade } from "../../../src/common/api/worker/crypto/AsymmetricCryptoFacade"
 import { KeyRotationFacade } from "../../../src/common/api/worker/facades/KeyRotationFacade"
-import { AttributeModel, Entity, ModelValue, PatchOperationType, ServerModelParsedInstance, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import {
+	AttributeModel,
+	EncryptedModelValue,
+	Entity,
+	ModelValue,
+	PatchOperationType,
+	ServerModelParsedInstance,
+	sysTypeRefs,
+	tutanotaTypeRefs,
+} from "@tutao/typerefs"
 import { assertNotNull, base64ToUint8Array, downcast, noOp, Nullable, stringToBase64, stringToUtf8Uint8Array } from "@tutao/utils"
 import { RestClient } from "@tutao/rest-client"
 import {
@@ -189,7 +198,7 @@ o.spec("PatchMergerTest", () => {
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 
 			const subjectAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "subject"))
-			const valueType = mailTypeModel.values[subjectAttributeId] as ModelValue & { encrypted: true }
+			const valueType = mailTypeModel.values[subjectAttributeId] as EncryptedModelValue
 			let plaintext = "new subject"
 			let ciphertext = encryptValue(valueType, plaintext, sk)
 			const patches: Array<sysTypeRefs.Patch> = [
@@ -222,7 +231,7 @@ o.spec("PatchMergerTest", () => {
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 
 			const encryptionAuthStatusAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "encryptionAuthStatus"))
-			const valueType = mailTypeModel.values[encryptionAuthStatusAttributeId] as ModelValue & { encrypted: true }
+			const valueType = mailTypeModel.values[encryptionAuthStatusAttributeId] as EncryptedModelValue
 			const plaintext = EncryptionAuthStatus.TUTACRYPT_AUTHENTICATION_SUCCEEDED
 			const ciphertext = encryptValue(valueType, plaintext, sk)
 			const patches: Array<sysTypeRefs.Patch> = [
@@ -255,7 +264,7 @@ o.spec("PatchMergerTest", () => {
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 
 			const encryptionAuthStatusAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "encryptionAuthStatus"))
-			const valueType = mailTypeModel.values[encryptionAuthStatusAttributeId] as ModelValue & { encrypted: true }
+			const valueType = mailTypeModel.values[encryptionAuthStatusAttributeId] as EncryptedModelValue
 			const encryptionAuthStatusUntypedValue = convertJsToDbType(
 				mailTypeModel.values[encryptionAuthStatusAttributeId].type,
 				encryptValue(valueType, null, sk),
@@ -359,7 +368,7 @@ o.spec("PatchMergerTest", () => {
 
 			const senderAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "sender"))
 			const nameAttributeId = assertNotNull(AttributeModel.getAttributeId(mailAddressTypeModel, "name"))
-			const valueType = mailAddressTypeModel.values[nameAttributeId] as ModelValue & { encrypted: true }
+			const valueType = mailAddressTypeModel.values[nameAttributeId] as EncryptedModelValue
 
 			const pathString = `${senderAttributeId}/senderId/${nameAttributeId}`
 			let plaintext = "new name"

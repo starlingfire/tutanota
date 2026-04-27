@@ -6,6 +6,7 @@ import {
 	ClientModelParsedInstance,
 	ClientTypeModel,
 	ClientTypeReferenceResolver,
+	EncryptedModelValue,
 	hasError,
 	ModelValue,
 	ParsedValue,
@@ -35,7 +36,7 @@ import {
 	DomainSeparator,
 	InstanceDecryptor,
 	MissingSessionKey,
-	SymmetricAeadCipherVersion,
+	SymmetricAeadCipherVersionMaybeWithGroupKeyVersion,
 	SymmetricCipherFacade,
 	SymmetricCipherVersion,
 	SymmetricSubKeys,
@@ -45,6 +46,7 @@ import {
 import { convertDbToJsType, convertJsToDbType, decompressString, ModelMapper, valueToDefault } from "./ModelMapper.js"
 import { isWebClient, ProgrammingError } from "@tutao/app-env"
 import { EntityAdapter } from "./EntityAdapter.js"
+import { SubKeyProvider } from "../crypto/encryption/symmetric/SymmetricCipherFacade"
 
 export interface SymmetricGroupKeyLoader {
 	loadSymGroupKey(groupId: Id, requestedVersion: KeyVersion, currentGroupKey?: VersionedKey): Promise<AesKey>
@@ -93,7 +95,7 @@ export class CryptoMapper {
 				if (!valueInfo.encrypted) {
 					decrypted[valueId] = encryptedValue
 				} else {
-					const encryptedValueInfo = valueInfo as ModelValue & { encrypted: true }
+					const encryptedValueInfo = valueInfo as EncryptedModelValue
 					const encryptedString = encryptedValue as Base64
 					const fieldPath = `${fieldPathPrefix}${valueInfo.id}`
 					decrypted[valueId] = await this.decryptValue(encryptedValueInfo, encryptedString, instanceDecryptor, ownerGroupId, fieldPath)
@@ -189,24 +191,35 @@ export class CryptoMapper {
 	public async encryptParsedInstance(
 		clientTypeModel: ClientTypeModel,
 		parsedInstance: ClientModelParsedInstance,
-		sk: Nullable<AesKey>,
+		cipherVersion: Exclude<SymmetricCipherVersion, typeof SymmetricCipherVersion.UnusedReservedUnauthenticated>,
+		sessionKey: Nullable<AesKey>,
+		groupKey: Nullable<VersionedKey>,
+		kdfNonce: Nullable<Uint8Array>,
+		subKeyProvider: Nullable<SubKeyProvider> = null,
+		fieldPathPrefix: string = "",
+
+		subKeyInfo: Nullable<
+			| { cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac | typeof SymmetricCipherVersion.AeadWithSessionKey; sessionKey: AesKey }
+			| { cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey; groupKey: VersionedKey; kdfNonce: Uint8Array }
+			| SubKeyProvider
+		>,
 	): Promise<ClientModelEncryptedParsedInstance> {
-		let encrypted: ClientModelEncryptedParsedInstance = {} as ClientModelEncryptedParsedInstance
+		const encrypted: ClientModelEncryptedParsedInstance = {} as ClientModelEncryptedParsedInstance
+
+		if (subKeyProvider == null) {
+			subKeyProvider = this.symmetricCipherFacade.getSubKeyProvider(cipherVersion, sessionKey, groupKey, kdfNonce, clientTypeModel)
+		}
 
 		for (let valueId of Object.keys(clientTypeModel.values).map(Number)) {
-			let valueType = clientTypeModel.values[valueId]
-			let valueName = valueType.name
-			let value = parsedInstance[valueId] as Nullable<ParsedValue>
+			const valueType = clientTypeModel.values[valueId]
+			const value = parsedInstance[valueId] as Nullable<ParsedValue>
 
 			let encryptedValue
-			if (!valueType.encrypted) {
-				encryptedValue = value
-			} else if (sk != null) {
-				// the value is actually Uint8Array | null | undefined. null means we need to check that the default value wasn't changed,
-				// which happened above - so it's okay to roll null into undefined.
-				encryptedValue = this.encryptValue(valueType as ModelValue & { encrypted: true }, value, sk)
+			if (valueType.encrypted) {
+				const fieldPath = `${fieldPathPrefix}${valueId}`
+				encryptedValue = this.encryptValue(valueType as EncryptedModelValue, value, subKeyProvider.getSubKeys(), fieldPath)
 			} else {
-				throw new CryptoError(`Encrypting ${clientTypeModel.app}/${clientTypeModel.name}.${valueName} requires a session key!`)
+				encryptedValue = value
 			}
 
 			encrypted[valueId] = encryptedValue
@@ -218,7 +231,13 @@ export class CryptoMapper {
 				const appName = associationType.dependency ?? clientTypeModel.app
 				const aggregateTypeModel = await this.clientTypeReferenceResolver(new TypeRef(appName, associationType.refTypeId))
 				const aggregate = parsedInstance[associationId] as Array<ClientModelParsedInstance>
-				encrypted[associationId] = await this.encryptAggregateAssociation(aggregateTypeModel, aggregate, sk)
+				const fieldPathPrefixForThisAssociation = `${fieldPathPrefix}${associationId}/`
+				encrypted[associationId] = await this.encryptAggregateAssociation(
+					aggregateTypeModel,
+					aggregate,
+					subKeyProvider,
+					fieldPathPrefixForThisAssociation,
+				)
 			} else {
 				encrypted[associationId] = parsedInstance[associationId]
 			}
@@ -229,11 +248,25 @@ export class CryptoMapper {
 	private async encryptAggregateAssociation(
 		associationClientTypeModel: ClientTypeModel,
 		aggregateValues: Array<ClientModelParsedInstance>,
-		sk: Nullable<AesKey>,
+		subKeyProvider: SubKeyProvider,
+		fieldPathPrefix: string,
 	): Promise<Array<ClientModelEncryptedParsedInstance>> {
 		let encryptedAggregates: Array<ClientModelEncryptedParsedInstance> = []
 		for (const aggregate of aggregateValues) {
-			encryptedAggregates.push(await this.encryptParsedInstance(associationClientTypeModel, aggregate, sk))
+			const entityAdapter = await EntityAdapter.from(associationClientTypeModel, aggregate, this.modelMapper)
+			fieldPathPrefix = `${fieldPathPrefix}${entityAdapter._id as Id}/`
+			encryptedAggregates.push(
+				await this.encryptParsedInstance(
+					associationClientTypeModel,
+					aggregate,
+					subKeyProvider.cipherVersion,
+					null,
+					null,
+					null,
+					subKeyProvider,
+					fieldPathPrefix,
+				),
+			)
 		}
 
 		return encryptedAggregates
@@ -300,21 +333,21 @@ export class CryptoMapper {
 			}
 			const associatedData = stringToUtf8Uint8Array(domainSpecifier + fieldPath)
 			encryptedBytes = this.symmetricCipherFacade.encryptBytesWithAead(subKeys, bytes, associatedData)
-			encryptedBytes = concat(this.stuff(subKeys.cipherVersion.cipherVersion, groupKeyVersion), encryptedBytes)
+			encryptedBytes = concat(this.taggedCiphertextToVersionedCiphertext(subKeys.cipherVersion), encryptedBytes)
 		}
 		return uint8ArrayToBase64(encryptedBytes)
 	}
 
-	private stuff(cipherVersion: SymmetricAeadCipherVersion, groupKeyVersion: Nullable<KeyVersion>): Uint8Array {
-		switch (cipherVersion) {
+	private taggedCiphertextToVersionedCiphertext(cipherVersion: SymmetricAeadCipherVersionMaybeWithGroupKeyVersion): Uint8Array {
+		switch (cipherVersion.cipherVersion) {
 			case SymmetricCipherVersion.AeadWithSessionKey:
-				return Uint8Array.of(cipherVersion)
+				return Uint8Array.of(cipherVersion.cipherVersion)
 			case SymmetricCipherVersion.AeadWithGroupKey: {
 				const keyVersionLengthByte = 0
-				if (groupKeyVersion == null) {
+				if (cipherVersion.groupKeyVersion == null) {
 					throw new ProgrammingError("AEAD encryption with group key requires a group key version")
 				}
-				return Uint8Array.of(cipherVersion, keyVersionLengthByte, groupKeyVersion)
+				return Uint8Array.of(cipherVersion.cipherVersion, keyVersionLengthByte, cipherVersion.groupKeyVersion)
 			}
 		}
 	}

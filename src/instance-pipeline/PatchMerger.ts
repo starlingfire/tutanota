@@ -6,6 +6,7 @@
 import {
 	AssociationType,
 	AttributeModel,
+	EncryptedModelValue,
 	EncryptedParsedAssociation,
 	EncryptedParsedValue,
 	Entity,
@@ -277,7 +278,7 @@ export class PatchMerger {
 		const isValue = typeModel.values[attributeId] !== undefined
 		const isAggregation = typeModel.associations[attributeId] !== undefined && typeModel.associations[attributeId].type === AssociationType.Aggregation
 		if (isValue) {
-			const encryptedValueInfo = typeModel.values[attributeId] as ModelValue & { encrypted: true }
+			const encryptedValueInfo = typeModel.values[attributeId] as EncryptedModelValue
 			return this.instancePipeline.cryptoMapper.decryptValue(
 				encryptedValueInfo,
 				value as Base64,
