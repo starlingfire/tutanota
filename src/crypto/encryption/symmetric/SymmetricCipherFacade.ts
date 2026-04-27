@@ -1,6 +1,14 @@
 import { AesKey, FIXED_IV, generateIV, keyToUint8Array, uint8ArrayToKey } from "./SymmetricCipherUtils.js"
 import { AES_CBC_FACADE, AesCbcFacade } from "./AesCbcFacade.js"
-import { getSymmetricCipherVersion, SymmetricAeadCipherVersion, SymmetricAesCipherVersion, SymmetricCipherVersion } from "./SymmetricCipherVersion.js"
+import {
+	CiphertextWithVersionInfo,
+	CiphertextWithVersionInfoAes,
+	getSymmetricCipherVersion,
+	parseVersionedCipherText,
+	SymmetricAeadCipherVersion,
+	SymmetricAesCipherVersion,
+	SymmetricCipherVersion,
+} from "./SymmetricCipherVersion.js"
 import { isKeyVersion, KeyVersion, lazyMemoized, Nullable, stringToUtf8Uint8Array } from "@tutao/utils"
 import { AesKeyLength, getAndVerifyAesKeyLength } from "./AesKeyLength"
 import { AEAD_FACADE, AeadFacade } from "./AeadFacade.js"
@@ -66,24 +74,23 @@ export interface ValueDecryptor {
 class AesCbcDecryptor implements ValueDecryptor {
 	readonly requiredGroupKeyVersion = "none" as const
 	constructor(
-		private readonly ciphertext: Uint8Array,
+		private readonly ciphertextWithVersionInfo: CiphertextWithVersionInfoAes,
 		private readonly aesCbcFacade: AesCbcFacade,
-		private readonly cipherVersion: SymmetricAesCipherVersion,
 		private readonly sessionKey: AesKey,
 		private readonly instanceAesSubKeyCache: InstanceAesSubKeyCache,
 		private readonly symmetricKeyDeriver: SymmetricKeyDeriver,
 	) {}
 	getValue(): Uint8Array {
 		const instanceAesSubKeyCacheKey = {
-			cipherVersion: this.cipherVersion,
+			cipherVersion: this.ciphertextWithVersionInfo.cipherVersion,
 			aesKey: this.sessionKey,
 		}
 		let subKeys = this.instanceAesSubKeyCache.get(instanceAesSubKeyCacheKey)
 		if (subKeys === undefined) {
-			subKeys = this.symmetricKeyDeriver.deriveSubKeys(this.sessionKey, this.cipherVersion)
+			subKeys = this.symmetricKeyDeriver.deriveSubKeys(this.sessionKey, this.ciphertextWithVersionInfo.cipherVersion)
 			this.instanceAesSubKeyCache.set(instanceAesSubKeyCacheKey, subKeys)
 		}
-		return this.aesCbcFacade.decrypt(subKeys, this.ciphertext, true, true, this.cipherVersion)
+		return this.aesCbcFacade.decrypt(subKeys, this.ciphertextWithVersionInfo, true, true)
 	}
 }
 
@@ -161,26 +168,25 @@ export class InstanceDecryptor {
 		private readonly symmetricKeyDeriver: SymmetricKeyDeriver,
 	) {}
 
-	getValueDecryptor(ciphertext: Uint8Array, fieldPath: string): ValueDecryptor | MissingSessionKey {
-		const cipherVersion = getSymmetricCipherVersion(ciphertext)
-		switch (cipherVersion) {
+	getValueDecryptor(versionedCiphertext: Uint8Array, fieldPath: string): ValueDecryptor | MissingSessionKey {
+		const cipherTextWithVersionInfo = parseVersionedCipherText(versionedCiphertext) as CiphertextWithVersionInfo
+		switch (cipherTextWithVersionInfo.cipherVersion) {
 			case SymmetricCipherVersion.UnusedReservedUnauthenticated:
 			case SymmetricCipherVersion.AesCbcThenHmac: {
 				if (this.sessionKey === null) {
 					return MissingSessionKey
 				}
-				return new AesCbcDecryptor(ciphertext, this.aesCbcFacade, cipherVersion, this.sessionKey, this.instanceAesSubKeyCache, this.symmetricKeyDeriver)
+				return new AesCbcDecryptor(cipherTextWithVersionInfo, this.aesCbcFacade, this.sessionKey, this.instanceAesSubKeyCache, this.symmetricKeyDeriver)
 			}
 			case SymmetricCipherVersion.AeadWithGroupKey: {
 				if (this.nullableKdfNonce === null) {
 					throw new CryptoError("no kdf nonce for group key encrypted value")
 				}
-				const keyVersion = this.getGroupKeyVersion(ciphertext)
 				const associatedData = stringToUtf8Uint8Array(AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_GROUP_KEY_DOMAIN + fieldPath)
 				return new AeadWithGroupKeyDecryptor(
-					ciphertext,
+					cipherTextWithVersionInfo.ciphertext,
 					this.aeadFacade,
-					keyVersion,
+					cipherTextWithVersionInfo.groupKeyVersion,
 					this.nullableKdfNonce,
 					this.globalInstanceTypeId,
 					this.symmetricKeyDeriver,
@@ -194,7 +200,7 @@ export class InstanceDecryptor {
 				}
 				const associatedData = stringToUtf8Uint8Array(AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_SESSION_KEY_DOMAIN + fieldPath)
 				return new AeadWithSessionKeyDecryptor(
-					ciphertext,
+					cipherTextWithVersionInfo.ciphertext,
 					this.aeadFacade,
 					this.sessionKey,
 					this.globalInstanceTypeId,

@@ -1,12 +1,5 @@
-import { SymmetricCipherVersion, symmetricCipherVersionToUint8Array } from "./SymmetricCipherVersion.js"
-import {
-	bitArrayToUint8Array,
-	FIXED_IV,
-	IV_BYTE_LENGTH,
-	SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES,
-	SYMMETRIC_CIPHER_VERSION_PREFIX_LENGTH_BYTES,
-	uint8ArrayToBitArray,
-} from "./SymmetricCipherUtils"
+import { CiphertextWithVersionInfo, SymmetricCipherVersion, symmetricCipherVersionToUint8Array } from "./SymmetricCipherVersion.js"
+import { bitArrayToUint8Array, FIXED_IV, IV_BYTE_LENGTH, SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES, uint8ArrayToBitArray } from "./SymmetricCipherUtils"
 import { CryptoError } from "@tutao/crypto/error"
 import { assertNotNull, concat } from "@tutao/utils"
 import sjcl from "../../internal/sjcl"
@@ -65,29 +58,28 @@ export class AesCbcFacade {
 	 */
 	decrypt(
 		subKeys: SymmetricSubKeys,
-		cipherText: Uint8Array,
+		ciphertextWithVersionInfo: CiphertextWithVersionInfo,
 		ivIsPrepended: boolean,
 		padding: boolean,
-		cipherVersion: SymmetricCipherVersion,
 		skipAuthenticationEnforcement: boolean = false,
 	): Uint8Array {
-		this.tryToEnforceAuthentication(subKeys, cipherVersion, skipAuthenticationEnforcement)
-		let cipherTextWithoutMacAndVersionByte: Uint8Array
-		switch (cipherVersion) {
+		this.tryToEnforceAuthentication(subKeys, ciphertextWithVersionInfo.cipherVersion, skipAuthenticationEnforcement)
+		let ciphertext: Uint8Array
+		switch (ciphertextWithVersionInfo.cipherVersion) {
 			case SymmetricCipherVersion.UnusedReservedUnauthenticated:
-				cipherTextWithoutMacAndVersionByte = cipherText
+				ciphertext = ciphertextWithVersionInfo.ciphertext
 				break
 			case SymmetricCipherVersion.AesCbcThenHmac: {
 				const authenticationKey = assertNotNull(subKeys.authenticationKey)
 				let providedMacBytes
-				;({ cipherTextWithoutMacAndVersionByte, providedMacBytes } = this.extractMacAndCipherText(cipherText))
-				verifyHmacSha256(authenticationKey, cipherTextWithoutMacAndVersionByte, providedMacBytes as MacTag)
+				;({ ciphertext, providedMacBytes } = this.extractMacAndCiphertext(ciphertextWithVersionInfo.ciphertext))
+				verifyHmacSha256(authenticationKey, ciphertext, providedMacBytes)
 				break
 			}
 			default:
-				throw new Error("unexpected cipher version " + cipherVersion)
+				throw new Error("unexpected cipher version " + ciphertextWithVersionInfo.cipherVersion)
 		}
-		let { iv, aesCbcCiphertext } = this.getIvAndCipherText(ivIsPrepended, cipherTextWithoutMacAndVersionByte)
+		let { iv, aesCbcCiphertext } = this.getIvAndCiphertext(ivIsPrepended, ciphertext)
 		try {
 			return bitArrayToUint8Array(
 				sjcl.mode.cbc.decrypt(
@@ -121,14 +113,14 @@ export class AesCbcFacade {
 			case SymmetricCipherVersion.AesCbcThenHmac: {
 				const authenticationKey = assertNotNull(subKeys.authenticationKey)
 				let providedMacBytes
-				;({ cipherTextWithoutMacAndVersionByte, providedMacBytes } = this.extractMacAndCipherText(cipherText))
+				;({ cipherTextWithoutMacAndVersionByte, providedMacBytes } = this.extractMacAndCiphertext(cipherText))
 				await verifyHmacSha256Async(authenticationKey, cipherTextWithoutMacAndVersionByte, providedMacBytes)
 				break
 			}
 			default:
 				throw new Error("unexpected cipher version " + cipherVersion)
 		}
-		let { iv, aesCbcCiphertext } = this.getIvAndCipherText(ivIsPrepended, cipherTextWithoutMacAndVersionByte)
+		let { iv, aesCbcCiphertext } = this.getIvAndCiphertext(ivIsPrepended, cipherTextWithoutMacAndVersionByte)
 		try {
 			const encryptionKey = await subtle.importKey("raw", bitArrayToUint8Array(subKeys.encryptionKey), "AES-CBC", false, ["decrypt"])
 			return new Uint8Array(await subtle.decrypt({ name: "AES-CBC", iv }, encryptionKey, aesCbcCiphertext))
@@ -137,19 +129,16 @@ export class AesCbcFacade {
 		}
 	}
 
-	private extractMacAndCipherText(cipherText: Uint8Array): {
-		cipherTextWithoutMacAndVersionByte: Uint8Array
+	private extractMacAndCiphertext(taggedCiphertext: Uint8Array): {
+		ciphertext: Uint8Array
 		providedMacBytes: MacTag
 	} {
-		const cipherTextWithoutMacAndVersionByte = cipherText.subarray(
-			SYMMETRIC_CIPHER_VERSION_PREFIX_LENGTH_BYTES,
-			cipherText.length - SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES,
-		)
-		const providedMacBytes = cipherText.subarray(cipherText.length - SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES, cipherText.length) as MacTag
-		return { cipherTextWithoutMacAndVersionByte, providedMacBytes }
+		const ciphertext = taggedCiphertext.subarray(0, taggedCiphertext.length - SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES)
+		const providedMacBytes = taggedCiphertext.subarray(taggedCiphertext.length - SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES) as MacTag
+		return { ciphertext, providedMacBytes }
 	}
 
-	private getIvAndCipherText(ivIsPrepended: boolean, cipherTextWithoutMacAndVersionByte: Uint8Array) {
+	private getIvAndCiphertext(ivIsPrepended: boolean, cipherTextWithoutMacAndVersionByte: Uint8Array) {
 		let iv: Uint8Array
 		let aesCbcCiphertext: Uint8Array
 		if (ivIsPrepended) {
