@@ -171,8 +171,7 @@ class OTest {
 				testResults: await promiseMap(spec.tests, async (test) => {
 					if (
 						(specMatches || (filter !== "" && test.name.includes(filter)) || (regexp !== "" && test.name.match(regexp))) &&
-						exclude !== "" &&
-						!test.name.includes(exclude)
+						!(exclude !== "" && test.name.includes(exclude))
 					) {
 						printSpecOnce()
 						printSpecOnce = () => {}
