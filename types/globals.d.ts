@@ -120,3 +120,8 @@ interface NativeApp {
 
 	startWebMessageChannel() // Available in android
 }
+
+// AppType is defined in @tutao/app-env
+// Do not import the enum here since this will break globals.d.ts
+
+declare const APP_TYPE: AppType

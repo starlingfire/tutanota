@@ -6,4 +6,3 @@ export const enum AppType {
 	Mail = "1",
 	Calendar = "2",
 }
-export declare const APP_TYPE: AppType
