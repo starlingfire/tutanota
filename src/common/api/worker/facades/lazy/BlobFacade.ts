@@ -39,7 +39,7 @@ import { BlobAccessTokenFacade, BlobLoadOptions } from "../../../../../network/f
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { CryptoError } from "@tutao/crypto/error"
 import { TransferId, UploadProgressInfo } from "../../../common/drive/DriveTypes"
-import { CancelledError } from "../../../common/error/CancelledError"
+import { CancelledError } from "@tutao/app-env"
 import { TransferProgressDispatcher } from "../../../main/TransferProgressDispatcher"
 
 assertWorkerOrNode()

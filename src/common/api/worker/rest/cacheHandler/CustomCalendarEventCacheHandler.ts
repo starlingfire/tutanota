@@ -1,6 +1,6 @@
 import { CustomCacheHandler } from "../../../../../network/offline/CustomCacheHandler"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { Range } from "../DefaultEntityRestCache"
+import { Range } from "@tutao/network"
 import { TypeModelResolver } from "@tutao/typerefs"
 import { ServerModelParsedInstance, TypeModel } from "@tutao/typerefs"
 import { EntityRestClient } from "@tutao/network"

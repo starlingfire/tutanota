@@ -26,6 +26,9 @@
 		},
 		{
 			"path": "tsconfig.utils.json"
+		},
+		{
+			"path": "tsconfig.native-bridge.json"
 		}
 	]
 }

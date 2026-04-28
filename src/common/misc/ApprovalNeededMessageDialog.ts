@@ -7,7 +7,7 @@ import { Keys } from "@tutao/app-env"
 import { BannerButton, BannerButtonAttrs } from "../gui/base/buttons/BannerButton"
 import { theme } from "../gui/theme"
 import { LoginButton, LoginButtonAttrs } from "../gui/base/buttons/LoginButton"
-import { CancelledError } from "../api/common/error/CancelledError"
+import { CancelledError } from "@tutao/app-env"
 import { locator } from "../api/main/CommonLocator"
 import { ApprovalStatus } from "@tutao/app-env"
 

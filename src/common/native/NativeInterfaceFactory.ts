@@ -1,7 +1,5 @@
 import { NativeInterfaceMain } from "./NativeInterfaceMain.js"
 import { NativePushServiceApp } from "./NativePushServiceApp.js"
-import { NativeFileApp } from "@tutao/native-bridge/common"
-import { isBrowser, isDesktop, Mode, ProgrammingError } from "@tutao/app-env"
 import {
 	CommonNativeFacade,
 	CommonSystemFacade,
@@ -24,6 +22,7 @@ import {
 	MobileSystemFacadeSendDispatcher,
 	NativeCredentialsFacade,
 	NativeCredentialsFacadeSendDispatcher,
+	NativeFileApp,
 	NativeMailImportFacade,
 	NativeMailImportFacadeSendDispatcher,
 	NativePushFacadeSendDispatcher,
@@ -34,14 +33,12 @@ import {
 	ThemeFacadeSendDispatcher,
 	WebGlobalDispatcher,
 } from "@tutao/native-bridge/common"
-import { CryptoFacade } from "../../../network/crypto/CryptoFacade.js"
-import { EntityClient } from "../../../network/EntityClient.js"
-import { deviceConfig } from "../../misc/DeviceConfig.js"
-import { CalendarFacade } from "../../api/worker/facades/lazy/CalendarFacade.js"
-import { LoginController } from "../../api/main/LoginController.js"
+import { isBrowser, isDesktop, Mode, ProgrammingError } from "@tutao/app-env"
+import { CryptoFacade, EntityClient } from "@tutao/network"
+import { deviceConfig } from "../misc/DeviceConfig.js"
+import { CalendarFacade } from "../api/worker/facades/lazy/CalendarFacade.js"
+import { LoginController } from "../api/main/LoginController.js"
 import { WebMobileFacade } from "./WebMobileFacade.js"
-
-import { AppType } from "../../../types/globals"
 
 export type NativeInterfaces = {
 	native: NativeInterfaceMain

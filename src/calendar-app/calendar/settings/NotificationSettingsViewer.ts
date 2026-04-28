@@ -11,7 +11,6 @@ import { NotificationTargetsList, NotificationTargetsListAttrs } from "../../../
 import { calendarLocator } from "../../calendarLocator.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
-import { AppType } from "../../../../types/globals"
 
 export class NotificationSettingsViewer implements UpdatableSettingsViewer {
 	private currentIdentifier: string | null = null

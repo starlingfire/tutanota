@@ -8,9 +8,8 @@ import { getCleanedMailAddress } from "../../common/misc/parsing/MailAddressPars
 import { PushServiceType, UpgradePromptType } from "@tutao/app-env"
 import { showProgressDialog } from "../../common/gui/dialogs/ProgressDialog.js"
 import { LoginController } from "../../common/api/main/LoginController.js"
-import { EntityClient } from "../../network/EntityClient.js"
+import { EntityClient } from "@tutao/network"
 import { sysTypeRefs } from "@tutao/typerefs"
-import { AppType } from "../../../types/globals"
 
 export class AddNotificationEmailDialog {
 	constructor(

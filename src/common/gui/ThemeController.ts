@@ -17,7 +17,6 @@ import { getCalendarLogoSvg, getMailLogoSvg } from "./base/Logo"
 import { ThemeFacade } from "@tutao/native-bridge/common"
 import type { WhitelabelThemeGenerator } from "./WhitelabelThemeGenerator"
 import { isApp, isDesktop } from "@tutao/app-env"
-import { AppType } from "../../../types/globals"
 
 assertMainOrNodeBoot()
 
