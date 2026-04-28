@@ -25,7 +25,7 @@ import {
 	TypeRef,
 } from "@tutao/typerefs"
 import { assertNotNull, downcast, getDayShifted, getFirstOrThrow, lastThrow, mapNullable, promiseMap, typedKeys } from "@tutao/utils"
-import { DateProvider } from "../../../../src/network/utils/DateProvider.js"
+import { DateProvider } from "../../../../src/utils/DateProvider.js"
 import { OfflineStorageMigrator } from "../../../../src/network/offline/OfflineStorageMigrator.js"
 import { SqlType, untagSqlObject } from "../../../../src/typerefs/SqlValue.js"
 import { AccountType, FREE_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS, MailSetKind } from "@tutao/app-env"

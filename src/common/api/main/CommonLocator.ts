@@ -37,7 +37,7 @@ import type { UserManagementFacade } from "../worker/facades/lazy/UserManagement
 import { RecoverCodeFacade } from "../../../network/facades/lazy/RecoverCodeFacade.js"
 import { ContactFacade } from "../worker/facades/lazy/ContactFacade.js"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
-import { CryptoFacade } from "../../../network/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../network/crypto/facades/CryptoFacade.js"
 import { WorkerFacade } from "../worker/facades/WorkerFacade.js"
 import { WebsocketConnectivityModel } from "../../misc/WebsocketConnectivityModel.js"
 import type { MailboxDetail, MailboxModel } from "../../mailFunctionality/MailboxModel.js"

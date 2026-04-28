@@ -1,6 +1,6 @@
 import { ArchiveDataType, assertWorkerOrNode, BlobAccessTokenKind, ProgrammingError } from "@tutao/app-env"
 import { IServiceExecutor } from "../ServiceRequest"
-import { DateProvider } from "../utils/DateProvider.js"
+import { DateProvider } from "../../utils/DateProvider.js"
 import { AuthDataProvider } from "../UserFacade.js"
 import { deduplicate, first, isEmpty, lazyMemoized } from "@tutao/utils"
 import { BlobReferencingInstance, storageServices, storageTypeRefs, TypeModelResolver, TypeRef } from "@tutao/typerefs"

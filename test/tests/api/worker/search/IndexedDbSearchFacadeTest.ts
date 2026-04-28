@@ -18,7 +18,7 @@ import {
 	SearchRestriction,
 	SearchResult,
 } from "../../../../../src/common/api/worker/search/SearchTypes.js"
-import { Base64, groupBy, numberRange, splitInChunks } from "@tutao/utils"
+import { groupBy, numberRange, splitInChunks } from "@tutao/utils"
 import { appendBinaryBlocks } from "../../../../../src/common/api/worker/search/SearchIndexEncoding.js"
 import { createSearchIndexDbStub, DbStub, DbStubTransaction } from "./DbStub.js"
 import type { BrowserData } from "../../../../../src/app-env/ClientConstants.js"

@@ -1,6 +1,5 @@
 import {
 	assertNotNull,
-	Base64,
 	base64ExtToBase64,
 	base64ToBase64Ext,
 	base64ToBase64Url,
@@ -13,7 +12,7 @@ import {
 import { elementIdPart, GENERATED_MAX_ID, sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { _encryptKeyWithVersionedKey, aes256RandomKey, base64ToKey, keyToUint8Array, sha256Hash } from "@tutao/crypto"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
-import { CryptoFacade } from "../../../../../network/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../../../network/crypto/facades/CryptoFacade.js"
 import { UserFacade } from "../../../../../network/UserFacade.js"
 import { GroupType, ProgrammingError } from "@tutao/app-env"
 import { CustomerFacade } from "./CustomerFacade.js"

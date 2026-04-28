@@ -43,7 +43,7 @@ import { UsageTestController } from "@tutao/usagetests"
 import { EphemeralUsageTestStorage, StorageBehavior, UsageTestModel } from "../common/misc/UsageTestModel.js"
 import { NewsModel } from "../common/misc/news/NewsModel.js"
 import { IServiceExecutor } from "../network/ServiceRequest.js"
-import { CryptoFacade } from "../network/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../network/crypto/facades/CryptoFacade.js"
 import {
 	CommonSystemFacade,
 	ContactSuggestion,

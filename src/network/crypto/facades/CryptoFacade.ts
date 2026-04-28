@@ -48,7 +48,7 @@ import {
 import { RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod } from "@tutao/rest-client/types"
 import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
-import type { EntityClient } from "../EntityClient"
+import type { EntityClient } from "../../EntityClient"
 import {
 	Aes256Key,
 	aes256RandomKey,
@@ -68,19 +68,19 @@ import {
 	VersionedKey,
 	X25519PublicKey,
 } from "@tutao/crypto"
-import { RecipientNotResolvedError } from "./error/RecipientNotResolvedError"
-import { IServiceExecutor } from "../ServiceRequest"
-import { UserFacade } from "../UserFacade"
-import { KeyLoaderFacade } from "./facades/KeyLoaderFacade.js"
+import { RecipientNotResolvedError } from "../error/RecipientNotResolvedError"
+import { IServiceExecutor } from "../../ServiceRequest"
+import { UserFacade } from "../../UserFacade"
+import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { EntityAdapter, InstancePipeline, SessionKeyResolver } from "@tutao/instance-pipeline"
 import { AsymmetricCryptoFacade, AuthenticateSenderReturnType } from "./AsymmetricCryptoFacade.js"
-import { PublicEncryptionKeyProvider } from "./facades/PublicEncryptionKeyProvider.js"
-import { KeyRotationFacade } from "./facades/KeyRotationFacade.js"
+import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
+import { KeyRotationFacade } from "./KeyRotationFacade.js"
 import { OwnerKeyProvider, typeModelToRestPath } from "@tutao/network"
-import { KeyVerificationMismatchError } from "./error/KeyVerificationMismatchError"
+import { KeyVerificationMismatchError } from "../error/KeyVerificationMismatchError"
 import { NotFoundError } from "@tutao/rest-client/error"
-import { isOfflineError } from "../error/NetworkErrorUtils"
-import { CacheManagementInterface } from "./entityCache/CacheManagementInterface"
+import { isOfflineError } from "../../error/NetworkErrorUtils"
+import { CacheManagementInterface } from "../entityCache/CacheManagementInterface"
 
 assertWorkerOrNode()
 

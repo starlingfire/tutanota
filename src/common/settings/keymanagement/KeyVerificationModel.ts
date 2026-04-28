@@ -1,5 +1,5 @@
 import { KeyVerificationFacade } from "../../../network/crypto/facades/lazy/KeyVerificationFacade"
-import { assertNotNull, Hex } from "@tutao/utils"
+import { assertNotNull } from "@tutao/utils"
 import { IdentityKeySourceOfTrust, IdentityKeyVerificationMethod, PublicKeyIdentifierType } from "@tutao/app-env"
 import { MobileSystemFacade } from "@tutao/native-bridge/common"
 import { KeyVerificationScanCompleteMetric, KeyVerificationUsageTestUtils } from "./KeyVerificationUsageTestUtils"

@@ -8,7 +8,7 @@ import { createTestEntity } from "../../../TestUtils.js"
 import { arrayEquals, freshVersioned } from "@tutao/utils"
 import { EntityRestClientLoadOptions } from "@tutao/network"
 import { AdminKeyLoaderFacade } from "../../../../../src/network/crypto/facades/AdminKeyLoaderFacade"
-import { DateProvider } from "../../../../../src/network/utils/DateProvider"
+import { DateProvider } from "../../../../../src/utils/DateProvider"
 import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 
 o.spec("MailAddressFacadeTest", function () {

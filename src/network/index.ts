@@ -1,7 +1,7 @@
 export * from "./EntityRestClient"
 export * from "./ServiceExecutor"
 export * from "./RestClientIdUtils"
-export * from "./crypto/CryptoFacade"
+export * from "./crypto/facades/CryptoFacade"
 export { EntityClient } from "./EntityClient"
 export { Range } from "./offline/OfflineStorage"
 export { WsConnectionState } from "./Constants"

@@ -1,5 +1,5 @@
 import o, { assertThrows } from "@tutao/otest"
-import { AsymmetricCryptoFacade } from "../../../../src/network/crypto/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade } from "../../../../src/network/crypto/facades/AsymmetricCryptoFacade.js"
 import { RsaImplementation } from "../../../../src/native-bridge/worker/RsaImplementation.js"
 import { PQFacade } from "../../../../src/network/crypto/facades/PQFacade.js"
 import { matchers, object, verify, when } from "testdouble"

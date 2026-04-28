@@ -3,7 +3,7 @@ import { PingAdapter, PingIdTuple, Stage, UsageTest, UsageTestController } from 
 import { assertNotNull, neverNull } from "@tutao/utils"
 import { UsageTestMetricType } from "@tutao/app-env"
 import { SuspensionError } from "../api/common/error/SuspensionError"
-import { DateProvider } from "../../network/utils/DateProvider.js"
+import { DateProvider } from "../../utils/DateProvider.js"
 import { IServiceExecutor } from "../../network/ServiceRequest"
 import { lang, TranslationKey } from "./LanguageViewModel"
 import stream from "mithril/stream"

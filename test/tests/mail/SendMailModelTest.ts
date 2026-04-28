@@ -22,7 +22,7 @@ import { RecipientField } from "../../../src/common/mailFunctionality/SharedMail
 import { getContactDisplayName } from "../../../src/common/contactsFunctionality/ContactUtils.js"
 import { ConfigurationDatabase } from "../../../src/common/api/worker/facades/lazy/ConfigurationDatabase"
 import { SyncTracker } from "../../../src/common/api/main/SyncTracker"
-import { DateProvider } from "../../../src/network/utils/DateProvider"
+import { DateProvider } from "../../../src/utils/DateProvider"
 import { ProgrammingError } from "@tutao/app-env"
 import { noPatchesAndInstance } from "../api/worker/EventBusClientTest"
 import { ConversationType, GroupType, OperationType } from "../../../src/app-env"

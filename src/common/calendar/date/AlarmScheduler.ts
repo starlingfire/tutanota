@@ -1,7 +1,7 @@
 import type { Thunk } from "@tutao/utils"
 import type { ScheduledTimeoutId, Scheduler } from "../../../common/api/common/utils/Scheduler.js"
 import { calculateAlarmTime, findNextAlarmOccurrence, getEventStartByTimes, getValidTimeZone, parseAlarmInterval } from "./CalendarUtils.js"
-import { DateProvider } from "../../../network/utils/DateProvider.js"
+import { DateProvider } from "../../../utils/DateProvider.js"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 type NotificationSender = (eventTime: Date, summary: string) => void

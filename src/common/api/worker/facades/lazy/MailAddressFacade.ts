@@ -7,7 +7,7 @@ import { assertNotNull, delay, findAndRemove, getFirstOrThrow, KeyVersion, ofCla
 import { getEnabledMailAddressesForGroupInfo } from "../../../../../network/GroupUtils.js"
 import * as restError from "@tutao/rest-client/error"
 import { AdminKeyLoaderFacade } from "../../../../../network/crypto/facades/AdminKeyLoaderFacade"
-import { DateProvider } from "../../../../../network/utils/DateProvider"
+import { DateProvider } from "../../../../../utils/DateProvider"
 import { VersionedKey } from "@tutao/crypto"
 
 assertWorkerOrNode()

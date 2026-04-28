@@ -1,6 +1,6 @@
 import o, { spy } from "@tutao/otest"
 import { arrayEquals, assertNotNull, hexToUint8Array, KeyVersion, neverNull, noOp, utf8Uint8ArrayToString, Versioned } from "@tutao/utils"
-import { CryptoFacade } from "../../../../src/network/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../../src/network/crypto/facades/CryptoFacade.js"
 import {
 	BucketPermissionType,
 	CryptoProtocolVersion,
@@ -65,7 +65,7 @@ import { encodePQMessage, PQBucketKeyEncapsulation } from "../../../../src/netwo
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver } from "../../TestUtils.js"
 import { RSA_TEST_KEYPAIR } from "../../api/worker/facades/RsaPqPerformanceTest.js"
 import { DefaultEntityRestCache } from "../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
-import { AsymmetricCryptoFacade } from "../../../../src/network/crypto/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade } from "../../../../src/network/crypto/facades/AsymmetricCryptoFacade.js"
 import { VerifiedPublicEncryptionKey } from "../../../../src/network/crypto/facades/lazy/KeyVerificationFacade"
 import { KeyLoaderFacade } from "../../../../src/network/crypto/facades/KeyLoaderFacade.js"
 import { PublicEncryptionKeyProvider } from "../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"

@@ -61,7 +61,7 @@ import { KeyLoaderFacade } from "../../../network/crypto/facades/KeyLoaderFacade
 import { getIndexerMetaData, updateEncryptionMetadata } from "../../../common/api/worker/facades/lazy/ConfigurationDatabase.js"
 import { Indexer, IndexerInitParams } from "./Indexer"
 import { EncryptedDbWrapper } from "../../../common/api/worker/search/EncryptedDbWrapper"
-import { DateProvider } from "../../../network/utils/DateProvider"
+import { DateProvider } from "../../../utils/DateProvider"
 import { IndexingNotSupportedError } from "../../../common/api/common/error/IndexingNotSupportedError"
 import { OutOfSyncError } from "../../../network/error/OutOfSyncError"
 

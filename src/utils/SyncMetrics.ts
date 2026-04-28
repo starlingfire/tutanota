@@ -1,4 +1,4 @@
-import { Nullable } from "@tutao/utils"
+import { Nullable } from "./index"
 
 /**
  * Metrics sum up of time periods

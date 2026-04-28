@@ -3,7 +3,7 @@ import { MailFacade, phishingMarkerValue, validateMimeTypesForAttachments } from
 import { DataFile, elementIdPart, getElementId, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
 import { CryptoProtocolVersion, GroupType, MailAuthenticationStatus, MAX_NBR_OF_MAILS_SYNC_OPERATION, ReportedMailFieldType } from "../../../../../src/app-env"
 import { matchers, object, when } from "testdouble"
-import { CryptoFacade } from "../../../../../src/network/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../../../src/network/crypto/facades/CryptoFacade.js"
 import { IServiceExecutor } from "../../../../../src/network/ServiceRequest.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { BlobFacade } from "../../../../../src/common/api/worker/facades/lazy/BlobFacade.js"

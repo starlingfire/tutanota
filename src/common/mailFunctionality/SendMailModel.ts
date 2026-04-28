@@ -42,7 +42,7 @@ import { MailFacade } from "../api/worker/facades/lazy/MailFacade.js"
 import { EntityClient } from "../../network/EntityClient.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { EventController } from "../api/main/EventController.js"
-import { DateProvider } from "../../network/utils/DateProvider.js"
+import { DateProvider } from "../../utils/DateProvider.js"
 
 import { UserController } from "../api/main/UserController.js"
 import { cleanMailAddress, findRecipientWithAddress } from "../api/common/utils/CommonCalendarUtils.js"

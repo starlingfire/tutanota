@@ -33,7 +33,6 @@ import { EncodeOptions, Token, Type } from "cborg"
 import {
 	assert,
 	assertNotNull,
-	Base64Ext,
 	getFirstOrThrow,
 	groupBy,
 	groupByAndMap,
@@ -44,7 +43,7 @@ import {
 	typedEntries,
 	typedValues,
 } from "@tutao/utils"
-import { DateProvider } from "../utils/DateProvider.js"
+import { DateProvider } from "../../utils/DateProvider.js"
 import { TokenOrNestedTokens } from "cborg/interface"
 import { OfflineStorageMigrator } from "./OfflineStorageMigrator.js"
 import { CustomCacheHandlerMap } from "./CustomCacheHandler.js"
@@ -53,7 +52,7 @@ import { OutOfSyncError } from "../error/OutOfSyncError.js"
 import { sql, SqlFragment } from "./Sql.js"
 import { ModelMapper } from "@tutao/instance-pipeline"
 import { collapseId, expandId } from "@tutao/network"
-import { Category, syncMetrics } from "../utils/SyncMetrics"
+import { Category, syncMetrics } from "../../utils/SyncMetrics"
 import { isBrowser, isDesktop, Mode } from "@tutao/app-env"
 import { CacheStorage, LastUpdateTime } from "./CacheStorage"
 

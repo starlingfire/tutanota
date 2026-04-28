@@ -26,7 +26,7 @@ import {
 	stringToUtf8Uint8Array,
 	uint8arrayToCustomId,
 } from "@tutao/utils"
-import { CryptoFacade } from "../../../../../network/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../../../network/crypto/facades/CryptoFacade.js"
 import { DefaultEntityRestCache } from "../../rest/DefaultEntityRestCache.js"
 import * as restError from "@tutao/rest-client/error"
 import { EntityClient, loadMultipleFromLists } from "../../../../../network/EntityClient.js"

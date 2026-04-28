@@ -1,15 +1,12 @@
 import {
 	arrayEquals,
 	assertNotNull,
-	Base64,
 	base64ToBase64Ext,
 	base64ToBase64Url,
 	base64ToUint8Array,
-	Base64Url,
 	base64UrlToBase64,
 	defer,
 	DeferredObject,
-	Hex,
 	hexToUint8Array,
 	lazyAsync,
 	neverNull,
@@ -67,7 +64,7 @@ import {
 	TotpVerifier,
 	uint8ArrayToKey,
 } from "@tutao/crypto"
-import { CryptoFacade } from "./crypto/CryptoFacade"
+import { CryptoFacade } from "./crypto/facades/CryptoFacade"
 import { IServiceExecutor } from "./ServiceRequest"
 import { AuthDataProvider, UserFacade } from "./UserFacade"
 import { EntropyFacade } from "./crypto/facades/EntropyFacade.js"

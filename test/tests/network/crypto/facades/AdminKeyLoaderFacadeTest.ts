@@ -3,7 +3,7 @@ import { UserFacade } from "../../../../../src/network/UserFacade.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade.js"
 import { CacheManagementFacade } from "../../../../../src/common/api/worker/facades/lazy/CacheManagementFacade.js"
-import { AsymmetricCryptoFacade } from "../../../../../src/network/crypto/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade } from "../../../../../src/network/crypto/facades/AsymmetricCryptoFacade.js"
 import { matchers, object, verify, when } from "testdouble"
 import {
 	AesKey,

@@ -1,4 +1,3 @@
-import { Base64, Base64Url } from "@tutao/utils"
 import { CredentialType } from "@tutao/app-env"
 
 export const enum WsConnectionState {

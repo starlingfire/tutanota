@@ -1,7 +1,7 @@
 import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../../offline/IdentityKeyTrustDatabase"
 import { KeyVerificationMismatchError } from "../../error/KeyVerificationMismatchError"
 import { assertWorkerOrNode, EncryptionKeyVerificationState, IdentityKeySourceOfTrust, ProgrammingError, PublicKeyIdentifierType } from "@tutao/app-env"
-import { concat, Hex, uint8ArrayToHex, Versioned } from "@tutao/utils"
+import { concat, uint8ArrayToHex, Versioned } from "@tutao/utils"
 import { ed25519PublicKeyToBytes, PublicKey, sha256Hash } from "@tutao/crypto"
 import { SigningKeyPairType, SigningPublicKey } from "../Ed25519Facade"
 import { PublicKeySignatureFacade } from "../PublicKeySignatureFacade"

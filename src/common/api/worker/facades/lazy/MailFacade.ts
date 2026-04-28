@@ -1,4 +1,4 @@
-import type { CryptoFacade } from "../../../../../network/crypto/CryptoFacade.js"
+import type { CryptoFacade } from "../../../../../network/crypto/facades/CryptoFacade.js"
 import {
 	containsId,
 	DataFile,

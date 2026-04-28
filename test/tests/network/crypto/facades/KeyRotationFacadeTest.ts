@@ -50,7 +50,7 @@ import {
 	TutanotaError,
 } from "@tutao/app-env"
 import { sysServices, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import { CryptoFacade } from "../../../../../src/network/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../../../src/network/crypto/facades/CryptoFacade.js"
 import { assertNotNull, concat, findAllAndRemove, lazyAsync, lazyMemoized, Versioned } from "@tutao/utils"
 import { RecoverCodeFacade } from "../../../../../src/network/facades/lazy/RecoverCodeFacade.js"
 import { UserFacade } from "../../../../../src/network/UserFacade.js"
@@ -58,7 +58,7 @@ import { ShareFacade } from "../../../../../src/network/facades/lazy/ShareFacade
 import { GroupManagementFacade } from "../../../../../src/network/facades/lazy/GroupManagementFacade.js"
 import { RecipientsNotFoundError } from "../../../../../src/network/crypto/error/RecipientsNotFoundError.js"
 import * as restError from "@tutao/rest-client/error"
-import { AsymmetricCryptoFacade, PubEncSymKey } from "../../../../../src/network/crypto/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade, PubEncSymKey } from "../../../../../src/network/crypto/facades/AsymmetricCryptoFacade.js"
 import { CryptoError } from "@tutao/crypto/error"
 import { PublicEncryptionKeyProvider } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
 import { PublicKeySignatureFacade } from "../../../../../src/network/crypto/facades/PublicKeySignatureFacade"

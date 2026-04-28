@@ -1,4 +1,4 @@
-import { assertNotNull, type Hex, KeyVersion, uint8ArrayToHex } from "@tutao/utils"
+import { assertNotNull, KeyVersion, uint8ArrayToHex } from "@tutao/utils"
 import { LoginFacade } from "../../LoginFacade.js"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import {

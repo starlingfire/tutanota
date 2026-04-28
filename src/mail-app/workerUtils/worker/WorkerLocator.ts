@@ -42,7 +42,7 @@ import {
 	SqlCipherFacade,
 	SqlCipherFacadeSendDispatcher,
 } from "@tutao/native-bridge/common"
-import { CryptoFacade } from "../../../network/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../network/crypto/facades/CryptoFacade.js"
 import { AdminClientDummyEntityRestCache } from "../../../common/api/worker/rest/AdminClientDummyEntityRestCache.js"
 import { SleepDetector } from "../../../common/api/worker/utils/SleepDetector.js"
 import { SchedulerImpl } from "../../../common/api/common/utils/Scheduler.js"
@@ -72,7 +72,7 @@ import { ApplicationTypesFacade, InstancePipeline, PatchMerger, UpdateAppTypesHa
 import { RecoverCodeFacade } from "../../../network/facades/lazy/RecoverCodeFacade.js"
 import { CacheManagementFacade } from "../../../common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { MailOfflineCleaner } from "../offline/MailOfflineCleaner.js"
-import { AsymmetricCryptoFacade } from "../../../network/crypto/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade } from "../../../network/crypto/facades/AsymmetricCryptoFacade.js"
 import { KeyVerificationFacade } from "../../../network/crypto/facades/lazy/KeyVerificationFacade"
 import { PublicEncryptionKeyProvider } from "../../../network/crypto/facades/PublicEncryptionKeyProvider.js"
 import { EphemeralCacheStorage } from "../../../common/api/worker/rest/EphemeralCacheStorage.js"
@@ -87,7 +87,7 @@ import { CustomCacheHandlerMap } from "../../../network/offline/CustomCacheHandl
 import { CustomUserCacheHandler } from "../../../common/api/worker/rest/cacheHandler/CustomUserCacheHandler"
 import { CustomCalendarEventCacheHandler } from "../../../common/api/worker/rest/cacheHandler/CustomCalendarEventCacheHandler"
 import { CustomMailEventCacheHandler } from "../../../common/api/worker/rest/cacheHandler/CustomMailEventCacheHandler"
-import { DateProvider } from "../../../network/utils/DateProvider"
+import { DateProvider } from "../../../utils/DateProvider"
 import type { ContactSearchFacade } from "../index/ContactSearchFacade"
 import type { IndexedDbSearchFacade } from "../index/IndexedDbSearchFacade.js"
 import type { OfflineStorageSearchFacade } from "../index/OfflineStorageSearchFacade.js"

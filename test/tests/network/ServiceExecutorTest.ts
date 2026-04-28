@@ -2,7 +2,7 @@ import o, { assertThrows, verify } from "@tutao/otest"
 import { ServiceExecutor } from "@tutao/network"
 import { RestClient } from "@tutao/rest-client"
 import { HttpMethod, MediaType, RestClientOptions } from "@tutao/rest-client/types"
-import { CryptoFacade } from "../../../src/network/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../src/network/crypto/facades/CryptoFacade.js"
 import { matchers, object, when } from "testdouble"
 import {
 	accountingServices,

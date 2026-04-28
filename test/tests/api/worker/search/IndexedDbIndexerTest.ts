@@ -21,7 +21,7 @@ import { EncryptedDbWrapper } from "../../../../../src/common/api/worker/search/
 import { DbStub } from "./DbStub"
 import type { GroupData } from "../../../../../src/common/api/worker/search/SearchTypes"
 import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade"
-import { DateProvider } from "../../../../../src/network/utils/DateProvider"
+import { DateProvider } from "../../../../../src/utils/DateProvider"
 import { ProgrammingError } from "@tutao/app-env"
 
 const SERVER_TIME = new Date("1994-06-08").getTime()

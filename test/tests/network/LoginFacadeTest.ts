@@ -18,7 +18,7 @@ import {
 import { LoginFacade, LoginFailReason, LoginListener } from "../../../src/network/LoginFacade"
 import { IServiceExecutor } from "../../../src/network/ServiceRequest"
 import { EntityClient } from "../../../src/network/EntityClient"
-import { CryptoFacade } from "../../../src/network/crypto/CryptoFacade"
+import { CryptoFacade } from "../../../src/network/crypto/facades/CryptoFacade"
 import { UserFacade } from "../../../src/network/UserFacade"
 import { defer, DeferredObject, uint8ArrayToBase64 } from "@tutao/utils"
 import { AccountType, Const, CredentialType, DEFAULT_KDF_TYPE, KdfType, RolloutType } from "@tutao/app-env"

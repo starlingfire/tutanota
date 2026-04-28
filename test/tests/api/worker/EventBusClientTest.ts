@@ -8,7 +8,7 @@ import { SleepDetector } from "../../../../src/common/api/worker/utils/SleepDete
 import { UserFacade } from "../../../../src/network/UserFacade"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, removeOriginals } from "../../TestUtils.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
-import { CryptoFacade } from "../../../../src/network/crypto/CryptoFacade"
+import { CryptoFacade } from "../../../../src/network/crypto/facades/CryptoFacade"
 import { WebsocketConnectivityListener } from "../../../../src/common/misc/WebsocketConnectivityModel"
 import { LastProcessedEventBatchStorageFacade } from "../../../../src/common/api/worker/LastProcessedEventBatchStorageFacade"
 import { ProgrammingError } from "@tutao/app-env"

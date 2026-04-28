@@ -1,6 +1,6 @@
 import { type RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod, MediaType, SuspensionBehavior } from "@tutao/rest-client/types"
-import { CryptoFacade } from "./crypto/CryptoFacade"
+import { CryptoFacade } from "./crypto/facades/CryptoFacade"
 import {
 	_verifyType,
 	AttributeModel,
@@ -38,7 +38,7 @@ import { AesKey, VersionedEncryptedKey, VersionedKey } from "@tutao/crypto"
 import { isOfflineError } from "./error/NetworkErrorUtils.js"
 import { EntityAdapter, InstancePipeline } from "@tutao/instance-pipeline"
 import { expandId } from "./RestClientIdUtils"
-import { Category, syncMetrics } from "./utils/SyncMetrics"
+import { Category, syncMetrics } from "../utils/SyncMetrics"
 
 assertWorkerOrNode()
 
