@@ -28,12 +28,12 @@ import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineF
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { aes256RandomKey, AesKey, CryptoWrapper, decryptKey, VersionedKey } from "@tutao/crypto"
 import { EntityClient } from "../../../src/network/EntityClient"
-import { DefaultEntityRestCache } from "../../../src/common/api/worker/rest/DefaultEntityRestCache"
 import { KeyLoaderFacade } from "../../../src/network/crypto/facades/KeyLoaderFacade"
 import { AsymmetricCryptoFacade } from "../../../src/network/crypto/AsymmetricCryptoFacade"
 import { PublicEncryptionKeyProvider } from "../../../src/network/crypto/facades/PublicEncryptionKeyProvider"
 import { KeyRotationFacade } from "../../../src/network/crypto/facades/KeyRotationFacade"
 import { InstanceSessionKeysCache } from "../../../src/crypto/app-support/InstanceSessionKeysCache"
+import { CacheManagementInterface } from "../../../src/network/crypto/entityCache/CacheManagementInterface"
 
 const { anything, argThat, captor } = matchers
 
@@ -109,7 +109,7 @@ o.spec("EntityRestClient", function () {
 			restClient,
 			instance(ServiceExecutor),
 			instancePipeline,
-			instance(DefaultEntityRestCache),
+			async () => object<CacheManagementInterface>(),
 			keyLoaderFacadeMock,
 			instance(AsymmetricCryptoFacade),
 			instance(PublicEncryptionKeyProvider),

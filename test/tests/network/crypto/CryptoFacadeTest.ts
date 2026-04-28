@@ -73,6 +73,7 @@ import { KeyRotationFacade } from "../../../../src/network/crypto/facades/KeyRot
 import { EntityAdapter } from "@tutao/instance-pipeline"
 import { KeyVerificationMismatchError } from "../../../../src/network/crypto/error/KeyVerificationMismatchError"
 import { loadLibOQSWASM } from "../../crypto/WebAssemblyTestUtils"
+import { CacheManagementInterface } from "../../../../src/network/crypto/entityCache/CacheManagementInterface"
 
 const { anything, argThat } = matchers
 
@@ -195,7 +196,7 @@ o.spec("CryptoFacadeTest", function () {
 			restClient,
 			serviceExecutor,
 			instancePipeline,
-			cache,
+			async () => object<CacheManagementInterface>(),
 			keyLoaderFacade,
 			asymmetricCryptoFacade,
 			publicEncryptionKeyProvider,
