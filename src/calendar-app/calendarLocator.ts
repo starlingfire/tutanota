@@ -133,6 +133,7 @@ import { ParsedEvent } from "../common/calendar/gui/ImportExportUtils"
 import { WebMobileFacade } from "../common/native/WebMobileFacade"
 import { SystemPermissionHandler } from "../common/native/SystemPermissionHandler"
 import { ExposedCacheStorage } from "../network/offline/CacheStorage"
+import { AppType } from "@tutao/app-env"
 
 assertMainOrNode()
 

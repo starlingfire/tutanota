@@ -30,6 +30,7 @@ import { CalendarSettingsView } from "./calendar/settings/CalendarSettingsView.j
 import { CalendarSearchViewModel } from "./calendar/search/view/CalendarSearchViewModel.js"
 import { ContactModel } from "../common/contactsFunctionality/ContactModel.js"
 import { isApp, isBrowser, isDesktop, Mode } from "@tutao/app-env"
+import { AppType } from "@tutao/app-env"
 
 assertMainOrNodeBoot()
 bootFinished()

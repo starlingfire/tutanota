@@ -10,6 +10,7 @@ import { showProgressDialog } from "../../common/gui/dialogs/ProgressDialog.js"
 import { LoginController } from "../../common/api/main/LoginController.js"
 import { EntityClient } from "@tutao/network"
 import { sysTypeRefs } from "@tutao/typerefs"
+import { AppType } from "@tutao/app-env"
 
 export class AddNotificationEmailDialog {
 	constructor(

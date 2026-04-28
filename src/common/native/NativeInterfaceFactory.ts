@@ -39,6 +39,7 @@ import { deviceConfig } from "../misc/DeviceConfig.js"
 import { CalendarFacade } from "../api/worker/facades/lazy/CalendarFacade.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { WebMobileFacade } from "./WebMobileFacade.js"
+import { AppType } from "@tutao/app-env"
 
 export type NativeInterfaces = {
 	native: NativeInterfaceMain

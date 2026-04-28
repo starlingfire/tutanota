@@ -17,6 +17,7 @@ import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { CalendarOpenAction } from "@tutao/native-bridge/common"
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade"
 import { isDesktop, isHighestTierPlan } from "@tutao/app-env"
+import { AppType } from "@tutao/app-env"
 
 export class WebCommonNativeFacade implements CommonNativeFacade {
 	constructor(

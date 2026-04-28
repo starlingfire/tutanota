@@ -153,6 +153,7 @@ import { NativeInterfaces } from "../common/native/NativeInterfaceFactory"
 import { NativeInterfaceMain } from "../common/native/NativeInterfaceMain"
 import { NativePushServiceApp } from "../common/native/NativePushServiceApp"
 import { ExposedCacheStorage } from "../network/offline/CacheStorage"
+import { AppType } from "@tutao/app-env"
 
 assertMainOrNode()
 

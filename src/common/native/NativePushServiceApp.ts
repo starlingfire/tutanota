@@ -10,6 +10,7 @@ import { ExtendedNotificationMode, NativePushFacade } from "@tutao/native-bridge
 import { CryptoFacade, EntityClient } from "@tutao/network"
 import { CalendarFacade } from "../api/worker/facades/lazy/CalendarFacade.js"
 import { isAndroidApp, isApp, isDesktop, isIOSApp, PushServiceType } from "@tutao/app-env"
+import { AppType } from "@tutao/app-env"
 
 // keep in sync with SYS_MODEL_VERSION in app-android/app/build.gradle
 // keep in sync with SYS_MODEL_VERSION in app-android/calendar/build.gradle.kts

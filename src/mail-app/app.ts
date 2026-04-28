@@ -45,6 +45,7 @@ import { DriveView, DriveViewAttrs } from "../drive-app/drive/view/DriveView"
 import { DriveViewModel } from "../drive-app/drive/view/DriveViewModel"
 import { PartnerView, PartnerViewAttrs } from "../common/partner/PartnerView"
 import { isApp, isBrowser, isDesktop, isIOSApp, Mode } from "@tutao/app-env"
+import { AppType } from "@tutao/app-env"
 
 assertMainOrNodeBoot()
 bootFinished()
