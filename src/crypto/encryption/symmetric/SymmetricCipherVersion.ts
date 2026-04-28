@@ -1,5 +1,5 @@
 import { CryptoError } from "../../error.js"
-import { isKeyVersion, KeyVersion } from "@tutao/utils"
+import { KeyVersion } from "@tutao/utils"
 
 /**
  * The version of the symmetric cipher.
@@ -41,63 +41,6 @@ export function getSymmetricCipherVersion(ciphertext: Uint8Array): SymmetricCiph
 		throw new CryptoError("invalid cipher version")
 	} else {
 		return SymmetricCipherVersion.UnusedReservedUnauthenticated
-	}
-}
-
-export type CiphertextWithVersionInfo =
-	| {
-			ciphertext: Uint8Array
-			cipherVersion: typeof SymmetricCipherVersion.UnusedReservedUnauthenticated
-	  }
-	| {
-			ciphertext: Uint8Array
-			cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac
-	  }
-	| {
-			ciphertext: Uint8Array
-			cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey
-			groupKeyVersion: KeyVersion
-	  }
-	| {
-			ciphertext: Uint8Array
-			cipherVersion: typeof SymmetricCipherVersion.AeadWithSessionKey
-	  }
-
-export type CiphertextWithVersionInfoAes = CiphertextWithVersionInfo & { cipherVersion: SymmetricAesCipherVersion }
-
-export function parseVersionedCipherText(versionedCiphertext: Uint8Array): CiphertextWithVersionInfo {
-	if (versionedCiphertext.length % 2 === 0) {
-		return {
-			cipherVersion: SymmetricCipherVersion.UnusedReservedUnauthenticated,
-			ciphertext: versionedCiphertext,
-		}
-	}
-
-	const versionByte = versionedCiphertext[0]
-	if (!Object.values(SymmetricCipherVersion).includes(versionByte as SymmetricCipherVersion)) {
-		throw new CryptoError("invalid cipher version")
-	}
-	const cipherVersion = versionByte as SymmetricCipherVersion
-	const ciphertext = versionedCiphertext.subarray(1)
-	if (cipherVersion !== SymmetricCipherVersion.AeadWithGroupKey) {
-		return { cipherVersion, ciphertext }
-	}
-
-	if (ciphertext.length < 2) {
-		throw new CryptoError("Missing group key version")
-	}
-	const keyVersionLengthByte = ciphertext[0]
-	if (keyVersionLengthByte !== 0) {
-		throw new CryptoError("Currently only one byte is supported for group key versions")
-	}
-	const groupKeyVersion = ciphertext[1]
-	if (!isKeyVersion(groupKeyVersion)) {
-		throw new CryptoError("Unsupported group key version number")
-	}
-	return {
-		cipherVersion,
-		groupKeyVersion: groupKeyVersion as KeyVersion,
-		ciphertext: ciphertext.subarray(2),
 	}
 }
 

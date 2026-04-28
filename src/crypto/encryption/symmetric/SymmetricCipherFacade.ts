@@ -1,19 +1,20 @@
-import { AesKey, FIXED_IV, generateIV, keyToUint8Array, uint8ArrayToKey } from "./SymmetricCipherUtils.js"
-import { AES_CBC_FACADE, AesCbcFacade } from "./AesCbcFacade.js"
 import {
-	CiphertextWithVersionInfo,
-	CiphertextWithVersionInfoAes,
-	getSymmetricCipherVersion,
-	parseVersionedCipherText,
-	SymmetricAeadCipherVersion,
-	SymmetricAesCipherVersion,
-	SymmetricCipherVersion,
-} from "./SymmetricCipherVersion.js"
-import { isKeyVersion, KeyVersion, lazyMemoized, Nullable, stringToUtf8Uint8Array } from "@tutao/utils"
+	AesKey,
+	FIXED_IV,
+	generateIV,
+	IV_BYTE_LENGTH,
+	keyToUint8Array,
+	SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES,
+	SYMMETRIC_CIPHER_VERSION_PREFIX_LENGTH_BYTES,
+	uint8ArrayToKey,
+} from "./SymmetricCipherUtils.js"
+import { AES_CBC_FACADE, AesCbcFacade } from "./AesCbcFacade.js"
+import { SymmetricAeadCipherVersion, SymmetricAesCipherVersion, SymmetricCipherVersion } from "./SymmetricCipherVersion.js"
+import { assertNotNull, isKeyVersion, KeyVersion, lazyMemoized, Nullable, stringToUtf8Uint8Array } from "@tutao/utils"
 import { AesKeyLength, getAndVerifyAesKeyLength } from "./AesKeyLength"
 import { AEAD_FACADE, AeadFacade } from "./AeadFacade.js"
 import { AeadSubKeys, AesCbcThenHmacSubKeys, AesSubKeys, SYMMETRIC_KEY_DERIVER, SymmetricKeyDeriver, SymmetricSubKeys } from "./SymmetricKeyDeriver.js"
-import { DomainSeparator, UNIT_SEPARATOR_CHAR } from "../../misc/Constants.js"
+import { DomainSeparator, MacTag, UNIT_SEPARATOR_CHAR } from "../../misc/Constants.js"
 import { CryptoError } from "../../error.js"
 import { ClientTypeModel } from "@tutao/typerefs"
 import { VersionedKey } from "../../CryptoWrapper"
@@ -74,7 +75,7 @@ export interface ValueDecryptor {
 class AesCbcDecryptor implements ValueDecryptor {
 	readonly requiredGroupKeyVersion = "none" as const
 	constructor(
-		private readonly ciphertextWithVersionInfo: CiphertextWithVersionInfoAes,
+		private readonly parsedCiphertext: ParsedCiphertextAesCbc,
 		private readonly aesCbcFacade: AesCbcFacade,
 		private readonly sessionKey: AesKey,
 		private readonly instanceAesSubKeyCache: InstanceAesSubKeyCache,
@@ -82,15 +83,15 @@ class AesCbcDecryptor implements ValueDecryptor {
 	) {}
 	getValue(): Uint8Array {
 		const instanceAesSubKeyCacheKey = {
-			cipherVersion: this.ciphertextWithVersionInfo.cipherVersion,
+			cipherVersion: this.parsedCiphertext.cipherVersion,
 			aesKey: this.sessionKey,
 		}
 		let subKeys = this.instanceAesSubKeyCache.get(instanceAesSubKeyCacheKey)
 		if (subKeys === undefined) {
-			subKeys = this.symmetricKeyDeriver.deriveSubKeys(this.sessionKey, this.ciphertextWithVersionInfo.cipherVersion)
+			subKeys = this.symmetricKeyDeriver.deriveSubKeys(this.sessionKey, this.parsedCiphertext.cipherVersion)
 			this.instanceAesSubKeyCache.set(instanceAesSubKeyCacheKey, subKeys)
 		}
-		return this.aesCbcFacade.decrypt(subKeys, this.ciphertextWithVersionInfo, true, true)
+		return this.aesCbcFacade.decrypt(subKeys, this.parsedCiphertext, true)
 	}
 }
 
@@ -169,24 +170,24 @@ export class InstanceDecryptor {
 	) {}
 
 	getValueDecryptor(versionedCiphertext: Uint8Array, fieldPath: string): ValueDecryptor | MissingSessionKey {
-		const cipherTextWithVersionInfo = parseVersionedCipherText(versionedCiphertext) as CiphertextWithVersionInfo
-		switch (cipherTextWithVersionInfo.cipherVersion) {
+		const parsedCiphertext = parseVersionedCipherText(versionedCiphertext)
+		switch (parsedCiphertext.cipherVersion) {
 			case SymmetricCipherVersion.UnusedReservedUnauthenticated:
 			case SymmetricCipherVersion.AesCbcThenHmac: {
-				if (this.sessionKey === null) {
+				if (this.sessionKey == null) {
 					return MissingSessionKey
 				}
-				return new AesCbcDecryptor(cipherTextWithVersionInfo, this.aesCbcFacade, this.sessionKey, this.instanceAesSubKeyCache, this.symmetricKeyDeriver)
+				return new AesCbcDecryptor(parsedCiphertext, this.aesCbcFacade, this.sessionKey, this.instanceAesSubKeyCache, this.symmetricKeyDeriver)
 			}
 			case SymmetricCipherVersion.AeadWithGroupKey: {
-				if (this.nullableKdfNonce === null) {
+				if (this.nullableKdfNonce == null) {
 					throw new CryptoError("no kdf nonce for group key encrypted value")
 				}
 				const associatedData = stringToUtf8Uint8Array(AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_GROUP_KEY_DOMAIN + fieldPath)
 				return new AeadWithGroupKeyDecryptor(
-					cipherTextWithVersionInfo.ciphertext,
+					parsedCiphertext.ciphertext,
 					this.aeadFacade,
-					cipherTextWithVersionInfo.groupKeyVersion,
+					parsedCiphertext.groupKeyVersion,
 					this.nullableKdfNonce,
 					this.globalInstanceTypeId,
 					this.symmetricKeyDeriver,
@@ -195,12 +196,12 @@ export class InstanceDecryptor {
 				)
 			}
 			case SymmetricCipherVersion.AeadWithSessionKey: {
-				if (this.sessionKey === null) {
+				if (this.sessionKey == null) {
 					return MissingSessionKey
 				}
 				const associatedData = stringToUtf8Uint8Array(AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_SESSION_KEY_DOMAIN + fieldPath)
 				return new AeadWithSessionKeyDecryptor(
-					cipherTextWithVersionInfo.ciphertext,
+					parsedCiphertext.ciphertext,
 					this.aeadFacade,
 					this.sessionKey,
 					this.globalInstanceTypeId,
@@ -209,19 +210,6 @@ export class InstanceDecryptor {
 					this.instanceAeadSubKeyCache,
 				)
 			}
-		}
-	}
-
-	private getGroupKeyVersion(ciphertext: Uint8Array): KeyVersion {
-		const keyVersionLengthByte = ciphertext[1]
-		if (keyVersionLengthByte !== 0) {
-			throw new CryptoError("Currently only one byte is supported for group key versions")
-		}
-		const groupKeyVersion = ciphertext[2]
-		if (isKeyVersion(groupKeyVersion)) {
-			return groupKeyVersion
-		} else {
-			throw new CryptoError("Unsupported group key version number")
 		}
 	}
 }
@@ -261,6 +249,166 @@ export class SubKeyProvider {
 			}
 		}
 	})
+}
+
+export type ParsedCiphertextUnusedReservedUnauthenticated = {
+	cipherVersion: typeof SymmetricCipherVersion.UnusedReservedUnauthenticated
+	initializationVector: Uint8Array
+	ciphertext: Uint8Array
+	initializationVectorVariant: InitializationVectorVariant
+}
+export type ParsedCiphertextAesCbcThenHmac = {
+	cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac
+	initializationVector: Uint8Array
+	ciphertext: Uint8Array
+	macTag: MacTag
+	initializationVectorVariant: InitializationVectorVariant
+}
+export type ParsedCiphertextAeadWithGroupKey = {
+	cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey
+	groupKeyVersion: KeyVersion
+	initializationVector: Uint8Array
+	ciphertext: Uint8Array
+	macTag: MacTag
+}
+export type ParsedCiphertextAeadWithSessionKey = {
+	cipherVersion: typeof SymmetricCipherVersion.AeadWithSessionKey
+	initializationVector: Uint8Array
+	ciphertext: Uint8Array
+	macTag: MacTag
+}
+
+export type ParsedCiphertextAesCbc = ParsedCiphertextUnusedReservedUnauthenticated | ParsedCiphertextAesCbcThenHmac
+export type ParsedCiphertextAead = ParsedCiphertextAeadWithGroupKey | ParsedCiphertextAeadWithSessionKey
+export type ParsedCiphertext = ParsedCiphertextAesCbc | ParsedCiphertextAead
+
+export enum InitializationVectorVariant {
+	Fixed,
+	Random,
+}
+
+export function parseVersionedCipherText(
+	versionedCiphertext: Uint8Array,
+	initializationVectorVariant: InitializationVectorVariant = InitializationVectorVariant.Random,
+): ParsedCiphertext {
+	if (versionedCiphertext.length % 2 === 0) {
+		return parseVersionedCipherTextUnusedReservedUnauthenticated(versionedCiphertext, initializationVectorVariant)
+	}
+
+	const versionByte = versionedCiphertext[0]
+	if (!Object.values(SymmetricCipherVersion).includes(versionByte as SymmetricCipherVersion)) {
+		throw new CryptoError("invalid cipher version")
+	}
+	const cipherVersion = versionByte as SymmetricCipherVersion
+	let ciphertext = versionedCiphertext.subarray(SYMMETRIC_CIPHER_VERSION_PREFIX_LENGTH_BYTES)
+
+	if (cipherVersion === SymmetricCipherVersion.UnusedReservedUnauthenticated) {
+		return parseVersionedCipherTextUnusedReservedUnauthenticated(ciphertext, initializationVectorVariant)
+	}
+
+	let groupKeyVersion: Nullable<KeyVersion> = null
+	if (cipherVersion === SymmetricCipherVersion.AeadWithGroupKey) {
+		;({ groupKeyVersion, ciphertext } = extractGroupKeyVersion(ciphertext))
+	}
+
+	let macTag: MacTag
+	;({ ciphertext, macTag } = extractMacTag(ciphertext))
+
+	if (
+		initializationVectorVariant === InitializationVectorVariant.Fixed &&
+		(cipherVersion === SymmetricCipherVersion.AeadWithGroupKey || cipherVersion === SymmetricCipherVersion.AeadWithSessionKey)
+	) {
+		throw new CryptoError("AEAD requires a random initialization vector")
+	}
+
+	let initializationVector: Uint8Array
+	if (initializationVectorVariant === InitializationVectorVariant.Random) {
+		;({ initializationVector, ciphertext } = extractInitializationVector(ciphertext))
+	} else {
+		initializationVector = FIXED_IV
+	}
+
+	switch (cipherVersion) {
+		case SymmetricCipherVersion.AesCbcThenHmac:
+			return {
+				cipherVersion,
+				initializationVector,
+				ciphertext,
+				macTag,
+				initializationVectorVariant,
+			}
+		case SymmetricCipherVersion.AeadWithGroupKey:
+			return {
+				cipherVersion,
+				groupKeyVersion: assertNotNull(groupKeyVersion),
+				initializationVector: initializationVector,
+				ciphertext,
+				macTag,
+			}
+		case SymmetricCipherVersion.AeadWithSessionKey:
+			return {
+				cipherVersion,
+				initializationVector: initializationVector,
+				ciphertext,
+				macTag,
+			}
+	}
+}
+
+function parseVersionedCipherTextUnusedReservedUnauthenticated(
+	ciphertext: Uint8Array,
+	initializationVectorVariant: InitializationVectorVariant,
+): ParsedCiphertextUnusedReservedUnauthenticated {
+	let initializationVector
+	if (initializationVectorVariant === InitializationVectorVariant.Random) {
+		;({ initializationVector, ciphertext } = extractInitializationVector(ciphertext))
+	} else {
+		initializationVector = FIXED_IV
+	}
+	return {
+		cipherVersion: SymmetricCipherVersion.UnusedReservedUnauthenticated,
+		initializationVector,
+		ciphertext,
+		initializationVectorVariant,
+	}
+}
+
+function extractInitializationVector(ciphertext: Uint8Array): { initializationVector: Uint8Array; ciphertext: Uint8Array } {
+	if (ciphertext.length < IV_BYTE_LENGTH) {
+		throw new CryptoError("aes decryption failed> initialization vector must be 128 bits")
+	}
+	return {
+		initializationVector: ciphertext.subarray(0, IV_BYTE_LENGTH),
+		ciphertext: ciphertext.subarray(IV_BYTE_LENGTH),
+	}
+}
+
+function extractMacTag(ciphertext: Uint8Array): { ciphertext: Uint8Array; macTag: MacTag } {
+	if (ciphertext.length < SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES) {
+		throw new CryptoError("aes decryption failed> message authentication code must be 256 bits")
+	}
+	return {
+		ciphertext: ciphertext.subarray(0, ciphertext.length - SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES),
+		macTag: ciphertext.subarray(ciphertext.length - SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES) as MacTag,
+	}
+}
+
+function extractGroupKeyVersion(ciphertext: Uint8Array): { groupKeyVersion: KeyVersion; ciphertext: Uint8Array } {
+	if (ciphertext.length < 2) {
+		throw new CryptoError("aes decryption failed> group key version (including length) must be 16 bits")
+	}
+	const keyVersionLengthByte = ciphertext[0]
+	if (keyVersionLengthByte !== 0) {
+		throw new CryptoError("aes decryption failed> currently only one byte is supported for group key versions")
+	}
+	const groupKeyVersion = ciphertext[1]
+	if (!isKeyVersion(groupKeyVersion)) {
+		throw new CryptoError("aes decryption failed> unsupported group key version number")
+	}
+	return {
+		groupKeyVersion,
+		ciphertext: ciphertext.subarray(2),
+	}
 }
 
 /**
@@ -312,7 +460,7 @@ export class SymmetricCipherFacade {
 	 * @deprecated
 	 */
 	encryptBytesDeprecatedUnauthenticated(key: AesKey, bytes: Uint8Array): Uint8Array {
-		return this.encrypt(key, bytes, true, SymmetricCipherVersion.UnusedReservedUnauthenticated, true, true)
+		return this.encrypt(key, bytes, true, SymmetricCipherVersion.UnusedReservedUnauthenticated, InitializationVectorVariant.Random, true)
 	}
 
 	/**
@@ -323,7 +471,7 @@ export class SymmetricCipherFacade {
 	encryptBytesDeprecatedCustomIv(key: AesKey, bytes: Uint8Array, iv: Uint8Array): Uint8Array {
 		const cipherVersion: SymmetricAesCipherVersion = SymmetricCipherVersion.AesCbcThenHmac
 		const subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, cipherVersion)
-		return this.aesCbcFacade.encrypt(subKeys, bytes, true, iv, true, cipherVersion)
+		return this.aesCbcFacade.encrypt(subKeys, bytes, InitializationVectorVariant.Random, iv, true, cipherVersion)
 	}
 
 	/**
@@ -336,7 +484,7 @@ export class SymmetricCipherFacade {
 	encryptBytesDeprecatedUnauthenticatedCustomIv(key: AesKey, bytes: Uint8Array, iv: Uint8Array): Uint8Array {
 		const cipherVersion: SymmetricAesCipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
 		const subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, cipherVersion)
-		return this.aesCbcFacade.encrypt(subKeys, bytes, true, iv, true, cipherVersion, true)
+		return this.aesCbcFacade.encrypt(subKeys, bytes, InitializationVectorVariant.Random, iv, true, cipherVersion, true)
 	}
 
 	/**
@@ -366,7 +514,7 @@ export class SymmetricCipherFacade {
 	 * @deprecated
 	 */
 	public decryptBytesDeprecatedUnauthenticated(key: AesKey, bytes: Uint8Array): Uint8Array {
-		return this.decrypt(key, bytes, true, true, true)
+		return this.decrypt(key, bytes, true, InitializationVectorVariant.Random, true)
 	}
 
 	/**
@@ -378,7 +526,7 @@ export class SymmetricCipherFacade {
 	 * @deprecated
 	 */
 	public decryptKeyDeprecatedUnauthenticated(key: AesKey, bytes: Uint8Array): AesKey {
-		return uint8ArrayToKey(this.decrypt(key, bytes, false, true, true))
+		return uint8ArrayToKey(this.decrypt(key, bytes, false, InitializationVectorVariant.Random, true))
 	}
 
 	/**
@@ -390,7 +538,7 @@ export class SymmetricCipherFacade {
 	 * @deprecated
 	 */
 	public decryptKeyDeprecatedUnauthenticatedFixedIv(key: AesKey, bytes: Uint8Array): AesKey {
-		return uint8ArrayToKey(this.decrypt(key, bytes, false, false, true))
+		return uint8ArrayToKey(this.decrypt(key, bytes, false, InitializationVectorVariant.Fixed, true))
 	}
 
 	/**
@@ -404,7 +552,13 @@ export class SymmetricCipherFacade {
 		switch (getAndVerifyAesKeyLength(key)) {
 			case AesKeyLength.Aes128:
 				// we never authenticate keys encrypted with a legacy AES-128 key, because we rotate all keys to 256 to ensure authentication
-				return this.encrypt(key, keyToUint8Array(keyToEncrypt), false, SymmetricCipherVersion.UnusedReservedUnauthenticated, false)
+				return this.encrypt(
+					key,
+					keyToUint8Array(keyToEncrypt),
+					false,
+					SymmetricCipherVersion.UnusedReservedUnauthenticated,
+					InitializationVectorVariant.Fixed,
+				)
 			case AesKeyLength.Aes256:
 				return this.encrypt(key, keyToUint8Array(keyToEncrypt), false, SymmetricCipherVersion.AesCbcThenHmac)
 		}
@@ -420,7 +574,7 @@ export class SymmetricCipherFacade {
 	public decryptKey(key: AesKey, bytes: Uint8Array): AesKey {
 		switch (getAndVerifyAesKeyLength(key)) {
 			case AesKeyLength.Aes128:
-				return uint8ArrayToKey(this.decrypt(key, bytes, false, false))
+				return uint8ArrayToKey(this.decrypt(key, bytes, false, InitializationVectorVariant.Fixed))
 			case AesKeyLength.Aes256:
 				return uint8ArrayToKey(this.decrypt(key, bytes, false))
 		}
@@ -431,17 +585,17 @@ export class SymmetricCipherFacade {
 		plaintext: Uint8Array,
 		padding: boolean,
 		cipherVersion: SymmetricAesCipherVersion,
-		mustGenerateRandomIv: boolean = true,
+		initializationVectorVariant: InitializationVectorVariant = InitializationVectorVariant.Random,
 		skipAuthenticationEnforcement: boolean = false,
 	): Uint8Array {
-		const iv = mustGenerateRandomIv ? generateIV() : FIXED_IV
+		const iv = initializationVectorVariant === InitializationVectorVariant.Random ? generateIV() : FIXED_IV
 		let subKeys: AesSubKeys
 		if (Array.isArray(key)) {
 			subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, cipherVersion)
 		} else {
 			subKeys = key
 		}
-		return this.aesCbcFacade.encrypt(subKeys, plaintext, mustGenerateRandomIv, iv, padding, cipherVersion, skipAuthenticationEnforcement)
+		return this.aesCbcFacade.encrypt(subKeys, plaintext, initializationVectorVariant, iv, padding, cipherVersion, skipAuthenticationEnforcement)
 	}
 
 	private encryptWithAead(subKeys: AeadSubKeys, plaintext: Uint8Array, associatedData: Uint8Array): Uint8Array {
@@ -452,15 +606,15 @@ export class SymmetricCipherFacade {
 		key: AesKey,
 		cipherText: Uint8Array,
 		padding: boolean,
-		hasPrependedIv: boolean = true,
+		initializationVectorVariant: InitializationVectorVariant = InitializationVectorVariant.Random,
 		skipAuthenticationEnforcement: boolean = false,
 	): Uint8Array {
-		const cipherVersion = getSymmetricCipherVersion(cipherText)
-		switch (cipherVersion) {
+		const parsedCiphertext = parseVersionedCipherText(cipherText, initializationVectorVariant)
+		switch (parsedCiphertext.cipherVersion) {
 			case SymmetricCipherVersion.UnusedReservedUnauthenticated:
 			case SymmetricCipherVersion.AesCbcThenHmac: {
-				const subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, cipherVersion)
-				return this.aesCbcFacade.decrypt(subKeys, cipherText, hasPrependedIv, padding, cipherVersion, skipAuthenticationEnforcement)
+				const subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, parsedCiphertext.cipherVersion)
+				return this.aesCbcFacade.decrypt(subKeys, parsedCiphertext, padding, skipAuthenticationEnforcement)
 			}
 			case SymmetricCipherVersion.AeadWithGroupKey:
 			case SymmetricCipherVersion.AeadWithSessionKey: {
@@ -472,16 +626,16 @@ export class SymmetricCipherFacade {
 
 	private decryptAsync(
 		key: AesKey,
-		cipherText: Uint8Array,
-		hasPrependedIv: boolean = true,
+		ciphertext: Uint8Array,
+		initializationVectorVariant: InitializationVectorVariant = InitializationVectorVariant.Random,
 		skipAuthenticationEnforcement: boolean = false,
 	): Promise<Uint8Array> {
-		const cipherVersion = getSymmetricCipherVersion(cipherText)
-		switch (cipherVersion) {
+		const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant)
+		switch (parsedCiphertext.cipherVersion) {
 			case SymmetricCipherVersion.UnusedReservedUnauthenticated:
 			case SymmetricCipherVersion.AesCbcThenHmac: {
-				const subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, cipherVersion)
-				return this.aesCbcFacade.decryptAsync(subKeys, cipherText, hasPrependedIv, cipherVersion, skipAuthenticationEnforcement)
+				const subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, parsedCiphertext.cipherVersion)
+				return this.aesCbcFacade.decryptAsync(subKeys, parsedCiphertext, skipAuthenticationEnforcement)
 			}
 			case SymmetricCipherVersion.AeadWithGroupKey:
 			case SymmetricCipherVersion.AeadWithSessionKey: {

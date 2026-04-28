@@ -19,7 +19,6 @@ import {
 } from "@tutao/crypto"
 import { BLOCK_SIZE_BYTES } from "@tutao/crypto/symmetric-cipher-utils"
 import { CryptoError } from "@tutao/crypto/error"
-import { isBrowser } from "../../../src/app-env"
 
 o.spec("aes", function () {
 	const iv = new Uint8Array([233, 159, 225, 105, 170, 223, 70, 218, 139, 107, 71, 91, 179, 231, 239, 102])
@@ -85,9 +84,9 @@ o.spec("aes", function () {
 		o(e.message.startsWith("Illegal key length")).equals(true)
 	})
 
-	o("decryptInvalidData 128", () => decryptInvalidData(_aes128RandomKey(), aesDecrypt, "aes decryption failed> cbc iv must be 128 bits"))
+	o("decryptInvalidData 128", () => decryptInvalidData(_aes128RandomKey(), aesDecrypt, "aes decryption failed> initialization vector must be 128 bits"))
 	o("decryptInvalidData 256 without hmac", () =>
-		decryptInvalidData(aes256RandomKey(), aesDecryptUnauthenticated, "aes decryption failed> cbc iv must be 128 bits"),
+		decryptInvalidData(aes256RandomKey(), aesDecryptUnauthenticated, "aes decryption failed> initialization vector must be 128 bits"),
 	)
 
 	function decryptInvalidData(key, decrypt, errorMessage) {
