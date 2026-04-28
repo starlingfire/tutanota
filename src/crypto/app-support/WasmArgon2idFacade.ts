@@ -1,6 +1,6 @@
 import { Aes256Key, Argon2IDExports, generateKeyFromPassphraseArgon2id } from "@tutao/crypto"
 import { LazyLoaded } from "@tutao/utils"
-import { loadWasm } from "*.wasm"
+import { loadWasmFromFileOrNetwork } from "../../utils/WebAssembly"
 
 /**
  * Abstract interface for generating Argon2id passphrase keys using the preferred implementation (i.e. native or WASM)
@@ -21,7 +21,7 @@ export interface Argon2idFacade {
 export class WASMArgon2idFacade implements Argon2idFacade {
 	// loads argon2 WASM
 	private argon2: LazyLoaded<Argon2IDExports> = new LazyLoaded(async () => {
-		return await loadWasm()
+		return await loadWasmFromFileOrNetwork<Argon2IDExports>("argon2.wasm", import.meta.url)
 	})
 
 	async generateKeyFromPassphrase(passphrase: string, salt: Uint8Array): Promise<Aes256Key> {
