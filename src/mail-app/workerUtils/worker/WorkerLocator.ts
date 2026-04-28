@@ -80,7 +80,7 @@ import { EphemeralCacheStorage } from "../../../common/api/worker/rest/Ephemeral
 import { LocalTimeDateProvider } from "../../../common/api/worker/DateProvider.js"
 import type { BulkMailLoader } from "../index/BulkMailLoader.js"
 import type { MailExportFacade } from "../../../common/api/worker/facades/lazy/MailExportFacade"
-import { ApplicationTypesFacade } from "../../../instance-pipeline/ApplicationTypesFacade"
+import { ApplicationTypesFacade } from "@tutao/instance-pipeline"
 import { Ed25519Facade, NativeEd25519Facade, WASMEd25519Facade } from "../../../network/crypto/facades/Ed25519Facade"
 import type { Indexer } from "../index/Indexer"
 import type { SearchFacade } from "../index/SearchFacade"
@@ -543,13 +543,14 @@ export async function initLocator(worker: WorkerImpl, browserData: BrowserData) 
 		locator.keyAuthenticationFacade,
 	)
 
+	// FIXME: okay to await cache management here?
 	locator.crypto = new CryptoFacade(
 		locator.user,
 		locator.cachingEntityClient,
 		locator.restClient,
 		locator.serviceExecutor,
 		locator.instancePipeline,
-		cache,
+		await locator.cacheManagement(),
 		locator.keyLoader,
 		locator.asymmetricCrypto,
 		locator.publicEncryptionKeyProvider,

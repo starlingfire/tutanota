@@ -3,7 +3,7 @@ import { DesktopExportFacade } from "../../../../src/common/desktop/export/Deskt
 import { matchers, object, verify, when } from "testdouble"
 import { ElectronExports } from "../../../../src/common/desktop/ElectronExportTypes.js"
 import { MailboxExportPersistence } from "../../../../src/common/desktop/export/MailboxExportPersistence.js"
-import { CancelledError } from "../../../../src/common/api/common/error/CancelledError.js"
+import { CancelledError } from "@tutao/app-env"
 import { ProgrammingError } from "@tutao/app-env"
 import type * as FsModule from "node:fs"
 import { MailBundle } from "../../../../src/common/mailFunctionality/SharedMailUtils.js"

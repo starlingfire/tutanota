@@ -10,12 +10,13 @@ import { ProgrammingError } from "@tutao/app-env"
 import { offline9 } from "./migrations/offline-v9"
 import { offline10 } from "./migrations/offline-v10"
 import { offline11 } from "./migrations/offline-v11"
-import { ApplicationTypesCacheEraser } from "./ApplicationTypesCacheEraser"
+
+import { ApplicationTypesFacade } from "@tutao/instance-pipeline"
 
 export interface OfflineMigration {
 	readonly version: number
 
-	migrate(storage: OfflineStorage, sqlCipherFacade: SqlCipherFacade, applicationTypesFacade: ApplicationTypesCacheEraser): Promise<void>
+	migrate(storage: OfflineStorage, sqlCipherFacade: SqlCipherFacade, applicationTypesFacade: ApplicationTypesFacade): Promise<void>
 }
 
 /**
@@ -46,7 +47,7 @@ export const CURRENT_OFFLINE_VERSION = 11
 export class OfflineStorageMigrator {
 	constructor(
 		private readonly migrations: ReadonlyArray<OfflineMigration>,
-		private readonly applicationTypesCacheEraser: ApplicationTypesCacheEraser,
+		private readonly applicationTypesFacade: ApplicationTypesFacade,
 	) {}
 
 	async migrate(storage: OfflineStorage, sqlCipherFacade: SqlCipherFacade) {
@@ -81,7 +82,7 @@ export class OfflineStorageMigrator {
 		for (const { version, migrate } of this.migrations) {
 			if (currentOfflineVersion < version) {
 				console.log(`running offline db migration from ${currentOfflineVersion} to ${version}`)
-				await migrate(storage, sqlCipherFacade, this.applicationTypesCacheEraser)
+				await migrate(storage, sqlCipherFacade, this.applicationTypesFacade)
 				await storage.setCurrentOfflineSchemaVersion(version)
 				currentOfflineVersion = version
 				console.log(`migration finished to ${currentOfflineVersion}`)

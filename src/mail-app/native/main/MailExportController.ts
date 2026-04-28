@@ -6,7 +6,7 @@ import { assertNotNull, delay, filterInt, isNotNull, lastThrow } from "@tutao/ut
 import { HtmlSanitizer } from "../../../common/misc/HtmlSanitizer.js"
 import { ExportFacade } from "@tutao/native-bridge/common"
 import { LoginController } from "../../../common/api/main/LoginController.js"
-import { CancelledError } from "../../../common/api/common/error/CancelledError.js"
+import { CancelledError } from "@tutao/app-env"
 import { FileOpenError } from "../../../common/api/common/error/FileOpenError.js"
 import { MailExportFacade } from "../../../common/api/worker/facades/lazy/MailExportFacade.js"
 import { SuspensionError } from "../../../common/api/common/error/SuspensionError"

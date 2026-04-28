@@ -1,7 +1,7 @@
 import { CommonNativeFacade } from "@tutao/native-bridge/common"
 import { lang, MaybeTranslation, TranslationKey } from "../misc/LanguageViewModel.js"
 import { decodeBase64, lazyAsync, newPromise, noOp, ofClass } from "@tutao/utils"
-import { CancelledError } from "../api/common/error/CancelledError.js"
+import { CancelledError } from "@tutao/app-env"
 import { UserError } from "../api/main/UserError.js"
 import m from "mithril"
 import { Dialog } from "../gui/base/Dialog.js"
