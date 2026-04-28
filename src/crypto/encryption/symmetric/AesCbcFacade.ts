@@ -6,7 +6,7 @@ import sjcl from "../../internal/sjcl"
 import { hmacSha256, verifyHmacSha256, verifyHmacSha256Async } from "../Hmac"
 import { SymmetricSubKeys } from "./SymmetricKeyDeriver"
 import { AesKeyLength, getAndVerifyAesKeyLength } from "./AesKeyLength"
-import { InitializationVectorVariant, ParsedCiphertextAesCbc } from "./SymmetricCipherFacade"
+import { AuthenticationEnforcement, InitializationVectorVariant, ParsedCiphertextAesCbc } from "./SymmetricCipherFacade"
 import { ProgrammingError } from "@tutao/app-env"
 
 /**
@@ -27,9 +27,9 @@ export class AesCbcFacade {
 		iv: Uint8Array,
 		padding: boolean,
 		cipherVersion: SymmetricCipherVersion,
-		skipAuthenticationEnforcement: boolean = false,
+		authenticationEnforcement: AuthenticationEnforcement = AuthenticationEnforcement.Strict,
 	): Uint8Array {
-		this.tryToEnforceAuthentication(subKeys, cipherVersion, skipAuthenticationEnforcement)
+		this.tryToEnforceAuthentication(subKeys, cipherVersion, authenticationEnforcement)
 		const cipherText = bitArrayToUint8Array(
 			sjcl.mode.cbc.encrypt(new sjcl.cipher.aes(subKeys.encryptionKey), uint8ArrayToBitArray(plainText), uint8ArrayToBitArray(iv), [], padding),
 		)
@@ -57,8 +57,13 @@ export class AesCbcFacade {
 	/**
 	 * This should not be called directly! Use SymmetricCipherFacade instead
 	 */
-	decrypt(subKeys: SymmetricSubKeys, parsedCiphertext: ParsedCiphertextAesCbc, padding: boolean, skipAuthenticationEnforcement: boolean = false): Uint8Array {
-		this.tryToEnforceAuthentication(subKeys, parsedCiphertext.cipherVersion, skipAuthenticationEnforcement)
+	decrypt(
+		subKeys: SymmetricSubKeys,
+		parsedCiphertext: ParsedCiphertextAesCbc,
+		padding: boolean,
+		authenticationEnforcement: AuthenticationEnforcement = AuthenticationEnforcement.Strict,
+	): Uint8Array {
+		this.tryToEnforceAuthentication(subKeys, parsedCiphertext.cipherVersion, authenticationEnforcement)
 		if (parsedCiphertext.cipherVersion === SymmetricCipherVersion.AesCbcThenHmac && subKeys.cipherVersion === SymmetricCipherVersion.AesCbcThenHmac) {
 			let verifiableCiphertext
 			if (parsedCiphertext.initializationVectorVariant === InitializationVectorVariant.Random) {
@@ -88,11 +93,11 @@ export class AesCbcFacade {
 	async decryptAsync(
 		subKeys: SymmetricSubKeys,
 		parsedCiphertext: ParsedCiphertextAesCbc,
-		skipAuthenticationEnforcement: boolean = false,
+		authenticationEnforcement: AuthenticationEnforcement = AuthenticationEnforcement.Strict,
 	): Promise<Uint8Array> {
 		const subtle = crypto.subtle
 
-		this.tryToEnforceAuthentication(subKeys, parsedCiphertext.cipherVersion, skipAuthenticationEnforcement)
+		this.tryToEnforceAuthentication(subKeys, parsedCiphertext.cipherVersion, authenticationEnforcement)
 		if (parsedCiphertext.cipherVersion === SymmetricCipherVersion.AesCbcThenHmac && subKeys.cipherVersion === SymmetricCipherVersion.AesCbcThenHmac) {
 			let verifiableCiphertext
 			if (parsedCiphertext.initializationVectorVariant === InitializationVectorVariant.Random) {
@@ -114,10 +119,10 @@ export class AesCbcFacade {
 		}
 	}
 
-	private tryToEnforceAuthentication(subKeys: SymmetricSubKeys, cipherVersion: SymmetricCipherVersion, skipAuthenticationEnforcement: boolean) {
+	private tryToEnforceAuthentication(subKeys: SymmetricSubKeys, cipherVersion: SymmetricCipherVersion, authenticationEnforcement: AuthenticationEnforcement) {
 		if (cipherVersion === SymmetricCipherVersion.UnusedReservedUnauthenticated) {
 			// this is an unauthenticated cipher version which we only accept for certain exceptions and legacy encryption versions which are only possible for 128-bit keys
-			if (skipAuthenticationEnforcement) {
+			if (authenticationEnforcement === AuthenticationEnforcement.Relaxed) {
 				// we accept unauthenticated decryption for exceptions such as the search index
 				return
 			} else {
