@@ -10,9 +10,11 @@ export const offline6: OfflineMigration = {
 	version: 6,
 	async migrate(storage: OfflineStorage, _: SqlCipherFacade): Promise<void> {
 		if (!isBrowser() && !(env.mode === Mode.Admin)) {
-			const { b64UserIdHash } = await import("../../../common/api/worker/search/DbFacade.js")
+			const { uint8ArrayToBase64, stringToUtf8Uint8Array } = await import("@tutao/utils")
+			const { sha256Hash } = await import("@tutao/crypto")
 			const userId = storage.getUserId()
-			indexedDB.deleteDatabase(b64UserIdHash(userId))
+			const userIdAsDbName = uint8ArrayToBase64(sha256Hash(stringToUtf8Uint8Array(userId)))
+			indexedDB.deleteDatabase(userIdAsDbName)
 		}
 	},
 }

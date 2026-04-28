@@ -5,7 +5,6 @@ import { NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import { sql } from "../Sql"
 import { assertNotNull } from "@tutao/utils"
 import { untagSqlValue } from "@tutao/typerefs"
-import { AppType } from "../../../../types/globals"
 
 /**
  * Empties search index since it could have been inconsistent.

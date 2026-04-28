@@ -1,4 +1,4 @@
-import { b64UserIdHash, DbFacade } from "../../search/DbFacade.js"
+import { DbFacade } from "../../search/DbFacade.js"
 import { assertNotNull, concat, downcast, LazyLoaded, Nullable, stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
 import { ExternalImageRule, NewsletterBannerRule, OperationType } from "@tutao/app-env"
 import {
@@ -32,6 +32,7 @@ import { AutosaveFacade, decodeLocalAutosavedDraftData, encodeLocalAutosavedDraf
 import { decodeSpamClassificationModel, encodeSpamClassificationModel, SpamClassifierStorageFacade } from "./SpamClassifierStorageFacade"
 import { SpamClassificationModel } from "../../../../../mail-app/workerUtils/spamClassification/SpamClassifier.js"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { b64UserIdHash } from "../../utils/DbUtils"
 
 const VERSION: number = 5
 const DB_KEY_PREFIX: string = "ConfigStorage"

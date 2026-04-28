@@ -26,7 +26,7 @@ import { CancelledError } from "@tutao/app-env"
 import { MembershipRemovedError } from "../../../common/api/common/error/MembershipRemovedError.js"
 import { InvalidDatabaseStateError } from "../../../common/api/common/error/InvalidDatabaseStateError.js"
 import { EntityClient } from "../../../network/EntityClient.js"
-import { deleteObjectStores } from "../../../common/api/worker/utils/DbUtils.js"
+import { b64UserIdHash, deleteObjectStores } from "../../../common/api/worker/utils/DbUtils.js"
 import {
 	_encryptKeyWithVersionedKey,
 	aes256EncryptSearchIndexEntry,
