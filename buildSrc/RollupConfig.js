@@ -376,7 +376,9 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 		return "common"
 	} else if (isIn("src/network/crypto/facades/lazy") || isIn("src/network/facades/lazy")) {
 		return "worker-lazy"
-	} else if (isIn("src/network/crypto/facades") || isIn("src/network/facades/") || isIn("src/network/utils")) {
+	} else if (isIn("src/network/crypto/facades") || isIn("src/network/facades/") || isIn("src/network/offline/migrations")) {
+		return "worker"
+	} else if (isIn("src/network")) {
 		return "worker"
 	} else {
 		// Put all translations into "translation-code"
