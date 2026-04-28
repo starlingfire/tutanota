@@ -2,7 +2,7 @@ import o, { assertThrows, verify } from "@tutao/otest"
 import { ServiceExecutor } from "@tutao/network"
 import { RestClient } from "@tutao/rest-client"
 import { HttpMethod, MediaType, RestClientOptions } from "@tutao/rest-client/types"
-import { CryptoFacade } from "../../../../../src/network/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../src/network/crypto/CryptoFacade.js"
 import { matchers, object, when } from "testdouble"
 import {
 	accountingServices,
@@ -18,9 +18,9 @@ import {
 } from "@tutao/typerefs"
 import { deepEqual } from "@tutao/utils"
 import { ProgrammingError } from "@tutao/app-env"
-import { AuthDataProvider } from "../../../../../src/network/UserFacade"
-import { LoginIncompleteError } from "../../../../../src/network/error/LoginIncompleteError.js"
-import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, removeOriginals } from "../../../TestUtils.js"
+import { AuthDataProvider } from "../../../src/network/UserFacade"
+import { LoginIncompleteError } from "../../../src/network/error/LoginIncompleteError.js"
+import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, removeOriginals } from "../TestUtils.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { aes256RandomKey } from "@tutao/crypto"
 

@@ -1,18 +1,17 @@
-import o from "@tutao/otest"
+import o, { verify } from "@tutao/otest"
 import {
 	assertLastMigrationConsistentVersion,
 	CURRENT_OFFLINE_VERSION,
 	OFFLINE_STORAGE_MIGRATIONS,
 	OfflineMigration,
 	OfflineStorageMigrator,
-} from "../../../../../src/network/offline/OfflineStorageMigrator.js"
-import { OfflineStorage } from "../../../../../src/network/offline/OfflineStorage.js"
+} from "../../../../src/network/offline/OfflineStorageMigrator.js"
+import { OfflineStorage } from "../../../../src/network/offline/OfflineStorage.js"
 import { func, instance, matchers, object, when } from "testdouble"
-import { verify } from "@tutao/otest"
 import { ProgrammingError } from "@tutao/app-env"
-import { SqlCipherFacade } from "@tutao/native-bridge"
 import { maxBy } from "@tutao/utils"
-import { ApplicationTypesFacade } from "../../../../../src/instance-pipeline/ApplicationTypesFacade"
+import { ApplicationTypesFacade } from "../../../../src/instance-pipeline/ApplicationTypesFacade"
+import { SqlCipherFacade } from "@tutao/native-bridge/common"
 
 o.spec("OfflineStorageMigrator", function () {
 	let migrations: OfflineMigration[]

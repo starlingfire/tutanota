@@ -3,10 +3,10 @@ import { ArchiveDataType, BlobAccessTokenKind } from "@tutao/app-env"
 import { ServiceExecutor } from "@tutao/network"
 import { matchers, object, verify, when } from "testdouble"
 import { BlobReferencingInstance, getElementId, getEtId, getListId, storageServices, storageTypeRefs, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import { BlobAccessTokenFacade } from "../../../../../src/network/facades/BlobAccessTokenFacade.js"
+import { BlobAccessTokenFacade } from "../../../../src/network/facades/BlobAccessTokenFacade.js"
 import { DateTime } from "luxon"
-import { AuthDataProvider } from "../../../../../src/network/UserFacade.js"
-import { clientInitializedTypeModelResolver, createTestEntity } from "../../../TestUtils.js"
+import { AuthDataProvider } from "../../../../src/network/UserFacade.js"
+import { clientInitializedTypeModelResolver, createTestEntity } from "../../TestUtils.js"
 
 const { anything, captor } = matchers
 

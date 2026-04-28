@@ -1,7 +1,6 @@
 import o from "@tutao/otest"
 import { decodePQMessage, encodePQMessage, PQMessage } from "../../../../../src/network/crypto/facades/PQMessage.js"
 import { concat, stringToUtf8Uint8Array } from "@tutao/utils"
-import { assertThrows } from "@tutao/otest"
 
 o.spec("PQMessageTest", function () {
 	o.spec("encodeDecodeRoundtrip", function () {

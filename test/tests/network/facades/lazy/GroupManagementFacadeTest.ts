@@ -13,7 +13,7 @@ import { AdminKeyLoaderFacade } from "../../../../../src/network/crypto/facades/
 import { IdentityKeyCreator } from "../../../../../src/network/facades/lazy/IdentityKeyCreator"
 import { freshVersioned } from "@tutao/utils"
 import { AesKey, CryptoWrapper, KeyPairType, PQKeyPairs } from "@tutao/crypto"
-import { GroupType } from "../../../../../src/app-env"
+import { GroupType } from "@tutao/app-env"
 
 const { anything } = matchers
 

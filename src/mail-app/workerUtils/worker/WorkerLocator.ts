@@ -73,7 +73,7 @@ import { RecoverCodeFacade } from "../../../network/facades/lazy/RecoverCodeFaca
 import { CacheManagementFacade } from "../../../common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { MailOfflineCleaner } from "../offline/MailOfflineCleaner.js"
 import { AsymmetricCryptoFacade } from "../../../network/crypto/AsymmetricCryptoFacade.js"
-import { KeyVerificationFacade } from "../../../network/crypto/facades/KeyVerificationFacade"
+import { KeyVerificationFacade } from "../../../network/crypto/facades/lazy/KeyVerificationFacade"
 import { PublicEncryptionKeyProvider } from "../../../network/crypto/facades/PublicEncryptionKeyProvider.js"
 import { EphemeralCacheStorage } from "../../../common/api/worker/rest/EphemeralCacheStorage.js"
 import { LocalTimeDateProvider } from "../../../common/api/worker/DateProvider.js"
@@ -95,7 +95,7 @@ import { RolloutFacade } from "../../../network/crypto/facades/RolloutFacade"
 import { PublicKeySignatureFacade } from "../../../network/crypto/facades/PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "../../../network/crypto/facades/AdminKeyLoaderFacade"
 import { IdentityKeyCreator } from "../../../network/facades/lazy/IdentityKeyCreator"
-import { PublicIdentityKeyProvider } from "../../../network/crypto/PublicIdentityKeyProvider"
+import { PublicIdentityKeyProvider } from "../../../network/crypto/facades/PublicIdentityKeyProvider"
 import { type IdentityKeyTrustDatabase, KeyVerificationTableDefinitions } from "../../../network/offline/IdentityKeyTrustDatabase"
 import { AutosaveFacade } from "../../../common/api/worker/facades/lazy/AutosaveFacade"
 import type { SpamClassifier } from "../spamClassification/SpamClassifier"
@@ -513,7 +513,7 @@ export async function initLocator(worker: WorkerImpl, browserData: BrowserData) 
 		locator.identityKeyTrustDatabase,
 	)
 	locator.keyVerification = lazyMemoized(async () => {
-		const { KeyVerificationFacade } = await import("../../../network/crypto/facades/KeyVerificationFacade.js")
+		const { KeyVerificationFacade } = await import("../../../network/crypto/facades/lazy/KeyVerificationFacade.js")
 		return new KeyVerificationFacade(locator.publicKeySignatureFacade, locator.publicIdentityKeyProvider, locator.identityKeyTrustDatabase)
 	})
 

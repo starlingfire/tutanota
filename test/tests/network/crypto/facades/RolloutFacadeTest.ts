@@ -4,8 +4,7 @@ import { RolloutAction, RolloutFacade } from "../../../../../src/network/crypto/
 import { func, matchers, object, verify, when } from "testdouble"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { createTestEntity } from "../../../TestUtils"
-import { RolloutType } from "../../../../../src/app-env"
-import { ProgrammingError } from "@tutao/app-env"
+import { ProgrammingError, RolloutType } from "@tutao/app-env"
 
 o.spec("RolloutFacadeTest", function () {
 	let serviceExecutor: IServiceExecutor

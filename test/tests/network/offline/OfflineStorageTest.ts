@@ -1,5 +1,5 @@
 import o, { verify } from "@tutao/otest"
-import { OfflineStorage, OfflineStorageCleaner, TableDefinitions } from "../../../../../src/network/offline/OfflineStorage.js"
+import { OfflineStorage, OfflineStorageCleaner, TableDefinitions } from "../../../../src/network/offline/OfflineStorage.js"
 import { instance, matchers, object, when } from "testdouble"
 import {
 	constructMailSetEntryId,
@@ -25,21 +25,20 @@ import {
 	TypeRef,
 } from "@tutao/typerefs"
 import { assertNotNull, downcast, getDayShifted, getFirstOrThrow, lastThrow, mapNullable, promiseMap, typedKeys } from "@tutao/utils"
-import { DateProvider } from "../../../../../src/network/utils/DateProvider.js"
-import { OfflineStorageMigrator } from "../../../../../src/network/offline/OfflineStorageMigrator.js"
-import { InterWindowEventFacadeSendDispatcher } from "@tutao/native-bridge"
-import { SqlType, untagSqlObject } from "../../../../../src/typerefs/SqlValue.js"
+import { DateProvider } from "../../../../src/network/utils/DateProvider.js"
+import { OfflineStorageMigrator } from "../../../../src/network/offline/OfflineStorageMigrator.js"
+import { SqlType, untagSqlObject } from "../../../../src/typerefs/SqlValue.js"
 import { AccountType, FREE_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS, MailSetKind } from "@tutao/app-env"
-import { DesktopSqlCipher } from "../../../../../src/common/desktop/db/DesktopSqlCipher.js"
-import { clientInitializedTypeModelResolver, createTestEntity, IdGenerator, modelMapperFromTypeModelResolver, removeOriginals } from "../../../TestUtils.js"
-import { sql } from "../../../../../src/network/offline/Sql.js"
-import { MailOfflineCleaner } from "../../../../../src/mail-app/workerUtils/offline/MailOfflineCleaner.js"
-import { CustomCacheHandler, CustomCacheHandlerMap } from "../../../../../src/network/offline/CustomCacheHandler"
+import { DesktopSqlCipher } from "../../../../src/common/desktop/db/DesktopSqlCipher.js"
+import { clientInitializedTypeModelResolver, createTestEntity, IdGenerator, modelMapperFromTypeModelResolver, removeOriginals } from "../../TestUtils.js"
+import { sql } from "../../../../src/network/offline/Sql.js"
+import { MailOfflineCleaner } from "../../../../src/mail-app/workerUtils/offline/MailOfflineCleaner.js"
+import { CustomCacheHandler, CustomCacheHandlerMap } from "../../../../src/network/offline/CustomCacheHandler"
 import { ModelMapper } from "@tutao/instance-pipeline"
-import { SqlCipherFacade } from "@tutao/native-bridge"
 import { expandId } from "@tutao/network"
-import { ApplicationTypesFacade } from "../../../../../src/instance-pipeline/ApplicationTypesFacade"
-import { OfflineStorageLastProcessedEventBatchStorageFacade } from "../../../../../src/common/api/worker/LastProcessedEventBatchStorageFacade"
+import { ApplicationTypesFacade } from "../../../../src/instance-pipeline/ApplicationTypesFacade"
+import { OfflineStorageLastProcessedEventBatchStorageFacade } from "../../../../src/common/api/worker/LastProcessedEventBatchStorageFacade"
+import { InterWindowEventFacadeSendDispatcher, SqlCipherFacade } from "@tutao/native-bridge/common"
 
 function incrementMailSetEntryId(mailSetEntryId, mailId, ms: number) {
 	const { receiveDate } = deconstructMailSetEntryId(mailSetEntryId)

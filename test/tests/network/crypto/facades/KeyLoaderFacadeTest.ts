@@ -26,7 +26,7 @@ import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLo
 import { KeyCache } from "../../../../../src/crypto/app-support/KeyCache.js"
 import { CacheManagementFacade } from "../../../../../src/common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { CryptoError } from "@tutao/crypto/error"
-import { RSA_TEST_KEYPAIR } from "./RsaPqPerformanceTest.js"
+import { RSA_TEST_KEYPAIR } from "../../../api/worker/facades/RsaPqPerformanceTest.js"
 import { loadLibOQSWASM } from "../../../crypto/WebAssemblyTestUtils"
 import { sysTypeRefs } from "@tutao/typerefs"
 

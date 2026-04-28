@@ -16,7 +16,7 @@ import { KeyVersion, lazyAsync, uint8ArrayToHex, Versioned } from "@tutao/utils"
 import { PublicKeyIdentifierType } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { CryptoError } from "@tutao/crypto/error"
-import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "./KeyVerificationFacade"
+import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "./lazy/KeyVerificationFacade"
 import { PublicEncryptionKeyCache } from "./PublicEncryptionKeyCache"
 
 export type PublicKeyIdentifier = {

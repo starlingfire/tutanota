@@ -75,7 +75,7 @@ import { CalendarWorkerImpl } from "./CalendarWorkerImpl.js"
 import { CalendarOfflineCleaner } from "../offline/CalendarOfflineCleaner.js"
 import { AsymmetricCryptoFacade } from "../../../network/crypto/AsymmetricCryptoFacade.js"
 import { InstancePipeline, PatchMerger, UpdateAppTypesHashMiddleware } from "@tutao/instance-pipeline"
-import { KeyVerificationFacade } from "../../../network/crypto/facades/KeyVerificationFacade"
+import { KeyVerificationFacade } from "../../../network/crypto/facades/lazy/KeyVerificationFacade"
 import { PublicEncryptionKeyProvider } from "../../../network/crypto/facades/PublicEncryptionKeyProvider.js"
 import { ApplicationTypesFacade } from "../../../instance-pipeline/ApplicationTypesFacade"
 import { Ed25519Facade, NativeEd25519Facade, WASMEd25519Facade } from "../../../network/crypto/facades/Ed25519Facade"
@@ -87,7 +87,7 @@ import { RolloutFacade } from "../../../network/crypto/facades/RolloutFacade"
 import { PublicKeySignatureFacade } from "../../../network/crypto/facades/PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "../../../network/crypto/facades/AdminKeyLoaderFacade"
 import { IdentityKeyCreator } from "../../../network/facades/lazy/IdentityKeyCreator"
-import { PublicIdentityKeyProvider } from "../../../network/crypto/PublicIdentityKeyProvider"
+import { PublicIdentityKeyProvider } from "../../../network/crypto/facades/PublicIdentityKeyProvider"
 import { IdentityKeyTrustDatabase, KeyVerificationTableDefinitions } from "../../../network/offline/IdentityKeyTrustDatabase"
 import { PublicEncryptionKeyCache } from "../../../network/crypto/facades/PublicEncryptionKeyCache"
 import { DriveFacade } from "../../../common/api/worker/facades/lazy/DriveFacade"
@@ -337,7 +337,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 		locator.identityKeyTrustDatabase,
 	)
 	locator.keyVerification = lazyMemoized(async () => {
-		const { KeyVerificationFacade } = await import("../../../network/crypto/facades/KeyVerificationFacade.js")
+		const { KeyVerificationFacade } = await import("../../../network/crypto/facades/lazy/KeyVerificationFacade.js")
 		return new KeyVerificationFacade(locator.publicKeySignatureFacade, locator.publicIdentityKeyProvider, locator.identityKeyTrustDatabase)
 	})
 

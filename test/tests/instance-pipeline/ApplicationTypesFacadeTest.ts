@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { ApplicationTypesFacade } from "../../../../../src/instance-pipeline/ApplicationTypesFacade"
+import { ApplicationTypesFacade } from "../../../src/instance-pipeline/ApplicationTypesFacade"
 import { matchers, object, verify, when } from "testdouble"
 import {
 	ApplicationTypesGetOut,
@@ -18,12 +18,12 @@ import {
 	Type,
 } from "@tutao/typerefs"
 import { downcast, stringToUtf8Uint8Array } from "@tutao/utils"
-import { FileFacade } from "@tutao/native-bridge"
 import { RestClient } from "@tutao/rest-client"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
 import { compressString, decompressString } from "@tutao/instance-pipeline"
-import { withOverriddenEnv } from "../../../TestUtils"
+import { withOverriddenEnv } from "../TestUtils"
 import { Mode } from "@tutao/app-env"
+import { FileFacade } from "@tutao/native-bridge/common"
 
 const { anything } = matchers
 

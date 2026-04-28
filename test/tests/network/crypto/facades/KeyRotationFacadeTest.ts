@@ -10,23 +10,26 @@ import { instance, matchers, object, verify, when } from "testdouble"
 import { createTestEntity } from "../../../TestUtils.js"
 import {
 	AbstractEncryptedKeyPair,
+	AdminSymKeyAuthenticationParams,
 	Aes256Key,
 	AesKey,
 	AesKeyLength,
 	bitArrayToUint8Array,
+	brandKeyMac,
 	createAuthVerifier,
 	cryptoUtils,
 	CryptoWrapper,
 	Ed25519PrivateKey,
 	EncryptedPqKeyPairs,
 	getKeyLengthInBytes,
+	KeyAuthenticationFacade,
 	KeyPairType,
 	KyberPrivateKey,
 	MacTag,
 	PQKeyPairs,
 	PQPublicKeys,
+	PubDistKeyAuthenticationParams,
 	RsaPublicKey,
-	uint8ArrayToKey,
 	VersionedEncryptedKey,
 	VersionedKey,
 } from "@tutao/crypto"
@@ -45,7 +48,7 @@ import {
 	RolloutType,
 	ShareCapability,
 	TutanotaError,
-} from "../../../../../src/app-env"
+} from "@tutao/app-env"
 import { sysServices, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { CryptoFacade } from "../../../../../src/network/crypto/CryptoFacade.js"
 import { assertNotNull, concat, findAllAndRemove, lazyAsync, lazyMemoized, Versioned } from "@tutao/utils"
@@ -57,11 +60,10 @@ import { RecipientsNotFoundError } from "../../../../../src/network/crypto/error
 import * as restError from "@tutao/rest-client/error"
 import { AsymmetricCryptoFacade, PubEncSymKey } from "../../../../../src/network/crypto/AsymmetricCryptoFacade.js"
 import { CryptoError } from "@tutao/crypto/error"
-import { AdminSymKeyAuthenticationParams, brandKeyMac, KeyAuthenticationFacade, PubDistKeyAuthenticationParams } from "@tutao/crypto"
 import { PublicEncryptionKeyProvider } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
 import { PublicKeySignatureFacade } from "../../../../../src/network/crypto/facades/PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "../../../../../src/network/crypto/facades/AdminKeyLoaderFacade"
-import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/KeyVerificationFacade"
+import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/lazy/KeyVerificationFacade"
 import { KeyVerificationMismatchError } from "../../../../../src/network/crypto/error/KeyVerificationMismatchError"
 import { SessionType } from "../../../../../src/app-env/SessionType"
 

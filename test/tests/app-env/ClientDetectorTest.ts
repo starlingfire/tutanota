@@ -2,8 +2,7 @@ import o from "@tutao/otest"
 import { client } from "../../../src/app-env/ClientDetector.js"
 import { BrowserType, DeviceType } from "../../../src/app-env/ClientConstants.js"
 import { withOverriddenEnv } from "../TestUtils"
-import { Mode } from "../../../src/app-env"
-import { AppType } from "../../../types/globals"
+import { Mode } from "@tutao/app-env"
 
 o.spec("ClientDetector test", function () {
 	o("ClientDetector detect chrome windows", () => {

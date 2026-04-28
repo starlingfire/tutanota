@@ -1,8 +1,8 @@
 import o from "@tutao/otest"
-import { UserFacade } from "../../../../../src/network/UserFacade.js"
-import { KeyCache } from "../../../../../src/crypto/app-support/KeyCache.js"
+import { UserFacade } from "../../../src/network/UserFacade.js"
+import { KeyCache } from "../../../src/crypto/app-support/KeyCache.js"
 import { matchers, object, verify, when } from "testdouble"
-import { createTestEntity } from "../../../TestUtils.js"
+import { createTestEntity } from "../TestUtils.js"
 import { aes256RandomKey, encryptKey } from "@tutao/crypto"
 import { sysTypeRefs } from "@tutao/typerefs"
 

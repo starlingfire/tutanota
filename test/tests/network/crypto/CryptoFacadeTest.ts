@@ -1,6 +1,6 @@
 import o, { spy } from "@tutao/otest"
 import { arrayEquals, assertNotNull, hexToUint8Array, KeyVersion, neverNull, noOp, utf8Uint8ArrayToString, Versioned } from "@tutao/utils"
-import { CryptoFacade } from "../../../../../src/network/crypto/CryptoFacade.js"
+import { CryptoFacade } from "../../../../src/network/crypto/CryptoFacade.js"
 import {
 	BucketPermissionType,
 	CryptoProtocolVersion,
@@ -11,7 +11,7 @@ import {
 	PresentableKeyVerificationState,
 	ProcessingState,
 	PublicKeyIdentifierType,
-} from "../../../../../src/app-env"
+} from "@tutao/app-env"
 import {
 	asCryptoProtoocolVersion,
 	AttributeModel,
@@ -29,7 +29,7 @@ import {
 } from "@tutao/typerefs"
 import { RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod } from "@tutao/rest-client/types"
-import { EntityClient } from "../../../../../src/network/EntityClient.js"
+import { EntityClient } from "../../../../src/network/EntityClient.js"
 import {
 	Aes256Key,
 	aes256RandomKey,
@@ -43,6 +43,7 @@ import {
 	encryptKey,
 	encryptRsaKey,
 	generateX25519KeyPair,
+	InstanceSessionKeysCache,
 	KeyPairType,
 	keyToUint8Array,
 	kyberPrivateKeyToBytes,
@@ -54,25 +55,24 @@ import {
 	X25519KeyPair,
 	X25519PublicKey,
 } from "@tutao/crypto"
-import { IServiceExecutor } from "../../../../../src/network/ServiceRequest.js"
+import { IServiceExecutor } from "../../../../src/network/ServiceRequest.js"
 import { matchers, object, verify, when } from "testdouble"
-import { UserFacade } from "../../../../../src/network/UserFacade.js"
+import { UserFacade } from "../../../../src/network/UserFacade.js"
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
-import { WASMKyberFacade } from "../../../../../src/network/crypto/facades/KyberFacade.js"
-import { PQFacade } from "../../../../../src/network/crypto/facades/PQFacade.js"
-import { encodePQMessage, PQBucketKeyEncapsulation } from "../../../../../src/network/crypto/facades/PQMessage.js"
-import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver } from "../../../TestUtils.js"
-import { RSA_TEST_KEYPAIR } from "../facades/RsaPqPerformanceTest.js"
-import { DefaultEntityRestCache } from "../../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
-import { AsymmetricCryptoFacade } from "../../../../../src/network/crypto/AsymmetricCryptoFacade.js"
-import { VerifiedPublicEncryptionKey } from "../../../../../src/network/crypto/facades/KeyVerificationFacade"
-import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade.js"
-import { PublicEncryptionKeyProvider } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
-import { KeyRotationFacade } from "../../../../../src/network/crypto/facades/KeyRotationFacade.js"
+import { WASMKyberFacade } from "../../../../src/network/crypto/facades/KyberFacade.js"
+import { PQFacade } from "../../../../src/network/crypto/facades/PQFacade.js"
+import { encodePQMessage, PQBucketKeyEncapsulation } from "../../../../src/network/crypto/facades/PQMessage.js"
+import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver } from "../../TestUtils.js"
+import { RSA_TEST_KEYPAIR } from "../../api/worker/facades/RsaPqPerformanceTest.js"
+import { DefaultEntityRestCache } from "../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
+import { AsymmetricCryptoFacade } from "../../../../src/network/crypto/AsymmetricCryptoFacade.js"
+import { VerifiedPublicEncryptionKey } from "../../../../src/network/crypto/facades/lazy/KeyVerificationFacade"
+import { KeyLoaderFacade } from "../../../../src/network/crypto/facades/KeyLoaderFacade.js"
+import { PublicEncryptionKeyProvider } from "../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
+import { KeyRotationFacade } from "../../../../src/network/crypto/facades/KeyRotationFacade.js"
 import { EntityAdapter } from "@tutao/instance-pipeline"
-import { KeyVerificationMismatchError } from "../../../../../src/network/crypto/error/KeyVerificationMismatchError"
-import { InstanceSessionKeysCache } from "@tutao/crypto"
-import { loadLibOQSWASM } from "../../../crypto/WebAssemblyTestUtils"
+import { KeyVerificationMismatchError } from "../../../../src/network/crypto/error/KeyVerificationMismatchError"
+import { loadLibOQSWASM } from "../../crypto/WebAssemblyTestUtils"
 
 const { anything, argThat } = matchers
 
