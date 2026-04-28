@@ -41,7 +41,7 @@ import { CalendarFacade } from "../../api/worker/facades/lazy/CalendarFacade.js"
 import { LoginController } from "../../api/main/LoginController.js"
 import { WebMobileFacade } from "./WebMobileFacade.js"
 
-import { AppType } from "../misc/ClientConstants.js"
+import { AppType } from "../../../types/globals"
 
 export type NativeInterfaces = {
 	native: NativeInterfaceMain

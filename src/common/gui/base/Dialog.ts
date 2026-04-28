@@ -24,7 +24,7 @@ import type { DialogInjectionRightAttrs } from "./DialogInjectionRight"
 import { DialogInjectionRight } from "./DialogInjectionRight"
 import { assertMainOrNode } from "@tutao/app-env"
 import Stream from "mithril/stream"
-import { client } from "../../misc/ClientDetector"
+import { client } from "../../../app-env/ClientDetector"
 import { LoginTextField } from "./LoginTextField"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 

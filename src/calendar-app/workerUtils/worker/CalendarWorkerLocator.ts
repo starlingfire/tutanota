@@ -1,6 +1,6 @@
 import { CacheInfo, LoginFacade, LoginFailReason, LoginListener } from "../../../network/LoginFacade.js"
 import type { EntityRestInterface } from "@tutao/network"
-import { EntityRestClient } from "@tutao/network"
+import { EntityRestClient, ServiceExecutor } from "@tutao/network"
 import type { UserManagementFacade } from "../../../common/api/worker/facades/lazy/UserManagementFacade.js"
 import { DefaultEntityRestCache } from "../../../common/api/worker/rest/DefaultEntityRestCache.js"
 import type { GroupManagementFacade } from "../../../network/facades/lazy/GroupManagementFacade.js"
@@ -19,8 +19,9 @@ import {
 	isOfflineStorageAvailable,
 	Mode,
 	ProgrammingError,
+	SessionType,
 } from "@tutao/app-env"
-import type { BrowserData } from "../../../common/misc/ClientConstants.js"
+import type { BrowserData } from "../../../app-env/ClientConstants.js"
 import type { CalendarFacade } from "../../../common/api/worker/facades/lazy/CalendarFacade.js"
 import type { ShareFacade } from "../../../network/facades/lazy/ShareFacade.js"
 import { RestClient, restSuspension } from "@tutao/rest-client"
@@ -39,7 +40,6 @@ import { SchedulerImpl } from "../../../common/api/common/utils/Scheduler.js"
 import { NoZoneDateProvider } from "../../../common/api/common/utils/NoZoneDateProvider.js"
 import { LateInitializedCacheStorageImpl } from "../../../common/api/worker/rest/CacheStorageProxy.js"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
-import { ServiceExecutor } from "@tutao/network"
 import type { BookingFacade } from "../../../common/api/worker/facades/lazy/BookingFacade.js"
 import type { BlobFacade } from "../../../common/api/worker/facades/lazy/BlobFacade.js"
 import { UserFacade } from "../../../network/UserFacade.js"
@@ -61,7 +61,6 @@ import { BlobAccessTokenFacade } from "../../../network/facades/BlobAccessTokenF
 import { EventBusEventCoordinator } from "../../../common/api/worker/EventBusEventCoordinator.js"
 import { WorkerFacade } from "../../../common/api/worker/facades/WorkerFacade.js"
 import { ClientModelInfo, ServerModelInfo, sysTypeRefs, tutanotaTypeRefs, TypeModelResolver } from "@tutao/typerefs"
-import { SessionType } from "@tutao/app-env"
 import { NativeArgon2idFacade } from "../../../common/api/worker/facades/NativeArgon2idFacade.js"
 import { DomainConfigProvider } from "../../../common/api/common/DomainConfigProvider.js"
 import { KyberFacade, NativeKyberFacade, WASMKyberFacade } from "../../../network/crypto/facades/KyberFacade.js"
@@ -372,7 +371,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 		locator.restClient,
 		locator.serviceExecutor,
 		locator.instancePipeline,
-		locator.cache as DefaultEntityRestCache,
+		locator.cacheManagement,
 		locator.keyLoader,
 		asymmetricCrypto,
 		locator.publicEncryptionKeyProvider,

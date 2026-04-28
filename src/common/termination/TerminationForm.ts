@@ -1,6 +1,6 @@
 import m, { ChildArray, Children, Component, Vnode } from "mithril"
 import { lang } from "../misc/LanguageViewModel.js"
-import { client } from "../misc/ClientDetector.js"
+import { client } from "../../app-env/ClientDetector.js"
 import { assertNotNull } from "@tutao/utils"
 import { Autocomplete, TextField, TextFieldType } from "../gui/base/TextField.js"
 import { DropDownSelector } from "../gui/base/DropDownSelector.js"

@@ -1,4 +1,4 @@
-import { assertMainOrNodeBoot } from "@tutao/app-env"
+import { assertMainOrNodeBoot } from "./Env"
 import { ClientPlatform } from "./ClientDetector"
 
 assertMainOrNodeBoot()
@@ -49,12 +49,3 @@ export type BrowserData = {
 }
 
 export const companyTeamLabel = "Tuta Team"
-
-export const enum AppType {
-	/**
-	 * Desktop app / Web app
-	 */
-	Integrated = "0",
-	Mail = "1",
-	Calendar = "2",
-}

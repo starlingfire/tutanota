@@ -58,6 +58,7 @@ import {
 	CryptoWrapper,
 	decryptKey,
 	encryptKey,
+	InstanceSessionKeysCache,
 	isPqKeyPairs,
 	isVersionedPqPublicKey,
 	keyToUint8Array,
@@ -77,7 +78,6 @@ import { PublicEncryptionKeyProvider } from "./facades/PublicEncryptionKeyProvid
 import { KeyRotationFacade } from "./facades/KeyRotationFacade.js"
 import { OwnerKeyProvider, typeModelToRestPath } from "@tutao/network"
 import { KeyVerificationMismatchError } from "./error/KeyVerificationMismatchError"
-import { InstanceSessionKeysCache } from "@tutao/crypto"
 import { NotFoundError } from "@tutao/rest-client/error"
 import { isOfflineError } from "../error/NetworkErrorUtils"
 import { CacheManagementInterface } from "./entityCache/CacheManagementInterface"
@@ -96,7 +96,7 @@ export class CryptoFacade implements SessionKeyResolver {
 		private readonly restClient: RestClient,
 		private readonly serviceExecutor: IServiceExecutor,
 		private readonly instancePipeline: InstancePipeline,
-		private readonly cache: CacheManagementInterface | null,
+		private readonly cache: () => Promise<CacheManagementInterface> | null,
 		private readonly keyLoaderFacade: KeyLoaderFacade,
 		private readonly asymmetricCryptoFacade: AsymmetricCryptoFacade,
 		private readonly publicEncryptionKeyProvider: PublicEncryptionKeyProvider,
@@ -844,7 +844,7 @@ export class CryptoFacade implements SessionKeyResolver {
 			console.warn("files are out of sync refreshing", outOfSyncInstances.map((f) => f._id).join(", "))
 		}
 		for (const childInstance of outOfSyncInstances) {
-			await this.cache?.deleteFromCacheIfExists(tutanotaTypeRefs.FileTypeRef, getListId(childInstance), getElementId(childInstance))
+			await (await this.cache())?.deleteFromCacheIfExists(tutanotaTypeRefs.FileTypeRef, getListId(childInstance), getElementId(childInstance))
 		}
 		// we have a caching entity client, so this re-inserts the deleted instances
 		return await this.entityClient.loadMultiple(

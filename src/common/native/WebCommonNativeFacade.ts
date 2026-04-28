@@ -13,11 +13,11 @@ import { UsageTestController } from "@tutao/usagetests"
 import { NativeFileApp } from "../../native-bridge/common/FileApp.js"
 import { NativePushServiceApp } from "./NativePushServiceApp.js"
 import { locator } from "../api/main/CommonLocator.js"
-import { AppType } from "../misc/ClientConstants.js"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { CalendarOpenAction } from "@tutao/native-bridge/common"
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade"
 import { isDesktop, isHighestTierPlan } from "@tutao/app-env"
+import { AppType } from "../../../types/globals"
 
 export class WebCommonNativeFacade implements CommonNativeFacade {
 	constructor(

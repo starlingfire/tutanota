@@ -1,7 +1,7 @@
 import { Commands, Request, Transport } from "@tutao/native-bridge/shared"
 import { WebWorkerTransport } from "../common/threading/WebTransport.js"
 import { assertMainOrNode } from "@tutao/app-env"
-import { client } from "../../misc/ClientDetector"
+import { client } from "../../../app-env/ClientDetector"
 import type { DeferredObject } from "@tutao/utils"
 import { defer, downcast } from "@tutao/utils"
 import { handleUncaughtError } from "../../misc/ErrorHandler"

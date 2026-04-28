@@ -1,7 +1,6 @@
-import { assertMainOrNodeBoot } from "@tutao/app-env"
-import { AppType, BrowserData, BrowserType, DeviceType } from "./ClientConstants"
+import { assertMainOrNodeBoot, isAndroidApp, isApp, isDesktop, isIOSApp, Mode } from "./Env"
+import { BrowserData, BrowserType, DeviceType } from "./ClientConstants"
 import { BotKind, load } from "@fingerprintjs/botd"
-import { isAndroidApp, isApp, isDesktop, isIOSApp, Mode } from "@tutao/app-env"
 
 assertMainOrNodeBoot()
 

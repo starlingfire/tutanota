@@ -1,11 +1,11 @@
 import { OfflineStorage } from "../OfflineStorage.js"
 import { SqlCipherFacade } from "@tutao/native-bridge/common"
 import { OfflineMigration } from "../OfflineStorageMigrator.js"
-import { AppType } from "../../../common/misc/ClientConstants"
 import { NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import { sql } from "../Sql"
 import { assertNotNull } from "@tutao/utils"
-import { untagSqlValue } from "../../../typerefs/SqlValue"
+import { untagSqlValue } from "@tutao/typerefs"
+import { AppType } from "../../../../types/globals"
 
 /**
  * Empties search index since it could have been inconsistent.

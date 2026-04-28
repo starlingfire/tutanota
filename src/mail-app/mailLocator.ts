@@ -113,7 +113,6 @@ import { WorkerRandomizer } from "../common/api/worker/workerInterfaces.js"
 import { WorkerInterface } from "./workerUtils/worker/WorkerImpl.js"
 import { isEditableDraft, isMailInSpamOrTrash } from "./mail/model/MailChecks.js"
 import type { ContactImporter } from "./contacts/ContactImporter.js"
-import { AppType } from "../common/misc/ClientConstants.js"
 import type { CalendarContactPreviewViewModel } from "../calendar-app/calendar/gui/eventpopup/CalendarContactPreviewViewModel.js"
 import { KeyLoaderFacade } from "../network/crypto/facades/KeyLoaderFacade.js"
 import { KeyVerificationFacade } from "../network/crypto/facades/KeyVerificationFacade"
@@ -154,6 +153,7 @@ import { NativeInterfaces } from "../common/native/NativeInterfaceFactory"
 import { NativeInterfaceMain } from "../common/native/NativeInterfaceMain"
 import { NativePushServiceApp } from "../common/native/NativePushServiceApp"
 import { ExposedCacheStorage } from "../network/offline/CacheStorage"
+import { AppType } from "../../types/globals"
 
 assertMainOrNode()
 
