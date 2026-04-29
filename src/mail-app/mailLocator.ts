@@ -1232,6 +1232,7 @@ class MailLocator implements CommonLocator {
 			() => this.showSetupWizard(),
 			() => this.updateClients(),
 			this.loginFacade,
+			this.user,
 		)
 	})
 

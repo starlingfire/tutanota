@@ -35,6 +35,10 @@ export class UserFacade implements AuthDataProvider {
 		return this.defaultSymmetricEncryptionScheme
 	}
 
+	useAeadEncryption(): void {
+		this.defaultSymmetricEncryptionScheme = SymmetricEncryptionScheme.Aead
+	}
+
 	// Login process is somehow multi-step, and we don't use a separate network stack for it. So we have to break up setters.
 	// 1. We need to download user. For that we need to set access token already (to authenticate the request for the server as it is passed in headers).
 	// 2. We need to get group keys. For that we need to unlock userGroupKey with userPassphraseKey

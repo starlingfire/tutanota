@@ -12,7 +12,7 @@ import { isNotificationCurrentlyActive, loadOutOfOfficeNotification } from "../m
 import * as notificationOverlay from "../gui/base/NotificationOverlay"
 import { ButtonType } from "../gui/base/Button.js"
 import { Dialog } from "../gui/base/Dialog"
-import { CloseEventBusOption, Const, FeatureType, isApp, isDesktop, LOGIN_TITLE, Mode, SecondFactorType, UpgradePromptType } from "@tutao/app-env"
+import { CloseEventBusOption, Const, FeatureType, isApp, isDesktop, LOGIN_TITLE, Mode, RolloutType, SecondFactorType, UpgradePromptType } from "@tutao/app-env"
 import { showMoreStorageNeededOrderDialog } from "../misc/SubscriptionDialogs.js"
 import { notifications } from "../gui/Notifications"
 import * as restError from "@tutao/rest-client/error"
@@ -34,6 +34,8 @@ import { showSnackBar } from "../gui/base/SnackBar"
 import { SyncDonePriority, SyncTracker } from "../api/main/SyncTracker"
 import { showRequestPasswordDialog } from "../misc/passwords/PasswordRequestDialog"
 import { LoginFacade } from "../api/worker/facades/LoginFacade"
+import { RolloutFacade } from "../api/worker/facades/RolloutFacade"
+import { UserFacade } from "../api/worker/facades/UserFacade"
 
 /**
  * This is a collection of all things that need to be initialized/global state to be set after a user has logged in successfully.
@@ -54,6 +56,8 @@ export class PostLoginActions implements PostLoginAction {
 		private readonly showSetupWizard: () => unknown,
 		private readonly updateClient: () => unknown,
 		private readonly loginFacade: LoginFacade,
+		private readonly userFacade: UserFacade,
+		private readonly rolloutFacade: RolloutFacade,
 	) {}
 
 	async onPartialLoginSuccess(loggedInEvent: LoggedInEvent): Promise<void> {
@@ -185,6 +189,14 @@ export class PostLoginActions implements PostLoginAction {
 		if (!this.logins.isEnabled(FeatureType.WhitelabelChild) && this.logins.getUserController().isGlobalAdmin()) {
 			await this.migrateWhiteLabelToMaterial3()
 		}
+
+		const useAead = {
+			execute: async () => {
+				this.userFacade.useAeadEncryption()
+			},
+		}
+		await this.rolloutFacade.configureRollout(RolloutType.EncryptionOfAttributesViaAead, useAead)
+		await this.rolloutFacade.processRollout(RolloutType.EncryptionOfAttributesViaAead)
 	}
 
 	private deactivateOutOfOfficeNotification(notification: tutanotaTypeRefs.OutOfOfficeNotification): Promise<void> {
