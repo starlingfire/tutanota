@@ -6,7 +6,7 @@ await program
 	.addOption(new Option("-c, --clean"))
 	.addOption(new Option("-f, --filter <query>", "Filter for tests and specs to run only matching tests"))
 	.addOption(new Option("-r, --regexp <regexp>", "Filter for tests and specs to run only matching tests"))
-	.addOption(new Option("-e, --exclude <query>", "Filter for tests and specs to run only non-matching tests"))
+	.addOption(new Option("-e, --exclude <regexp>", "Filter for tests and specs to run only non-matching tests"))
 	.addOption(new Option("--no-run", "Do not run the tests in node"))
 	.addOption(new Option("-b, --browser", "Start the web server and run the tests in browser").default(false))
 	.addOption(new Option("--ci", "use ci config for build steps").default(false))

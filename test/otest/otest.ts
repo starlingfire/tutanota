@@ -111,7 +111,7 @@ class OTest {
 	 * Run the tests that were previously defined.
 	 * @param {string, string, string} filter, regexp, exclude: only run tests that match the filter string or the
 	 * regular expression string in either spec name or a test name and don't run any tests that match the exclude
-	 * string in the test or spec name.
+	 * regular expression string in the test or spec name.
 	 */
 	async run({ filter, regexp, exclude }: { filter?: string; regexp?: string; exclude?: string } = {}): Promise<RunResult> {
 		const runResult: RunResult = { passedTests: [], failingTests: [], skippedTests: [] }
@@ -157,7 +157,7 @@ class OTest {
 		}
 
 		const specMatches = (filter === "" && regexp === "") || (filter !== "" && spec.name.includes(filter)) || (regexp !== "" && spec.name.match(regexp))
-		const specExcluded = exclude !== "" && spec.name.includes(exclude)
+		const specExcluded = exclude !== "" && spec.name.match(exclude)
 
 		let result
 		if (specExcluded) {
@@ -171,7 +171,7 @@ class OTest {
 				testResults: await promiseMap(spec.tests, async (test) => {
 					if (
 						(specMatches || (filter !== "" && test.name.includes(filter)) || (regexp !== "" && test.name.match(regexp))) &&
-						!(exclude !== "" && test.name.includes(exclude))
+						!(exclude !== "" && test.name.match(exclude))
 					) {
 						printSpecOnce()
 						printSpecOnce = () => {}
