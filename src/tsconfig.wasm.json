@@ -1,12 +1,10 @@
 {
 	"extends": "../tsconfig_common.json",
 	"include": ["wasm-loader", "../types/"],
-	"exclude": ["wasm-loader/dist"],
 	"compilerOptions": {
 		"rootDir": "wasm-loader",
-		"outDir": "wasm-loader/dist",
-		"tsBuildInfoFile": "wasm-loader/dist/tsbuildinfo",
-		"composite": true
+		"outDir": "../build/wasm-loader",
+		"tsBuildInfoFile": "../build/wasm-loader/tsbuildinfo"
 	},
 	"references": [
 		{
