@@ -6,7 +6,13 @@ import { _aes128RandomKey } from "./AesTest.js"
 import { SymmetricCipherVersion } from "@tutao/crypto/symmetric-cipher-version"
 import { BLOCK_SIZE_BYTES, SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES } from "@tutao/crypto/symmetric-cipher-utils"
 import { CryptoError } from "@tutao/crypto/error"
-import { AuthenticationEnforcement, InitializationVectorVariant, ParsedCiphertextAesCbc, parseVersionedCipherText } from "@tutao/crypto/symmetric-cipher-facade"
+import {
+	AuthenticationEnforcement,
+	InitializationVectorVariant,
+	PaddingStandard,
+	ParsedCiphertextAesCbc,
+	parseVersionedCipherText,
+} from "@tutao/crypto/symmetric-cipher-facade"
 
 o.spec("AesCbcFacadeTest", function () {
 	let aesCbcFacade: AesCbcFacade
@@ -52,35 +58,35 @@ o.spec("AesCbcFacadeTest", function () {
 	o.spec("roundtrip 128", function () {
 		o("unauthenticated no iv no padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Fixed
-			const hasPadding = false
+			const paddingStandard = PaddingStandard.None
 			const cipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
 			const ciphertext = aesCbcFacade.encrypt(
 				symmetricSubKeys128WithoutAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
 				Uint8Array.from(FIXED_IV),
-				hasPadding,
+				paddingStandard,
 				cipherVersion,
 			)
 			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
-			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithoutAuthenticationKey, parsedCiphertext, hasPadding)
+			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithoutAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			o(ciphertext.length).equals(BLOCK_SIZE_BYTES)
 		})
 		o("with iv and padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
-			const hasPadding = true
+			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
 			const ciphertext = aesCbcFacade.encrypt(
 				symmetricSubKeys128WithoutAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
 				iv,
-				hasPadding,
+				paddingStandard,
 				cipherVersion,
 			)
 			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
-			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithoutAuthenticationKey, parsedCiphertext, hasPadding)
+			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithoutAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			const expectedLength =
 				BLOCK_SIZE_BYTES + // ciphertext
@@ -90,18 +96,18 @@ o.spec("AesCbcFacadeTest", function () {
 		})
 		o("authenticated no iv no padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Fixed
-			const hasPadding = true
+			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.AesCbcThenHmac
 			const ciphertext = aesCbcFacade.encrypt(
 				symmetricSubKeys128WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
 				Uint8Array.from(FIXED_IV),
-				hasPadding,
+				paddingStandard,
 				cipherVersion,
 			)
 			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
-			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithAuthenticationKey, parsedCiphertext, hasPadding)
+			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			const expectedLength =
 				SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES +
@@ -111,18 +117,18 @@ o.spec("AesCbcFacadeTest", function () {
 		})
 		o("authenticated with iv and padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
-			const hasPadding = true
+			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.AesCbcThenHmac
 			const ciphertext = aesCbcFacade.encrypt(
 				symmetricSubKeys128WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
 				iv,
-				hasPadding,
+				paddingStandard,
 				cipherVersion,
 			)
 			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
-			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithAuthenticationKey, parsedCiphertext, hasPadding)
+			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			const expectedLength =
 				SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES +
@@ -133,37 +139,39 @@ o.spec("AesCbcFacadeTest", function () {
 		})
 		o("authenticated invalid mac", async function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
-			const hasPadding = true
+			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.AesCbcThenHmac
 			const ciphertext = aesCbcFacade.encrypt(
 				symmetricSubKeys128WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
 				iv,
-				hasPadding,
+				paddingStandard,
 				cipherVersion,
 			)
 			ciphertext[ciphertext.length - 1]++
 			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
-			const e = await assertThrows(CryptoError, async () => aesCbcFacade.decrypt(symmetricSubKeys128WithAuthenticationKey, parsedCiphertext, hasPadding))
+			const e = await assertThrows(CryptoError, async () =>
+				aesCbcFacade.decrypt(symmetricSubKeys128WithAuthenticationKey, parsedCiphertext, paddingStandard),
+			)
 			o(e.message).equals("invalid mac")
 		})
 	})
 	o.spec("roundtrip 256", function () {
 		o("authenticated with iv no padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
-			const hasPadding = false
+			const paddingStandard = PaddingStandard.None
 			const cipherVersion = SymmetricCipherVersion.AesCbcThenHmac
 			const ciphertext = aesCbcFacade.encrypt(
 				symmetricSubKeys256WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
 				iv,
-				hasPadding,
+				paddingStandard,
 				cipherVersion,
 			)
 			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
-			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys256WithAuthenticationKey, parsedCiphertext, hasPadding)
+			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys256WithAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			const expectedLength =
 				SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES +
@@ -173,18 +181,18 @@ o.spec("AesCbcFacadeTest", function () {
 		})
 		o("authenticated with iv and padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
-			const hasPadding = true
+			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.AesCbcThenHmac
 			const ciphertext = aesCbcFacade.encrypt(
 				symmetricSubKeys256WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
 				iv,
-				hasPadding,
+				paddingStandard,
 				cipherVersion,
 			)
 			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
-			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys256WithAuthenticationKey, parsedCiphertext, hasPadding)
+			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys256WithAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			const expectedLength =
 				SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES +
@@ -195,24 +203,26 @@ o.spec("AesCbcFacadeTest", function () {
 		})
 		o("authenticated invalid mac", async function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
-			const hasPadding = true
+			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.AesCbcThenHmac
 			const ciphertext = aesCbcFacade.encrypt(
 				symmetricSubKeys256WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
 				iv,
-				hasPadding,
+				paddingStandard,
 				cipherVersion,
 			)
 			ciphertext[ciphertext.length - 1]++
 			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
-			const e = await assertThrows(CryptoError, async () => aesCbcFacade.decrypt(symmetricSubKeys256WithAuthenticationKey, parsedCiphertext, hasPadding))
+			const e = await assertThrows(CryptoError, async () =>
+				aesCbcFacade.decrypt(symmetricSubKeys256WithAuthenticationKey, parsedCiphertext, paddingStandard),
+			)
 			o(e.message).equals("invalid mac")
 		})
-		o("authentication is enforced for 256 bit keys - error thrown arst", async function () {
+		o("authentication is enforced for 256 bit keys - error thrown", async function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
-			const hasPadding = true
+			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
 			await assertThrows(CryptoError, async () =>
 				aesCbcFacade.encrypt(
@@ -220,7 +230,7 @@ o.spec("AesCbcFacadeTest", function () {
 					plainText,
 					initializationVectorVariant,
 					iv,
-					hasPadding,
+					paddingStandard,
 					cipherVersion,
 					AuthenticationEnforcement.Strict,
 				),
@@ -230,46 +240,56 @@ o.spec("AesCbcFacadeTest", function () {
 				plainText,
 				initializationVectorVariant,
 				iv,
-				hasPadding,
+				paddingStandard,
 				cipherVersion,
 				AuthenticationEnforcement.Relaxed,
 			)
 			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
-			await assertThrows(CryptoError, async () => aesCbcFacade.decrypt(symmetricSubKeys256WithoutAuthenticationKey, parsedCiphertext, hasPadding))
+			await assertThrows(CryptoError, async () => aesCbcFacade.decrypt(symmetricSubKeys256WithoutAuthenticationKey, parsedCiphertext, paddingStandard))
 		})
 		o("skip authentication no iv no padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Fixed
-			const hasPadding = false
+			const paddingStandard = PaddingStandard.None
 			const cipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
 			const ciphertext = aesCbcFacade.encrypt(
 				symmetricSubKeys256WithoutAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
 				Uint8Array.from(FIXED_IV),
-				hasPadding,
+				paddingStandard,
 				cipherVersion,
 				AuthenticationEnforcement.Relaxed,
 			)
 			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
-			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys256WithoutAuthenticationKey, parsedCiphertext, hasPadding, AuthenticationEnforcement.Relaxed)
+			const decrypted = aesCbcFacade.decrypt(
+				symmetricSubKeys256WithoutAuthenticationKey,
+				parsedCiphertext,
+				paddingStandard,
+				AuthenticationEnforcement.Relaxed,
+			)
 			o(decrypted).deepEquals(plainText)
 			o(ciphertext.length).equals(BLOCK_SIZE_BYTES)
 		})
 		o("skip authentication with iv and padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
-			const hasPadding = true
+			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
 			const ciphertext = aesCbcFacade.encrypt(
 				symmetricSubKeys256WithoutAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
 				iv,
-				hasPadding,
+				paddingStandard,
 				cipherVersion,
 				AuthenticationEnforcement.Relaxed,
 			)
 			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
-			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys256WithoutAuthenticationKey, parsedCiphertext, hasPadding, AuthenticationEnforcement.Relaxed)
+			const decrypted = aesCbcFacade.decrypt(
+				symmetricSubKeys256WithoutAuthenticationKey,
+				parsedCiphertext,
+				paddingStandard,
+				AuthenticationEnforcement.Relaxed,
+			)
 			o(decrypted).deepEquals(plainText)
 			const expectedLength =
 				BLOCK_SIZE_BYTES + // ciphertext

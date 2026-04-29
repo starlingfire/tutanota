@@ -6,7 +6,7 @@ import sjcl from "../../internal/sjcl"
 import { hmacSha256, verifyHmacSha256, verifyHmacSha256Async } from "../Hmac"
 import { SymmetricSubKeys } from "./SymmetricKeyDeriver"
 import { AesKeyLength, getAndVerifyAesKeyLength } from "./AesKeyLength"
-import { AuthenticationEnforcement, InitializationVectorVariant, ParsedCiphertextAesCbc } from "./SymmetricCipherFacade"
+import { AuthenticationEnforcement, InitializationVectorVariant, PaddingStandard, ParsedCiphertextAesCbc } from "./SymmetricCipherFacade"
 import { ProgrammingError } from "@tutao/app-env"
 
 /**
@@ -25,13 +25,14 @@ export class AesCbcFacade {
 		plainText: Uint8Array,
 		initializationVectorVariant: InitializationVectorVariant,
 		iv: Uint8Array,
-		padding: boolean,
+		paddingStandard: PaddingStandard,
 		cipherVersion: SymmetricCipherVersion,
 		authenticationEnforcement: AuthenticationEnforcement = AuthenticationEnforcement.Strict,
 	): Uint8Array {
 		this.tryToEnforceAuthentication(subKeys, cipherVersion, authenticationEnforcement)
+		const usePadding = paddingStandard === PaddingStandard.Pkcs5
 		const cipherText = bitArrayToUint8Array(
-			sjcl.mode.cbc.encrypt(new sjcl.cipher.aes(subKeys.encryptionKey), uint8ArrayToBitArray(plainText), uint8ArrayToBitArray(iv), [], padding),
+			sjcl.mode.cbc.encrypt(new sjcl.cipher.aes(subKeys.encryptionKey), uint8ArrayToBitArray(plainText), uint8ArrayToBitArray(iv), [], usePadding),
 		)
 
 		let unauthenticatedCiphertext
@@ -60,7 +61,7 @@ export class AesCbcFacade {
 	decrypt(
 		subKeys: SymmetricSubKeys,
 		parsedCiphertext: ParsedCiphertextAesCbc,
-		padding: boolean,
+		paddingStandard: PaddingStandard,
 		authenticationEnforcement: AuthenticationEnforcement = AuthenticationEnforcement.Strict,
 	): Uint8Array {
 		this.tryToEnforceAuthentication(subKeys, parsedCiphertext.cipherVersion, authenticationEnforcement)
@@ -76,13 +77,14 @@ export class AesCbcFacade {
 			throw new ProgrammingError("mismatched sub-key and ciphertext cipher versions")
 		}
 		try {
+			const usePadding = paddingStandard === PaddingStandard.Pkcs5
 			return bitArrayToUint8Array(
 				sjcl.mode.cbc.decrypt(
 					new sjcl.cipher.aes(subKeys.encryptionKey),
 					uint8ArrayToBitArray(parsedCiphertext.ciphertext),
 					uint8ArrayToBitArray(parsedCiphertext.initializationVector),
 					[],
-					padding,
+					usePadding,
 				),
 			)
 		} catch (e) {
