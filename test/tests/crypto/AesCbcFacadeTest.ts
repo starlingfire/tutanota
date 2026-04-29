@@ -11,7 +11,7 @@ import {
 	InitializationVectorVariant,
 	PaddingStandard,
 	ParsedCiphertextAesCbc,
-	parseVersionedCipherText,
+	parseVersionedCiphertext,
 } from "@tutao/crypto/symmetric-cipher-facade"
 
 o.spec("AesCbcFacadeTest", function () {
@@ -68,7 +68,7 @@ o.spec("AesCbcFacadeTest", function () {
 				paddingStandard,
 				cipherVersion,
 			)
-			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
+			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithoutAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			o(ciphertext.length).equals(BLOCK_SIZE_BYTES)
@@ -85,7 +85,7 @@ o.spec("AesCbcFacadeTest", function () {
 				paddingStandard,
 				cipherVersion,
 			)
-			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
+			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithoutAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			const expectedLength =
@@ -106,7 +106,7 @@ o.spec("AesCbcFacadeTest", function () {
 				paddingStandard,
 				cipherVersion,
 			)
-			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
+			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			const expectedLength =
@@ -127,7 +127,7 @@ o.spec("AesCbcFacadeTest", function () {
 				paddingStandard,
 				cipherVersion,
 			)
-			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
+			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys128WithAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			const expectedLength =
@@ -150,7 +150,7 @@ o.spec("AesCbcFacadeTest", function () {
 				cipherVersion,
 			)
 			ciphertext[ciphertext.length - 1]++
-			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
+			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			const e = await assertThrows(CryptoError, async () =>
 				aesCbcFacade.decrypt(symmetricSubKeys128WithAuthenticationKey, parsedCiphertext, paddingStandard),
 			)
@@ -170,7 +170,7 @@ o.spec("AesCbcFacadeTest", function () {
 				paddingStandard,
 				cipherVersion,
 			)
-			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
+			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys256WithAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			const expectedLength =
@@ -191,7 +191,7 @@ o.spec("AesCbcFacadeTest", function () {
 				paddingStandard,
 				cipherVersion,
 			)
-			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
+			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			const decrypted = aesCbcFacade.decrypt(symmetricSubKeys256WithAuthenticationKey, parsedCiphertext, paddingStandard)
 			o(decrypted).deepEquals(plainText)
 			const expectedLength =
@@ -214,7 +214,7 @@ o.spec("AesCbcFacadeTest", function () {
 				cipherVersion,
 			)
 			ciphertext[ciphertext.length - 1]++
-			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
+			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			const e = await assertThrows(CryptoError, async () =>
 				aesCbcFacade.decrypt(symmetricSubKeys256WithAuthenticationKey, parsedCiphertext, paddingStandard),
 			)
@@ -244,7 +244,7 @@ o.spec("AesCbcFacadeTest", function () {
 				cipherVersion,
 				AuthenticationEnforcement.Relaxed,
 			)
-			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
+			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			await assertThrows(CryptoError, async () => aesCbcFacade.decrypt(symmetricSubKeys256WithoutAuthenticationKey, parsedCiphertext, paddingStandard))
 		})
 		o("skip authentication no iv no padding success", function () {
@@ -260,7 +260,7 @@ o.spec("AesCbcFacadeTest", function () {
 				cipherVersion,
 				AuthenticationEnforcement.Relaxed,
 			)
-			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
+			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			const decrypted = aesCbcFacade.decrypt(
 				symmetricSubKeys256WithoutAuthenticationKey,
 				parsedCiphertext,
@@ -283,7 +283,7 @@ o.spec("AesCbcFacadeTest", function () {
 				cipherVersion,
 				AuthenticationEnforcement.Relaxed,
 			)
-			const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
+			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			const decrypted = aesCbcFacade.decrypt(
 				symmetricSubKeys256WithoutAuthenticationKey,
 				parsedCiphertext,

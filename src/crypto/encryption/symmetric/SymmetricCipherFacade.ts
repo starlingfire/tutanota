@@ -96,16 +96,18 @@ class AesCbcDecryptor implements ValueDecryptor {
 }
 
 class AeadWithGroupKeyDecryptor implements ValueDecryptor {
+	requiredGroupKeyVersion: KeyVersion
 	constructor(
-		private readonly ciphertext: Uint8Array,
+		private readonly parsedCiphertext: ParsedCiphertextAeadWithGroupKey,
 		private readonly aeadFacade: AeadFacade,
-		readonly requiredGroupKeyVersion: KeyVersion,
 		private readonly kdfNonce: Uint8Array,
 		private readonly globalInstanceTypeId: string,
 		private readonly symmetricKeyDeriver: SymmetricKeyDeriver,
 		private readonly associatedData: Uint8Array,
 		private readonly instanceAeadSubKeyCache: InstanceAeadSubKeyCache,
-	) {}
+	) {
+		this.requiredGroupKeyVersion = parsedCiphertext.groupKeyVersion
+	}
 
 	getValue(key: Nullable<AesKey>): Uint8Array {
 		if (key == null) {
@@ -118,20 +120,20 @@ class AeadWithGroupKeyDecryptor implements ValueDecryptor {
 		let subKeys = this.instanceAeadSubKeyCache.get(instanceAeadSubKeyCacheKey)
 		if (subKeys === undefined) {
 			subKeys = this.symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(
-				{ object: key, version: this.requiredGroupKeyVersion },
+				{ object: key, version: this.parsedCiphertext.groupKeyVersion },
 				this.kdfNonce,
 				this.globalInstanceTypeId,
 			)
 			this.instanceAeadSubKeyCache.set(instanceAeadSubKeyCacheKey, subKeys)
 		}
-		return this.aeadFacade.decrypt(subKeys, this.ciphertext, this.associatedData)
+		return this.aeadFacade.decrypt(subKeys, this.parsedCiphertext, this.associatedData)
 	}
 }
 
 class AeadWithSessionKeyDecryptor implements ValueDecryptor {
 	readonly requiredGroupKeyVersion = "none" as const
 	constructor(
-		private readonly ciphertext: Uint8Array,
+		private readonly parsedCiphertext: ParsedCiphertextAeadWithSessionKey,
 		private readonly aeadFacade: AeadFacade,
 		private readonly sessionKey: AesKey,
 		private readonly globalInstanceTypeId: string,
@@ -149,7 +151,7 @@ class AeadWithSessionKeyDecryptor implements ValueDecryptor {
 			subKeys = this.symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(this.sessionKey, this.globalInstanceTypeId)
 			this.instanceAeadSubKeyCache.set(instanceAeadSubKeyCacheKey, subKeys)
 		}
-		return this.aeadFacade.decrypt(subKeys, this.ciphertext, this.associatedData)
+		return this.aeadFacade.decrypt(subKeys, this.parsedCiphertext, this.associatedData)
 	}
 }
 
@@ -170,7 +172,7 @@ export class InstanceDecryptor {
 	) {}
 
 	getValueDecryptor(versionedCiphertext: Uint8Array, fieldPath: string): ValueDecryptor | MissingSessionKey {
-		const parsedCiphertext = parseVersionedCipherText(versionedCiphertext)
+		const parsedCiphertext = parseVersionedCiphertext(versionedCiphertext)
 		switch (parsedCiphertext.cipherVersion) {
 			case SymmetricCipherVersion.UnusedReservedUnauthenticated:
 			case SymmetricCipherVersion.AesCbcThenHmac: {
@@ -185,9 +187,8 @@ export class InstanceDecryptor {
 				}
 				const associatedData = stringToUtf8Uint8Array(AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_GROUP_KEY_DOMAIN + fieldPath)
 				return new AeadWithGroupKeyDecryptor(
-					parsedCiphertext.ciphertext,
+					parsedCiphertext,
 					this.aeadFacade,
-					parsedCiphertext.groupKeyVersion,
 					this.nullableKdfNonce,
 					this.globalInstanceTypeId,
 					this.symmetricKeyDeriver,
@@ -201,7 +202,7 @@ export class InstanceDecryptor {
 				}
 				const associatedData = stringToUtf8Uint8Array(AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_SESSION_KEY_DOMAIN + fieldPath)
 				return new AeadWithSessionKeyDecryptor(
-					parsedCiphertext.ciphertext,
+					parsedCiphertext,
 					this.aeadFacade,
 					this.sessionKey,
 					this.globalInstanceTypeId,
@@ -297,7 +298,7 @@ export enum PaddingStandard {
 	Pkcs5,
 }
 
-export function parseVersionedCipherText(
+export function parseVersionedCiphertext(
 	versionedCiphertext: Uint8Array,
 	initializationVectorVariant: InitializationVectorVariant = InitializationVectorVariant.Random,
 ): ParsedCiphertext {
@@ -634,7 +635,7 @@ export class SymmetricCipherFacade {
 		initializationVectorVariant: InitializationVectorVariant = InitializationVectorVariant.Random,
 		authenticationEnforcement: AuthenticationEnforcement = AuthenticationEnforcement.Strict,
 	): Uint8Array {
-		const parsedCiphertext = parseVersionedCipherText(cipherText, initializationVectorVariant)
+		const parsedCiphertext = parseVersionedCiphertext(cipherText, initializationVectorVariant)
 		switch (parsedCiphertext.cipherVersion) {
 			case SymmetricCipherVersion.UnusedReservedUnauthenticated:
 			case SymmetricCipherVersion.AesCbcThenHmac: {
@@ -655,7 +656,7 @@ export class SymmetricCipherFacade {
 		initializationVectorVariant: InitializationVectorVariant = InitializationVectorVariant.Random,
 		authenticationEnforcement: AuthenticationEnforcement = AuthenticationEnforcement.Strict,
 	): Promise<Uint8Array> {
-		const parsedCiphertext = parseVersionedCipherText(ciphertext, initializationVectorVariant)
+		const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant)
 		switch (parsedCiphertext.cipherVersion) {
 			case SymmetricCipherVersion.UnusedReservedUnauthenticated:
 			case SymmetricCipherVersion.AesCbcThenHmac: {

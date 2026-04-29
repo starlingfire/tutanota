@@ -6,7 +6,9 @@ import {
 	InitializationVectorVariant,
 	MissingSessionKey,
 	PaddingStandard,
+	ParsedCiphertextAead,
 	ParsedCiphertextAesCbc,
+	parseVersionedCiphertext,
 	SymmetricCipherFacade,
 	ValueDecryptor,
 } from "@tutao/crypto/symmetric-cipher-facade"
@@ -340,11 +342,12 @@ o.spec("SymmetricCipherFacade", function () {
 				ciphertext,
 				macTag,
 			)
+			const parsedCiphertext = parseVersionedCiphertext(versionedCiphertext) as ParsedCiphertextAead
 			const valueDecryptor = instanceDecryptor.getValueDecryptor(versionedCiphertext, "") as ValueDecryptor
 			o.check(valueDecryptor.requiredGroupKeyVersion).equals(groupKeyVersion)
 			await assertThrows(CryptoError, async () => valueDecryptor.getValue(null))
 			const plaintext = stringToUtf8Uint8Array("AeadWithGroupKey plaintext")
-			when(aeadFacade.decrypt(matchers.anything(), ciphertext, matchers.anything())).thenReturn(plaintext)
+			when(aeadFacade.decrypt(matchers.anything(), parsedCiphertext, matchers.anything())).thenReturn(plaintext)
 			o.check(valueDecryptor.getValue(aes256Key)).equals(plaintext)
 		})
 		o.test("AeadWithSessionKey with session key present", () => {
@@ -352,11 +355,12 @@ o.spec("SymmetricCipherFacade", function () {
 			const cipherVersion = SymmetricCipherVersion.AeadWithSessionKey
 			const ciphertext = new Uint8Array()
 			const versionedCiphertext = concat(Uint8Array.of(cipherVersion), initializationVector, ciphertext, macTag)
+			const parsedCiphertext = parseVersionedCiphertext(versionedCiphertext) as ParsedCiphertextAead
 			const valueDecryptor = instanceDecryptor.getValueDecryptor(versionedCiphertext, "") as ValueDecryptor
 			o.check(valueDecryptor.requiredGroupKeyVersion).equals("none")
 			valueDecryptor.getValue(null)
 			const plaintext = stringToUtf8Uint8Array("AeadWithSessionKey with session key present plaintext")
-			when(aeadFacade.decrypt(matchers.anything(), ciphertext, matchers.anything())).thenReturn(plaintext)
+			when(aeadFacade.decrypt(matchers.anything(), parsedCiphertext, matchers.anything())).thenReturn(plaintext)
 			o.check(valueDecryptor.getValue(aes256Key)).equals(plaintext)
 		})
 		o.test("AeadWithSessionKey with session key missing", () => {

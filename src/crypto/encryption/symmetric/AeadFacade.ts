@@ -1,11 +1,11 @@
 import { AeadSubKeys } from "./SymmetricKeyDeriver.js"
 import { AesKeyLength, getAndVerifyAesKeyLength } from "./AesKeyLength.js"
 import { concat } from "@tutao/utils"
-import { bitArrayToUint8Array, generateIV, IV_BYTE_LENGTH, uint8ArrayToBitArray } from "./SymmetricCipherUtils.js"
+import { bitArrayToUint8Array, generateIV, uint8ArrayToBitArray } from "./SymmetricCipherUtils.js"
 import sjcl from "../../internal/sjcl.js"
-import { blake3Mac, blake3MacVerify, DEFAULT_BLAKE3_OUTPUT_LENGTH_BYTES } from "../../hashes/Blake3.js"
-import { MacTag } from "../../misc/Constants"
+import { blake3Mac, blake3MacVerify } from "../../hashes/Blake3.js"
 import { CryptoError } from "../../error.js"
+import { ParsedCiphertextAead } from "./SymmetricCipherFacade"
 
 export const PADDING_BLOCK_SIZE: number = 4
 export const PADDING_BYTE: number = 0x80
@@ -81,21 +81,22 @@ export class AeadFacade {
 	/**
 	 * Decrypt with AEAD.
 	 */
-	decrypt(subKeys: AeadSubKeys, ciphertext: Uint8Array, associatedData: Uint8Array): Uint8Array {
+	decrypt(subKeys: AeadSubKeys, parsedCiphertext: ParsedCiphertextAead, associatedData: Uint8Array): Uint8Array {
 		this.validateKeyLength(subKeys)
 
-		const ciphertextWithoutMac = ciphertext.subarray(0, ciphertext.length - DEFAULT_BLAKE3_OUTPUT_LENGTH_BYTES)
-		const authenticationTag = ciphertext.subarray(ciphertext.length - DEFAULT_BLAKE3_OUTPUT_LENGTH_BYTES, ciphertext.length)
-		const ciphertextWithoutMacLength = bitArrayToUint8Array([ciphertextWithoutMac.length])
-		const authenticatedData = concat(ciphertextWithoutMacLength, ciphertextWithoutMac, associatedData)
+		const ivAndCiphertext = concat(parsedCiphertext.initializationVector, parsedCiphertext.ciphertext)
+		const ivAndCiphertextLength = bitArrayToUint8Array([ivAndCiphertext.length])
+		const authenticatedData = concat(ivAndCiphertextLength, ivAndCiphertext, associatedData)
 		const authenticationKey = bitArrayToUint8Array(subKeys.authenticationKey)
-		blake3MacVerify(authenticationKey, authenticatedData, authenticationTag as MacTag)
-
-		const iv = ciphertextWithoutMac.subarray(0, IV_BYTE_LENGTH)
-		const aesCtrCiphertext = ciphertextWithoutMac.subarray(IV_BYTE_LENGTH, ciphertextWithoutMac.length)
+		blake3MacVerify(authenticationKey, authenticatedData, parsedCiphertext.macTag)
 
 		const paddedPlaintext = bitArrayToUint8Array(
-			sjcl.mode.ctr.decrypt(new sjcl.cipher.aes(subKeys.encryptionKey), uint8ArrayToBitArray(aesCtrCiphertext), uint8ArrayToBitArray(iv), []),
+			sjcl.mode.ctr.decrypt(
+				new sjcl.cipher.aes(subKeys.encryptionKey),
+				uint8ArrayToBitArray(parsedCiphertext.ciphertext),
+				uint8ArrayToBitArray(parsedCiphertext.initializationVector),
+				[],
+			),
 		)
 		return this.unpad(paddedPlaintext)
 	}

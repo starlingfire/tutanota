@@ -55,6 +55,7 @@ import {
 	base64ToUint8Array,
 	byteArraysToBytes,
 	bytesToByteArrays,
+	concat,
 	freshVersioned,
 	hexToUint8Array,
 	neverNull,
@@ -73,6 +74,7 @@ import { Ed25519Facade, WASMEd25519Facade } from "../../../../../src/common/api/
 import { PublicKeySignatureFacade } from "../../../../../src/common/api/worker/facades/PublicKeySignatureFacade"
 import { blake3Hash, blake3Kdf, blake3Mac, blake3MacVerify } from "@tutao/crypto/blake3"
 import { loadArgon2WASM, loadLibOQSWASM } from "../../../crypto/WebAssemblyTestUtils"
+import { ParsedCiphertextAead, parseVersionedCiphertext } from "@tutao/crypto/symmetric-cipher-facade"
 
 const originalRandom = random.generateRandomData
 
@@ -218,23 +220,28 @@ o.spec("CompatibilityTest", function () {
 			const aeadFacade = new AeadFacade()
 			const encryptionKey = uint8ArrayToKey(hexToUint8Array(td.encryptionKey))
 			const authenticationKey = uint8ArrayToKey(hexToUint8Array(td.authenticationKey))
-			const keys = { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey, encryptionKey, authenticationKey }
+			const cipherVersion = SymmetricCipherVersion.AeadWithSessionKey
+			const keys = { cipherVersion, encryptionKey, authenticationKey }
 			const plaintext = base64ToUint8Array(td.plaintextBase64)
 			const associatedData = base64ToUint8Array(td.associatedData)
-			const ciphertext = base64ToUint8Array(td.ciphertextBase64)
+			const taggedCiphertext = base64ToUint8Array(td.ciphertextBase64)
+			const versionedCiphertext = concat(Uint8Array.of(cipherVersion), taggedCiphertext)
+			const parsedCiphertext = parseVersionedCiphertext(versionedCiphertext) as ParsedCiphertextAead
 			const plaintextKey = hexToUint8Array(td.plaintextKey)
 			const encryptedKey = base64ToUint8Array(td.encryptedKey)
+			const versionedEncryptedKey = concat(Uint8Array.of(cipherVersion), encryptedKey)
+			const parsedEncryptedKey = parseVersionedCiphertext(versionedEncryptedKey) as ParsedCiphertextAead
 
 			// encrypt data
 			const encryptedBytes = aeadFacade.encrypt(keys, plaintext, associatedData)
-			o(ciphertext).deepEquals(encryptedBytes)
-			const decryptedBytes = aeadFacade.decrypt(keys, ciphertext, associatedData)
+			o(taggedCiphertext).deepEquals(encryptedBytes)
+			const decryptedBytes = aeadFacade.decrypt(keys, parsedCiphertext, associatedData)
 			o(plaintext).deepEquals(decryptedBytes)
 
 			// encrypt key
 			const reEncryptedKey = aeadFacade.encrypt(keys, plaintextKey, associatedData)
 			o(encryptedKey).deepEquals(reEncryptedKey)
-			const decryptedKey = aeadFacade.decrypt(keys, reEncryptedKey, associatedData)
+			const decryptedKey = aeadFacade.decrypt(keys, parsedEncryptedKey, associatedData)
 			o(plaintextKey).deepEquals(decryptedKey)
 		}
 	})
