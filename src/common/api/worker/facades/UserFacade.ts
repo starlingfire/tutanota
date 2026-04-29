@@ -5,6 +5,7 @@ import { isSameId, sysTypeRefs } from "@tutao/typerefs"
 import { LoginIncompleteError } from "../../common/error/LoginIncompleteError"
 import { KeyCache } from "./KeyCache.js"
 import { CryptoError } from "@tutao/crypto/error"
+import { SymmetricEncryptionScheme } from "../../../../crypto/encryption/symmetric/SymmetricCipherFacade"
 
 export interface AuthDataProvider {
 	/**
@@ -13,6 +14,7 @@ export interface AuthDataProvider {
 	createAuthHeaders(): Dict
 
 	isFullyLoggedIn(): boolean
+	getDefaultSymmetricEncryptionScheme(): SymmetricEncryptionScheme
 }
 
 /** Holder for the user and session-related data on the worker side. */
@@ -20,12 +22,17 @@ export class UserFacade implements AuthDataProvider {
 	private user: sysTypeRefs.User | null = null
 	private accessToken: string | null = null
 	private leaderStatus!: sysTypeRefs.WebsocketLeaderStatus
+	private defaultSymmetricEncryptionScheme: SymmetricEncryptionScheme = SymmetricEncryptionScheme.AesCbc
 
 	constructor(
 		private readonly keyCache: KeyCache,
 		private readonly cryptoWrapper: CryptoWrapper,
 	) {
 		this.reset()
+	}
+
+	getDefaultSymmetricEncryptionScheme(): SymmetricEncryptionScheme {
+		return this.defaultSymmetricEncryptionScheme
 	}
 
 	// Login process is somehow multi-step, and we don't use a separate network stack for it. So we have to break up setters.

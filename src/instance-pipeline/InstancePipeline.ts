@@ -13,6 +13,7 @@ import { downcast, lazy, Nullable, TypeRef } from "@tutao/utils"
 import { AesKey, SymmetricCipherFacade, SymmetricCipherVersion } from "@tutao/crypto"
 import { isWebClient, ProgrammingError } from "@tutao/app-env"
 import { EntityAdapter } from "./EntityAdapter"
+import { validateKdfNonceLength } from "../crypto/encryption/symmetric/SymmetricCipherUtils"
 
 export class InstancePipeline {
 	readonly typeMapper: TypeMapper
@@ -67,7 +68,7 @@ export class InstancePipeline {
 			serverTypeModel,
 			encryptedParsedInstance,
 			sk,
-			entityAdapter._kdfNonce,
+			validateKdfNonceLength(entityAdapter._kdfNonce),
 			entityAdapter._ownerGroup,
 		)
 		return await this.modelMapper.mapToInstance(typeRef, parsedInstance)

@@ -75,6 +75,7 @@ import { PublicKeySignatureFacade } from "../../../../../src/common/api/worker/f
 import { blake3Hash, blake3Kdf, blake3Mac, blake3MacVerify } from "@tutao/crypto/blake3"
 import { loadArgon2WASM, loadLibOQSWASM } from "../../../crypto/WebAssemblyTestUtils"
 import { ParsedCiphertextAead, parseVersionedCiphertext } from "@tutao/crypto/symmetric-cipher-facade"
+import { validateKdfNonceLength } from "@tutao/crypto/symmetric-cipher-utils"
 
 const originalRandom = random.generateRandomData
 
@@ -516,7 +517,7 @@ o.spec("CompatibilityTest", function () {
 		o.test("from session key, from group key 256 bits, from group key 128 bits", function () {
 			for (const td of testData.aeadKeyDerivationTests) {
 				const symmetricKeyDeriver = new SymmetricKeyDeriver()
-				const kdfNonce = hexToUint8Array(td.kdfNonceHex)
+				const kdfNonce = validateKdfNonceLength(hexToUint8Array(td.kdfNonceHex))
 				const globalInstanceId = td.globalInstanceTypeId
 				const keysFrom256 = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(
 					freshVersioned(uint8ArrayToKey(hexToUint8Array(td.groupKey256Hex))),

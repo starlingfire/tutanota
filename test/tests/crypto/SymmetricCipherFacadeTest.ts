@@ -13,22 +13,12 @@ import {
 	ValueDecryptor,
 } from "@tutao/crypto/symmetric-cipher-facade"
 import { matchers, object, verify, when } from "testdouble"
-import {
-	AeadFacade,
-	Aes128Key,
-	Aes256Key,
-	aes256RandomKey,
-	AesCbcThenHmacSubKeys,
-	FIXED_IV,
-	IV_BYTE_LENGTH,
-	keyToUint8Array,
-	MacTag,
-	SymmetricKeyDeriver,
-} from "@tutao/crypto"
+import { AeadFacade, Aes128Key, Aes256Key, aes256RandomKey, AesCbcThenHmacSubKeys, FIXED_IV, keyToUint8Array, MacTag, SymmetricKeyDeriver } from "@tutao/crypto"
 import { _aes128RandomKey } from "./AesTest.js"
 import { concat, KeyVersion, stringToUtf8Uint8Array } from "@tutao/utils"
 import { CryptoError } from "@tutao/crypto/error"
 import { AeadWithGroupKeySubKeys } from "@tutao/crypto/symmetric-key-deriver"
+import { KDF_NONCE_LENGTH_BYTES, validateKdfNonceLength } from "@tutao/crypto/symmetric-cipher-utils"
 
 o.spec("SymmetricCipherFacade", function () {
 	const customIv = object<Uint8Array>()
@@ -331,7 +321,7 @@ o.spec("SymmetricCipherFacade", function () {
 			}
 		})
 		o.test("AeadWithGroupKey", async () => {
-			const kdfNonce = new Uint8Array(IV_BYTE_LENGTH)
+			const kdfNonce = validateKdfNonceLength(new Uint8Array(KDF_NONCE_LENGTH_BYTES))
 			const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(null, kdfNonce, "")
 			const keyVersionLengthByte = 0
 			const groupKeyVersion = 0
@@ -393,7 +383,7 @@ o.spec("SymmetricCipherFacade", function () {
 			const differentAes256Key = aes256RandomKey()
 			const groupKeyVersion = 42 as KeyVersion
 			const versionedDifferentAes256Key = { object: differentAes256Key, version: groupKeyVersion }
-			const kdfNonce = new Uint8Array(IV_BYTE_LENGTH)
+			const kdfNonce = validateKdfNonceLength(new Uint8Array(KDF_NONCE_LENGTH_BYTES))
 			when(symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedDifferentAes256Key, kdfNonce, matchers.anything())).thenReturn(
 				aeadGroupKey256SubKeys,
 			)

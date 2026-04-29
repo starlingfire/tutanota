@@ -44,7 +44,8 @@ import {
 import { convertDbToJsType, convertJsToDbType, decompressString, ModelMapper, valueToDefault } from "./ModelMapper.js"
 import { isWebClient, ProgrammingError } from "@tutao/app-env"
 import { EntityAdapter } from "./EntityAdapter.js"
-import { SubKeyProvider } from "../crypto/encryption/symmetric/SymmetricCipherFacade"
+import { SubKeyInfo, SubKeyProvider } from "../crypto/encryption/symmetric/SymmetricCipherFacade"
+import { KdfNonce } from "../crypto/encryption/symmetric/SymmetricCipherUtils"
 
 export interface SymmetricGroupKeyLoader {
 	loadSymGroupKey(groupId: Id, requestedVersion: KeyVersion, currentGroupKey?: VersionedKey): Promise<AesKey>
@@ -77,7 +78,7 @@ export class CryptoMapper {
 		serverTypeModel: ServerTypeModel | ClientTypeModel,
 		encryptedInstance: ServerModelEncryptedParsedInstance,
 		sessionKey: Nullable<AesKey>,
-		kdfNonce: Nullable<Uint8Array>,
+		kdfNonce: Nullable<KdfNonce>,
 		ownerGroupId: Nullable<Id>,
 		fieldPathPrefix: string = "",
 	): Promise<ServerModelParsedInstance> {
@@ -165,7 +166,7 @@ export class CryptoMapper {
 		associationServerTypeModel: ServerTypeModel | ClientTypeModel,
 		encryptedInstanceValues: Array<ServerModelEncryptedParsedInstance>,
 		sessionKey: Nullable<AesKey>,
-		kdfNonce: Nullable<Uint8Array>,
+		kdfNonce: Nullable<KdfNonce>,
 		ownerGroupId: Nullable<Id>,
 		fieldPathPrefix: string,
 	): Promise<Array<ServerModelParsedInstance>> {
@@ -189,11 +190,7 @@ export class CryptoMapper {
 	public async encryptParsedInstance(
 		clientTypeModel: ClientTypeModel,
 		parsedInstance: ClientModelParsedInstance,
-		subKeyInfo: Nullable<
-			| { cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac | typeof SymmetricCipherVersion.AeadWithSessionKey; sessionKey: Nullable<AesKey> }
-			| { cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey; groupKey: Nullable<VersionedKey>; kdfNonce: Nullable<Uint8Array> }
-			| SubKeyProvider
-		>,
+		subKeyInfo: SubKeyInfo | SubKeyProvider,
 		fieldPathPrefix: string = "",
 	): Promise<ClientModelEncryptedParsedInstance> {
 		const encrypted: ClientModelEncryptedParsedInstance = {} as ClientModelEncryptedParsedInstance

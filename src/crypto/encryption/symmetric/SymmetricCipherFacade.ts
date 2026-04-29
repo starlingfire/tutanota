@@ -3,6 +3,7 @@ import {
 	FIXED_IV,
 	generateIV,
 	IV_BYTE_LENGTH,
+	KdfNonce,
 	keyToUint8Array,
 	SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES,
 	SYMMETRIC_CIPHER_VERSION_PREFIX_LENGTH_BYTES,
@@ -21,7 +22,10 @@ import { VersionedKey } from "../../CryptoWrapper"
 
 export const AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_GROUP_KEY_DOMAIN: DomainSeparator = `attributeEncGK${UNIT_SEPARATOR_CHAR}`
 export const AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_SESSION_KEY_DOMAIN: DomainSeparator = `attributeEncSK${UNIT_SEPARATOR_CHAR}`
-
+export enum SymmetricEncryptionScheme {
+	AesCbc,
+	Aead,
+}
 function createCache<K, S extends string | number | boolean, V>(serialize: (key: K) => S) {
 	const map = new Map<S, V>()
 
@@ -100,7 +104,7 @@ class AeadWithGroupKeyDecryptor implements ValueDecryptor {
 	constructor(
 		private readonly parsedCiphertext: ParsedCiphertextAeadWithGroupKey,
 		private readonly aeadFacade: AeadFacade,
-		private readonly kdfNonce: Uint8Array,
+		private readonly kdfNonce: KdfNonce,
 		private readonly globalInstanceTypeId: string,
 		private readonly symmetricKeyDeriver: SymmetricKeyDeriver,
 		private readonly associatedData: Uint8Array,
@@ -164,7 +168,7 @@ export class InstanceDecryptor {
 
 	constructor(
 		private readonly sessionKey: Nullable<AesKey>,
-		private readonly nullableKdfNonce: Nullable<Uint8Array>,
+		private readonly nullableKdfNonce: Nullable<KdfNonce>,
 		private readonly globalInstanceTypeId: string,
 		private readonly aesCbcFacade: AesCbcFacade,
 		private readonly aeadFacade: AeadFacade,
@@ -215,12 +219,21 @@ export class InstanceDecryptor {
 	}
 }
 
+export type SubKeyInfo = Nullable<
+	| {
+			cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac | typeof SymmetricCipherVersion.AeadWithSessionKey
+			sessionKey: Nullable<AesKey>
+	  }
+	| {
+			cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey
+			groupKey: Nullable<VersionedKey>
+			kdfNonce: Nullable<KdfNonce>
+	  }
+>
+
 export class SubKeyProvider {
 	constructor(
-		private readonly subKeyInfo: Nullable<
-			| { cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac | typeof SymmetricCipherVersion.AeadWithSessionKey; sessionKey: Nullable<AesKey> }
-			| { cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey; groupKey: Nullable<VersionedKey>; kdfNonce: Nullable<Uint8Array> }
-		>,
+		private readonly subKeyInfo: SubKeyInfo,
 		private readonly symmetricKeyDeriver: SymmetricKeyDeriver,
 		private readonly clientTypeModel: ClientTypeModel,
 	) {}
@@ -444,7 +457,7 @@ export class SymmetricCipherFacade {
 		}
 	}
 
-	getInstanceDecryptor(sessionKey: Nullable<AesKey>, kdfNonce: Nullable<Uint8Array>, instanceTypeId: string): InstanceDecryptor {
+	getInstanceDecryptor(sessionKey: Nullable<AesKey>, kdfNonce: Nullable<KdfNonce>, instanceTypeId: string): InstanceDecryptor {
 		return new InstanceDecryptor(sessionKey, kdfNonce, instanceTypeId, this.aesCbcFacade, this.aeadFacade, this.symmetricKeyDeriver)
 	}
 
@@ -671,13 +684,7 @@ export class SymmetricCipherFacade {
 		}
 	}
 
-	getSubKeyProvider(
-		subKeyInfo: Nullable<
-			| { cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac | typeof SymmetricCipherVersion.AeadWithSessionKey; sessionKey: Nullable<AesKey> }
-			| { cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey; groupKey: Nullable<VersionedKey>; kdfNonce: Nullable<Uint8Array> }
-		>,
-		clientTypeModel: ClientTypeModel,
-	) {
+	getSubKeyProvider(subKeyInfo: SubKeyInfo, clientTypeModel: ClientTypeModel) {
 		return new SubKeyProvider(subKeyInfo, this.symmetricKeyDeriver, clientTypeModel)
 	}
 }

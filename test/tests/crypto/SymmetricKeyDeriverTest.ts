@@ -15,6 +15,7 @@ import {
 import { SymmetricCipherVersion } from "@tutao/crypto/symmetric-cipher-version"
 import { _aes128RandomKey } from "./AesTest.js"
 import { freshVersioned } from "@tutao/utils"
+import { generateKdfNonce, KdfNonce } from "@tutao/crypto/symmetric-cipher-utils"
 
 o.spec("SymmetricKeyDeriverTest", function () {
 	const symmetricKeyDeriver: SymmetricKeyDeriver = new SymmetricKeyDeriver()
@@ -65,9 +66,9 @@ o.spec("SymmetricKeyDeriverTest", function () {
 
 	o.spec("AEAD", function () {
 		const globalMailTypeId = "tutanota/97"
-		let kdfNonce: Uint8Array
+		let kdfNonce: KdfNonce
 		o.beforeEach(function () {
-			kdfNonce = keyToUint8Array(aes256RandomKey()) //get 32 random bytes
+			kdfNonce = generateKdfNonce()
 		})
 
 		o.test("derive from group key and nonce is reproducible", function () {

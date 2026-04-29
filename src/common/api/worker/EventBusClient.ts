@@ -33,6 +33,7 @@ import { DateProvider } from "../common/DateProvider"
 import { ExposedProgressTracker } from "../main/ProgressTracker"
 import { ProgressMonitorDelegate } from "./ProgressMonitorDelegate"
 import { filterIndexMemberships } from "../common/utils/IndexUtils"
+import { validateKdfNonceLength } from "../../../crypto/encryption/symmetric/SymmetricCipherUtils"
 
 assertWorkerOrNode()
 
@@ -411,7 +412,7 @@ export class EventBusClient {
 					serverTypeModel,
 					encryptedParsedInstance,
 					sessionKey,
-					entityAdapter._kdfNonce,
+					validateKdfNonceLength(entityAdapter._kdfNonce),
 					entityAdapter._ownerGroup,
 				)
 
@@ -430,7 +431,7 @@ export class EventBusClient {
 							mailDetailsBlobServerTypeModel,
 							mailDetailsBlobEncryptedParsedInstance,
 							sessionKey,
-							entityAdapter._kdfNonce,
+							validateKdfNonceLength(entityAdapter._kdfNonce),
 							entityAdapter._ownerGroup,
 						)
 						return { parsedInstance, parsedBlobInstance }

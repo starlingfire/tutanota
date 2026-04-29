@@ -1,6 +1,6 @@
 import { AesKeyLength, getAndVerifyAesKeyLength, getKeyLengthInBytes } from "./AesKeyLength.js"
 import { SymmetricAeadCipherVersionMaybeWithGroupKeyVersion, SymmetricAesCipherVersion, SymmetricCipherVersion } from "./SymmetricCipherVersion.js"
-import { Aes256Key, AesKey, keyToUint8Array, uint8ArrayToKey } from "./SymmetricCipherUtils.js"
+import { Aes256Key, AesKey, KdfNonce, keyToUint8Array, uint8ArrayToKey } from "./SymmetricCipherUtils.js"
 import { sha256Hash } from "../../hashes/Sha256.js"
 import { sha512Hash } from "../../hashes/Sha512.js"
 import { blake3Kdf } from "../../hashes/Blake3.js"
@@ -84,7 +84,7 @@ export class SymmetricKeyDeriver {
 	/**
 	 * Derive encryption and authentication keys for AEAD from groupKey in the correct version and kdfNonce for the instance type.
 	 */
-	deriveSubKeysAeadFromGroupKey(groupKey: VersionedKey, kdfNonce: Uint8Array, globalInstanceTypeId: string): AeadSubKeys {
+	deriveSubKeysAeadFromGroupKey(groupKey: VersionedKey, kdfNonce: KdfNonce, globalInstanceTypeId: string): AeadSubKeys {
 		const context = AEAD_GROUP_KEY_NONCE_DERIVATION + globalInstanceTypeId
 		const inputKeyMaterial = concat(keyToUint8Array(groupKey.object), kdfNonce)
 		return this.deriveAeadSubKeys(inputKeyMaterial, context, { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKeyVersion: groupKey.version })

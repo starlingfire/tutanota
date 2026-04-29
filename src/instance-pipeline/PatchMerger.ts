@@ -28,6 +28,7 @@ import { assertNotNull, Base64, deepEqual, isEmpty, isSameTypeRef, Nullable, pro
 import { convertDbToJsType, InstancePipeline, PatchOperationError } from "@tutao/instance-pipeline"
 import { AesKey, InstanceDecryptor, SymmetricCipherFacade } from "@tutao/crypto"
 import { CryptoError } from "@tutao/crypto/error"
+import { KdfNonce, validateKdfNonceLength } from "../crypto/encryption/symmetric/SymmetricCipherUtils"
 
 export type SessionKeyResolver = (instance: Entity) => Promise<Nullable<AesKey>>
 
@@ -67,7 +68,7 @@ export class PatchMerger {
 			const instance = await this.instancePipeline.modelMapper.mapToInstance(instanceType, parsedInstance)
 			const sk = await this.sessionKeyResolver(instance)
 			const ownerGroup = instance._ownerGroup ?? null
-			const kdfNonce = instance._kdfNonce ?? null
+			const kdfNonce = validateKdfNonceLength(instance._kdfNonce ?? null)
 			const instanceDecryptor = this.symmetricCipherFacade.getInstanceDecryptor(sk, kdfNonce, String(instanceType.typeId))
 			// We need to preserve the order of patches, so no promiseMap here
 			for (const patch of patches) {
@@ -102,7 +103,7 @@ export class PatchMerger {
 		typeModel: ServerTypeModel,
 		patch: sysTypeRefs.Patch,
 		sk: Nullable<AesKey>,
-		kdfNonce: Nullable<Uint8Array>,
+		kdfNonce: Nullable<KdfNonce>,
 		ownerGroup: Nullable<Id>,
 		instanceDecryptor: InstanceDecryptor,
 	): Promise<boolean> {
@@ -269,7 +270,7 @@ export class PatchMerger {
 		pathResult: PathResult,
 		value: Nullable<EncryptedParsedValue | EncryptedParsedAssociation>,
 		sk: AesKey,
-		kdfNonce: Nullable<Uint8Array>,
+		kdfNonce: Nullable<KdfNonce>,
 		ownerGroup: Nullable<Id>,
 		instanceDecryptor: InstanceDecryptor,
 	): Promise<Nullable<ParsedValue> | Nullable<ParsedAssociation>> {

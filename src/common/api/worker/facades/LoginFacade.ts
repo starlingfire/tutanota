@@ -74,6 +74,7 @@ import { CacheManagementFacade } from "./lazy/CacheManagementFacade.js"
 import { RolloutFacade } from "./RolloutFacade"
 import { LoginIncompleteError } from "../../common/error/LoginIncompleteError"
 import { ApplicationTypesFacade } from "./ApplicationTypesFacade"
+import { SymmetricEncryptionScheme } from "../../../../crypto/encryption/symmetric/SymmetricCipherFacade"
 
 assertWorkerOrNode()
 
@@ -1061,6 +1062,9 @@ export class LoginFacade {
 			},
 			isFullyLoggedIn(): boolean {
 				return false
+			},
+			getDefaultSymmetricEncryptionScheme(): SymmetricEncryptionScheme {
+				return SymmetricEncryptionScheme.AesCbc
 			},
 		}
 		const eventRestClient = new EntityRestClient(
