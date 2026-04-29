@@ -1,5 +1,5 @@
 import { CacheInfo, LoginFacade, LoginFailReason, LoginListener } from "../../../network/LoginFacade.js"
-import type { EntityRestInterface } from "@tutao/network"
+import { EntityRestInterface, InstanceSessionKeysCache, KeyAuthenticationFacade, KeyCache } from "@tutao/network"
 import { EntityRestClient, ServiceExecutor } from "@tutao/network"
 import type { UserManagementFacade } from "../../../common/api/worker/facades/lazy/UserManagementFacade.js"
 import { DefaultEntityRestCache } from "../../../common/api/worker/rest/DefaultEntityRestCache.js"
@@ -28,7 +28,7 @@ import { RestClient, restSuspension } from "@tutao/rest-client"
 import { EntityClient } from "../../../network/EntityClient.js"
 import type { GiftCardFacade } from "../../../common/api/worker/facades/lazy/GiftCardFacade.js"
 import type { ConfigurationDatabase } from "../../../common/api/worker/facades/lazy/ConfigurationDatabase.js"
-import { DeviceEncryptionFacade } from "../../../crypto/app-support/DeviceEncryptionFacade.js"
+import { DeviceEncryptionFacade } from "../../../network/crypto/facades/DeviceEncryptionFacade.js"
 import type { NativeInterface } from "../../../native-bridge/common/NativeInterface.js"
 import { NativeFileApp } from "../../../native-bridge/common/FileApp.js"
 import { AesApp } from "../../../native-bridge/worker/AesApp.js"
@@ -54,7 +54,7 @@ import {
 	SqlCipherFacade,
 	SqlCipherFacadeSendDispatcher,
 } from "@tutao/native-bridge/common"
-import { CryptoWrapper, InstanceSessionKeysCache, KeyAuthenticationFacade, KeyCache, random, SYMMETRIC_CIPHER_FACADE } from "@tutao/crypto"
+import { CryptoWrapper, random, SYMMETRIC_CIPHER_FACADE } from "@tutao/crypto"
 import { lazyAsync, lazyMemoized, noOp } from "@tutao/utils"
 import { EntropyFacade } from "../../../network/crypto/facades/EntropyFacade.js"
 import { BlobAccessTokenFacade } from "../../../network/facades/BlobAccessTokenFacade.js"
@@ -100,7 +100,7 @@ import { DateProvider } from "../../../utils/DateProvider"
 import { CacheStorage } from "../../../network/offline/CacheStorage"
 import { EntityRestCache } from "../../../network/EntityRestCacheInterface"
 import { Credentials } from "../../../network/Constants"
-import { Argon2idFacade, WASMArgon2idFacade } from "../../../crypto/app-support/WasmArgon2idFacade"
+import { Argon2idFacade, WASMArgon2idFacade } from "../../../network/crypto/facades/WasmArgon2idFacade"
 
 assertWorkerOrNode()
 
@@ -475,7 +475,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	}
 
 	locator.deviceEncryptionFacade = new DeviceEncryptionFacade()
-	const { DatabaseKeyFactory } = await import("../../../crypto/app-support/DatabaseKeyFactory.js")
+	const { DatabaseKeyFactory } = await import("../../../network/crypto/DatabaseKeyFactory.js")
 
 	locator.login = new LoginFacade(
 		locator.restClient,

@@ -1,11 +1,11 @@
 import { concat, KeyVersion } from "@tutao/utils"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { sysTypeRefs } from "@tutao/typerefs"
-import { Aes256Key, AesKey, keyToUint8Array } from "../encryption/symmetric/SymmetricCipherUtils"
-import { PQPublicKeys } from "../encryption/PQKeyPairs"
-import { Ed25519PublicKey, ed25519PublicKeyToBytes } from "../encryption/Ed25519"
-import { CryptoWrapper } from "../CryptoWrapper"
-import { MacTag } from "../misc/Constants"
+import { Aes256Key, AesKey, keyToUint8Array } from "../../../crypto/encryption/symmetric/SymmetricCipherUtils"
+import { PQPublicKeys } from "../../../crypto/encryption/PQKeyPairs"
+import { Ed25519PublicKey, ed25519PublicKeyToBytes } from "../../../crypto/encryption/Ed25519"
+import { CryptoWrapper } from "../../../crypto/CryptoWrapper"
+import { MacTag } from "../../../crypto/misc/Constants"
 
 assertWorkerOrNode()
 

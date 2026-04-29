@@ -38,16 +38,6 @@ export interface SimpleFileFacade {
 export const APPLICATION_TYPES_PATH: string = "server_type_models.json"
 export const APPLICATION_TYPES_PATH_SDK: string = "server_type_models_sdk.json"
 
-export class ApplicationTypesCacheEraser {
-	constructor(private readonly fileFacade: SimpleFileFacade) {}
-	async invalidateApplicationTypes() {
-		if (isDesktop() || isApp()) {
-			await this.fileFacade.deleteFromAppDir(APPLICATION_TYPES_PATH)
-			await this.fileFacade.deleteFromAppDir(APPLICATION_TYPES_PATH_SDK)
-		}
-	}
-}
-
 /**
  * Facade to call the ApplicationTypesService, ensuring that multiple
  * request made in quick succession only lead to a single requests within

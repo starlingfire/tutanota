@@ -6,11 +6,12 @@ import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { UserFacade } from "../../UserFacade.js"
 import { KeyLoaderFacade } from "../../crypto/facades/KeyLoaderFacade.js"
 import { AsymmetricCryptoFacade } from "../../crypto/facades/AsymmetricCryptoFacade.js"
-import { AsymmetricKeyPair, CryptoWrapper, KeyAuthenticationFacade, KeyPairType, VersionedKey } from "@tutao/crypto"
+import { AsymmetricKeyPair, CryptoWrapper, KeyPairType, VersionedKey } from "@tutao/crypto"
 import { Ed25519Facade } from "../../crypto/facades/Ed25519Facade"
 import { PublicKeySignatureFacade } from "../../crypto/facades/PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "../../crypto/facades/AdminKeyLoaderFacade"
 import { CacheManagementInterface } from "../../crypto/entityCache/CacheManagementInterface"
+import { KeyAuthenticationFacade } from "@tutao/network"
 
 assertWorkerOrNode()
 

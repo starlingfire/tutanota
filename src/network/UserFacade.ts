@@ -3,8 +3,8 @@ import { assertNotNull, KeyVersion } from "@tutao/utils"
 import { GroupType, ProgrammingError } from "@tutao/app-env"
 import { isSameId, sysTypeRefs } from "@tutao/typerefs"
 import { LoginIncompleteError } from "./error/LoginIncompleteError"
-import { KeyCache } from "@tutao/crypto"
 import { CryptoError } from "@tutao/crypto/error"
+import { KeyCache } from "./crypto/facades/KeyCache"
 
 export interface AuthDataProvider {
 	/**

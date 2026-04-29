@@ -36,6 +36,9 @@ import { PublicIdentityKeyProvider } from "../../../network/crypto/facades/Publi
 import { DriveFacade } from "./facades/lazy/DriveFacade"
 import { TransferProgressDispatcher } from "../main/TransferProgressDispatcher"
 import { ExposedCacheStorage } from "../../../network/offline/CacheStorage"
+import { assertMainOrNode } from "@tutao/app-env"
+
+assertMainOrNode()
 
 export interface WorkerRandomizer {
 	generateRandomNumber(numBytes: number): Promise<number>

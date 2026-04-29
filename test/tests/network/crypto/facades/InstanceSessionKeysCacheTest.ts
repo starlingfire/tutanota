@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
 import { createTestEntity } from "../../../TestUtils"
-import { InstanceSessionKeysCache } from "../../../../../src/crypto/app-support/InstanceSessionKeysCache"
+import { InstanceSessionKeysCache } from "../../../../../src/network/crypto/facades/InstanceSessionKeysCache"
 import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 
 o.spec("InstanceSessionKeysCacheTest", function () {

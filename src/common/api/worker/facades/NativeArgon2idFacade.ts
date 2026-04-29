@@ -1,7 +1,7 @@
 import { Aes256Key, uint8ArrayToKey } from "@tutao/crypto"
 import { NativeCryptoFacade } from "@tutao/native-bridge/common"
 import { assertWorkerOrNode } from "@tutao/app-env"
-import { Argon2idFacade } from "../../../../crypto/app-support/WasmArgon2idFacade"
+import { Argon2idFacade } from "../../../../network/crypto/facades/WasmArgon2idFacade"
 
 assertWorkerOrNode()
 

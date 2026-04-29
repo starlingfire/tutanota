@@ -33,7 +33,6 @@ import {
 	Aes256Key,
 	AesKey,
 	AesKeyLength,
-	brandKeyMac,
 	createAuthVerifier,
 	cryptoUtils,
 	CryptoWrapper,
@@ -41,7 +40,6 @@ import {
 	getAndVerifyAesKeyLength,
 	isEncryptedPqKeyPairs,
 	isVersionedPqPublicKey,
-	KeyAuthenticationFacade,
 	keyToUint8Array,
 	PQKeyPairs,
 	PQPublicKeys,
@@ -63,7 +61,8 @@ import { PublicKeySignatureFacade } from "./PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "./AdminKeyLoaderFacade"
 import { KeyVerificationMismatchError } from "../error/KeyVerificationMismatchError"
 import { RolloutAction } from "./RolloutFacade"
-import { RecoverCodeFacade } from "../../facades/lazy/RecoverCodeFacade"
+import { RecoverCodeFacade } from "../../facades/lazy/RecoverCodeFacade.js"
+import { brandKeyMac, KeyAuthenticationFacade } from "./KeyAuthenticationFacade.js"
 
 assertWorkerOrNode()
 

@@ -34,7 +34,7 @@ import { EphemeralCacheStorage } from "../../../src/common/api/worker/rest/Ephem
 import { createSystemMail } from "../api/common/mail/CommonMailUtilsTest"
 import { EncryptionAuthStatus } from "@tutao/app-env"
 import { PublicEncryptionKeyProvider } from "../../../src/network/crypto/facades/PublicEncryptionKeyProvider"
-import { InstanceSessionKeysCache } from "../../../src/crypto/app-support/InstanceSessionKeysCache"
+import { InstanceSessionKeysCache } from "../../../src/network/crypto/facades/InstanceSessionKeysCache"
 import { CacheStorage } from "../../../src/network/offline/CacheStorage"
 
 o.spec("PatchMergerTest", () => {

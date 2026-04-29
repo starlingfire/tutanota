@@ -26,7 +26,7 @@ import { SessionType } from "../../../src/app-env/SessionType"
 import { EventBusClient } from "../../../src/common/api/worker/EventBusClient"
 import { BlobAccessTokenFacade } from "../../../src/network/facades/BlobAccessTokenFacade.js"
 import { EntropyFacade } from "../../../src/network/crypto/facades/EntropyFacade.js"
-import { DatabaseKeyFactory } from "../../../src/crypto/app-support/DatabaseKeyFactory.js"
+import { DatabaseKeyFactory } from "../../../src/network/crypto/DatabaseKeyFactory.js"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver } from "../TestUtils.js"
 import { KeyRotationFacade, KeyRotationRolloutAction } from "../../../src/network/crypto/facades/KeyRotationFacade.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
@@ -35,7 +35,7 @@ import { CacheMode } from "@tutao/network"
 import { RolloutFacade } from "../../../src/network/crypto/facades/RolloutFacade"
 import { ConnectMode, Credentials } from "../../../src/network/Constants"
 import { CacheStorageLateInitializer } from "../../../src/network/offline/CacheStorageInitializer"
-import { Argon2idFacade } from "../../../src/crypto/app-support/WasmArgon2idFacade"
+import { Argon2idFacade } from "../../../src/network/crypto/facades/WasmArgon2idFacade"
 
 const { anything, argThat } = matchers
 

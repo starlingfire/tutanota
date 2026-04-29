@@ -2,7 +2,7 @@ import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../offline/IdentityKe
 import { IServiceExecutor } from "../../ServiceRequest.js"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
-import { brandKeyMac, bytesToEd25519PublicKey, cryptoUtils, KeyAuthenticationFacade } from "@tutao/crypto"
+import { bytesToEd25519PublicKey, cryptoUtils } from "@tutao/crypto"
 import { Versioned } from "@tutao/utils"
 import { IdentityKeySourceOfTrust, PublicKeyIdentifierType, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
@@ -10,6 +10,8 @@ import { CryptoError } from "@tutao/crypto/error"
 import { SigningKeyPairType, SigningPublicKey } from "./Ed25519Facade"
 import { EntityClient } from "../../EntityClient"
 import type { PublicKeyIdentifier } from "./PublicEncryptionKeyProvider"
+import { KeyAuthenticationFacade } from "@tutao/network"
+import { brandKeyMac } from "./KeyAuthenticationFacade"
 
 type IdentityKeyRawData = {
 	identityKeyVersion: NumberString

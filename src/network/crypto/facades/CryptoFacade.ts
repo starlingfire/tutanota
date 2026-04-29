@@ -58,7 +58,6 @@ import {
 	CryptoWrapper,
 	decryptKey,
 	encryptKey,
-	InstanceSessionKeysCache,
 	isPqKeyPairs,
 	isVersionedPqPublicKey,
 	keyToUint8Array,
@@ -81,6 +80,7 @@ import { KeyVerificationMismatchError } from "../error/KeyVerificationMismatchEr
 import { NotFoundError } from "@tutao/rest-client/error"
 import { isOfflineError } from "../../error/NetworkErrorUtils"
 import { CacheManagementInterface } from "../entityCache/CacheManagementInterface"
+import { InstanceSessionKeysCache } from "./InstanceSessionKeysCache.js"
 
 assertWorkerOrNode()
 

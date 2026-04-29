@@ -32,7 +32,7 @@ import { KeyLoaderFacade } from "../../../src/network/crypto/facades/KeyLoaderFa
 import { AsymmetricCryptoFacade } from "../../../src/network/crypto/facades/AsymmetricCryptoFacade"
 import { PublicEncryptionKeyProvider } from "../../../src/network/crypto/facades/PublicEncryptionKeyProvider"
 import { KeyRotationFacade } from "../../../src/network/crypto/facades/KeyRotationFacade"
-import { InstanceSessionKeysCache } from "../../../src/crypto/app-support/InstanceSessionKeysCache"
+import { InstanceSessionKeysCache } from "../../../src/network/crypto/facades/InstanceSessionKeysCache"
 import { CacheManagementInterface } from "../../../src/network/crypto/entityCache/CacheManagementInterface"
 
 const { anything, argThat, captor } = matchers
