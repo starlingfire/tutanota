@@ -1,8 +1,8 @@
-import { FontIcons } from "../../../common/gui/base/icons/FontIcons"
+import { FontIcons } from "../../../gui-base/icons/FontIcons"
 import { getMailFolderType, tutanotaTypeRefs } from "@tutao/typerefs"
-import { formatTimeOrDateOrYesterday } from "../../../common/misc/Formatter.js"
+import { formatTimeOrDateOrYesterday } from "../../../main/misc/Formatter.js"
 import m, { Children } from "mithril"
-import Badge from "../../../common/gui/base/Badge"
+import Badge from "../../../gui-base/Badge"
 import {
 	checkboxOpacity,
 	scaleXHide,
@@ -12,22 +12,22 @@ import {
 	SelectableRowSelectedSetter,
 	setVisibility,
 	shouldAlwaysShowMultiselectCheckbox,
-} from "../../../common/gui/SelectableRowContainer.js"
-import { component_size, px, size } from "../../../common/gui/size.js"
+} from "../../../main/gui/SelectableRowContainer.js"
+import { component_size, px, size } from "../../../main/gui/size.js"
 import { noOp } from "@tutao/utils"
-import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../../common/gui/base/ListUtils.js"
+import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../../gui-base/ListUtils.js"
 import { companyTeamLabel } from "../../../app-env/ClientConstants.js"
 import { getConfidentialFontIcon } from "./MailGuiUtils.js"
 import { mailLocator } from "../../mailLocator.js"
 import { getSenderOrRecipientHeading } from "./MailViewerUtils.js"
-import { getLabelColor } from "../../../common/gui/base/Label"
-import { colorForBg } from "../../../common/gui/base/GuiUtils"
-import { theme } from "../../../common/gui/theme"
-import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
-import { lang } from "../../../common/misc/LanguageViewModel"
+import { getLabelColor } from "../../../gui-base/Label"
+import { colorForBg } from "../../../gui-base/GuiUtils"
+import { theme } from "../../../main/gui/theme"
+import { SearchToken } from "../../../common/utils/QueryTokenUtils"
+import { lang } from "../../../main/misc/LanguageViewModel"
 import { getFolderName } from "../model/MailUtils"
 import { client } from "../../../app-env/ClientDetector"
-import { isTutaTeamMail } from "../../../common/mailFunctionality/SharedMailUtils"
+import { isTutaTeamMail } from "../../../main/mailFunctionality/SharedMailUtils"
 import { isEditableDraft } from "../model/MailChecks"
 import { MailSetKind, ReplyType } from "@tutao/app-env"
 

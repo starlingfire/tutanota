@@ -3,11 +3,11 @@ import { OfflineStorageIndexer } from "../../../../../src/mail-app/workerUtils/i
 import { UserFacade } from "../../../../../src/network/UserFacade"
 import { IndexedGroupData, OfflineStoragePersistence } from "../../../../../src/mail-app/workerUtils/index/OfflineStoragePersistence"
 import { MailIndexer } from "../../../../../src/mail-app/workerUtils/index/MailIndexer"
-import { InfoMessageHandler } from "../../../../../src/common/gui/InfoMessageHandler"
+import { InfoMessageHandler } from "../../../../../src/main/gui/InfoMessageHandler"
 import { ContactIndexer } from "../../../../../src/mail-app/workerUtils/index/ContactIndexer"
 import { matchers, object, verify, when } from "testdouble"
 import { createTestEntity } from "../../../TestUtils"
-import { GroupType, NOTHING_INDEXED_TIMESTAMP } from "../../../../../src/app-env"
+import { GroupType, NOTHING_INDEXED_TIMESTAMP } from "../../../../../src/app-env/index"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 o.spec("OfflineStorageIndexer", () => {

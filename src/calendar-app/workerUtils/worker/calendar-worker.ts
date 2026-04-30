@@ -1,4 +1,4 @@
-import { Logger, replaceNativeLogger } from "../../../common/api/common/Logger.js"
+import { Logger, replaceNativeLogger } from "../../../common-min/Logger.js"
 import { CalendarWorkerImpl } from "./CalendarWorkerImpl.js"
 
 /**

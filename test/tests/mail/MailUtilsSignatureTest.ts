@@ -1,11 +1,11 @@
 import o, { mockAttribute, unmockAttribute } from "@tutao/otest"
 import { downcast } from "@tutao/utils"
-import { lang } from "../../../src/common/misc/LanguageViewModel.js"
-import { getHtmlSanitizer } from "../../../src/common/misc/HtmlSanitizer.js"
-import type { LoginController } from "../../../src/common/api/main/LoginController.js"
+import { lang } from "../../../src/main/misc/LanguageViewModel.js"
+import { getHtmlSanitizer } from "../../../src/sanitizer/HtmlSanitizer.js"
+import type { LoginController } from "../../../src/main/LoginController.js"
 import { appendEmailSignature, prependEmailSignature } from "../../../src/mail-app/mail/signature/Signature.js"
-import { LINE_BREAK } from "../../../src/common/mailFunctionality/SharedMailUtils.js"
-import { EmailSignatureType } from "../../../src/app-env"
+import { LINE_BREAK } from "../../../src/main/mailFunctionality/SharedMailUtils.js"
+import { EmailSignatureType } from "../../../src/app-env/index"
 
 const TEST_DEFAULT_SIGNATURE = "--\nDefault signature"
 o.spec("MailUtilsSignatureTest", function () {

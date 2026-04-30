@@ -1,10 +1,10 @@
 import o from "@tutao/otest"
 import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { matchers, object, replace, verify, when } from "testdouble"
-import { RecipientsModel } from "../../../../src/common/api/main/RecipientsModel.js"
-import { Recipient, RecipientType } from "../../../../src/common/api/common/recipients/Recipient.js"
-import { CalendarAttendeeStatus, PresentableKeyVerificationState, ShareCapability } from "../../../../src/app-env"
-import { UserController } from "../../../../src/common/api/main/UserController.js"
+import { RecipientsModel } from "../../../../src/main/RecipientsModel.js"
+import { Recipient, RecipientType } from "../../../../src/common/recipients/Recipient.js"
+import { CalendarAttendeeStatus, PresentableKeyVerificationState, ShareCapability } from "../../../../src/app-env/index"
+import { UserController } from "../../../../src/main/UserController.js"
 import { CalendarOperation, EventType } from "../../../../src/calendar-app/calendar/gui/eventeditor-model/CalendarEventModel.js"
 import {
 	addCapability,
@@ -24,12 +24,12 @@ import {
 	thirdRecipient,
 } from "../CalendarTestUtils.js"
 import { assertNotNull, downcast, neverNull } from "@tutao/utils"
-import { RecipientField } from "../../../../src/common/mailFunctionality/SharedMailUtils.js"
+import { RecipientField } from "../../../../src/main/mailFunctionality/SharedMailUtils.js"
 import { ProgrammingError } from "@tutao/app-env"
 import { createTestEntity } from "../../TestUtils.js"
-import { SendMailModel } from "../../../../src/common/mailFunctionality/SendMailModel.js"
+import { SendMailModel } from "../../../../src/main/mailFunctionality/SendMailModel.js"
 import { CalendarEventWhoModel } from "../../../../src/calendar-app/calendar/gui/eventeditor-model/CalendarEventWhoModel.js"
-import { AccountType } from "../../../../src/app-env"
+import { AccountType } from "../../../../src/app-env/index"
 
 type CalendarEvent = tutanotaTypeRefs.CalendarEvent
 const CalendarEventAttendeeTypeRef = tutanotaTypeRefs.CalendarEventAttendeeTypeRef

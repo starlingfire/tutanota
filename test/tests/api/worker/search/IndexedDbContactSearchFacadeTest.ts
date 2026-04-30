@@ -5,7 +5,7 @@ import { IndexedDbContactSearchFacade } from "../../../../../src/mail-app/worker
 import { IndexedDbSearchFacade } from "../../../../../src/mail-app/workerUtils/index/IndexedDbSearchFacade"
 import { clientInitializedTypeModelResolver } from "../../../TestUtils"
 import { TypeModelResolver } from "@tutao/typerefs"
-import { SearchRestriction, SearchResult } from "../../../../../src/common/api/worker/search/SearchTypes"
+import { SearchRestriction, SearchResult } from "../../../../../src/worker-search/SearchTypes"
 import { typedValues } from "@tutao/utils"
 
 o.spec("IndexedDbContactSearchFacade", () => {

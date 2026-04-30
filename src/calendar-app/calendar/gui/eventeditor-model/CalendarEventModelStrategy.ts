@@ -7,7 +7,7 @@ import { clone, getAsEnumValue, StrippedEntity, tutanotaTypeRefs } from "@tutao/
 import { assertEventValidity, CalendarModel } from "../../model/CalendarModel.js"
 import { CalendarNotificationModel } from "./CalendarNotificationModel.js"
 import { assertNotNull, identity, incrementDate, isNotEmpty } from "@tutao/utils"
-import { generateUid } from "../../../../common/calendar/date/CalendarUtils.js"
+import { generateUid } from "../../../../date/CalendarUtils.js"
 import {
 	assembleCalendarEventEditResult,
 	assembleEditResultAndAssignFromExisting,
@@ -16,12 +16,12 @@ import {
 	CalendarOperation,
 	ShowProgressCallback,
 } from "./CalendarEventModel.js"
-import { LoginController } from "../../../../common/api/main/LoginController.js"
-import { isAllDayEvent, isBefore } from "../../../../common/api/common/utils/CommonCalendarUtils"
-import { Time } from "../../../../common/calendar/date/Time"
+import { LoginController } from "../../../../main/LoginController.js"
+import { isAllDayEvent, isBefore } from "../../../../common/utils/CommonCalendarUtils"
+import { Time } from "../../../../date/Time"
 import { CalendarInviteHandler } from "../../view/CalendarInvites"
-import { RecipientList } from "../../../../common/api/common/recipients/Recipient"
-import { RecipientField } from "../../../../common/mailFunctionality/SharedMailUtils"
+import { RecipientList } from "../../../../common/recipients/Recipient"
+import { RecipientField } from "../../../../main/mailFunctionality/SharedMailUtils"
 import { CalendarAttendeeStatus } from "@tutao/app-env"
 
 /** when starting an edit or delete operation of an event, we

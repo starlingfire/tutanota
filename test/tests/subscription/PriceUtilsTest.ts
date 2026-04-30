@@ -1,12 +1,12 @@
 import o from "@tutao/otest"
-import { asPaymentInterval, formatMonthlyPrice, PaymentInterval, PriceAndConfigProvider } from "../../../src/common/subscription/utils/PriceUtils.js"
-import { UpgradePriceType } from "../../../src/common/subscription/FeatureListProvider"
-import { lang } from "../../../src/common/misc/LanguageViewModel"
+import { asPaymentInterval, formatMonthlyPrice, PaymentInterval, PriceAndConfigProvider } from "../../../src/settings/subscription/utils/PriceUtils.js"
+import { UpgradePriceType } from "../../../src/settings/subscription/FeatureListProvider"
+import { lang } from "../../../src/main/misc/LanguageViewModel"
 import en from "../../../src/mail-app/translations/en"
 import { ProgrammingError } from "@tutao/app-env"
 import { createUpgradePriceServiceMock, PLAN_PRICES } from "./priceTestUtils.js"
-import { UserError } from "../../../src/common/api/main/UserError.js"
-import { PlanType } from "../../../src/app-env"
+import { UserError } from "../../../src/main/UserError.js"
+import { PlanType } from "../../../src/app-env/index"
 import { clone } from "@tutao/typerefs"
 
 o.spec("PriceUtilsTest", function () {

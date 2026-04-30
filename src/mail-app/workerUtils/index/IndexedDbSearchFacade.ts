@@ -12,7 +12,7 @@ import {
 	TypeRef,
 	ValueType,
 } from "@tutao/typerefs"
-import { DbTransaction } from "../../../common/api/worker/search/DbFacade.js"
+import { DbTransaction } from "../../../worker-search/DbFacade.js"
 import {
 	arrayHashSigned,
 	assertNotNull,
@@ -43,7 +43,7 @@ import type {
 	SearchIndexMetaDataRow,
 	SearchRestriction,
 	SearchResult,
-} from "../../../common/api/worker/search/SearchTypes.js"
+} from "../../../worker-search/SearchTypes.js"
 import {
 	getIdFromEncSearchIndexEntry,
 	getMailIndexTimestampForSearch,
@@ -54,19 +54,19 @@ import {
 	printMeasure,
 	TypeInfo,
 	typeRefToTypeInfo,
-} from "../../../common/api/common/utils/IndexUtils.js"
+} from "../../../common/utils/IndexUtils.js"
 import { MailIndexer } from "./MailIndexer.js"
 import { SuggestionFacade } from "./SuggestionFacade.js"
 import * as restError from "@tutao/rest-client/error"
-import { iterateBinaryBlocks } from "../../../common/api/worker/search/SearchIndexEncoding.js"
+import { iterateBinaryBlocks } from "../../../worker-search/SearchIndexEncoding.js"
 import type { BrowserData } from "../../../app-env/ClientConstants.js"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { UserFacade } from "../../../network/UserFacade.js"
-import { ElementDataOS, SearchIndexMetaDataOS, SearchIndexOS, SearchIndexWordsIndex } from "../../../common/api/worker/search/IndexTables.js"
-import { EncryptedDbWrapper } from "../../../common/api/worker/search/EncryptedDbWrapper"
+import { ElementDataOS, SearchIndexMetaDataOS, SearchIndexOS, SearchIndexWordsIndex } from "../../../worker-search/IndexTables.js"
+import { EncryptedDbWrapper } from "../../../worker-search/EncryptedDbWrapper"
 import { SearchFacade } from "./SearchFacade"
-import { SearchToken, splitQuery } from "../../../common/api/common/utils/QueryTokenUtils"
-import { decryptMetaData, decryptSearchIndexEntry, encryptIndexKeyBase64 } from "../../../common/api/worker/search/IndexEncryptionUtils"
+import { SearchToken, splitQuery } from "../../../common/utils/QueryTokenUtils"
+import { decryptMetaData, decryptSearchIndexEntry, encryptIndexKeyBase64 } from "../../../worker-search/IndexEncryptionUtils"
 
 type RowsToReadForIndexKey = {
 	indexKey: string

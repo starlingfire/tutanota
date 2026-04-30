@@ -25,11 +25,11 @@ import {
 	TypeRef,
 } from "@tutao/typerefs"
 import { arrayOf, assertNotNull, deepEqual, downcast, last, Nullable, promiseMap, stringToCustomId } from "@tutao/utils"
-import { DefaultEntityRestCache, EXTEND_RANGE_MIN_CHUNK_SIZE } from "../../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
+import { DefaultEntityRestCache, EXTEND_RANGE_MIN_CHUNK_SIZE } from "../../../../../src/worker/rest/DefaultEntityRestCache.js"
 import { OfflineStorage, OfflineStorageCleaner } from "../../../../../src/network/offline/OfflineStorage.js"
-import { NoZoneDateProvider } from "../../../../../src/common/api/common/utils/NoZoneDateProvider.js"
+import { NoZoneDateProvider } from "../../../../../src/common/utils/NoZoneDateProvider.js"
 import { RestClient, restError } from "@tutao/rest-client"
-import { EphemeralCacheStorage } from "../../../../../src/common/api/worker/rest/EphemeralCacheStorage.js"
+import { EphemeralCacheStorage } from "../../../../../src/worker/rest/EphemeralCacheStorage.js"
 import { OfflineStorageMigrator } from "../../../../../src/network/offline/OfflineStorageMigrator.js"
 import { InterWindowEventFacadeSendDispatcher } from "@tutao/native-bridge"
 import { func, instance, matchers, object, replace, when } from "testdouble"
@@ -39,7 +39,7 @@ import { CacheMode, EntityRestClient } from "@tutao/network"
 import { CustomCacheHandler, CustomCacheHandlerMap } from "../../../../../src/network/offline/CustomCacheHandler"
 import { ModelMapper, PatchMerger } from "@tutao/instance-pipeline"
 import { collapseId } from "@tutao/network"
-import { LastProcessedEventBatchStorageFacade } from "../../../../../src/common/api/worker/LastProcessedEventBatchStorageFacade"
+import { LastProcessedEventBatchStorageFacade } from "../../../../../src/worker/LastProcessedEventBatchStorageFacade"
 import { OperationType } from "@tutao/app-env"
 import { CacheStorage } from "../../../../../src/network/offline/CacheStorage"
 
@@ -48,9 +48,9 @@ const { anything } = matchers
 const offlineDatabaseTestKey = new Uint8Array([3957386659, 354339016, 3786337319, 3366334248])
 
 async function getOfflineStorage(userId: Id, handlerMap: CustomCacheHandlerMap): Promise<CacheStorage> {
-	const { PerWindowSqlCipherFacade } = await import("../../../../../src/common/desktop/db/PerWindowSqlCipherFacade.js")
-	const { OfflineDbRefCounter } = await import("../../../../../src/common/desktop/db/OfflineDbRefCounter.js")
-	const { DesktopSqlCipher } = await import("../../../../../src/common/desktop/db/DesktopSqlCipher.js")
+	const { PerWindowSqlCipherFacade } = await import("../../../../../src/desktop/db/PerWindowSqlCipherFacade.js")
+	const { OfflineDbRefCounter } = await import("../../../../../src/desktop/db/OfflineDbRefCounter.js")
+	const { DesktopSqlCipher } = await import("../../../../../src/desktop/db/DesktopSqlCipher.js")
 
 	const odbRefCounter = new OfflineDbRefCounter({
 		async create(userid: string, key: Uint8Array, retry?: boolean): Promise<SqlCipherFacade> {

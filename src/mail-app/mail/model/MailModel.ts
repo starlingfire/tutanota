@@ -1,7 +1,7 @@
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
-import { MailboxCounters, MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
-import { FolderSystem } from "../../../common/api/common/mail/FolderSystem.js"
+import { MailboxCounters, MailboxDetail, MailboxModel } from "../../../main/mailFunctionality/MailboxModel.js"
+import { FolderSystem } from "../../../common/mail/FolderSystem.js"
 import {
 	assertNotNull,
 	collectToMap,
@@ -39,16 +39,16 @@ import {
 } from "@tutao/app-env"
 
 import m from "mithril"
-import { Notifications, NotificationType } from "../../../common/gui/Notifications.js"
-import { lang } from "../../../common/misc/LanguageViewModel.js"
+import { Notifications, NotificationType } from "../../../main/gui/Notifications.js"
+import { lang } from "../../../main/misc/LanguageViewModel.js"
 import { ProgrammingError } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
-import { UserError } from "../../../common/api/main/UserError.js"
-import { EventController } from "../../../common/api/main/EventController.js"
-import { WebsocketConnectivityModel } from "../../../common/misc/WebsocketConnectivityModel.js"
+import { UserError } from "../../../main/UserError.js"
+import { EventController } from "../../../main/EventController.js"
+import { WebsocketConnectivityModel } from "../../../main/misc/WebsocketConnectivityModel.js"
 import { EntityClient } from "../../../network/EntityClient.js"
-import { LoginController } from "../../../common/api/main/LoginController.js"
-import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade.js"
+import { LoginController } from "../../../main/LoginController.js"
+import { MailFacade } from "../../../worker-lazy/MailFacade.js"
 import { assertSystemFolderOfType } from "./MailUtils.js"
 import { ProcessInboxHandler } from "./ProcessInboxHandler"
 import { BulkMailLoader, MailWithMailDetails } from "../../workerUtils/index/BulkMailLoader"

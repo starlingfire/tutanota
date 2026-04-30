@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { theme } from "../../../common/gui/theme"
-import { px, size } from "../../../common/gui/size"
+import { theme } from "../../../main/gui/theme"
+import { px, size } from "../../../main/gui/size"
 
 interface DriveProgressBarAttrs {
 	percentage: number

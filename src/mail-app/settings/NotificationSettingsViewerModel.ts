@@ -1,7 +1,7 @@
 import { sysTypeRefs } from "@tutao/typerefs"
 import { assertMainOrNode } from "@tutao/app-env"
 import { EntityClient } from "../../network/EntityClient"
-import { NativePushServiceApp } from "../../common/native/NativePushServiceApp"
+import { NativePushServiceApp } from "../../native-main/NativePushServiceApp"
 import { AppType } from "@tutao/app-env"
 
 assertMainOrNode()

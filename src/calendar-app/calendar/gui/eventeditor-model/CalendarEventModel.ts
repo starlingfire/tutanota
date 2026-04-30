@@ -55,7 +55,7 @@
  */
 
 import { getStrippedClone, Stripped, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import type { MailboxDetail } from "../../../../common/mailFunctionality/MailboxModel.js"
+import type { MailboxDetail } from "../../../../main/mailFunctionality/MailboxModel.js"
 import {
 	AlarmInterval,
 	areRepeatRulesEqual,
@@ -64,32 +64,32 @@ import {
 	getTimeZone,
 	incrementSequence,
 	parseAlarmInterval,
-} from "../../../../common/calendar/date/CalendarUtils.js"
+} from "../../../../date/CalendarUtils.js"
 import { arrayEqualsWithPredicate, assertNonNull, assertNotNull, identity, lazy, Require } from "@tutao/utils"
-import { cleanMailAddress, makeEmptyCalendarEvent } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
+import { cleanMailAddress, makeEmptyCalendarEvent } from "../../../../common/utils/CommonCalendarUtils.js"
 import { assertEventValidity, CalendarInfo, CalendarModel } from "../../model/CalendarModel.js"
 import * as restError from "@tutao/rest-client/error"
 import { CalendarNotificationSender } from "../../view/CalendarNotificationSender.js"
-import { SendMailModel } from "../../../../common/mailFunctionality/SendMailModel.js"
-import { UserError } from "../../../../common/api/main/UserError.js"
+import { SendMailModel } from "../../../../main/mailFunctionality/SendMailModel.js"
+import { UserError } from "../../../../main/UserError.js"
 import { EntityClient } from "../../../../network/EntityClient.js"
-import { RecipientsModel } from "../../../../common/api/main/RecipientsModel.js"
-import { LoginController } from "../../../../common/api/main/LoginController.js"
+import { RecipientsModel } from "../../../../main/RecipientsModel.js"
+import { LoginController } from "../../../../main/LoginController.js"
 import m from "mithril"
-import { PartialRecipient } from "../../../../common/api/common/recipients/Recipient.js"
-import { getPasswordStrengthForUser } from "../../../../common/misc/passwords/PasswordUtils.js"
+import { PartialRecipient } from "../../../../common/recipients/Recipient.js"
+import { getPasswordStrengthForUser } from "../../../../main/misc/passwords/PasswordUtils.js"
 import { CalendarEventWhenModel } from "./CalendarEventWhenModel.js"
 import { CalendarEventWhoModel } from "./CalendarEventWhoModel.js"
 import { CalendarEventAlarmModel } from "./CalendarEventAlarmModel.js"
-import { SanitizedTextViewModel } from "../../../../common/misc/SanitizedTextViewModel.js"
-import { UserController } from "../../../../common/api/main/UserController.js"
+import { SanitizedTextViewModel } from "../../../../main/misc/SanitizedTextViewModel.js"
+import { UserController } from "../../../../main/UserController.js"
 import { CalendarNotificationModel, CalendarNotificationSendModels } from "./CalendarNotificationModel.js"
 import { CalendarEventApplyStrategies, CalendarEventModelStrategy } from "./CalendarEventModelStrategy.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { SimpleTextViewModel } from "../../../../common/misc/SimpleTextViewModel.js"
-import { AlarmInfoTemplate } from "../../../../common/api/worker/facades/lazy/CalendarFacade.js"
+import { SimpleTextViewModel } from "../../../../main/misc/SimpleTextViewModel.js"
+import { AlarmInfoTemplate } from "../../../../worker-lazy/CalendarFacade.js"
 import { getEventType } from "../CalendarGuiUtils.js"
-import { getDefaultSender } from "../../../../common/mailFunctionality/SharedMailUtils.js"
+import { getDefaultSender } from "../../../../main/mailFunctionality/SharedMailUtils.js"
 import { CalendarInviteHandler } from "../../view/CalendarInvites"
 import { AccountType } from "@tutao/app-env"
 
@@ -174,7 +174,7 @@ export async function makeCalendarEventModel(
 	showProgress: ShowProgressCallback = identity,
 	uiUpdateCallback: () => void = m.redraw,
 ): Promise<CalendarEventModel | null> {
-	const { getHtmlSanitizer } = await import("../../../../common/misc/HtmlSanitizer.js")
+	const { getHtmlSanitizer } = await import("../../../../sanitizer/HtmlSanitizer.js")
 	const ownMailAddresses = getOwnMailAddressesWithDefaultSenderInFront(logins, mailboxDetail, mailboxProperties)
 	if (operation === CalendarOperation.DeleteAll || operation === CalendarOperation.EditAll) {
 		assertNonNull(initialValues.uid, "tried to edit/delete all with nonexistent uid")

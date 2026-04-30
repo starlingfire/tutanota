@@ -1,9 +1,9 @@
 import o from "@tutao/otest"
-import { AllDaySection } from "../../../src/common/calendar/gui/AllDaySection"
+import { AllDaySection } from "../../../src/date-gui/AllDaySection"
 import { createTestEntity } from "../TestUtils"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { getAllDayDateUTCFromZone, getTimeZone } from "../../../src/common/calendar/date/CalendarUtils"
-import { ColumnBounds } from "../../../src/common/calendar/gui/CalendarTimeGrid"
+import { getAllDayDateUTCFromZone, getTimeZone } from "../../../src/date/CalendarUtils"
+import { ColumnBounds } from "../../../src/date-gui/CalendarTimeGrid"
 
 import { makeEventWrapper } from "./CalendarTestUtils"
 import { DateTime } from "luxon"

@@ -1,0 +1,392 @@
+import m, { Children, Component, Vnode } from "mithril"
+import { lang } from "../main/misc/LanguageViewModel.js"
+import { DropDownSelector } from "../gui-base/DropDownSelector.js"
+import { entityUpdateUtils, GENERATED_MAX_ID, sysTypeRefs } from "@tutao/typerefs"
+import { ExpandableTable } from "./ExpandableTable.js"
+import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog.js"
+import { SettingsExpander } from "./SettingsExpander.js"
+import { LoginButton } from "../gui-base/buttons/LoginButton.js"
+import { showLeavingUserSurveyWizard } from "./subscription/LeavingUserSurveyWizard.js"
+import { SURVEY_VERSION_NUMBER } from "./subscription/LeavingUserSurveyConstants.js"
+import { showDeleteAccountDialog } from "./subscription/DeleteAccountDialog.js"
+import stream from "mithril/stream"
+import Stream from "mithril/stream"
+import { ColumnWidth, TableAttrs, TableLineAttrs } from "../gui-base/Table.js"
+import { LazyLoaded, neverNull, noOp, ofClass, promiseMap } from "@tutao/utils"
+import { ButtonSize } from "../gui-base/ButtonSize.js"
+import { formatDateTime, formatDateTimeFromYesterdayOn } from "../main/misc/Formatter.js"
+import { Icons } from "../gui-base/icons/Icons.js"
+import * as restError from "@tutao/rest-client/error"
+import { Dialog } from "../gui-base/Dialog.js"
+import { locator } from "../main/CommonLocator.js"
+import { client } from "../app-env/ClientDetector"
+
+export type AccountMaintenanceUpdateNotifier = (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) => void
+
+export interface AccountMaintenanceSettingsAttrs {
+	customerServerProperties: stream<Readonly<sysTypeRefs.CustomerServerProperties>>
+	setOnUpdateHandler: (fn: AccountMaintenanceUpdateNotifier) => void
+}
+
+export class AccountMaintenanceSettings implements Component<AccountMaintenanceSettingsAttrs> {
+	private requirePasswordUpdateAfterReset = false
+	private saveIpAddress = false
+	private readonly usageDataExpanded = stream(false)
+	private readonly deleteAccountExpanded = stream(false)
+	private auditLogLines: ReadonlyArray<TableLineAttrs> = []
+	private auditLogLoaded = false
+
+	private customer: sysTypeRefs.Customer | null = null
+	private readonly customerInfo = new LazyLoaded<sysTypeRefs.CustomerInfo>(() => locator.logins.getUserController().loadCustomerInfo())
+	private readonly customerProperties = new LazyLoaded(() =>
+		locator.entityClient
+			.load(sysTypeRefs.CustomerTypeRef, neverNull(locator.logins.getUserController().user.customer))
+			.then((customer) => locator.entityClient.load(sysTypeRefs.CustomerPropertiesTypeRef, neverNull(customer.properties))),
+	)
+
+	constructor(vnode: Vnode<AccountMaintenanceSettingsAttrs>) {
+		vnode.attrs.customerServerProperties.map((props) => {
+			this.requirePasswordUpdateAfterReset = props.requirePasswordUpdateAfterReset
+			this.saveIpAddress = props.saveEncryptedIpAddressInSession
+		})
+
+		this.customerProperties.getAsync().then(m.redraw)
+		vnode.attrs.setOnUpdateHandler((updates: entityUpdateUtils.EntityUpdateData[]) => this.handleEventUpdates(updates))
+		this.view = this.view.bind(this)
+		this.updateAuditLog()
+	}
+
+	view({ attrs }: Vnode<AccountMaintenanceSettingsAttrs>) {
+		const auditLogTableAttrs: TableAttrs = {
+			columnHeading: ["action_label", "modified_label", "time_label"],
+			columnWidths: [ColumnWidth.Largest, ColumnWidth.Largest, ColumnWidth.Small],
+			showActionButtonColumn: true,
+			lines: this.auditLogLines,
+			addButtonAttrs: {
+				title: "refresh_action",
+				click: () => showProgressDialog("loading_msg", this.updateAuditLog()).then(() => m.redraw()),
+				icon: Icons.Sync,
+				size: ButtonSize.Compact,
+			},
+		}
+
+		return [
+			m(".mt-32", [
+				m(".h4", lang.get("security_title")),
+				this.renderSaveEncryptedIpAddress(attrs),
+				this.renderEnforcePasswordChange(attrs),
+				this.renderEnforce2fa(),
+				this.renderAuditLog(auditLogTableAttrs),
+			]),
+			this.renderUsageData(),
+			this.renderDeleteAccount(),
+		]
+	}
+
+	private renderUsageData(): Children {
+		if (locator.logins.getUserController().isPaidAccount()) {
+			return m(
+				SettingsExpander,
+				{
+					title: "usageData_label",
+					expanded: this.usageDataExpanded,
+				},
+				this.customerProperties.isLoaded()
+					? m(DropDownSelector, {
+							label: "customerUsageDataOptOut_label",
+							items: [
+								{
+									name: lang.get("customerUsageDataGloballyDeactivated_label"),
+									value: true,
+								},
+								{
+									name: lang.get("customerUsageDataGloballyPossible_label"),
+									value: false,
+								},
+							],
+							selectedValue: this.customerProperties.getSync()!.usageDataOptedOut,
+							selectionChangedHandler: (v) => {
+								if (this.customerProperties.isLoaded()) {
+									const customerProps = this.customerProperties.getSync()!
+									customerProps.usageDataOptedOut = v as boolean
+									locator.entityClient.update(customerProps)
+								}
+							},
+							dropdownWidth: 250,
+						})
+					: null,
+			)
+		}
+	}
+
+	private renderDeleteAccount() {
+		return m(
+			".mb-32",
+			m(
+				SettingsExpander,
+				{
+					title: "adminDeleteAccount_action",
+					buttonText: "adminDeleteAccount_action",
+					expanded: this.deleteAccountExpanded,
+				},
+				m(
+					".flex-center",
+					m(
+						"",
+						{
+							style: {
+								width: "200px",
+							},
+						},
+						m(LoginButton, {
+							label: "adminDeleteAccount_action",
+							onclick: () => {
+								const isPremium = locator.logins.getUserController().isPaidAccount()
+								showLeavingUserSurveyWizard(isPremium, false).then((reason) => {
+									if (reason.submitted && reason.category && reason.reason) {
+										const surveyData = sysTypeRefs.createSurveyData({
+											category: reason.category,
+											details: reason.details,
+											reason: reason.reason,
+											version: SURVEY_VERSION_NUMBER,
+											clientVersion: env.versionNumber,
+											clientPlatform: client.getClientPlatform().valueOf().toString(),
+										})
+										showDeleteAccountDialog(surveyData)
+									} else {
+										showDeleteAccountDialog()
+									}
+								})
+							},
+						}),
+					),
+				),
+			),
+		)
+	}
+
+	private renderAuditLog(auditLogTableAttrs: TableAttrs): Children {
+		if (this.customer != null) {
+			return m(
+				".mt-32",
+				m(ExpandableTable, {
+					title: "auditLog_title",
+					table: auditLogTableAttrs,
+					infoMsg: "auditLogInfo_msg",
+					onExpand: () => {
+						// if the user did not load this when the view was created (i.e. due to a lost connection), attempt to reload it
+						if (!this.auditLogLoaded) {
+							showProgressDialog("loading_msg", this.updateAuditLog()).then(() => m.redraw())
+						}
+					},
+				}),
+			)
+		}
+	}
+
+	private renderSaveEncryptedIpAddress(attrs: AccountMaintenanceSettingsAttrs): Children {
+		return m(DropDownSelector, {
+			label: "saveEncryptedIpAddress_title",
+			helpLabel: () => lang.get("saveEncryptedIpAddress_label"),
+			selectedValue: this.saveIpAddress,
+			selectionChangedHandler: (value) => {
+				const newProps = Object.assign({}, attrs.customerServerProperties(), {
+					saveEncryptedIpAddressInSession: value,
+				})
+				locator.entityClient.update(newProps)
+			},
+			items: [
+				{
+					name: lang.get("yes_label"),
+					value: true,
+				},
+				{
+					name: lang.get("no_label"),
+					value: false,
+				},
+			],
+			dropdownWidth: 250,
+		})
+	}
+
+	private renderEnforcePasswordChange(attrs: AccountMaintenanceSettingsAttrs): Children {
+		if (locator.logins.getUserController().isPaidAccount()) {
+			return m(DropDownSelector, {
+				label: "enforcePasswordUpdate_title",
+				helpLabel: () => lang.get("enforcePasswordUpdate_msg"),
+				selectedValue: this.requirePasswordUpdateAfterReset,
+				selectionChangedHandler: (value) => {
+					const newProps: sysTypeRefs.CustomerServerProperties = Object.assign({}, attrs.customerServerProperties(), {
+						requirePasswordUpdateAfterReset: value,
+					})
+					locator.entityClient.update(newProps)
+				},
+				items: [
+					{
+						name: lang.get("yes_label"),
+						value: true,
+					},
+					{
+						name: lang.get("no_label"),
+						value: false,
+					},
+				],
+				dropdownWidth: 250,
+			})
+		}
+	}
+
+	private renderEnforce2fa(): Children {
+		const customerProperties = this.customerProperties.getSync()
+		if (customerProperties == null || !locator.logins.getUserController().isPaidAccount()) {
+			return
+		}
+
+		return m(DropDownSelector, {
+			label: "enforceTwoFactor_title",
+			helpLabel: () => lang.getTranslation("enforceTwoFactor_label").text,
+			selectedValue: customerProperties.requireTwoFactor,
+			selectionChangedHandler: (value) => {
+				const customerProps = this.customerProperties.getSync()
+				if (customerProps != null) {
+					customerProps.requireTwoFactor = value as boolean
+					locator.entityClient.update(customerProps)
+				}
+			},
+			items: [
+				{
+					name: lang.getTranslation("yes_label").text,
+					value: true,
+				},
+				{
+					name: lang.getTranslation("no_label").text,
+					value: false,
+				},
+			],
+			dropdownWidth: 250,
+		})
+	}
+
+	private updateAuditLog(): Promise<void> {
+		return locator.logins
+			.getUserController()
+			.reloadCustomer()
+			.then((customer) => {
+				this.customer = customer
+
+				return locator.entityClient
+					.loadRange(sysTypeRefs.AuditLogEntryTypeRef, neverNull(customer.auditLog).items, GENERATED_MAX_ID, 200, true)
+					.then((auditLog) => {
+						this.auditLogLoaded = true // indicate that we do not need to reload the list again when we expand
+						this.auditLogLines = auditLog.map((auditLogEntry) => {
+							return {
+								cells: [auditLogEntry.action, auditLogEntry.modifiedEntity, formatDateTimeFromYesterdayOn(auditLogEntry.date)],
+								actionButtonAttrs: {
+									title: "showMore_action",
+									icon: Icons.More,
+									click: () => this.showAuditLogDetails(auditLogEntry, customer),
+									size: ButtonSize.Compact,
+								},
+							}
+						})
+					})
+					.finally(m.redraw)
+			})
+	}
+
+	private showAuditLogDetails(entry: sysTypeRefs.AuditLogEntry, customer: sysTypeRefs.Customer) {
+		let modifiedGroupInfo: Stream<sysTypeRefs.GroupInfo> = stream()
+		let groupInfo = stream<sysTypeRefs.GroupInfo>()
+		let groupInfoLoadingPromises: Promise<unknown>[] = []
+
+		if (entry.modifiedGroupInfo) {
+			groupInfoLoadingPromises.push(
+				locator.entityClient
+					.load(sysTypeRefs.GroupInfoTypeRef, entry.modifiedGroupInfo)
+					.then((gi) => {
+						modifiedGroupInfo(gi)
+					})
+					.catch(
+						ofClass(restError.NotAuthorizedError, () => {
+							// If the admin is removed from the free group, he does not have the permission to access the groupinfo of that group anymore
+						}),
+					),
+			)
+		}
+
+		if (entry.groupInfo) {
+			groupInfoLoadingPromises.push(
+				locator.entityClient
+					.load(sysTypeRefs.GroupInfoTypeRef, entry.groupInfo)
+					.then((gi) => {
+						groupInfo(gi)
+					})
+					.catch(
+						ofClass(restError.NotAuthorizedError, () => {
+							// If the admin is removed from the free group, he does not have the permission to access the groupinfo of that group anymore
+						}),
+					),
+			)
+		}
+
+		Promise.all(groupInfoLoadingPromises).then(() => {
+			const groupInfoValue = groupInfo()
+			let dialog = Dialog.showActionDialog({
+				title: "auditLog_title",
+				child: {
+					view: () =>
+						m("table.pt-16", [
+							m("tr", [m("td", lang.get("action_label")), m("td.pl-12", entry.action)]),
+							m("tr", [m("td", lang.get("actor_label")), m("td.pl-12", entry.actorMailAddress)]),
+							m("tr", [m("td", lang.get("IpAddress_label")), m("td.pl-12", entry.actorIpAddress ? entry.actorIpAddress : "")]),
+							m("tr", [
+								m("td", lang.get("modified_label")),
+								m(
+									"td.pl-12",
+									modifiedGroupInfo() && this.getGroupInfoDisplayText(modifiedGroupInfo())
+										? this.getGroupInfoDisplayText(modifiedGroupInfo())
+										: entry.modifiedEntity,
+								),
+							]),
+							groupInfoValue
+								? m("tr", [
+										m("td", lang.get("group_label")),
+										m(
+											"td.pl-12",
+											customer.adminGroup === groupInfoValue.group
+												? lang.get("globalAdmin_label")
+												: this.getGroupInfoDisplayText(groupInfoValue),
+										),
+									])
+								: null,
+							m("tr", [m("td", lang.get("time_label")), m("td.pl-12", formatDateTime(entry.date))]),
+						]),
+				},
+				allowOkWithReturn: true,
+				okAction: () => dialog.close(),
+				allowCancel: false,
+			})
+		})
+	}
+
+	private getGroupInfoDisplayText(groupInfo: sysTypeRefs.GroupInfo): string {
+		if (groupInfo.name && groupInfo.mailAddress) {
+			return groupInfo.name + " <" + groupInfo.mailAddress + ">"
+		} else if (groupInfo.mailAddress) {
+			return groupInfo.mailAddress
+		} else {
+			return groupInfo.name
+		}
+	}
+
+	handleEventUpdates(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+		return promiseMap(updates, (update) => {
+			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.AuditLogEntryTypeRef, update)) {
+				return this.updateAuditLog()
+			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerPropertiesTypeRef, update)) {
+				this.customerProperties.reset()
+				this.customerProperties.getAsync().then(m.redraw)
+			}
+		}).then(noOp)
+	}
+}

@@ -1,9 +1,9 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "../../common/gui/base/Dialog"
-import type { Translation, TranslationKey } from "../../common/misc/LanguageViewModel"
-import { lang } from "../../common/misc/LanguageViewModel"
-import { isMailAddress } from "../../common/misc/FormatValidator"
-import { formatBirthdayNumeric, formatContactDate } from "../../common/contactsFunctionality/ContactUtils.js"
+import { Dialog } from "../../gui-base/Dialog"
+import type { Translation, TranslationKey } from "../../main/misc/LanguageViewModel"
+import { lang } from "../../main/misc/LanguageViewModel"
+import { isMailAddress } from "../../main/misc/FormatValidator"
+import { formatBirthdayNumeric, formatContactDate } from "../../main/contactsFunctionality/ContactUtils.js"
 import {
 	assertMainOrNode,
 	ContactAddressType,
@@ -19,11 +19,11 @@ import {
 } from "@tutao/app-env"
 import { clone, timestampToGeneratedId, tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, downcast, findAndRemove, lastIndex, lastThrow, noOp, typedEntries } from "@tutao/utils"
-import { windowFacade } from "../../common/misc/WindowFacade"
+import { windowFacade } from "../../main/misc/WindowFacade"
 import * as restError from "@tutao/rest-client/error"
-import type { ButtonAttrs } from "../../common/gui/base/Button.js"
-import { ButtonType } from "../../common/gui/base/Button.js"
-import { birthdayToIsoDate } from "../../common/api/common/utils/BirthdayUtils"
+import type { ButtonAttrs } from "../../gui-base/Button.js"
+import { ButtonType } from "../../gui-base/Button.js"
+import { birthdayToIsoDate } from "../../common/utils/BirthdayUtils"
 import {
 	ContactCustomDateTypeToLabel,
 	ContactCustomWebsiteTypeToLabel,
@@ -40,16 +40,16 @@ import {
 	getContactRelationshipTypeToLabel,
 	getContactSocialTypeLabel,
 } from "./view/ContactGuiUtils"
-import { parseBirthday } from "../../common/misc/DateParser"
-import type { TextFieldAttrs } from "../../common/gui/base/TextField.js"
-import { Autocapitalize, Autocomplete, TextField, TextFieldType } from "../../common/gui/base/TextField.js"
+import { parseBirthday } from "../../date-gui/DateParser"
+import type { TextFieldAttrs } from "../../gui-base/TextField.js"
+import { Autocapitalize, Autocomplete, TextField, TextFieldType } from "../../gui-base/TextField.js"
 import { EntityClient } from "../../network/EntityClient"
 import { AggregateEditorAttrs, ContactAggregateEditor } from "./ContactAggregateEditor"
-import { DefaultAnimationTime } from "../../common/gui/animation/Animations"
-import { DialogHeaderBarAttrs } from "../../common/gui/base/DialogHeaderBar"
-import { locator } from "../../common/api/main/CommonLocator.js"
-import { formatDate } from "../../common/misc/Formatter.js"
-import { PasswordField } from "../../common/misc/passwords/PasswordField.js"
+import { DefaultAnimationTime } from "../../main/gui/animation/Animations"
+import { DialogHeaderBarAttrs } from "../../gui-base/DialogHeaderBar"
+import { locator } from "../../main/CommonLocator.js"
+import { formatDate } from "../../main/misc/Formatter.js"
+import { PasswordField } from "../../main/misc/passwords/PasswordField.js"
 
 assertMainOrNode()
 

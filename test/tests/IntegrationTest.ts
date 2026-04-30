@@ -3,7 +3,7 @@ import { initLocator, locator } from "../../src/mail-app/workerUtils/worker/Work
 import { browserDataStub, createTestEntity } from "./TestUtils.js"
 import { SessionType } from "../../src/app-env/SessionType.js"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { GroupType } from "../../src/app-env"
+import { GroupType } from "../../src/app-env/index"
 
 function loadFolders(folderListId: Id): Promise<tutanotaTypeRefs.MailSet[]> {
 	return locator.cachingEntityClient.loadAll(tutanotaTypeRefs.MailSetTypeRef, folderListId)

@@ -1,15 +1,15 @@
 import o from "@tutao/otest"
-import { EncryptionAuthStatus } from "../../../../../src/app-env"
+import { EncryptionAuthStatus } from "../../../../../src/app-env/index"
 import { createTestEntity } from "../../../TestUtils.js"
-import { Icons } from "../../../../../src/common/gui/base/icons/Icons.js"
+import { Icons } from "../../../../../src/gui-base/icons/Icons.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { getDisplayedSender } from "../../../../../src/common/api/common/CommonMailUtils.js"
+import { getDisplayedSender } from "../../../../../src/common/CommonMailUtils.js"
 import { getConfidentialIcon } from "../../../../../src/mail-app/mail/view/MailGuiUtils.js"
 
 import { isSystemNotification } from "../../../../../src/mail-app/mail/view/MailViewerUtils.js"
 import { compareMails } from "../../../../../src/mail-app/mail/model/MailUtils"
-import { isTutanotaTeamAddress, isTutaTeamMail } from "../../../../../src/common/mailFunctionality/SharedMailUtils"
-import { MailState } from "../../../../../src/app-env"
+import { isTutanotaTeamAddress, isTutaTeamMail } from "../../../../../src/main/mailFunctionality/SharedMailUtils"
+import { MailState } from "../../../../../src/app-env/index"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 
 export function createSystemMail(overrides: Partial<tutanotaTypeRefs.Mail> = {}): tutanotaTypeRefs.Mail {

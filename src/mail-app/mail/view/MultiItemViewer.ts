@@ -1,13 +1,13 @@
 import m, { Component, Vnode } from "mithril"
 import { assertMainOrNode } from "@tutao/app-env"
-import ColumnEmptyMessageBox from "../../../common/gui/base/ColumnEmptyMessageBox"
-import { lang, Translation, MaybeTranslation } from "../../../common/misc/LanguageViewModel"
-import { theme } from "../../../common/gui/theme"
+import ColumnEmptyMessageBox from "../../../gui-base/ColumnEmptyMessageBox"
+import { lang, Translation, MaybeTranslation } from "../../../main/misc/LanguageViewModel"
+import { theme } from "../../../main/gui/theme"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { Button, ButtonType } from "../../../common/gui/base/Button.js"
-import { progressIcon } from "../../../common/gui/base/Icon.js"
-import { deviceConfig } from "../../../common/misc/DeviceConfig"
-import { Icons } from "../../../common/gui/base/icons/Icons"
+import { Button, ButtonType } from "../../../gui-base/Button.js"
+import { progressIcon } from "../../../gui-base/Icon.js"
+import { deviceConfig } from "../../../main/misc/DeviceConfig"
+import { Icons } from "../../../gui-base/icons/Icons"
 
 assertMainOrNode()
 

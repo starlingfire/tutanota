@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { DAY_IN_MILLIS, FULL_INDEXED_TIMESTAMP, GroupType, MailState, NOTHING_INDEXED_TIMESTAMP } from "../../../../../src/app-env"
+import { DAY_IN_MILLIS, FULL_INDEXED_TIMESTAMP, GroupType, MailState, NOTHING_INDEXED_TIMESTAMP } from "../../../../../src/app-env/index"
 import {
 	ClientTypeModelResolver,
 	constructMailSetEntryId,
@@ -22,15 +22,15 @@ import {
 import { clientInitializedTypeModelResolver, createTestEntity } from "../../../TestUtils.js"
 import { assertNotNull, defer, downcast, getDayShifted } from "@tutao/utils"
 import { EntityRestClientMock } from "../rest/EntityRestClientMock.js"
-import type { DateProvider } from "../../../../../src/common/api/worker/DateProvider.js"
+import type { DateProvider } from "../../../../../src/worker/DateProvider.js"
 import { func, matchers, object, verify, when } from "testdouble"
-import { InfoMessageHandler } from "../../../../../src/common/gui/InfoMessageHandler.js"
-import { MailFacade } from "../../../../../src/common/api/worker/facades/lazy/MailFacade.js"
+import { InfoMessageHandler } from "../../../../../src/main/gui/InfoMessageHandler.js"
+import { MailFacade } from "../../../../../src/worker-lazy/MailFacade.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { BulkMailLoader, MAIL_INDEXER_CHUNK, MailWithMailDetails } from "../../../../../src/mail-app/workerUtils/index/BulkMailLoader.js"
-import { ProgressMonitor } from "../../../../../src/common/api/common/utils/ProgressMonitor"
+import { ProgressMonitor } from "../../../../../src/common/utils/ProgressMonitor"
 import { MailIndexerBackend, MailWithDetailsAndAttachments } from "../../../../../src/mail-app/workerUtils/index/MailIndexerBackend"
-import { SearchIndexStateInfo } from "../../../../../src/common/api/worker/search/SearchTypes"
+import { SearchIndexStateInfo } from "../../../../../src/worker-search/SearchTypes"
 import * as restError from "@tutao/rest-client/error"
 
 class FixedDateProvider implements DateProvider {

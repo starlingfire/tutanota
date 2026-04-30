@@ -1,13 +1,13 @@
 import o from "@tutao/otest"
-import { ThemeController } from "../../../src/common/gui/ThemeController.js"
-import { ThemeCustomizations, WHITELABEL_CUSTOMIZATION_VERSION } from "../../../src/common/misc/WhitelabelCustomizations.js"
+import { ThemeController } from "../../../src/main/gui/ThemeController.js"
+import { ThemeCustomizations, WHITELABEL_CUSTOMIZATION_VERSION } from "../../../src/main/misc/WhitelabelCustomizations.js"
 import { downcast } from "@tutao/utils"
 import { ThemeFacade } from "@tutao/native-bridge"
-import { HtmlSanitizer } from "../../../src/common/misc/HtmlSanitizer.js"
+import { HtmlSanitizer } from "../../../src/sanitizer/HtmlSanitizer.js"
 import { matchers, object, when } from "testdouble"
 import { spy, verify } from "@tutao/otest"
-import { Theme } from "../../../src/common/gui/theme.js"
-import { WhitelabelThemeGenerator } from "../../../src/common/gui/WhitelabelThemeGenerator"
+import { Theme } from "../../../src/main/gui/theme.js"
+import { WhitelabelThemeGenerator } from "../../../src/main/gui/WhitelabelThemeGenerator"
 import { AppType } from "../../../types/globals"
 
 o.spec("ThemeController", () => {

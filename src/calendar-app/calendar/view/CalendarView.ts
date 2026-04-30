@@ -1,10 +1,10 @@
 import m, { Children, Component, redraw, Vnode } from "mithril"
-import { AppHeaderAttrs, Header } from "../../../common/gui/Header.js"
-import { ColumnType, ViewColumn } from "../../../common/gui/base/ViewColumn"
-import { lang } from "../../../common/misc/LanguageViewModel"
-import { ViewSlider } from "../../../common/gui/nav/ViewSlider.js"
-import { isKeyPressed, Key, keyboardEventToKeyPress, keyManager, Shortcut } from "../../../common/misc/KeyManager"
-import { Icons } from "../../../common/gui/base/icons/Icons"
+import { AppHeaderAttrs, Header } from "../../../main/gui/Header.js"
+import { ColumnType, ViewColumn } from "../../../gui-base/ViewColumn"
+import { lang } from "../../../main/misc/LanguageViewModel"
+import { ViewSlider } from "../../../main/gui/nav/ViewSlider.js"
+import { isKeyPressed, Key, keyboardEventToKeyPress, keyManager, Shortcut } from "../../../main/misc/KeyManager"
+import { Icons } from "../../../gui-base/icons/Icons"
 import { base64ToBase64Url, base64UrlToBase64, decodeBase64, downcast, getStartOfDay, last, noOp, ofClass, stringToBase64 } from "@tutao/utils"
 import { elementIdPart, reverse, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import {
@@ -19,7 +19,7 @@ import {
 	UpgradePromptType,
 	WeekStart,
 } from "@tutao/app-env"
-import { locator } from "../../../common/api/main/CommonLocator"
+import { locator } from "../../../main/CommonLocator"
 import {
 	CalendarType,
 	extractContactIdFromEvent,
@@ -29,41 +29,41 @@ import {
 	isBirthdayCalendar,
 	isBirthdayEvent,
 	parseAlarmInterval,
-} from "../../../common/calendar/date/CalendarUtils"
-import { ButtonColor } from "../../../common/gui/base/Button.js"
+} from "../../../date/CalendarUtils"
+import { ButtonColor } from "../../../gui-base/Button.js"
 import { CalendarMonthView } from "./CalendarMonthView"
 import { DateTime } from "luxon"
 import * as restError from "@tutao/rest-client/error"
 import { CalendarAgendaView, CalendarAgendaViewAttrs } from "./CalendarAgendaView"
 import { type CalendarProperties, handleUrlSubscription, showCreateEditCalendarDialog, showEditBirthdayCalendarDialog } from "../gui/EditCalendarDialog.js"
-import { styles } from "../../../common/gui/styles"
+import { styles } from "../../../main/gui/styles"
 import { CalendarTimeBasedView, CalendarTimeBasedViewAttrs } from "./CalendarTimeBasedView"
-import { Dialog } from "../../../common/gui/base/Dialog"
-import { component_size, layout_size } from "../../../common/gui/size"
-import { FolderColumnView } from "../../../common/gui/FolderColumnView.js"
-import { deviceConfig } from "../../../common/misc/DeviceConfig"
-import { exportCalendar, handleCalendarImport } from "../../../common/calendar/gui/CalendarImporterDialog.js"
-import { showNotAvailableForFreeDialog, showPlanUpgradeRequiredDialog } from "../../../common/misc/SubscriptionDialogs"
-import { getSharedGroupName, hasCapabilityOnGroup, loadGroupMembers } from "../../../common/sharing/GroupUtils"
-import { GroupInvitationFolderRow } from "../../../common/sharing/view/GroupInvitationFolderRow"
-import { SidebarSection } from "../../../common/gui/SidebarSection"
-import { HtmlSanitizer } from "../../../common/misc/HtmlSanitizer"
+import { Dialog } from "../../../gui-base/Dialog"
+import { component_size, layout_size } from "../../../main/gui/size"
+import { FolderColumnView } from "../../../main/gui/FolderColumnView.js"
+import { deviceConfig } from "../../../main/misc/DeviceConfig"
+import { exportCalendar, handleCalendarImport } from "../../../date-gui/CalendarImporterDialog.js"
+import { showNotAvailableForFreeDialog, showPlanUpgradeRequiredDialog } from "../../../main/misc/SubscriptionDialogs"
+import { getSharedGroupName, hasCapabilityOnGroup, loadGroupMembers } from "../../../sharing/GroupUtils"
+import { GroupInvitationFolderRow } from "../../../sharing/view/GroupInvitationFolderRow"
+import { SidebarSection } from "../../../main/gui/SidebarSection"
+import { HtmlSanitizer } from "../../../sanitizer/HtmlSanitizer"
 import { ProgrammingError } from "@tutao/app-env"
 import { calendarNavConfiguration, daysHaveEvents, shouldDefaultToAmPmTimeFormat, showDeletePopup } from "../gui/CalendarGuiUtils.js"
 import { CalendarEventBubbleKeyDownHandler, CalendarPreviewModels, CalendarViewModel, MouseOrPointerEvent, ScrollByListener } from "./CalendarViewModel"
 import { CalendarEventPopup } from "../gui/eventpopup/CalendarEventPopup.js"
-import { showProgressDialog } from "../../../common/gui/dialogs/ProgressDialog"
+import { showProgressDialog } from "../../../main/gui/dialogs/ProgressDialog"
 import { CalendarInfo, CalendarInfoBase, CalendarModel } from "../model/CalendarModel"
 import type Stream from "mithril/stream"
-import { IconButton } from "../../../common/gui/base/IconButton.js"
-import { createDropdown, DropdownChildAttrs, PosRect } from "../../../common/gui/base/Dropdown.js"
-import { ButtonSize } from "../../../common/gui/base/ButtonSize.js"
-import { DrawerMenuAttrs } from "../../../common/gui/nav/DrawerMenu.js"
-import { BaseTopLevelView } from "../../../common/gui/BaseTopLevelView.js"
+import { IconButton } from "../../../gui-base/IconButton.js"
+import { createDropdown, DropdownChildAttrs, PosRect } from "../../../gui-base/Dropdown.js"
+import { ButtonSize } from "../../../gui-base/ButtonSize.js"
+import { DrawerMenuAttrs } from "../../../main/gui/nav/DrawerMenu.js"
+import { BaseTopLevelView } from "../../../main/gui/BaseTopLevelView.js"
 import { TopLevelAttrs, TopLevelView } from "../../../TopLevelView.js"
-import { CalendarViewType, getEventWithDefaultTimes, serializeAlarmInterval, setNextHalfHour } from "../../../common/api/common/utils/CommonCalendarUtils.js"
-import { BackgroundColumnLayout } from "../../../common/gui/BackgroundColumnLayout.js"
-import { theme } from "../../../common/gui/theme.js"
+import { CalendarViewType, getEventWithDefaultTimes, serializeAlarmInterval, setNextHalfHour } from "../../../common/utils/CommonCalendarUtils.js"
+import { BackgroundColumnLayout } from "../../../main/gui/BackgroundColumnLayout.js"
+import { theme } from "../../../main/gui/theme.js"
 import { CalendarMobileHeader } from "./CalendarMobileHeader.js"
 import { CalendarDesktopToolbar } from "./CalendarDesktopToolbar.js"
 import { DaySelectorSidebar } from "../gui/day-selector/DaySelectorSidebar.js"
@@ -71,16 +71,16 @@ import { CalendarOperation } from "../gui/eventeditor-model/CalendarEventModel.j
 import { DaySelectorPopup } from "../gui/day-selector/DaySelectorPopup.js"
 import { CalendarEventPreviewViewModel } from "../gui/eventpopup/CalendarEventPreviewViewModel.js"
 import { client } from "../../../app-env/ClientDetector.js"
-import { FloatingActionButton } from "../../../common/gui/base/FloatingActionButton.js"
-import { progressIcon } from "../../../common/gui/base/Icon.js"
-import { getExternalCalendarName, parseCalendarStringData, ParsedEvent } from "../../../common/calendar/gui/ImportExportUtils.js"
-import { showSnackBar } from "../../../common/gui/base/SnackBar.js"
+import { FloatingActionButton } from "../../../gui-base/FloatingActionButton.js"
+import { progressIcon } from "../../../gui-base/Icon.js"
+import { getExternalCalendarName, parseCalendarStringData, ParsedEvent } from "../../../date-gui/ImportExportUtils.js"
+import { showSnackBar } from "../../../gui-base/SnackBar.js"
 import { ContactEventPopup } from "../gui/eventpopup/CalendarContactPopup.js"
 import { CalendarContactPreviewViewModel } from "../gui/eventpopup/CalendarContactPreviewViewModel.js"
 import { ContactEditor } from "../../../mail-app/contacts/ContactEditor.js"
 import { EventEditorDialog } from "../gui/eventeditor-view/CalendarEventEditDialog.js"
-import { getStartOfTheWeekOffset, getStartOfTheWeekOffsetForUser } from "../../../common/misc/weekOffset"
-import { MobileHeader } from "../../../common/gui/MobileHeader.js"
+import { getStartOfTheWeekOffset, getStartOfTheWeekOffsetForUser } from "../../../main/misc/weekOffset"
+import { MobileHeader } from "../../../main/gui/MobileHeader.js"
 import {
 	EventDetailsView,
 	EventDetailsViewAttrs,
@@ -90,11 +90,11 @@ import {
 } from "./EventDetailsView.js"
 import { ContactCardViewer } from "../../../mail-app/contacts/view/ContactCardViewer.js"
 import { calendarLocator } from "../../calendarLocator.js"
-import { PartialRecipient } from "../../../common/api/common/recipients/Recipient.js"
+import { PartialRecipient } from "../../../common/recipients/Recipient.js"
 import { simulateMailToClick } from "../gui/eventpopup/ContactPreviewView.js"
 import { CalendarSidebarRow, CalendarSidebarRowAttrs } from "../gui/CalendarSidebarRow"
-import { showGroupSharingDialog } from "../../../common/sharing/view/GroupSharingDialog"
-import { UserController } from "../../../common/api/main/UserController"
+import { showGroupSharingDialog } from "../../../sharing/view/GroupSharingDialog"
+import { UserController } from "../../../main/UserController"
 
 export type GroupColors = Map<Id, string>
 
@@ -128,7 +128,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 
 		this.viewModel = attrs.calendarViewModel
 		this.currentViewType = deviceConfig.getDefaultCalendarView(userId) || CalendarViewType.MONTH
-		this.htmlSanitizer = import("../../../common/misc/HtmlSanitizer").then((m) => m.getHtmlSanitizer())
+		this.htmlSanitizer = import("../../../sanitizer/HtmlSanitizer").then((m) => m.getHtmlSanitizer())
 		this.sidebarColumn = new ViewColumn(
 			{
 				view: () =>

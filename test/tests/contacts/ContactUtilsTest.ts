@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { lang } from "../../../src/common/misc/LanguageViewModel.js"
+import { lang } from "../../../src/main/misc/LanguageViewModel.js"
 import { compareContacts } from "../../../src/mail-app/contacts/view/ContactGuiUtils.js"
 import { createTestEntity } from "../TestUtils.js"
 import {
@@ -7,9 +7,9 @@ import {
 	extractStructuredMailAddresses,
 	extractStructuredPhoneNumbers,
 	formatBirthdayNumeric,
-} from "../../../src/common/contactsFunctionality/ContactUtils.js"
+} from "../../../src/main/contactsFunctionality/ContactUtils.js"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { ContactAddressType, ContactPhoneNumberType } from "../../../src/app-env"
+import { ContactAddressType, ContactPhoneNumberType } from "../../../src/app-env/index"
 
 o.spec("ContactUtilsTest", function () {
 	let compare = function (c1Firstname, c1Lastname, c1MailAddress, c2Firstname, c2Lastname, c2MailAddress, byFirstName, expectedResult) {

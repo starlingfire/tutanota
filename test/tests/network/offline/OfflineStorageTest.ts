@@ -29,7 +29,7 @@ import { DateProvider } from "../../../../src/utils/DateProvider.js"
 import { OfflineStorageMigrator } from "../../../../src/network/offline/OfflineStorageMigrator.js"
 import { SqlType, untagSqlObject } from "../../../../src/typerefs/SqlValue.js"
 import { AccountType, FREE_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS, MailSetKind } from "@tutao/app-env"
-import { DesktopSqlCipher } from "../../../../src/common/desktop/db/DesktopSqlCipher.js"
+import { DesktopSqlCipher } from "../../../../src/desktop/db/DesktopSqlCipher.js"
 import { clientInitializedTypeModelResolver, createTestEntity, IdGenerator, modelMapperFromTypeModelResolver, removeOriginals } from "../../TestUtils.js"
 import { sql } from "../../../../src/network/offline/Sql.js"
 import { MailOfflineCleaner } from "../../../../src/mail-app/workerUtils/offline/MailOfflineCleaner.js"
@@ -37,7 +37,7 @@ import { CustomCacheHandler, CustomCacheHandlerMap } from "../../../../src/netwo
 import { ModelMapper } from "@tutao/instance-pipeline"
 import { expandId } from "@tutao/network"
 import { ApplicationTypesFacade } from "../../../../src/instance-pipeline/ApplicationTypesFacade"
-import { OfflineStorageLastProcessedEventBatchStorageFacade } from "../../../../src/common/api/worker/LastProcessedEventBatchStorageFacade"
+import { OfflineStorageLastProcessedEventBatchStorageFacade } from "../../../../src/worker/LastProcessedEventBatchStorageFacade"
 import { InterWindowEventFacadeSendDispatcher, SqlCipherFacade } from "@tutao/native-bridge/common"
 
 function incrementMailSetEntryId(mailSetEntryId, mailId, ms: number) {

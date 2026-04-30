@@ -6,9 +6,9 @@ import {
 	htmlToText,
 	typeRefToTypeInfo,
 	userIsGlobalAdmin,
-} from "../../../../../src/common/api/common/utils/IndexUtils.js"
+} from "../../../../../src/common/utils/IndexUtils.js"
 import { base64ToUint8Array, byteLength, concat, utf8Uint8ArrayToString } from "@tutao/utils"
-import type { SearchIndexEntry, SearchIndexMetaDataRow } from "../../../../../src/common/api/worker/search/SearchTypes.js"
+import type { SearchIndexEntry, SearchIndexMetaDataRow } from "../../../../../src/worker-search/SearchTypes.js"
 import { ClientModelInfo, tutanotaTypeRefs, sysTypeRefs } from "@tutao/typerefs"
 import { aes256RandomKey, aesDecryptUnauthenticated, FIXED_IV } from "@tutao/crypto"
 import { createTestEntity } from "../../../TestUtils.js"
@@ -19,8 +19,8 @@ import {
 	encryptIndexKeyUint8Array,
 	encryptMetaData,
 	encryptSearchIndexEntry,
-} from "../../../../../src/common/api/worker/search/IndexEncryptionUtils"
-import { GroupType } from "../../../../../src/app-env"
+} from "../../../../../src/worker-search/IndexEncryptionUtils"
+import { GroupType } from "../../../../../src/app-env/index"
 
 o.spec("Index Utils", () => {
 	o("encryptIndexKey", function () {

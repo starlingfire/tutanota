@@ -1,11 +1,11 @@
 import m, { Child, ChildArray, Children } from "mithril"
-import type { TranslationKey } from "../../../common/misc/LanguageViewModel.js"
-import { lang } from "../../../common/misc/LanguageViewModel.js"
-import { ButtonType } from "../../../common/gui/base/Button.js"
-import { Icons } from "../../../common/gui/base/icons/Icons.js"
-import { Dialog } from "../../../common/gui/base/Dialog.js"
-import type { MousePosAndBounds } from "../../../common/gui/base/GuiUtils.js"
-import { Time } from "../../../common/calendar/date/Time.js"
+import type { TranslationKey } from "../../../main/misc/LanguageViewModel.js"
+import { lang } from "../../../main/misc/LanguageViewModel.js"
+import { ButtonType } from "../../../gui-base/Button.js"
+import { Icons } from "../../../gui-base/icons/Icons.js"
+import { Dialog } from "../../../gui-base/Dialog.js"
+import type { MousePosAndBounds } from "../../../gui-base/GuiUtils.js"
+import { Time } from "../../../date/Time.js"
 import {
 	assert,
 	assertNotNull,
@@ -21,7 +21,7 @@ import {
 	numberRange,
 	typedValues,
 } from "@tutao/utils"
-import { IconButton } from "../../../common/gui/base/IconButton.js"
+import { IconButton } from "../../../gui-base/IconButton.js"
 import {
 	formatDateTime,
 	formatDateWithMonth,
@@ -29,7 +29,7 @@ import {
 	formatMonthWithFullYear,
 	formatTime,
 	timeStringFromParts,
-} from "../../../common/misc/Formatter.js"
+} from "../../../main/misc/Formatter.js"
 import {
 	AlarmInterval,
 	alarmIntervalToLuxonDurationLikeObject,
@@ -50,7 +50,7 @@ import {
 	getWeekNumber,
 	incrementByRepeatPeriod,
 	StandardAlarmInterval,
-} from "../../../common/calendar/date/CalendarUtils.js"
+} from "../../../date/CalendarUtils.js"
 import {
 	AccountType,
 	CalendarAttendeeStatus,
@@ -66,31 +66,31 @@ import {
 	Weekday,
 	WeekStart,
 } from "@tutao/app-env"
-import { AllIcons } from "../../../common/gui/base/Icon.js"
-import { SelectorItemList } from "../../../common/gui/base/DropDownSelector.js"
+import { AllIcons } from "../../../gui-base/Icon.js"
+import { SelectorItemList } from "../../../gui-base/DropDownSelector.js"
 import { DateTime, Duration } from "luxon"
-import { CalendarEventTimes, CalendarViewType, cleanMailAddress, isAllDayEvent } from "../../../common/api/common/utils/CommonCalendarUtils.js"
+import { CalendarEventTimes, CalendarViewType, cleanMailAddress, isAllDayEvent } from "../../../common/utils/CommonCalendarUtils.js"
 import { clone, tutanotaTypeRefs } from "@tutao/typerefs"
-import { layout_size } from "../../../common/gui/size.js"
-import { hslToHex, MAX_HUE_ANGLE } from "../../../common/gui/base/Color.js"
+import { layout_size } from "../../../main/gui/size.js"
+import { hslToHex, MAX_HUE_ANGLE } from "../../../gui-base/Color.js"
 import { GroupColors } from "../view/CalendarView.js"
 import { CalendarInfo } from "../model/CalendarModel.js"
 import { EventType } from "./eventeditor-model/CalendarEventModel.js"
-import { hasCapabilityOnGroup } from "../../../common/sharing/GroupUtils.js"
+import { hasCapabilityOnGroup } from "../../../sharing/GroupUtils.js"
 import { EventsOnDays, EventWrapper } from "../view/CalendarViewModel.js"
 import { CalendarEventPreviewViewModel } from "./eventpopup/CalendarEventPreviewViewModel.js"
-import { createAsyncDropdown } from "../../../common/gui/base/Dropdown.js"
-import { UserController } from "../../../common/api/main/UserController.js"
-import { SelectOption } from "../../../common/gui/base/Select.js"
-import { RadioGroupOption } from "../../../common/gui/base/RadioGroup.js"
-import { ColorPickerModel } from "../../../common/gui/base/colorPicker/ColorPickerModel.js"
-import { isDarkTheme, isLightTheme } from "../../../common/gui/theme.js"
+import { createAsyncDropdown } from "../../../gui-base/Dropdown.js"
+import { UserController } from "../../../main/UserController.js"
+import { SelectOption } from "../../../gui-base/Select.js"
+import { RadioGroupOption } from "../../../gui-base/RadioGroup.js"
+import { ColorPickerModel } from "../../../gui-base/colorPicker/ColorPickerModel.js"
+import { isDarkTheme, isLightTheme } from "../../../main/gui/theme.js"
 import { WeekdayToTranslation } from "./eventeditor-view/WeekdaySelector.js"
 import { ByDayRule } from "./eventeditor-view/RepeatRuleEditor.js"
-import { getStartOfTheWeekOffset } from "../../../common/misc/weekOffset"
+import { getStartOfTheWeekOffset } from "../../../main/misc/weekOffset"
 import { EventInviteEmailType } from "../view/CalendarNotificationSender.js"
-import { Key } from "../../../common/misc/KeyManager.js"
-import { IcsCalendarEvent } from "../../../common/calendar/gui/ImportExportUtils.js"
+import { Key } from "../../../main/misc/KeyManager.js"
+import { IcsCalendarEvent } from "../../../date-gui/ImportExportUtils.js"
 
 export interface IntervalOption {
 	value: number

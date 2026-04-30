@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { CaptchaDialogViewModel } from "../../../src/common/subscription/captcha/CaptchaDialog.js"
+import { CaptchaDialogViewModel } from "../../../src/settings/subscription/captcha/CaptchaDialog.js"
 import { createTestEntity } from "../TestUtils.js"
 import { sysTypeRefs } from "@tutao/typerefs"
 

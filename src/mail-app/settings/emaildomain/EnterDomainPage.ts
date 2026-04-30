@@ -1,14 +1,14 @@
 import m, { Children, Vnode, VnodeDOM } from "mithril"
-import { Autocapitalize, TextField } from "../../../common/gui/base/TextField.js"
-import { isDomainName } from "../../../common/misc/FormatValidator"
-import { Dialog } from "../../../common/gui/base/Dialog"
+import { Autocapitalize, TextField } from "../../../gui-base/TextField.js"
+import { isDomainName } from "../../../main/misc/FormatValidator"
+import { Dialog } from "../../../gui-base/Dialog"
 import type { AddDomainData } from "./AddDomainWizard"
-import type { TranslationKey } from "../../../common/misc/LanguageViewModel"
-import { lang } from "../../../common/misc/LanguageViewModel"
-import type { WizardPageAttrs, WizardPageN } from "../../../common/gui/base/WizardDialog.js"
-import { emitWizardEvent, WizardEventType } from "../../../common/gui/base/WizardDialog.js"
+import type { TranslationKey } from "../../../main/misc/LanguageViewModel"
+import { lang } from "../../../main/misc/LanguageViewModel"
+import type { WizardPageAttrs, WizardPageN } from "../../../gui-base/WizardDialog.js"
+import { emitWizardEvent, WizardEventType } from "../../../gui-base/WizardDialog.js"
 import { assertMainOrNode } from "@tutao/app-env"
-import { LoginButton } from "../../../common/gui/base/buttons/LoginButton.js"
+import { LoginButton } from "../../../gui-base/buttons/LoginButton.js"
 
 assertMainOrNode()
 

@@ -1,9 +1,9 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { formatMonthWithFullYear } from "../../../../common/misc/Formatter.js"
+import { formatMonthWithFullYear } from "../../../../main/misc/Formatter.js"
 import { incrementMonth, isSameDay } from "@tutao/utils"
 import { DaySelector } from "./DaySelector.js"
-import renderSwitchMonthArrowIcon from "../../../../common/gui/base/buttons/ArrowButton.js"
-import { styles } from "../../../../common/gui/styles"
+import renderSwitchMonthArrowIcon from "../../../../gui-base/buttons/ArrowButton.js"
+import { styles } from "../../../../main/gui/styles"
 
 export interface DaySelectorSidebarAttrs {
 	selectedDate: Date

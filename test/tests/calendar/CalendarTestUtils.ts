@@ -1,16 +1,16 @@
-import { FeatureType, PresentableKeyVerificationState, ShareCapability, TimeFormat } from "../../../src/app-env"
-import type { UserController } from "../../../src/common/api/main/UserController.js"
+import { FeatureType, PresentableKeyVerificationState, ShareCapability, TimeFormat } from "../../../src/app-env/index"
+import type { UserController } from "../../../src/main/UserController.js"
 import { GENERATED_MAX_ID, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { downcast, LazyLoaded } from "@tutao/utils"
 import type { CalendarInfo } from "../../../src/calendar-app/calendar/model/CalendarModel"
-import { Recipient, RecipientType } from "../../../src/common/api/common/recipients/Recipient.js"
+import { Recipient, RecipientType } from "../../../src/common/recipients/Recipient.js"
 import { DateTime } from "luxon"
 import { createTestEntity } from "../TestUtils.js"
 import { matchers, object, when } from "testdouble"
-import { AlarmScheduler } from "../../../src/common/calendar/date/AlarmScheduler.js"
-import { CalendarType } from "../../../src/common/calendar/date/CalendarUtils"
+import { AlarmScheduler } from "../../../src/date/AlarmScheduler.js"
+import { CalendarType } from "../../../src/date/CalendarUtils"
 import { EventWrapper } from "../../../src/calendar-app/calendar/view/CalendarViewModel"
-import { AccountType, ContactAddressType, GroupType } from "../../../src/app-env"
+import { AccountType, ContactAddressType, GroupType } from "../../../src/app-env/index"
 
 export const ownerMailAddress = "calendarowner@tutanota.de" as const
 export const ownerId = "ownerId" as const

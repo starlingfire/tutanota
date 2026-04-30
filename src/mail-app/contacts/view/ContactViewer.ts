@@ -1,7 +1,7 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { lang, TranslationKey } from "../../../common/misc/LanguageViewModel"
-import { TextField, TextFieldType } from "../../../common/gui/base/TextField.js"
-import { Icons } from "../../../common/gui/base/icons/Icons"
+import { lang, TranslationKey } from "../../../main/misc/LanguageViewModel"
+import { TextField, TextFieldType } from "../../../gui-base/TextField.js"
+import { Icons } from "../../../gui-base/icons/Icons"
 import { assertNotNull, downcast, memoized, NBSP, noOp } from "@tutao/utils"
 import {
 	getContactAddressTypeLabel,
@@ -12,17 +12,17 @@ import {
 	getContactRelationshipTypeToLabel,
 	getContactSocialTypeLabel,
 } from "./ContactGuiUtils"
-import { formatContactDate, getMessengerHandleUrl, getSocialUrl, getWebsiteUrl } from "../../../common/contactsFunctionality/ContactUtils.js"
+import { formatContactDate, getMessengerHandleUrl, getSocialUrl, getWebsiteUrl } from "../../../main/contactsFunctionality/ContactUtils.js"
 import { assertMainOrNode, ContactAddressType, ContactPhoneNumberType } from "@tutao/app-env"
-import { IconButton } from "../../../common/gui/base/IconButton.js"
-import { ButtonSize } from "../../../common/gui/base/ButtonSize.js"
-import { PartialRecipient } from "../../../common/api/common/recipients/Recipient.js"
-import { attachDropdown } from "../../../common/gui/base/Dropdown.js"
-import type { AllIcons } from "../../../common/gui/base/Icon.js"
+import { IconButton } from "../../../gui-base/IconButton.js"
+import { ButtonSize } from "../../../gui-base/ButtonSize.js"
+import { PartialRecipient } from "../../../common/recipients/Recipient.js"
+import { attachDropdown } from "../../../gui-base/Dropdown.js"
+import type { AllIcons } from "../../../gui-base/Icon.js"
 
-import { getContactTitle } from "../../../common/gui/base/GuiUtils.js"
-import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
-import { highlightTextInQueryAsChildren } from "../../../common/gui/TextHighlightViewUtils"
+import { getContactTitle } from "../../../gui-base/GuiUtils.js"
+import { SearchToken } from "../../../common/utils/QueryTokenUtils"
+import { highlightTextInQueryAsChildren } from "../../../main/gui/TextHighlightViewUtils"
 import { getContactSocialType, getCustomDateType, getRelationshipType, tutanotaTypeRefs } from "@tutao/typerefs"
 
 assertMainOrNode()

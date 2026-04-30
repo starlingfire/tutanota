@@ -15,14 +15,10 @@ import {
 import type { ModelArtifacts } from "@tensorflow/tfjs-core/dist/io/types"
 import type { ModelFitArgs } from "@tensorflow/tfjs-layers"
 import type { Tensor } from "@tensorflow/tfjs-core"
-import {
-	createSpamMailDatum,
-	DEFAULT_PREPROCESS_CONFIGURATION,
-	SpamMailProcessor,
-} from "../../../common/api/common/utils/spamClassificationUtils/SpamMailProcessor"
-import { SparseVectorCompressor } from "../../../common/api/common/utils/spamClassificationUtils/SparseVectorCompressor"
+import { createSpamMailDatum, DEFAULT_PREPROCESS_CONFIGURATION, SpamMailProcessor } from "../../../common/utils/spamClassificationUtils/SpamMailProcessor"
+import { SparseVectorCompressor } from "../../../common/utils/spamClassificationUtils/SparseVectorCompressor"
 import { SpamDecision } from "@tutao/app-env"
-import { SpamClassifierStorageFacade } from "../../../common/api/worker/facades/lazy/SpamClassifierStorageFacade"
+import { SpamClassifierStorageFacade } from "../../../worker-lazy/SpamClassifierStorageFacade"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 
 export type SpamClassificationModelMetaData = {

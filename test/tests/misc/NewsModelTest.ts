@@ -1,10 +1,10 @@
 import o from "@tutao/otest"
 import { IServiceExecutor } from "../../../src/network/ServiceRequest.js"
 import { object, verify, when } from "testdouble"
-import { NewsItemStorage, NewsModel } from "../../../src/common/misc/news/NewsModel.js"
+import { NewsItemStorage, NewsModel } from "../../../src/main/misc/news/NewsModel.js"
 import { tutanotaServices } from "@tutao/typerefs"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { NewsListItem } from "../../../src/common/misc/news/NewsListItem.js"
+import { NewsListItem } from "../../../src/main/misc/news/NewsListItem.js"
 import { Children } from "mithril"
 import { createTestEntity } from "../TestUtils.js"
 

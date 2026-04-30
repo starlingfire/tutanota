@@ -1,14 +1,14 @@
 import { MailModel } from "./MailModel"
-import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel"
-import { getMailboxName } from "../../../common/mailFunctionality/SharedMailUtils"
-import { LoginController } from "../../../common/api/main/LoginController"
+import { MailboxDetail, MailboxModel } from "../../../main/mailFunctionality/MailboxModel"
+import { getMailboxName } from "../../../main/mailFunctionality/SharedMailUtils"
+import { LoginController } from "../../../main/LoginController"
 import { getIndentedFolderNameForDropdown, getPathToFolderString } from "./MailUtils"
-import { Router } from "../../../common/gui/ScopedRouter"
+import { Router } from "../../../main/gui/ScopedRouter"
 import { getElementId } from "@tutao/typerefs"
-import { lang } from "../../../common/misc/LanguageViewModel"
-import { IndentedFolder } from "../../../common/api/common/mail/FolderSystem"
-import { MAIL_PREFIX } from "../../../common/misc/RouteChange"
-import { QuickAction } from "../../../common/misc/quickactions/QuickActionsModel"
+import { lang } from "../../../main/misc/LanguageViewModel"
+import { IndentedFolder } from "../../../common/mail/FolderSystem"
+import { MAIL_PREFIX } from "../../../main/misc/RouteChange"
+import { QuickAction } from "../../../main/misc/quickactions/QuickActionsModel"
 
 export async function quickMailActions(
 	mailboxModel: MailboxModel,

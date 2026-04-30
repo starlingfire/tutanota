@@ -1,5 +1,5 @@
 import o, { verify } from "@tutao/otest"
-import { CredentialsProvider } from "../../../../src/common/misc/credentials/CredentialsProvider.js"
+import { CredentialsProvider } from "../../../../src/main/misc/credentials/CredentialsProvider.js"
 import { assertNotNull, stringToUtf8Uint8Array } from "@tutao/utils"
 import { object, when } from "testdouble"
 import {

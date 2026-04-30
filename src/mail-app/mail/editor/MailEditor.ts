@@ -1,19 +1,19 @@
 import m, { Children, Component, Vnode } from "mithril"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
-import { Editor, ImagePasteEvent } from "../../../common/gui/editor/Editor"
+import { Editor, ImagePasteEvent } from "../../../mail-editor/editor/Editor"
 import {
 	InitAsResponseArgs,
 	SEND_LATER_MAX_DAYS_IN_FUTURE,
 	SEND_LATER_MIN_MINUTES_IN_FUTURE,
 	SendAtStatus,
 	SendMailModel,
-} from "../../../common/mailFunctionality/SendMailModel.js"
-import { Dialog } from "../../../common/gui/base/Dialog"
-import { InfoLink, lang, Translation } from "../../../common/misc/LanguageViewModel"
-import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
-import { checkApprovalStatus } from "../../../common/misc/LoginUtils"
-import { locator } from "../../../common/api/main/CommonLocator"
+} from "../../../main/mailFunctionality/SendMailModel.js"
+import { Dialog } from "../../../gui-base/Dialog"
+import { InfoLink, lang, Translation } from "../../../main/misc/LanguageViewModel"
+import { MailboxDetail, MailboxModel } from "../../../main/mailFunctionality/MailboxModel.js"
+import { checkApprovalStatus } from "../../../main/misc/LoginUtils"
+import { locator } from "../../../main/CommonLocator"
 import {
 	ALLOWED_IMAGE_FORMATS,
 	ConversationType,
@@ -32,22 +32,22 @@ import {
 	UpgradePromptType,
 } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
-import type { DialogHeaderBarAttrs } from "../../../common/gui/base/DialogHeaderBar"
-import { Button, ButtonColor, ButtonType } from "../../../common/gui/base/Button.js"
-import { attachDropdown, createDropdown, DropdownChildAttrs } from "../../../common/gui/base/Dropdown.js"
-import { Icons } from "../../../common/gui/base/icons/Icons"
-import { AnimationPromise, animations, height, opacity } from "../../../common/gui/animation/Animations"
-import type { TextFieldAttrs } from "../../../common/gui/base/TextField.js"
-import { Autocomplete, TextField } from "../../../common/gui/base/TextField.js"
+import type { DialogHeaderBarAttrs } from "../../../gui-base/DialogHeaderBar"
+import { Button, ButtonColor, ButtonType } from "../../../gui-base/Button.js"
+import { attachDropdown, createDropdown, DropdownChildAttrs } from "../../../gui-base/Dropdown.js"
+import { Icons } from "../../../gui-base/icons/Icons"
+import { AnimationPromise, animations, height, opacity } from "../../../main/gui/animation/Animations"
+import type { TextFieldAttrs } from "../../../gui-base/TextField.js"
+import { Autocomplete, TextField } from "../../../gui-base/TextField.js"
 import { chooseAndAttachFile, cleanupInlineAttachments, createAttachmentBubbleAttrs, getConfidentialStateMessage } from "./MailEditorViewModel"
-import { ExpanderPanel } from "../../../common/gui/base/Expander"
-import { windowFacade } from "../../../common/misc/WindowFacade"
-import { UserError } from "../../../common/api/main/UserError"
-import { showProgressDialog } from "../../../common/gui/dialogs/ProgressDialog"
-import { getHtmlSanitizer, HtmlSanitizer } from "../../../common/misc/HtmlSanitizer"
-import { DropDownSelector } from "../../../common/gui/base/DropDownSelector.js"
+import { ExpanderPanel } from "../../../gui-base/Expander"
+import { windowFacade } from "../../../main/misc/WindowFacade"
+import { UserError } from "../../../main/UserError"
+import { showProgressDialog } from "../../../main/gui/dialogs/ProgressDialog"
+import { getHtmlSanitizer, HtmlSanitizer } from "../../../sanitizer/HtmlSanitizer"
+import { DropDownSelector } from "../../../gui-base/DropDownSelector.js"
 import { Attachment, createDataFile, DataFile, FileReference, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
-import { FileOpenError } from "../../../common/api/common/error/FileOpenError"
+import { FileOpenError } from "../../../common-min/FileOpenError"
 import { assertNotNull, cleanMatch, debounce, downcast, isNotNull, lazy, noOp, ofClass, throttle, typedValues } from "@tutao/utils"
 import {
 	createInlineImage,
@@ -63,34 +63,34 @@ import { registerTemplateShortcutListener } from "../../templates/view/TemplateS
 import { TemplatePopupModel } from "../../templates/model/TemplatePopupModel"
 import { createKnowledgeBaseDialogInjection } from "../../knowledgebase/view/KnowledgeBaseDialog"
 import { KnowledgeBaseModel } from "../../knowledgebase/model/KnowledgeBaseModel"
-import { styles } from "../../../common/gui/styles"
+import { styles } from "../../../main/gui/styles"
 import { showMinimizedMailEditor } from "../view/MinimizedMailEditorOverlay"
 import { MinimizedMailEditorViewModel, SaveErrorReason, SaveStatus, SaveStatusEnum } from "../model/MinimizedMailEditorViewModel"
-import { fileListToArray, isTutanotaFile } from "../../../common/api/common/utils/FileUtils"
-import { parseMailtoUrl } from "../../../common/misc/parsing/MailAddressParser"
+import { fileListToArray, isTutanotaFile } from "../../../common/utils/FileUtils"
+import { parseMailtoUrl } from "../../../main/misc/parsing/MailAddressParser"
 import { CancelledError } from "@tutao/app-env"
-import { Shortcut } from "../../../common/misc/KeyManager"
-import { Recipients, RecipientType } from "../../../common/api/common/recipients/Recipient"
-import { showUserError } from "../../../common/misc/ErrorHandlerImpl"
-import { MailRecipientsTextField } from "../../../common/gui/MailRecipientsTextField.js"
-import { getContactDisplayName } from "../../../common/contactsFunctionality/ContactUtils.js"
-import { ResolvableRecipient } from "../../../common/api/main/RecipientsModel"
+import { Shortcut } from "../../../main/misc/KeyManager"
+import { Recipients, RecipientType } from "../../../common/recipients/Recipient"
+import { showUserError } from "../../../main/misc/ErrorHandlerImpl"
+import { MailRecipientsTextField } from "../../../main/gui/MailRecipientsTextField.js"
+import { getContactDisplayName } from "../../../main/contactsFunctionality/ContactUtils.js"
+import { ResolvableRecipient } from "../../../main/RecipientsModel"
 
-import { animateToolbar, RichTextToolbar } from "../../../common/gui/base/RichTextToolbar.js"
-import { readLocalFiles } from "../../../common/file/FileController"
-import { IconButton, IconButtonAttrs } from "../../../common/gui/base/IconButton.js"
-import { ToggleButton, ToggleButtonAttrs } from "../../../common/gui/base/buttons/ToggleButton.js"
-import { ButtonSize } from "../../../common/gui/base/ButtonSize.js"
-import { DialogInjectionRightAttrs } from "../../../common/gui/base/DialogInjectionRight.js"
+import { animateToolbar, RichTextToolbar } from "../../../gui-base/RichTextToolbar.js"
+import { readLocalFiles } from "../../../main/file/FileController"
+import { IconButton, IconButtonAttrs } from "../../../gui-base/IconButton.js"
+import { ToggleButton, ToggleButtonAttrs } from "../../../gui-base/buttons/ToggleButton.js"
+import { ButtonSize } from "../../../gui-base/ButtonSize.js"
+import { DialogInjectionRightAttrs } from "../../../gui-base/DialogInjectionRight.js"
 import { KnowledgebaseDialogContentAttrs } from "../../knowledgebase/view/KnowledgeBaseDialogContent.js"
-import { RecipientsSearchModel } from "../../../common/misc/RecipientsSearchModel.js"
-import { AttachmentBubble } from "../../../common/gui/AttachmentBubble.js"
+import { RecipientsSearchModel } from "../../../main/misc/RecipientsSearchModel.js"
+import { AttachmentBubble } from "../../../main/gui/AttachmentBubble.js"
 import { ContentBlockingStatus } from "../view/MailViewerViewModel.js"
-import { canSeeTutaLinks } from "../../../common/gui/base/GuiUtils.js"
-import { BannerButtonAttrs, InfoBanner } from "../../../common/gui/base/InfoBanner.js"
-import { isCustomizationEnabledForCustomer } from "../../../common/api/common/utils/CustomerUtils.js"
-import { PasswordField } from "../../../common/misc/passwords/PasswordField.js"
-import { InlineImages } from "../../../common/mailFunctionality/inlineImagesUtils.js"
+import { canSeeTutaLinks } from "../../../gui-base/GuiUtils.js"
+import { BannerButtonAttrs, InfoBanner } from "../../../gui-base/InfoBanner.js"
+import { isCustomizationEnabledForCustomer } from "../../../common/utils/CustomerUtils.js"
+import { PasswordField } from "../../../main/misc/passwords/PasswordField.js"
+import { InlineImages } from "../../../main/mailFunctionality/inlineImagesUtils.js"
 import {
 	checkAttachmentSize,
 	createNewContact,
@@ -98,22 +98,22 @@ import {
 	getEnabledMailAddressesWithUser,
 	getMailAddressDisplayText,
 	RecipientField,
-} from "../../../common/mailFunctionality/SharedMailUtils.js"
+} from "../../../main/mailFunctionality/SharedMailUtils.js"
 import { mailLocator } from "../../mailLocator.js"
 
-import { isDarkTheme, theme } from "../../../common/gui/theme"
-import { px, size } from "../../../common/gui/size"
+import { isDarkTheme, theme } from "../../../main/gui/theme"
+import { px, size } from "../../../main/gui/size"
 
-import type { AutosaveFacade, LocalAutosavedDraftData } from "../../../common/api/worker/facades/lazy/AutosaveFacade"
+import type { AutosaveFacade, LocalAutosavedDraftData } from "../../../worker-lazy/AutosaveFacade"
 import { showOverwriteDraftDialog, showOverwriteRemoteDraftDialog } from "./OverwriteDraftDialogs"
 import { DatePicker } from "../../../calendar-app/calendar/gui/pickers/DatePicker"
 import { TimePicker, TimePickerAttrs } from "../../../calendar-app/calendar/gui/pickers/TimePicker"
-import { Time } from "../../../common/calendar/date/Time"
-import { getStartOfTheWeekOffsetForUser } from "../../../common/misc/weekOffset"
-import { getTimeFormatForUser } from "../../../common/api/common/utils/UserUtils"
-import { showNotAvailableForFreeDialog } from "../../../common/misc/SubscriptionDialogs"
-import { deviceConfig } from "../../../common/misc/DeviceConfig"
-import { showInfoSnackbar } from "../../../common/gui/base/SnackBar"
+import { Time } from "../../../date/Time"
+import { getStartOfTheWeekOffsetForUser } from "../../../main/misc/weekOffset"
+import { getTimeFormatForUser } from "../../../common/utils/UserUtils"
+import { showNotAvailableForFreeDialog } from "../../../main/misc/SubscriptionDialogs"
+import { deviceConfig } from "../../../main/misc/DeviceConfig"
+import { showInfoSnackbar } from "../../../gui-base/SnackBar"
 import { loadMailDetails } from "../view/MailViewerUtils"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 
@@ -557,7 +557,7 @@ export class MailEditor implements Component<MailEditorAttrs> {
 					{
 						label: "add_action",
 						click: () => {
-							import("../../../common/settings/EditNotificationEmailDialog.js").then(({ showAddOrEditNotificationEmailDialog }) =>
+							import("../../../settings/EditNotificationEmailDialog.js").then(({ showAddOrEditNotificationEmailDialog }) =>
 								showAddOrEditNotificationEmailDialog(locator.logins.getUserController()),
 							)
 						},
@@ -565,7 +565,7 @@ export class MailEditor implements Component<MailEditorAttrs> {
 					{
 						label: "edit_action",
 						click: () => {
-							import("../../../common/settings/EditNotificationEmailDialog.js").then(({ showAddOrEditNotificationEmailDialog }) =>
+							import("../../../settings/EditNotificationEmailDialog.js").then(({ showAddOrEditNotificationEmailDialog }) =>
 								showAddOrEditNotificationEmailDialog(locator.logins.getUserController(), model.getSelectedNotificationLanguageCode()),
 							)
 						},
@@ -1289,7 +1289,7 @@ async function createMailEditorDialog(model: SendMailModel, blockExternalContent
 					showInfoSnackbar("emailSent_msg")
 				}
 
-				const { handleRatingByEvent } = await import("../../../common/ratings/UserSatisfactionDialog.js")
+				const { handleRatingByEvent } = await import("../../../settings/ratings/UserSatisfactionDialog.js")
 				void handleRatingByEvent("Mail")
 			}
 		} catch (e) {

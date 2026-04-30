@@ -6,13 +6,13 @@ import {
 	selectableRowAnimParams,
 	SelectableRowContainer,
 	SelectableRowSelectedSetter,
-} from "../../../common/gui/SelectableRowContainer.js"
-import { getContactListName } from "../../../common/contactsFunctionality/ContactUtils.js"
+} from "../../../main/gui/SelectableRowContainer.js"
+import { getContactListName } from "../../../main/contactsFunctionality/ContactUtils.js"
 import { NBSP, noOp } from "@tutao/utils"
 import m, { Children } from "mithril"
-import { component_size, px, size } from "../../../common/gui/size.js"
-import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../../common/gui/base/ListUtils.js"
-import { splitTextForHighlighting, SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
+import { component_size, px, size } from "../../../main/gui/size.js"
+import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../../gui-base/ListUtils.js"
+import { splitTextForHighlighting, SearchToken } from "../../../common/utils/QueryTokenUtils"
 
 export const shiftByForCheckbox = px(component_size.checkbox_size + size.spacing_12)
 export const translateXShow = `translateX(${shiftByForCheckbox})`

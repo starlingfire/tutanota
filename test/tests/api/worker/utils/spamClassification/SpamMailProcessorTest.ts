@@ -4,13 +4,13 @@ import {
 	BYTES_FOR_SERVER_CLASSIFICATION_DATA,
 	SpamMailDatum,
 	SpamMailProcessor,
-} from "../../../../../../src/common/api/common/utils/spamClassificationUtils/SpamMailProcessor"
+} from "../../../../../../src/common/utils/spamClassificationUtils/SpamMailProcessor"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { createTestEntity } from "../../../../TestUtils"
-import { SparseVectorCompressor } from "../../../../../../src/common/api/common/utils/spamClassificationUtils/SparseVectorCompressor"
+import { SparseVectorCompressor } from "../../../../../../src/common/utils/spamClassificationUtils/SparseVectorCompressor"
 import { splitArrayAt, splitUint8Array } from "@tutao/utils"
 import { createRandomString } from "./SparseVectorCompressorTest"
-import { DEFAULT_VECTOR_MAX_LENGTH } from "../../../../../../src/app-env"
+import { DEFAULT_VECTOR_MAX_LENGTH } from "../../../../../../src/app-env/index"
 
 o.spec("SpamMailProcessor Tests", () => {
 	let spamMailProcessor: SpamMailProcessor

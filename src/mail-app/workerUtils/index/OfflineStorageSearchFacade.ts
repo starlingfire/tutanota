@@ -1,15 +1,15 @@
 import { SearchFacade } from "./SearchFacade"
-import { SearchRestriction, SearchResult } from "../../../common/api/worker/search/SearchTypes"
+import { SearchRestriction, SearchResult } from "../../../worker-search/SearchTypes"
 import { sql } from "../../../network/offline/Sql"
 import { untagSqlValue } from "@tutao/typerefs"
 import { SqlCipherFacade } from "@tutao/native-bridge/common"
 import { MailIndexer } from "./MailIndexer"
-import { getMailIndexTimestampForSearch } from "../../../common/api/common/utils/IndexUtils"
+import { getMailIndexTimestampForSearch } from "../../../common/utils/IndexUtils"
 import { assertNotNull, first, isEmpty, last, splitArrayAt } from "@tutao/utils"
 import { isSameId, isSameTypeRef, tutanotaTypeRefs } from "@tutao/typerefs"
 import { FULL_INDEXED_TIMESTAMP, NOTHING_INDEXED_TIMESTAMP, ProgrammingError } from "@tutao/app-env"
 import { ContactIndexer } from "./ContactIndexer"
-import { SearchToken, splitQuery } from "../../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken, splitQuery } from "../../../common/utils/QueryTokenUtils"
 
 /**
  * Handles preparing and running SQLite+FTS5 search queries

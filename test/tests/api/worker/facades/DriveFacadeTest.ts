@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { splitListElementsIntoChunksByList } from "../../../../../src/common/api/worker/facades/lazy/DriveFacade"
+import { splitListElementsIntoChunksByList } from "../../../../../src/worker-lazy/DriveFacade"
 import { listIdPart } from "@tutao/typerefs"
 
 function generateIdTuples(count: number, listId: string = "list id") {

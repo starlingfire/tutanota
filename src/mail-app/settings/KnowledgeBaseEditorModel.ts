@@ -3,7 +3,7 @@ import { deduplicate, LazyLoaded, localeCompare, noOp, ofClass } from "@tutao/ut
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import * as restError from "@tutao/rest-client/error"
-import { UserError } from "../../common/api/main/UserError"
+import { UserError } from "../../main/UserError"
 import { clone, tutanotaTypeRefs } from "@tutao/typerefs"
 
 export class KnowledgeBaseEditorModel {

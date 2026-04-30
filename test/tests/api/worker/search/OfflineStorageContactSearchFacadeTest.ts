@@ -3,7 +3,7 @@ import { OfflineStorageContactSearchFacade } from "../../../../../src/mail-app/w
 import { OfflineStorageSearchFacade } from "../../../../../src/mail-app/workerUtils/index/OfflineStorageSearchFacade"
 import { object, when } from "testdouble"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { SearchRestriction, SearchResult } from "../../../../../src/common/api/worker/search/SearchTypes"
+import { SearchRestriction, SearchResult } from "../../../../../src/worker-search/SearchTypes"
 
 o.spec("OfflineStorageContactSearchFacade", () => {
 	let facade: OfflineStorageContactSearchFacade

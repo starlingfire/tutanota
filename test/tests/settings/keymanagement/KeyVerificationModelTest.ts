@@ -1,10 +1,10 @@
 import o, { assertThrows } from "@tutao/otest"
-import { KeyVerificationModel } from "../../../../src/common/settings/keymanagement/KeyVerificationModel"
+import { KeyVerificationModel } from "../../../../src/settings/keymanagement/KeyVerificationModel"
 import { KeyVerificationFacade } from "../../../../src/network/crypto/facades/lazy/KeyVerificationFacade"
 import { MobileSystemFacade } from "@tutao/native-bridge"
-import { KeyVerificationUsageTestUtils } from "../../../../src/common/settings/keymanagement/KeyVerificationUsageTestUtils"
+import { KeyVerificationUsageTestUtils } from "../../../../src/settings/keymanagement/KeyVerificationUsageTestUtils"
 import { matchers, object, verify, when } from "testdouble"
-import { PublicKeyIdentifierType } from "../../../../src/app-env"
+import { PublicKeyIdentifierType } from "../../../../src/app-env/index"
 import { SigningPublicKey } from "../../../../src/network/crypto/facades/Ed25519Facade"
 import { Versioned } from "@tutao/utils"
 import { PermissionType } from "@tutao/native-bridge"
@@ -14,7 +14,7 @@ import { TrustDBEntry } from "../../../../src/network/offline/IdentityKeyTrustDa
 import { ProgrammingError } from "@tutao/app-env"
 import { DesktopSystemFacade } from "@tutao/native-bridge"
 import { withOverriddenEnv } from "../../TestUtils"
-import { IdentityKeyQrVerificationResult, IdentityKeyVerificationMethod, IdentityKeySourceOfTrust, Mode } from "../../../../src/app-env"
+import { IdentityKeyQrVerificationResult, IdentityKeyVerificationMethod, IdentityKeySourceOfTrust, Mode } from "../../../../src/app-env/index"
 o.spec("KeyVerificationModelTest", function () {
 	let keyVerificationModel: KeyVerificationModel
 	let keyVerificationFacade: KeyVerificationFacade

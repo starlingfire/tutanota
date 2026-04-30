@@ -1,10 +1,10 @@
 import m, { Component, Vnode } from "mithril"
-import { DropDownSelector, DropDownSelectorAttrs } from "../../common/gui/base/DropDownSelector.js"
-import { lang } from "../../common/misc/LanguageViewModel.js"
+import { DropDownSelector, DropDownSelectorAttrs } from "../../gui-base/DropDownSelector.js"
+import { lang } from "../../main/misc/LanguageViewModel.js"
 import { ExtendedNotificationMode } from "@tutao/native-bridge/common"
 import { PermissionType } from "@tutao/native-bridge/common"
-import { locator } from "../../common/api/main/CommonLocator.js"
-import { renderNotificationPermissionsDialog } from "../../common/settings/NotificationPermissionsDialog.js"
+import { locator } from "../../main/CommonLocator.js"
+import { renderNotificationPermissionsDialog } from "../../settings/NotificationPermissionsDialog.js"
 import { isApp, isDesktop } from "@tutao/app-env"
 
 export interface NotificationContentSelectorAttrs {

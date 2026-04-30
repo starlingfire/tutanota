@@ -1,13 +1,13 @@
 import o from "@tutao/otest"
 import { instance, matchers, verify, when } from "testdouble"
 import { CUSTOM_MAX_ID, CUSTOM_MIN_ID, LOAD_MULTIPLE_LIMIT, ServerModelParsedInstance, tutanotaTypeRefs } from "@tutao/typerefs"
-import { createEventElementId } from "../../../../src/common/api/common/utils/CommonCalendarUtils.js"
+import { createEventElementId } from "../../../../src/common/utils/CommonCalendarUtils.js"
 import { EntityRestClient } from "@tutao/network"
-import { LateInitializedCacheStorageImpl } from "../../../../src/common/api/worker/rest/CacheStorageProxy.js"
+import { LateInitializedCacheStorageImpl } from "../../../../src/worker/rest/CacheStorageProxy.js"
 import { numberRange, promiseMap } from "@tutao/utils"
 import { clientInitializedTypeModelResolver, createTestEntity, modelMapperFromTypeModelResolver } from "../../TestUtils.js"
 import { ModelMapper } from "@tutao/instance-pipeline"
-import { CustomCalendarEventCacheHandler } from "../../../../src/common/api/worker/rest/cacheHandler/CustomCalendarEventCacheHandler"
+import { CustomCalendarEventCacheHandler } from "../../../../src/worker/rest/cacheHandler/CustomCalendarEventCacheHandler"
 
 o.spec("Custom calendar events handler", function () {
 	const entityRestClientMock = instance(EntityRestClient)

@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { createTestEntity } from "../../TestUtils"
-import { CalendarAttendeeStatus } from "../../../../src/app-env"
-import { eventHasSameFields } from "../../../../src/common/calendar/gui/ImportExportUtils"
+import { CalendarAttendeeStatus } from "../../../../src/app-env/index"
+import { eventHasSameFields } from "../../../../src/date-gui/ImportExportUtils"
 import { clone, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 
 o.spec("ImportExportUtilsTest", function () {

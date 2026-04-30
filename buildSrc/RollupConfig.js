@@ -204,14 +204,13 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 
 	if (isIn("src/app-env/ClientDetector.ts")) {
 		return "boot"
-	} else if (code.includes("@bundleInto:common-min") || isIn("libs/stream") || isIn("src/app-env")) {
+	} else if (code.includes("@bundleInto:common-min") || isIn("libs/stream") || isIn("src/app-env") || isIn("src/common-min") || isIn("src/utils")) {
 		// if detecting this does not work even though the comment is there, add a blank line after the annotation.
+		// isIn("src/common-min") catches error files that lack the annotation; isIn("src/common-min") must come before isIn("src/common") below.
 		return "common-min"
 	} else if (code.includes("@bundleInto:common")) {
 		// if detecting this does not work even though the comment is there, add a blank line after the annotation.
 		return "common"
-	} else if (isIn("src/common/contactsFunctionality") || isIn("src/common/mailFunctionality")) {
-		return "main"
 	} else if (
 		code.includes("assertMainOrNodeBoot") ||
 		isIn("libs/mithril") ||
@@ -226,34 +225,33 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 		return "boot"
 	} else if (
 		isIn("src/calendar-app/calendar/export") ||
-		isIn("src/common/misc/DateParser") ||
-		isIn("src/common/misc/ElevenYearsTutaUtils") ||
+		isIn("src/date-gui") ||
 		isIn("src/calendar-app/calendar/model") ||
 		isIn("src/calendar-app/calendar/gui") ||
-		isIn("src/common/calendar/gui") ||
 		isIn("src/mail-app/gui/date")
 	) {
 		// this contains code that is important to the calendar view but might be used by other parts of the app on the main thread
 		// like time-based input components and formatting code.
 		return "date-gui"
-	} else if (moduleId.includes("luxon") || isIn("src/common/calendar/date")) {
+	} else if (moduleId.includes("luxon") || isIn("src/date")) {
 		// common calendar/time code that might be used in main or worker threads
 		// primarily luxon and utility functions based on it, but no display code
 		// (formatting, UI components)
+		// isIn("src/date") must come after isIn("src/date-gui") above since "src/date" is a substring of "src/date-gui"
 		return "date"
-	} else if (isIn("src/common/misc/HtmlSanitizer") || isIn("libs/purify")) {
+	} else if (isIn("src/sanitizer") || isIn("libs/purify")) {
 		return "sanitizer"
-	} else if (isIn("src/common/gui/base")) {
+	} else if (isIn("src/gui-base")) {
 		// these gui elements are used from everywhere
 		return "gui-base"
-	} else if (isIn("src/common/native/wizard")) {
+	} else if (isIn("src/setup-wizard")) {
 		return "setup-wizard"
-	} else if (isIn("src/common/native") || isIn("src/mail-app/native/main") || moduleId.includes("SearchInPageOverlay")) {
+	} else if (isIn("src/native-main") || isIn("src/mail-app/native/main") || moduleId.includes("SearchInPageOverlay")) {
 		return "native-main"
 	} else if (
 		isIn("src/mail-app/mail/editor") ||
 		moduleId.includes("squire") ||
-		isIn("src/common/gui/editor") ||
+		isIn("src/mail-editor/editor") ||
 		isIn("src/mail-app/mail/signature") ||
 		isIn("src/mail-app/templates") ||
 		isIn("src/mail-app/knowledgebase") ||
@@ -262,16 +260,11 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 		// squire is most often used with mail editor, and they are both not too big so we merge them
 		return "mail-editor"
 	} else if (
-		isIn("src/common/api/main") ||
+		isIn("src/main") ||
 		isIn("src/mail-app/mail/model") ||
 		isIn("src/mail-app/contacts/model") ||
 		isIn("src/mail-app/search/model") ||
 		isIn("src/calendar-app/calendar/search/model") ||
-		isIn("src/common/misc") ||
-		isIn("src/common/file") ||
-		isIn("src/common/gui") ||
-		isIn("src/common/offline") ||
-		isIn("src/common/serviceworker") ||
 		moduleId.includes(path.normalize("src/usagetests")) ||
 		moduleId.includes("NotificationContentSelector") ||
 		moduleId.includes("NotificationPermissionsDialog") ||
@@ -291,23 +284,22 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 		return "worker"
 	} else if (moduleId.includes("pow-worker") || moduleId.includes("ProofOfWorkCaptchaUtils")) {
 		return "pow-worker"
-	} else if (isIn(`src/mail-app/search`) || isIn(`src/calendar-app/calendar/search`) || isIn("src/common/search")) {
+	} else if (isIn(`src/mail-app/search`) || isIn(`src/calendar-app/calendar/search`) || isIn("src/search")) {
 		return "search"
 	} else if (isIn("src/calendar-app/calendar/view")) {
 		return "calendar-view"
 	} else if (isIn("src/mail-app/contacts")) {
 		return "contacts"
-	} else if (isIn("src/common/login/recover") || isIn("src/common/support") || isIn("src/common/login/contactform")) {
+	} else if (isIn("src/ui-extra")) {
 		// Collection of small UI components which are used not too often
-		// Perhaps contact form should be separate
 		// Recover things depends on HtmlEditor which we don't want to load on each login
 		return "ui-extra"
-	} else if (isIn("src/common/signup")) {
+	} else if (isIn("src/signup")) {
 		return "signup"
-	} else if (isIn("src/common/login")) {
+	} else if (isIn("src/login")) {
 		return "login"
 	} else if (
-		isIn("src/common/api/common") ||
+		isIn("src/common") ||
 		isIn("src/desktop/config/ConfigKeys") ||
 		moduleId.includes("cborg") ||
 		// CryptoError is needed on the main thread in order to check errors
@@ -317,6 +309,7 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 	) {
 		// things that are used in both worker and client
 		// entities could be separate in theory but in practice they are anyway
+		// isIn("src/common") must come after isIn("src/common-min") above (handled in the annotation clause) since "src/common" is a substring of "src/common-min"
 		return "common"
 	} else if (
 		moduleId.includes("rollupPluginBabelHelpers") ||
@@ -325,13 +318,7 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 		moduleId.includes("commonjs-dynamic-modules")
 	) {
 		return "polyfill-helpers"
-	} else if (
-		isIn("src/common/settings") ||
-		isIn("src/common/subscription") ||
-		isIn("src/common/ratings") ||
-		isIn("src/common/termination") ||
-		isIn("src/common/partner")
-	) {
+	} else if (isIn("src/settings")) {
 		// subscription and settings depend on each other right now.
 		// subscription is also a kitchen sink with signup, utils and views, we should break it up
 		return "settings"
@@ -339,19 +326,21 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 		return "mail-settings"
 	} else if (isIn("src/calendar-app/calendar/settings")) {
 		return "calendar-settings"
-	} else if (isIn("src/common/sharing")) {
+	} else if (isIn("src/sharing")) {
 		return "sharing"
-	} else if (isIn("src/common/api/worker/facades/lazy")) {
+	} else if (isIn("src/worker-lazy")) {
 		// things that are not used for login and are generally accessed occasionally
+		// isIn("src/worker-lazy") must come before isIn("src/worker") below since "src/worker" is a substring of "src/worker-lazy"
 		return "worker-lazy"
-	} else if (isIn("src/common/api/worker/search") || isIn("src/mail-app/workerUtils/index")) {
+	} else if (isIn("src/worker-search") || isIn("src/mail-app/workerUtils/index")) {
 		// things related to indexer or search
+		// isIn("src/worker-search") must come before isIn("src/worker") below since "src/worker" is a substring of "src/worker-search"
 		return "worker-search"
-	} else if (isIn("src/common/api/worker/Urlifier") || isIn("libs/linkify") || isIn("libs/linkify-html")) {
+	} else if (isIn("src/linkify") || isIn("libs/linkify") || isIn("libs/linkify-html")) {
 		return "linkify"
-	} else if (isIn("src/common/api/worker/pdf") || isIn("src/common/api/worker/invoicegen") || isIn("src/common/api/worker/recoveryDocumentGenerator")) {
+	} else if (isIn("src/pdf")) {
 		return "pdf"
-	} else if (isIn("src/common/api/worker") || moduleId.includes("argon2")) {
+	} else if (isIn("src/worker") || moduleId.includes("argon2")) {
 		return "worker" // avoid that crypto stuff is only put into native
 	} else if (isIn("libs/jszip")) {
 		return "jszip"
@@ -361,8 +350,6 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 		return "qr"
 	} else if (isIn("src/drive-app")) {
 		return "drive"
-	} else if (isIn("src/utils")) {
-		return "common-min"
 	} else if (isIn("src/typerefs") || isIn("src/rest-client/error.ts")) {
 		return "common"
 	} else if (isIn("src/rest-client") || isIn("src/crypto") || isIn("src/instance-pipeline")) {

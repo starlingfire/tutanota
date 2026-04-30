@@ -6,7 +6,7 @@ import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { constructMailSetEntryId, GENERATED_MAX_ID, getElementId } from "@tutao/typerefs"
 import { createTestEntity, equalToArray } from "../../../TestUtils"
 import { lastThrow } from "@tutao/utils"
-import { MailFacade } from "../../../../../src/common/api/worker/facades/lazy/MailFacade"
+import { MailFacade } from "../../../../../src/worker-lazy/MailFacade"
 
 o.spec("BulkMailLoader", () => {
 	let mailEntityClient: EntityClient

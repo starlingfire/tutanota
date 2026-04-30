@@ -28,31 +28,26 @@ import {
 	isEventBetweenDays,
 	parseAlarmInterval,
 	StandardAlarmInterval,
-} from "../../../src/common/calendar/date/CalendarUtils.js"
-import { lang } from "../../../src/common/misc/LanguageViewModel.js"
+} from "../../../src/date/CalendarUtils.js"
+import { lang } from "../../../src/main/misc/LanguageViewModel.js"
 import { clone, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import { AccountType, EndType, GroupType, RepeatPeriod, ShareCapability } from "../../../src/app-env"
-import { timeStringFromParts } from "../../../src/common/misc/Formatter.js"
+import { AccountType, EndType, GroupType, RepeatPeriod, ShareCapability } from "../../../src/app-env/index"
+import { timeStringFromParts } from "../../../src/main/misc/Formatter.js"
 import { DateTime } from "luxon"
-import {
-	generateEventElementId,
-	getAllDayDateUTC,
-	prepareCalendarDescription,
-	serializeAlarmInterval,
-} from "../../../src/common/api/common/utils/CommonCalendarUtils.js"
-import { hasCapabilityOnGroup } from "../../../src/common/sharing/GroupUtils.js"
+import { generateEventElementId, getAllDayDateUTC, prepareCalendarDescription, serializeAlarmInterval } from "../../../src/common/utils/CommonCalendarUtils.js"
+import { hasCapabilityOnGroup } from "../../../src/sharing/GroupUtils.js"
 import { getStartOfDay, identity, lastThrow, neverNull } from "@tutao/utils"
 import { replace } from "testdouble"
-import { CalendarEventAlteredInstance, CalendarEventProgenitor } from "../../../src/common/api/worker/facades/lazy/CalendarFacade.js"
+import { CalendarEventAlteredInstance, CalendarEventProgenitor } from "../../../src/worker-lazy/CalendarFacade.js"
 import { getDateInUTC, getDateInZone, makeEventWrapper, makeUserController } from "./CalendarTestUtils.js"
-import { ParserError } from "../../../src/common/misc/parsing/ParserCombinator.js"
+import { ParserError } from "../../../src/common-min/ParserCombinator.js"
 import { createTestEntity } from "../TestUtils.js"
 
 import { getCalendarMonth, getEventType } from "../../../src/calendar-app/calendar/gui/CalendarGuiUtils.js"
 import { EventType } from "../../../src/calendar-app/calendar/gui/eventeditor-model/CalendarEventModel.js"
 import { CalendarInfo } from "../../../src/calendar-app/calendar/model/CalendarModel.js"
-import { Time } from "../../../src/common/calendar/date/Time.js"
-import type { UserController } from "../../../src/common/api/main/UserController.js"
+import { Time } from "../../../src/date/Time.js"
+import type { UserController } from "../../../src/main/UserController.js"
 import { EventWrapper } from "../../../src/calendar-app/calendar/view/CalendarViewModel"
 
 const zone = "Europe/Berlin"

@@ -1,13 +1,13 @@
-import { DropdownButtonAttrs, DropdownChildAttrs } from "../../../common/gui/base/Dropdown"
-import { lang, Translation } from "../../../common/misc/LanguageViewModel"
-import { Dialog } from "../../../common/gui/base/Dialog"
-import { showStandardsFileChooser } from "../../../common/file/FileController"
+import { DropdownButtonAttrs, DropdownChildAttrs } from "../../../gui-base/Dropdown"
+import { lang, Translation } from "../../../main/misc/LanguageViewModel"
+import { Dialog } from "../../../gui-base/Dialog"
+import { showStandardsFileChooser } from "../../../main/file/FileController"
 import { driveTypeRefs } from "@tutao/typerefs"
-import { DriveFolderType } from "../../../common/api/worker/facades/lazy/DriveFacade"
+import { DriveFolderType } from "../../../worker-lazy/DriveFacade"
 import { FileFolderItem, FolderFolderItem, FolderItem, FolderItemId } from "./DriveUtils"
-import { DropType } from "../../../common/gui/base/GuiUtils"
-import { Icons } from "../../../common/gui/base/icons/Icons"
-import { styles } from "../../../common/gui/styles"
+import { DropType } from "../../../gui-base/GuiUtils"
+import { Icons } from "../../../gui-base/icons/Icons"
+import { styles } from "../../../main/gui/styles"
 
 export function newItemActions({ onNewFile, onNewFolder }: { onNewFile: () => unknown; onNewFolder: () => unknown }): DropdownButtonAttrs[] {
 	return [

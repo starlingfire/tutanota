@@ -1,10 +1,10 @@
 import o from "@tutao/otest"
 import { noOp } from "@tutao/utils"
-import { isAllDayEvent } from "../../../../src/common/api/common/utils/CommonCalendarUtils.js"
-import { EndType, RepeatPeriod } from "../../../../src/app-env"
+import { isAllDayEvent } from "../../../../src/common/utils/CommonCalendarUtils.js"
+import { EndType, RepeatPeriod } from "../../../../src/app-env/index"
 import { createTestEntity } from "../../TestUtils.js"
 import { CalendarEventWhenModel, getDefaultEndCountValue } from "../../../../src/calendar-app/calendar/gui/eventeditor-model/CalendarEventWhenModel.js"
-import { Time } from "../../../../src/common/calendar/date/Time.js"
+import { Time } from "../../../../src/date/Time.js"
 import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 
 o.spec("CalendarEventWhenModel", function () {

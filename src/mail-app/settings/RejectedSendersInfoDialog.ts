@@ -1,6 +1,6 @@
 import m from "mithril"
-import { TextField } from "../../common/gui/base/TextField.js"
-import { Dialog } from "../../common/gui/base/Dialog"
+import { TextField } from "../../gui-base/TextField.js"
+import { Dialog } from "../../gui-base/Dialog"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 /*

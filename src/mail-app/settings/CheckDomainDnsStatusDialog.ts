@@ -1,8 +1,8 @@
-import { Dialog, DialogType } from "../../common/gui/base/Dialog"
+import { Dialog, DialogType } from "../../gui-base/Dialog"
 import { DomainDnsStatus } from "./DomainDnsStatus"
 import { renderCheckResult } from "./emaildomain/VerifyDnsRecordsPage"
 import { assertMainOrNode } from "@tutao/app-env"
-import { showProgressDialog } from "../../common/gui/dialogs/ProgressDialog"
+import { showProgressDialog } from "../../main/gui/dialogs/ProgressDialog"
 
 assertMainOrNode()
 

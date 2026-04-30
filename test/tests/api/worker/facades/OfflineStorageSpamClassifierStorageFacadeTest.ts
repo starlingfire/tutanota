@@ -1,10 +1,10 @@
 import o from "@tutao/otest"
 import { SqlCipherFacade } from "@tutao/native-bridge"
-import { DesktopSqlCipher } from "../../../../../src/common/desktop/db/DesktopSqlCipher"
+import { DesktopSqlCipher } from "../../../../../src/desktop/db/DesktopSqlCipher"
 import {
 	OfflineStorageSpamClassifierStorageFacade,
 	SpamClassificationTableDefinitions,
-} from "../../../../../src/common/api/worker/facades/lazy/OfflineStorageSpamClassifierStorageFacade"
+} from "../../../../../src/worker-lazy/OfflineStorageSpamClassifierStorageFacade"
 import { SpamClassificationModel } from "../../../../../src/mail-app/workerUtils/spamClassification/SpamClassifier"
 
 const offlineDatabaseTestKey = new Uint8Array([3957386659, 354339016, 3786337319, 3366334248])

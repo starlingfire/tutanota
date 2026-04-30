@@ -2,9 +2,9 @@ import o from "@tutao/otest"
 import { createTestEntity } from "../../TestUtils"
 import { ConversationPrefProvider } from "../../../../src/mail-app/mail/view/ConversationViewModel"
 import { object, when } from "testdouble"
-import { MailListDisplayMode } from "../../../../src/common/misc/DeviceConfig"
+import { MailListDisplayMode } from "../../../../src/main/misc/DeviceConfig"
 import { listByConversationInFolder } from "../../../../src/mail-app/mail/view/MailViewModel"
-import { MailSetKind } from "../../../../src/app-env"
+import { MailSetKind } from "../../../../src/app-env/index"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 
 o.spec("MailViewModelTest", () => {

@@ -1,36 +1,36 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { lang } from "../../../common/misc/LanguageViewModel"
+import { lang } from "../../../main/misc/LanguageViewModel"
 
 import { Keys } from "@tutao/app-env"
 import { getElementId, getLetId, haveSameId, tutanotaTypeRefs } from "@tutao/typerefs"
-import { component_size } from "../../../common/gui/size"
-import { styles } from "../../../common/gui/styles"
-import { Icon } from "../../../common/gui/base/Icon"
-import { Icons } from "../../../common/gui/base/icons/Icons"
-import type { ButtonAttrs } from "../../../common/gui/base/Button.js"
-import { Button, ButtonColor, ButtonType } from "../../../common/gui/base/Button.js"
-import { Dialog } from "../../../common/gui/base/Dialog"
+import { component_size } from "../../../main/gui/size"
+import { styles } from "../../../main/gui/styles"
+import { Icon } from "../../../gui-base/Icon"
+import { Icons } from "../../../gui-base/icons/Icons"
+import type { ButtonAttrs } from "../../../gui-base/Button.js"
+import { Button, ButtonColor, ButtonType } from "../../../gui-base/Button.js"
+import { Dialog } from "../../../gui-base/Dialog"
 import { assertNotNull, AsyncResult, downcast, neverNull, newPromise, promiseMap } from "@tutao/utils"
-import { locator } from "../../../common/api/main/CommonLocator"
+import { locator } from "../../../main/CommonLocator"
 import { promptAndDeleteMails } from "./MailGuiUtils"
 import { MailRow } from "./MailRow"
-import { makeTrackedProgressMonitor } from "../../../common/api/common/utils/ProgressMonitor"
+import { makeTrackedProgressMonitor } from "../../../common/utils/ProgressMonitor"
 import { generateMailFile, getMailExportMode } from "../export/Exporter"
-import { deduplicateFilenames } from "../../../common/api/common/utils/FileUtils"
+import { deduplicateFilenames } from "../../../common/utils/FileUtils"
 import { downloadMailBundle } from "../export/Bundler"
-import { ListColumnWrapper } from "../../../common/gui/ListColumnWrapper"
+import { ListColumnWrapper } from "../../../main/gui/ListColumnWrapper"
 import { assertMainOrNode, MailSetKind, SystemFolderType } from "@tutao/app-env"
 import { MailViewModel } from "./MailViewModel.js"
-import { List, ListAttrs, ListSwipeDecision, MultiselectMode, RenderConfig, SwipeConfiguration } from "../../../common/gui/base/List.js"
-import ColumnEmptyMessageBox from "../../../common/gui/base/ColumnEmptyMessageBox.js"
-import { theme } from "../../../common/gui/theme.js"
-import { VirtualRow } from "../../../common/gui/base/ListUtils.js"
-import { isKeyPressed } from "../../../common/misc/KeyManager.js"
+import { List, ListAttrs, ListSwipeDecision, MultiselectMode, RenderConfig, SwipeConfiguration } from "../../../gui-base/List.js"
+import ColumnEmptyMessageBox from "../../../gui-base/ColumnEmptyMessageBox.js"
+import { theme } from "../../../main/gui/theme.js"
+import { VirtualRow } from "../../../gui-base/ListUtils.js"
+import { isKeyPressed } from "../../../main/misc/KeyManager.js"
 import { mailLocator } from "../../mailLocator.js"
 import { canDoDragAndDropExport } from "./MailViewerUtils.js"
 import { isDraft, isMailMovable, isOfTypeOrSubfolderOf } from "../model/MailChecks.js"
-import { DropType } from "../../../common/gui/base/GuiUtils"
-import { ListElementListModel } from "../../../common/misc/ListElementListModel"
+import { DropType } from "../../../gui-base/GuiUtils"
+import { ListElementListModel } from "../../../main/misc/ListElementListModel"
 import { generateExportFileName } from "../export/emlUtils.js"
 
 assertMainOrNode()
@@ -269,7 +269,7 @@ export class MailListView implements Component<MailListViewAttrs> {
 			new Set(downloaded.map((f) => f.fileName)),
 		)
 
-		const { getHtmlSanitizer } = await import("../../../common/misc/HtmlSanitizer")
+		const { getHtmlSanitizer } = await import("../../../sanitizer/HtmlSanitizer")
 		const htmlSanitizer = getHtmlSanitizer()
 		const [newFiles, existingFiles] = await Promise.all([
 			// Download all the files that need downloading, wait for them, and then return the filename

@@ -3,7 +3,7 @@ import { IndexedDbSearchFacade } from "./IndexedDbSearchFacade"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { ClientTypeModelResolver } from "@tutao/typerefs"
 import { lazy, lazyMemoized, typedValues } from "@tutao/utils"
-import type { SearchRestriction } from "../../../common/api/worker/search/SearchTypes"
+import type { SearchRestriction } from "../../../worker-search/SearchTypes"
 import { ProgrammingError } from "@tutao/app-env"
 
 /**

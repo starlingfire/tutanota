@@ -6,15 +6,15 @@ import {
 	StorageBehavior,
 	UsageTestModel,
 	UsageTestStorage,
-} from "../../../src/common/misc/UsageTestModel.js"
+} from "../../../src/main/misc/UsageTestModel.js"
 import { ClientModelInfo, clone, sysTypeRefs, tutanotaTypeRefs, usageModelInfo, usageServices, usageTypeRefs } from "@tutao/typerefs"
 import { matchers, object, replace, verify, when } from "testdouble"
 import { Stage, UsageTest, UsageTestController } from "@tutao/usagetests"
 import { IServiceExecutor } from "../../../src/network/ServiceRequest.js"
 import { EntityClient } from "../../../src/network/EntityClient.js"
-import { LoginController } from "../../../src/common/api/main/LoginController.js"
-import { UserController } from "../../../src/common/api/main/UserController.js"
-import { EventController } from "../../../src/common/api/main/EventController.js"
+import { LoginController } from "../../../src/main/LoginController.js"
+import { UserController } from "../../../src/main/UserController.js"
+import { EventController } from "../../../src/main/EventController.js"
 import { createTestEntity } from "../TestUtils.js"
 import { SuspensionBehavior } from "@tutao/rest-client/types"
 

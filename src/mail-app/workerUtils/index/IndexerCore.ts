@@ -32,7 +32,7 @@
 
 */
 
-import { DbTransaction } from "../../../common/api/worker/search/DbFacade.js"
+import { DbTransaction } from "../../../worker-search/DbFacade.js"
 import {
 	$Promisable,
 	arrayHashSigned,
@@ -54,7 +54,7 @@ import {
 	uint8ArrayToBase64,
 } from "@tutao/utils"
 import { elementIdPart, generatedIdToTimestamp, listIdPart, tutanotaTypeRefs, TypeRef } from "@tutao/typerefs"
-import { compareMetaEntriesOldest, getIdFromEncSearchIndexEntry, typeRefToTypeInfo } from "../../../common/api/common/utils/IndexUtils.js"
+import { compareMetaEntriesOldest, getIdFromEncSearchIndexEntry, typeRefToTypeInfo } from "../../../common/utils/IndexUtils.js"
 import type {
 	AttributeHandler,
 	B64EncIndexKey,
@@ -70,11 +70,11 @@ import type {
 	SearchIndexMetaDataDbRow,
 	SearchIndexMetadataEntry,
 	SearchIndexMetaDataRow,
-} from "../../../common/api/worker/search/SearchTypes.js"
+} from "../../../worker-search/SearchTypes.js"
 import { CancelledError } from "@tutao/app-env"
 import { FULL_INDEXED_TIMESTAMP, NOTHING_INDEXED_TIMESTAMP, ProgrammingError } from "@tutao/app-env"
 import type { BrowserData } from "../../../app-env/ClientConstants.js"
-import { InvalidDatabaseStateError } from "../../../common/api/common/error/InvalidDatabaseStateError.js"
+import { InvalidDatabaseStateError } from "../../../common-min/InvalidDatabaseStateError.js"
 import {
 	appendBinaryBlocks,
 	calculateNeededSpaceForNumbers,
@@ -82,7 +82,7 @@ import {
 	encodeNumbers,
 	iterateBinaryBlocks,
 	removeBinaryBlockRanges,
-} from "../../../common/api/worker/search/SearchIndexEncoding.js"
+} from "../../../worker-search/SearchIndexEncoding.js"
 import { aes256EncryptSearchIndexEntry, aesDecryptUnauthenticated } from "@tutao/crypto"
 import {
 	ElementDataOS,
@@ -92,8 +92,8 @@ import {
 	SearchIndexMetaDataOS,
 	SearchIndexOS,
 	SearchIndexWordsIndex,
-} from "../../../common/api/worker/search/IndexTables.js"
-import { EncryptedDbWrapper } from "../../../common/api/worker/search/EncryptedDbWrapper"
+} from "../../../worker-search/IndexTables.js"
+import { EncryptedDbWrapper } from "../../../worker-search/EncryptedDbWrapper"
 import {
 	decryptIndexKey,
 	decryptMetaData,
@@ -101,7 +101,7 @@ import {
 	encryptIndexKeyUint8Array,
 	encryptMetaData,
 	encryptSearchIndexEntry,
-} from "../../../common/api/worker/search/IndexEncryptionUtils"
+} from "../../../worker-search/IndexEncryptionUtils"
 
 const SEARCH_INDEX_ROW_LENGTH = 1000
 

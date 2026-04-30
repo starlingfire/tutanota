@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Icons } from "../../../common/gui/base/icons/Icons"
-import { Icon } from "../../../common/gui/base/Icon"
-import { theme } from "../../../common/gui/theme"
-import { lang, Translation } from "../../../common/misc/LanguageViewModel"
+import { Icons } from "../../../gui-base/icons/Icons"
+import { Icon } from "../../../gui-base/Icon"
+import { theme } from "../../../main/gui/theme"
+import { lang, Translation } from "../../../main/misc/LanguageViewModel"
 
 export interface DriveSortArrowAttrs {
 	sortOrder: "asc" | "desc" | null

@@ -1,21 +1,13 @@
 import o from "@tutao/otest"
-import {
-	CalendarTimeGrid,
-	ColumnLayoutData,
-	EventGridData,
-	getSubRowAsMinutes,
-	RowBounds,
-	TimeRange,
-	TimeScale,
-} from "../../../src/common/calendar/gui/CalendarTimeGrid"
-import { Time } from "../../../src/common/calendar/date/Time"
+import { CalendarTimeGrid, ColumnLayoutData, EventGridData, getSubRowAsMinutes, RowBounds, TimeRange, TimeScale } from "../../../src/date-gui/CalendarTimeGrid"
+import { Time } from "../../../src/date/Time"
 import { EventWrapper } from "../../../src/calendar-app/calendar/view/CalendarViewModel"
-import { MIN_ROW_SPAN } from "../../../src/common/calendar/gui/CalendarEventBubble"
+import { MIN_ROW_SPAN } from "../../../src/date-gui/CalendarEventBubble"
 import { incrementDate } from "@tutao/utils"
 import { makeEvent } from "./CalendarTestUtils"
 import { createTestEntity } from "../TestUtils"
 import { clone, tutanotaTypeRefs } from "@tutao/typerefs"
-import { RepeatPeriod } from "../../../src/app-env"
+import { RepeatPeriod } from "../../../src/app-env/index"
 
 o.spec("CalendarTimeGrid", function () {
 	const TIME_RANGE_24_HRS: TimeRange = {

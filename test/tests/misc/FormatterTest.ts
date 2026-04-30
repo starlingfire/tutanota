@@ -1,8 +1,8 @@
 import o from "@tutao/otest"
-import { lang, languageCodeToTag, languages } from "../../../src/common/misc/LanguageViewModel.js"
-import { formatDate, urlEncodeHtmlTags } from "../../../src/common/misc/Formatter.js"
+import { lang, languageCodeToTag, languages } from "../../../src/main/misc/LanguageViewModel.js"
+import { formatDate, urlEncodeHtmlTags } from "../../../src/main/misc/Formatter.js"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { _getNumDaysInMonth, parseBirthday, parseDate } from "../../../src/common/misc/DateParser.js"
+import { _getNumDaysInMonth, parseBirthday, parseDate } from "../../../src/date-gui/DateParser.js"
 import { createTestEntity } from "../TestUtils.js"
 
 const parseDateWithFormatter = (text: string) => parseDate(text, (refdate) => formatDate(refdate))

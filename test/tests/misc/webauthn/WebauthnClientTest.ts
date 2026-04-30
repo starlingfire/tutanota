@@ -1,10 +1,10 @@
 import o from "@tutao/otest"
 import { matchers, object, when } from "testdouble"
 import { stringToUtf8Uint8Array } from "@tutao/utils"
-import { WebauthnClient } from "../../../../src/common/misc/2fa/webauthn/WebauthnClient.js"
+import { WebauthnClient } from "../../../../src/main/misc/2fa/webauthn/WebauthnClient.js"
 import { WebAuthnFacade } from "@tutao/native-bridge"
 import { createTestEntity, domainConfigStub } from "../../TestUtils.js"
-import { DomainConfigProvider } from "../../../../src/common/api/common/DomainConfigProvider.js"
+import { DomainConfigProvider } from "../../../../src/common/DomainConfigProvider.js"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 o.spec("WebauthnClient", function () {

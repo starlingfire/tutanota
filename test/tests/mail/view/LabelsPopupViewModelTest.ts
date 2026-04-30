@@ -2,7 +2,7 @@ import o from "@tutao/otest"
 import { createTestEntity } from "../../TestUtils"
 import { LabelsPopupViewModel } from "../../../../src/mail-app/mail/view/LabelsPopupViewModel"
 import { LabelState } from "../../../../src/mail-app/mail/model/MailModel"
-import { MailSetKind } from "../../../../src/app-env"
+import { MailSetKind } from "../../../../src/app-env/index"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 
 o.spec("LabelsPopupViewModelTest", () => {

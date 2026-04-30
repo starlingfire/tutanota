@@ -1,9 +1,9 @@
 import o from "@tutao/otest"
 import { object, verify, when } from "testdouble"
 import { IndexerCore } from "../../../../src/mail-app/workerUtils/index/IndexerCore"
-import { EphemeralCacheStorage } from "../../../../src/common/api/worker/rest/EphemeralCacheStorage"
-import { IndexedDbLastProcessedEventBatchStorageFacade } from "../../../../src/common/api/worker/LastProcessedEventBatchStorageFacade"
-import { IndexingNotSupportedError } from "../../../../src/common/api/common/error/IndexingNotSupportedError"
+import { EphemeralCacheStorage } from "../../../../src/worker/rest/EphemeralCacheStorage"
+import { IndexedDbLastProcessedEventBatchStorageFacade } from "../../../../src/worker/LastProcessedEventBatchStorageFacade"
+import { IndexingNotSupportedError } from "../../../../src/common-min/IndexingNotSupportedError"
 import { MailIndexer } from "../../../../src/mail-app/workerUtils/index/MailIndexer"
 
 o.spec("LastProcessedEventBatchStorageFacadeTest", () => {

@@ -1,69 +1,69 @@
 import m, { Children, Vnode } from "mithril"
-import { ViewSlider } from "../../../common/gui/nav/ViewSlider.js"
-import { ColumnType, ViewColumn } from "../../../common/gui/base/ViewColumn"
-import { AppHeaderAttrs, Header } from "../../../common/gui/Header.js"
-import { Button, ButtonColor, ButtonType } from "../../../common/gui/base/Button.js"
+import { ViewSlider } from "../../../main/gui/nav/ViewSlider.js"
+import { ColumnType, ViewColumn } from "../../../gui-base/ViewColumn"
+import { AppHeaderAttrs, Header } from "../../../main/gui/Header.js"
+import { Button, ButtonColor, ButtonType } from "../../../gui-base/Button.js"
 import { ContactEditor } from "../ContactEditor"
 import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { ContactListView } from "./ContactListView"
-import { lang, Translation, TranslationKey } from "../../../common/misc/LanguageViewModel"
+import { lang, Translation, TranslationKey } from "../../../main/misc/LanguageViewModel"
 import { assertNotNull, clear, getFirstOrThrow, isEmpty, isNotEmpty, noOp, ofClass } from "@tutao/utils"
 import { assertMainOrNode, ContactMergeAction, isApp, Keys, UpgradePromptType } from "@tutao/app-env"
-import type { Shortcut } from "../../../common/misc/KeyManager"
-import { keyManager } from "../../../common/misc/KeyManager"
-import { Icons } from "../../../common/gui/base/icons/Icons"
-import { Dialog } from "../../../common/gui/base/Dialog"
+import type { Shortcut } from "../../../main/misc/KeyManager"
+import { keyManager } from "../../../main/misc/KeyManager"
+import { Icons } from "../../../gui-base/icons/Icons"
+import { Dialog } from "../../../gui-base/Dialog"
 import * as restError from "@tutao/rest-client/error"
 import { getContactSelectionMessage, MultiContactViewer } from "./MultiContactViewer"
-import { showProgressDialog } from "../../../common/gui/dialogs/ProgressDialog"
-import { locator } from "../../../common/api/main/CommonLocator"
+import { showProgressDialog } from "../../../main/gui/dialogs/ProgressDialog"
+import { locator } from "../../../main/CommonLocator"
 import { ContactMergeView } from "./ContactMergeView"
 import { getMergeableContacts, mergeContacts } from "../ContactMergeUtils"
 import { exportContacts } from "../VCardExporter"
-import { styles } from "../../../common/gui/styles"
-import { layout_size } from "../../../common/gui/size"
-import { FolderColumnView } from "../../../common/gui/FolderColumnView.js"
+import { styles } from "../../../main/gui/styles"
+import { layout_size } from "../../../main/gui/size"
+import { FolderColumnView } from "../../../main/gui/FolderColumnView.js"
 import { getGroupInfoDisplayName } from "../../../network/GroupUtils"
-import { SidebarSection, SidebarSectionAttrs } from "../../../common/gui/SidebarSection"
-import { attachDropdown, createDropdown, DropdownButtonAttrs } from "../../../common/gui/base/Dropdown.js"
-import { IconButton, IconButtonAttrs } from "../../../common/gui/base/IconButton.js"
-import { ButtonSize } from "../../../common/gui/base/ButtonSize.js"
-import { DrawerMenuAttrs } from "../../../common/gui/nav/DrawerMenu.js"
-import { BaseTopLevelView } from "../../../common/gui/BaseTopLevelView.js"
+import { SidebarSection, SidebarSectionAttrs } from "../../../main/gui/SidebarSection"
+import { attachDropdown, createDropdown, DropdownButtonAttrs } from "../../../gui-base/Dropdown.js"
+import { IconButton, IconButtonAttrs } from "../../../gui-base/IconButton.js"
+import { ButtonSize } from "../../../gui-base/ButtonSize.js"
+import { DrawerMenuAttrs } from "../../../main/gui/nav/DrawerMenu.js"
+import { BaseTopLevelView } from "../../../main/gui/BaseTopLevelView.js"
 import { TopLevelAttrs, TopLevelView } from "../../../TopLevelView.js"
 import { ContactCardViewer } from "./ContactCardViewer.js"
-import { MobileActionBar } from "../../../common/gui/MobileActionBar.js"
+import { MobileActionBar } from "../../../main/gui/MobileActionBar.js"
 import { appendEmailSignature } from "../../mail/signature/Signature.js"
-import { PartialRecipient } from "../../../common/api/common/recipients/Recipient.js"
+import { PartialRecipient } from "../../../common/recipients/Recipient.js"
 import { newMailEditorFromTemplate } from "../../mail/editor/MailEditor.js"
-import { BackgroundColumnLayout } from "../../../common/gui/BackgroundColumnLayout.js"
-import { theme } from "../../../common/gui/theme.js"
-import { DesktopListToolbar, DesktopViewerToolbar } from "../../../common/gui/DesktopToolbars.js"
-import { SelectAllCheckbox } from "../../../common/gui/SelectAllCheckbox.js"
+import { BackgroundColumnLayout } from "../../../main/gui/BackgroundColumnLayout.js"
+import { theme } from "../../../main/gui/theme.js"
+import { DesktopListToolbar, DesktopViewerToolbar } from "../../../main/gui/DesktopToolbars.js"
+import { SelectAllCheckbox } from "../../../main/gui/SelectAllCheckbox.js"
 import { ContactViewerActions } from "./ContactViewerActions.js"
-import { MobileBottomActionBar } from "../../../common/gui/MobileBottomActionBar.js"
+import { MobileBottomActionBar } from "../../../main/gui/MobileBottomActionBar.js"
 import { exportAsVCard, importAsVCard } from "./ImportAsVCard.js"
-import { MobileHeader } from "../../../common/gui/MobileHeader.js"
+import { MobileHeader } from "../../../main/gui/MobileHeader.js"
 import { LazySearchBar } from "../../LazySearchBar.js"
-import { MultiselectMobileHeader } from "../../../common/gui/MultiselectMobileHeader.js"
-import { MultiselectMode } from "../../../common/gui/base/List.js"
-import { EnterMultiselectIconButton } from "../../../common/gui/EnterMultiselectIconButton.js"
-import { selectionAttrsForList } from "../../../common/misc/ListModel.js"
+import { MultiselectMobileHeader } from "../../../main/gui/MultiselectMobileHeader.js"
+import { MultiselectMode } from "../../../gui-base/List.js"
+import { EnterMultiselectIconButton } from "../../../main/gui/EnterMultiselectIconButton.js"
+import { selectionAttrsForList } from "../../../main/misc/ListModel.js"
 import { ContactViewModel } from "./ContactViewModel.js"
-import { listSelectionKeyboardShortcuts } from "../../../common/gui/base/ListUtils.js"
+import { listSelectionKeyboardShortcuts } from "../../../gui-base/ListUtils.js"
 import { ContactListViewModel } from "./ContactListViewModel.js"
 import { ContactListRecipientView } from "./ContactListRecipientView.js"
 import { showContactListEditor, showContactListNameEditor } from "../ContactListEditor.js"
 import { ContactListEntryViewer, getContactListEntriesSelectionMessage } from "./ContactListEntryViewer.js"
-import { showPlanUpgradeRequiredDialog } from "../../../common/misc/SubscriptionDialogs.js"
-import ColumnEmptyMessageBox from "../../../common/gui/base/ColumnEmptyMessageBox.js"
-import { ContactListInfo } from "../../../common/contactsFunctionality/ContactModel.js"
-import { CONTACTLIST_PREFIX } from "../../../common/misc/RouteChange.js"
+import { showPlanUpgradeRequiredDialog } from "../../../main/misc/SubscriptionDialogs.js"
+import ColumnEmptyMessageBox from "../../../gui-base/ColumnEmptyMessageBox.js"
+import { ContactListInfo } from "../../../main/contactsFunctionality/ContactModel.js"
+import { CONTACTLIST_PREFIX } from "../../../main/misc/RouteChange.js"
 import { mailLocator } from "../../mailLocator.js"
 import { BottomNav } from "../../gui/BottomNav.js"
-import { SidebarSectionRow, SidebarSectionRowAttrs } from "../../../common/gui/base/SidebarSectionRow"
+import { SidebarSectionRow, SidebarSectionRowAttrs } from "../../../gui-base/SidebarSectionRow"
 import { client } from "../../../app-env/ClientDetector"
-import { GroupNameData } from "../../../common/sharing/model/GroupSettingsModel"
+import { GroupNameData } from "../../../sharing/model/GroupSettingsModel"
 
 assertMainOrNode()
 
@@ -541,7 +541,7 @@ export class ContactView extends BaseTopLevelView implements TopLevelView<Contac
 		if (isEmpty(receivedInvitations)) {
 			this.contactListInvitationSection = null
 		} else {
-			import("../../../common/sharing/view/GroupInvitationFolderRow.js").then(({ GroupInvitationFolderRow }) => {
+			import("../../../sharing/view/GroupInvitationFolderRow.js").then(({ GroupInvitationFolderRow }) => {
 				const invitationRows = receivedInvitations.map((invitation) =>
 					m(GroupInvitationFolderRow, {
 						invitation,
@@ -647,7 +647,7 @@ export class ContactView extends BaseTopLevelView implements TopLevelView<Contac
 						label: "sharing_label",
 						icon: Icons.PersonAddFilled,
 						click: async () => {
-							const { showGroupSharingDialog } = await import("../../../common/sharing/view/GroupSharingDialog.js")
+							const { showGroupSharingDialog } = await import("../../../sharing/view/GroupSharingDialog.js")
 							showGroupSharingDialog(contactListInfo.groupInfo, true)
 						},
 					},
@@ -905,7 +905,7 @@ export class ContactView extends BaseTopLevelView implements TopLevelView<Contac
 			})
 		} else {
 			if (locator.logins.getUserController().isGlobalAdmin()) {
-				const { getAvailablePlansWithContactList } = await import("../../../common/subscription/utils/SubscriptionUtils.js")
+				const { getAvailablePlansWithContactList } = await import("../../../settings/subscription/utils/SubscriptionUtils.js")
 				const plans = await getAvailablePlansWithContactList()
 				await showPlanUpgradeRequiredDialog(UpgradePromptType.CONTACT_LISTS, plans)
 			} else {

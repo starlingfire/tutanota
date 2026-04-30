@@ -14,11 +14,11 @@ import { MailViewerViewModel } from "./MailViewerViewModel.js"
 import { CreateMailViewerOptions } from "./MailViewer.js"
 import { assertNotNull, findLast, findLastIndex, groupBy, makeSingleUse, memoizedWithHiddenArgument, ofClass, settledThen } from "@tutao/utils"
 import { EntityClient } from "../../../network/EntityClient.js"
-import { LoadingStateTracker } from "../../../common/offline/LoadingState.js"
-import { EventController } from "../../../common/api/main/EventController.js"
+import { LoadingStateTracker } from "../../../main/offline/LoadingState.js"
+import { EventController } from "../../../main/EventController.js"
 import * as restError from "@tutao/rest-client/error"
 
-import { ListAutoSelectBehavior, MailListDisplayMode } from "../../../common/misc/DeviceConfig.js"
+import { ListAutoSelectBehavior, MailListDisplayMode } from "../../../main/misc/DeviceConfig.js"
 
 import { MailModel } from "../model/MailModel.js"
 

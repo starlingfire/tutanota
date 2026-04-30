@@ -5,26 +5,26 @@ import {
 	CalendarFacade,
 	EventWithUserAlarmInfos,
 	sortByRecurrenceId,
-} from "../../../../../src/common/api/worker/facades/lazy/CalendarFacade.js"
+} from "../../../../../src/worker-lazy/CalendarFacade.js"
 import { EntityRestClientMock } from "../rest/EntityRestClientMock.js"
-import { DefaultEntityRestCache } from "../../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
+import { DefaultEntityRestCache } from "../../../../../src/worker/rest/DefaultEntityRestCache.js"
 import { assertNotNull, downcast, neverNull } from "@tutao/utils"
 import { clone, getElementId, getLetId, getListId, isSameTypeRef, sysTypeRefs, tutanotaTypeRefs, TypeModelResolver } from "@tutao/typerefs"
-import { ImportError } from "../../../../../src/common/api/common/error/ImportError.js"
+import { ImportError } from "../../../../../src/common-min/ImportError.js"
 import { SetupMultipleError } from "../../../../../src/network/error/SetupMultipleError.js"
 import { GroupManagementFacade } from "../../../../../src/network/facades/lazy/GroupManagementFacade.js"
 import { matchers, object, verify, when } from "testdouble"
 import { IServiceExecutor } from "../../../../../src/network/ServiceRequest"
 import { CryptoFacade } from "../../../../../src/network/crypto/facades/CryptoFacade"
 import { UserFacade } from "../../../../../src/network/UserFacade"
-import { InfoMessageHandler } from "../../../../../src/common/gui/InfoMessageHandler.js"
+import { InfoMessageHandler } from "../../../../../src/main/gui/InfoMessageHandler.js"
 import * as restError from "@tutao/rest-client/error"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver } from "../../../TestUtils.js"
 import { EntityRestClient } from "@tutao/network"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { base64ToKey } from "@tutao/crypto"
-import { GroupType, OperationType } from "../../../../../src/app-env"
+import { GroupType, OperationType } from "../../../../../src/app-env/index"
 
 o.spec("CalendarFacadeTest", function () {
 	let userAlarmInfoListId: Id

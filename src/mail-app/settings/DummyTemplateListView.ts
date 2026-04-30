@@ -1,13 +1,13 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { ListColumnWrapper } from "../../common/gui/ListColumnWrapper"
-import { theme } from "../../common/gui/theme"
-import ColumnEmptyMessageBox from "../../common/gui/base/ColumnEmptyMessageBox"
+import { ListColumnWrapper } from "../../main/gui/ListColumnWrapper"
+import { theme } from "../../main/gui/theme"
+import ColumnEmptyMessageBox from "../../gui-base/ColumnEmptyMessageBox"
 import { createInitialTemplateListIfAllowed } from "../templates/TemplateGroupUtils"
 import { showTemplateEditor } from "./TemplateEditor"
-import { BaseSearchBar, BaseSearchBarAttrs } from "../../common/gui/base/BaseSearchBar.js"
-import { lang } from "../../common/misc/LanguageViewModel.js"
-import { IconButton } from "../../common/gui/base/IconButton.js"
-import { Icons } from "../../common/gui/base/icons/Icons.js"
+import { BaseSearchBar, BaseSearchBarAttrs } from "../../gui-base/BaseSearchBar.js"
+import { lang } from "../../main/misc/LanguageViewModel.js"
+import { IconButton } from "../../gui-base/IconButton.js"
+import { Icons } from "../../gui-base/icons/Icons.js"
 
 export type DummyTemplateListViewAttrs = void
 

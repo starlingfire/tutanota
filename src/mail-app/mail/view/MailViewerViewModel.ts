@@ -16,9 +16,9 @@ import {
 	OperationType,
 } from "@tutao/app-env"
 import { EntityClient } from "../../../network/EntityClient"
-import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
-import { ContactModel } from "../../../common/contactsFunctionality/ContactModel.js"
-import { ConfigurationDatabase } from "../../../common/api/worker/facades/lazy/ConfigurationDatabase.js"
+import { MailboxDetail, MailboxModel } from "../../../main/mailFunctionality/MailboxModel.js"
+import { ContactModel } from "../../../main/contactsFunctionality/ContactModel.js"
+import { ConfigurationDatabase } from "../../../worker-lazy/ConfigurationDatabase.js"
 import stream from "mithril/stream"
 import {
 	addAll,
@@ -36,46 +36,46 @@ import {
 	startsWith,
 	utf8Uint8ArrayToString,
 } from "@tutao/utils"
-import { lang } from "../../../common/misc/LanguageViewModel"
-import { LoginController } from "../../../common/api/main/LoginController"
+import { lang } from "../../../main/misc/LanguageViewModel"
+import { LoginController } from "../../../main/LoginController"
 import m from "mithril"
 import * as restError from "@tutao/rest-client/error"
 import { getReferencedAttachments, loadInlineImages, moveMails, moveMailsToSystemFolder, showDownloadProgressDialog } from "./MailGuiUtils"
-import { SanitizedFragment } from "../../../common/misc/HtmlSanitizer"
-import { CALENDAR_MIME_TYPE, FileController } from "../../../common/file/FileController"
+import { SanitizedFragment } from "../../../sanitizer/HtmlSanitizer"
+import { CALENDAR_MIME_TYPE, FileController } from "../../../main/file/FileController"
 import { exportMails } from "../export/Exporter.js"
-import { IndexingNotSupportedError } from "../../../common/api/common/error/IndexingNotSupportedError"
-import { FileOpenError } from "../../../common/api/common/error/FileOpenError"
-import { Dialog } from "../../../common/gui/base/Dialog"
-import { checkApprovalStatus } from "../../../common/misc/LoginUtils"
-import { formatDateTime, urlEncodeHtmlTags } from "../../../common/misc/Formatter"
-import { UserError } from "../../../common/api/main/UserError"
-import { showUserError } from "../../../common/misc/ErrorHandlerImpl"
-import { LoadingStateTracker } from "../../../common/offline/LoadingState"
+import { IndexingNotSupportedError } from "../../../common-min/IndexingNotSupportedError"
+import { FileOpenError } from "../../../common-min/FileOpenError"
+import { Dialog } from "../../../gui-base/Dialog"
+import { checkApprovalStatus } from "../../../main/misc/LoginUtils"
+import { formatDateTime, urlEncodeHtmlTags } from "../../../main/misc/Formatter"
+import { UserError } from "../../../main/UserError"
+import { showUserError } from "../../../main/misc/ErrorHandlerImpl"
+import { LoadingStateTracker } from "../../../main/offline/LoadingState"
 import { ProgrammingError } from "@tutao/app-env"
-import { InitAsResponseArgs } from "../../../common/mailFunctionality/SendMailModel.js"
-import { EventController } from "../../../common/api/main/EventController.js"
-import { WorkerFacade } from "../../../common/api/worker/facades/WorkerFacade.js"
+import { InitAsResponseArgs } from "../../../main/mailFunctionality/SendMailModel.js"
+import { EventController } from "../../../main/EventController.js"
+import { WorkerFacade } from "../../../worker/facades/WorkerFacade.js"
 import { SearchModel } from "../../search/model/SearchModel.js"
 import { ParsedIcalFileContent } from "../../../calendar-app/calendar/view/CalendarInvites.js"
-import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade.js"
+import { MailFacade } from "../../../worker-lazy/MailFacade.js"
 import { CryptoFacade } from "../../../network/crypto/facades/CryptoFacade.js"
-import { AttachmentType, getAttachmentType } from "../../../common/gui/AttachmentBubble.js"
+import { AttachmentType, getAttachmentType } from "../../../main/gui/AttachmentBubble.js"
 import type { ContactImporter } from "../../contacts/ContactImporter.js"
-import { InlineImages, revokeInlineImages } from "../../../common/mailFunctionality/inlineImagesUtils.js"
-import { getDefaultSender, getEnabledMailAddressesWithUser, getMailboxName, isTutaTeamMail } from "../../../common/mailFunctionality/SharedMailUtils.js"
-import { getDisplayedSender, getMailBodyText, MailAddressAndName } from "../../../common/api/common/CommonMailUtils.js"
+import { InlineImages, revokeInlineImages } from "../../../main/mailFunctionality/inlineImagesUtils.js"
+import { getDefaultSender, getEnabledMailAddressesWithUser, getMailboxName, isTutaTeamMail } from "../../../main/mailFunctionality/SharedMailUtils.js"
+import { getDisplayedSender, getMailBodyText, MailAddressAndName } from "../../../common/CommonMailUtils.js"
 import { MailModel, MoveMode } from "../model/MailModel.js"
 import { isNoReplyTeamAddress, isSystemNotification, loadMailDetails } from "./MailViewerUtils.js"
 import { assertSystemFolderOfType, getFolderName, getPathToFolderString, loadMailHeaders } from "../model/MailUtils.js"
 import { isDraft, isEditableDraft, isMailDeletable, isMailMovable, isMailScheduled } from "../model/MailChecks"
-import type { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
-import { CalendarEventsRepository } from "../../../common/calendar/date/CalendarEventsRepository.js"
+import type { SearchToken } from "../../../common/utils/QueryTokenUtils"
+import { CalendarEventsRepository } from "../../../date/CalendarEventsRepository.js"
 import { mailLocator } from "../../mailLocator.js"
 import { UndoModel } from "../../UndoModel"
 import { CommonSystemFacade } from "@tutao/native-bridge/common"
-import { TransferProgressDispatcher } from "../../../common/api/main/TransferProgressDispatcher"
-import { locator } from "../../../common/api/main/CommonLocator"
+import { TransferProgressDispatcher } from "../../../main/TransferProgressDispatcher"
+import { locator } from "../../../main/CommonLocator"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 
 export const enum ContentBlockingStatus {
@@ -1215,7 +1215,7 @@ export class MailViewerViewModel {
 	}
 
 	private async sanitizeMailBody(mail: tutanotaTypeRefs.Mail, blockExternalContent: boolean): Promise<SanitizedFragment> {
-		const { getHtmlSanitizer } = await import("../../../common/misc/HtmlSanitizer")
+		const { getHtmlSanitizer } = await import("../../../sanitizer/HtmlSanitizer")
 		const rawBody = this.getMailBody()
 		const urlified = await this.workerFacade.urlify(rawBody).catch((e) => {
 			console.warn("Failed to urlify mail body!", e)
@@ -1311,7 +1311,7 @@ export class MailViewerViewModel {
 	private async importCalendar(file: tutanotaTypeRefs.File) {
 		file = (await this.cryptoFacade.enforceSessionKeyUpdateIfNeeded(this._mail, [file]))[0]
 		try {
-			const { importCalendarFile, parseCalendarFile } = await import("../../../common/calendar/gui/CalendarImporter.js")
+			const { importCalendarFile, parseCalendarFile } = await import("../../../date-gui/CalendarImporter.js")
 			const dataFile = await this.fileController.getAsDataFile(file)
 			const data = parseCalendarFile(dataFile)
 			await importCalendarFile(await mailLocator.calendarModel(), this.logins.getUserController(), data.contents)

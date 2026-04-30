@@ -1,0 +1,100 @@
+import m, { Children, ClassComponent, Vnode } from "mithril"
+import { NavBar } from "../../gui-base/NavBar.js"
+import { isSelectedPrefix, NavButton, NavButtonColor } from "../../gui-base/NavButton.js"
+import { FeatureType } from "@tutao/app-env"
+import { CALENDAR_PREFIX, CONTACTLIST_PREFIX, CONTACTS_PREFIX, DRIVE_PREFIX, MAIL_PREFIX } from "../misc/RouteChange.js"
+import { assertMainOrNode } from "@tutao/app-env"
+import { OfflineIndicator } from "../../gui-base/OfflineIndicator.js"
+import { OfflineIndicatorViewModel } from "../../gui-base/OfflineIndicatorViewModel.js"
+import { NewsModel } from "../misc/news/NewsModel.js"
+import { locator } from "../CommonLocator.js"
+import { ProgressBar } from "../../gui-base/ProgressBar.js"
+import { DesktopBaseHeader } from "../../gui-base/DesktopBaseHeader.js"
+import { layout_size } from "./size"
+import { Icons } from "../../gui-base/icons/Icons"
+import { isDriveEnabled } from "../../common/drive/DriveUtils"
+
+assertMainOrNode()
+
+/** Attrs that are used by different header components in the app.  */
+export interface AppHeaderAttrs {
+	newsModel: NewsModel
+	offlineIndicatorModel: OfflineIndicatorViewModel
+}
+
+export interface HeaderAttrs extends AppHeaderAttrs {
+	rightView?: Children
+	handleBackPress?: () => boolean
+	/** search bar, only rendered when NOT using bottom navigation */
+	searchBar?: () => Children
+	/** content in the center of the search bar, where title and offline status normally are */
+	centerContent?: () => Children
+	/** adjusts the width of the logo display area, mostly so that the search bar is in the right place*/
+	firstColWidth?: number
+}
+
+export class Header implements ClassComponent<HeaderAttrs> {
+	view({ attrs }: Vnode<HeaderAttrs>): Children {
+		return m(DesktopBaseHeader, { firstColWidth: attrs.firstColWidth ?? layout_size.first_col_max_width }, [
+			m(ProgressBar, { progress: attrs.offlineIndicatorModel.getProgress() }),
+			this.renderNavigation(attrs),
+		])
+	}
+
+	/**
+	 * render the search and navigation bar in three-column layouts. if there is a navigation, also render an offline indicator.
+	 * @private
+	 */
+	private renderNavigation(attrs: HeaderAttrs): Children {
+		return [
+			attrs.searchBar ? m(".ml-4.flex-grow", attrs.searchBar()) : null,
+			m(".flex-grow.flex.justify-end.items-center", [
+				m(OfflineIndicator, attrs.offlineIndicatorModel.getCurrentAttrs()),
+				m(".nav-bar-spacer"),
+				m(NavBar, this.renderButtons()),
+			]),
+		]
+	}
+
+	private renderButtons(): Children {
+		// We assign click listeners to buttons to move focus correctly if the view is already open
+		return [
+			m(NavButton, {
+				label: "emails_label",
+				icon: () => Icons.MailFilled,
+				href: MAIL_PREFIX,
+				isSelectedPrefix: MAIL_PREFIX,
+				colors: NavButtonColor.Header,
+			}),
+			// not available for external mailboxes
+			locator.logins.isInternalUserLoggedIn() && !locator.logins.isEnabled(FeatureType.DisableContacts)
+				? m(NavButton, {
+						label: "contacts_label",
+						icon: () => Icons.PeopleFilled,
+						href: CONTACTS_PREFIX,
+						isSelectedPrefix: isSelectedPrefix(CONTACTS_PREFIX) || isSelectedPrefix(CONTACTLIST_PREFIX),
+						colors: NavButtonColor.Header,
+					})
+				: null,
+			// not available for external mailboxes
+			locator.logins.isInternalUserLoggedIn() && !locator.logins.isEnabled(FeatureType.DisableCalendar)
+				? m(NavButton, {
+						label: "calendar_label",
+						icon: () => Icons.CalendarFilled,
+						href: CALENDAR_PREFIX,
+						colors: NavButtonColor.Header,
+						click: () => m.route.get().startsWith(CALENDAR_PREFIX),
+					})
+				: null,
+			isDriveEnabled(locator.logins)
+				? m(NavButton, {
+						label: "driveView_action",
+						icon: () => Icons.DriveFilled,
+						href: DRIVE_PREFIX,
+						colors: NavButtonColor.Header,
+						click: () => m.route.get().startsWith(DRIVE_PREFIX),
+					})
+				: null,
+		]
+	}
+}

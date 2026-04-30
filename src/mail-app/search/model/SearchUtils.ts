@@ -27,11 +27,11 @@ import {
 	tutanotaTypeRefs,
 	TypeRef,
 } from "@tutao/typerefs"
-import { RouteSetFn, throttleRoute } from "../../../common/misc/RouteChange"
-import { SearchRestriction, type SearchResult } from "../../../common/api/worker/search/SearchTypes"
+import { RouteSetFn, throttleRoute } from "../../../main/misc/RouteChange"
+import { SearchRestriction, type SearchResult } from "../../../worker-search/SearchTypes"
 import { assertMainOrNode } from "@tutao/app-env"
-import { TranslationKey } from "../../../common/misc/LanguageViewModel"
-import { locator } from "../../../common/api/main/CommonLocator.js"
+import { TranslationKey } from "../../../main/misc/LanguageViewModel"
+import { locator } from "../../../main/CommonLocator.js"
 import { SearchQuery } from "./SearchModel"
 
 assertMainOrNode()

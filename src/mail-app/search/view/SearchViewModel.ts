@@ -1,7 +1,7 @@
-import { ListElementListModel } from "../../../common/misc/ListElementListModel.js"
+import { ListElementListModel } from "../../../main/misc/ListElementListModel.js"
 import { SearchResultListEntry } from "./SearchListView.js"
-import { SearchIndexStateInfo, SearchRestriction, SearchResult } from "../../../common/api/worker/search/SearchTypes.js"
-import { EventController } from "../../../common/api/main/EventController.js"
+import { SearchIndexStateInfo, SearchRestriction, SearchResult } from "../../../worker-search/SearchTypes.js"
+import { EventController } from "../../../main/EventController.js"
 import {
 	assertIsEntity,
 	assertIsEntity2,
@@ -20,7 +20,7 @@ import {
 	TypeRef,
 } from "@tutao/typerefs"
 import { FULL_INDEXED_TIMESTAMP, isAdminClient, isBrowser, MailSetKind, Mode, NOTHING_INDEXED_TIMESTAMP, OperationType, ProgrammingError } from "@tutao/app-env"
-import { ListLoadingState, ListState } from "../../../common/gui/base/List.js"
+import { ListLoadingState, ListState } from "../../../gui-base/List.js"
 import {
 	assertNotNull,
 	collectToMap,
@@ -58,26 +58,26 @@ import {
 	SearchCategoryTypes,
 } from "../model/SearchUtils.js"
 import Stream from "mithril/stream"
-import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
-import { LoginController } from "../../../common/api/main/LoginController.js"
+import { MailboxDetail, MailboxModel } from "../../../main/mailFunctionality/MailboxModel.js"
+import { LoginController } from "../../../main/LoginController.js"
 import { EntityClient, loadMultipleFromLists } from "../../../network/EntityClient.js"
-import { SearchRouter } from "../../../common/search/view/SearchRouter.js"
+import { SearchRouter } from "../../../search/view/SearchRouter.js"
 import { MailOpenedListener } from "../../mail/view/MailViewModel.js"
 
 import { CalendarInfoBase, CalendarModel, isBirthdayCalendarInfo, isCalendarInfo } from "../../../calendar-app/calendar/model/CalendarModel.js"
-import { CalendarFacade } from "../../../common/api/worker/facades/lazy/CalendarFacade.js"
-import { ProgressTracker } from "../../../common/api/main/ProgressTracker.js"
-import { ListAutoSelectBehavior } from "../../../common/misc/DeviceConfig.js"
-import { generateCalendarInstancesInRange, isBirthdayCalendar, retrieveBirthdayEventsForUser } from "../../../common/calendar/date/CalendarUtils.js"
+import { CalendarFacade } from "../../../worker-lazy/CalendarFacade.js"
+import { ProgressTracker } from "../../../main/ProgressTracker.js"
+import { ListAutoSelectBehavior } from "../../../main/misc/DeviceConfig.js"
+import { generateCalendarInstancesInRange, isBirthdayCalendar, retrieveBirthdayEventsForUser } from "../../../date/CalendarUtils.js"
 import { mailLocator } from "../../mailLocator.js"
 import { getMailFilterForType, MailFilterType } from "../../mail/view/MailViewerUtils.js"
-import { CalendarEventsRepository } from "../../../common/calendar/date/CalendarEventsRepository.js"
-import { ListFilter } from "../../../common/misc/ListModel"
+import { CalendarEventsRepository } from "../../../date/CalendarEventsRepository.js"
+import { ListFilter } from "../../../main/misc/ListModel"
 import { client } from "../../../app-env/ClientDetector"
-import { OfflineStorageSettingsModel } from "../../../common/offline/OfflineStorageSettingsModel"
-import { getStartOfTheWeekOffsetForUser } from "../../../common/misc/weekOffset"
+import { OfflineStorageSettingsModel } from "../../../main/offline/OfflineStorageSettingsModel"
+import { getStartOfTheWeekOffsetForUser } from "../../../main/misc/weekOffset"
 import { Indexer } from "../../workerUtils/index/Indexer"
-import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken } from "../../../common/utils/QueryTokenUtils"
 import { isMailDeletable } from "../../mail/model/MailChecks"
 
 const SEARCH_PAGE_SIZE = 100

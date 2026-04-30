@@ -12,9 +12,9 @@ import {
 import { IndexerCore } from "../../../../../src/mail-app/workerUtils/index/IndexerCore"
 import { IndexedDbMailIndexerBackend } from "../../../../../src/mail-app/workerUtils/index/IndexedDbMailIndexerBackend"
 import { matchers, object, verify, when } from "testdouble"
-import { AttributeHandler, SearchIndexEntry } from "../../../../../src/common/api/worker/search/SearchTypes"
-import { Metadata } from "../../../../../src/common/api/worker/search/IndexTables"
-import { _createNewIndexUpdate, typeRefToTypeInfo } from "../../../../../src/common/api/common/utils/IndexUtils"
+import { AttributeHandler, SearchIndexEntry } from "../../../../../src/worker-search/SearchTypes"
+import { Metadata } from "../../../../../src/worker-search/IndexTables"
+import { _createNewIndexUpdate, typeRefToTypeInfo } from "../../../../../src/common/utils/IndexUtils"
 import { assertNotNull } from "@tutao/utils"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 

@@ -1,34 +1,34 @@
 import { client } from "../app-env/ClientDetector.js"
 import m from "mithril"
 import Mithril, { Children, ClassComponent, Component, RouteDefs, RouteResolver, Vnode, VnodeDOM } from "mithril"
-import { lang, languageCodeToTag, languages } from "../common/misc/LanguageViewModel.js"
+import { lang, languageCodeToTag, languages } from "../main/misc/LanguageViewModel.js"
 import { root } from "../RootView.js"
-import { disableErrorHandlingDuringLogout, handleUncaughtError } from "../common/misc/ErrorHandler.js"
+import { disableErrorHandlingDuringLogout, handleUncaughtError } from "../main/misc/ErrorHandler.js"
 import { assertMainOrNodeBoot, bootFinished, isAdminClient } from "@tutao/app-env"
 import { assertNotNull, neverNull } from "@tutao/utils"
-import { windowFacade } from "../common/misc/WindowFacade.js"
-import { styles } from "../common/gui/styles.js"
-import { deviceConfig } from "../common/misc/DeviceConfig.js"
-import { Logger, replaceNativeLogger } from "../common/api/common/Logger.js"
+import { windowFacade } from "../main/misc/WindowFacade.js"
+import { styles } from "../main/gui/styles.js"
+import { deviceConfig } from "../main/misc/DeviceConfig.js"
+import { Logger, replaceNativeLogger } from "../common-min/Logger.js"
 import { applicationPaths } from "./calendar-applicationPaths.js"
 import { ProgrammingError } from "@tutao/app-env"
-import type { LoginView, LoginViewAttrs } from "../common/login/LoginView.js"
-import type { LoginViewModel } from "../common/login/LoginViewModel.js"
-import { TerminationView, TerminationViewAttrs } from "../common/termination/TerminationView.js"
-import { TerminationViewModel } from "../common/termination/TerminationViewModel.js"
-import { MobileWebauthnAttrs, MobileWebauthnView } from "../common/login/MobileWebauthnView.js"
-import { BrowserWebauthn } from "../common/misc/2fa/webauthn/BrowserWebauthn.js"
+import type { LoginView, LoginViewAttrs } from "../login/LoginView.js"
+import type { LoginViewModel } from "../login/LoginViewModel.js"
+import { TerminationView, TerminationViewAttrs } from "../settings/termination/TerminationView.js"
+import { TerminationViewModel } from "../settings/termination/TerminationViewModel.js"
+import { MobileWebauthnAttrs, MobileWebauthnView } from "../login/MobileWebauthnView.js"
+import { BrowserWebauthn } from "../main/misc/2fa/webauthn/BrowserWebauthn.js"
 import { CalendarView, CalendarViewAttrs } from "./calendar/view/CalendarView.js"
-import { DrawerMenuAttrs } from "../common/gui/nav/DrawerMenu.js"
+import { DrawerMenuAttrs } from "../main/gui/nav/DrawerMenu.js"
 import { TopLevelAttrs, TopLevelView } from "../TopLevelView.js"
-import { AppHeaderAttrs } from "../common/gui/Header.js"
+import { AppHeaderAttrs } from "../main/gui/Header.js"
 import { CalendarViewModel } from "./calendar/view/CalendarViewModel.js"
-import { LoginController } from "../common/api/main/LoginController.js"
-import { CalendarSettingsViewAttrs } from "../common/settings/Interfaces.js"
+import { LoginController } from "../main/LoginController.js"
+import { CalendarSettingsViewAttrs } from "../settings/Interfaces.js"
 import { CalendarSearchView, CalendarSearchViewAttrs } from "./calendar/search/view/CalendarSearchView.js"
 import { CalendarSettingsView } from "./calendar/settings/CalendarSettingsView.js"
 import { CalendarSearchViewModel } from "./calendar/search/view/CalendarSearchViewModel.js"
-import { ContactModel } from "../common/contactsFunctionality/ContactModel.js"
+import { ContactModel } from "../main/contactsFunctionality/ContactModel.js"
 import { isApp, isBrowser, isDesktop, Mode } from "@tutao/app-env"
 import { AppType } from "@tutao/app-env"
 
@@ -72,10 +72,10 @@ history.replaceState(null, "", urlPrefixes.prefix + startRoute)
 import("../mail-app/translations/en.js")
 	.then((en) => lang.init(en.default))
 	.then(async () => {
-		await import("../common/gui/main-styles.js")
+		await import("../main/gui/main-styles.js")
 
 		// do this after lang initialized
-		const { initCommonLocator } = await import("../common/api/main/CommonLocator.js")
+		const { initCommonLocator } = await import("../main/CommonLocator.js")
 		const { calendarLocator } = await import("./calendarLocator.js")
 		await calendarLocator.init()
 
@@ -84,7 +84,7 @@ import("../mail-app/translations/en.js")
 		// this needs to stay after client.init
 		windowFacade.init(calendarLocator.logins, calendarLocator.connectivityModel)
 		if (isDesktop()) {
-			import("../common/native/UpdatePrompt.js").then(({ registerForUpdates }) => registerForUpdates(calendarLocator.desktopSettingsFacade))
+			import("../native-main/UpdatePrompt.js").then(({ registerForUpdates }) => registerForUpdates(calendarLocator.desktopSettingsFacade))
 		}
 
 		const userLanguage = deviceConfig.getLanguage() && languages.find((l) => l.code === deviceConfig.getLanguage())
@@ -116,7 +116,7 @@ import("../mail-app/translations/en.js")
 		})
 
 		if (!isBrowser() && !isAdminClient()) {
-			const { CachePostLoginAction } = await import("../common/offline/CachePostLoginAction.js")
+			const { CachePostLoginAction } = await import("../main/offline/CachePostLoginAction.js")
 			calendarLocator.logins.addPostLoginAction(
 				async () =>
 					new CachePostLoginAction(
@@ -139,7 +139,7 @@ import("../mail-app/translations/en.js")
 						const migrator = await calendarLocator.credentialFormatMigrator()
 						await migrator.migrate()
 
-						const { LoginView } = await import("../common/login/LoginView.js")
+						const { LoginView } = await import("../login/LoginView.js")
 						const makeViewModel = await calendarLocator.loginViewModelFactory()
 						return {
 							component: LoginView,
@@ -163,8 +163,8 @@ import("../mail-app/translations/en.js")
 			>(
 				{
 					prepareRoute: async () => {
-						const { TerminationViewModel } = await import("../common/termination/TerminationViewModel.js")
-						const { TerminationView } = await import("../common/termination/TerminationView.js")
+						const { TerminationViewModel } = await import("../settings/termination/TerminationViewModel.js")
+						const { TerminationView } = await import("../settings/termination/TerminationView.js")
 						return {
 							component: TerminationView,
 							cache: {
@@ -272,7 +272,7 @@ import("../mail-app/translations/en.js")
 			 */
 			signup: {
 				async onmatch() {
-					const { showSignupDialog } = await import("../common/misc/LoginUtils.js")
+					const { showSignupDialog } = await import("../main/misc/LoginUtils.js")
 					// We have to manually parse it because mithril does not put hash into args of onmatch
 					const urlParams = m.parseQueryString(location.search.substring(1) + "&" + location.hash.substring(1))
 					showSignupDialog(urlParams)
@@ -291,7 +291,7 @@ import("../mail-app/translations/en.js")
 			},
 			giftcard: {
 				async onmatch() {
-					const { showGiftCardDialog } = await import("../common/misc/LoginUtils.js")
+					const { showGiftCardDialog } = await import("../main/misc/LoginUtils.js")
 					showGiftCardDialog(location.hash)
 					m.route.set("/login", {
 						keepSession: true,
@@ -301,7 +301,7 @@ import("../mail-app/translations/en.js")
 			},
 			recover: {
 				async onmatch(args: any) {
-					const { showRecoverDialog } = await import("../common/misc/LoginUtils.js")
+					const { showRecoverDialog } = await import("../main/misc/LoginUtils.js")
 					const resetAction = args.resetAction === "password" || args.resetAction === "secondFactor" ? args.resetAction : "password"
 					const mailAddress = typeof args.mailAddress === "string" ? args.mailAddress : ""
 					showRecoverDialog(mailAddress, resetAction)
@@ -313,9 +313,9 @@ import("../mail-app/translations/en.js")
 			},
 			webauthn: makeOldViewResolver(
 				async () => {
-					const { BrowserWebauthn } = await import("../common/misc/2fa/webauthn/BrowserWebauthn.js")
-					const { NativeWebauthnView } = await import("../common/login/NativeWebauthnView.js")
-					const { WebauthnNativeBridge } = await import("../common/native/WebauthnNativeBridge.js")
+					const { BrowserWebauthn } = await import("../main/misc/2fa/webauthn/BrowserWebauthn.js")
+					const { NativeWebauthnView } = await import("../login/NativeWebauthnView.js")
+					const { WebauthnNativeBridge } = await import("../native-main/WebauthnNativeBridge.js")
 					// getCurrentDomainConfig() takes env.staticUrl into account but we actually don't care about it in this case.
 					// Scenario when it can differ: local desktop client which opens webauthn window and that window is also built with the static URL because
 					// it is the same client build.
@@ -338,8 +338,8 @@ import("../mail-app/translations/en.js")
 			>(
 				{
 					prepareRoute: async () => {
-						const { MobileWebauthnView } = await import("../common/login/MobileWebauthnView.js")
-						const { BrowserWebauthn } = await import("../common/misc/2fa/webauthn/BrowserWebauthn.js")
+						const { MobileWebauthnView } = await import("../login/MobileWebauthnView.js")
+						const { BrowserWebauthn } = await import("../main/misc/2fa/webauthn/BrowserWebauthn.js")
 						// see /webauthn view resolver for the explanation
 						const domainConfig = calendarLocator
 							.domainConfigProvider()
@@ -376,7 +376,7 @@ import("../mail-app/translations/en.js")
 		// append catch all at the end because mithril will stop at the first match
 		resolvers["/:path..."] = {
 			onmatch: async () => {
-				const { NotFoundPage } = await import("../common/gui/base/NotFoundPage.js")
+				const { NotFoundPage } = await import("../gui-base/NotFoundPage.js")
 				return {
 					view: () => m(root, m(NotFoundPage)),
 				}
@@ -392,12 +392,12 @@ import("../mail-app/translations/en.js")
 			await calendarLocator.native.init()
 		}
 		// if (isDesktop()) {
-		// 	const { exposeNativeInterface } = await import("../common/api/common/ExposeNativeInterface.js")
+		// 	const { exposeNativeInterface } = await import("../common/ExposeNativeInterface.js")
 		// 	calendarLocator.logins.addPostLoginAction(async () => exposeNativeInterface(calendarLocator.native).postLoginActions)
 		// }
 		// after we set up prefixWithoutFile
 		const domainConfig = calendarLocator.domainConfigProvider().getCurrentDomainConfig()
-		const serviceworker = await import("../common/serviceworker/ServiceWorkerClient.js")
+		const serviceworker = await import("../main/serviceworker/ServiceWorkerClient.js")
 		serviceworker.init(domainConfig)
 
 		printJobsMessage(domainConfig)

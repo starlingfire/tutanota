@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
 import fs from "node:fs"
-import { parseCsv } from "../../../../../../src/common/misc/parsing/CsvParser"
+import { parseCsv } from "../../../../../../src/main/misc/parsing/CsvParser"
 import {
 	Classifier,
 	DEFAULT_PREDICTION_THRESHOLD,
@@ -16,16 +16,16 @@ import { LayersModel, tensor1d } from "../../../../../../src/mail-app/workerUtil
 import { createTestEntity } from "../../../../TestUtils"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { Sequential } from "@tensorflow/tfjs-layers"
-import { SparseVectorCompressor } from "../../../../../../src/common/api/common/utils/spamClassificationUtils/SparseVectorCompressor"
+import { SparseVectorCompressor } from "../../../../../../src/common/utils/spamClassificationUtils/SparseVectorCompressor"
 import {
 	DEFAULT_IS_SPAM_CONFIDENCE,
 	DEFAULT_PREPROCESS_CONFIGURATION,
 	SpamMailDatum,
 	SpamMailProcessor,
-} from "../../../../../../src/common/api/common/utils/spamClassificationUtils/SpamMailProcessor"
-import { SpamDecision } from "../../../../../../src/app-env"
+} from "../../../../../../src/common/utils/spamClassificationUtils/SpamMailProcessor"
+import { SpamDecision } from "../../../../../../src/app-env/index"
 import { GENERATED_MIN_ID } from "@tutao/typerefs"
-import { SpamClassifierStorageFacade } from "../../../../../../src/common/api/worker/facades/lazy/SpamClassifierStorageFacade"
+import { SpamClassifierStorageFacade } from "../../../../../../src/worker-lazy/SpamClassifierStorageFacade"
 
 const { anything } = matchers
 export const DATASET_FILE_PATH: string = "./tests/api/worker/utils/spamClassification/spam_classification_test_mails.csv"

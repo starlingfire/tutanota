@@ -1,7 +1,7 @@
 import { filterInt, neverNull } from "@tutao/utils"
 import { DateTime, Duration, IANAZone } from "luxon"
 import { reverse, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import type { Parser } from "../../../common/misc/parsing/ParserCombinator"
+import type { Parser } from "../../../common-min/ParserCombinator"
 import {
 	combineParsers,
 	makeCharacterParser,
@@ -14,14 +14,14 @@ import {
 	numberParser,
 	ParserError,
 	StringIterator,
-} from "../../../common/misc/parsing/ParserCombinator"
+} from "../../../common-min/ParserCombinator"
 import WindowsZones from "./WindowsZones"
-import { isMailAddress } from "../../../common/misc/FormatValidator"
+import { isMailAddress } from "../../../main/misc/FormatValidator"
 import { CalendarAttendeeStatus, CalendarMethod, DAY_IN_MILLIS, EndType, RepeatPeriod } from "@tutao/app-env"
-import { AlarmInterval, AlarmIntervalUnit, BYRULE_MAP } from "../../../common/calendar/date/CalendarUtils.js"
-import { AlarmInfoTemplate } from "../../../common/api/worker/facades/lazy/CalendarFacade.js"
-import { serializeAlarmInterval } from "../../../common/api/common/utils/CommonCalendarUtils.js"
-import { IcsCalendarEvent, ParsedCalendarData, ParsedEvent } from "../../../common/calendar/gui/ImportExportUtils"
+import { AlarmInterval, AlarmIntervalUnit, BYRULE_MAP } from "../../../date/CalendarUtils.js"
+import { AlarmInfoTemplate } from "../../../worker-lazy/CalendarFacade.js"
+import { serializeAlarmInterval } from "../../../common/utils/CommonCalendarUtils.js"
+import { IcsCalendarEvent, ParsedCalendarData, ParsedEvent } from "../../../date-gui/ImportExportUtils"
 
 function parseDateString(dateString: string): {
 	year: number

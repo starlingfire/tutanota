@@ -6,17 +6,17 @@ import {
 	initializeDb,
 	loadEncryptionMetadata,
 	updateEncryptionMetadata,
-} from "../../../../../src/common/api/worker/facades/lazy/ConfigurationDatabase.js"
+} from "../../../../../src/worker-lazy/ConfigurationDatabase.js"
 import { downcast, KeyVersion } from "@tutao/utils"
 import { DbStub } from "../search/DbStub.js"
-import { ExternalImageRule, NewsletterBannerRule } from "../../../../../src/app-env"
+import { ExternalImageRule, NewsletterBannerRule } from "../../../../../src/app-env/index"
 import { aes256RandomKey, aesEncrypt, AesKey, decryptKey, encryptKey, IV_BYTE_LENGTH, random, VersionedKey } from "@tutao/crypto"
 import { createTestEntity } from "../../../TestUtils.js"
 import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade.js"
 import { matchers, object, verify, when } from "testdouble"
 import { UserFacade } from "../../../../../src/network/UserFacade.js"
-import { DbFacade, DbTransaction } from "../../../../../src/common/api/worker/search/DbFacade.js"
-import { Metadata } from "../../../../../src/common/api/worker/search/IndexTables.js"
+import { DbFacade, DbTransaction } from "../../../../../src/worker-search/DbFacade.js"
+import { Metadata } from "../../../../../src/worker-search/IndexTables.js"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 o.spec("ConfigurationDbTest", function () {

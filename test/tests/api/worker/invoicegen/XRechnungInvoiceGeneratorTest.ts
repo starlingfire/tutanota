@@ -1,8 +1,8 @@
 import o from "@tutao/otest"
 import { createTestEntity } from "../../../TestUtils.js"
-import { extractCityName, extractPostalCode, XRechnungInvoiceGenerator } from "../../../../../src/common/api/worker/invoicegen/XRechnungInvoiceGenerator.js"
+import { extractCityName, extractPostalCode, XRechnungInvoiceGenerator } from "../../../../../src/pdf/invoicegen/XRechnungInvoiceGenerator.js"
 
-import { InvoiceItemType, InvoiceType, PaymentMethod, VatType } from "../../../../../src/common/api/worker/invoicegen/InvoiceUtils.js"
+import { InvoiceItemType, InvoiceType, PaymentMethod, VatType } from "../../../../../src/pdf/invoicegen/InvoiceUtils.js"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 o.spec("XRechnungInvoiceGenerator", function () {

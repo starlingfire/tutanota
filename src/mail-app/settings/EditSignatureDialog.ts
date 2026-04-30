@@ -1,15 +1,15 @@
 import m from "mithril"
-import { Dialog, DialogType } from "../../common/gui/base/Dialog"
-import { lang } from "../../common/misc/LanguageViewModel"
+import { Dialog, DialogType } from "../../gui-base/Dialog"
+import { lang } from "../../main/misc/LanguageViewModel"
 import { assertMainOrNode, EmailSignatureType, FeatureType, isApp } from "@tutao/app-env"
-import { HtmlEditor } from "../../common/gui/editor/HtmlEditor"
+import { HtmlEditor } from "../../mail-editor/editor/HtmlEditor"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import * as restError from "@tutao/rest-client/error"
-import { showProgressDialog } from "../../common/gui/dialogs/ProgressDialog"
+import { showProgressDialog } from "../../main/gui/dialogs/ProgressDialog"
 import { downcast, neverNull, ofClass } from "@tutao/utils"
-import { locator } from "../../common/api/main/CommonLocator"
-import { DropDownSelector } from "../../common/gui/base/DropDownSelector.js"
-import { insertInlineImageB64ClickHandler } from "../../common/mailFunctionality/SharedMailUtils.js"
+import { locator } from "../../main/CommonLocator"
+import { DropDownSelector } from "../../gui-base/DropDownSelector.js"
+import { insertInlineImageB64ClickHandler } from "../../main/mailFunctionality/SharedMailUtils.js"
 
 assertMainOrNode()
 // signatures can become large, for example if they include a base64 embedded image. we ask for confirmation in such cases

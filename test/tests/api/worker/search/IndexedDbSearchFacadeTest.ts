@@ -9,33 +9,27 @@ import {
 	timestampToGeneratedId,
 	tutanotaTypeRefs,
 } from "@tutao/typerefs"
-import type { TypeInfo } from "../../../../../src/common/api/common/utils/IndexUtils.js"
-import { typeRefToTypeInfo } from "../../../../../src/common/api/common/utils/IndexUtils.js"
-import {
-	ElementDataDbRow,
-	SearchIndexEntry,
-	SearchIndexMetaDataRow,
-	SearchRestriction,
-	SearchResult,
-} from "../../../../../src/common/api/worker/search/SearchTypes.js"
+import type { TypeInfo } from "../../../../../src/common/utils/IndexUtils.js"
+import { typeRefToTypeInfo } from "../../../../../src/common/utils/IndexUtils.js"
+import { ElementDataDbRow, SearchIndexEntry, SearchIndexMetaDataRow, SearchRestriction, SearchResult } from "../../../../../src/worker-search/SearchTypes.js"
 import { groupBy, numberRange, splitInChunks } from "@tutao/utils"
-import { appendBinaryBlocks } from "../../../../../src/common/api/worker/search/SearchIndexEncoding.js"
+import { appendBinaryBlocks } from "../../../../../src/worker-search/SearchIndexEncoding.js"
 import { createSearchIndexDbStub, DbStub, DbStubTransaction } from "./DbStub.js"
 import type { BrowserData } from "../../../../../src/app-env/ClientConstants.js"
 import { browserDataStub, createTestEntity } from "../../../TestUtils.js"
 import { aes256RandomKey, FIXED_IV } from "@tutao/crypto"
-import { ElementDataOS, SearchIndexMetaDataOS, SearchIndexOS } from "../../../../../src/common/api/worker/search/IndexTables.js"
+import { ElementDataOS, SearchIndexMetaDataOS, SearchIndexOS } from "../../../../../src/worker-search/IndexTables.js"
 import { object, when } from "testdouble"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { IndexedDbSearchFacade } from "../../../../../src/mail-app/workerUtils/index/IndexedDbSearchFacade"
-import { DbFacade } from "../../../../../src/common/api/worker/search/DbFacade"
-import { EncryptedDbWrapper } from "../../../../../src/common/api/worker/search/EncryptedDbWrapper"
+import { DbFacade } from "../../../../../src/worker-search/DbFacade"
+import { EncryptedDbWrapper } from "../../../../../src/worker-search/EncryptedDbWrapper"
 import {
 	encryptIndexKeyBase64,
 	encryptIndexKeyUint8Array,
 	encryptMetaData,
 	encryptSearchIndexEntry,
-} from "../../../../../src/common/api/worker/search/IndexEncryptionUtils"
+} from "../../../../../src/worker-search/IndexEncryptionUtils"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 type SearchIndexEntryWithType = SearchIndexEntry & {

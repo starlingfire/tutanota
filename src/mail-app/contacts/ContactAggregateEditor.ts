@@ -1,11 +1,11 @@
-import { Autocapitalize, TextField, TextFieldType } from "../../common/gui/base/TextField.js"
-import { lang, MaybeTranslation, TranslationKey } from "../../common/misc/LanguageViewModel"
+import { Autocapitalize, TextField, TextFieldType } from "../../gui-base/TextField.js"
+import { lang, MaybeTranslation, TranslationKey } from "../../main/misc/LanguageViewModel"
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
-import { Icons } from "../../common/gui/base/icons/Icons"
-import { animations, height, opacity } from "../../common/gui/animation/Animations"
-import { attachDropdown } from "../../common/gui/base/Dropdown.js"
-import { IconButton } from "../../common/gui/base/IconButton.js"
-import { ButtonSize } from "../../common/gui/base/ButtonSize.js"
+import { Icons } from "../../gui-base/icons/Icons"
+import { animations, height, opacity } from "../../main/gui/animation/Animations"
+import { attachDropdown } from "../../gui-base/Dropdown.js"
+import { IconButton } from "../../gui-base/IconButton.js"
+import { ButtonSize } from "../../gui-base/ButtonSize.js"
 
 export type AggregateEditorAttrs<AggregateType> = {
 	value: string

@@ -1,9 +1,9 @@
 import o from "@tutao/otest"
 import { matchers, object, verify } from "testdouble"
-import { DesktopUtils } from "../../../src/common/desktop/DesktopUtils"
-import { TempFs } from "../../../src/common/desktop/files/TempFs"
-import { ElectronExports } from "../../../src/common/desktop/ElectronExportTypes"
-import { CommandExecutor } from "../../../src/common/desktop/CommandExecutor"
+import { DesktopUtils } from "../../../src/desktop/DesktopUtils"
+import { TempFs } from "../../../src/desktop/files/TempFs"
+import { ElectronExports } from "../../../src/desktop/ElectronExportTypes"
+import { CommandExecutor } from "../../../src/desktop/CommandExecutor"
 import { App } from "electron"
 
 o.spec("DesktopUtils", function () {

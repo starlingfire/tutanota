@@ -1,12 +1,18 @@
 import o, { assertThrows, verify } from "@tutao/otest"
-import { MailFacade, phishingMarkerValue, validateMimeTypesForAttachments } from "../../../../../src/common/api/worker/facades/lazy/MailFacade.js"
+import { MailFacade, phishingMarkerValue, validateMimeTypesForAttachments } from "../../../../../src/worker-lazy/MailFacade.js"
 import { DataFile, elementIdPart, getElementId, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
-import { CryptoProtocolVersion, GroupType, MailAuthenticationStatus, MAX_NBR_OF_MAILS_SYNC_OPERATION, ReportedMailFieldType } from "../../../../../src/app-env"
+import {
+	CryptoProtocolVersion,
+	GroupType,
+	MailAuthenticationStatus,
+	MAX_NBR_OF_MAILS_SYNC_OPERATION,
+	ReportedMailFieldType,
+} from "../../../../../src/app-env/index"
 import { matchers, object, when } from "testdouble"
 import { CryptoFacade } from "../../../../../src/network/crypto/facades/CryptoFacade.js"
 import { IServiceExecutor } from "../../../../../src/network/ServiceRequest.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
-import { BlobFacade } from "../../../../../src/common/api/worker/facades/lazy/BlobFacade.js"
+import { BlobFacade } from "../../../../../src/worker-lazy/BlobFacade.js"
 import { UserFacade } from "../../../../../src/network/UserFacade"
 import { NativeFileApp } from "../../../../../src/native-bridge/common/FileApp.js"
 import { LoginFacade } from "../../../../../src/network/LoginFacade.js"
@@ -16,7 +22,7 @@ import { createTestEntity } from "../../../TestUtils.js"
 import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade.js"
 import { PublicEncryptionKeyProvider } from "../../../../../src/network/crypto/facades/PublicEncryptionKeyProvider.js"
 import { OwnerEncSessionKeyProvider } from "@tutao/network"
-import { Recipient } from "../../../../../src/common/api/common/recipients/Recipient"
+import { Recipient } from "../../../../../src/common/recipients/Recipient"
 import { AesKey, CryptoWrapper, VersionedEncryptedKey } from "@tutao/crypto"
 import { RecipientsNotFoundError } from "../../../../../src/network/crypto/error/RecipientsNotFoundError"
 import { KeyVerificationMismatchError } from "../../../../../src/network/crypto/error/KeyVerificationMismatchError"

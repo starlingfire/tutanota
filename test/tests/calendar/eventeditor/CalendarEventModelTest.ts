@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { AccountType, CalendarAttendeeStatus, EndType, RepeatPeriod } from "../../../../src/app-env"
+import { AccountType, CalendarAttendeeStatus, EndType, RepeatPeriod } from "../../../../src/app-env/index"
 import { func, matchers, object, verify, when } from "testdouble"
 import {
 	CalendarOperation,
@@ -13,12 +13,12 @@ import { clone, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { EntityClient } from "../../../../src/network/EntityClient.js"
 import { calendars, getDateInZone, makeUserController, otherAddress, ownerAddress, ownerAlias, ownerId, ownerMailAddress } from "../CalendarTestUtils.js"
 import { identity, noOp } from "@tutao/utils"
-import { RecipientsModel, ResolvableRecipient } from "../../../../src/common/api/main/RecipientsModel.js"
-import { LoginController } from "../../../../src/common/api/main/LoginController.js"
+import { RecipientsModel, ResolvableRecipient } from "../../../../src/main/RecipientsModel.js"
+import { LoginController } from "../../../../src/main/LoginController.js"
 import { createTestEntity } from "../../TestUtils.js"
-import { areExcludedDatesEqual, areRepeatRulesEqual } from "../../../../src/common/calendar/date/CalendarUtils.js"
-import { SendMailModel } from "../../../../src/common/mailFunctionality/SendMailModel.js"
-import { MailboxDetail } from "../../../../src/common/mailFunctionality/MailboxModel.js"
+import { areExcludedDatesEqual, areRepeatRulesEqual } from "../../../../src/date/CalendarUtils.js"
+import { SendMailModel } from "../../../../src/main/mailFunctionality/SendMailModel.js"
+import { MailboxDetail } from "../../../../src/main/mailFunctionality/MailboxModel.js"
 import { CalendarInviteHandler } from "../../../../src/calendar-app/calendar/view/CalendarInvites"
 
 o.spec("CalendarEventModel", function () {

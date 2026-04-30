@@ -18,22 +18,22 @@ import {
 	timestampToGeneratedId,
 	tutanotaTypeRefs,
 } from "@tutao/typerefs"
-import type { DatabaseEntry, DbKey, DbTransaction } from "../../../common/api/worker/search/DbFacade.js"
-import { b64UserIdHash, DbFacade } from "../../../common/api/worker/search/DbFacade.js"
+import type { DatabaseEntry, DbKey, DbTransaction } from "../../../worker-search/DbFacade.js"
+import { b64UserIdHash, DbFacade } from "../../../worker-search/DbFacade.js"
 import { contains, defer, downcast, isNotNull, millisToDays, neverNull, promiseMap } from "@tutao/utils"
-import { filterIndexMemberships } from "../../../common/api/common/utils/IndexUtils.js"
-import type { GroupData } from "../../../common/api/worker/search/SearchTypes.js"
-import { IndexingErrorReason } from "../../../common/api/worker/search/SearchTypes.js"
+import { filterIndexMemberships } from "../../../common/utils/IndexUtils.js"
+import type { GroupData } from "../../../worker-search/SearchTypes.js"
+import { IndexingErrorReason } from "../../../worker-search/SearchTypes.js"
 import { ContactIndexer } from "./ContactIndexer.js"
 import { MailIndexer } from "./MailIndexer.js"
 import { IndexerCore } from "./IndexerCore.js"
-import { DbError } from "../../../common/api/common/error/DbError.js"
-import type { QueuedBatch } from "../../../common/api/worker/EventQueue.js"
-import { EventQueue } from "../../../common/api/worker/EventQueue.js"
-import { MembershipRemovedError } from "../../../common/api/common/error/MembershipRemovedError.js"
-import { InvalidDatabaseStateError } from "../../../common/api/common/error/InvalidDatabaseStateError.js"
+import { DbError } from "../../../common-min/DbError.js"
+import type { QueuedBatch } from "../../../worker/EventQueue.js"
+import { EventQueue } from "../../../worker/EventQueue.js"
+import { MembershipRemovedError } from "../../../common-min/MembershipRemovedError.js"
+import { InvalidDatabaseStateError } from "../../../common-min/InvalidDatabaseStateError.js"
 import { EntityClient } from "../../../network/EntityClient.js"
-import { deleteObjectStores } from "../../../common/api/worker/utils/DbUtils.js"
+import { deleteObjectStores } from "../../../worker/utils/DbUtils.js"
 import {
 	_encryptKeyWithVersionedKey,
 	aes256EncryptSearchIndexEntry,
@@ -45,7 +45,7 @@ import {
 	random,
 	VersionedKey,
 } from "@tutao/crypto"
-import { InfoMessageHandler } from "../../../common/gui/InfoMessageHandler.js"
+import { InfoMessageHandler } from "../../../main/gui/InfoMessageHandler.js"
 import {
 	ElementDataOS,
 	EncryptedIndexerMetaData,
@@ -56,13 +56,13 @@ import {
 	SearchIndexOS,
 	SearchIndexWordsIndex,
 	SearchTermSuggestionsOS,
-} from "../../../common/api/worker/search/IndexTables.js"
+} from "../../../worker-search/IndexTables.js"
 import { KeyLoaderFacade } from "../../../network/crypto/facades/KeyLoaderFacade.js"
-import { getIndexerMetaData, updateEncryptionMetadata } from "../../../common/api/worker/facades/lazy/ConfigurationDatabase.js"
+import { getIndexerMetaData, updateEncryptionMetadata } from "../../../worker-lazy/ConfigurationDatabase.js"
 import { Indexer, IndexerInitParams } from "./Indexer"
-import { EncryptedDbWrapper } from "../../../common/api/worker/search/EncryptedDbWrapper"
+import { EncryptedDbWrapper } from "../../../worker-search/EncryptedDbWrapper"
 import { DateProvider } from "../../../utils/DateProvider"
-import { IndexingNotSupportedError } from "../../../common/api/common/error/IndexingNotSupportedError"
+import { IndexingNotSupportedError } from "../../../common-min/IndexingNotSupportedError"
 import { OutOfSyncError } from "../../../network/error/OutOfSyncError"
 
 export type InitParams = {

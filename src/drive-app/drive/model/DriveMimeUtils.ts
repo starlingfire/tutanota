@@ -1,6 +1,6 @@
-import { getFileExtension } from "../../../common/api/common/utils/FileUtils"
-import { Icons } from "../../../common/gui/base/icons/Icons"
-import { theme } from "../../../common/gui/theme"
+import { getFileExtension } from "../../../common/utils/FileUtils"
+import { Icons } from "../../../gui-base/icons/Icons"
+import { theme } from "../../../main/gui/theme"
 
 export enum FileType {
 	Generic,

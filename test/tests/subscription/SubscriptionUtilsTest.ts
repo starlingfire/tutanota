@@ -2,8 +2,8 @@ import o from "@tutao/otest"
 import { IServiceExecutor } from "../../../src/network/ServiceRequest.js"
 import { createUpgradePriceServiceMock, PLAN_PRICES } from "./priceTestUtils.js"
 
-import { getAvailableMatchingPlans } from "../../../src/common/subscription/utils/SubscriptionUtils.js"
-import { NewPaidPlans, PlanType } from "../../../src/app-env"
+import { getAvailableMatchingPlans } from "../../../src/settings/subscription/utils/SubscriptionUtils.js"
+import { NewPaidPlans, PlanType } from "../../../src/app-env/index"
 import { clone } from "@tutao/typerefs"
 
 o.spec("SubscriptionUtilsTest", function () {

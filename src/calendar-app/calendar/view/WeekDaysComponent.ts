@@ -1,12 +1,12 @@
-import { CalendarViewType } from "../../../common/api/common/utils/CommonCalendarUtils"
+import { CalendarViewType } from "../../../common/utils/CommonCalendarUtils"
 import { TabIndex, WeekStart } from "@tutao/app-env"
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { styles } from "../../../common/gui/styles"
+import { styles } from "../../../main/gui/styles"
 import { getDayCircleClass } from "../gui/CalendarGuiUtils"
-import { lang } from "../../../common/misc/LanguageViewModel"
-import { layout_size, px } from "../../../common/gui/size"
+import { lang } from "../../../main/misc/LanguageViewModel"
+import { layout_size, px } from "../../../main/gui/size"
 import { DaySelector, DaySelectorAttrs } from "../gui/day-selector/DaySelector"
-import { getStartOfTheWeekOffset } from "../../../common/misc/weekOffset"
+import { getStartOfTheWeekOffset } from "../../../main/misc/weekOffset"
 import { DateTime, DurationLikeObject } from "luxon"
 
 export enum HeaderVariant {

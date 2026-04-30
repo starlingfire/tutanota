@@ -1,16 +1,24 @@
 import o from "@tutao/otest"
 import { matchers, object, verify, when } from "testdouble"
 import { SpamClassifier } from "../../../src/mail-app/workerUtils/spamClassification/SpamClassifier"
-import { EncryptionAuthStatus, MailAuthenticationStatus, MailPhishingStatus, MailSetKind, MailState, ProcessingState, SpamDecision } from "../../../src/app-env"
-import { ClientClassifierType } from "../../../src/common/api/common/ClientClassifierType"
+import {
+	EncryptionAuthStatus,
+	MailAuthenticationStatus,
+	MailPhishingStatus,
+	MailSetKind,
+	MailState,
+	ProcessingState,
+	SpamDecision,
+} from "../../../src/app-env/index"
+import { ClientClassifierType } from "../../../src/common/ClientClassifierType"
 import { createTestEntity } from "../TestUtils"
 import { SERVER_CLASSIFIERS_TO_TRUST, SpamClassificationHandler } from "../../../src/mail-app/mail/model/SpamClassificationHandler"
-import { FolderSystem } from "../../../src/common/api/common/mail/FolderSystem"
+import { FolderSystem } from "../../../src/common/mail/FolderSystem"
 import { UnencryptedProcessInboxDatum } from "../../../src/mail-app/mail/model/ProcessInboxHandler"
-import { UserController } from "../../../src/common/api/main/UserController"
-import { ContactModel } from "../../../src/common/contactsFunctionality/ContactModel"
-import { MailFacade } from "../../../src/common/api/worker/facades/lazy/MailFacade"
-import { LoginController } from "../../../src/common/api/main/LoginController"
+import { UserController } from "../../../src/main/UserController"
+import { ContactModel } from "../../../src/main/contactsFunctionality/ContactModel"
+import { MailFacade } from "../../../src/worker-lazy/MailFacade"
+import { LoginController } from "../../../src/main/LoginController"
 import { assert, assertNotNull } from "@tutao/utils"
 import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 

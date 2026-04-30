@@ -1,11 +1,11 @@
-import { Editor } from "../../../common/gui/editor/Editor"
-import { isKeyPressed } from "../../../common/misc/KeyManager"
+import { Editor } from "../../../mail-editor/editor/Editor"
+import { isKeyPressed } from "../../../main/misc/KeyManager"
 import { downcast, getFirstOrThrow } from "@tutao/utils"
 import { Keys } from "@tutao/app-env"
 import { TEMPLATE_SHORTCUT_PREFIX, TemplatePopupModel } from "../model/TemplatePopupModel.js"
-import { lang, languageByCode, LanguageViewModel } from "../../../common/misc/LanguageViewModel"
-import { Dropdown } from "../../../common/gui/base/Dropdown.js"
-import { modal } from "../../../common/gui/base/Modal"
+import { lang, languageByCode, LanguageViewModel } from "../../../main/misc/LanguageViewModel"
+import { Dropdown } from "../../../gui-base/Dropdown.js"
+import { modal } from "../../../gui-base/Modal"
 import { showTemplatePopupInEditor } from "./TemplatePopup.js"
 
 export function registerTemplateShortcutListener(editor: Editor, templateModel: TemplatePopupModel): TemplateShortcutListener {

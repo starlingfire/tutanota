@@ -1,9 +1,9 @@
-import { Router } from "../../../common/gui/ScopedRouter"
-import { QuickAction } from "../../../common/misc/quickactions/QuickActionsModel"
-import { DRIVE_PREFIX } from "../../../common/misc/RouteChange"
+import { Router } from "../../../main/gui/ScopedRouter"
+import { QuickAction } from "../../../main/misc/quickactions/QuickActionsModel"
+import { DRIVE_PREFIX } from "../../../main/misc/RouteChange"
 import { showNewFileDialog, showNewFolderDialog } from "../view/DriveGuiUtils"
 import { DriveViewModel } from "../view/DriveViewModel"
-import { lang } from "../../../common/misc/LanguageViewModel"
+import { lang } from "../../../main/misc/LanguageViewModel"
 
 export async function quickDriveActions(router: Router, driveViewModel: DriveViewModel): Promise<readonly QuickAction[]> {
 	const driveTabAction: QuickAction = {

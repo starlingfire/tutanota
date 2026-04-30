@@ -5,15 +5,15 @@ import {
 	UnencryptedPopulateClientSpamTrainingDatum,
 } from "../../../../../../src/mail-app/workerUtils/spamClassification/SpamClassifierDataDealer"
 import { compareNewestFirst, GENERATED_MIN_ID, getElementId, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
-import { SpamDecision } from "../../../../../../src/app-env"
+import { SpamDecision } from "../../../../../../src/app-env/index"
 import { matchers, object, verify, when } from "testdouble"
 import { EntityClient } from "../../../../../../src/network/EntityClient"
 import { BulkMailLoader } from "../../../../../../src/mail-app/workerUtils/index/BulkMailLoader"
-import { MailFacade } from "../../../../../../src/common/api/worker/facades/lazy/MailFacade"
+import { MailFacade } from "../../../../../../src/worker-lazy/MailFacade"
 import { createTestEntity } from "../../../../TestUtils"
-import { DEFAULT_IS_SPAM_CONFIDENCE } from "../../../../../../src/common/api/common/utils/spamClassificationUtils/SpamMailProcessor"
+import { DEFAULT_IS_SPAM_CONFIDENCE } from "../../../../../../src/common/utils/spamClassificationUtils/SpamMailProcessor"
 import { last } from "@tutao/utils"
-import { MailSetKind, MAX_NBR_OF_MAILS_SYNC_OPERATION } from "../../../../../../src/app-env"
+import { MailSetKind, MAX_NBR_OF_MAILS_SYNC_OPERATION } from "../../../../../../src/app-env/index"
 
 const { anything } = matchers
 

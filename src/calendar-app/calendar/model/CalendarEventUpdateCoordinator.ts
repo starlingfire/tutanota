@@ -1,12 +1,12 @@
-import { WebsocketConnectivityModel } from "../../../common/misc/WebsocketConnectivityModel"
+import { WebsocketConnectivityModel } from "../../../main/misc/WebsocketConnectivityModel"
 import { CalendarModel, NoOwnerEncSessionKeyForCalendarEventError } from "./CalendarModel"
-import { EventController } from "../../../common/api/main/EventController"
+import { EventController } from "../../../main/EventController"
 
 import { elementIdPart, entityUpdateUtils, tutanotaTypeRefs } from "@tutao/typerefs"
 import * as restError from "@tutao/rest-client/error"
 import { EntityClient } from "../../../network/EntityClient"
-import { MailboxModel } from "../../../common/mailFunctionality/MailboxModel"
-import { SyncTracker } from "../../../common/api/main/SyncTracker"
+import { MailboxModel } from "../../../main/mailFunctionality/MailboxModel"
+import { SyncTracker } from "../../../main/SyncTracker"
 import { OperationType } from "@tutao/app-env"
 
 const TAG = "[CalendarEventUpdateCoordinator]"

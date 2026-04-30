@@ -1,21 +1,21 @@
 import { clone, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
-import { locator } from "../../common/api/main/CommonLocator.js"
-import { DialogHeaderBarAttrs } from "../../common/gui/base/DialogHeaderBar.js"
-import { ButtonType } from "../../common/gui/base/Button.js"
-import { Dialog } from "../../common/gui/base/Dialog.js"
+import { locator } from "../../main/CommonLocator.js"
+import { DialogHeaderBarAttrs } from "../../gui-base/DialogHeaderBar.js"
+import { ButtonType } from "../../gui-base/Button.js"
+import { Dialog } from "../../gui-base/Dialog.js"
 import m, { Children, Component, Vnode } from "mithril"
-import { TextField } from "../../common/gui/base/TextField.js"
-import { component_size, px, size } from "../../common/gui/size.js"
-import { IconButton } from "../../common/gui/base/IconButton.js"
-import { Icons } from "../../common/gui/base/icons/Icons.js"
-import { MailRecipientsTextField } from "../../common/gui/MailRecipientsTextField.js"
-import { RecipientsSearchModel } from "../../common/misc/RecipientsSearchModel.js"
+import { TextField } from "../../gui-base/TextField.js"
+import { component_size, px, size } from "../../main/gui/size.js"
+import { IconButton } from "../../gui-base/IconButton.js"
+import { Icons } from "../../gui-base/icons/Icons.js"
+import { MailRecipientsTextField } from "../../main/gui/MailRecipientsTextField.js"
+import { RecipientsSearchModel } from "../../main/misc/RecipientsSearchModel.js"
 import { lazy, noOp } from "@tutao/utils"
-import { lang, TranslationKey } from "../../common/misc/LanguageViewModel.js"
+import { lang, TranslationKey } from "../../main/misc/LanguageViewModel.js"
 import { Keys } from "@tutao/app-env"
-import { isMailAddress } from "../../common/misc/FormatValidator.js"
-import { cleanMailAddress } from "../../common/api/common/utils/CommonCalendarUtils.js"
-import { GroupNameData } from "../../common/sharing/model/GroupSettingsModel"
+import { isMailAddress } from "../../main/misc/FormatValidator.js"
+import { cleanMailAddress } from "../../common/utils/CommonCalendarUtils.js"
+import { GroupNameData } from "../../sharing/model/GroupSettingsModel"
 import { ContactListEditorModel } from "./ContactListEditorModel"
 
 export async function showContactListEditor(
@@ -76,7 +76,7 @@ export async function showContactListEditor(
 }
 
 export async function showContactListNameEditor(contactListNameData: Readonly<GroupNameData>, save: (data: GroupNameData) => void): Promise<void> {
-	const { GroupSettingNameInputFields } = await import("../../common/sharing/view/GroupSettingNameInputFields")
+	const { GroupSettingNameInputFields } = await import("../../sharing/view/GroupSettingNameInputFields")
 
 	const newData = clone<GroupNameData>(contactListNameData)
 	const form: () => Children = () => m(GroupSettingNameInputFields, { groupNameData: newData })

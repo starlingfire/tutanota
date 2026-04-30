@@ -1,11 +1,11 @@
-import type { Language, LanguageCode, TranslationKey } from "../../common/misc/LanguageViewModel"
-import { lang, languageByCode, languages } from "../../common/misc/LanguageViewModel"
+import type { Language, LanguageCode, TranslationKey } from "../../main/misc/LanguageViewModel"
+import { lang, languageByCode, languages } from "../../main/misc/LanguageViewModel"
 import { clone, getElementId, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
 import { difference, downcast, getFirstOrThrow, remove } from "@tutao/utils"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import type { EntityClient } from "../../network/EntityClient"
-import { UserError } from "../../common/api/main/UserError"
+import { UserError } from "../../main/UserError"
 
 export class TemplateEditorModel {
 	template: tutanotaTypeRefs.EmailTemplate

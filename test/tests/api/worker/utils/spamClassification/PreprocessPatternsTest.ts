@@ -14,8 +14,8 @@ import {
 	ML_SPECIAL_CHARACTER_TOKEN,
 	ML_URL_REGEX,
 	ML_URL_TOKEN,
-} from "../../../../../../src/common/api/common/utils/spamClassificationUtils/PreprocessPatterns"
-import { isMailAddress } from "../../../../../../src/common/misc/FormatValidator"
+} from "../../../../../../src/common/utils/spamClassificationUtils/PreprocessPatterns"
+import { isMailAddress } from "../../../../../../src/main/misc/FormatValidator"
 
 o.spec("PreprocessPatterns", () => {
 	const otherNumberFormats = [

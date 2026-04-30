@@ -1,18 +1,18 @@
 import m from "mithril"
-import { Dialog } from "../../common/gui/base/Dialog"
-import { lang, TranslationKey } from "../../common/misc/LanguageViewModel"
+import { Dialog } from "../../gui-base/Dialog"
+import { lang, TranslationKey } from "../../main/misc/LanguageViewModel"
 import { assertMainOrNode, InboxRuleType, MailSetKind, UpgradePromptType } from "@tutao/app-env"
-import { isDomainName, isMailAddress, isRegularExpression } from "../../common/misc/FormatValidator"
+import { isDomainName, isMailAddress, isRegularExpression } from "../../main/misc/FormatValidator"
 import { getInboxRuleTypeNameMapping } from "../mail/model/InboxRuleHandler"
 import { elementIdPart, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
-import type { MailboxDetail } from "../../common/mailFunctionality/MailboxModel.js"
+import type { MailboxDetail } from "../../main/mailFunctionality/MailboxModel.js"
 import stream from "mithril/stream"
-import { DropDownSelector } from "../../common/gui/base/DropDownSelector.js"
-import { Autocapitalize, TextField } from "../../common/gui/base/TextField.js"
+import { DropDownSelector } from "../../gui-base/DropDownSelector.js"
+import { Autocapitalize, TextField } from "../../gui-base/TextField.js"
 import { neverNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
-import { showNotAvailableForFreeDialog } from "../../common/misc/SubscriptionDialogs"
-import { locator } from "../../common/api/main/CommonLocator"
+import { showNotAvailableForFreeDialog } from "../../main/misc/SubscriptionDialogs"
+import { locator } from "../../main/CommonLocator"
 import { mailLocator } from "../mailLocator.js"
 import {
 	assertSystemFolderOfType,
@@ -21,8 +21,8 @@ import {
 	getIndentedFolderNameForDropdown,
 	getPathToFolderString,
 } from "../mail/model/MailUtils.js"
-import type { IndentedFolder } from "../../common/api/common/mail/FolderSystem.js"
-import { Checkbox } from "../../common/gui/base/Checkbox"
+import type { IndentedFolder } from "../../common/mail/FolderSystem.js"
+import { Checkbox } from "../../gui-base/Checkbox"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 
 assertMainOrNode()

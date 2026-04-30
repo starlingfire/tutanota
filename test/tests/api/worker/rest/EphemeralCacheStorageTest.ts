@@ -1,5 +1,5 @@
 import o, { verify } from "@tutao/otest"
-import { EphemeralCacheStorage } from "../../../../../src/common/api/worker/rest/EphemeralCacheStorage.js"
+import { EphemeralCacheStorage } from "../../../../../src/worker/rest/EphemeralCacheStorage.js"
 import { ServerModelParsedInstance, TypeModelResolver } from "@tutao/typerefs"
 import { clientInitializedTypeModelResolver, createTestEntity, modelMapperFromTypeModelResolver, removeOriginals } from "../../../TestUtils.js"
 import { ModelMapper } from "@tutao/instance-pipeline"

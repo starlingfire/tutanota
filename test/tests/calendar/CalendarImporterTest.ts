@@ -9,12 +9,12 @@ import {
 } from "../../../src/calendar-app/calendar/export/CalendarExporter.js"
 import { sysTypeRefs } from "@tutao/typerefs"
 import { DateTime } from "luxon"
-import { CalendarAttendeeStatus, EndType, RepeatPeriod } from "../../../src/app-env"
-import { getAllDayDateUTC } from "../../../src/common/api/common/utils/CommonCalendarUtils.js"
+import { CalendarAttendeeStatus, EndType, RepeatPeriod } from "../../../src/app-env/index"
+import { getAllDayDateUTC } from "../../../src/common/utils/CommonCalendarUtils.js"
 import { getDateInZone } from "./CalendarTestUtils.js"
 import { getFirstOrThrow, Require } from "@tutao/utils"
 import { createTestEntity } from "../TestUtils.js"
-import { getAllDayDateUTCFromZone } from "../../../src/common/calendar/date/CalendarUtils.js"
+import { getAllDayDateUTCFromZone } from "../../../src/date/CalendarUtils.js"
 import {
 	checkURLString,
 	EventImportRejectionReason,
@@ -25,7 +25,7 @@ import {
 	ParsedCalendarData,
 	ParsedEvent,
 	sortOutParsedEvents,
-} from "../../../src/common/calendar/gui/ImportExportUtils.js"
+} from "../../../src/date-gui/ImportExportUtils.js"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 
 const zone = "Europe/Berlin"

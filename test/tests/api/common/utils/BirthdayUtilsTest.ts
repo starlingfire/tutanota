@@ -1,8 +1,8 @@
 import o from "@tutao/otest"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { birthdayToIsoDate, isoDateToBirthday } from "../../../../../src/common/api/common/utils/BirthdayUtils.js"
-import { ParsingError } from "../../../../../src/common/api/common/error/ParsingError.js"
-import { TutanotaError } from "../../../../../src/app-env"
+import { birthdayToIsoDate, isoDateToBirthday } from "../../../../../src/common/utils/BirthdayUtils.js"
+import { ParsingError } from "../../../../../src/common-min/ParsingError.js"
+import { TutanotaError } from "../../../../../src/app-env/index"
 import { createTestEntity } from "../../../TestUtils.js"
 
 o.spec("BirthdayUtils", function () {

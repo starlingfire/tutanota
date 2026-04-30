@@ -2,7 +2,7 @@ import o from "@tutao/otest"
 import { func, matchers, object, when } from "testdouble"
 import { tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
 import * as restError from "@tutao/rest-client/error"
-import { MailExportTokenFacade } from "../../../../../src/common/api/worker/facades/lazy/MailExportTokenFacade.js"
+import { MailExportTokenFacade } from "../../../../../src/worker-lazy/MailExportTokenFacade.js"
 import { ServiceExecutor } from "@tutao/network"
 
 o.spec("MailExportTokenFacade", () => {

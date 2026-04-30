@@ -4,7 +4,7 @@ import { neverNull } from "@tutao/utils"
 import { vCardFileToVCards, vCardListToContacts } from "../../../src/mail-app/contacts/VCardImporter.js"
 // @ts-ignore[untyped-import]
 import en from "../../../src/mail-app/translations/en.js"
-import { lang } from "../../../src/common/misc/LanguageViewModel.js"
+import { lang } from "../../../src/main/misc/LanguageViewModel.js"
 
 o.spec("VCardImporterTest", function () {
 	o.before(async function () {

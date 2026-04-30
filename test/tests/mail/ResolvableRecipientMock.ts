@@ -1,8 +1,8 @@
-import { ResolvableRecipient } from "../../../src/common/api/main/RecipientsModel.js"
-import { Recipient, RecipientType } from "../../../src/common/api/common/recipients/Recipient.js"
+import { ResolvableRecipient } from "../../../src/main/RecipientsModel.js"
+import { Recipient, RecipientType } from "../../../src/common/recipients/Recipient.js"
 import { LazyLoaded } from "@tutao/utils"
-import { createNewContact, isTutaMailAddress } from "../../../src/common/mailFunctionality/SharedMailUtils.js"
-import { PresentableKeyVerificationState } from "../../../src/app-env"
+import { createNewContact, isTutaMailAddress } from "../../../src/main/mailFunctionality/SharedMailUtils.js"
+import { PresentableKeyVerificationState } from "../../../src/app-env/index"
 import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 
 /**

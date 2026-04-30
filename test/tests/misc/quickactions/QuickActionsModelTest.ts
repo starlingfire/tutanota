@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
-import { QuickAction, QuickActionsModel } from "../../../../src/common/misc/quickactions/QuickActionsModel"
+import { QuickAction, QuickActionsModel } from "../../../../src/main/misc/quickactions/QuickActionsModel"
 import { func } from "testdouble"
-import { assertWorkerOrNode } from "../../../../src/app-env"
+import { assertWorkerOrNode } from "../../../../src/app-env/index"
 import { addAll } from "@tutao/utils"
 import { verify } from "@tutao/otest"
 

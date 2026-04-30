@@ -2,8 +2,8 @@ import o from "@tutao/otest"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { mockAttribute, unmockAttribute } from "@tutao/otest"
 import { getDayShifted, getStartOfDay, getStartOfNextDay } from "@tutao/utils"
-import { lang } from "../../../src/common/misc/LanguageViewModel.js"
-import { formatActivateState, isNotificationCurrentlyActive } from "../../../src/common/misc/OutOfOfficeNotificationUtils.js"
+import { lang } from "../../../src/main/misc/LanguageViewModel.js"
+import { formatActivateState, isNotificationCurrentlyActive } from "../../../src/main/misc/OutOfOfficeNotificationUtils.js"
 import { createTestEntity } from "../TestUtils.js"
 
 o.spec("OutOfOfficeNotificationTest", function () {

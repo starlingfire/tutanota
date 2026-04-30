@@ -1,10 +1,10 @@
 import m, { Children, Vnode } from "mithril"
-import { IconButton } from "../../../common/gui/base/IconButton.js"
-import { Icons } from "../../../common/gui/base/icons/Icons.js"
-import { DROPDOWN_MARGIN, PosRect } from "../../../common/gui/base/Dropdown.js"
-import { MobileBottomActionBar } from "../../../common/gui/MobileBottomActionBar.js"
+import { IconButton } from "../../../gui-base/IconButton.js"
+import { Icons } from "../../../gui-base/icons/Icons.js"
+import { DROPDOWN_MARGIN, PosRect } from "../../../gui-base/Dropdown.js"
+import { MobileBottomActionBar } from "../../../main/gui/MobileBottomActionBar.js"
 import { LabelsPopupOpts, ShowMoveMailsDropdownOpts } from "./MailGuiUtils"
-import { component_size, px } from "../../../common/gui/size"
+import { component_size, px } from "../../../main/gui/size"
 
 export interface MobileMailMultiselectionActionBarAttrs {
 	selectNone: () => unknown

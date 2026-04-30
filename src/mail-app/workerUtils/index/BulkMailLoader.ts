@@ -6,7 +6,7 @@ import { tutanotaTypeRefs, TypeRef } from "@tutao/typerefs"
 import { SomeEntity } from "@tutao/typerefs"
 import { cryptoUtils } from "@tutao/crypto"
 import { ProgrammingError } from "@tutao/app-env"
-import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade"
+import { MailFacade } from "../../../worker-lazy/MailFacade"
 
 export const ENTITY_INDEXER_CHUNK = 20
 export const MAIL_INDEXER_CHUNK = 100

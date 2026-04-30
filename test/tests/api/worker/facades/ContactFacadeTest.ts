@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { ContactFacade } from "../../../../../src/common/api/worker/facades/lazy/ContactFacade.js"
+import { ContactFacade } from "../../../../../src/worker-lazy/ContactFacade.js"
 import { object, verify } from "testdouble"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { createFilledContact } from "../../../contacts/VCardExporterTest.js"

@@ -5,8 +5,8 @@ import {
 	mailAddressToFirstAndLastName,
 	parseMailtoUrl,
 	stringToNameAndMailAddress,
-} from "../../../../src/common/misc/parsing/MailAddressParser.js"
-import { isMailAddress } from "../../../../src/common/misc/FormatValidator.js"
+} from "../../../../src/main/misc/parsing/MailAddressParser.js"
+import { isMailAddress } from "../../../../src/main/misc/FormatValidator.js"
 
 o.spec("MailAddressParser", function () {
 	o("parseMailtoUrl single address", function () {

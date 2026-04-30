@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { CHECK_INTERVAL, SLEEP_INTERVAL, SleepDetector } from "../../../../../src/common/api/worker/utils/SleepDetector.js"
+import { CHECK_INTERVAL, SLEEP_INTERVAL, SleepDetector } from "../../../../../src/worker/utils/SleepDetector.js"
 import { SchedulerMock } from "../../../TestUtils.js"
 import { func, object, verify, when } from "testdouble"
 import { assertNotNull } from "@tutao/utils"

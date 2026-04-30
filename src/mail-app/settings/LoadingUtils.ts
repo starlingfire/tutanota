@@ -1,6 +1,6 @@
 import { neverNull, promiseMap } from "@tutao/utils"
 import { getGroupInfoDisplayName, getUserGroupMemberships } from "../../network/GroupUtils"
-import { locator } from "../../common/api/main/CommonLocator"
+import { locator } from "../../main/CommonLocator"
 import { sysTypeRefs } from "@tutao/typerefs"
 import { GroupType } from "@tutao/app-env"
 

@@ -5,7 +5,7 @@ import {
 	getPasswordStrength,
 	isSecurePassword,
 	scaleToVisualPasswordStrength,
-} from "../../../src/common/misc/passwords/PasswordUtils.js"
+} from "../../../src/main/misc/passwords/PasswordUtils.js"
 
 o.spec("PasswordUtilsTest", function () {
 	function checkStrength(pw, min, max) {

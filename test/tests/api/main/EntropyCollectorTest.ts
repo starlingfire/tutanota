@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { EntropyCollector } from "../../../../src/common/api/main/EntropyCollector.js"
+import { EntropyCollector } from "../../../../src/main/EntropyCollector.js"
 import { EntropyDataChunk, EntropyFacade } from "../../../../src/network/crypto/facades/EntropyFacade.js"
 import { matchers, object, when } from "testdouble"
 import { SchedulerMock } from "../../TestUtils.js"

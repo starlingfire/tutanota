@@ -4,19 +4,19 @@ import {
 	calendarEventHasMoreThanOneOccurrencesLeft,
 	CalendarTimeRange,
 	getStartOfDayWithZone,
-} from "../../../../common/calendar/date/CalendarUtils.js"
+} from "../../../../date/CalendarUtils.js"
 import { CalendarEventModel, CalendarOperation, EventSaveResult, EventType, getNonOrganizerAttendees } from "../eventeditor-model/CalendarEventModel.js"
 import * as restError from "@tutao/rest-client/error"
 import { CalendarInfoBase, CalendarModel } from "../../model/CalendarModel.js"
 import { CalendarAttendeeStatus, EndType, ProgrammingError } from "@tutao/app-env"
 import m from "mithril"
 import { deepEqual, incrementDate, isNotEmpty, LazyLoaded, Thunk } from "@tutao/utils"
-import { CalendarEventUidIndexEntry } from "../../../../common/api/worker/facades/lazy/CalendarFacade.js"
+import { CalendarEventUidIndexEntry } from "../../../../worker-lazy/CalendarFacade.js"
 import { EventEditorDialog } from "../eventeditor-view/CalendarEventEditDialog.js"
-import { convertTextToHtml } from "../../../../common/misc/Formatter.js"
-import { prepareCalendarDescription } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
-import { SearchToken } from "../../../../common/api/common/utils/QueryTokenUtils"
-import { lang } from "../../../../common/misc/LanguageViewModel.js"
+import { convertTextToHtml } from "../../../../main/misc/Formatter.js"
+import { prepareCalendarDescription } from "../../../../common/utils/CommonCalendarUtils.js"
+import { SearchToken } from "../../../../common/utils/QueryTokenUtils"
+import { lang } from "../../../../main/misc/LanguageViewModel.js"
 import { EventWrapper } from "../../view/CalendarViewModel"
 import { CalendarInviteHandler } from "../../view/CalendarInvites"
 
@@ -373,7 +373,7 @@ export class CalendarEventPreviewViewModel {
 	}
 
 	async sanitizeDescription(): Promise<void> {
-		const { getHtmlSanitizer } = await import("../../../../common/misc/HtmlSanitizer.js")
+		const { getHtmlSanitizer } = await import("../../../../sanitizer/HtmlSanitizer.js")
 		this.sanitizedDescription = prepareCalendarDescription(
 			this.calendarEvent.description,
 			(s) =>

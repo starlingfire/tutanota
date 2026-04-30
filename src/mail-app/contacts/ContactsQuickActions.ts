@@ -1,10 +1,10 @@
 import { EntityClient } from "../../network/EntityClient"
-import { ContactModel } from "../../common/contactsFunctionality/ContactModel"
-import { lang } from "../../common/misc/LanguageViewModel"
-import { Router } from "../../common/gui/ScopedRouter"
+import { ContactModel } from "../../main/contactsFunctionality/ContactModel"
+import { lang } from "../../main/misc/LanguageViewModel"
+import { Router } from "../../main/gui/ScopedRouter"
 import { ContactEditor } from "./ContactEditor"
-import { CONTACTS_PREFIX } from "../../common/misc/RouteChange"
-import { QuickAction } from "../../common/misc/quickactions/QuickActionsModel"
+import { CONTACTS_PREFIX } from "../../main/misc/RouteChange"
+import { QuickAction } from "../../main/misc/quickactions/QuickActionsModel"
 
 export async function quickContactsActions(contactModel: ContactModel, router: Router, entityClient: EntityClient): Promise<readonly QuickAction[]> {
 	const newContactAction: QuickAction = {

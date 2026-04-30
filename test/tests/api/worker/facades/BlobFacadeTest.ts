@@ -1,5 +1,5 @@
 import o, { assertThrows } from "@tutao/otest"
-import { BLOB_SERVICE_REST_PATH, BlobFacade, parseMultipleBlobsResponse } from "../../../../../src/common/api/worker/facades/lazy/BlobFacade.js"
+import { BLOB_SERVICE_REST_PATH, BlobFacade, parseMultipleBlobsResponse } from "../../../../../src/worker-lazy/BlobFacade.js"
 import { MAX_BLOB_SIZE_BYTES, RestClient, restSuspension } from "@tutao/rest-client"
 import { HttpMethod, RestClientOptions } from "@tutao/rest-client/types"
 import { NativeFileApp } from "../../../../../src/native-bridge/common/FileApp.js"
@@ -19,11 +19,11 @@ import { instance, matchers, object, verify, when } from "testdouble"
 import { aes256RandomKey, aesDecrypt, aesEncrypt } from "@tutao/crypto"
 import { arrayEquals, base64ExtToBase64, base64ToUint8Array, concat, neverNull, stringToUtf8Uint8Array } from "@tutao/utils"
 import { CryptoFacade } from "../../../../../src/network/crypto/facades/CryptoFacade.js"
-import { FileReference } from "../../../../../src/common/api/common/utils/FileUtils.js"
+import { FileReference } from "../../../../../src/common/utils/FileUtils.js"
 import { BlobAccessTokenFacade } from "../../../../../src/network/facades/BlobAccessTokenFacade.js"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, withOverriddenEnv } from "../../../TestUtils.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
-import { TransferId } from "../../../../../src/common/api/common/drive/DriveTypes"
+import { TransferId } from "../../../../../src/common/drive/DriveTypes"
 
 const { anything, captor } = matchers
 

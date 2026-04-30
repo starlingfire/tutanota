@@ -1,30 +1,30 @@
 import m, { Children } from "mithril"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
 import { LazyLoaded, memoized, noOp } from "@tutao/utils"
-import { GroupDetailsView } from "../../../common/settings/groups/GroupDetailsView.js"
+import { GroupDetailsView } from "../../../settings/groups/GroupDetailsView.js"
 import * as AddGroupDialog from "./AddGroupDialog.js"
-import { Icon } from "../../../common/gui/base/Icon.js"
-import { Icons } from "../../../common/gui/base/icons/Icons.js"
-import { locator } from "../../../common/api/main/CommonLocator.js"
-import { ListColumnWrapper } from "../../../common/gui/ListColumnWrapper.js"
+import { Icon } from "../../../gui-base/Icon.js"
+import { Icons } from "../../../gui-base/icons/Icons.js"
+import { locator } from "../../../main/CommonLocator.js"
+import { ListColumnWrapper } from "../../../main/gui/ListColumnWrapper.js"
 import { assertMainOrNode, UpgradePromptType } from "@tutao/app-env"
 import { GroupDetailsModel } from "./GroupDetailsModel.js"
-import { SelectableRowContainer, SelectableRowSelectedSetter, setVisibility } from "../../../common/gui/SelectableRowContainer.js"
+import { SelectableRowContainer, SelectableRowSelectedSetter, setVisibility } from "../../../main/gui/SelectableRowContainer.js"
 import Stream from "mithril/stream"
-import { List, ListAttrs, MultiselectMode, RenderConfig } from "../../../common/gui/base/List.js"
-import { component_size } from "../../../common/gui/size.js"
-import { ListElementListModel } from "../../../common/misc/ListElementListModel.js"
+import { List, ListAttrs, MultiselectMode, RenderConfig } from "../../../gui-base/List.js"
+import { component_size } from "../../../main/gui/size.js"
+import { ListElementListModel } from "../../../main/misc/ListElementListModel.js"
 import { compareGroupInfos } from "../../../network/GroupUtils.js"
 import * as restError from "@tutao/rest-client/error"
-import { listSelectionKeyboardShortcuts, onlySingleSelection, VirtualRow } from "../../../common/gui/base/ListUtils.js"
-import { keyManager } from "../../../common/misc/KeyManager.js"
-import { BaseSearchBar, BaseSearchBarAttrs } from "../../../common/gui/base/BaseSearchBar.js"
-import { lang } from "../../../common/misc/LanguageViewModel.js"
-import ColumnEmptyMessageBox from "../../../common/gui/base/ColumnEmptyMessageBox.js"
-import { theme } from "../../../common/gui/theme.js"
-import { IconButton } from "../../../common/gui/base/IconButton.js"
-import { ListAutoSelectBehavior } from "../../../common/misc/DeviceConfig.js"
-import { UpdatableSettingsViewer } from "../../../common/settings/Interfaces.js"
+import { listSelectionKeyboardShortcuts, onlySingleSelection, VirtualRow } from "../../../gui-base/ListUtils.js"
+import { keyManager } from "../../../main/misc/KeyManager.js"
+import { BaseSearchBar, BaseSearchBarAttrs } from "../../../gui-base/BaseSearchBar.js"
+import { lang } from "../../../main/misc/LanguageViewModel.js"
+import ColumnEmptyMessageBox from "../../../gui-base/ColumnEmptyMessageBox.js"
+import { theme } from "../../../main/gui/theme.js"
+import { IconButton } from "../../../gui-base/IconButton.js"
+import { ListAutoSelectBehavior } from "../../../main/misc/DeviceConfig.js"
+import { UpdatableSettingsViewer } from "../../../settings/Interfaces.js"
 
 assertMainOrNode()
 const className = "group-list"
@@ -133,7 +133,7 @@ export class GroupListView implements UpdatableSettingsViewer {
 			AddGroupDialog.show()
 		} else {
 			const msg = lang.makeTranslation("upgrade_text", lang.get("newPaidPlanRequired_msg") + " " + lang.get("sharedMailboxesMultiUser_msg"))
-			const wizard = await import("../../../common/subscription/UpgradeSubscriptionWizard")
+			const wizard = await import("../../../settings/subscription/UpgradeSubscriptionWizard")
 			await wizard.showUpgradeWizard({ upgradePromptType: UpgradePromptType.SHARED_MAILBOX, logins: locator.logins, msg })
 		}
 	}

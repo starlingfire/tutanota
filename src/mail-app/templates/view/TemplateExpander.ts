@@ -1,13 +1,13 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { component_size, px, size } from "../../../common/gui/size"
+import { component_size, px, size } from "../../../main/gui/size"
 import { Keys } from "@tutao/app-env"
 import { TemplatePopupModel } from "../model/TemplatePopupModel.js"
-import { isKeyPressed } from "../../../common/misc/KeyManager"
+import { isKeyPressed } from "../../../main/misc/KeyManager"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { TEMPLATE_POPUP_HEIGHT } from "./TemplateConstants.js"
 import { memoized } from "@tutao/utils"
-import { getHtmlSanitizer, HtmlSanitizer } from "../../../common/misc/HtmlSanitizer.js"
-import { theme } from "../../../common/gui/theme.js"
+import { getHtmlSanitizer, HtmlSanitizer } from "../../../sanitizer/HtmlSanitizer.js"
+import { theme } from "../../../main/gui/theme.js"
 
 /**
  * TemplateExpander is the right side that is rendered within the Popup. Consists of Dropdown, Content and Button.

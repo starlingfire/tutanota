@@ -1,9 +1,9 @@
 import o from "@tutao/otest"
-import { evaluateRatingEligibility, isEventHappyMoment, RatingDisallowReason } from "../../../src/common/ratings/UserSatisfactionUtils.js"
-import { DeviceConfig } from "../../../src/common/misc/DeviceConfig.js"
+import { evaluateRatingEligibility, isEventHappyMoment, RatingDisallowReason } from "../../../src/settings/ratings/UserSatisfactionUtils.js"
+import { DeviceConfig } from "../../../src/main/misc/DeviceConfig.js"
 import { object, verify, when } from "testdouble"
-import { CommonLocator, initCommonLocator } from "../../../src/common/api/main/CommonLocator.js"
-import { UserController } from "../../../src/common/api/main/UserController.js"
+import { CommonLocator, initCommonLocator } from "../../../src/main/CommonLocator.js"
+import { UserController } from "../../../src/main/UserController.js"
 import { isApp, PlanType } from "@tutao/app-env"
 
 o.spec("UserSatisfactionDialog", () => {

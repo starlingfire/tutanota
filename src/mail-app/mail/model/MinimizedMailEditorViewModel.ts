@@ -1,5 +1,5 @@
-import type { Dialog } from "../../../common/gui/base/Dialog"
-import type { SendMailModel } from "../../../common/mailFunctionality/SendMailModel.js"
+import type { Dialog } from "../../../gui-base/Dialog"
+import type { SendMailModel } from "../../../main/mailFunctionality/SendMailModel.js"
 import { lastThrow, remove } from "@tutao/utils"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { isSameId } from "@tutao/typerefs"

@@ -8,7 +8,7 @@ import {
 	iterateBinaryBlocks,
 	numberOfBytes,
 	removeBinaryBlockRanges,
-} from "../../../../../src/common/api/worker/search/SearchIndexEncoding.js"
+} from "../../../../../src/worker-search/SearchIndexEncoding.js"
 import { spy as makeSpy } from "@tutao/otest"
 import { concat } from "@tutao/utils"
 

@@ -3,11 +3,11 @@ import { EventDragHandler, EventDragHandlerCallbacks } from "../../../src/calend
 import { defer, downcast } from "@tutao/utils"
 import type { DraggedEventContainer } from "../../../src/calendar-app/calendar/view/CalendarViewModel.js"
 import { makeEvent } from "./CalendarTestUtils.js"
-import { isAllDayEvent } from "../../../src/common/api/common/utils/CommonCalendarUtils.js"
+import { isAllDayEvent } from "../../../src/common/utils/CommonCalendarUtils.js"
 import { DateTime } from "luxon"
 import { spy } from "@tutao/otest"
-import { getAllDayDateUTCFromZone, getStartOfDayWithZone, getStartOfNextDayWithZone } from "../../../src/common/calendar/date/CalendarUtils.js"
-import { DAY_IN_MILLIS } from "../../../src/app-env"
+import { getAllDayDateUTCFromZone, getStartOfDayWithZone, getStartOfNextDayWithZone } from "../../../src/date/CalendarUtils.js"
+import { DAY_IN_MILLIS } from "../../../src/app-env/index"
 
 const INIT_MOUSE_POS = {
 	x: 0,

@@ -1,6 +1,6 @@
 import { CalendarSearchResultListEntry } from "./CalendarSearchListView.js"
-import { SearchRestriction, SearchResult } from "../../../../common/api/worker/search/SearchTypes.js"
-import { EventController } from "../../../../common/api/main/EventController.js"
+import { SearchRestriction, SearchResult } from "../../../../worker-search/SearchTypes.js"
+import { EventController } from "../../../../main/EventController.js"
 import {
 	assertIsEntity2,
 	elementIdPart,
@@ -13,7 +13,7 @@ import {
 	tutanotaTypeRefs,
 	TypeRef,
 } from "@tutao/typerefs"
-import { ListLoadingState, ListState } from "../../../../common/gui/base/List.js"
+import { ListLoadingState, ListState } from "../../../../gui-base/List.js"
 import {
 	deepEqual,
 	downcast,
@@ -32,19 +32,19 @@ import * as restError from "@tutao/rest-client/error"
 import { createRestriction, decodeCalendarSearchKey, encodeCalendarSearchKey, getRestriction } from "../model/SearchUtils.js"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
-import { generateCalendarInstancesInRange, isBirthdayCalendar, retrieveBirthdayEventsForUser } from "../../../../common/calendar/date/CalendarUtils.js"
-import { LoginController } from "../../../../common/api/main/LoginController.js"
+import { generateCalendarInstancesInRange, isBirthdayCalendar, retrieveBirthdayEventsForUser } from "../../../../date/CalendarUtils.js"
+import { LoginController } from "../../../../main/LoginController.js"
 import { EntityClient } from "../../../../network/EntityClient.js"
 
 import { CalendarInfoBase, CalendarModel, isBirthdayCalendarInfo, isCalendarInfo } from "../../model/CalendarModel.js"
-import { CalendarFacade } from "../../../../common/api/worker/facades/lazy/CalendarFacade.js"
-import { ProgressTracker } from "../../../../common/api/main/ProgressTracker.js"
-import { ListAutoSelectBehavior } from "../../../../common/misc/DeviceConfig.js"
+import { CalendarFacade } from "../../../../worker-lazy/CalendarFacade.js"
+import { ProgressTracker } from "../../../../main/ProgressTracker.js"
+import { ListAutoSelectBehavior } from "../../../../main/misc/DeviceConfig.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { SearchRouter } from "../../../../common/search/view/SearchRouter.js"
-import { CalendarEventsRepository } from "../../../../common/calendar/date/CalendarEventsRepository"
-import { ListElementListModel } from "../../../../common/misc/ListElementListModel"
-import { getStartOfTheWeekOffsetForUser } from "../../../../common/misc/weekOffset"
+import { SearchRouter } from "../../../../search/view/SearchRouter.js"
+import { CalendarEventsRepository } from "../../../../date/CalendarEventsRepository"
+import { ListElementListModel } from "../../../../main/misc/ListElementListModel"
+import { getStartOfTheWeekOffsetForUser } from "../../../../main/misc/weekOffset"
 
 const SEARCH_PAGE_SIZE = 100
 

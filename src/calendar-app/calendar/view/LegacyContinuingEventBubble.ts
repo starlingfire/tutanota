@@ -1,12 +1,12 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { hasAlarmsForTheUser, isBirthdayCalendar } from "../../../common/calendar/date/CalendarUtils"
+import { hasAlarmsForTheUser, isBirthdayCalendar } from "../../../date/CalendarUtils"
 import { listIdPart } from "@tutao/typerefs"
 import type { EventTextTimeOption } from "@tutao/app-env"
 import type { CalendarEventBubbleClickHandler, CalendarEventBubbleKeyDownHandler, EventWrapper } from "./CalendarViewModel"
 import { formatEventTime, getDisplayEventTitle } from "../gui/CalendarGuiUtils.js"
 import { LegacyCalendarEventBubble } from "./LegacyCalendarEventBubble"
-import { px } from "../../../common/gui/size"
-import { normalizeColorHex } from "../../../common/gui/base/GuiUtils"
+import { px } from "../../../main/gui/size"
+import { normalizeColorHex } from "../../../gui-base/GuiUtils"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 export type LegacyContinuingCalendarEventBubbleAttrs = {

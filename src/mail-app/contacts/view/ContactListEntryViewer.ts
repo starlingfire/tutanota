@@ -1,11 +1,11 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { theme } from "../../../common/gui/theme.js"
-import { Button, ButtonType } from "../../../common/gui/base/Button.js"
-import { responsiveCardHMargin } from "../../../common/gui/cards.js"
+import { theme } from "../../../main/gui/theme.js"
+import { Button, ButtonType } from "../../../gui-base/Button.js"
+import { responsiveCardHMargin } from "../../../main/gui/cards.js"
 import { ContactCardViewer } from "./ContactCardViewer.js"
-import { PartialRecipient } from "../../../common/api/common/recipients/Recipient.js"
-import { lang, Translation } from "../../../common/misc/LanguageViewModel.js"
+import { PartialRecipient } from "../../../common/recipients/Recipient.js"
+import { lang, Translation } from "../../../main/misc/LanguageViewModel.js"
 import { ContactAddressType } from "@tutao/app-env"
 
 type Contact = tutanotaTypeRefs.Contact

@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { urlify } from "../../../../src/common/api/worker/Urlifier.js"
+import { urlify } from "../../../../src/linkify/Urlifier.js"
 o.spec("UrlifierTest", function () {
 	o.test(" validHtmlLinks", function () {
 		// html links

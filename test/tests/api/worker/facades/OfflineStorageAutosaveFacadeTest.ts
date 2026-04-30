@@ -1,8 +1,8 @@
 import o from "@tutao/otest"
 import { SqlCipherFacade } from "@tutao/native-bridge"
-import { DesktopSqlCipher } from "../../../../../src/common/desktop/db/DesktopSqlCipher"
-import { AutosaveDraftsTableDefinitions, OfflineStorageAutosaveFacade } from "../../../../../src/common/api/worker/facades/lazy/OfflineStorageAutosaveFacade"
-import { LocalAutosavedDraftData } from "../../../../../src/common/api/worker/facades/lazy/AutosaveFacade"
+import { DesktopSqlCipher } from "../../../../../src/desktop/db/DesktopSqlCipher"
+import { AutosaveDraftsTableDefinitions, OfflineStorageAutosaveFacade } from "../../../../../src/worker-lazy/OfflineStorageAutosaveFacade"
+import { LocalAutosavedDraftData } from "../../../../../src/worker-lazy/AutosaveFacade"
 
 const offlineDatabaseTestKey = new Uint8Array([3957386659, 354339016, 3786337319, 3366334248])
 

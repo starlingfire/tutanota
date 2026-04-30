@@ -8,7 +8,7 @@ import { EntityClient } from "../../../../../src/network/EntityClient"
 import { UserFacade } from "../../../../../src/network/UserFacade"
 
 import { noPatchesAndInstance } from "../EventBusClientTest"
-import { OperationType } from "../../../../../src/app-env"
+import { OperationType } from "../../../../../src/app-env/index"
 
 o.spec("ContactIndexer", () => {
 	let entityClient: EntityClient

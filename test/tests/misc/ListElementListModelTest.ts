@@ -1,12 +1,12 @@
 import o from "@tutao/otest"
 import { getElementId, getListId, sortCompareById, tutanotaTypeRefs } from "@tutao/typerefs"
 import { defer, DeferredObject } from "@tutao/utils"
-import { ListFetchResult } from "../../../src/common/gui/base/ListUtils.js"
+import { ListFetchResult } from "../../../src/gui-base/ListUtils.js"
 import { createTestEntity } from "../TestUtils.js"
-import { ListAutoSelectBehavior } from "../../../src/common/misc/DeviceConfig.js"
-import { ListElementListModel, ListElementListModelConfig } from "../../../src/common/misc/ListElementListModel"
+import { ListAutoSelectBehavior } from "../../../src/main/misc/DeviceConfig.js"
+import { ListElementListModel, ListElementListModelConfig } from "../../../src/main/misc/ListElementListModel"
 import * as restError from "@tutao/rest-client/error"
-import { OperationType } from "../../../src/app-env"
+import { OperationType } from "../../../src/app-env/index"
 
 o.spec("ListElementListModel", function () {
 	const listId = "listId"

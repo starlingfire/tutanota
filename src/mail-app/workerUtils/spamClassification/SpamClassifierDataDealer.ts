@@ -14,8 +14,8 @@ import {
 } from "@tutao/typerefs"
 import { SpamDecision } from "@tutao/app-env"
 import { BulkMailLoader, MailWithMailDetails } from "../index/BulkMailLoader"
-import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade"
-import { getSpamConfidence } from "../../../common/api/common/utils/spamClassificationUtils/SpamMailProcessor"
+import { MailFacade } from "../../../worker-lazy/MailFacade"
+import { getSpamConfidence } from "../../../common/utils/spamClassificationUtils/SpamMailProcessor"
 import { isAppleDevice, isDesktop, MailSetKind, MAX_NBR_OF_MAILS_SYNC_OPERATION } from "@tutao/app-env"
 
 // visible for testing
@@ -237,7 +237,7 @@ export class SpamClassifierDataDealer {
 	private async fetchMailsForMailbox(mailbox: tutanotaTypeRefs.MailBox, mailSets: tutanotaTypeRefs.MailSet[]): Promise<Array<tutanotaTypeRefs.Mail>> {
 		const downloadedMailClassificationData = new Array<tutanotaTypeRefs.Mail>()
 
-		const { LocalTimeDateProvider } = await import("../../../common/api/worker/DateProvider")
+		const { LocalTimeDateProvider } = await import("../../../worker/DateProvider")
 		const startDate = new LocalTimeDateProvider().getStartOfDayShiftedBy(TRAINING_DATA_TIME_LIMIT)
 
 		// sorted from latest to oldest

@@ -1,0 +1,386 @@
+import m, { Children } from "mithril"
+import { assertMainOrNode, OperationType } from "@tutao/app-env"
+import { clear, downcast, LazyLoaded, neverNull, noOp, promiseMap } from "@tutao/utils"
+import { entityUpdateUtils, GENERATED_MAX_ID, sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { InfoLink, lang } from "../../main/misc/LanguageViewModel.js"
+import { FeatureType } from "@tutao/app-env"
+import { progressIcon } from "../../gui-base/Icon.js"
+import { showProgressDialog } from "../../main/gui/dialogs/ProgressDialog.js"
+
+import * as EditNotificationEmailDialog from "../EditNotificationEmailDialog"
+import { isWhitelabelActive } from "../subscription/utils/SubscriptionUtils.js"
+import { WhitelabelBrandingDomainSettings } from "./WhitelabelBrandingDomainSettings"
+import { WhitelabelThemeSettings } from "./WhitelabelThemeSettings"
+import { WhitelabelImprintAndPrivacySettings } from "./WhitelabelImprintAndPrivacySettings"
+import { WhitelabelRegistrationSettings, WhitelabelRegistrationSettingsAttrs } from "./WhitelabelRegistrationSettings"
+import { WhitelabelCustomMetaTagsSettings, WhitelabelCustomMetaTagsSettingsAttrs } from "./WhitelabelCustomMetaTagsSettings"
+import { WhitelabelStatusSettings } from "./WhitelabelStatusSettings"
+import { WhitelabelNotificationEmailSettings } from "./WhitelabelNotificationEmailSettings"
+import type { GermanLanguageCode } from "./WhitelabelGermanLanguageFileSettings"
+import { WhitelabelGermanLanguageFileSettings } from "./WhitelabelGermanLanguageFileSettings"
+import type { UpdatableSettingsViewer } from "../Interfaces.js"
+import { getThemeCustomizations, ThemeCustomizations } from "../../main/misc/WhitelabelCustomizations.js"
+import { EntityClient } from "../../network/EntityClient.js"
+import { SelectorItem, SelectorItemList } from "../../gui-base/DropDownSelector.js"
+import { LoginController } from "../../main/LoginController.js"
+import { getCustomMailDomains, getWhitelabelDomainInfo } from "../../common/utils/CustomerUtils.js"
+import { locator } from "../../main/CommonLocator.js"
+import { showBuyOrSetNotificationEmailDialog } from "../EditNotificationEmailDialog.js"
+import type { WhitelabelThemeGenerator } from "../../main/gui/WhitelabelThemeGenerator"
+import type { ThemeController } from "../../main/gui/ThemeController"
+
+assertMainOrNode()
+
+export class WhitelabelSettingsViewer implements UpdatableSettingsViewer {
+	private _whitelabelConfig: sysTypeRefs.WhitelabelConfig | null = null
+	private _certificateInfo: sysTypeRefs.CertificateInfo | null = null
+	private _whitelabelDomainInfo: sysTypeRefs.DomainInfo | null = null
+	private _customJsonTheme: ThemeCustomizations | null = null
+	private _customer: LazyLoaded<sysTypeRefs.Customer>
+	private _customerInfo: LazyLoaded<sysTypeRefs.CustomerInfo>
+	private _planConfig: LazyLoaded<sysTypeRefs.PlanConfiguration>
+	private _customerProperties: LazyLoaded<sysTypeRefs.CustomerProperties>
+	private _lastBooking: sysTypeRefs.Booking | null
+	private _entityClient: EntityClient
+	private _logins: LoginController
+
+	constructor(
+		entityClient: EntityClient,
+		logins: LoginController,
+		private readonly themeController: ThemeController,
+		private readonly whitelabelThemeGenerator: WhitelabelThemeGenerator,
+	) {
+		this.view = this.view.bind(this)
+		this._entityClient = entityClient
+		this._logins = logins
+		this._customer = new LazyLoaded(() => locator.logins.getUserController().reloadCustomer())
+		this._customerInfo = new LazyLoaded(() => locator.logins.getUserController().loadCustomerInfo())
+		this._planConfig = new LazyLoaded(() => locator.logins.getUserController().getPlanConfig())
+		this._customerProperties = new LazyLoaded(() =>
+			this._customer.getAsync().then((customer) => locator.entityClient.load(sysTypeRefs.CustomerPropertiesTypeRef, neverNull(customer.properties))),
+		)
+		this._lastBooking = null
+
+		this._updateFields()
+	}
+
+	view(): Children {
+		const brandingDomainConfig = this._renderBrandingDomainConfig()
+
+		return m(
+			"#global-settings.fill-absolute.scroll.plr-24",
+			brandingDomainConfig
+				? [
+						m(".h4.mt-32", lang.get("whitelabel_label")),
+						m(".small", lang.get("whitelabelDomainLinkInfo_msg") + " "),
+						m("small.text-break", [m(`a[href=${InfoLink.Whitelabel}][target=_blank]`, InfoLink.Whitelabel)]),
+						this._renderWhitelabelStatusSettings(),
+						this._renderNotificationEmailSettings(),
+						m(".h4.mt-32", lang.get("whitelabelDomain_label")),
+						brandingDomainConfig,
+						this._renderThemeSettings(),
+						this._renderCustomMetaTagsSettings(),
+						this._renderImprintAndPrivacySettings(),
+						this._renderDefaultGermanLanguageFileSettings(),
+						this._renderWhitelabelRegistrationSettings(),
+						m(".mb-32"),
+					]
+				: [m(".flex-center.items-center.button-height.mt-32", progressIcon())],
+		)
+	}
+
+	_renderImprintAndPrivacySettings(): Children {
+		const whitelabelConfig = this._whitelabelConfig
+		const privacyStatementUrl = whitelabelConfig?.privacyStatementUrl ?? ""
+		let onPrivacyStatementUrlChanged: ((_: string) => void) | null = null
+
+		if (whitelabelConfig) {
+			onPrivacyStatementUrlChanged = (privacyStatementUrl) => {
+				whitelabelConfig.privacyStatementUrl = privacyStatementUrl
+
+				this._entityClient.update(whitelabelConfig)
+			}
+		}
+
+		const imprintUrl = whitelabelConfig?.imprintUrl ?? ""
+		let onImprintUrlChanged: ((_: string) => void) | null = null
+
+		if (whitelabelConfig) {
+			onImprintUrlChanged = (imprintUrl) => {
+				whitelabelConfig.imprintUrl = imprintUrl
+
+				this._entityClient.update(whitelabelConfig)
+			}
+		}
+
+		return m(WhitelabelImprintAndPrivacySettings, {
+			privacyStatementUrl,
+			onPrivacyStatementUrlChanged,
+			imprintUrl,
+			onImprintUrlChanged,
+		})
+	}
+
+	_renderThemeSettings(): Children {
+		const customTheme = this._customJsonTheme
+		const whitelabelConfig = this._whitelabelConfig
+		const whitelabelDomainInfo = this._whitelabelDomainInfo
+		const whitelabelThemeSettingsAttrs = {
+			whitelabelData:
+				whitelabelConfig && whitelabelDomainInfo && customTheme
+					? {
+							customTheme,
+							whitelabelConfig,
+							whitelabelDomainInfo,
+						}
+					: null,
+			whitelabelThemeGenerator: this.whitelabelThemeGenerator,
+		}
+		return m(WhitelabelThemeSettings, whitelabelThemeSettingsAttrs)
+	}
+
+	_renderWhitelabelRegistrationSettings(): Children {
+		if (!this._isWhitelabelRegistrationVisible()) return null
+		const possibleRegistrationDomains: SelectorItemList<string | null> = [
+			{
+				name: lang.get("deactivated_label"),
+				value: null,
+			} as SelectorItem<string | null>,
+		].concat(
+			getCustomMailDomains(this._customerInfo.getLoaded()).map((d) => {
+				return {
+					name: d.domain,
+					value: d.domain,
+				}
+			}),
+		)
+		let onRegistrationDomainSelected: WhitelabelRegistrationSettingsAttrs["onRegistrationDomainSelected"] = noOp
+		let currentRegistrationDomain: string | null = null
+
+		if (this._whitelabelConfig) {
+			onRegistrationDomainSelected = (domain) => {
+				clear(neverNull(this._whitelabelConfig).whitelabelRegistrationDomains)
+
+				if (domain) {
+					const domainWrapper = sysTypeRefs.createStringWrapper({
+						value: domain,
+					})
+					neverNull(this._whitelabelConfig).whitelabelRegistrationDomains.push(domainWrapper)
+				}
+
+				this._entityClient.update(neverNull(this._whitelabelConfig))
+			}
+
+			if (this._whitelabelConfig.whitelabelRegistrationDomains.length > 0) {
+				currentRegistrationDomain = this._whitelabelConfig.whitelabelRegistrationDomains[0].value
+			}
+		}
+
+		const whitelabelCode = this._whitelabelConfig ? this._whitelabelConfig.whitelabelCode : ""
+		let onWhitelabelCodeChanged: (_: string) => void = noOp
+
+		if (this._whitelabelConfig) {
+			onWhitelabelCodeChanged = (code) => {
+				neverNull(this._whitelabelConfig).whitelabelCode = code
+
+				this._entityClient.update(neverNull(this._whitelabelConfig))
+			}
+		}
+
+		return m(WhitelabelRegistrationSettings, {
+			whitelabelCode,
+			onWhitelabelCodeChanged,
+			possibleRegistrationDomains,
+			currentRegistrationDomain,
+			onRegistrationDomainSelected,
+		})
+	}
+
+	_renderDefaultGermanLanguageFileSettings(): Children {
+		if (!this._whitelabelConfig) return null
+		if (lang.code !== "de" && lang.code !== "de_sie") return null
+		const customGermanLanguageFile: GermanLanguageCode | null = downcast(this._whitelabelConfig.germanLanguageCode)
+
+		const onGermanLanguageFileChanged = (languageFile: GermanLanguageCode) => {
+			if (languageFile) {
+				neverNull(this._whitelabelConfig).germanLanguageCode = languageFile
+
+				this._entityClient.update(neverNull(this._whitelabelConfig))
+
+				lang.setLanguage({
+					code: languageFile,
+					languageTag: lang.languageTag,
+				})
+			}
+		}
+
+		const whitelabelGermanLanguageFileSettingsAttrs = {
+			customGermanLanguageFile,
+			onGermanLanguageFileChanged,
+		}
+		return m(WhitelabelGermanLanguageFileSettings, whitelabelGermanLanguageFileSettingsAttrs)
+	}
+
+	_renderCustomMetaTagsSettings(): Children {
+		let metaTags = ""
+		let onMetaTagsChanged: WhitelabelCustomMetaTagsSettingsAttrs["onMetaTagsChanged"] | null = null
+
+		if (this._whitelabelConfig) {
+			metaTags = this._whitelabelConfig.metaTags
+
+			onMetaTagsChanged = (metaTags) => {
+				neverNull(this._whitelabelConfig).metaTags = metaTags
+
+				this._entityClient.update(neverNull(this._whitelabelConfig))
+			}
+		}
+
+		const whitelabelCustomMetaTagsSettingsAttrs = {
+			metaTags,
+			onMetaTagsChanged,
+		}
+		return m(WhitelabelCustomMetaTagsSettings, whitelabelCustomMetaTagsSettingsAttrs)
+	}
+
+	_renderWhitelabelStatusSettings(): Children {
+		const planConfig = this._planConfig.getSync()
+		if (planConfig == null) return null
+		const whitelabelActive = isWhitelabelActive(this._lastBooking, planConfig)
+		const whitelabelStatusSettingsAttrs = {
+			isWhitelabelActive: whitelabelActive,
+		}
+		return m(WhitelabelStatusSettings, whitelabelStatusSettingsAttrs)
+	}
+
+	_renderBrandingDomainConfig(): Children {
+		const customerInfo = this._customerInfo.getSync()
+		const planConfig = this._planConfig.getSync()
+
+		if (!customerInfo || !planConfig) return null
+		const certificateInfo = this._certificateInfo
+		const isWhitelabelFeatureEnabled = isWhitelabelActive(this._lastBooking, planConfig)
+		const whitelabelDomain = this._whitelabelDomainInfo ? this._whitelabelDomainInfo.domain : ""
+		const whitelabelBrandingDomainSettingsAttrs = {
+			customerInfo,
+			isWhitelabelFeatureEnabled,
+			certificateInfo,
+			whitelabelDomain,
+		}
+		return m(WhitelabelBrandingDomainSettings, whitelabelBrandingDomainSettingsAttrs)
+	}
+
+	_isWhitelabelRegistrationVisible(): boolean {
+		return (
+			this._customer.isLoaded() &&
+			this._customer.getLoaded().customizations.some((c) => c.feature === FeatureType.WhitelabelParent) &&
+			this._customerInfo.isLoaded() &&
+			getWhitelabelDomainInfo(this._customerInfo.getLoaded()) != null
+		)
+	}
+
+	_tryLoadWhitelabelConfig(domainInfo: sysTypeRefs.DomainInfo | null): Promise<
+		| {
+				whitelabelConfig: sysTypeRefs.WhitelabelConfig
+				certificateInfo: sysTypeRefs.CertificateInfo
+		  }
+		| null
+		| undefined
+	> {
+		if (domainInfo && domainInfo.whitelabelConfig) {
+			return Promise.all([
+				locator.entityClient.load(sysTypeRefs.WhitelabelConfigTypeRef, domainInfo.whitelabelConfig),
+				locator.serviceExecutor.get(sysServices.BrandingDomainService, null).then((response) => neverNull(response.certificateInfo)),
+			]).then(([whitelabelConfig, certificateInfo]) => ({
+				whitelabelConfig,
+				certificateInfo,
+			}))
+		} else {
+			return Promise.resolve(null)
+		}
+	}
+
+	async _updateFields(): Promise<void> {
+		await this._planConfig.getAsync()
+		const customerInfo = await this._customerInfo.getAsync()
+		this._whitelabelDomainInfo = getWhitelabelDomainInfo(customerInfo)
+		const data = await this._tryLoadWhitelabelConfig(this._whitelabelDomainInfo)
+		this._whitelabelConfig = data?.whitelabelConfig ?? null
+		this._certificateInfo = data?.certificateInfo ?? null
+		return locator.entityClient
+			.loadRange(sysTypeRefs.BookingTypeRef, neverNull(customerInfo.bookings).items, GENERATED_MAX_ID, 1, true)
+			.then((bookings) => {
+				this._lastBooking = bookings.length === 1 ? bookings[0] : null
+				const unknownCustomizations = this._whitelabelConfig ? getThemeCustomizations(this._whitelabelConfig) : null
+				return unknownCustomizations ? this.themeController.getMaterial3Customizations(unknownCustomizations) : null
+			})
+			.then((themeCustomizations) => {
+				this._customJsonTheme = themeCustomizations
+				m.redraw()
+				this._customerProperties.getAsync().then(m.redraw)
+			})
+	}
+
+	_renderNotificationEmailSettings(): Children {
+		const customerProperties = this._customerProperties.getSync()
+
+		if (!customerProperties) return null
+		const notificationMailTemplates = customerProperties.notificationMailTemplates
+
+		const onAddTemplate = () => {
+			showBuyOrSetNotificationEmailDialog(this._lastBooking, this._customerProperties)
+		}
+
+		const onEditTemplate = (template: sysTypeRefs.NotificationMailTemplate) => {
+			EditNotificationEmailDialog.show(template, this._customerProperties)
+		}
+
+		const onRemoveTemplate = (template: sysTypeRefs.NotificationMailTemplate) => {
+			this._removeNotificationMailTemplate(template)
+		}
+
+		const whitelabelNotificationEmailSettingsAttrs = {
+			notificationMailTemplates,
+			onAddTemplate,
+			onEditTemplate,
+			onRemoveTemplate,
+		}
+		return m(WhitelabelNotificationEmailSettings, whitelabelNotificationEmailSettingsAttrs)
+	}
+
+	_removeNotificationMailTemplate(template: sysTypeRefs.NotificationMailTemplate) {
+		showProgressDialog(
+			"pleaseWait_msg",
+			this._customerProperties.getAsync().then((customerProps) => {
+				const index = customerProps.notificationMailTemplates.findIndex((t) => t.language === template.language)
+
+				if (index !== -1) {
+					customerProps.notificationMailTemplates.splice(index, 1)
+
+					this._entityClient.update(customerProps)
+				}
+			}),
+		)
+	}
+
+	entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+		return promiseMap(updates, (update) => {
+			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerTypeRef, update) && update.operation === OperationType.UPDATE) {
+				this._customer.reset()
+
+				return this._customer.getAsync().then(() => m.redraw())
+			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerInfoTypeRef, update) && update.operation === OperationType.UPDATE) {
+				this._customerInfo.reset()
+
+				return this._updateFields()
+			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.WhitelabelConfigTypeRef, update) && update.operation === OperationType.UPDATE) {
+				return this._updateFields()
+			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerPropertiesTypeRef, update) && update.operation === OperationType.UPDATE) {
+				this._customerProperties.reset()
+
+				return this._updateFields()
+			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.BookingTypeRef, update)) {
+				return this._updateFields()
+			}
+		}).then(noOp)
+	}
+}

@@ -1,35 +1,35 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { RecipientType } from "../../../../common/api/common/recipients/Recipient.js"
-import { ToggleButton } from "../../../../common/gui/base/buttons/ToggleButton.js"
-import { Icons } from "../../../../common/gui/base/icons/Icons.js"
-import { ButtonSize } from "../../../../common/gui/base/ButtonSize.js"
-import { lang } from "../../../../common/misc/LanguageViewModel.js"
+import { RecipientType } from "../../../../common/recipients/Recipient.js"
+import { ToggleButton } from "../../../../gui-base/buttons/ToggleButton.js"
+import { Icons } from "../../../../gui-base/icons/Icons.js"
+import { ButtonSize } from "../../../../gui-base/ButtonSize.js"
+import { lang } from "../../../../main/misc/LanguageViewModel.js"
 import { CalendarAttendeeStatus, UpgradePromptType } from "@tutao/app-env"
-import { RecipientsSearchModel } from "../../../../common/misc/RecipientsSearchModel.js"
+import { RecipientsSearchModel } from "../../../../main/misc/RecipientsSearchModel.js"
 import { Guest } from "../../view/CalendarInvites.js"
-import { theme } from "../../../../common/gui/theme.js"
-import { IconButton } from "../../../../common/gui/base/IconButton.js"
-import { component_size, px, size } from "../../../../common/gui/size.js"
+import { theme } from "../../../../main/gui/theme.js"
+import { IconButton } from "../../../../gui-base/IconButton.js"
+import { component_size, px, size } from "../../../../main/gui/size.js"
 import { CalendarEventWhoModel } from "../eventeditor-model/CalendarEventWhoModel.js"
-import { LoginController } from "../../../../common/api/main/LoginController.js"
+import { LoginController } from "../../../../main/LoginController.js"
 import { CalendarEventModel, CalendarOperation } from "../eventeditor-model/CalendarEventModel.js"
-import { showPlanUpgradeRequiredDialog } from "../../../../common/misc/SubscriptionDialogs.js"
+import { showPlanUpgradeRequiredDialog } from "../../../../main/misc/SubscriptionDialogs.js"
 import { hasPlanWithInvites } from "../eventeditor-model/CalendarNotificationModel.js"
-import { Dialog } from "../../../../common/gui/base/Dialog.js"
+import { Dialog } from "../../../../gui-base/Dialog.js"
 
 import { AttendingItem, calendarAttendeeStatusText, createAttendingItems } from "../CalendarGuiUtils.js"
-import { Card } from "../../../../common/gui/base/Card.js"
-import { Select, SelectAttributes } from "../../../../common/gui/base/Select.js"
+import { Card } from "../../../../gui-base/Card.js"
+import { Select, SelectAttributes } from "../../../../gui-base/Select.js"
 import stream from "mithril/stream"
 import { OrganizerSelectItem } from "./CalendarEventEditView.js"
 import { GuestPicker } from "../pickers/GuestPicker.js"
-import { IconMessageBox } from "../../../../common/gui/base/ColumnEmptyMessageBox.js"
-import { PasswordInput } from "../../../../common/gui/PasswordInput.js"
-import { Switch } from "../../../../common/gui/base/Switch.js"
-import { Divider } from "../../../../common/gui/Divider.js"
-import { getContactDisplayName } from "../../../../common/contactsFunctionality/ContactUtils"
+import { IconMessageBox } from "../../../../gui-base/ColumnEmptyMessageBox.js"
+import { PasswordInput } from "../../../../main/gui/PasswordInput.js"
+import { Switch } from "../../../../gui-base/Switch.js"
+import { Divider } from "../../../../main/gui/Divider.js"
+import { getContactDisplayName } from "../../../../main/contactsFunctionality/ContactUtils"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { cleanMailAddress } from "../../../../common/api/common/utils/CommonCalendarUtils"
+import { cleanMailAddress } from "../../../../common/utils/CommonCalendarUtils"
 import { AccountType } from "@tutao/app-env"
 
 export type AttendeeListEditorAttrs = {
@@ -124,7 +124,7 @@ export class AttendeeListEditor implements Component<AttendeeListEditorAttrs> {
 							if (!(await hasPlanWithInvites(logins)) && !this.hasPlanWithInvites) {
 								if (logins.getUserController().user.accountType === AccountType.EXTERNAL) return
 								if (logins.getUserController().isGlobalAdmin()) {
-									const { getAvailablePlansWithEventInvites } = await import("../../../../common/subscription/utils/SubscriptionUtils.js")
+									const { getAvailablePlansWithEventInvites } = await import("../../../../settings/subscription/utils/SubscriptionUtils.js")
 									const plansWithEventInvites = await getAvailablePlansWithEventInvites()
 									if (plansWithEventInvites.length === 0) return
 									//entity event updates are too slow to call updateBusinessFeature()

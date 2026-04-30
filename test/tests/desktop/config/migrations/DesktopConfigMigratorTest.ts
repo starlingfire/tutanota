@@ -1,9 +1,9 @@
 import o from "@tutao/otest"
-import { DesktopConfigMigrator } from "../../../../../src/common/desktop/config/migrations/DesktopConfigMigrator.js"
-import { DesktopNativeCryptoFacade } from "../../../../../src/common/desktop/DesktopNativeCryptoFacade.js"
+import { DesktopConfigMigrator } from "../../../../../src/desktop/config/migrations/DesktopConfigMigrator.js"
+import { DesktopNativeCryptoFacade } from "../../../../../src/desktop/DesktopNativeCryptoFacade.js"
 import { downcast } from "@tutao/utils"
 import { makeKeyStoreFacade } from "../../../TestUtils.js"
-import { DesktopKeyStoreFacade } from "../../../../../src/common/desktop/DesktopKeyStoreFacade.js"
+import { DesktopKeyStoreFacade } from "../../../../../src/desktop/DesktopKeyStoreFacade.js"
 import { DesktopConfigKey } from "../../../../../src/app-env/ConfigKeys.js"
 import { aes256RandomKey } from "@tutao/crypto"
 

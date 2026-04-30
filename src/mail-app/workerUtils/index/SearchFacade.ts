@@ -1,5 +1,5 @@
-import type { SearchRestriction, SearchResult } from "../../../common/api/worker/search/SearchTypes.js"
-import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
+import type { SearchRestriction, SearchResult } from "../../../worker-search/SearchTypes.js"
+import { SearchToken } from "../../../common/utils/QueryTokenUtils"
 
 /**
  * Local search functions
