@@ -118,21 +118,20 @@ export class EventBusEventCoordinator implements EventBusListener {
 			}
 			await this.rolloutFacade.configureRollout(RolloutType.GroupKeyUpdatePending, processGroupKeyUpdates)
 
-			// TODO: is it correct to configure and process this rollout within this if block?
-			const useAead = {
-				execute: async () => {
-					this.userFacade.useAeadEncryption()
-				},
-			}
-			await this.rolloutFacade.configureRollout(RolloutType.EncryptionOfAttributesViaAead, useAead)
-
 			await this.rolloutFacade.processRollout(RolloutType.GroupKeyUpdatePending)
 			await this.rolloutFacade.processRollout(RolloutType.UserIdentityKeyCreation)
 			await this.rolloutFacade.processRollout(RolloutType.SharedMailboxIdentityKeyCreation)
 			await this.rolloutFacade.processRollout(RolloutType.AdminOrUserGroupKeyRotation)
 			await this.rolloutFacade.processRollout(RolloutType.OtherGroupKeyRotation)
-			await this.rolloutFacade.processRollout(RolloutType.EncryptionOfAttributesViaAead)
 		}
+
+		const useAead = {
+			execute: async () => {
+				this.userFacade.useAeadEncryption()
+			},
+		}
+		await this.rolloutFacade.configureRollout(RolloutType.EncryptionOfAttributesViaAead, useAead)
+		await this.rolloutFacade.processRollout(RolloutType.EncryptionOfAttributesViaAead)
 	}
 
 	onOperationStatusUpdate(update: sysTypeRefs.OperationStatusUpdate) {
