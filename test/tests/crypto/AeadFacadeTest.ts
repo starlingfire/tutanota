@@ -1,7 +1,7 @@
 import o, { assertThrows } from "@tutao/otest"
 import { AeadFacade, PADDING_BYTE, SymmetricCipherVersion } from "@tutao/crypto"
 import { AeadSubKeys } from "@tutao/crypto/symmetric-key-deriver"
-import { aes256RandomKey, IV_BYTE_LENGTH } from "@tutao/crypto/symmetric-cipher-utils"
+import { aes256RandomKey, INITIALIZATION_VECTOR_LENGTH_BYTES } from "@tutao/crypto/symmetric-cipher-utils"
 import { _aes128RandomKey } from "./AesTest.js"
 import { CryptoError } from "@tutao/crypto/error"
 import { concat } from "@tutao/utils"
@@ -101,7 +101,7 @@ o.spec("AeadFacadeTest", function () {
 	})
 
 	o("encrypt_adds_padding", async function () {
-		const overhead = DEFAULT_BLAKE3_OUTPUT_LENGTH_BYTES + IV_BYTE_LENGTH
+		const overhead = DEFAULT_BLAKE3_OUTPUT_LENGTH_BYTES + INITIALIZATION_VECTOR_LENGTH_BYTES
 		o(aeadFacade.encrypt(keys, Uint8Array.from(""), associatedData).length).equals(4 + overhead)
 		o(aeadFacade.encrypt(keys, Uint8Array.from("1"), associatedData).length).equals(4 + overhead)
 		o(aeadFacade.encrypt(keys, Uint8Array.from("22"), associatedData).length).equals(4 + overhead)

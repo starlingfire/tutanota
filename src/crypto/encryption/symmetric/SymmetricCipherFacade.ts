@@ -1,13 +1,15 @@
 import {
 	AesKey,
-	FIXED_IV,
-	generateIV,
-	IV_BYTE_LENGTH,
+	FIXED_INITIALIZATION_VECTOR,
+	generateInitializationVector,
+	INITIALIZATION_VECTOR_LENGTH_BYTES,
+	InitializationVector,
 	KdfNonce,
 	keyToUint8Array,
 	SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES,
 	SYMMETRIC_CIPHER_VERSION_PREFIX_LENGTH_BYTES,
 	uint8ArrayToKey,
+	validateInitializationVectorLength,
 } from "./SymmetricCipherUtils.js"
 import { AES_CBC_FACADE, AesCbcFacade } from "./AesCbcFacade.js"
 import { SymmetricAeadCipherVersion, SymmetricAesCipherVersion, SymmetricCipherVersion } from "./SymmetricCipherVersion.js"
@@ -267,13 +269,13 @@ export class SubKeyProvider {
 
 export type ParsedCiphertextUnusedReservedUnauthenticated = {
 	cipherVersion: typeof SymmetricCipherVersion.UnusedReservedUnauthenticated
-	initializationVector: Uint8Array
+	initializationVector: InitializationVector
 	ciphertext: Uint8Array
 	initializationVectorVariant: InitializationVectorVariant
 }
 export type ParsedCiphertextAesCbcThenHmac = {
 	cipherVersion: typeof SymmetricCipherVersion.AesCbcThenHmac
-	initializationVector: Uint8Array
+	initializationVector: InitializationVector
 	ciphertext: Uint8Array
 	macTag: MacTag
 	initializationVectorVariant: InitializationVectorVariant
@@ -281,13 +283,13 @@ export type ParsedCiphertextAesCbcThenHmac = {
 export type ParsedCiphertextAeadWithGroupKey = {
 	cipherVersion: typeof SymmetricCipherVersion.AeadWithGroupKey
 	groupKeyVersion: KeyVersion
-	initializationVector: Uint8Array
+	initializationVector: InitializationVector
 	ciphertext: Uint8Array
 	macTag: MacTag
 }
 export type ParsedCiphertextAeadWithSessionKey = {
 	cipherVersion: typeof SymmetricCipherVersion.AeadWithSessionKey
-	initializationVector: Uint8Array
+	initializationVector: InitializationVector
 	ciphertext: Uint8Array
 	macTag: MacTag
 }
@@ -296,7 +298,7 @@ export type ParsedCiphertextAesCbc = ParsedCiphertextUnusedReservedUnauthenticat
 export type ParsedCiphertextAead = ParsedCiphertextAeadWithGroupKey | ParsedCiphertextAeadWithSessionKey
 export type ParsedCiphertext = ParsedCiphertextAesCbc | ParsedCiphertextAead
 
-export enum InitializationVectorVariant {
+export enum InitializationVectorVariant { // TODO: add this information to the initialization vector directly?!
 	Fixed,
 	Random,
 }
@@ -345,11 +347,11 @@ export function parseVersionedCiphertext(
 		throw new CryptoError("AEAD requires a random initialization vector")
 	}
 
-	let initializationVector: Uint8Array
+	let initializationVector: InitializationVector
 	if (initializationVectorVariant === InitializationVectorVariant.Random) {
 		;({ initializationVector, ciphertext } = extractInitializationVector(ciphertext))
 	} else {
-		initializationVector = FIXED_IV
+		initializationVector = FIXED_INITIALIZATION_VECTOR
 	}
 
 	switch (cipherVersion) {
@@ -387,7 +389,7 @@ function parseVersionedCipherTextUnusedReservedUnauthenticated(
 	if (initializationVectorVariant === InitializationVectorVariant.Random) {
 		;({ initializationVector, ciphertext } = extractInitializationVector(ciphertext))
 	} else {
-		initializationVector = FIXED_IV
+		initializationVector = FIXED_INITIALIZATION_VECTOR
 	}
 	return {
 		cipherVersion: SymmetricCipherVersion.UnusedReservedUnauthenticated,
@@ -397,13 +399,13 @@ function parseVersionedCipherTextUnusedReservedUnauthenticated(
 	}
 }
 
-function extractInitializationVector(ciphertext: Uint8Array): { initializationVector: Uint8Array; ciphertext: Uint8Array } {
-	if (ciphertext.length < IV_BYTE_LENGTH) {
+function extractInitializationVector(ciphertext: Uint8Array): { initializationVector: InitializationVector; ciphertext: Uint8Array } {
+	if (ciphertext.length < INITIALIZATION_VECTOR_LENGTH_BYTES) {
 		throw new CryptoError("aes decryption failed> initialization vector must be 128 bits")
 	}
 	return {
-		initializationVector: ciphertext.subarray(0, IV_BYTE_LENGTH),
-		ciphertext: ciphertext.subarray(IV_BYTE_LENGTH),
+		initializationVector: validateInitializationVectorLength(ciphertext.subarray(0, INITIALIZATION_VECTOR_LENGTH_BYTES)),
+		ciphertext: ciphertext.subarray(INITIALIZATION_VECTOR_LENGTH_BYTES),
 	}
 }
 
@@ -495,31 +497,31 @@ export class SymmetricCipherFacade {
 	}
 
 	/**
-	 * Encrypts a byte array with AES in CBC mode with a custom IV.
+	 * Encrypts a byte array with AES in CBC mode with a custom initialization vector.
 	 *
 	 * @deprecated use encryptBytes instead
 	 */
-	encryptBytesDeprecatedCustomIv(key: AesKey, bytes: Uint8Array, iv: Uint8Array): Uint8Array {
+	encryptBytesDeprecatedCustomIv(key: AesKey, bytes: Uint8Array, initializationVector: InitializationVector): Uint8Array {
 		const cipherVersion: SymmetricAesCipherVersion = SymmetricCipherVersion.AesCbcThenHmac
 		const subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, cipherVersion)
-		return this.aesCbcFacade.encrypt(subKeys, bytes, InitializationVectorVariant.Random, iv, PaddingStandard.Pkcs5, cipherVersion)
+		return this.aesCbcFacade.encrypt(subKeys, bytes, InitializationVectorVariant.Random, initializationVector, PaddingStandard.Pkcs5, cipherVersion)
 	}
 
 	/**
-	 * Encrypts a byte array with AES in CBC mode with a custom IV.
+	 * Encrypts a byte array with AES in CBC mode with a custom initialization vector.
 	 *
-	 * Forces encryption without authentication. The custom IV is prepended to the returned CBC ciphertext.
+	 * Forces encryption without authentication. The custom initialization vector is prepended to the returned CBC ciphertext.
 	 *
 	 * @deprecated use encryptBytes instead.
 	 */
-	encryptBytesDeprecatedUnauthenticatedCustomIv(key: AesKey, bytes: Uint8Array, iv: Uint8Array): Uint8Array {
+	encryptBytesDeprecatedUnauthenticatedCustomIv(key: AesKey, bytes: Uint8Array, initializationVector: InitializationVector): Uint8Array {
 		const cipherVersion: SymmetricAesCipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
 		const subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, cipherVersion)
 		return this.aesCbcFacade.encrypt(
 			subKeys,
 			bytes,
 			InitializationVectorVariant.Random,
-			iv,
+			initializationVector,
 			PaddingStandard.Pkcs5,
 			cipherVersion,
 			AuthenticationEnforcement.Relaxed,
@@ -558,7 +560,7 @@ export class SymmetricCipherFacade {
 
 	/**
 	 * Decrypts a key without enforcing authentication.
-	 * Must include an iv in the ciphertext.
+	 * Must include an initialization vector in the ciphertext.
 	 *
 	 * ONLY USE FOR LEGACY data!
 	 *
@@ -570,7 +572,7 @@ export class SymmetricCipherFacade {
 
 	/**
 	 * Decrypts a key without enforcing authentication.
-	 * The fixed IV will be used and must not be included in the ciphertext.
+	 * The fixed initialization vector will be used and must not be included in the ciphertext.
 	 *
 	 * ONLY USE FOR LEGACY data!
 	 *
@@ -627,14 +629,23 @@ export class SymmetricCipherFacade {
 		initializationVectorVariant: InitializationVectorVariant = InitializationVectorVariant.Random,
 		authenticationEnforcement: AuthenticationEnforcement = AuthenticationEnforcement.Strict,
 	): Uint8Array {
-		const iv = initializationVectorVariant === InitializationVectorVariant.Random ? generateIV() : FIXED_IV
+		const initializationVector =
+			initializationVectorVariant === InitializationVectorVariant.Random ? generateInitializationVector() : FIXED_INITIALIZATION_VECTOR
 		let subKeys: AesSubKeys
 		if (Array.isArray(key)) {
 			subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, cipherVersion)
 		} else {
 			subKeys = key
 		}
-		return this.aesCbcFacade.encrypt(subKeys, plaintext, initializationVectorVariant, iv, paddingStandard, cipherVersion, authenticationEnforcement)
+		return this.aesCbcFacade.encrypt(
+			subKeys,
+			plaintext,
+			initializationVectorVariant,
+			initializationVector,
+			paddingStandard,
+			cipherVersion,
+			authenticationEnforcement,
+		)
 	}
 
 	private encryptWithAead(subKeys: AeadSubKeys, plaintext: Uint8Array, associatedData: Uint8Array): Uint8Array {

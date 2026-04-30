@@ -1,5 +1,5 @@
 import { SymmetricCipherVersion, symmetricCipherVersionToUint8Array } from "./SymmetricCipherVersion.js"
-import { bitArrayToUint8Array, uint8ArrayToBitArray } from "./SymmetricCipherUtils"
+import { bitArrayToUint8Array, InitializationVector, uint8ArrayToBitArray } from "./SymmetricCipherUtils"
 import { CryptoError } from "@tutao/crypto/error"
 import { assertNotNull, concat } from "@tutao/utils"
 import sjcl from "../../internal/sjcl"
@@ -24,7 +24,7 @@ export class AesCbcFacade {
 		subKeys: SymmetricSubKeys,
 		plainText: Uint8Array,
 		initializationVectorVariant: InitializationVectorVariant,
-		iv: Uint8Array,
+		initializationVector: InitializationVector,
 		paddingStandard: PaddingStandard,
 		cipherVersion: SymmetricCipherVersion,
 		authenticationEnforcement: AuthenticationEnforcement = AuthenticationEnforcement.Strict,
@@ -32,13 +32,19 @@ export class AesCbcFacade {
 		this.tryToEnforceAuthentication(subKeys, cipherVersion, authenticationEnforcement)
 		const usePadding = paddingStandard === PaddingStandard.Pkcs5
 		const cipherText = bitArrayToUint8Array(
-			sjcl.mode.cbc.encrypt(new sjcl.cipher.aes(subKeys.encryptionKey), uint8ArrayToBitArray(plainText), uint8ArrayToBitArray(iv), [], usePadding),
+			sjcl.mode.cbc.encrypt(
+				new sjcl.cipher.aes(subKeys.encryptionKey),
+				uint8ArrayToBitArray(plainText),
+				uint8ArrayToBitArray(initializationVector),
+				[],
+				usePadding,
+			),
 		)
 
 		let unauthenticatedCiphertext
 		if (initializationVectorVariant === InitializationVectorVariant.Random) {
 			//version byte is not included into authentication tag for legacy reasons
-			unauthenticatedCiphertext = concat(iv, cipherText)
+			unauthenticatedCiphertext = concat(initializationVector, cipherText)
 		} else {
 			unauthenticatedCiphertext = cipherText
 		}

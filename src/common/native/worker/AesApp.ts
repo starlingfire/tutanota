@@ -1,4 +1,4 @@
-import { AesKey, IV_BYTE_LENGTH, keyToUint8Array, Randomizer } from "@tutao/crypto"
+import { AesKey, generateInitializationVector, INITIALIZATION_VECTOR_LENGTH_BYTES, keyToUint8Array, Randomizer } from "@tutao/crypto"
 import { FileUri } from "../common/FileApp"
 import { NativeCryptoFacade } from "../common/generatedipc/NativeCryptoFacade"
 import { EncryptedFileInfo } from "../common/generatedipc/EncryptedFileInfo"
@@ -14,9 +14,9 @@ export class AesApp {
 	 * @return Returns the URI of the decrypted file. Resolves to an exception if the encryption failed.
 	 */
 	aesEncryptFile(key: AesKey, fileUrl: FileUri): Promise<EncryptedFileInfo> {
-		const iv = this.random.generateRandomData(IV_BYTE_LENGTH)
+		const initializationVector = generateInitializationVector()
 		const encodedKey = keyToUint8Array(key)
-		return this.nativeCryptoFacade.aesEncryptFile(encodedKey, fileUrl, iv)
+		return this.nativeCryptoFacade.aesEncryptFile(encodedKey, fileUrl, initializationVector)
 	}
 
 	/**

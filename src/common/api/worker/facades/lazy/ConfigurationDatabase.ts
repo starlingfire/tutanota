@@ -13,7 +13,9 @@ import {
 	AesKey,
 	cryptoUtils,
 	decryptKey,
-	IV_BYTE_LENGTH,
+	generateInitializationVector,
+	INITIALIZATION_VECTOR_LENGTH_BYTES,
+	InitializationVector,
 	random,
 	VersionedKey,
 } from "@tutao/crypto"
@@ -32,6 +34,7 @@ import { AutosaveFacade, decodeLocalAutosavedDraftData, encodeLocalAutosavedDraf
 import { decodeSpamClassificationModel, encodeSpamClassificationModel, SpamClassifierStorageFacade } from "./SpamClassifierStorageFacade"
 import { SpamClassificationModel } from "../../../../../mail-app/workerUtils/spamClassification/SpamClassifier.js"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { validateInitializationVectorLength } from "../../../../../crypto/encryption/symmetric/SymmetricCipherUtils"
 
 const VERSION: number = 5
 const DB_KEY_PREFIX: string = "ConfigStorage"
@@ -41,7 +44,7 @@ const NewsletterBannerListOS: ObjectStoreName = "NewsletterBannerListOS"
 export const ConfigurationMetaDataOS: ObjectStoreName = "MetaDataOS"
 type EncryptionMetadata = {
 	readonly key: Aes128Key
-	readonly iv: Uint8Array
+	readonly initializationVector: InitializationVector
 }
 type ConfigDb = {
 	readonly db: DbFacade
@@ -49,12 +52,12 @@ type ConfigDb = {
 }
 
 /** @PublicForTesting */
-export async function encryptItem(item: string, key: Aes256Key, iv: Uint8Array): Promise<Uint8Array> {
-	return aesEncryptConfigurationDatabaseItem(key, stringToUtf8Uint8Array(item), iv)
+export async function encryptItem(item: string, key: Aes256Key, initializationVector: InitializationVector): Promise<Uint8Array> {
+	return aesEncryptConfigurationDatabaseItem(key, stringToUtf8Uint8Array(item), initializationVector)
 }
 
-export async function decryptLegacyItem(encryptedAddress: Uint8Array, key: Aes256Key, iv: Uint8Array): Promise<string> {
-	return utf8Uint8ArrayToString(aesDecryptUnauthenticated(key, concat(iv, encryptedAddress)))
+export async function decryptLegacyItem(encryptedAddress: Uint8Array, key: Aes256Key, initializationVector: InitializationVector): Promise<string> {
+	return utf8Uint8ArrayToString(aesDecryptUnauthenticated(key, concat(initializationVector, encryptedAddress)))
 }
 
 /**
@@ -220,14 +223,14 @@ export class ConfigurationDatabase implements AutosaveFacade, SpamClassifierStor
 	async addExternalImageRule(address: string, rule: ExternalImageRule): Promise<void> {
 		const { db, metaData } = await this.db.getAsync()
 		if (!db.indexingSupported) return
-		const encryptedAddress = await encryptItem(address, metaData.key, metaData.iv)
+		const encryptedAddress = await encryptItem(address, metaData.key, metaData.initializationVector)
 		return addAddressToImageList(db, encryptedAddress, rule)
 	}
 
 	async getExternalImageRule(address: string): Promise<ExternalImageRule> {
 		const { db, metaData } = await this.db.getAsync()
 		if (!db.indexingSupported) return ExternalImageRule.None
-		const encryptedAddress = await encryptItem(address, metaData.key, metaData.iv)
+		const encryptedAddress = await encryptItem(address, metaData.key, metaData.initializationVector)
 		const transaction = await db.createTransaction(true, [ExternalImageListOS])
 		const entry = await transaction.get(ExternalImageListOS, encryptedAddress)
 		let rule = ExternalImageRule.None
@@ -248,14 +251,14 @@ export class ConfigurationDatabase implements AutosaveFacade, SpamClassifierStor
 	async addNewsletterBannerRule(address: string, rule: NewsletterBannerRule): Promise<void> {
 		const { db, metaData } = await this.db.getAsync()
 		if (!db.indexingSupported) return
-		const encryptedAddress = await encryptItem(address, metaData.key, metaData.iv)
+		const encryptedAddress = await encryptItem(address, metaData.key, metaData.initializationVector)
 		return addAddressToNewsletterBannerList(db, encryptedAddress, rule)
 	}
 
 	async getNewsletterBannerRule(address: string): Promise<NewsletterBannerRule> {
 		const { db, metaData } = await this.db.getAsync()
 		if (!db.indexingSupported) return NewsletterBannerRule.Allow
-		const encryptedAddress = await encryptItem(address, metaData.key, metaData.iv)
+		const encryptedAddress = await encryptItem(address, metaData.key, metaData.initializationVector)
 		const transaction = await db.createTransaction(true, [NewsletterBannerListOS])
 		const entry = await transaction.get(NewsletterBannerListOS, encryptedAddress)
 		let rule = NewsletterBannerRule.Allow
@@ -298,12 +301,12 @@ export class ConfigurationDatabase implements AutosaveFacade, SpamClassifierStor
 			const metaData = await loadEncryptionMetadata(dbFacade, id, keyLoaderFacade, ConfigurationMetaDataOS)
 
 			if (event.oldVersion === 1 && metaData) {
-				// migrate from plain, mac-and-static-iv aes256 to aes256 with mac
+				// migrate from plain, mac-and-static-initialization-vector aes256 to aes256 with mac
 				const transaction = await dbFacade.createTransaction(true, [ExternalImageListOS])
 				const entries = await transaction.getAll(ExternalImageListOS)
-				const { key, iv } = metaData
+				const { key, initializationVector } = metaData
 				for (const entry of entries) {
-					const address = await decryptLegacyItem(new Uint8Array(downcast(entry.key)), key, iv)
+					const address = await decryptLegacyItem(new Uint8Array(downcast(entry.key)), key, initializationVector)
 					await this.addExternalImageRule(address, entry.value.rule)
 					const deleteTransaction = await dbFacade.createTransaction(false, [ExternalImageListOS])
 					await deleteTransaction.delete(ExternalImageListOS, entry.key)
@@ -350,16 +353,16 @@ export class ConfigurationDatabase implements AutosaveFacade, SpamClassifierStor
 async function decryptMetaData(keyLoaderFacade: KeyLoaderFacade, metaData: EncryptedDbKeyBaseMetaData): Promise<EncryptionMetadata> {
 	const userGroupKey = await keyLoaderFacade.loadSymUserGroupKey(metaData.userGroupKeyVersion)
 	const key = decryptKey(userGroupKey, metaData.userEncDbKey)
-	const iv = aesDecryptUnauthenticated(key, metaData.encDbIv)
+	const initializationVector = validateInitializationVectorLength(aesDecryptUnauthenticated(key, metaData.encDbIv))
 	return {
 		key,
-		iv,
+		initializationVector,
 	}
 }
 
 /**
- * Load the encryption key and iv from the db
- * @return { key, iv } or null if one or both don't exist
+ * Load the encryption key and initialization vector from the db
+ * @return { key, initializationVector } or null if one or both don't exist
  * @VisibleForTesting
  */
 export async function loadEncryptionMetadata(
@@ -378,7 +381,7 @@ export async function loadEncryptionMetadata(
 }
 
 /**
- * Reencrypt the DB key and IV if there is a new userGroupKey
+ * Reencrypt the DB key and initialization vector if there is a new userGroupKey
  * @VisibleForTesting
  */
 export async function updateEncryptionMetadata(db: DbFacade, keyLoaderFacade: KeyLoaderFacade, objectStoreName: ObjectStoreName): Promise<void> {
@@ -389,8 +392,8 @@ export async function updateEncryptionMetadata(db: DbFacade, keyLoaderFacade: Ke
 
 	const encryptionMetadata = await decryptMetaData(keyLoaderFacade, metaData)
 	if (encryptionMetadata == null) return
-	const { key, iv } = encryptionMetadata
-	await encryptAndSaveDbKey(currentUserGroupKey, key, iv, db, objectStoreName)
+	const { key, initializationVector } = encryptionMetadata
+	await encryptAndSaveDbKey(currentUserGroupKey, key, initializationVector, db, objectStoreName)
 }
 
 /**
@@ -450,20 +453,20 @@ async function encryptAndSaveDbKey(userGroupKey: VersionedKey, dbKey: AesKey, db
 }
 
 /**
- * @caution This will clear any existing data in the database, because they key and IV will be regenerated
- * @return the newly generated key and iv for the database contents
+ * @caution This will clear any existing data in the database, because they key and initialization vector will be regenerated
+ * @return the newly generated key and initialization vector for the database contents
  * @VisibleForTesting
  *
  */
 export async function initializeDb(db: DbFacade, id: string, keyLoaderFacade: KeyLoaderFacade, objectStoreName: ObjectStoreName): Promise<EncryptionMetadata> {
 	await db.deleteDatabase(id).then(() => db.open(id))
 	const key = aes256RandomKey()
-	const iv = random.generateRandomData(IV_BYTE_LENGTH)
+	const initializationVector = generateInitializationVector()
 	const userGroupKey = keyLoaderFacade.getCurrentSymUserGroupKey()
-	await encryptAndSaveDbKey(userGroupKey, key, iv, db, objectStoreName)
+	await encryptAndSaveDbKey(userGroupKey, key, initializationVector, db, objectStoreName)
 	return {
 		key,
-		iv,
+		initializationVector,
 	}
 }
 

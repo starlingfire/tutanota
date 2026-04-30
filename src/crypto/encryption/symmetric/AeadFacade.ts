@@ -1,7 +1,7 @@
 import { AeadSubKeys } from "./SymmetricKeyDeriver.js"
 import { AesKeyLength, getAndVerifyAesKeyLength } from "./AesKeyLength.js"
 import { concat } from "@tutao/utils"
-import { bitArrayToUint8Array, generateIV, uint8ArrayToBitArray } from "./SymmetricCipherUtils.js"
+import { bitArrayToUint8Array, generateInitializationVector, uint8ArrayToBitArray } from "./SymmetricCipherUtils.js"
 import sjcl from "../../internal/sjcl.js"
 import { blake3Mac, blake3MacVerify } from "../../hashes/Blake3.js"
 import { CryptoError } from "../../error.js"
@@ -64,12 +64,12 @@ export class AeadFacade {
 	encryptInternal(subKeys: AeadSubKeys, plaintext: Uint8Array, associatedData: Uint8Array): Uint8Array {
 		this.validateKeyLength(subKeys)
 
-		const iv = generateIV()
+		const initializationVector = generateInitializationVector()
 		const aesCtrCiphertext = bitArrayToUint8Array(
-			sjcl.mode.ctr.encrypt(new sjcl.cipher.aes(subKeys.encryptionKey), uint8ArrayToBitArray(plaintext), uint8ArrayToBitArray(iv), []),
+			sjcl.mode.ctr.encrypt(new sjcl.cipher.aes(subKeys.encryptionKey), uint8ArrayToBitArray(plaintext), uint8ArrayToBitArray(initializationVector), []),
 		)
 
-		const unauthenticatedCiphertext = concat(iv, aesCtrCiphertext)
+		const unauthenticatedCiphertext = concat(initializationVector, aesCtrCiphertext)
 		const unauthenticatedCiphertextLength = bitArrayToUint8Array([unauthenticatedCiphertext.length])
 
 		const authenticationKey = bitArrayToUint8Array(subKeys.authenticationKey)

@@ -155,9 +155,11 @@ export {
 	type AesKey,
 	type Aes128Key,
 	type Aes256Key,
-	IV_BYTE_LENGTH,
-	FIXED_IV,
-	generateIV,
+	INITIALIZATION_VECTOR_LENGTH_BYTES,
+	FIXED_INITIALIZATION_VECTOR,
+	generateInitializationVector,
+	InitializationVector,
+	KdfNonce,
 } from "./encryption/symmetric/SymmetricCipherUtils.js"
 export { AesKeyLength, getAndVerifyAesKeyLength, getKeyLengthInBytes } from "./encryption/symmetric/AesKeyLength.js"
 export { blake3Hash, blake3Mac, blake3MacVerify, blake3Kdf } from "./hashes/Blake3.js"

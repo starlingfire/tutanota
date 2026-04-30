@@ -13,15 +13,26 @@ import {
 	ValueDecryptor,
 } from "@tutao/crypto/symmetric-cipher-facade"
 import { matchers, object, verify, when } from "testdouble"
-import { AeadFacade, Aes128Key, Aes256Key, aes256RandomKey, AesCbcThenHmacSubKeys, FIXED_IV, keyToUint8Array, MacTag, SymmetricKeyDeriver } from "@tutao/crypto"
+import {
+	AeadFacade,
+	Aes128Key,
+	Aes256Key,
+	aes256RandomKey,
+	AesCbcThenHmacSubKeys,
+	FIXED_INITIALIZATION_VECTOR,
+	InitializationVector,
+	keyToUint8Array,
+	MacTag,
+	SymmetricKeyDeriver,
+} from "@tutao/crypto"
 import { _aes128RandomKey } from "./AesTest.js"
 import { concat, KeyVersion, stringToUtf8Uint8Array } from "@tutao/utils"
 import { CryptoError } from "@tutao/crypto/error"
 import { AeadWithGroupKeySubKeys } from "@tutao/crypto/symmetric-key-deriver"
-import { KDF_NONCE_LENGTH_BYTES, validateKdfNonceLength } from "@tutao/crypto/symmetric-cipher-utils"
+import { KDF_NONCE_LENGTH_BYTES, validateInitializationVectorLength, validateKdfNonceLength } from "@tutao/crypto/symmetric-cipher-utils"
 
 o.spec("SymmetricCipherFacade", function () {
-	const customIv = object<Uint8Array>()
+	const customInitializationVector = object<InitializationVector>()
 
 	let symmetricCipherFacade: SymmetricCipherFacade
 	let aesCbcFacade: AesCbcFacade
@@ -36,7 +47,7 @@ o.spec("SymmetricCipherFacade", function () {
 	let aes256SubKeys: AesCbcThenHmacSubKeys
 	let aeadGroupKey256SubKeys: AeadWithGroupKeySubKeys
 	let macTag: MacTag
-	let initializationVector: Uint8Array
+	let initializationVector: InitializationVector
 	o.beforeEach(function () {
 		aesCbcFacade = object()
 		aeadFacade = object()
@@ -58,7 +69,7 @@ o.spec("SymmetricCipherFacade", function () {
 		keyToEncrypt_128 = _aes128RandomKey()
 		keyToEncrypt_256 = aes256RandomKey()
 		macTag = new Uint8Array(32) as MacTag
-		initializationVector = new Uint8Array(16)
+		initializationVector = validateInitializationVectorLength(new Uint8Array(16))
 	})
 	o.spec("Encrypt/decrypt bytes", function () {
 		o("encryptBytes", function () {
@@ -90,26 +101,26 @@ o.spec("SymmetricCipherFacade", function () {
 			)
 		})
 		o("encryptBytesDeprecatedCustomIv", function () {
-			symmetricCipherFacade.encryptBytesDeprecatedCustomIv(aes256Key, plainText, customIv)
+			symmetricCipherFacade.encryptBytesDeprecatedCustomIv(aes256Key, plainText, customInitializationVector)
 			verify(
 				aesCbcFacade.encrypt(
 					aes256SubKeys,
 					plainText,
 					InitializationVectorVariant.Random,
-					customIv,
+					customInitializationVector,
 					PaddingStandard.Pkcs5,
 					SymmetricCipherVersion.AesCbcThenHmac,
 				),
 			)
 		})
 		o("encryptBytesDeprecatedUnauthenticatedCustomIv", function () {
-			symmetricCipherFacade.encryptBytesDeprecatedUnauthenticatedCustomIv(aes256Key, plainText, customIv)
+			symmetricCipherFacade.encryptBytesDeprecatedUnauthenticatedCustomIv(aes256Key, plainText, customInitializationVector)
 			verify(
 				aesCbcFacade.encrypt(
 					aes256SubKeys,
 					plainText,
 					InitializationVectorVariant.Random,
-					customIv,
+					customInitializationVector,
 					PaddingStandard.Pkcs5,
 					SymmetricCipherVersion.UnusedReservedUnauthenticated,
 					AuthenticationEnforcement.Relaxed,
@@ -185,7 +196,7 @@ o.spec("SymmetricCipherFacade", function () {
 					aes128SubKeys,
 					keyToUint8Array(keyToEncrypt_128),
 					InitializationVectorVariant.Fixed,
-					Uint8Array.from(FIXED_IV),
+					FIXED_INITIALIZATION_VECTOR,
 					PaddingStandard.None,
 					SymmetricCipherVersion.UnusedReservedUnauthenticated,
 					AuthenticationEnforcement.Strict,
@@ -196,7 +207,7 @@ o.spec("SymmetricCipherFacade", function () {
 			// we never encrypted keys with aes 128-bit keys as encryption key with a mac. so no additional test needed
 			const parsedCiphertext: ParsedCiphertextAesCbc = {
 				cipherVersion: SymmetricCipherVersion.UnusedReservedUnauthenticated,
-				initializationVector: FIXED_IV,
+				initializationVector: FIXED_INITIALIZATION_VECTOR,
 				ciphertext: new Uint8Array([1, 2]),
 				initializationVectorVariant: InitializationVectorVariant.Fixed,
 			}
@@ -256,10 +267,10 @@ o.spec("SymmetricCipherFacade", function () {
 			const decryptedKey = symmetricCipherFacade.decryptKeyDeprecatedUnauthenticated(aes256Key, ciphertext)
 			o(decryptedKey).deepEquals(keyToEncrypt_256)
 		})
-		o("decryptKeyDeprecatedUnauthenticatedFixedIv 256 no mac and no iv (fixed) succeeds", function () {
+		o("decryptKeyDeprecatedUnauthenticatedFixedIv 256 no mac and no initialization vector (fixed) succeeds", function () {
 			const parsedCiphertext: ParsedCiphertextAesCbc = {
 				cipherVersion: SymmetricCipherVersion.UnusedReservedUnauthenticated,
-				initializationVector: FIXED_IV,
+				initializationVector: FIXED_INITIALIZATION_VECTOR,
 				ciphertext: new Uint8Array([1, 2]),
 				initializationVectorVariant: InitializationVectorVariant.Fixed,
 			}

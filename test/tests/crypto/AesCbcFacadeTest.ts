@@ -1,10 +1,15 @@
 import o, { assertThrows } from "@tutao/otest"
 import { AesCbcFacade } from "@tutao/crypto/aes-cbc-facade"
 import { SymmetricSubKeys } from "@tutao/crypto/symmetric-key-deriver"
-import { Aes128Key, Aes256Key, aes256RandomKey, FIXED_IV } from "@tutao/crypto"
+import { Aes128Key, Aes256Key, aes256RandomKey, FIXED_INITIALIZATION_VECTOR, INITIALIZATION_VECTOR_LENGTH_BYTES } from "@tutao/crypto"
 import { _aes128RandomKey } from "./AesTest.js"
 import { SymmetricCipherVersion } from "@tutao/crypto/symmetric-cipher-version"
-import { BLOCK_SIZE_BYTES, SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES } from "@tutao/crypto/symmetric-cipher-utils"
+import {
+	BLOCK_SIZE_BYTES,
+	SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES,
+	SYMMETRIC_CIPHER_VERSION_PREFIX_LENGTH_BYTES,
+	validateInitializationVectorLength,
+} from "@tutao/crypto/symmetric-cipher-utils"
 import { CryptoError } from "@tutao/crypto/error"
 import {
 	AuthenticationEnforcement,
@@ -14,9 +19,12 @@ import {
 	parseVersionedCiphertext,
 } from "@tutao/crypto/symmetric-cipher-facade"
 
+// This does not account for padding or the initialization vector, but only the version byte and the authentication tag.
+const SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES = SYMMETRIC_CIPHER_VERSION_PREFIX_LENGTH_BYTES + SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES
+
 o.spec("AesCbcFacadeTest", function () {
 	let aesCbcFacade: AesCbcFacade
-	let iv = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
+	let initializationVector = validateInitializationVectorLength(new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]))
 	let plainText = new Uint8Array([15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0])
 	let authentication256Key: Aes256Key
 	let encryption256Key: Aes256Key
@@ -56,7 +64,7 @@ o.spec("AesCbcFacadeTest", function () {
 		aesCbcFacade = new AesCbcFacade()
 	})
 	o.spec("roundtrip 128", function () {
-		o("unauthenticated no iv no padding success", function () {
+		o("unauthenticated no initialization vector no padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Fixed
 			const paddingStandard = PaddingStandard.None
 			const cipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
@@ -64,7 +72,7 @@ o.spec("AesCbcFacadeTest", function () {
 				symmetricSubKeys128WithoutAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
-				Uint8Array.from(FIXED_IV),
+				FIXED_INITIALIZATION_VECTOR,
 				paddingStandard,
 				cipherVersion,
 			)
@@ -73,7 +81,7 @@ o.spec("AesCbcFacadeTest", function () {
 			o(decrypted).deepEquals(plainText)
 			o(ciphertext.length).equals(BLOCK_SIZE_BYTES)
 		})
-		o("with iv and padding success", function () {
+		o("with initialization vector and padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
 			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
@@ -81,7 +89,7 @@ o.spec("AesCbcFacadeTest", function () {
 				symmetricSubKeys128WithoutAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
-				iv,
+				initializationVector,
 				paddingStandard,
 				cipherVersion,
 			)
@@ -91,10 +99,10 @@ o.spec("AesCbcFacadeTest", function () {
 			const expectedLength =
 				BLOCK_SIZE_BYTES + // ciphertext
 				BLOCK_SIZE_BYTES + // padding
-				BLOCK_SIZE_BYTES // IV
+				INITIALIZATION_VECTOR_LENGTH_BYTES // initialization vector
 			o(ciphertext.length).equals(expectedLength)
 		})
-		o("authenticated no iv no padding success", function () {
+		o("authenticated no initialization vector no padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Fixed
 			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.AesCbcThenHmac
@@ -102,7 +110,7 @@ o.spec("AesCbcFacadeTest", function () {
 				symmetricSubKeys128WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
-				Uint8Array.from(FIXED_IV),
+				FIXED_INITIALIZATION_VECTOR,
 				paddingStandard,
 				cipherVersion,
 			)
@@ -112,10 +120,10 @@ o.spec("AesCbcFacadeTest", function () {
 			const expectedLength =
 				SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES +
 				BLOCK_SIZE_BYTES + // ciphertext
-				BLOCK_SIZE_BYTES // IV
+				INITIALIZATION_VECTOR_LENGTH_BYTES // initialization vector
 			o(ciphertext.length).equals(expectedLength)
 		})
-		o("authenticated with iv and padding success", function () {
+		o("authenticated with initialization vector and padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
 			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.AesCbcThenHmac
@@ -123,7 +131,7 @@ o.spec("AesCbcFacadeTest", function () {
 				symmetricSubKeys128WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
-				iv,
+				initializationVector,
 				paddingStandard,
 				cipherVersion,
 			)
@@ -134,7 +142,7 @@ o.spec("AesCbcFacadeTest", function () {
 				SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES +
 				BLOCK_SIZE_BYTES + // ciphertext
 				BLOCK_SIZE_BYTES + // padding
-				BLOCK_SIZE_BYTES // IV
+				INITIALIZATION_VECTOR_LENGTH_BYTES // initialization vector
 			o(ciphertext.length).equals(expectedLength)
 		})
 		o("authenticated invalid mac", async function () {
@@ -145,7 +153,7 @@ o.spec("AesCbcFacadeTest", function () {
 				symmetricSubKeys128WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
-				iv,
+				initializationVector,
 				paddingStandard,
 				cipherVersion,
 			)
@@ -158,7 +166,7 @@ o.spec("AesCbcFacadeTest", function () {
 		})
 	})
 	o.spec("roundtrip 256", function () {
-		o("authenticated with iv no padding success", function () {
+		o("authenticated with initialization vector no padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
 			const paddingStandard = PaddingStandard.None
 			const cipherVersion = SymmetricCipherVersion.AesCbcThenHmac
@@ -166,7 +174,7 @@ o.spec("AesCbcFacadeTest", function () {
 				symmetricSubKeys256WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
-				iv,
+				initializationVector,
 				paddingStandard,
 				cipherVersion,
 			)
@@ -176,10 +184,10 @@ o.spec("AesCbcFacadeTest", function () {
 			const expectedLength =
 				SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES +
 				BLOCK_SIZE_BYTES + // ciphertext
-				BLOCK_SIZE_BYTES // IV
+				INITIALIZATION_VECTOR_LENGTH_BYTES // initialization vector
 			o(ciphertext.length).equals(expectedLength)
 		})
-		o("authenticated with iv and padding success", function () {
+		o("authenticated with initialization vector and padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
 			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.AesCbcThenHmac
@@ -187,7 +195,7 @@ o.spec("AesCbcFacadeTest", function () {
 				symmetricSubKeys256WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
-				iv,
+				initializationVector,
 				paddingStandard,
 				cipherVersion,
 			)
@@ -198,7 +206,7 @@ o.spec("AesCbcFacadeTest", function () {
 				SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES +
 				BLOCK_SIZE_BYTES + // ciphertext
 				BLOCK_SIZE_BYTES + // padding
-				BLOCK_SIZE_BYTES // IV
+				INITIALIZATION_VECTOR_LENGTH_BYTES // initialization vector
 			o(ciphertext.length).equals(expectedLength)
 		})
 		o("authenticated invalid mac", async function () {
@@ -209,7 +217,7 @@ o.spec("AesCbcFacadeTest", function () {
 				symmetricSubKeys256WithAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
-				iv,
+				initializationVector,
 				paddingStandard,
 				cipherVersion,
 			)
@@ -229,7 +237,7 @@ o.spec("AesCbcFacadeTest", function () {
 					symmetricSubKeys256WithoutAuthenticationKey,
 					plainText,
 					initializationVectorVariant,
-					iv,
+					initializationVector,
 					paddingStandard,
 					cipherVersion,
 					AuthenticationEnforcement.Strict,
@@ -239,7 +247,7 @@ o.spec("AesCbcFacadeTest", function () {
 				symmetricSubKeys256WithoutAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
-				iv,
+				initializationVector,
 				paddingStandard,
 				cipherVersion,
 				AuthenticationEnforcement.Relaxed,
@@ -247,7 +255,7 @@ o.spec("AesCbcFacadeTest", function () {
 			const parsedCiphertext = parseVersionedCiphertext(ciphertext, initializationVectorVariant) as ParsedCiphertextAesCbc
 			await assertThrows(CryptoError, async () => aesCbcFacade.decrypt(symmetricSubKeys256WithoutAuthenticationKey, parsedCiphertext, paddingStandard))
 		})
-		o("skip authentication no iv no padding success", function () {
+		o("skip authentication no initialization vector no padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Fixed
 			const paddingStandard = PaddingStandard.None
 			const cipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
@@ -255,7 +263,7 @@ o.spec("AesCbcFacadeTest", function () {
 				symmetricSubKeys256WithoutAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
-				Uint8Array.from(FIXED_IV),
+				FIXED_INITIALIZATION_VECTOR,
 				paddingStandard,
 				cipherVersion,
 				AuthenticationEnforcement.Relaxed,
@@ -270,7 +278,7 @@ o.spec("AesCbcFacadeTest", function () {
 			o(decrypted).deepEquals(plainText)
 			o(ciphertext.length).equals(BLOCK_SIZE_BYTES)
 		})
-		o("skip authentication with iv and padding success", function () {
+		o("skip authentication with initialization vector and padding success", function () {
 			const initializationVectorVariant = InitializationVectorVariant.Random
 			const paddingStandard = PaddingStandard.Pkcs5
 			const cipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
@@ -278,7 +286,7 @@ o.spec("AesCbcFacadeTest", function () {
 				symmetricSubKeys256WithoutAuthenticationKey,
 				plainText,
 				initializationVectorVariant,
-				iv,
+				initializationVector,
 				paddingStandard,
 				cipherVersion,
 				AuthenticationEnforcement.Relaxed,
@@ -294,7 +302,7 @@ o.spec("AesCbcFacadeTest", function () {
 			const expectedLength =
 				BLOCK_SIZE_BYTES + // ciphertext
 				BLOCK_SIZE_BYTES + // padding
-				BLOCK_SIZE_BYTES // IV
+				INITIALIZATION_VECTOR_LENGTH_BYTES // initialization vector
 			o(ciphertext.length).equals(expectedLength)
 		})
 	})
