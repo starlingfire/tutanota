@@ -255,6 +255,7 @@ export class SubKeyProvider {
 				if (this.subKeyInfo.groupKey == null || this.subKeyInfo.kdfNonce == null) {
 					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a group key and KDF nonce!`)
 				}
+				// FIXME at this point we are actually using the KDF nonce to encrypt some value, so we must make sure that value is saved on the instance
 				return this.symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(this.subKeyInfo.groupKey, this.subKeyInfo.kdfNonce, this.clientTypeModel.type)
 			}
 			case SymmetricCipherVersion.AeadWithSessionKey: {

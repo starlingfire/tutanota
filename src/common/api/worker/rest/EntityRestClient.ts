@@ -1,6 +1,7 @@
 import { HttpMethod, MediaType, type RestClient, restError, type restSuspension } from "@tutao/rest-client"
 import { CryptoFacade } from "../crypto/CryptoFacade"
 import type {
+	ClientModelParsedInstance,
 	ClientModelUntypedInstance,
 	ClientTypeModel,
 	Entity,
@@ -591,26 +592,7 @@ export class EntityRestClient implements EntityRestInterface {
 		const originalParsedInstance = await this.instancePipeline.modelMapper.mapToClientModelParsedInstance(instance._type, assertNotNull(instance._original))
 		const parsedInstance = await this.instancePipeline.modelMapper.mapToClientModelParsedInstance(instance._type as TypeRef<any>, instance)
 		const typeReferenceResolver = this.typeModelResolver.resolveClientTypeReference.bind(this.typeModelResolver)
-		let subKeyInfo: SubKeyInfo
-		if (this.authDataProvider.getDefaultSymmetricEncryptionScheme() === SymmetricEncryptionScheme.AesCbc) {
-			const sessionKey = await this._crypto.resolveSessionKeyWithOwnerKeyProvider(options?.ownerKeyProvider, instance)
-			subKeyInfo = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sessionKey }
-		} else {
-			let groupKey: VersionedKey
-			if (options?.ownerKeyProvider) {
-				const keyVersion = cryptoUtils.parseKeyVersion(instance._ownerKeyVersion ?? "0")
-				groupKey = { object: await options.ownerKeyProvider(keyVersion), version: keyVersion }
-			} else {
-				groupKey = await this._crypto.getCurrentSymGroupKey(instance._ownerGroup ?? "0")
-			}
-			let kdfNonce: KdfNonce
-			if (instance._kdfNonce == null) {
-				kdfNonce = generateKdfNonce()
-			} else {
-				kdfNonce = validateKdfNonceLength(instance._kdfNonce)
-			}
-			subKeyInfo = { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKey, kdfNonce }
-		}
+		const subKeyInfo = await this.getSubKeyInfo(options?.ownerKeyProvider, instance)
 		const encryptedParsedInstance = await this.instancePipeline.cryptoMapper.encryptParsedInstance(clientTypeModel, parsedInstance, subKeyInfo)
 		const untypedInstance = await this.instancePipeline.typeMapper.applyDbTypes(clientTypeModel, encryptedParsedInstance)
 		// figure out differing fields and build the PATCH request payload
@@ -631,6 +613,28 @@ export class EntityRestClient implements EntityRestInterface {
 			body: JSON.stringify(patchPayload),
 			responseType: MediaType.Json,
 		})
+	}
+
+	private async getSubKeyInfo<T extends SomeEntity>(ownerKeyProvider: OwnerKeyProvider | undefined, instance: T): Promise<SubKeyInfo> {
+		if (this.authDataProvider.getDefaultSymmetricEncryptionScheme() === SymmetricEncryptionScheme.AesCbc) {
+			const sessionKey = await this._crypto.resolveSessionKeyWithOwnerKeyProvider(ownerKeyProvider, instance)
+			return { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sessionKey }
+		} else {
+			let groupKey: VersionedKey
+			if (ownerKeyProvider) {
+				const keyVersion = cryptoUtils.parseKeyVersion(instance._ownerKeyVersion ?? "0")
+				groupKey = { object: await ownerKeyProvider(keyVersion), version: keyVersion }
+			} else {
+				groupKey = await this._crypto.getCurrentSymGroupKey(instance._ownerGroup ?? "0")
+			}
+			let kdfNonce: KdfNonce
+			if (instance._kdfNonce == null) {
+				kdfNonce = generateKdfNonce()
+			} else {
+				kdfNonce = validateKdfNonceLength(instance._kdfNonce)
+			}
+			return { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKey, kdfNonce }
+		}
 	}
 
 	async erase<T extends SomeEntity>(instance: T, options?: EntityRestClientEraseOptions): Promise<void> {
