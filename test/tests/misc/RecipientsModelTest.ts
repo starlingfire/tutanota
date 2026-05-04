@@ -10,9 +10,9 @@ import { EncryptionKeyVerificationState, PresentableKeyVerificationState } from 
 import { defer, delay } from "@tutao/utils"
 import { createTestEntity } from "../TestUtils.js"
 import { ContactModel } from "../../../src/common/contactsFunctionality/ContactModel.js"
-import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../../../src/network/crypto/facades/lazy/KeyVerificationFacade"
+import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../../../src/common/api/worker/facades/lazy/KeyVerificationFacade"
 import { ProgrammingError } from "@tutao/app-env"
-import { KeyVerificationMismatchError } from "../../../src/network/crypto/error/KeyVerificationMismatchError"
+import { KeyVerificationMismatchError } from "../../../src/network/error/KeyVerificationMismatchError"
 import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { GroupType } from "../../../src/app-env"
 

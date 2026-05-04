@@ -1,9 +1,9 @@
-import { ShareFacade } from "../../facades/lazy/ShareFacade.js"
-import { GroupManagementFacade } from "../../facades/lazy/GroupManagementFacade.js"
-import { RecipientsNotFoundError } from "../error/RecipientsNotFoundError.js"
+import { ShareFacade } from "./lazy/ShareFacade.js"
+import { GroupManagementFacade } from "./lazy/GroupManagementFacade.js"
+import { RecipientsNotFoundError } from "../../../../network/error/RecipientsNotFoundError.js"
 
-import { EntityClient } from "../../EntityClient.js"
-import { getUserGroupMemberships } from "../../GroupUtils.js"
+import { EntityClient } from "../../../../network/EntityClient.js"
+import { getUserGroupMemberships } from "../../../../network/GroupUtils.js"
 import {
 	asPublicKeyIdentifier,
 	assertEnumValue,
@@ -52,18 +52,18 @@ import {
 } from "@tutao/crypto"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { PQFacade } from "./PQFacade.js"
-import { IServiceExecutor } from "../../ServiceRequest.js"
+import { IServiceExecutor } from "../../../../network/ServiceRequest.js"
 import { CryptoFacade } from "./CryptoFacade.js"
-import { UserFacade } from "../../UserFacade.js"
+import { UserFacade } from "./UserFacade.js"
 import * as restError from "@tutao/rest-client/error"
 import { AsymmetricCryptoFacade } from "./AsymmetricCryptoFacade.js"
 import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
 import { PublicKeySignatureFacade } from "./PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "./AdminKeyLoaderFacade"
-import { KeyVerificationMismatchError } from "../error/KeyVerificationMismatchError"
+import { KeyVerificationMismatchError } from "../../../../network/error/KeyVerificationMismatchError"
 import { RolloutAction } from "./RolloutFacade"
-import { RecoverCodeFacade } from "../../facades/lazy/RecoverCodeFacade.js"
-import { brandKeyMac, KeyAuthenticationFacade } from "./KeyAuthenticationFacade.js"
+import { RecoverCodeFacade } from "./lazy/RecoverCodeFacade.js"
+import { brandKeyMac, KeyAuthenticationFacade } from "../../../../network/KeyAuthenticationFacade.js"
 
 assertWorkerOrNode()
 

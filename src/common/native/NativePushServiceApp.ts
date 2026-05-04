@@ -7,10 +7,10 @@ import { DeviceConfig } from "../misc/DeviceConfig"
 import { locator } from "../api/main/CommonLocator"
 import { DeviceStorageUnavailableError } from "../api/common/error/DeviceStorageUnavailableError"
 import { ExtendedNotificationMode, NativePushFacade } from "@tutao/native-bridge/common"
-import { CryptoFacade, EntityClient } from "@tutao/network"
+import { EntityClient } from "@tutao/network"
 import { CalendarFacade } from "../api/worker/facades/lazy/CalendarFacade.js"
-import { isAndroidApp, isApp, isDesktop, isIOSApp, PushServiceType } from "@tutao/app-env"
-import { AppType } from "@tutao/app-env"
+import { AppType, isAndroidApp, isApp, isDesktop, isIOSApp, PushServiceType } from "@tutao/app-env"
+import { CryptoFacade } from "../api/worker/facades/CryptoFacade"
 
 // keep in sync with SYS_MODEL_VERSION in app-android/app/build.gradle
 // keep in sync with SYS_MODEL_VERSION in app-android/calendar/build.gradle.kts

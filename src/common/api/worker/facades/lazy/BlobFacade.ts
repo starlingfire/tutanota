@@ -1,7 +1,7 @@
 import { addParamsToUrl, MAX_BLOB_SIZE_BYTES, RestClient, restSuspension } from "@tutao/rest-client"
 import * as restError from "@tutao/rest-client/error"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
-import { CryptoFacade } from "../../../../../network/crypto/facades/CryptoFacade.js"
+import { CryptoFacade } from "../CryptoFacade.js"
 import {
 	assertNonNull,
 	assertNotNull,
@@ -36,7 +36,7 @@ import type { FileUri, NativeFileApp } from "@tutao/native-bridge/common"
 import type { AesApp } from "@tutao/native-bridge/worker"
 import { splitFileIntoChunks } from "../../../common/utils/FileUtils.js"
 import { doBlobRequestWithRetry, tryServers } from "@tutao/network"
-import { BlobAccessTokenFacade, BlobLoadOptions } from "../../../../../network/facades/BlobAccessTokenFacade.js"
+import { BlobAccessTokenFacade, BlobLoadOptions } from "../../../../../network/BlobAccessTokenFacade.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { CryptoError } from "@tutao/crypto/error"
 import { TransferId, UploadProgressInfo } from "../../../common/drive/DriveTypes"

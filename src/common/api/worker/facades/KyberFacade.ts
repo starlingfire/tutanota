@@ -13,7 +13,7 @@ import {
 	ML_KEM_RAND_AMOUNT_OF_ENTROPY,
 	random,
 } from "@tutao/crypto"
-import { loadWasmFromFileOrNetwork } from "../../../utils/WebAssembly"
+import { loadWasmFromFileOrNetwork } from "../../../../utils/WebAssembly"
 
 assertWorkerOrNode()
 

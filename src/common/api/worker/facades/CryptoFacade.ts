@@ -27,31 +27,24 @@ import {
 import {
 	asCryptoProtoocolVersion,
 	assertEnumValue,
-	AttributeModel,
-	ClientTypeModel,
 	elementIdPart,
 	Entity,
 	getElementId,
 	getListId,
 	isSameId,
 	isSameTypeRef,
-	PatchOperationType,
 	ServerModelEncryptedParsedInstance,
 	SomeEntity,
 	sysServices,
 	sysTypeRefs,
-	tutanotaServices,
 	tutanotaTypeRefs,
 	TypeModelResolver,
-	TypeRef,
 } from "@tutao/typerefs"
-import { RestClient, restError } from "@tutao/rest-client"
-import { HttpMethod } from "@tutao/rest-client/types"
+import { RestClientInterface, restError } from "@tutao/rest-client"
 import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
-import type { EntityClient } from "../../EntityClient"
+import type { EntityClient } from "@tutao/network"
 import {
 	Aes256Key,
-	aes256RandomKey,
 	aesEncrypt,
 	AesKey,
 	cryptoUtils,
@@ -67,20 +60,19 @@ import {
 	VersionedKey,
 	X25519PublicKey,
 } from "@tutao/crypto"
-import { RecipientNotResolvedError } from "../error/RecipientNotResolvedError"
-import { IServiceExecutor } from "../../ServiceRequest"
-import { UserFacade } from "../../UserFacade"
+import { RecipientNotResolvedError } from "../../../../network/error/RecipientNotResolvedError"
+import { IServiceExecutor } from "../../../../network/ServiceRequest"
+import { UserFacade } from "./UserFacade"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
-import { EntityAdapter, InstancePipeline, SessionKeyResolver } from "@tutao/instance-pipeline"
+import { EntityAdapter, InstancePipeline, OwnerKeyProvider, SessionKeyResolver } from "@tutao/instance-pipeline"
 import { AsymmetricCryptoFacade, AuthenticateSenderReturnType } from "./AsymmetricCryptoFacade.js"
 import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
 import { KeyRotationFacade } from "./KeyRotationFacade.js"
-import { OwnerKeyProvider, typeModelToRestPath } from "@tutao/network"
-import { KeyVerificationMismatchError } from "../error/KeyVerificationMismatchError"
+import { KeyVerificationMismatchError } from "../../../../network/error/KeyVerificationMismatchError"
 import { NotFoundError } from "@tutao/rest-client/error"
-import { isOfflineError } from "../../error/NetworkErrorUtils"
-import { CacheManagementInterface } from "../../../local-store/CacheManagementInterface"
-import { InstanceSessionKeysCache } from "../../../local-store/InstanceSessionKeysCache.js"
+import { isOfflineError } from "../../../../network/error/NetworkErrorUtils"
+import { CacheManagementInterface, InstanceSessionKeysCache } from "@tutao/local-store"
+import { CryptoNetworkHelper } from "../../../../network/CryptoNetworkHelper"
 
 assertWorkerOrNode()
 
@@ -89,32 +81,29 @@ type ResolvedSessionKeys = {
 	instanceSessionKeys: Array<sysTypeRefs.InstanceSessionKey>
 }
 
-export class CryptoFacade implements SessionKeyResolver {
+export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResolver {
 	constructor(
 		private readonly userFacade: UserFacade,
-		private readonly entityClient: EntityClient,
-		private readonly restClient: RestClient,
-		private readonly serviceExecutor: IServiceExecutor,
-		private readonly instancePipeline: InstancePipeline,
+		entityClient: EntityClient,
+		restClient: RestClientInterface,
+		serviceExecutor: IServiceExecutor,
+		instancePipeline: InstancePipeline,
 		private readonly cache: () => Promise<CacheManagementInterface> | null,
-		private readonly keyLoaderFacade: KeyLoaderFacade,
+		keyLoaderFacade: KeyLoaderFacade,
 		private readonly asymmetricCryptoFacade: AsymmetricCryptoFacade,
 		private readonly publicEncryptionKeyProvider: PublicEncryptionKeyProvider,
 		private readonly instanceSessionKeysCache: InstanceSessionKeysCache,
-		private readonly cryptoWrapper: CryptoWrapper,
+		cryptoWrapper: CryptoWrapper,
 		private readonly keyRotationFacade: lazy<KeyRotationFacade>,
-		private readonly typeModelResolver: TypeModelResolver,
+		typeModelResolver: TypeModelResolver,
 		private readonly sendError: (error: Error) => Promise<void>,
-	) {}
+	) {
+		super(cryptoWrapper, userFacade, keyLoaderFacade, entityClient, serviceExecutor, typeModelResolver, instancePipeline, restClient)
+	}
 
 	/** Resolve a session key an {@param instance} using an already known {@param ownerKey}. */
 	decryptSessionKeyWithOwnerKey(ownerEncSessionKey: Uint8Array, ownerKey: AesKey): AesKey {
 		return decryptKey(ownerKey, ownerEncSessionKey)
-	}
-
-	async decryptSessionKey(ownerGroup: Id, ownerEncSessionKey: VersionedEncryptedKey): Promise<AesKey> {
-		const gk = await this.keyLoaderFacade.loadSymGroupKey(ownerGroup, ownerEncSessionKey.encryptingKeyVersion)
-		return decryptKey(gk, ownerEncSessionKey.key)
 	}
 
 	async resolveSessionKeyWithOwnerKeyProvider(ownerKeyProvider: OwnerKeyProvider | undefined, migratedEntity: Entity): Promise<Nullable<AesKey>> {
@@ -135,14 +124,6 @@ export class CryptoFacade implements SessionKeyResolver {
 		}
 	}
 
-	/**
-	 * Returns the session key for the provided type/instance:
-	 * * null, if the instance is unencrypted
-	 * * the decrypted _ownerEncSessionKey, if it is available
-	 * * the public decrypted session key, otherwise
-	 *
-	 * @param instance The unencrypted (client-side) instance or encrypted (server-side) object literal
-	 */
 	async resolveSessionKey(instance: Entity): Promise<Nullable<AesKey>> {
 		const serverTypeModel = await this.typeModelResolver.resolveServerTypeReference(instance._type)
 		if (!serverTypeModel.encrypted) {
@@ -158,7 +139,7 @@ export class CryptoFacade implements SessionKeyResolver {
 			} else if (instance._ownerEncSessionKey && this.userFacade.isFullyLoggedIn() && this.userFacade.hasGroup(assertNotNull(instance._ownerGroup))) {
 				this.instanceSessionKeysCache.delete(instance)
 
-				const gk = await this.keyLoaderFacade.loadSymGroupKey(
+				const gk = await this.symGroupKeyLoader.loadSymGroupKey(
 					assertNotNull(instance._ownerGroup),
 					cryptoUtils.parseKeyVersion(instance._ownerKeyVersion ?? "0"),
 				)
@@ -185,24 +166,6 @@ export class CryptoFacade implements SessionKeyResolver {
 	}
 
 	/**
-	 * Takes a freshly JSON-parsed, unmapped object and apply migrations as necessary
-	 * @param typeRef
-	 * @param data
-	 * @return the unmapped and still encrypted instance
-	 */
-	async applyMigrations(typeRef: TypeRef<Entity>, data: EntityAdapter): Promise<EntityAdapter> {
-		if (isSameTypeRef(typeRef, sysTypeRefs.GroupInfoTypeRef) && data._ownerGroup == null) {
-			return this.applyCustomerGroupOwnershipToGroupInfo(data)
-		} else if (isSameTypeRef(typeRef, tutanotaTypeRefs.TutanotaPropertiesTypeRef) && data._ownerEncSessionKey == null) {
-			return this.encryptTutanotaProperties(data)
-		} else if (isSameTypeRef(typeRef, sysTypeRefs.PushIdentifierTypeRef) && data._ownerEncSessionKey == null) {
-			return this.addSessionKeyToPushIdentifier(data)
-		} else {
-			return data
-		}
-	}
-
-	/**
 	 * Resolves session keys using the bucket key on the instance.
 	 * @param instance with a set bucketKey
 	 * @throws {Error} if `instance.bucketKey == null`
@@ -225,7 +188,7 @@ export class CryptoFacade implements SessionKeyResolver {
 			} as VersionedEncryptedKey
 			this.setOwnerEncSessionKey(instance, ownerEncSessionKey)
 
-			const gk = await this.keyLoaderFacade.loadSymGroupKey(assertNotNull(instance._ownerGroup), symKeyVersion)
+			const gk = await this.symGroupKeyLoader.loadSymGroupKey(assertNotNull(instance._ownerGroup), symKeyVersion)
 			const resolvedSessionKeyForInstance = this.decryptSessionKeyWithOwnerKey(symEncSessionKey, gk)
 			return {
 				resolvedSessionKeyForInstance,
@@ -280,7 +243,7 @@ export class CryptoFacade implements SessionKeyResolver {
 
 		// for symmetrically encrypted instances _ownerEncSessionKey is sent from the server.
 		// in this case it is not yet, and we need to set it because the rest of the app expects it.
-		const groupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(assertNotNull(instance._ownerGroup)) // get current key for encrypting
+		const groupKey = await this.symGroupKeyLoader.getCurrentSymGroupKey(assertNotNull(instance._ownerGroup)) // get current key for encrypting
 		const ownerEncSessionKey = this.cryptoWrapper.encryptKeyWithVersionedKey(groupKey, resolvedSessionKeys.resolvedSessionKeyForInstance)
 		this.setOwnerEncSessionKey(instance, ownerEncSessionKey)
 		return resolvedSessionKeys
@@ -304,7 +267,7 @@ export class CryptoFacade implements SessionKeyResolver {
 	private async resolveWithGroupReference(keyGroup: Id, groupKeyVersion: KeyVersion, groupEncBucketKey: Uint8Array): Promise<AesKey> {
 		if (this.userFacade.hasGroup(keyGroup)) {
 			// the logged-in user (most likely external) is a member of that group. Then we have the group key from the memberships
-			const groupKey = await this.keyLoaderFacade.loadSymGroupKey(keyGroup, groupKeyVersion)
+			const groupKey = await this.symGroupKeyLoader.loadSymGroupKey(keyGroup, groupKeyVersion)
 			return decryptKey(groupKey, groupEncBucketKey)
 		} else {
 			// internal user receiving a mail from secure external:
@@ -326,70 +289,21 @@ export class CryptoFacade implements SessionKeyResolver {
 				throw new SessionKeyNotFoundError("no admin group or no membership of admin group: " + internalUserGroupId)
 			}
 
-			const internalUserGroupKey = await this.keyLoaderFacade.loadSymGroupKey(internalUserGroupId, internalUserGroupKeyVersion)
+			const internalUserGroupKey = await this.symGroupKeyLoader.loadSymGroupKey(internalUserGroupId, internalUserGroupKeyVersion)
 
 			const currentExternalUserGroupKey = decryptKey(internalUserGroupKey, assertNotNull(externalUserGroup.adminGroupEncGKey))
-			const externalUserGroupKey = await this.keyLoaderFacade.loadSymGroupKey(externalUserGroupId, externalUserGroupKeyVersion, {
+			const externalUserGroupKey = await this.symGroupKeyLoader.loadSymGroupKey(externalUserGroupId, externalUserGroupKeyVersion, {
 				object: currentExternalUserGroupKey,
 				version: cryptoUtils.parseKeyVersion(externalUserGroup.groupKeyVersion),
 			})
 
 			const currentExternalMailGroupKey = decryptKey(externalUserGroupKey, assertNotNull(externalMailGroup.adminGroupEncGKey))
-			const externalMailGroupKey = await this.keyLoaderFacade.loadSymGroupKey(externalMailGroupId, externalMailGroupKeyVersion, {
+			const externalMailGroupKey = await this.symGroupKeyLoader.loadSymGroupKey(externalMailGroupId, externalMailGroupKeyVersion, {
 				object: currentExternalMailGroupKey,
 				version: cryptoUtils.parseKeyVersion(externalMailGroup.groupKeyVersion),
 			})
 
 			return decryptKey(externalMailGroupKey, groupEncBucketKey)
-		}
-	}
-
-	private async addSessionKeyToPushIdentifier(instance: EntityAdapter): Promise<EntityAdapter> {
-		const userGroupKey = this.userFacade.getCurrentUserGroupKey()
-
-		// set sessionKey for allowing encryption when old instance (< v43) is updated
-		await this.updateOwnerEncSessionKey(instance, userGroupKey, aes256RandomKey())
-		return instance
-	}
-
-	private async encryptTutanotaProperties(instance: EntityAdapter): Promise<EntityAdapter> {
-		const userGroupKey = this.userFacade.getCurrentUserGroupKey()
-
-		// EncryptTutanotaPropertiesService could be removed and replaced with a Migration that writes the key
-		const groupEncSessionKey = this.cryptoWrapper.encryptKeyWithVersionedKey(userGroupKey, aes256RandomKey())
-		this.setOwnerEncSessionKey(instance, groupEncSessionKey, this.userFacade.getUserGroupId())
-		const migrationData = tutanotaTypeRefs.createEncryptTutanotaPropertiesData({
-			properties: elementIdPart(downcast<IdTuple>(instance._id)),
-			symKeyVersion: String(groupEncSessionKey.encryptingKeyVersion),
-			symEncSessionKey: groupEncSessionKey.key,
-		})
-		await this.serviceExecutor.post(tutanotaServices.EncryptTutanotaPropertiesService, migrationData)
-		return instance
-	}
-
-	private async applyCustomerGroupOwnershipToGroupInfo(data: EntityAdapter): Promise<EntityAdapter> {
-		const customerGroupMembership = assertNotNull(
-			this.userFacade.getLoggedInUser().memberships.find((g: sysTypeRefs.GroupMembership) => g.groupType === GroupType.Customer),
-		)
-		const listPermissions = await this.entityClient.loadAll(sysTypeRefs.PermissionTypeRef, data._id[0])
-		const customerGroupPermission = listPermissions.find((p) => p.group === customerGroupMembership.group)
-
-		if (!customerGroupPermission) throw new SessionKeyNotFoundError("Permission not found, could not apply OwnerGroup migration")
-		const customerGroupKeyVersion = cryptoUtils.parseKeyVersion(customerGroupPermission.symKeyVersion ?? "0")
-		const customerGroupKey = await this.keyLoaderFacade.loadSymGroupKey(customerGroupMembership.group, customerGroupKeyVersion)
-		const versionedCustomerGroupKey = { object: customerGroupKey, version: customerGroupKeyVersion }
-		const listKey = decryptKey(customerGroupKey, assertNotNull(customerGroupPermission.symEncSessionKey))
-		const groupInfoSk = decryptKey(listKey, assertNotNull(data._listEncSessionKey))
-
-		this.setOwnerEncSessionKey(data, this.cryptoWrapper.encryptKeyWithVersionedKey(versionedCustomerGroupKey, groupInfoSk), customerGroupMembership.group)
-		return data
-	}
-
-	public setOwnerEncSessionKey(instance: Entity, ownerEncSessionKey: VersionedEncryptedKey, ownerGroup?: Id) {
-		instance._ownerEncSessionKey = ownerEncSessionKey.key
-		instance._ownerKeyVersion = ownerEncSessionKey.encryptingKeyVersion.toString()
-		if (ownerGroup) {
-			instance._ownerGroup = ownerGroup
 		}
 	}
 
@@ -403,7 +317,7 @@ export class CryptoFacade implements SessionKeyResolver {
 			) ?? null
 
 		if (symmetricPermission) {
-			const gk = await this.keyLoaderFacade.loadSymGroupKey(
+			const gk = await this.symGroupKeyLoader.loadSymGroupKey(
 				assertNotNull(symmetricPermission._ownerGroup),
 				cryptoUtils.parseKeyVersion(symmetricPermission._ownerKeyVersion ?? "0"),
 			)
@@ -431,7 +345,7 @@ export class CryptoFacade implements SessionKeyResolver {
 		let resolvedSessionKeyForInstance: AesKey | undefined = undefined
 		const instanceSessionKeys = await promiseMap(bucketKey.bucketEncSessionKeys, async (instanceSessionKey) => {
 			const decryptedSessionKey = decryptKey(decBucketKey, instanceSessionKey.symEncSessionKey)
-			const groupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(assertNotNull(instance._ownerGroup))
+			const groupKey = await this.symGroupKeyLoader.getCurrentSymGroupKey(assertNotNull(instance._ownerGroup))
 			const ownerEncSessionKey = this.cryptoWrapper.encryptKeyWithVersionedKey(groupKey, decryptedSessionKey)
 			const instanceSessionKeyWithOwnerEncSessionKey = sysTypeRefs.createInstanceSessionKey(instanceSessionKey)
 			if (elementId === instanceSessionKey.instanceId) {
@@ -487,7 +401,7 @@ export class CryptoFacade implements SessionKeyResolver {
 						keyGroup,
 						"trying to authenticate an asymmetrically encrypted message, but we can't determine the recipient's group ID",
 					)
-					const currentKeyPair = await this.keyLoaderFacade.loadCurrentKeyPair(recipientGroup)
+					const currentKeyPair = await this.symGroupKeyLoader.loadCurrentKeyPair(recipientGroup, undefined)
 					encryptionAuthStatus = EncryptionAuthStatus.RSA_NO_AUTHENTICATION
 					if (isPqKeyPairs(currentKeyPair.object)) {
 						const keyRotationFacade = this.keyRotationFacade()
@@ -611,7 +525,7 @@ export class CryptoFacade implements SessionKeyResolver {
 		let bucketKey
 
 		if (bucketPermission.ownerEncBucketKey != null) {
-			const ownerGroupKey = await this.keyLoaderFacade.loadSymGroupKey(
+			const ownerGroupKey = await this.symGroupKeyLoader.loadSymGroupKey(
 				neverNull(bucketPermission._ownerGroup),
 				cryptoUtils.parseKeyVersion(bucketPermission.ownerKeyVersion ?? "0"),
 			)
@@ -621,7 +535,7 @@ export class CryptoFacade implements SessionKeyResolver {
 			// The bucket key is encrypted with the user group key of the external user.
 			// We maintain this code as we still have some old BucketKeys in some external mailboxes.
 			// Can be removed if we finished mail details migration or when we do cleanup of external mailboxes.
-			const userGroupKey = await this.keyLoaderFacade.loadSymUserGroupKey(cryptoUtils.parseKeyVersion(bucketPermission.symKeyVersion ?? "0"))
+			const userGroupKey = await this.symGroupKeyLoader.loadSymUserGroupKey(cryptoUtils.parseKeyVersion(bucketPermission.symKeyVersion ?? "0"))
 			bucketKey = decryptKey(userGroupKey, bucketPermission.symEncBucketKey)
 		} else {
 			throw new SessionKeyNotFoundError(
@@ -662,7 +576,7 @@ export class CryptoFacade implements SessionKeyResolver {
 
 		if (bucketPermission._ownerGroup) {
 			// is not defined for some old AccountingInfos
-			let bucketPermissionOwnerGroupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(neverNull(bucketPermission._ownerGroup)) // get current key for encrypting
+			let bucketPermissionOwnerGroupKey = await this.symGroupKeyLoader.getCurrentSymGroupKey(neverNull(bucketPermission._ownerGroup)) // get current key for encrypting
 			await this.updateWithSymPermissionKey(instance, pubOrExtPermission, bucketPermission, bucketPermissionOwnerGroupKey, sk).catch(
 				ofClass(restError.NotFoundError, () => {
 					console.log("w> could not find instance to update permission")
@@ -672,17 +586,10 @@ export class CryptoFacade implements SessionKeyResolver {
 		return sk
 	}
 
-	/**
-	 * Returns the session key for the provided service response:
-	 * * null, if the instance is unencrypted
-	 * * the decrypted _ownerPublicEncSessionKey, if it is available
-	 * @param instance The unencrypted (client-side) or encrypted (server-side) instance
-	 *
-	 */
 	async resolveServiceSessionKey(instance: EntityAdapter): Promise<Aes256Key | null> {
 		if (instance._ownerPublicEncSessionKey) {
 			// we assume the server uses the current key pair of the recipient
-			const keypair = await this.keyLoaderFacade.loadCurrentKeyPair(assertNotNull(instance._ownerGroup))
+			const keypair = await this.symGroupKeyLoader.loadCurrentKeyPair(assertNotNull(instance._ownerGroup), undefined)
 			// we do not authenticate as we could remove data transfer type encryption altogether and only rely on tls
 			return (
 				await this.asymmetricCryptoFacade.decryptSymKeyWithKeyPair(
@@ -691,30 +598,6 @@ export class CryptoFacade implements SessionKeyResolver {
 					assertNotNull(instance._ownerPublicEncSessionKey),
 				)
 			).decryptedAesKey
-		}
-		return null
-	}
-
-	/**
-	 * Creates a new _ownerEncSessionKey and assigns it to the provided entity
-	 * the entity must already have an _ownerGroup
-	 * @returns the generated key
-	 */
-	async setNewOwnerEncSessionKey(clientTypeModel: ClientTypeModel, instance: Entity, keyToEncryptSessionKey?: VersionedKey): Promise<AesKey | null> {
-		if (!instance._ownerGroup) {
-			throw new Error(`no owner group set  ${JSON.stringify(instance)}`)
-		}
-
-		if (clientTypeModel.encrypted) {
-			if (instance._ownerEncSessionKey) {
-				throw new Error(`ownerEncSessionKey already set ${JSON.stringify(instance)}`)
-			}
-			const sessionKey = aes256RandomKey()
-			const effectiveKeyToEncryptSessionKey = keyToEncryptSessionKey ?? (await this.keyLoaderFacade.getCurrentSymGroupKey(instance._ownerGroup))
-			const encryptedSessionKey = this.cryptoWrapper.encryptKeyWithVersionedKey(effectiveKeyToEncryptSessionKey, sessionKey)
-
-			this.setOwnerEncSessionKey(instance, encryptedSessionKey)
-			return sessionKey
 		}
 		return null
 	}
@@ -780,7 +663,7 @@ export class CryptoFacade implements SessionKeyResolver {
 
 	private async createSymEncInternalRecipientKeyData(recipientMailAddress: string, bucketKey: AesKey) {
 		const keyGroup = this.userFacade.getGroupId(GroupType.Mail)
-		const externalMailGroupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(keyGroup)
+		const externalMailGroupKey = await this.symGroupKeyLoader.getCurrentSymGroupKey(keyGroup)
 		return tutanotaTypeRefs.createSymEncInternalRecipientKeyData({
 			mailAddress: recipientMailAddress,
 			symEncBucketKey: encryptKey(externalMailGroupKey.object, bucketKey),
@@ -852,53 +735,6 @@ export class CryptoFacade implements SessionKeyResolver {
 			getListId(childInstances[0]),
 			childInstances.map((childInstance) => getElementId(childInstance)),
 		)
-	}
-
-	private async updateOwnerEncSessionKey(instance: EntityAdapter, ownerGroupKey: VersionedKey, resolvedSessionKey: AesKey) {
-		const newOwnerEncSessionKey = this.cryptoWrapper.encryptKeyWithVersionedKey(ownerGroupKey, resolvedSessionKey)
-		this.setOwnerEncSessionKey(instance, newOwnerEncSessionKey)
-
-		const id = instance._id
-		const typeModel = await this.typeModelResolver.resolveClientTypeReference(instance._type)
-		const path = typeModelToRestPath(typeModel) + "/" + (id instanceof Array ? id.join("/") : id)
-		const headers = this.userFacade.createAuthHeaders()
-		headers.v = String(instance.typeModel.version)
-
-		let ownerEncSessionKeyAttributeIdStr = assertNotNull(AttributeModel.getAttributeId(typeModel, "_ownerEncSessionKey")).toString()
-		let ownerKeyVersionAttributeIdStr = assertNotNull(AttributeModel.getAttributeId(typeModel, "_ownerKeyVersion")).toString()
-		if (env.networkDebugging) {
-			ownerEncSessionKeyAttributeIdStr += ":_ownerEncSessionKey"
-			ownerKeyVersionAttributeIdStr += ":_ownerKeyVersion"
-		}
-
-		const patchList = sysTypeRefs.createPatchList({
-			patches: [
-				sysTypeRefs.createPatch({
-					patchOperation: PatchOperationType.REPLACE,
-					value: uint8ArrayToBase64(newOwnerEncSessionKey.key),
-					attributePath: ownerEncSessionKeyAttributeIdStr,
-				}),
-				sysTypeRefs.createPatch({
-					patchOperation: PatchOperationType.REPLACE,
-					value: newOwnerEncSessionKey.encryptingKeyVersion.toString(),
-					attributePath: ownerKeyVersionAttributeIdStr,
-				}),
-			],
-		})
-
-		const patchPayload = await this.instancePipeline.mapAndEncrypt(sysTypeRefs.PatchListTypeRef, patchList, null)
-
-		await this.restClient
-			.request(path, HttpMethod.PATCH, {
-				headers,
-				body: JSON.stringify(patchPayload),
-				queryParams: { updateOwnerEncSessionKey: "true" },
-			})
-			.catch(
-				ofClass(restError.TooManyRequestsError, (e) => {
-					console.log("Could not update owner enc session key - PayloadTooLargeError", e)
-				}),
-			)
 	}
 
 	private getIdAsStringFromInstance(instance: SomeEntity): string {

@@ -2,15 +2,7 @@ import { OfflineDbMeta, OfflineStorage } from "./OfflineStorage.js"
 import { assertNotNull, last } from "@tutao/utils"
 import { SqlCipherFacade } from "@tutao/native-bridge/common"
 import { OutOfSyncError } from "./OutOfSyncError.js"
-import { offline5 } from "./migrations/offline-v5"
-import { offline6 } from "./migrations/offline-v6"
-import { offline7 } from "./migrations/offline-v7"
-import { offline8 } from "./migrations/offline-v8"
 import { ProgrammingError } from "@tutao/app-env"
-import { offline9 } from "./migrations/offline-v9"
-import { offline10 } from "./migrations/offline-v10"
-import { offline11 } from "./migrations/offline-v11"
-import { offline12 } from "./migrations/offline-v12"
 import { ApplicationTypesFacade } from "@tutao/instance-pipeline"
 
 export interface OfflineMigration {
@@ -18,14 +10,6 @@ export interface OfflineMigration {
 
 	migrate(storage: OfflineStorage, sqlCipherFacade: SqlCipherFacade, applicationTypesFacade: ApplicationTypesFacade): Promise<void>
 }
-
-/**
- * List of migrations that will be run when needed. Please add your migrations to the list.
- *
- * Normally you should only add them to the end of the list but with local-store ones it can be a bit tricky since they change the db structure itself so sometimes
- * they should rather be in the beginning.
- */
-export const OFFLINE_STORAGE_MIGRATIONS: ReadonlyArray<OfflineMigration> = [offline5, offline6, offline7, offline8, offline9, offline10, offline11, offline12]
 
 // in cases where the actual migration is not there anymore (we clean up old migrations no client would apply anymore)
 // and we create a new local-store database, we still need to set the local-store version to the current value.

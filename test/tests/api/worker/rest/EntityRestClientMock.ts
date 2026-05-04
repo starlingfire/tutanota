@@ -1,4 +1,4 @@
-import { EntityRestClient, EntityRestClientLoadOptions } from "@tutao/network"
+import { EntityRestClient, EntityRestClientLoadOptions, getIdOfInstance } from "@tutao/network"
 import {
 	_verifyType,
 	BlobElementEntity,
@@ -22,11 +22,10 @@ import {
 } from "@tutao/typerefs"
 import * as restError from "@tutao/rest-client/error"
 import { downcast } from "@tutao/utils"
-import { AuthDataProvider } from "../../../../../src/network/UserFacade.js"
 import { clientInitializedTypeModelResolver, IdGenerator, instancePipelineFromTypeModelResolver } from "../../../TestUtils"
-import { getIdOfInstance } from "@tutao/network"
+import { LoggedInUserProvider } from "@tutao/instance-pipeline"
 
-const authDataProvider: AuthDataProvider = {
+const authDataProvider: LoggedInUserProvider = {
 	createAuthHeaders(): Dict {
 		return {}
 	},

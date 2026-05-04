@@ -4,7 +4,6 @@ import {
 	EntityRestClientSetupOptions,
 	EntityRestClientUpdateOptions,
 	EntityRestInterface,
-	OwnerEncSessionKeyProvider,
 } from "./EntityRestClient"
 import type { ElementEntity, ListElementEntity, SomeEntity } from "@tutao/typerefs"
 import {
@@ -25,6 +24,8 @@ import {
 import { downcast, groupByAndMap, last, promiseMap } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { ProgrammingError } from "@tutao/app-env"
+
+import { OwnerEncSessionKeyProvider } from "@tutao/instance-pipeline"
 
 export class EntityClient {
 	_target: EntityRestInterface

@@ -1,6 +1,6 @@
 import { SecondFactorHandler } from "../../misc/2fa/SecondFactorHandler.js"
 import { arrayEquals, assertNotNull, defer, DeferredObject } from "@tutao/utils"
-import { CacheInfo, LoginFailReason, LoginListener } from "../../../network/LoginFacade.js"
+import { CacheInfo, LoginFailReason, LoginListener } from "../worker/facades/LoginFacade.js"
 import { SessionType } from "@tutao/app-env"
 import { CredentialsProvider } from "../../misc/credentials/CredentialsProvider.js"
 import { PersistedCredentials } from "@tutao/native-bridge/common"

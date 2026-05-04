@@ -16,22 +16,22 @@ import {
 	TypeModelResolver,
 	TypeRef,
 } from "@tutao/typerefs"
-import { doBlobRequestWithRetry, EntityRestClient, ServiceExecutor, tryServers, typeModelToRestPath } from "@tutao/network"
-import { CryptoFacade } from "../../../src/network/crypto/facades/CryptoFacade.js"
+import { doBlobRequestWithRetry, EntityRestClient, ServiceExecutor, tryServers } from "@tutao/network"
+import { CryptoFacade } from "../../../src/common/api/worker/facades/CryptoFacade.js"
 import { func, instance, matchers, object, verify, when } from "testdouble"
-import { AuthDataProvider, UserFacade } from "../../../src/network/UserFacade.js"
+import { UserFacade } from "../../../src/common/api/worker/facades/UserFacade.js"
 import { LoginIncompleteError } from "../../../src/network/error/LoginIncompleteError.js"
 import { assertNotNull, base64ToUint8Array, deepEqual, KeyVersion, Mapper, noOp, Nullable, ofClass, promiseMap, uint8ArrayToBase64 } from "@tutao/utils"
 import { ProgrammingError } from "@tutao/app-env"
-import { BlobAccessTokenFacade } from "../../../src/network/facades/BlobAccessTokenFacade.js"
+import { BlobAccessTokenFacade } from "../../../src/network/BlobAccessTokenFacade.js"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, removeOriginals } from "../TestUtils.js"
-import { InstancePipeline } from "@tutao/instance-pipeline"
+import { InstancePipeline, LoggedInUserProvider, typeModelToRestPath } from "@tutao/instance-pipeline"
 import { aes256RandomKey, AesKey, CryptoWrapper, decryptKey, VersionedKey } from "@tutao/crypto"
 import { EntityClient } from "../../../src/network/EntityClient"
-import { KeyLoaderFacade } from "../../../src/network/crypto/facades/KeyLoaderFacade"
-import { AsymmetricCryptoFacade } from "../../../src/network/crypto/facades/AsymmetricCryptoFacade"
-import { PublicEncryptionKeyProvider } from "../../../src/network/crypto/facades/PublicEncryptionKeyProvider"
-import { KeyRotationFacade } from "../../../src/network/crypto/facades/KeyRotationFacade"
+import { KeyLoaderFacade } from "../../../src/common/api/worker/facades/KeyLoaderFacade"
+import { AsymmetricCryptoFacade } from "../../../src/common/api/worker/facades/AsymmetricCryptoFacade"
+import { PublicEncryptionKeyProvider } from "../../../src/common/api/worker/facades/PublicEncryptionKeyProvider"
+import { KeyRotationFacade } from "../../../src/common/api/worker/facades/KeyRotationFacade"
 import { InstanceSessionKeysCache } from "../../../src/local-store/InstanceSessionKeysCache"
 import { CacheManagementInterface } from "../../../src/local-store/CacheManagementInterface"
 
@@ -106,7 +106,6 @@ o.spec("EntityRestClient", function () {
 		cryptoFacadePartialStub = new CryptoFacade(
 			instance(UserFacade),
 			instance(EntityClient),
-			restClient,
 			instance(ServiceExecutor),
 			instancePipeline,
 			async () => object<CacheManagementInterface>(),
@@ -125,7 +124,7 @@ o.spec("EntityRestClient", function () {
 			return sk
 		}
 
-		const authDataProvider: AuthDataProvider = {
+		const authDataProvider: LoggedInUserProvider = {
 			createAuthHeaders(): Dict {
 				return authHeader
 			},

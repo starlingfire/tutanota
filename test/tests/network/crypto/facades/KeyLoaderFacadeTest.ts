@@ -1,7 +1,7 @@
 import o, { assertThrows } from "@tutao/otest"
-import { UserFacade } from "../../../../../src/network/UserFacade.js"
-import { PQFacade } from "../../../../../src/network/crypto/facades/PQFacade.js"
-import { WASMKyberFacade } from "../../../../../src/network/crypto/facades/KyberFacade.js"
+import { UserFacade } from "../../../../../src/common/api/worker/facades/UserFacade.js"
+import { PQFacade } from "../../../../../src/common/api/worker/facades/PQFacade.js"
+import { WASMKyberFacade } from "../../../../../src/common/api/worker/facades/KyberFacade.js"
 import {
 	aes256RandomKey,
 	aesEncrypt,
@@ -22,7 +22,7 @@ import { freshVersioned, hexToUint8Array, KeyVersion, stringToCustomId } from "@
 import { createTestEntity } from "../../../TestUtils.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { matchers, object, reset, verify, when } from "testdouble"
-import { KeyLoaderFacade } from "../../../../../src/network/crypto/facades/KeyLoaderFacade.js"
+import { KeyLoaderFacade } from "../../../../../src/common/api/worker/facades/KeyLoaderFacade.js"
 import { KeyCache } from "../../../../../src/local-store/KeyCache.js"
 import { CacheManagementFacade } from "../../../../../src/common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { CryptoError } from "@tutao/crypto/error"

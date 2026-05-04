@@ -10,6 +10,7 @@ import {
 	ServerModelUntypedInstance,
 	ServerTypeModel,
 	ServerTypeReferenceResolver,
+	TypeModel,
 	TypeRef,
 	UntypedAssociation,
 	UntypedInstance,
@@ -131,4 +132,7 @@ export class TypeMapper {
 
 		return untypedInstance
 	}
+}
+export function typeModelToRestPath(typeModel: TypeModel): string {
+	return `/rest/${typeModel.app}/${typeModel.name.toLowerCase()}`
 }

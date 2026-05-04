@@ -1,4 +1,4 @@
-import { assertWorkerOrNode, CloseEventBusOption, GroupType, isAdminClient, isBrowser, Mode, SECOND_MS } from "@tutao/app-env"
+import { assertWorkerOrNode, CancelledError, CloseEventBusOption, GroupType, isAdminClient, isBrowser, Mode, SECOND_MS } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import {
 	type AppName,
@@ -19,17 +19,16 @@ import {
 	TypeRef,
 } from "@tutao/typerefs"
 import { delay, identity, lazyAsync, Nullable, ofClass, promiseMap, randomIntFromInterval } from "@tutao/utils"
-import { OutOfSyncError } from "../../../local-store/OutOfSyncError"
-import { CancelledError } from "@tutao/app-env"
+import { OutOfSyncError } from "@tutao/local-store"
 import { SleepDetector } from "./utils/SleepDetector.js"
-import { UserFacade } from "../../../network/UserFacade"
+import { UserFacade } from "./facades/UserFacade"
 import { EntityAdapter, InstancePipeline } from "@tutao/instance-pipeline"
-import { CryptoFacade, WsConnectionState } from "@tutao/network"
+import { WsConnectionState } from "@tutao/network"
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { ProgressMonitorId } from "../common/utils/ProgressMonitor"
 import { WebsocketConnectivityListener } from "../../misc/WebsocketConnectivityModel"
 import { LastProcessedEventBatchStorageFacade } from "./LastProcessedEventBatchStorageFacade"
-import { DateProvider } from "../../../utils/DateProvider"
+import { DateProvider } from "@tutao/utils"
 import { ExposedProgressTracker } from "../main/ProgressTracker"
 import { ProgressMonitorDelegate } from "./ProgressMonitorDelegate"
 import { filterIndexMemberships } from "../common/utils/IndexUtils"
@@ -37,6 +36,7 @@ import { isExpectedErrorForSynchronization } from "../../../network/error/Networ
 import { ConnectMode } from "../../../network/Constants"
 import { EntityRestCache } from "../../../network/EntityRestCacheInterface"
 import { EventBusClientInterface } from "../../../network/EventBusClientInterface"
+import { CryptoFacade } from "./facades/CryptoFacade"
 
 assertWorkerOrNode()
 

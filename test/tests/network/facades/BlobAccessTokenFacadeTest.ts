@@ -3,10 +3,10 @@ import { ArchiveDataType, BlobAccessTokenKind } from "@tutao/app-env"
 import { ServiceExecutor } from "@tutao/network"
 import { matchers, object, verify, when } from "testdouble"
 import { BlobReferencingInstance, getElementId, getEtId, getListId, storageServices, storageTypeRefs, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import { BlobAccessTokenFacade } from "../../../../src/network/facades/BlobAccessTokenFacade.js"
+import { BlobAccessTokenFacade } from "../../../../src/network/BlobAccessTokenFacade.js"
 import { DateTime } from "luxon"
-import { AuthDataProvider } from "../../../../src/network/UserFacade.js"
 import { clientInitializedTypeModelResolver, createTestEntity } from "../../TestUtils.js"
+import { LoggedInUserProvider } from "@tutao/instance-pipeline"
 
 const { anything, captor } = matchers
 
@@ -14,7 +14,7 @@ o.spec("BlobAccessTokenFacade", function () {
 	let blobAccessTokenFacade: BlobAccessTokenFacade
 	let serviceMock: ServiceExecutor
 	let archiveDataType = ArchiveDataType.Attachments
-	let authDataProvider: AuthDataProvider
+	let authDataProvider: LoggedInUserProvider
 	const archiveId = "archiveId1"
 	const blobId1 = "blobId1"
 	const blobs = [
@@ -31,7 +31,7 @@ o.spec("BlobAccessTokenFacade", function () {
 			timeZone: () => "Europe/Berlin",
 		}
 		serviceMock = object<ServiceExecutor>()
-		authDataProvider = object<AuthDataProvider>()
+		authDataProvider = object<LoggedInUserProvider>()
 		blobAccessTokenFacade = new BlobAccessTokenFacade(serviceMock, authDataProvider, dateProvider, clientInitializedTypeModelResolver())
 	})
 

@@ -11,14 +11,14 @@ import {
 } from "@tutao/crypto"
 import { convertJsToDbType, encryptValue, PatchMerger, PatchOperationError } from "@tutao/instance-pipeline"
 import { instance, matchers, object, when } from "testdouble"
-import { KeyLoaderFacade } from "../../../src/network/crypto/facades/KeyLoaderFacade"
-import { CryptoFacade } from "../../../src/network/crypto/facades/CryptoFacade"
-import { UserFacade } from "../../../src/network/UserFacade"
+import { KeyLoaderFacade } from "../../../src/common/api/worker/facades/KeyLoaderFacade"
+import { CryptoFacade } from "../../../src/common/api/worker/facades/CryptoFacade"
+import { UserFacade } from "../../../src/common/api/worker/facades/UserFacade"
 import { EntityClient } from "../../../src/network/EntityClient"
 import { ServiceExecutor } from "@tutao/network"
 import { DefaultEntityRestCache } from "../../../src/common/api/worker/rest/DefaultEntityRestCache"
-import { AsymmetricCryptoFacade } from "../../../src/network/crypto/facades/AsymmetricCryptoFacade"
-import { KeyRotationFacade } from "../../../src/network/crypto/facades/KeyRotationFacade"
+import { AsymmetricCryptoFacade } from "../../../src/common/api/worker/facades/AsymmetricCryptoFacade"
+import { KeyRotationFacade } from "../../../src/common/api/worker/facades/KeyRotationFacade"
 import { AttributeModel, Entity, ModelValue, PatchOperationType, ServerModelParsedInstance, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, base64ToUint8Array, downcast, noOp, Nullable, stringToBase64, stringToUtf8Uint8Array } from "@tutao/utils"
 import { RestClient } from "@tutao/rest-client"
@@ -33,7 +33,7 @@ import { CustomCacheHandlerMap } from "../../../src/local-store/CustomCacheHandl
 import { EphemeralCacheStorage } from "../../../src/common/api/worker/rest/EphemeralCacheStorage"
 import { createSystemMail } from "../api/common/mail/CommonMailUtilsTest"
 import { EncryptionAuthStatus } from "@tutao/app-env"
-import { PublicEncryptionKeyProvider } from "../../../src/network/crypto/facades/PublicEncryptionKeyProvider"
+import { PublicEncryptionKeyProvider } from "../../../src/common/api/worker/facades/PublicEncryptionKeyProvider"
 import { InstanceSessionKeysCache } from "../../../src/local-store/InstanceSessionKeysCache"
 import { CacheStorage } from "../../../src/local-store/CacheStorage"
 
@@ -58,7 +58,6 @@ o.spec("PatchMergerTest", () => {
 		cryptoFacadePartialStub = new CryptoFacade(
 			instance(UserFacade),
 			instance(EntityClient),
-			instance(RestClient),
 			instance(ServiceExecutor),
 			instancePipeline,
 			instance(DefaultEntityRestCache),

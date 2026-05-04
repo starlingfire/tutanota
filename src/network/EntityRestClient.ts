@@ -1,6 +1,5 @@
 import { type RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod, MediaType, SuspensionBehavior } from "@tutao/rest-client/types"
-import { CryptoFacade } from "./crypto/facades/CryptoFacade"
 import {
 	_verifyType,
 	AttributeModel,
@@ -11,6 +10,7 @@ import {
 	elementIdPart,
 	Entity,
 	entityUpdateUtils,
+	expandId,
 	ListElementEntity,
 	LOAD_MULTIPLE_LIMIT,
 	POST_MULTIPLE_LIMIT,
@@ -22,29 +22,30 @@ import {
 	storageTypeRefs as storageTypeRefs,
 	sysTypeRefs,
 	Type,
-	TypeModel,
-	TypeRef,
 	TypeModelResolver,
+	TypeRef,
 	UntypedInstance,
 } from "@tutao/typerefs"
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
-import { assertNotNull, downcast, KeyVersion, lazy, Mapper, Nullable, ofClass, promiseMap, splitInChunks } from "@tutao/utils"
+import { assertNotNull, Category, downcast, lazy, Mapper, Nullable, ofClass, promiseMap, splitInChunks, syncMetrics } from "@tutao/utils"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { SetupMultipleError } from "./error/SetupMultipleError"
-import { AuthDataProvider } from "./UserFacade"
 import { LoginIncompleteError } from "./error/LoginIncompleteError.js"
-import { BlobAccessTokenFacade } from "./facades/BlobAccessTokenFacade.js"
-import { AesKey, VersionedEncryptedKey, VersionedKey } from "@tutao/crypto"
+import { BlobAccessTokenFacade } from "./BlobAccessTokenFacade.js"
+import { AesKey, VersionedKey } from "@tutao/crypto"
 import { isOfflineError } from "./error/NetworkErrorUtils.js"
-import { EntityAdapter, InstancePipeline } from "@tutao/instance-pipeline"
-import { expandId } from "@tutao/typerefs"
-import { Category, syncMetrics } from "../utils/SyncMetrics"
+import {
+	EntityAdapter,
+	InstancePipeline,
+	LoggedInUserProvider,
+	OwnerEncSessionKeyProvider,
+	OwnerKeyProvider,
+	SessionKeyResolver,
+	typeModelToRestPath,
+} from "@tutao/instance-pipeline"
+import { CryptoNetworkHelper } from "./CryptoNetworkHelper"
 
 assertWorkerOrNode()
-
-export function typeModelToRestPath(typeModel: TypeModel): string {
-	return `/rest/${typeModel.app}/${typeModel.name.toLowerCase()}`
-}
 
 export interface EntityRestClientSetupOptions {
 	baseUrl?: string
@@ -109,14 +110,6 @@ export interface EntityRestClientLoadOptions {
 	cacheMode?: CacheMode
 	baseUrl?: string
 	suspensionBehavior?: SuspensionBehavior
-}
-
-export interface OwnerEncSessionKeyProvider {
-	(instanceElementId: Id, entity: Entity): Promise<VersionedEncryptedKey>
-}
-
-export interface OwnerKeyProvider {
-	(ownerKeyVersion: KeyVersion): Promise<AesKey>
 }
 
 /**
@@ -208,17 +201,18 @@ export interface EntityRestInterface {
  *
  */
 export class EntityRestClient implements EntityRestInterface {
-	get _crypto(): CryptoFacade {
+	get _crypto(): CryptoNetworkHelper {
 		return this.lazyCrypto()
 	}
 
 	constructor(
-		private readonly authDataProvider: AuthDataProvider,
+		private readonly authDataProvider: LoggedInUserProvider,
 		private readonly restClient: RestClient,
-		private readonly lazyCrypto: lazy<CryptoFacade>,
+		private readonly lazyCrypto: lazy<CryptoNetworkHelper>,
 		public readonly instancePipeline: InstancePipeline,
 		private readonly blobAccessTokenFacade: BlobAccessTokenFacade,
 		private readonly typeModelResolver: TypeModelResolver,
+		private readonly sessionKeyResolver: lazy<SessionKeyResolver>,
 	) {}
 
 	async loadParsedInstance<T extends SomeEntity>(
@@ -248,7 +242,7 @@ export class EntityRestClient implements EntityRestInterface {
 		const encryptedParsedInstance = await this.instancePipeline.typeMapper.applyJsTypes(serverTypeModel, untypedInstance)
 		const entityAdapter = await EntityAdapter.from(serverTypeModel, encryptedParsedInstance, this.instancePipeline.modelMapper)
 		const migratedEntity = await this._crypto.applyMigrations(typeRef, entityAdapter)
-		const sessionKey = await this._crypto.resolveSessionKeyWithOwnerKeyProvider(opts.ownerKeyProvider, migratedEntity)
+		const sessionKey = await this.sessionKeyResolver().resolveSessionKeyWithOwnerKeyProvider(opts.ownerKeyProvider, migratedEntity)
 		const decrypted = await this.instancePipeline.cryptoMapper.decryptParsedInstance(
 			serverTypeModel,
 			migratedEntity.encryptedParsedInstance as ServerModelEncryptedParsedInstance,
@@ -457,7 +451,7 @@ export class EntityRestClient implements EntityRestInterface {
 			sessionKey = await this._crypto.decryptSessionKey(ownerGroup, ownerEncSessionKey)
 		} else {
 			try {
-				sessionKey = await this._crypto.resolveSessionKey(entityAdapter)
+				sessionKey = await this.sessionKeyResolver().resolveSessionKey(entityAdapter)
 			} catch (e) {
 				if (e instanceof SessionKeyNotFoundError) {
 					console.log("could not resolve session key", e, e.message, e.stack)
@@ -585,7 +579,7 @@ export class EntityRestClient implements EntityRestInterface {
 			undefined,
 			options?.ownerKeyProvider,
 		)
-		const sessionKey = await this._crypto.resolveSessionKeyWithOwnerKeyProvider(options?.ownerKeyProvider, instance)
+		const sessionKey = await this.sessionKeyResolver().resolveSessionKeyWithOwnerKeyProvider(options?.ownerKeyProvider, instance)
 		// map and encrypt instance._original and the instance
 		const originalParsedInstance = await this.instancePipeline.modelMapper.mapToClientModelParsedInstance(instance._type, assertNotNull(instance._original))
 		const parsedInstance = await this.instancePipeline.modelMapper.mapToClientModelParsedInstance(instance._type as TypeRef<any>, instance)

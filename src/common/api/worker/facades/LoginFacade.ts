@@ -39,10 +39,10 @@ import {
 	RolloutType,
 	SessionType,
 } from "@tutao/app-env"
-import { CacheMode, EntityRestClient, typeModelToRestPath } from "./index"
+import { CacheMode, EntityRestClient } from "@tutao/network"
 import { RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
-import { EntityClient } from "./EntityClient"
+import { EntityClient } from "../../../../network/EntityClient"
 import {
 	_encryptString,
 	Aes128Key,
@@ -63,22 +63,25 @@ import {
 	TotpSecret,
 	TotpVerifier,
 	uint8ArrayToKey,
+	VersionedKey,
 } from "@tutao/crypto"
-import { CryptoFacade } from "./crypto/facades/CryptoFacade"
-import { IServiceExecutor } from "./ServiceRequest"
-import { AuthDataProvider, UserFacade } from "./UserFacade"
-import { EntropyFacade } from "./crypto/facades/EntropyFacade.js"
-import { BlobAccessTokenFacade } from "./facades/BlobAccessTokenFacade.js"
-import { DatabaseKeyFactory } from "./crypto/DatabaseKeyFactory.js"
-import { ApplicationTypesFacade, InstancePipeline } from "@tutao/instance-pipeline"
-import { KeyRotationFacade, KeyRotationRolloutAction } from "./crypto/facades/KeyRotationFacade.js"
-import { RolloutFacade } from "./crypto/facades/RolloutFacade"
-import { LoginIncompleteError } from "./error/LoginIncompleteError"
-import { ConnectMode, Credentials } from "./Constants"
-import { EventBusClientInterface } from "./EventBusClientInterface"
+import { CryptoFacade } from "./CryptoFacade"
+import { IServiceExecutor } from "../../../../network/ServiceRequest"
+import { UserFacade } from "./UserFacade"
+import { EntropyFacade } from "./EntropyFacade.js"
+import { BlobAccessTokenFacade } from "../../../../network/BlobAccessTokenFacade.js"
+import { DatabaseKeyFactory } from "../../../misc/credentials/DatabaseKeyFactory.js"
+import { ApplicationTypesFacade, InstancePipeline, LoggedInUserProvider, typeModelToRestPath } from "@tutao/instance-pipeline"
+import { KeyRotationFacade, KeyRotationRolloutAction } from "./KeyRotationFacade.js"
+import { RolloutFacade } from "./RolloutFacade"
+import { LoginIncompleteError } from "../../../../network/error/LoginIncompleteError"
+import { ConnectMode, Credentials } from "../../../../network/Constants"
+import { EventBusClientInterface } from "../../../../network/EventBusClientInterface"
 import { CacheStorageLateInitializer, SessionTypeProvider } from "@tutao/local-store/types"
-import { Argon2idFacade } from "./crypto/facades/WasmArgon2idFacade"
-import { CacheManagementInterface } from "../local-store/CacheManagementInterface"
+import { Argon2idFacade } from "./WasmArgon2idFacade"
+import { CacheManagementInterface } from "../../../../local-store/CacheManagementInterface"
+import { User } from "../../../../typerefs/entities/sys/TypeRefs"
+import Id from "../../../../mail-app/translations/id"
 
 assertWorkerOrNode()
 
@@ -1065,21 +1068,29 @@ export class LoginFacade implements SessionTypeProvider {
 		// and therefore we would not be able to read the updated user.
 		// additionally, we do not want to use initSession() to keep the LoginFacade stateless (except second factor handling)
 		// because we do not want to have any race conditions when logging in normally after resetting the password.
-		const tempAuthDataProvider: AuthDataProvider = {
+		const tempAuthDataProvider = new (class extends LoggedInUserProvider {
 			createAuthHeaders(): Dict {
 				return {}
-			},
+			}
 			isFullyLoggedIn(): boolean {
 				return false
-			},
-		}
+			}
+			getLoggedInUser(): User {
+				throw new Error("No LoggedIn User")
+			}
+			getCurrentUserGroupKey(): VersionedKey {
+				throw new Error("No loggedInUser to get userGroupKey")
+			}
+		})()
+		const lazyCrypto = () => this.cryptoFacade
 		const eventRestClient = new EntityRestClient(
 			tempAuthDataProvider,
 			this.restClient,
-			() => this.cryptoFacade,
+			lazyCrypto,
 			this.instancePipeline,
 			this.blobAccessTokenFacade,
 			this.typeModelResolver,
+			lazyCrypto,
 		)
 		const entityClient = new EntityClient(eventRestClient, this.typeModelResolver)
 		const createSessionReturn = await this.serviceExecutor.post(sysServices.SessionService, sessionData) // Don't pass email address to avoid proposing to reset second factor when we're resetting password

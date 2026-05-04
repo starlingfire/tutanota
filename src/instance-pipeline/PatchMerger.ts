@@ -26,13 +26,41 @@ import {
 	TypeModelResolver,
 	TypeRef,
 } from "@tutao/typerefs"
-import { assertNotNull, deepEqual, isEmpty, lazy, Nullable, promiseMap } from "@tutao/utils"
-import { convertDbToJsType, InstancePipeline, PatchOperationError } from "@tutao/instance-pipeline"
-import { AesKey, InstanceDecryptor, SymmetricCipherFacade } from "@tutao/crypto"
+import { assertNotNull, deepEqual, isEmpty, KeyVersion, lazy, Nullable, promiseMap } from "@tutao/utils"
+import { convertDbToJsType, EntityAdapter, InstancePipeline, PatchOperationError } from "@tutao/instance-pipeline"
+import { Aes256Key, AesKey, InstanceDecryptor, SymmetricCipherFacade, VersionedEncryptedKey } from "@tutao/crypto"
 import { CryptoError } from "@tutao/crypto/error"
 
+export interface OwnerKeyProvider {
+	(ownerKeyVersion: KeyVersion): Promise<AesKey>
+}
+export interface OwnerEncSessionKeyProvider {
+	(instanceElementId: Id, entity: Entity): Promise<VersionedEncryptedKey>
+}
+
 export interface SessionKeyResolver {
+	/**
+	 * Returns the session key for the provided type/instance:
+	 * * null, if the instance is unencrypted
+	 * * the decrypted _ownerEncSessionKey, if it is available
+	 * * the public decrypted session key, otherwise
+	 *
+	 * @param instance The unencrypted (client-side) instance or encrypted (server-side) object literal
+	 */
 	resolveSessionKey(instance: Entity): Promise<Nullable<AesKey>>
+
+	resolveSessionKeyWithOwnerKeyProvider(ownerKeyProvider: OwnerKeyProvider | undefined, migratedEntity: Entity): Promise<Nullable<AesKey>>
+
+	resolveSessionKeyWithOwnerKeyProvider(ownerKeyProvider: OwnerKeyProvider | undefined, migratedEntity: Entity): Promise<Nullable<AesKey>>
+
+	/**
+	 * Returns the session key for the provided service response:
+	 * * null, if the instance is unencrypted
+	 * * the decrypted _ownerPublicEncSessionKey, if it is available
+	 * @param instance The unencrypted (client-side) or encrypted (server-side) instance
+	 *
+	 */
+	resolveServiceSessionKey(instance: EntityAdapter): Promise<Aes256Key | null>
 }
 /*
  * Note:

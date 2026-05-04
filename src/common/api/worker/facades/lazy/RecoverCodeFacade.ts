@@ -1,5 +1,5 @@
 import { assertNotNull, KeyVersion, uint8ArrayToHex } from "@tutao/utils"
-import { LoginFacade } from "../../LoginFacade.js"
+import { LoginFacade } from "../LoginFacade.js"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import {
 	Aes256Key,
@@ -13,9 +13,9 @@ import {
 	keyToUint8Array,
 	VersionedKey,
 } from "@tutao/crypto"
-import { EntityClient } from "../../EntityClient.js"
-import { UserFacade } from "../../UserFacade.js"
-import { KeyLoaderFacade } from "../../crypto/facades/KeyLoaderFacade.js"
+import { EntityClient } from "../../../../../network/EntityClient.js"
+import { UserFacade } from "../UserFacade.js"
+import { KeyLoaderFacade } from "../KeyLoaderFacade.js"
 import { asKdfType, sysTypeRefs } from "@tutao/typerefs"
 
 assertWorkerOrNode()

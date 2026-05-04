@@ -1,13 +1,13 @@
 import { assertWorkerOrNode, ProgrammingError, PublicKeyIdentifierType, TutanotaError } from "@tutao/app-env"
 import { assertNotNull, KeyVersion, lazyAsync } from "@tutao/utils"
-import { EntityClient } from "../../EntityClient.js"
-import { UserFacade } from "../../UserFacade.js"
+import { EntityClient } from "../../../../network/EntityClient.js"
+import { UserFacade } from "./UserFacade.js"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { AsymmetricCryptoFacade } from "./AsymmetricCryptoFacade.js"
 import { AesKey, cryptoUtils, CryptoWrapper, VersionedEncryptedKey, VersionedKey } from "@tutao/crypto"
-import { brandKeyMac, KeyAuthenticationFacade } from "./KeyAuthenticationFacade.js"
+import { brandKeyMac, KeyAuthenticationFacade } from "../../../../network/KeyAuthenticationFacade.js"
 import { sysTypeRefs } from "@tutao/typerefs"
-import { CacheManagementInterface } from "../../../local-store/CacheManagementInterface.js"
+import { CacheManagementInterface } from "../../../../local-store/CacheManagementInterface.js"
 
 assertWorkerOrNode()
 

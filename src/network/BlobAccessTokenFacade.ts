@@ -1,10 +1,9 @@
 import { ArchiveDataType, assertWorkerOrNode, BlobAccessTokenKind, ProgrammingError } from "@tutao/app-env"
-import { IServiceExecutor } from "../ServiceRequest"
-import { DateProvider } from "../../utils/DateProvider.js"
-import { AuthDataProvider } from "../UserFacade.js"
-import { deduplicate, first, isEmpty, lazyMemoized } from "@tutao/utils"
+import { IServiceExecutor } from "./ServiceRequest"
+import { DateProvider, deduplicate, first, isEmpty, lazyMemoized } from "@tutao/utils"
 import { BlobReferencingInstance, storageServices, storageTypeRefs, TypeModelResolver, TypeRef } from "@tutao/typerefs"
 import { SuspensionBehavior } from "@tutao/rest-client/types"
+import { LoggedInUserProvider } from "@tutao/instance-pipeline"
 
 assertWorkerOrNode()
 
@@ -30,7 +29,7 @@ export class BlobAccessTokenFacade {
 
 	constructor(
 		private readonly serviceExecutor: IServiceExecutor,
-		private readonly authDataProvider: AuthDataProvider,
+		private readonly authDataProvider: LoggedInUserProvider,
 		dateProvider: DateProvider,
 		private readonly typeModelResolver: TypeModelResolver,
 	) {

@@ -6,9 +6,8 @@ import {
 	EntityRestClientSetupOptions,
 	expandId,
 	getCacheModeBehavior,
-	OwnerEncSessionKeyProvider,
-	Range,
 } from "@tutao/network"
+import { Range } from "../../../../local-store/OfflineStorage.js"
 import {
 	AttributeModel,
 	CUSTOM_MAX_ID,
@@ -37,7 +36,7 @@ import {
 import { assertNotNull, downcast, getFirstOrThrow, isNotEmpty, lastThrow, lazyAsync } from "@tutao/utils"
 import { assertWorkerOrNode, Mode, OperationType, ProgrammingError } from "@tutao/app-env"
 import { ENTITY_EVENT_BATCH_EXPIRE_MS } from "../EventBusClient"
-import { PatchMerger } from "@tutao/instance-pipeline"
+import { OwnerEncSessionKeyProvider, PatchMerger } from "@tutao/instance-pipeline"
 import { LastProcessedEventBatchStorageFacade } from "../LastProcessedEventBatchStorageFacade"
 import { isExpectedErrorForSynchronization } from "../../../../network/error/NetworkErrorUtils"
 import { CacheStorage } from "../../../../local-store/CacheStorage"

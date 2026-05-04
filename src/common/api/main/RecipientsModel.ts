@@ -9,8 +9,8 @@ import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { cleanMailAddress } from "../common/utils/CommonCalendarUtils.js"
 import { createNewContact, isTutaMailAddress } from "../../mailFunctionality/SharedMailUtils.js"
 import { EncryptionKeyVerificationState, PresentableKeyVerificationState, ProgrammingError } from "@tutao/app-env"
-import { KeyVerificationMismatchError } from "../../../network/crypto/error/KeyVerificationMismatchError"
-import { VerifiedPublicEncryptionKey } from "../../../network/crypto/facades/lazy/KeyVerificationFacade"
+import { KeyVerificationMismatchError } from "../../../network/error/KeyVerificationMismatchError"
+import { VerifiedPublicEncryptionKey } from "../worker/facades/lazy/KeyVerificationFacade"
 
 /**
  * A recipient that can be resolved to obtain contact and recipient type

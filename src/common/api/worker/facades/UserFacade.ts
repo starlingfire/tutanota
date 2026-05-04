@@ -2,21 +2,13 @@ import { Aes256Key, AesKey, cryptoUtils, CryptoWrapper, decryptKey, VersionedKey
 import { assertNotNull, KeyVersion } from "@tutao/utils"
 import { GroupType, ProgrammingError } from "@tutao/app-env"
 import { isSameId, sysTypeRefs } from "@tutao/typerefs"
-import { LoginIncompleteError } from "./error/LoginIncompleteError"
+import { LoginIncompleteError } from "../../../../network/error/LoginIncompleteError"
 import { CryptoError } from "@tutao/crypto/error"
-import { KeyCache } from "../local-store/KeyCache"
-
-export interface AuthDataProvider {
-	/**
-	 * @return The map which contains authentication data for the logged-in user.
-	 */
-	createAuthHeaders(): Dict
-
-	isFullyLoggedIn(): boolean
-}
+import { KeyCache } from "../../../../local-store/KeyCache"
+import { LoggedInUserProvider } from "@tutao/instance-pipeline"
 
 /** Holder for the user and session-related data on the worker side. */
-export class UserFacade implements AuthDataProvider {
+export class UserFacade extends LoggedInUserProvider {
 	private user: sysTypeRefs.User | null = null
 	private accessToken: string | null = null
 	private leaderStatus!: sysTypeRefs.WebsocketLeaderStatus
@@ -25,6 +17,7 @@ export class UserFacade implements AuthDataProvider {
 		private readonly keyCache: KeyCache,
 		private readonly cryptoWrapper: CryptoWrapper,
 	) {
+		super()
 		this.reset()
 	}
 
@@ -134,16 +127,6 @@ export class UserFacade implements AuthDataProvider {
 					accessToken: this.accessToken,
 				}
 			: {}
-	}
-
-	getUserGroupId(): Id {
-		return this.getLoggedInUser().userGroup.group
-	}
-
-	getAllGroupIds(): Id[] {
-		let groups = this.getLoggedInUser().memberships.map((membership) => membership.group)
-		groups.push(this.getLoggedInUser().userGroup.group)
-		return groups
 	}
 
 	getCurrentUserGroupKey(): VersionedKey {

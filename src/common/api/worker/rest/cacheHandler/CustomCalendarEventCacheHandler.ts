@@ -1,12 +1,20 @@
 import { CustomCacheHandler } from "../../../../../local-store/CustomCacheHandler"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { Range } from "@tutao/network"
-import { TypeModelResolver } from "@tutao/typerefs"
-import { ServerModelParsedInstance, TypeModel } from "@tutao/typerefs"
+import {
+	AttributeModel,
+	CUSTOM_MAX_ID,
+	CUSTOM_MIN_ID,
+	elementIdPart,
+	firstBiggerThanSecond,
+	getElementId,
+	LOAD_MULTIPLE_LIMIT,
+	ServerModelParsedInstance,
+	tutanotaTypeRefs,
+	TypeModel,
+	TypeModelResolver,
+} from "@tutao/typerefs"
+import { Range } from "../../../../../local-store/OfflineStorage.js"
 import { EntityRestClient } from "@tutao/network"
-import { CUSTOM_MAX_ID, CUSTOM_MIN_ID, elementIdPart, firstBiggerThanSecond, getElementId, LOAD_MULTIPLE_LIMIT } from "@tutao/typerefs"
 import { ProgrammingError } from "@tutao/app-env"
-import { AttributeModel } from "@tutao/typerefs"
 import { CacheStorage } from "../../../../../local-store/CacheStorage"
 
 /**
