@@ -1,7 +1,6 @@
 import { HttpMethod, MediaType, type RestClient, restError, type restSuspension } from "@tutao/rest-client"
 import { CryptoFacade } from "../crypto/CryptoFacade"
 import type {
-	ClientModelParsedInstance,
 	ClientModelUntypedInstance,
 	ClientTypeModel,
 	Entity,
@@ -42,6 +41,7 @@ import { expandId } from "./RestClientIdUtils"
 import { Category, syncMetrics } from "../utils/SyncMetrics"
 import { SubKeyInfo, SymmetricEncryptionScheme } from "../../../../crypto/encryption/symmetric/SymmetricCipherFacade"
 import { generateKdfNonce, KdfNonce, validateKdfNonceLength } from "../../../../crypto/encryption/symmetric/SymmetricCipherUtils"
+import { createInstanceKdfNonce, createTypeInfo } from "../../../../typerefs/entities/sys/TypeRefs"
 
 assertWorkerOrNode()
 
@@ -590,9 +590,9 @@ export class EntityRestClient implements EntityRestInterface {
 		)
 		// map and encrypt instance._original and the instance
 		const originalParsedInstance = await this.instancePipeline.modelMapper.mapToClientModelParsedInstance(instance._type, assertNotNull(instance._original))
+		const subKeyInfo = await this.getSubKeyInfo(options?.ownerKeyProvider, instance)
 		const parsedInstance = await this.instancePipeline.modelMapper.mapToClientModelParsedInstance(instance._type as TypeRef<any>, instance)
 		const typeReferenceResolver = this.typeModelResolver.resolveClientTypeReference.bind(this.typeModelResolver)
-		const subKeyInfo = await this.getSubKeyInfo(options?.ownerKeyProvider, instance)
 		const encryptedParsedInstance = await this.instancePipeline.cryptoMapper.encryptParsedInstance(clientTypeModel, parsedInstance, subKeyInfo)
 		const untypedInstance = await this.instancePipeline.typeMapper.applyDbTypes(clientTypeModel, encryptedParsedInstance)
 		// figure out differing fields and build the PATCH request payload
@@ -630,6 +630,21 @@ export class EntityRestClient implements EntityRestInterface {
 			let kdfNonce: KdfNonce
 			if (instance._kdfNonce == null) {
 				kdfNonce = generateKdfNonce()
+				instance._kdfNonce = kdfNonce
+				let instanceList: Nullable<Id> = null
+				let instanceId: Id
+				if (instance._id instanceof Array) {
+					instanceList = instance._id[0]
+					instanceId = instance._id[1]
+				} else {
+					instanceId = instance._id
+				}
+				const application = instance._type.app
+				const typeId = instance._type.typeId.toString()
+				const typeInfo = createTypeInfo({ application, typeId })
+				await this._crypto.postUpdateKdfNonceService(
+					createInstanceKdfNonce({ kdfNonce, instanceId, instanceList, typeInfo, keyVerificationState: null, encryptionAuthStatus: null }),
+				)
 			} else {
 				kdfNonce = validateKdfNonceLength(instance._kdfNonce)
 			}

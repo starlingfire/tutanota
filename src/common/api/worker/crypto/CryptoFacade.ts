@@ -915,6 +915,11 @@ export class CryptoFacade {
 		await this.serviceExecutor.post(sysServices.UpdateSessionKeysService, input)
 	}
 
+	async postUpdateKdfNonceService(instanceKdfNonce: sysTypeRefs.InstanceKdfNonce) {
+		const input = sysTypeRefs.createUpdateKdfNoncePostIn({ instanceKdfNonce: instanceKdfNonce })
+		await this.serviceExecutor.post(sysServices.UpdateKdfNonceService, input)
+	}
+
 	async getCurrentSymGroupKey(groupId: Id): Promise<VersionedKey> {
 		return await this.keyLoaderFacade.getCurrentSymGroupKey(groupId)
 	}
