@@ -95,7 +95,7 @@ async function applyGitPatch(patchFile) {
 	if (process.platform === "win32") return
 	const exec = promisify(child_process.exec)
 	console.log(`updateLibs: applying a patch to ${patchFile}`)
-	await exec(`git apply ${patchFile}`)
+	await exec(`patch -p1 < ${patchFile}`)
 }
 
 /**
