@@ -134,7 +134,7 @@ export async function buildWebPart({ stage, host, version, domainConfigs, networ
 		await buildArgon2(resolvedBuildDir)
 		await buildLibOqs(resolvedBuildDir)
 		const bundle = await rolldown({
-			input: { app: entryFile, worker: workerFile, "pow-worker": "src/common/api/common/pow-worker.ts" },
+			input: { app: entryFile, worker: workerFile, "pow-worker": "src/pow-worker/pow-worker.ts" },
 			transform: {
 				define: {
 					// Need it at least until inlining enums is supported
