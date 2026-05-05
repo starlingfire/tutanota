@@ -1,0 +1,72 @@
+import { createWizardDialog, WizardPageWrapper, wizardPageWrapper } from "../gui-base/WizardDialog.js"
+import { defer } from "@tutao/utils"
+import { SetupCongratulationsPage, SetupCongratulationsPageAttrs } from "./setupwizardpages/SetupCongraulationsPage.js"
+import { DeviceConfig } from "../main/misc/DeviceConfig.js"
+import { SetupNotificationsPage, SetupNotificationsPageAttrs } from "./setupwizardpages/SetupNotificationsPage.js"
+import { DialogType } from "../gui-base/Dialog.js"
+import { SetupThemePage, SetupThemePageAttrs } from "./setupwizardpages/SetupThemePage.js"
+import { SetupContactsPage, SetupContactsPageAttrs } from "./setupwizardpages/SetupContactsPage.js"
+import { SetupLockPage, SetupLockPageAttrs } from "./setupwizardpages/SetupLockPage.js"
+import { SystemPermissionHandler } from "../native-main/SystemPermissionHandler.js"
+import { WebMobileFacade } from "../native-main/WebMobileFacade.js"
+import { ContactImporter } from "../contacts/ContactImporter.js"
+import { MobileSystemFacade } from "@tutao/native-bridge/common"
+import { NativeContactsSyncManager } from "../main/contacts/model/NativeContactsSyncManager.js"
+import { locator } from "../date-gui/CommonLocator.js"
+import { PermissionType } from "@tutao/native-bridge/common"
+import { CredentialsProvider } from "../main/misc/credentials/CredentialsProvider.js"
+
+export async function showSetupWizard(
+	systemPermissionHandler: SystemPermissionHandler,
+	webMobileFacade: WebMobileFacade,
+	contactImporter: ContactImporter | null,
+	systemFacade: MobileSystemFacade,
+	credentialsProvider: CredentialsProvider,
+	contactSyncManager: NativeContactsSyncManager | null,
+	deviceConfig: DeviceConfig,
+	allowContactSyncAndImport: boolean,
+): Promise<void> {
+	const permissionStatus = await systemPermissionHandler.queryPermissionsState([
+		PermissionType.Contacts,
+		PermissionType.Notification,
+		PermissionType.IgnoreBatteryOptimization,
+	])
+
+	let wizardPages: WizardPageWrapper<any>[] = []
+	wizardPages.push(wizardPageWrapper(SetupCongratulationsPage, new SetupCongratulationsPageAttrs()))
+	wizardPages.push(
+		wizardPageWrapper(
+			SetupNotificationsPage,
+			new SetupNotificationsPageAttrs(
+				{
+					isNotificationPermissionGranted: permissionStatus.get(PermissionType.Notification) ?? false,
+					isBatteryPermissionGranted: permissionStatus.get(PermissionType.IgnoreBatteryOptimization) ?? false,
+				},
+				webMobileFacade.getIsAppVisible(),
+				systemPermissionHandler,
+			),
+		),
+	)
+	wizardPages.push(wizardPageWrapper(SetupThemePage, new SetupThemePageAttrs()))
+	if (allowContactSyncAndImport && contactSyncManager && contactImporter) {
+		wizardPages.push(
+			wizardPageWrapper(SetupContactsPage, new SetupContactsPageAttrs(contactSyncManager, contactImporter, systemFacade, allowContactSyncAndImport)),
+		)
+	}
+	wizardPages.push(wizardPageWrapper(SetupLockPage, new SetupLockPageAttrs(locator.systemFacade)))
+
+	const deferred = defer<void>()
+
+	const wizardBuilder = createWizardDialog({
+		data: null,
+		pages: wizardPages,
+		closeAction: async () => {
+			deviceConfig.setIsSetupComplete(true)
+			deferred.resolve()
+		},
+		dialogType: DialogType.EditSmall,
+	})
+
+	wizardBuilder.dialog.show()
+	return deferred.promise
+}

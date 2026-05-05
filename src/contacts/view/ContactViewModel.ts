@@ -1,0 +1,118 @@
+import { ContactModel } from "../../main/contactsFunctionality/ContactModel.js"
+import { EntityClient } from "../../network/EntityClient.js"
+import { EventController } from "../../main/EventController.js"
+import { ListElementListModel } from "../../main/misc/ListElementListModel.js"
+import { entityUpdateUtils, getElementId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { compareContacts } from "./ContactGuiUtils.js"
+import { ListState } from "../../gui-base/List.js"
+import { assertNotNull, lazyMemoized } from "@tutao/utils"
+import Stream from "mithril/stream"
+import { Router } from "../../main/gui/ScopedRouter.js"
+
+import { ListAutoSelectBehavior } from "../../main/misc/DeviceConfig.js"
+
+/** ViewModel for the overall contact view. */
+export class ContactViewModel {
+	contactListId!: Id
+	/** id of the contact we are trying to load based on the url */
+	private targetContactId: Id | null = null
+	sortByFirstName: boolean = true
+	private listModelStateStream: Stream<unknown> | null = null
+
+	constructor(
+		private readonly contactModel: ContactModel,
+		private readonly entityClient: EntityClient,
+		private readonly eventController: EventController,
+		private readonly router: Router,
+		private readonly updateUi: () => unknown,
+	) {}
+
+	readonly listModel: ListElementListModel<tutanotaTypeRefs.Contact> = new ListElementListModel<tutanotaTypeRefs.Contact>({
+		fetch: async () => {
+			const items = await this.entityClient.loadAll(tutanotaTypeRefs.ContactTypeRef, this.contactListId)
+			return { items, complete: true }
+		},
+		loadSingle: async (_listId: Id, elementId: Id) => {
+			const listId = await this.contactModel.getContactListId()
+			if (listId == null) return null
+			return this.entityClient.load(tutanotaTypeRefs.ContactTypeRef, [listId, elementId])
+		},
+		sortCompare: (c1, c2) => compareContacts(c1, c2, this.sortByFirstName),
+		autoSelectBehavior: () => ListAutoSelectBehavior.NONE,
+	})
+
+	async init(contactListId?: Id) {
+		// update url if the view was just opened
+		if (contactListId == null) this.updateUrl()
+		if (this.contactListId) return
+
+		this.contactListId = assertNotNull(await this.contactModel.getContactListId(), "not available for external users")
+
+		this.initOnce()
+		await this.listModel.loadInitial()
+	}
+
+	async selectContact(contactId: Id) {
+		// We are loading all contacts at once anyway so we are not worried about starting parallel loads for target
+		await this.loadAndSelect(contactId)
+	}
+
+	private readonly initOnce = lazyMemoized(() => {
+		this.eventController.addEntityListener(this.entityListener)
+		this.listModelStateStream = this.listModel.stateStream.map(() => {
+			this.updateUi()
+			this.updateUrl()
+		})
+	})
+
+	private updateUrl() {
+		const contactId =
+			this.targetContactId ??
+			(!this.listModel.state.inMultiselect && this.listModel.getSelectedAsArray().length === 1
+				? getElementId(this.listModel.getSelectedAsArray()[0])
+				: null)
+		if (contactId) {
+			this.router.routeTo(`/contact/:listId/:contactId`, { listId: this.contactListId, contactId: contactId })
+		} else {
+			this.router.routeTo(`/contact/:listId`, { listId: this.contactListId })
+		}
+	}
+
+	private readonly entityListener: entityUpdateUtils.EntityEventsListener = {
+		onEntityUpdatesReceived: async (updates) => {
+			for (const update of updates) {
+				const { instanceListId, instanceId, operation } = update
+				if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.ContactTypeRef, update) && instanceListId === this.contactListId) {
+					await this.listModel.entityEventReceived(instanceListId, instanceId, operation)
+				}
+			}
+		},
+		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+	}
+
+	async loadAndSelect(contactId: Id) {
+		const listId = this.contactListId
+		this.targetContactId = contactId
+
+		await this.listModel.loadAndSelect(contactId, () => this.contactListId !== listId && this.targetContactId === contactId)
+		// if we reached the goal and the target wasn't swapped in between
+		if (this.targetContactId === contactId) {
+			this.targetContactId = null
+		}
+	}
+
+	setSortByFirstName(sorting: boolean) {
+		this.sortByFirstName = sorting
+		this.listModel.sort()
+	}
+
+	listState(): ListState<tutanotaTypeRefs.Contact> {
+		return this.listModel.state
+	}
+
+	dispose() {
+		this.eventController.removeEntityListener(this.entityListener)
+		this.listModelStateStream?.end(true)
+		this.listModelStateStream = null
+	}
+}

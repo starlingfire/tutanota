@@ -1,7 +1,7 @@
 import o, { assertThrows } from "@tutao/otest"
-import { AsymmetricCryptoFacade } from "../../../../src/common/api/worker/facades/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade } from "../../../../src/worker/facades/AsymmetricCryptoFacade.js"
 import { RsaImplementation } from "../../../../src/native-bridge/worker/RsaImplementation.js"
-import { PQFacade } from "../../../../src/common/api/worker/facades/PQFacade.js"
+import { PQFacade } from "../../../../src/worker/facades/PQFacade.js"
 import { matchers, object, verify, when } from "testdouble"
 import {
 	CryptoProtocolVersion,
@@ -12,7 +12,7 @@ import {
 	PublicKeyIdentifierType,
 } from "@tutao/app-env"
 import { CryptoError } from "@tutao/crypto/error"
-import { RSA_TEST_KEYPAIR } from "../../api/worker/facades/RsaPqPerformanceTest.js"
+import { RSA_TEST_KEYPAIR } from "../../worker/facades/RsaPqPerformanceTest.js"
 import {
 	aes256RandomKey,
 	AesKey,
@@ -29,14 +29,14 @@ import {
 	uint8ArrayToBitArray,
 	X25519KeyPair,
 } from "@tutao/crypto"
-import { KeyLoaderFacade } from "../../../../src/common/api/worker/facades/KeyLoaderFacade.js"
+import { KeyLoaderFacade } from "../../../../src/worker/facades/KeyLoaderFacade.js"
 import { IServiceExecutor } from "../../../../src/network/ServiceRequest.js"
 import { KeyVersion, Versioned } from "@tutao/utils"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { createTestEntity } from "../../TestUtils.js"
-import { VerifiedPublicEncryptionKey } from "../../../../src/common/api/worker/facades/lazy/KeyVerificationFacade"
-import { PublicEncryptionKeyProvider } from "../../../../src/common/api/worker/facades/PublicEncryptionKeyProvider.js"
-import { AdminKeyLoaderFacade } from "../../../../src/common/api/worker/facades/AdminKeyLoaderFacade"
+import { VerifiedPublicEncryptionKey } from "../../../../src/worker-lazy/KeyVerificationFacade"
+import { PublicEncryptionKeyProvider } from "../../../../src/worker/facades/PublicEncryptionKeyProvider.js"
+import { AdminKeyLoaderFacade } from "../../../../src/worker/facades/AdminKeyLoaderFacade"
 import { PublicKeyIdentifier } from "../../../../src/crypto/CryptoTypes"
 
 o.spec("AsymmetricCryptoFacadeTest", function () {

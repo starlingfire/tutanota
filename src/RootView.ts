@@ -1,10 +1,10 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { modal } from "./common/gui/base/Modal"
-import { overlay } from "./common/gui/base/Overlay"
-import { styles } from "./common/gui/styles"
+import { modal } from "./gui-base/Modal"
+import { overlay } from "./gui-base/Overlay"
+import { styles } from "./main/gui/styles"
 import { assertMainOrNodeBoot } from "@tutao/app-env"
 import { Keys } from "@tutao/app-env"
-import { isKeyPressed } from "./common/misc/KeyManager.js"
+import { isKeyPressed } from "./main/misc/KeyManager.js"
 import { isApp } from "@tutao/app-env"
 
 assertMainOrNodeBoot()

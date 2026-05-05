@@ -1,0 +1,368 @@
+import m, { Children, ClassComponent, Vnode } from "mithril"
+import { WizardStepComponentAttrs } from "../gui-base/wizard/WizardStep"
+import { SignupViewModel } from "./SignupView"
+import { lang } from "../main/misc/LanguageViewModel"
+import { countryList } from "@tutao/app-env"
+import { locator } from "../date-gui/CommonLocator"
+import { Dialog } from "../gui-base/Dialog"
+import { assertNotNull, LazyLoaded, neverNull } from "@tutao/utils"
+import { getLazyLoadedPayPalUrl, UpgradeType } from "../settings/subscription/utils/SubscriptionUtils"
+import { RadioSelectorOption } from "../gui-base/RadioSelectorItem"
+import { RadioSelector, RadioSelectorAttrs } from "../gui-base/RadioSelector"
+import { getVisiblePaymentMethods, updatePaymentData, validateInvoiceData, validatePaymentData } from "../settings/subscription/utils/PaymentUtils"
+import { WizardStepContext } from "../gui-base/wizard/WizardController"
+import { ProgrammingError } from "@tutao/app-env"
+import { PrimaryButton } from "../gui-base/buttons/VariantButtons.js"
+import { theme } from "../main/gui/theme"
+import { CreditCardInput } from "../settings/subscription/CreditCardInput"
+import { renderCountryDropdownNew } from "../gui-base/GuiUtils"
+import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog"
+import { px, size } from "../main/gui/size"
+import { sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { TextField } from "../gui-base/TextField"
+import { PaypalButtonNew } from "../settings/subscription/PaypalButtonNew"
+import { styles } from "../main/gui/styles"
+import { LegacyTextFieldType } from "../gui-base/LegacyTextField"
+import { Icons } from "../gui-base/icons/Icons"
+import { PaymentMethodType } from "@tutao/app-env"
+
+class InvoiceAndPaymentDataPageNew implements ClassComponent<WizardStepComponentAttrs<SignupViewModel>> {
+	private _hasClickedNext: boolean = false
+	private paypalRequestUrl: LazyLoaded<string>
+	private readonly formGap = styles.isMobileLayout() ? ".gap-16" : ".gap-24"
+
+	constructor({
+		attrs: {
+			ctx: { viewModel },
+		},
+	}: Vnode<WizardStepComponentAttrs<SignupViewModel>>) {
+		this.paypalRequestUrl = getLazyLoadedPayPalUrl()
+	}
+
+	oncreate(vnode: Vnode<WizardStepComponentAttrs<SignupViewModel>>) {
+		locator.serviceExecutor.get(sysServices.LocationService, null).then((location: sysTypeRefs.LocationServiceGetReturn) => {
+			if (!vnode.attrs.ctx.viewModel.invoiceData.country) {
+				const country = countryList.Countries.find((c) => c.a === location.country)
+
+				if (country) {
+					vnode.attrs.ctx.viewModel.invoiceData.country = country
+					m.redraw()
+				}
+			}
+		})
+		m.redraw()
+	}
+
+	view(vnode: Vnode<WizardStepComponentAttrs<SignupViewModel>>): Children {
+		const ctx = vnode.attrs.ctx
+		const visiblePaymentMethods = getVisiblePaymentMethods({
+			isBusiness: ctx.viewModel.options.businessUse(),
+			isBankTransferAllowed: !ctx.viewModel.firstMonthForFreeOfferActive,
+			accountingInfo: ctx.viewModel.accountingInfo,
+		})
+
+		const options: ReadonlyArray<RadioSelectorOption<PaymentMethodType | null>> = visiblePaymentMethods.map(({ name, value }, index) => ({
+			name: lang.makeTranslation("selectorItem" + index, name),
+			value,
+			renderChild: () => this.renderPaymentMethodForm(ctx, value),
+		}))
+
+		return m(`.flex.flex-column.full-width${styles.isMobileLayout() ? ".pt-16" : ""}`, [
+			m(
+				`h1.font-mdio${styles.isMobileLayout() ? ".h2" : ".h1"}`,
+				{
+					style: {
+						position: "relative",
+						top: px(-6),
+					},
+				},
+				lang.get("payment_page_title"),
+			),
+			m(`p${styles.isMobileLayout() ? ".mb-32" : ""}`, { style: { color: theme.on_surface_variant } }, lang.get("payment_page_subtitle")),
+			m(".flex.gap-16", [
+				m(
+					".flex-grow",
+					{
+						style: {
+							width: `calc(50% - ${px(size.spacing_32)})`,
+						},
+					},
+					m(RadioSelector, {
+						groupName: "credentialsEncryptionMode_label",
+						options,
+						selectedOption: options.some((e) => e.value === ctx.viewModel.paymentData.paymentMethod)
+							? ctx.viewModel.paymentData.paymentMethod
+							: options[0].value,
+						onOptionSelected: (method: PaymentMethodType | null) => {
+							if (method == null) {
+								// Theoretically this can never happen. We fall back to Credit Card just in case
+								ctx.viewModel.paymentData.paymentMethod = PaymentMethodType.CreditCard
+								ctx.markComplete(false)
+								return
+							}
+							if (method !== ctx.viewModel.paymentData.paymentMethod) {
+								ctx.viewModel.paymentData.paymentMethod = method
+								ctx.markComplete(false)
+							}
+						},
+					} satisfies RadioSelectorAttrs<PaymentMethodType | null>),
+				),
+			]),
+		])
+	}
+
+	private renderPaymentMethodForm(ctx: WizardStepContext<SignupViewModel>, method: PaymentMethodType): Children {
+		switch (method) {
+			case PaymentMethodType.Invoice:
+				return this.renderInvoiceForm(ctx)
+			case PaymentMethodType.CreditCard:
+				return this.renderCreditCardForm(ctx)
+			case PaymentMethodType.Paypal:
+				return this.renderPaypalForm(ctx)
+			default:
+				throw new ProgrammingError(`unknown payment method for signup: ${method}`)
+		}
+	}
+
+	private renderCreditCardForm(ctx: WizardStepContext<SignupViewModel>): Children {
+		return m(`.flex.col${this.formGap}`, [
+			m(CreditCardInput, {
+				viewModel: ctx.viewModel.ccViewModel,
+			}),
+			renderCountryDropdownNew({
+				selectedCountry: ctx.viewModel.invoiceData.country,
+				onSelectionChanged: (country: countryList.Country | null) => {
+					if (country == null) return
+					ctx.viewModel.updateInvoiceCountry(country)
+					ctx.markComplete(false)
+
+					if (country.t !== countryList.CountryType.EU) {
+						ctx.viewModel.invoiceData.vatNumber = ""
+					}
+				},
+				label: "billingCountry_label",
+			}),
+
+			ctx.viewModel.options.businessUse() && this.renderBusinessAddressFields(ctx),
+			m(
+				".flex-shrink.justify-end.mt-16",
+				m(PrimaryButton, {
+					label: "verifyCreditCard_action",
+					size: "md",
+					width: styles.isMobileLayout() ? "full" : "flex",
+					onclick: () => {
+						this.onAddPaymentData(ctx)
+					},
+					style: {
+						"margin-left": "auto",
+					},
+					disabled: !ctx.viewModel.invoiceData.country,
+				}),
+			),
+		])
+	}
+
+	private onAddPaymentData = async (ctx: WizardStepContext<SignupViewModel>) => {
+		// const invoiceDataInput = assertNotNull(this._invoiceDataInput)
+
+		const data = ctx.viewModel
+
+		const error =
+			validateInvoiceData({
+				address: data.invoiceData.invoiceAddress,
+				isBusiness: data.options.businessUse(),
+			}) ||
+			validatePaymentData({
+				country: data.invoiceData.country,
+				isBusiness: data.options.businessUse(),
+				paymentMethod: data.paymentData.paymentMethod,
+				accountingInfo: assertNotNull(data.accountingInfo),
+			})
+
+		if (error) {
+			await Dialog.message(error)
+			return
+		}
+
+		// data.invoiceData = invoiceDataInput.getInvoiceData()
+		data.paymentData = {
+			paymentMethod: data.paymentData.paymentMethod,
+			creditCardData: data.paymentData.paymentMethod === PaymentMethodType.CreditCard ? data.ccViewModel.getCreditCardData() : null,
+		}
+
+		const progress = (async () => {
+			const customer = neverNull(data.customer)
+			const businessUse = data.options.businessUse()
+
+			if (customer.businessUse !== businessUse) {
+				customer.businessUse = businessUse
+				await locator.entityClient.update(customer)
+			}
+
+			const success = await updatePaymentData(
+				data.options.paymentInterval(),
+				data.invoiceData,
+				data.paymentData,
+				null,
+				data.upgradeType === UpgradeType.Signup,
+				neverNull(data.price?.rawPrice),
+				neverNull(data.accountingInfo),
+			)
+			if (!success) ctx.viewModel.accountingInfo!.paypalBillingAgreement = null
+
+			if (success && !this._hasClickedNext) {
+				this._hasClickedNext = true
+				ctx.goNext()
+			}
+		})()
+
+		void showProgressDialog("updatePaymentDataBusy_msg", progress)
+	}
+
+	private onPaypalButtonClick = async () => {
+		if (this.paypalRequestUrl.isLoaded()) {
+			window.open(this.paypalRequestUrl.getLoaded())
+		} else {
+			showProgressDialog("payPalRedirect_msg", this.paypalRequestUrl.getAsync()).then((url) => window.open(url))
+		}
+	}
+	private renderPaypalForm(ctx: WizardStepContext<SignupViewModel>): Children {
+		const isPaypalConnected = !!ctx.viewModel.accountingInfo?.paypalBillingAgreement
+		return m(`.flex.col${this.formGap}`, [
+			m(`.flex.col${styles.isMobileLayout() ? ".items-center" : ".items-end"}${this.formGap}`, [
+				renderCountryDropdownNew({
+					selectedCountry: ctx.viewModel.invoiceData.country,
+					onSelectionChanged: (country: countryList.Country | null) => {
+						if (country == null) return
+						ctx.viewModel.updateInvoiceCountry(country)
+						ctx.markComplete(false)
+						if (country.t !== countryList.CountryType.EU) {
+							ctx.viewModel.invoiceData.vatNumber = ""
+						}
+					},
+					label: "billingCountry_label",
+				}),
+				ctx.viewModel.options.businessUse() && this.renderBusinessAddressFields(ctx),
+				m(`.flex.justify-between.full-width${this.formGap}.wrap`, [
+					isPaypalConnected &&
+						m(
+							".flex-grow",
+							{ style: { "min-width": "fit-content" } },
+							m(TextField, {
+								label: "paymentDataPayPalConnected_msg",
+								value: ctx.viewModel.accountingInfo!.paymentMethodInfo!,
+								isReadOnly: true,
+								class: "",
+								leadingIcon: {
+									icon: Icons.MailFilled,
+									color: theme.on_surface_variant,
+								},
+							}),
+						),
+					m(
+						"",
+						{ style: isPaypalConnected || styles.isMobileLayout() ? { width: "100%" } : { "margin-left": "auto" } },
+						m(PaypalButtonNew, {
+							data: ctx.viewModel,
+							onclick: async () => {
+								const error = validateInvoiceData({
+									address: ctx.viewModel.invoiceData.invoiceAddress,
+									isBusiness: ctx.viewModel.options.businessUse(),
+								})
+
+								if (error) {
+									await Dialog.message(error)
+									return
+								}
+								this.onPaypalButtonClick()
+							},
+							oncomplete: () => this.onAddPaymentData(ctx),
+							disabled: !ctx.viewModel.invoiceData.country,
+						}),
+					),
+				]),
+				m(
+					"div.border-radius-8.smaller.align-self-start",
+					lang.getTranslationText(isPaypalConnected ? "paymentDataPayPalChangeAccount_msg" : "paymentDataPayPalLogin_msg"),
+				),
+				isPaypalConnected &&
+					m(PrimaryButton, {
+						label: "continue_action",
+						size: "md",
+						width: styles.isMobileLayout() ? "full" : "flex",
+						onclick: () => {
+							ctx.goNext()
+						},
+						disabled: !ctx.viewModel.invoiceData.country,
+					}),
+			]),
+		])
+	}
+
+	private renderInvoiceForm(ctx: WizardStepContext<SignupViewModel>): Children {
+		return m(`.flex.col${this.formGap}`, [
+			renderCountryDropdownNew({
+				selectedCountry: ctx.viewModel.invoiceData.country,
+				onSelectionChanged: (country: countryList.Country | null) => {
+					if (country == null) return
+					ctx.viewModel.updateInvoiceCountry(country)
+					ctx.markComplete(false)
+					if (country.t !== countryList.CountryType.EU) {
+						ctx.viewModel.invoiceData.vatNumber = ""
+					}
+				},
+				label: "billingCountry_label",
+			}),
+			ctx.viewModel.options.businessUse() && this.renderBusinessAddressFields(ctx),
+			m(
+				`.flex-shrink${styles.isMobileLayout() ? ".align-self-center" : ".align-self-end"}`,
+				m(PrimaryButton, {
+					label: "continue_action",
+					size: "md",
+					width: "flex",
+					onclick: () => {
+						this.onAddPaymentData(ctx)
+					},
+					disabled: !ctx.viewModel.invoiceData.country,
+				}),
+			),
+		])
+	}
+
+	private renderBusinessAddressFields(ctx: WizardStepContext<SignupViewModel>): Children {
+		return m(".full-width", [
+			m(
+				"",
+				m(TextField, {
+					label: "invoiceAddress_label",
+					value: ctx.viewModel.invoiceData.invoiceAddress,
+					oninput: (value) => {
+						ctx.viewModel.invoiceData = { ...ctx.viewModel.invoiceData, invoiceAddress: value }
+						ctx.viewModel.accountingInfo!.paypalBillingAgreement = null
+					},
+					type: LegacyTextFieldType.Area,
+					minLineCount: 5,
+					class: "",
+				}),
+				m(".small", lang.getTranslationText("invoiceAddressInfoBusiness_msg")),
+			),
+			this.isVatIdFieldVisible(ctx) &&
+				m(TextField, {
+					label: "invoiceVatIdNo_label",
+					value: ctx.viewModel.invoiceData.vatNumber,
+					oninput: (value) => {
+						ctx.viewModel.invoiceData = { ...ctx.viewModel.invoiceData, vatNumber: value }
+						ctx.viewModel.accountingInfo!.paypalBillingAgreement = null
+					},
+					helpLabel: () => lang.getTranslationText("invoiceVatIdNoInfoBusiness_msg"),
+				}),
+		])
+	}
+
+	private isVatIdFieldVisible(ctx: WizardStepContext<SignupViewModel>): boolean {
+		const selectedCountry = ctx.viewModel.invoiceData.country
+		return ctx.viewModel.options.businessUse() && selectedCountry != null && selectedCountry.t === countryList.CountryType.EU
+	}
+}
+
+export default InvoiceAndPaymentDataPageNew

@@ -1,8 +1,8 @@
 import o from "@tutao/otest"
-import { UserController } from "../../../src/common/api/main/UserController.js"
-import { reminderCutoffDate, shouldShowUpgradeReminder } from "../../../src/common/login/PostLoginUtils.js"
+import { UserController } from "../../../src/main/UserController.js"
+import { reminderCutoffDate, shouldShowUpgradeReminder } from "../../../src/login/PostLoginUtils.js"
 import { object, when } from "testdouble"
-import { Const } from "../../../src/app-env"
+import { Const } from "../../../src/app-env/index"
 import { createTestEntity } from "../TestUtils.js"
 import { sysTypeRefs } from "@tutao/typerefs"
 

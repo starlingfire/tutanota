@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { DesktopCredentialsStorage } from "../../../../src/common/desktop/db/DesktopCredentialsStorage.js"
+import { DesktopCredentialsStorage } from "../../../../src/desktop/db/DesktopCredentialsStorage.js"
 import { object } from "testdouble"
 import { CredentialType } from "../../../../src/common/misc/credentials/CredentialType.js"
 import { CredentialEncryptionMode, PersistedCredentials } from "@tutao/native-bridge"

@@ -14,11 +14,11 @@ import {
 	_getMergedSocialIds,
 	getMergeableContacts,
 	mergeContacts,
-} from "../../../src/mail-app/contacts/ContactMergeUtils.js"
+} from "../../../src/contacts/ContactMergeUtils.js"
 import { createFilledContact } from "./VCardExporterTest.js"
 import { downcast, neverNull } from "@tutao/utils"
-import { _contactToVCard } from "../../../src/mail-app/contacts/VCardExporter.js"
-import { birthdayToIsoDate } from "../../../src/common/api/common/utils/BirthdayUtils.js"
+import { _contactToVCard } from "../../../src/contacts/VCardExporter.js"
+import { birthdayToIsoDate } from "../../../src/common/utils/BirthdayUtils.js"
 import { createTestEntity } from "../TestUtils.js"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import {
@@ -27,7 +27,7 @@ import {
 	ContactPhoneNumberType,
 	ContactSocialType,
 	IndifferentContactComparisonResult,
-} from "../../../src/app-env"
+} from "../../../src/app-env/index"
 
 o.spec("ContactMergeUtilsTest", function () {
 	// tests are made for the validation of the comparison functions to find mergable contacts

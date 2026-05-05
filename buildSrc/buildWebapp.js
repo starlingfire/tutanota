@@ -36,8 +36,8 @@ export async function buildWebapp({ version, stage, host, measure, minify, proje
 	const isCalendarApp = app === "calendar"
 	const buildDir = isCalendarApp ? "build-calendar-app" : "build"
 	const resolvedBuildDir = path.resolve(buildDir)
-	const entryFile = isCalendarApp ? "src/calendar-app/calendar-app.ts" : "src/mail-app/app.ts"
-	const workerFile = isCalendarApp ? "src/calendar-app/workerUtils/worker/calendar-worker.ts" : "src/mail-app/workerUtils/worker/mail-worker.ts"
+	const entryFile = isCalendarApp ? "src/calendar-app/calendar-app.ts" : "src/boot/app.ts"
+	const workerFile = isCalendarApp ? "src/calendar-app/workerUtils/worker/calendar-worker.ts" : "src/worker/mail-worker.ts"
 	const powWorkerFile = "src/pow-worker/pow-worker.ts"
 	const builtWorkerFile = isCalendarApp ? "calendar-worker.js" : "mail-worker.js"
 	const { restUrl, networkDebugging } = (() => {

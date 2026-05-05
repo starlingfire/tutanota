@@ -1,17 +1,17 @@
 import o, { verify } from "@tutao/otest"
-import { DriveTransferController, DriveTransferState, FINISHED_TRANSFER_RETAIN_TIMEOUT_MS } from "../../../src/drive-app/drive/view/DriveTransferController"
-import { DriveFacade } from "../../../src/common/api/worker/facades/lazy/DriveFacade"
-import { BlobFacade } from "../../../src/common/api/worker/facades/lazy/BlobFacade"
-import { FileController } from "../../../src/common/file/FileController"
+import { DriveTransferController, DriveTransferState, FINISHED_TRANSFER_RETAIN_TIMEOUT_MS } from "../../../src/drive/view/DriveTransferController"
+import { DriveFacade } from "../../../src/worker-lazy/DriveFacade"
+import { BlobFacade } from "../../../src/worker-lazy/BlobFacade"
+import { FileController } from "../../../src/main/file/FileController"
 import { defer, DeferredObject } from "@tutao/utils"
 import { matchers, object, when } from "testdouble"
 import { createTestEntity, SchedulerMock } from "../TestUtils"
-import { TransferId } from "../../../src/common/api/common/drive/DriveTypes"
+import { TransferId } from "../../../src/common/drive/DriveTypes"
 import { driveTypeRefs } from "@tutao/typerefs"
 import { ArchiveDataType } from "@tutao/app-env"
 import { CancelledError } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
-import { WebFile } from "../../../src/common/api/common/utils/FileUtils"
+import { WebFile } from "../../../src/common/utils/FileUtils"
 
 o.spec("DriveTransferController", function () {
 	let transferController: DriveTransferController

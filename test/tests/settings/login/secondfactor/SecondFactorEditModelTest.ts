@@ -5,13 +5,13 @@ import {
 	DEFAULT_U2F_NAME,
 	NameValidationStatus,
 	SecondFactorEditModel,
-} from "../../../../../src/common/settings/login/secondfactor/SecondFactorEditModel.js"
+} from "../../../../../src/settings/login/secondfactor/SecondFactorEditModel.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
-import { WebauthnClient } from "../../../../../src/common/misc/2fa/webauthn/WebauthnClient.js"
+import { WebauthnClient } from "../../../../../src/main/misc/2fa/webauthn/WebauthnClient.js"
 import { TotpSecret, TotpVerifier } from "@tutao/crypto"
 import { noOp } from "@tutao/utils"
-import { LoginFacade } from "../../../../../src/common/api/worker/facades/LoginFacade.js"
-import { SecondFactorType } from "../../../../../src/app-env"
+import { LoginFacade } from "../../../../../src/worker/facades/LoginFacade.js"
+import { SecondFactorType } from "../../../../../src/app-env/index"
 import { createTestEntity, domainConfigStub } from "../../../TestUtils.js"
 import { sysTypeRefs } from "@tutao/typerefs"
 

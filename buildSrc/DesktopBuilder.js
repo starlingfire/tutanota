@@ -133,7 +133,7 @@ export async function buildDesktop({
 async function rollupDesktop(dirname, outDir, version, platform, architecture, disableMinify, networkDebugging) {
 	platform = getCanonicalPlatformName(platform)
 
-	const mainFiles = ["src/common/desktop/DesktopMain.ts", "src/common/desktop/sqlworker.ts"]
+	const mainFiles = ["src/desktop/DesktopMain.ts", "src/desktop/sqlworker.ts"]
 	const mainBundle = await rollup({
 		input: mainFiles,
 		// some transitive dep of a transitive dev-dep requires https://www.npmjs.com/package/url
@@ -192,8 +192,8 @@ async function rollupDesktop(dirname, outDir, version, platform, architecture, d
 		],
 	})
 	await mainBundle.write({ sourcemap: true, format: "esm", dir: outDir })
-	await fs.promises.copyFile(path.join(dirname, "src/common/desktop/preload.js"), path.join(outDir, "preload.js"))
-	await fs.promises.copyFile(path.join(dirname, "src/common/desktop/preload-webdialog.js"), path.join(outDir, "preload-webdialog.js"))
+	await fs.promises.copyFile(path.join(dirname, "src/desktop/preload.js"), path.join(outDir, "preload.js"))
+	await fs.promises.copyFile(path.join(dirname, "src/desktop/preload-webdialog.js"), path.join(outDir, "preload-webdialog.js"))
 }
 
 /**

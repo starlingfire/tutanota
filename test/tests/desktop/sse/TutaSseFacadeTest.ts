@@ -1,9 +1,9 @@
 import o, { assertThrows } from "@tutao/otest"
-import { MISSED_NOTIFICATION_TTL, TutaSseFacade } from "../../../../src/common/desktop/sse/TutaSseFacade.js"
+import { MISSED_NOTIFICATION_TTL, TutaSseFacade } from "../../../../src/desktop/sse/TutaSseFacade.js"
 import { func, matchers, object, verify, when } from "testdouble"
-import { SseStorage } from "../../../../src/common/desktop/sse/SseStorage.js"
-import { TutaNotificationHandler } from "../../../../src/common/desktop/sse/TutaNotificationHandler.js"
-import { SseClient, SseConnectOptions } from "../../../../src/common/desktop/sse/SseClient.js"
+import { SseStorage } from "../../../../src/desktop/sse/SseStorage.js"
+import { TutaNotificationHandler } from "../../../../src/desktop/sse/TutaNotificationHandler.js"
+import { SseClient, SseConnectOptions } from "../../../../src/desktop/sse/SseClient.js"
 import { fetch as undiciFetch } from "undici"
 import { AttributeModel, ServerModelUntypedInstance, sysTypeModels, sysTypeRefs, TypeModelResolver, UntypedInstance } from "@tutao/typerefs"
 import { assertNotNull, deepEqual, downcast, stringToBase64, stringToUtf8Uint8Array } from "@tutao/utils"
@@ -16,14 +16,14 @@ import {
 	removeAggregateIds,
 	removeOriginals,
 } from "../../TestUtils.js"
-import { SseInfo } from "../../../../src/common/desktop/sse/SseInfo.js"
+import { SseInfo } from "../../../../src/desktop/sse/SseInfo.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { aes256RandomKey } from "@tutao/crypto"
-import { DesktopAlarmStorage } from "../../../../src/common/desktop/sse/DesktopAlarmStorage"
-import { DesktopAlarmScheduler } from "../../../../src/common/desktop/sse/DesktopAlarmScheduler"
+import { DesktopAlarmStorage } from "../../../../src/desktop/sse/DesktopAlarmStorage"
+import { DesktopAlarmScheduler } from "../../../../src/desktop/sse/DesktopAlarmScheduler"
 import { EncryptedMissedNotification } from "../../../../src/native-bridge/common/EncryptedMissedNotification"
 import { CryptoError } from "@tutao/crypto/error"
-import { OperationType } from "../../../../src/app-env"
+import { OperationType } from "../../../../src/app-env/index"
 
 const APP_V = env.versionNumber
 

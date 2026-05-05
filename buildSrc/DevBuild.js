@@ -122,8 +122,8 @@ export async function buildWebPart({ stage, host, version, domainConfigs, networ
 	const isCalendarBuild = app === "calendar"
 	const buildDir = isCalendarBuild ? "build-calendar-app" : "build"
 	const resolvedBuildDir = path.resolve(buildDir)
-	const entryFile = isCalendarBuild ? "src/calendar-app/calendar-app.ts" : "src/mail-app/app.ts"
-	const workerFile = isCalendarBuild ? "src/calendar-app/workerUtils/worker/calendar-worker.ts" : "src/mail-app/workerUtils/worker/mail-worker.ts"
+	const entryFile = isCalendarBuild ? "src/calendar-app/calendar-app.ts" : "src/boot/app.ts"
+	const workerFile = isCalendarBuild ? "src/calendar-app/workerUtils/worker/calendar-worker.ts" : "src/worker/mail-worker.ts"
 
 	await runStep("Web: Rolldown", async () => {
 		// In devBuild this aliases are resolved by rolldown itself,
@@ -178,7 +178,7 @@ async function buildDesktopPart({ version, networkDebugging, app }) {
 		const platform = getCanonicalPlatformName(process.platform)
 		const architecture = getValidArchitecture(process.platform, process.arch)
 		const bundle = await rolldown({
-			input: ["src/common/desktop/DesktopMain.ts", "src/common/desktop/sqlworker.ts"],
+			input: ["src/desktop/DesktopMain.ts", "src/desktop/sqlworker.ts"],
 			platform: "node",
 			external: [
 				"electron",
@@ -247,8 +247,8 @@ async function buildDesktopPart({ version, networkDebugging, app }) {
 
 		await fs.mkdir(`${buildDir}/desktop`, { recursive: true })
 		// The preload scripts are run as commonjs scripts and are a special environment so we just copy them directly.
-		await fs.copyFile("src/common/desktop/preload.js", `${buildDir}/desktop/preload.js`)
-		await fs.copyFile("src/common/desktop/preload-webdialog.js", `${buildDir}/desktop/preload-webdialog.js`)
+		await fs.copyFile("src/desktop/preload.js", `${buildDir}/desktop/preload.js`)
+		await fs.copyFile("src/desktop/preload-webdialog.js", `${buildDir}/desktop/preload-webdialog.js`)
 	})
 }
 

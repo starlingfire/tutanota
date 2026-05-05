@@ -1,12 +1,12 @@
 import type { BrowserData } from "../../src/app-env/boot/ClientConstants.js"
-import { DbEncryptionData } from "../../src/common/api/worker/search/SearchTypes.js"
-import { IndexerCore } from "../../src/mail-app/workerUtils/index/IndexerCore.js"
-import { DbFacade, DbTransaction } from "../../src/common/api/worker/search/DbFacade.js"
+import { DbEncryptionData } from "../../src/worker-search/SearchTypes.js"
+import { IndexerCore } from "../../src/worker-search/IndexerCore.js"
+import { DbFacade, DbTransaction } from "../../src/worker-search/DbFacade.js"
 import { assertNotNull, deepEqual, defer, isNotNull, Thunk, typedEntries } from "@tutao/utils"
-import type { DesktopKeyStoreFacade } from "../../src/common/desktop/DesktopKeyStoreFacade.js"
+import type { DesktopKeyStoreFacade } from "../../src/desktop/DesktopKeyStoreFacade.js"
 import { mock } from "@tutao/otest"
 import { Aes256Key, aes256RandomKey, FIXED_IV, SYMMETRIC_CIPHER_FACADE, SymmetricCipherFacade } from "@tutao/crypto"
-import { ScheduledPeriodicId, ScheduledTimeoutId, Scheduler } from "../../src/common/api/common/utils/Scheduler.js"
+import { ScheduledPeriodicId, ScheduledTimeoutId, Scheduler } from "../../src/common/utils/Scheduler.js"
 import { matchers, object, when } from "testdouble"
 import {
 	Cardinality,
@@ -27,9 +27,9 @@ import {
 import { type fetch as undiciFetch, type Response } from "undici"
 import { InstancePipeline, ModelMapper } from "@tutao/instance-pipeline"
 import { dummyResolver } from "./instance-pipeline/InstancePipelineTestUtils"
-import { EncryptedDbWrapper } from "../../src/common/api/worker/search/EncryptedDbWrapper"
+import { EncryptedDbWrapper } from "../../src/worker-search/EncryptedDbWrapper"
 import { ClientPlatform } from "../../src/app-env/boot/ClientDetector"
-import { KeyLoaderFacade } from "../../src/common/api/worker/facades/KeyLoaderFacade"
+import { KeyLoaderFacade } from "../../src/worker/facades/KeyLoaderFacade"
 
 export const browserDataStub: BrowserData = {
 	needsMicrotaskHack: false,
