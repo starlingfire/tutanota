@@ -302,10 +302,12 @@ export type ParsedCiphertextAesCbc = ParsedCiphertextUnusedReservedUnauthenticat
 export type ParsedCiphertextAead = ParsedCiphertextAeadWithGroupKey | ParsedCiphertextAeadWithSessionKey
 export type ParsedCiphertext = ParsedCiphertextAesCbc | ParsedCiphertextAead
 
-export enum InitializationVectorVariant { // TODO: add this information to the initialization vector directly?!
-	Fixed,
-	Random,
+export enum InitializationVectorVariant {
+	Fixed = "fixedInitializationVector",
+	Random = "randomInitializationVector",
 }
+
+export type InitializationVectorSource = InitializationVector | typeof InitializationVectorVariant.Fixed
 
 export enum AuthenticationEnforcement {
 	Strict,
@@ -508,7 +510,7 @@ export class SymmetricCipherFacade {
 	encryptBytesDeprecatedCustomIv(key: AesKey, bytes: Uint8Array, initializationVector: InitializationVector): Uint8Array {
 		const cipherVersion: SymmetricAesCipherVersion = SymmetricCipherVersion.AesCbcThenHmac
 		const subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, cipherVersion)
-		return this.aesCbcFacade.encrypt(subKeys, bytes, InitializationVectorVariant.Random, initializationVector, PaddingStandard.Pkcs5, cipherVersion)
+		return this.aesCbcFacade.encrypt(subKeys, bytes, initializationVector, PaddingStandard.Pkcs5, cipherVersion)
 	}
 
 	/**
@@ -521,15 +523,7 @@ export class SymmetricCipherFacade {
 	encryptBytesDeprecatedUnauthenticatedCustomIv(key: AesKey, bytes: Uint8Array, initializationVector: InitializationVector): Uint8Array {
 		const cipherVersion: SymmetricAesCipherVersion = SymmetricCipherVersion.UnusedReservedUnauthenticated
 		const subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, cipherVersion)
-		return this.aesCbcFacade.encrypt(
-			subKeys,
-			bytes,
-			InitializationVectorVariant.Random,
-			initializationVector,
-			PaddingStandard.Pkcs5,
-			cipherVersion,
-			AuthenticationEnforcement.Relaxed,
-		)
+		return this.aesCbcFacade.encrypt(subKeys, bytes, initializationVector, PaddingStandard.Pkcs5, cipherVersion, AuthenticationEnforcement.Relaxed)
 	}
 
 	/**
@@ -633,23 +627,15 @@ export class SymmetricCipherFacade {
 		initializationVectorVariant: InitializationVectorVariant = InitializationVectorVariant.Random,
 		authenticationEnforcement: AuthenticationEnforcement = AuthenticationEnforcement.Strict,
 	): Uint8Array {
-		const initializationVector =
-			initializationVectorVariant === InitializationVectorVariant.Random ? generateInitializationVector() : FIXED_INITIALIZATION_VECTOR
+		const initializationVector: InitializationVectorSource =
+			initializationVectorVariant === InitializationVectorVariant.Random ? generateInitializationVector() : initializationVectorVariant
 		let subKeys: AesSubKeys
 		if (Array.isArray(key)) {
 			subKeys = this.symmetricKeyDeriver.deriveSubKeys(key, cipherVersion)
 		} else {
 			subKeys = key
 		}
-		return this.aesCbcFacade.encrypt(
-			subKeys,
-			plaintext,
-			initializationVectorVariant,
-			initializationVector,
-			paddingStandard,
-			cipherVersion,
-			authenticationEnforcement,
-		)
+		return this.aesCbcFacade.encrypt(subKeys, plaintext, initializationVector, paddingStandard, cipherVersion, authenticationEnforcement)
 	}
 
 	private encryptWithAead(subKeys: AeadSubKeys, plaintext: Uint8Array, associatedData: Uint8Array): Uint8Array {

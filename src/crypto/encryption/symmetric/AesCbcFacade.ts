@@ -1,12 +1,18 @@
 import { SymmetricCipherVersion, symmetricCipherVersionToUint8Array } from "./SymmetricCipherVersion.js"
-import { bitArrayToUint8Array, InitializationVector, uint8ArrayToBitArray } from "./SymmetricCipherUtils"
+import { bitArrayToUint8Array, FIXED_INITIALIZATION_VECTOR, uint8ArrayToBitArray } from "./SymmetricCipherUtils"
 import { CryptoError } from "@tutao/crypto/error"
 import { assertNotNull, concat } from "@tutao/utils"
 import sjcl from "../../internal/sjcl"
 import { hmacSha256, verifyHmacSha256, verifyHmacSha256Async } from "../Hmac"
 import { SymmetricSubKeys } from "./SymmetricKeyDeriver"
 import { AesKeyLength, getAndVerifyAesKeyLength } from "./AesKeyLength"
-import { AuthenticationEnforcement, InitializationVectorVariant, PaddingStandard, ParsedCiphertextAesCbc } from "./SymmetricCipherFacade"
+import {
+	AuthenticationEnforcement,
+	InitializationVectorSource,
+	InitializationVectorVariant,
+	PaddingStandard,
+	ParsedCiphertextAesCbc,
+} from "./SymmetricCipherFacade"
 import { ProgrammingError } from "@tutao/app-env"
 
 /**
@@ -23,8 +29,7 @@ export class AesCbcFacade {
 	encrypt(
 		subKeys: SymmetricSubKeys,
 		plainText: Uint8Array,
-		initializationVectorVariant: InitializationVectorVariant,
-		initializationVector: InitializationVector,
+		initializationVector: InitializationVectorSource,
 		paddingStandard: PaddingStandard,
 		cipherVersion: SymmetricCipherVersion,
 		authenticationEnforcement: AuthenticationEnforcement = AuthenticationEnforcement.Strict,
@@ -35,14 +40,14 @@ export class AesCbcFacade {
 			sjcl.mode.cbc.encrypt(
 				new sjcl.cipher.aes(subKeys.encryptionKey),
 				uint8ArrayToBitArray(plainText),
-				uint8ArrayToBitArray(initializationVector),
+				uint8ArrayToBitArray(initializationVector === InitializationVectorVariant.Fixed ? FIXED_INITIALIZATION_VECTOR : initializationVector),
 				[],
 				usePadding,
 			),
 		)
 
 		let unauthenticatedCiphertext
-		if (initializationVectorVariant === InitializationVectorVariant.Random) {
+		if (initializationVector !== InitializationVectorVariant.Fixed) {
 			//version byte is not included into authentication tag for legacy reasons
 			unauthenticatedCiphertext = concat(initializationVector, cipherText)
 		} else {

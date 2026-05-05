@@ -78,7 +78,6 @@ o.spec("SymmetricCipherFacade", function () {
 				aesCbcFacade.encrypt(
 					aes256SubKeys,
 					plainText,
-					InitializationVectorVariant.Random,
 					matchers.anything(),
 					PaddingStandard.Pkcs5,
 					SymmetricCipherVersion.AesCbcThenHmac,
@@ -92,7 +91,6 @@ o.spec("SymmetricCipherFacade", function () {
 				aesCbcFacade.encrypt(
 					aes256SubKeys,
 					plainText,
-					InitializationVectorVariant.Random,
 					matchers.anything(),
 					PaddingStandard.Pkcs5,
 					SymmetricCipherVersion.UnusedReservedUnauthenticated,
@@ -102,16 +100,7 @@ o.spec("SymmetricCipherFacade", function () {
 		})
 		o("encryptBytesDeprecatedCustomIv", function () {
 			symmetricCipherFacade.encryptBytesDeprecatedCustomIv(aes256Key, plainText, customInitializationVector)
-			verify(
-				aesCbcFacade.encrypt(
-					aes256SubKeys,
-					plainText,
-					InitializationVectorVariant.Random,
-					customInitializationVector,
-					PaddingStandard.Pkcs5,
-					SymmetricCipherVersion.AesCbcThenHmac,
-				),
-			)
+			verify(aesCbcFacade.encrypt(aes256SubKeys, plainText, customInitializationVector, PaddingStandard.Pkcs5, SymmetricCipherVersion.AesCbcThenHmac))
 		})
 		o("encryptBytesDeprecatedUnauthenticatedCustomIv", function () {
 			symmetricCipherFacade.encryptBytesDeprecatedUnauthenticatedCustomIv(aes256Key, plainText, customInitializationVector)
@@ -119,7 +108,6 @@ o.spec("SymmetricCipherFacade", function () {
 				aesCbcFacade.encrypt(
 					aes256SubKeys,
 					plainText,
-					InitializationVectorVariant.Random,
 					customInitializationVector,
 					PaddingStandard.Pkcs5,
 					SymmetricCipherVersion.UnusedReservedUnauthenticated,
@@ -196,7 +184,6 @@ o.spec("SymmetricCipherFacade", function () {
 					aes128SubKeys,
 					keyToUint8Array(keyToEncrypt_128),
 					InitializationVectorVariant.Fixed,
-					FIXED_INITIALIZATION_VECTOR,
 					PaddingStandard.None,
 					SymmetricCipherVersion.UnusedReservedUnauthenticated,
 					AuthenticationEnforcement.Strict,
@@ -224,7 +211,6 @@ o.spec("SymmetricCipherFacade", function () {
 				aesCbcFacade.encrypt(
 					aes256SubKeys,
 					keyToUint8Array(keyToEncrypt_256),
-					InitializationVectorVariant.Random,
 					matchers.anything(),
 					PaddingStandard.None,
 					SymmetricCipherVersion.AesCbcThenHmac,
