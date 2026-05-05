@@ -44,8 +44,8 @@ import {
 import { convertDbToJsType, convertJsToDbType, decompressString, ModelMapper, valueToDefault } from "./ModelMapper.js"
 import { isWebClient, ProgrammingError } from "@tutao/app-env"
 import { EntityAdapter } from "./EntityAdapter.js"
-import { SubKeyInfo, SubKeyProvider } from "../crypto/encryption/symmetric/SymmetricCipherFacade"
 import { KdfNonce } from "../crypto/encryption/symmetric/SymmetricCipherUtils"
+import { SubKeyInfo, SubKeyProvider } from "../crypto/encryption/symmetric/encryption/SubKeyProvider"
 
 export interface SymmetricGroupKeyLoader {
 	loadSymGroupKey(groupId: Id, requestedVersion: KeyVersion, currentGroupKey?: VersionedKey): Promise<AesKey>

@@ -1,5 +1,5 @@
 import o, { assertThrows } from "@tutao/otest"
-import { AesCbcFacade } from "@tutao/crypto/aes-cbc-facade"
+import { AesCbcFacade, AuthenticationEnforcement, PaddingStandard } from "@tutao/crypto/aes-cbc-facade"
 import { SymmetricSubKeys } from "@tutao/crypto/symmetric-key-deriver"
 import { Aes128Key, Aes256Key, aes256RandomKey, INITIALIZATION_VECTOR_LENGTH_BYTES } from "@tutao/crypto"
 import { _aes128RandomKey } from "./AesTest.js"
@@ -12,12 +12,10 @@ import {
 } from "@tutao/crypto/symmetric-cipher-utils"
 import { CryptoError } from "@tutao/crypto/error"
 import {
-	AuthenticationEnforcement,
 	InitializationVectorVariant,
-	PaddingStandard,
 	ParsedCiphertextAesCbc,
 	parseVersionedCiphertext,
-} from "@tutao/crypto/symmetric-cipher-facade"
+} from "../../../src/crypto/encryption/symmetric/decryption/ParsedCiphertext"
 
 // This does not account for padding or the initialization vector, but only the version byte and the authentication tag.
 const SYMMETRIC_CIPHER_VERSION_AND_TAG_OVERHEAD_BYTES = SYMMETRIC_CIPHER_VERSION_PREFIX_LENGTH_BYTES + SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES

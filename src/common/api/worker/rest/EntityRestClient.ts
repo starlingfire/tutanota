@@ -39,9 +39,10 @@ import { isOfflineError } from "../../common/utils/ErrorUtils.js"
 import { EntityAdapter, InstancePipeline } from "@tutao/instance-pipeline"
 import { expandId } from "./RestClientIdUtils"
 import { Category, syncMetrics } from "../utils/SyncMetrics"
-import { SubKeyInfo, SymmetricEncryptionScheme } from "../../../../crypto/encryption/symmetric/SymmetricCipherFacade"
+import { SymmetricEncryptionScheme } from "../../../../crypto/encryption/symmetric/SymmetricCipherFacade"
 import { generateKdfNonce, KdfNonce, validateKdfNonceLength } from "../../../../crypto/encryption/symmetric/SymmetricCipherUtils"
 import { createInstanceKdfNonce, createTypeInfo } from "../../../../typerefs/entities/sys/TypeRefs"
+import { SubKeyInfo } from "../../../../crypto/encryption/symmetric/encryption/SubKeyProvider"
 
 assertWorkerOrNode()
 

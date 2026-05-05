@@ -6,7 +6,7 @@ import { _aes128RandomKey } from "./AesTest.js"
 import { CryptoError } from "@tutao/crypto/error"
 import { concat } from "@tutao/utils"
 import { DEFAULT_BLAKE3_OUTPUT_LENGTH_BYTES } from "@tutao/crypto/blake3"
-import { ParsedCiphertextAead, parseVersionedCiphertext } from "@tutao/crypto/symmetric-cipher-facade"
+import { ParsedCiphertextAead, parseVersionedCiphertext } from "../../../src/crypto/encryption/symmetric/decryption/ParsedCiphertext"
 
 o.spec("AeadFacadeTest", function () {
 	let aeadFacade: AeadFacade

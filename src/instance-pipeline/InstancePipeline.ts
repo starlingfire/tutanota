@@ -14,7 +14,8 @@ import { AesKey, SymmetricCipherFacade, SymmetricCipherVersion } from "@tutao/cr
 import { isWebClient, ProgrammingError } from "@tutao/app-env"
 import { EntityAdapter } from "./EntityAdapter"
 import { validateKdfNonceLength } from "../crypto/encryption/symmetric/SymmetricCipherUtils"
-import { SubKeyInfo } from "../crypto/encryption/symmetric/SymmetricCipherFacade"
+
+import { SubKeyInfo } from "../crypto/encryption/symmetric/encryption/SubKeyProvider"
 
 function isSubKeyInfo(sessionKeyOrSubKeyInfo: Promise<Nullable<AesKey>> | Nullable<AesKey> | SubKeyInfo): sessionKeyOrSubKeyInfo is SubKeyInfo {
 	return sessionKeyOrSubKeyInfo != null && (sessionKeyOrSubKeyInfo as SubKeyInfo)?.cipherVersion !== undefined

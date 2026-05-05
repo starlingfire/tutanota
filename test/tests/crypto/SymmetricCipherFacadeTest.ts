@@ -1,17 +1,7 @@
 import o, { assertThrows } from "@tutao/otest"
-import { AesCbcFacade } from "@tutao/crypto/aes-cbc-facade"
+import { AesCbcFacade, AuthenticationEnforcement, PaddingStandard } from "@tutao/crypto/aes-cbc-facade"
 import { SymmetricCipherVersion, symmetricCipherVersionToUint8Array } from "@tutao/crypto/symmetric-cipher-version"
-import {
-	AuthenticationEnforcement,
-	InitializationVectorVariant,
-	MissingSessionKey,
-	PaddingStandard,
-	ParsedCiphertextAead,
-	ParsedCiphertextAesCbc,
-	parseVersionedCiphertext,
-	SymmetricCipherFacade,
-	ValueDecryptor,
-} from "@tutao/crypto/symmetric-cipher-facade"
+import { SymmetricCipherFacade } from "@tutao/crypto/symmetric-cipher-facade"
 import { matchers, object, verify, when } from "testdouble"
 import {
 	AeadFacade,
@@ -23,13 +13,21 @@ import {
 	InitializationVector,
 	keyToUint8Array,
 	MacTag,
+	MissingSessionKey,
 	SymmetricKeyDeriver,
+	ValueDecryptor,
 } from "@tutao/crypto"
 import { _aes128RandomKey } from "./AesTest.js"
 import { concat, KeyVersion, stringToUtf8Uint8Array } from "@tutao/utils"
 import { CryptoError } from "@tutao/crypto/error"
 import { AeadWithGroupKeySubKeys } from "@tutao/crypto/symmetric-key-deriver"
 import { KDF_NONCE_LENGTH_BYTES, validateInitializationVectorLength, validateKdfNonceLength } from "@tutao/crypto/symmetric-cipher-utils"
+import {
+	InitializationVectorVariant,
+	ParsedCiphertextAead,
+	ParsedCiphertextAesCbc,
+	parseVersionedCiphertext,
+} from "../../../src/crypto/encryption/symmetric/decryption/ParsedCiphertext"
 
 o.spec("SymmetricCipherFacade", function () {
 	const customInitializationVector = object<InitializationVector>()

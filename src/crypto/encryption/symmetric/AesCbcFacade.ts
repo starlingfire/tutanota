@@ -6,14 +6,18 @@ import sjcl from "../../internal/sjcl"
 import { hmacSha256, verifyHmacSha256, verifyHmacSha256Async } from "../Hmac"
 import { SymmetricSubKeys } from "./SymmetricKeyDeriver"
 import { AesKeyLength, getAndVerifyAesKeyLength } from "./AesKeyLength"
-import {
-	AuthenticationEnforcement,
-	InitializationVectorSource,
-	InitializationVectorVariant,
-	PaddingStandard,
-	ParsedCiphertextAesCbc,
-} from "./SymmetricCipherFacade"
 import { ProgrammingError } from "@tutao/app-env"
+import { InitializationVectorSource, InitializationVectorVariant, ParsedCiphertextAesCbc } from "./decryption/ParsedCiphertext"
+
+export enum AuthenticationEnforcement {
+	Strict,
+	Relaxed,
+}
+
+export enum PaddingStandard {
+	None,
+	Pkcs5,
+}
 
 /**
  * This facade provides the implementation for both encryption and decryption of AES in CBC mode. Supports 128 and 256-bit keys.

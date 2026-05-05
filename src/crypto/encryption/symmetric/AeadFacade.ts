@@ -5,7 +5,7 @@ import { bitArrayToUint8Array, generateInitializationVector, uint8ArrayToBitArra
 import sjcl from "../../internal/sjcl.js"
 import { blake3Mac, blake3MacVerify } from "../../hashes/Blake3.js"
 import { CryptoError } from "../../error.js"
-import { ParsedCiphertextAead } from "./SymmetricCipherFacade"
+import { ParsedCiphertextAead } from "./decryption/ParsedCiphertext"
 
 export const PADDING_BLOCK_SIZE: number = 4
 export const PADDING_BYTE: number = 0x80

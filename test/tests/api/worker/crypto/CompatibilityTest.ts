@@ -74,8 +74,8 @@ import { Ed25519Facade, WASMEd25519Facade } from "../../../../../src/common/api/
 import { PublicKeySignatureFacade } from "../../../../../src/common/api/worker/facades/PublicKeySignatureFacade"
 import { blake3Hash, blake3Kdf, blake3Mac, blake3MacVerify } from "@tutao/crypto/blake3"
 import { loadArgon2WASM, loadLibOQSWASM } from "../../../crypto/WebAssemblyTestUtils"
-import { ParsedCiphertextAead, parseVersionedCiphertext } from "@tutao/crypto/symmetric-cipher-facade"
 import { validateKdfNonceLength } from "@tutao/crypto/symmetric-cipher-utils"
+import { ParsedCiphertextAead, parseVersionedCiphertext } from "../../../../../src/crypto/encryption/symmetric/decryption/ParsedCiphertext"
 
 const originalRandom = random.generateRandomData
 
