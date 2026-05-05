@@ -39,7 +39,7 @@ export class UserFacade implements AuthDataProvider {
 		this.defaultSymmetricEncryptionScheme = SymmetricEncryptionScheme.Aead
 	}
 
-	// Login process is somehow multi-step, and we don't use a separate network stack for it. So we have to break up setters.
+	// Login process is somehow multistep, and we don't use a separate network stack for it. So we have to break up setters.
 	// 1. We need to download user. For that we need to set access token already (to authenticate the request for the server as it is passed in headers).
 	// 2. We need to get group keys. For that we need to unlock userGroupKey with userPassphraseKey
 	// so this leads to this steps in UserFacade:
@@ -88,10 +88,10 @@ export class UserFacade implements AuthDataProvider {
 	}
 
 	/**
-	 * Derives a distribution key from the password key to share the new user group key of the user to their other clients (apps, web etc)
+	 * Derives a distribution key from the password key to share the new user group key of the user to their other clients (apps, web etc.)
 	 * This is a fallback function that gets called when the output key of `deriveUserDistKey` fails to decrypt the new user group key
 	 * @deprecated
-	 * @param userGroupId user group id of the logged in user
+	 * @param userGroupId user group id of the logged-in user
 	 * @param userPasswordKey current password key of the user
 	 */
 	deriveLegacyUserDistKey(userGroupId: Id, userPasswordKey: AesKey): AesKey {
@@ -110,8 +110,8 @@ export class UserFacade implements AuthDataProvider {
 	}
 
 	/**
-	 * Derives a distribution to share the new user group key of the user to their other clients (apps, web etc)
-	 * @param userGroupId user group id of the logged in user
+	 * Derives a distribution to share the new user group key of the user to their other clients (apps, web etc.)
+	 * @param userGroupId user group id of the logged-in user
 	 * @param newUserGroupKeyVersion the new user group key version
 	 * @param userPasswordKey current password key of the user
 	 */

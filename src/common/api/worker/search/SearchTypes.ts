@@ -11,7 +11,7 @@ import { GroupType } from "@tutao/app-env"
 export type EncryptedSearchIndexEntry = Uint8Array
 
 /**
- * Binary encoded EncryptedSearchIndexEntries SearchIndexEncoding).
+ * Binary encoded EncryptedSearchIndexEntries SearchIndexEncoding.
  */
 export type SearchIndexDbRow = Uint8Array
 export type SearchIndexMetaDataDbRow = {

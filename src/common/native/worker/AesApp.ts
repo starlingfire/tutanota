@@ -1,13 +1,10 @@
-import { AesKey, generateInitializationVector, INITIALIZATION_VECTOR_LENGTH_BYTES, keyToUint8Array, Randomizer } from "@tutao/crypto"
+import { AesKey, generateInitializationVector, keyToUint8Array } from "@tutao/crypto"
 import { FileUri } from "../common/FileApp"
 import { NativeCryptoFacade } from "../common/generatedipc/NativeCryptoFacade"
 import { EncryptedFileInfo } from "../common/generatedipc/EncryptedFileInfo"
 
 export class AesApp {
-	constructor(
-		private readonly nativeCryptoFacade: NativeCryptoFacade,
-		private readonly random: Randomizer,
-	) {}
+	constructor(private readonly nativeCryptoFacade: NativeCryptoFacade) {}
 
 	/**
 	 * Encrypts a file with the provided key

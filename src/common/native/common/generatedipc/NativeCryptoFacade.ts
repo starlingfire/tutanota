@@ -12,6 +12,7 @@ import { IPCEd25519PrivateKey } from "./IPCEd25519PrivateKey.js"
 import { IPCEd25519Signature } from "./IPCEd25519Signature.js"
 import { IPCEd25519PublicKey } from "./IPCEd25519PublicKey.js"
 import { InitializationVector } from "@tutao/crypto"
+
 export interface NativeCryptoFacade {
 	rsaEncrypt(publicKey: RsaPublicKey, data: Uint8Array, seed: Uint8Array): Promise<Uint8Array>
 

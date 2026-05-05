@@ -4,6 +4,7 @@ import {
 	AttributeModel,
 	Entity,
 	entityUpdateUtils,
+	GENERATED_MIN_ID,
 	hasError,
 	ServerModelParsedInstance,
 	ServerModelUntypedInstance,
@@ -13,7 +14,6 @@ import {
 	tutanotaModelInfo,
 	tutanotaTypeRefs,
 	TypeModelResolver,
-	GENERATED_MIN_ID,
 } from "@tutao/typerefs"
 import { AppName, delay, identity, isSameTypeRef, lazyAsync, Nullable, ofClass, promiseMap, randomIntFromInterval, TypeRef } from "@tutao/utils"
 import { OutOfSyncError } from "../common/error/OutOfSyncError"

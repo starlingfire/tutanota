@@ -14,9 +14,7 @@ import {
 	cryptoUtils,
 	decryptKey,
 	generateInitializationVector,
-	INITIALIZATION_VECTOR_LENGTH_BYTES,
 	InitializationVector,
-	random,
 	VersionedKey,
 } from "@tutao/crypto"
 import { UserFacade } from "../UserFacade.js"
