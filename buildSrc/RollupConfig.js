@@ -25,21 +25,23 @@ export const dependencyMap = {
 }
 
 export let tsImportAliases = {
-	"@tutao/utils": path.normalize("src/utils/dist/index.js"),
-	"@tutao/crypto-primitives": path.normalize("src/crypto-primitives/dist/crypto_primitives.js"),
-	"@tutao/crypto": path.normalize("src/crypto/dist/index.js"),
-	"@tutao/crypto/error": path.normalize("src/crypto/dist/error.js"),
-	"@tutao/usagetests": path.normalize("src/usagetests/dist/index.js"),
-	"@tutao/mimimi": path.normalize("src/mimimi/dist/binding.js"),
-	"@tutao/rest-client": path.normalize("src/rest-client/dist/index.js"),
-	"@tutao/rest-client/error": path.normalize("src/rest-client/dist/error.js"),
-	"@tutao/app-env": path.normalize("src/app-env/dist/index.js"),
-	"@tutao/typerefs": path.normalize("src/typerefs/dist/index.js"),
-	"@tutao/instance-pipeline": path.normalize("src/instance-pipeline/dist/index.js"),
-	"@tutao/native-bridge/common": path.normalize("src/native-bridge/dist/common/index.js"),
-	"@tutao/native-bridge/worker": path.normalize("src/native-bridge/dist/worker/index.js"),
-	"@tutao/native-bridge/main": path.normalize("src/native-bridge/dist/main/index.js"),
-	"@tutao/native-bridge/shared": path.normalize("src/native-bridge/dist/shared/index.js"),
+	"@tutao/utils": path.normalize("build/utils/index.js"),
+	"@tutao/crypto-primitives": path.normalize("src/crypto-primitives/crypto_primitives.js"),
+	"@tutao/crypto": path.normalize("build/crypto/index.js"),
+	"@tutao/crypto/error": path.normalize("build/crypto/error.js"),
+	"@tutao/usagetests": path.normalize("build/usagetests/index.js"),
+	"@tutao/mimimi": path.normalize("build/mimimi/binding.js"),
+	"@tutao/rest-client": path.normalize("build/rest-client/index.js"),
+	"@tutao/rest-client/error": path.normalize("build/rest-client/error.js"),
+	"@tutao/app-env": path.normalize("build/app-env/index.js"),
+	"@tutao/typerefs": path.normalize("build/typerefs/index.js"),
+	"@tutao/instance-pipeline": path.normalize("build/instance-pipeline/index.js"),
+	"@tutao/native-bridge/common": path.normalize("build/native-bridge/common/index.js"),
+	"@tutao/native-bridge/worker": path.normalize("build/native-bridge/worker/index.js"),
+	"@tutao/native-bridge/main": path.normalize("build/native-bridge/main/index.js"),
+	"@tutao/native-bridge/shared": path.normalize("build/native-bridge/shared/index.js"),
+	"@tutao/local-store": path.normalize("build/local-store/index.js"),
+	"@tutao/network": path.normalize("build/network/index.js"),
 }
 
 /**
@@ -387,6 +389,8 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 		return "common"
 	} else if (isIn("src/network")) {
 		return "worker"
+	} else if (isIn("src/local-store")) {
+		return "worker"
 	} else {
 		// Put all translations into "translation-code"
 		// Almost like in Rollup example: https://rollupjs.org/guide/en/#outputmanualchunks
@@ -478,6 +482,9 @@ export function bundleDependencyCheckPlugin() {
 					}
 
 					for (const importedId of getModuleInfo(moduleId).importedIds) {
+						if (importedId.includes("@tutao")) {
+							throw new Error("path alias not replaces: " + importedId)
+						}
 						// static dependencies on translation files are not allowed
 						if (importedId.includes(path.normalize("src/mail-app/translations"))) {
 							pushToMapEntry(staticLangImports, moduleId, importedId)

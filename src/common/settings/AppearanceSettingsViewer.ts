@@ -11,7 +11,7 @@ import { ThemeId, themeOptions, ThemePreference } from "../../common/gui/theme"
 import type { UpdatableSettingsViewer } from "./Interfaces.js"
 import { locator } from "../../common/api/main/CommonLocator"
 import { client } from "../../app-env/boot/ClientDetector.js"
-import { DateTime } from "../../../libs/luxon.js"
+import { DateTime } from "luxon"
 import * as restError from "@tutao/rest-client/error"
 import { LanguageDropdown } from "../gui/LanguageDropdown"
 
