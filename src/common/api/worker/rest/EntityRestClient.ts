@@ -29,7 +29,7 @@ import {
 } from "@tutao/typerefs"
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { assertNotNull, downcast, KeyVersion, lazy, Mapper, Nullable, ofClass, promiseMap, splitInChunks, TypeRef } from "@tutao/utils"
-import { assertWorkerOrNode } from "@tutao/app-env"
+import { assertWorkerOrNode, ProgrammingError } from "@tutao/app-env"
 import { SetupMultipleError } from "../../common/error/SetupMultipleError"
 import { AuthDataProvider } from "../facades/UserFacade"
 import { LoginIncompleteError } from "../../common/error/LoginIncompleteError.js"
@@ -47,6 +47,11 @@ assertWorkerOrNode()
 
 export function typeModelToRestPath(typeModel: TypeModel): string {
 	return `/rest/${typeModel.app}/${typeModel.name.toLowerCase()}`
+}
+
+enum SubKeyGenerationContext {
+	Setup,
+	Update,
 }
 
 export interface EntityRestClientSetupOptions {
@@ -495,8 +500,21 @@ export class EntityRestClient implements EntityRestInterface {
 		} else {
 			if (listId) throw new Error("List id must not be defined for ETs")
 		}
-		const sk: Nullable<AesKey> = await this._crypto.setNewOwnerEncSessionKey(clientTypeModel, instance, options?.ownerKey)
-		const untypedInstance = await this.instancePipeline.mapAndEncrypt(downcast<TypeRef<Entity>>(instance._type), instance, sk)
+
+		let ownerKeyProvider: OwnerKeyProvider | undefined = undefined
+		if (options?.ownerKey != null) {
+			ownerKeyProvider = async (ownerKeyVersion: KeyVersion): Promise<AesKey> => {
+				if (options.ownerKey?.version !== ownerKeyVersion) {
+					throw new ProgrammingError("we didn't handle this case") // FIXME
+				}
+				return options.ownerKey.object
+			}
+		}
+		const subKeyInfo = await this.getSubKeyInfo(ownerKeyProvider, instance, SubKeyGenerationContext.Setup)
+		if (subKeyInfo?.cipherVersion === SymmetricCipherVersion.AesCbcThenHmac || subKeyInfo?.cipherVersion === SymmetricCipherVersion.AeadWithSessionKey) {
+			subKeyInfo.sessionKey = await this._crypto.setNewOwnerEncSessionKey(clientTypeModel, instance, options?.ownerKey)
+		}
+		const untypedInstance = await this.instancePipeline.mapAndEncrypt(downcast<TypeRef<Entity>>(instance._type), instance, subKeyInfo)
 		const persistencePostReturn: string = await this.restClient.request(path, HttpMethod.POST, {
 			baseUrl: options?.baseUrl,
 			queryParams,
@@ -590,7 +608,7 @@ export class EntityRestClient implements EntityRestInterface {
 		)
 		// map and encrypt instance._original and the instance
 		const originalParsedInstance = await this.instancePipeline.modelMapper.mapToClientModelParsedInstance(instance._type, assertNotNull(instance._original))
-		const subKeyInfo = await this.getSubKeyInfo(options?.ownerKeyProvider, instance)
+		const subKeyInfo = await this.getSubKeyInfo(options?.ownerKeyProvider, instance, SubKeyGenerationContext.Update)
 		const parsedInstance = await this.instancePipeline.modelMapper.mapToClientModelParsedInstance(instance._type as TypeRef<any>, instance)
 		const typeReferenceResolver = this.typeModelResolver.resolveClientTypeReference.bind(this.typeModelResolver)
 		const encryptedParsedInstance = await this.instancePipeline.cryptoMapper.encryptParsedInstance(clientTypeModel, parsedInstance, subKeyInfo)
@@ -615,10 +633,22 @@ export class EntityRestClient implements EntityRestInterface {
 		})
 	}
 
-	private async getSubKeyInfo<T extends SomeEntity>(ownerKeyProvider: OwnerKeyProvider | undefined, instance: T): Promise<SubKeyInfo> {
+	private async getSubKeyInfo<T extends SomeEntity>(
+		ownerKeyProvider: OwnerKeyProvider | undefined,
+		instance: T,
+		subKeyGenerationContext: SubKeyGenerationContext,
+	): Promise<SubKeyInfo> {
 		if (this.authDataProvider.getDefaultSymmetricEncryptionScheme() === SymmetricEncryptionScheme.AesCbc) {
-			const sessionKey = await this._crypto.resolveSessionKeyWithOwnerKeyProvider(ownerKeyProvider, instance)
-			return { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey: sessionKey }
+			let sessionKey: Nullable<AesKey>
+			if (subKeyGenerationContext === SubKeyGenerationContext.Setup) {
+				const keyVersion = cryptoUtils.parseKeyVersion(instance._ownerKeyVersion ?? "0")
+				const ownerKey: AesKey | undefined = ownerKeyProvider ? await ownerKeyProvider(keyVersion) : undefined
+				const groupKey: VersionedKey | undefined = ownerKey ? { object: ownerKey, version: keyVersion } : undefined
+				sessionKey = await this._crypto.setNewOwnerEncSessionKey(instance._type, instance, groupKey)
+			} else {
+				sessionKey = await this._crypto.resolveSessionKeyWithOwnerKeyProvider(ownerKeyProvider, instance)
+			}
+			return { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, sessionKey }
 		} else {
 			let groupKey: VersionedKey
 			if (ownerKeyProvider) {
@@ -631,20 +661,22 @@ export class EntityRestClient implements EntityRestInterface {
 			if (instance._kdfNonce == null) {
 				kdfNonce = generateKdfNonce()
 				instance._kdfNonce = kdfNonce
-				let instanceList: Nullable<Id> = null
-				let instanceId: Id
-				if (instance._id instanceof Array) {
-					instanceList = instance._id[0]
-					instanceId = instance._id[1]
-				} else {
-					instanceId = instance._id
+				if (subKeyGenerationContext === SubKeyGenerationContext.Update) {
+					let instanceList: Nullable<Id> = null
+					let instanceId: Id
+					if (instance._id instanceof Array) {
+						instanceList = instance._id[0]
+						instanceId = instance._id[1]
+					} else {
+						instanceId = instance._id
+					}
+					const application = instance._type.app
+					const typeId = instance._type.typeId.toString()
+					const typeInfo = createTypeInfo({ application, typeId })
+					await this._crypto.postUpdateKdfNonceService(
+						createInstanceKdfNonce({ kdfNonce, instanceId, instanceList, typeInfo, keyVerificationState: null, encryptionAuthStatus: null }),
+					)
 				}
-				const application = instance._type.app
-				const typeId = instance._type.typeId.toString()
-				const typeInfo = createTypeInfo({ application, typeId })
-				await this._crypto.postUpdateKdfNonceService(
-					createInstanceKdfNonce({ kdfNonce, instanceId, instanceList, typeInfo, keyVerificationState: null, encryptionAuthStatus: null }),
-				)
 			} else {
 				kdfNonce = validateKdfNonceLength(instance._kdfNonce)
 			}
