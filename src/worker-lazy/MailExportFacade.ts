@@ -15,8 +15,7 @@ import { MailExportTokenFacade } from "./MailExportTokenFacade.js"
 import { assertNotNull, isNotNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { BlobAccessTokenFacade } from "@tutao/network"
-import { SuspensionBehavior } from "@tutao/rest-client"
-
+import { SuspensionBehavior } from "@tutao/rest-client/types"
 assertWorkerOrNode()
 
 /**

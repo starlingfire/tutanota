@@ -14,7 +14,7 @@ import { LoginController } from "../LoginController.js"
 import { EntityClient } from "@tutao/network"
 import { EventController } from "../EventController.js"
 import * as restError from "@tutao/rest-client/error"
-import { SuspensionBehavior } from "@tutao/rest-client"
+import { SuspensionBehavior } from "@tutao/rest-client/types"
 import { isOfflineError } from "@tutao/network"
 
 const PRESELECTED_LIKERT_VALUE = null

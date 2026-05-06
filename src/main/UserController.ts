@@ -10,8 +10,7 @@ import { IServiceExecutor } from "@tutao/network"
 import { isCustomizationEnabledForCustomer } from "../common/utils/CustomerUtils"
 import { isGlobalAdmin, isInternalUser } from "../common/utils/UserUtils"
 import { CacheMode } from "@tutao/network"
-import { MediaType } from "@tutao/rest-client"
-
+import { MediaType } from "@tutao/rest-client/types"
 assertMainOrNode()
 
 export class UserController {

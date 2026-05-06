@@ -5,7 +5,6 @@
 export interface RestClientMiddleware {
 	interceptResponse(sentRequest: XMLHttpRequest, method: HttpMethod): Promise<void>
 }
-
 interface ProgressListener {
 	/**
 	 * Called when data is sent with HTTP request.
@@ -13,7 +12,6 @@ interface ProgressListener {
 	 * @param bytes sent so far
 	 */
 	upload(percent: number, bytes: number): void
-
 	/**
 	 * Called when data is downloaded with HTTP request.
 	 * @param percent of the overall data to be downloded
@@ -21,21 +19,18 @@ interface ProgressListener {
 	 */
 	download(percent: number, bytes: number): void
 }
-
-export const enum MediaType {
+export declare const enum MediaType {
 	Json = "application/json",
 	Binary = "application/octet-stream",
 	Text = "text/plain",
 }
-
-export const enum HttpMethod {
+export declare const enum HttpMethod {
 	GET = "GET",
 	POST = "POST",
 	PUT = "PUT",
 	PATCH = "PATCH",
 	DELETE = "DELETE",
 }
-
 export interface RestClientOptions {
 	body?: string | Uint8Array
 	responseType?: MediaType
@@ -48,13 +43,12 @@ export interface RestClientOptions {
 	suspensionBehavior?: SuspensionBehavior
 	abortSignal?: AbortSignal
 }
-
-export const enum SuspensionBehavior {
-	Suspend,
-	Throw,
+export declare const enum SuspensionBehavior {
+	Suspend = 0,
+	Throw = 1,
 }
 export interface RestClientInterface {
 	request(path: string, method: HttpMethod, options: RestClientOptions): Promise<any | null>
-
 	setHeaders(xhr: XMLHttpRequest, options: RestClientOptions): void
 }
+export {}

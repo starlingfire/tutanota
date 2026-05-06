@@ -41,7 +41,7 @@ import {
 } from "@tutao/app-env"
 import { CacheMode, EntityRestClient } from "@tutao/network"
 import { RestClient, restError } from "@tutao/rest-client"
-import { HttpMethod, MediaType } from "@tutao/rest-client"
+import { HttpMethod, MediaType } from "@tutao/rest-client/types"
 import { EntityClient } from "@tutao/network"
 import {
 	_encryptString,
