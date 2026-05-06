@@ -58,6 +58,7 @@ o.spec("InstanceDecryptorTest", () => {
 		secondValueDecryptor.getValue(differentAes256Key)
 		verify(symmetricKeyDeriver.deriveSubKeys(differentAes256Key, cipherVersion), { times: 1 })
 	})
+
 	o.test("Aead sub-keys get cached", () => {
 		const differentAes256Key = aes256RandomKey()
 		const groupKeyVersion = 42 as KeyVersion

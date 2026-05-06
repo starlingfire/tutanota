@@ -1,15 +1,17 @@
-import o, { assertThrows } from "@tutao/otest"
+import o, { assertThrows, spy } from "@tutao/otest"
 import {
 	aes256RandomKey,
 	aesDecrypt,
 	aesEncrypt,
 	InstanceDecryptor,
+	KdfNonce,
 	MissingSessionKey,
 	random,
 	SYMMETRIC_CIPHER_FACADE,
 	SymmetricCipherFacade,
 	SymmetricCipherVersion,
 	ValueDecryptor,
+	VersionedKey,
 } from "@tutao/crypto"
 import { matchers, object, replace, verify, when } from "testdouble"
 import {
@@ -23,10 +25,12 @@ import {
 	ServerTypeReferenceResolver,
 	ValueType,
 } from "@tutao/typerefs"
-import { base64ToUint8Array, neverNull, stringToUtf8Uint8Array, uint8ArrayToBase64, utf8Uint8ArrayToString } from "@tutao/utils"
+import { AppNameEnum, arrayEquals, base64ToUint8Array, neverNull, stringToUtf8Uint8Array, uint8ArrayToBase64, utf8Uint8ArrayToString } from "@tutao/utils"
 import { CryptoMapper, ModelMapper, SymmetricGroupKeyLoader } from "@tutao/instance-pipeline"
 import { createEncryptedValueType, dummyResolver, testTypeModel } from "./InstancePipelineTestUtils"
 import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
+import { SubKeyInfo } from "../../../src/crypto/encryption/symmetric/encryption/SubKeyProvider"
+import { generateKdfNonce } from "@tutao/crypto/symmetric-cipher-utils"
 
 o.spec("CryptoMapper", () => {
 	const symmetricCipherFacade: SymmetricCipherFacade = SYMMETRIC_CIPHER_FACADE
@@ -211,6 +215,39 @@ o.spec("CryptoMapper", () => {
 			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.Boolean, Cardinality.ZeroOrOne), null, subKeyProvider, "")).equals(null)
 			o.check(cryptoMapper.encryptValue(createEncryptedValueType(ValueType.Number, Cardinality.ZeroOrOne), null, subKeyProvider, "")).equals(null)
 		})
+		o.test("encrypt bytes with AEAD with session key roundtrip", async () => {
+			const valueType = createEncryptedValueType(ValueType.Bytes, Cardinality.One)
+			const sessionKey = aes256RandomKey()
+			const value = random.generateRandomData(5)
+			const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey, sessionKey }
+			const clientTypeModel: ClientTypeModel = object()
+			clientTypeModel.app = AppNameEnum.Tutanota
+			clientTypeModel.id = 17
+			const fieldPath: string = "19/something/23"
+			const subKeyProvider = symmetricCipherFacade.getSubKeyProvider(subKeyInfo, clientTypeModel)
+			const encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, subKeyProvider, fieldPath))
+			const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(sessionKey, null, `${clientTypeModel.app}/${clientTypeModel.id}`)
+			const decryptedValue = await cryptoMapper.decryptValue(valueType, encryptedValue, instanceDecryptor, null, fieldPath)
+			o.check(Array.from(decryptedValue as Uint8Array)).deepEquals(Array.from(value))
+		})
+		o.test("encrypt bytes with AEAD with group key roundtrip", async () => {
+			const valueType = createEncryptedValueType(ValueType.Bytes, Cardinality.One)
+			const value = random.generateRandomData(5)
+			const groupKey: VersionedKey = { object: aes256RandomKey(), version: 0 }
+			const kdfNonce: KdfNonce = generateKdfNonce()
+			const subKeyInfo: SubKeyInfo = { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKey, kdfNonce }
+			const clientTypeModel: ClientTypeModel = object()
+			clientTypeModel.app = AppNameEnum.Tutanota
+			clientTypeModel.id = 29
+			const fieldPath: string = "31/something/37"
+			const subKeyProvider = symmetricCipherFacade.getSubKeyProvider(subKeyInfo, clientTypeModel)
+			const encryptedValue = neverNull(cryptoMapper.encryptValue(valueType, value, subKeyProvider, fieldPath))
+			const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(null, kdfNonce, `${clientTypeModel.app}/${clientTypeModel.id}`)
+			const groupId = "groupId"
+			when(keyLoader.loadSymGroupKey(groupId, groupKey.version)).thenResolve(groupKey.object)
+			const decryptedValue = await cryptoMapper.decryptValue(valueType, encryptedValue, instanceDecryptor, groupId, fieldPath)
+			o.check(Array.from(decryptedValue as Uint8Array)).deepEquals(Array.from(value))
+		})
 	})
 
 	o.test("decryptParsedInstance happy path works", async () => {
@@ -380,5 +417,31 @@ o.spec("CryptoMapper", () => {
 			}
 			verify(instanceDecryptor.getValueDecryptor(matchers.anything(), "3/someCustomId/9/anotherCustomId/17"))
 		})
+	})
+	o.test("encryptParsedInstance assembles correct field paths", async () => {
+		const sessionKey = [4136869568, 4101282953, 2038999435, 962526794, 1053028316, 3236029410, 1618615449, 3232287205]
+		const encryptBytesWithAead = (symmetricCipherFacade.encryptBytesWithAead = spy(symmetricCipherFacade.encryptBytesWithAead))
+		const parsedInstance: ClientModelParsedInstance = {
+			1: "encrypted string",
+			5: new Date("2025-01-01T13:00:00.000Z"),
+			7: true,
+			// 6 is _id and will be generated
+			3: [
+				{
+					2: "123",
+					6: "someCustomId",
+					9: [{ 17: uint8ArrayToBase64(Uint8Array.of(42)), 11: "anotherCustomId" }],
+					10: [],
+				},
+			],
+			4: ["associatedElementId"],
+		} as unknown as ClientModelParsedInstance
+		const subKeyInfo = { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey, sessionKey }
+		await cryptoMapper.encryptParsedInstance(testTypeModel as ClientTypeModel, parsedInstance, subKeyInfo)
+		o.check(
+			encryptBytesWithAead.invocations.some((value) =>
+				arrayEquals(stringToUtf8Uint8Array("attributeEncSK3/someCustomId/9/anotherCustomId/17"), value[2]),
+			),
+		).equals(true)
 	})
 })

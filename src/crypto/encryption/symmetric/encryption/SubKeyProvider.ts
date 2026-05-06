@@ -47,7 +47,10 @@ export class SubKeyProvider {
 				if (this.subKeyInfo.sessionKey == null) {
 					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a session key!`)
 				}
-				return this.symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(this.subKeyInfo.sessionKey, this.clientTypeModel.type)
+				return this.symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(
+					this.subKeyInfo.sessionKey,
+					`${this.clientTypeModel.app}/${this.clientTypeModel.id}`,
+				)
 			}
 		}
 	})

@@ -7,7 +7,7 @@ import {
 	random,
 	SymmetricCipherVersion,
 } from "@tutao/crypto"
-import { concat, isKeyVersion, KeyVersion } from "@tutao/utils"
+import { concat, KeyVersion } from "@tutao/utils"
 import { BLOCK_SIZE_BYTES, SYMMETRIC_AUTHENTICATION_TAG_LENGTH_BYTES } from "@tutao/crypto/symmetric-cipher-utils"
 import {
 	InitializationVectorVariant,

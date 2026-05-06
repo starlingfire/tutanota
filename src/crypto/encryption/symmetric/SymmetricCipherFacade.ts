@@ -37,6 +37,14 @@ export class SymmetricCipherFacade {
 		}
 	}
 
+	/**
+	 * Gets an instance decryptor which provides value decryptors to decrypt the values of a given instance.
+	 *
+	 * @param sessionKey		The session key of the instance. It can be null if no value is encrypted using it.
+	 * @param kdfNonce			The KDF nonce of the instance. It can be null if no value is encrypted using the group key.
+	 * @param instanceTypeId	"applicationName/TypeId" TODO change this
+	 * @return					The instance decryptor.
+	 */
 	getInstanceDecryptor(sessionKey: Nullable<AesKey>, kdfNonce: Nullable<KdfNonce>, instanceTypeId: string): InstanceDecryptor {
 		return new InstanceDecryptor(sessionKey, kdfNonce, instanceTypeId, this.aesCbcFacade, this.aeadFacade, this.symmetricKeyDeriver)
 	}
@@ -44,7 +52,7 @@ export class SymmetricCipherFacade {
 	/**
 	 * Encrypts a byte array with AES in CBC mode.
 	 *
-	 * @param key   The key to use for the encryption.
+	 * @param key   The key or the sub-keys to use for the encryption.
 	 * @param bytes The data to encrypt.
 	 * @return The encrypted bytes.
 	 */
@@ -52,6 +60,14 @@ export class SymmetricCipherFacade {
 		return this.encrypt(key, bytes, PaddingStandard.Pkcs5, SymmetricCipherVersion.AesCbcThenHmac)
 	}
 
+	/**
+	 * Encrypts a byte array with our AEAD scheme.
+	 *
+	 * @param subKeys			The sub-keys to use for the encryption.
+	 * @param bytes				The data to encrypt.
+	 * @param associatedData	The associated data to include in the authentication tag computation, to bind the ciphertext to its context.
+	 * @return					The encrypted bytes.
+	 */
 	encryptBytesWithAead(subKeys: AeadSubKeys, bytes: Uint8Array, associatedData: Uint8Array): Uint8Array {
 		return this.encryptWithAead(subKeys, bytes, associatedData)
 	}
@@ -99,7 +115,7 @@ export class SymmetricCipherFacade {
 	}
 
 	/**
-	 * Decrypts byte array with AES in CBC mode.
+	 * Decrypts a byte array with AES in CBC mode.
 	 *
 	 * @param key   The key to use for the decryption.
 	 * @param bytes A byte array that was encrypted with the same key before.
@@ -109,6 +125,13 @@ export class SymmetricCipherFacade {
 		return this.decrypt(key, bytes, PaddingStandard.Pkcs5)
 	}
 
+	/**
+	 * Decrypts a byte array with AES in CBC mode, using SubtleCrypto if it is available.
+	 *
+	 * @param key   The key to use for the decryption.
+	 * @param bytes A byte array that was encrypted with the same key before.
+	 * @return The decrypted bytes.
+	 */
 	public async asyncDecryptBytes(key: AesKey, bytes: Uint8Array): Promise<Uint8Array> {
 		if (this.subtleCryptoAvailable) {
 			return this.decryptAsync(key, bytes)
@@ -118,7 +141,7 @@ export class SymmetricCipherFacade {
 	}
 
 	/**
-	 * Decrypts byte array without enforcing authentication.
+	 * Decrypts a byte array without enforcing authentication.
 	 *
 	 * ONLY USE FOR LEGACY data!
 	 *
@@ -257,6 +280,13 @@ export class SymmetricCipherFacade {
 		}
 	}
 
+	/**
+	 * Gets a sub-key provider to be used for encryption.
+	 *
+	 * @param subKeyInfo		Necessary information to derive the sub-keys.
+	 * @param clientTypeModel	The type model of the instance to be encrypted using the sub-keys.
+	 * @return 					The sub-key provider.
+	 */
 	getSubKeyProvider(subKeyInfo: SubKeyInfo, clientTypeModel: ClientTypeModel) {
 		return new SubKeyProvider(subKeyInfo, this.symmetricKeyDeriver, clientTypeModel)
 	}

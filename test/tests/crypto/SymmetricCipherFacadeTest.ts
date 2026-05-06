@@ -5,6 +5,7 @@ import { SymmetricCipherFacade } from "@tutao/crypto/symmetric-cipher-facade"
 import { matchers, object, verify, when } from "testdouble"
 import {
 	AeadFacade,
+	AeadSubKeys,
 	Aes128Key,
 	Aes256Key,
 	aes256RandomKey,
@@ -28,7 +29,7 @@ o.spec("SymmetricCipherFacadeTest", function () {
 	let aeadFacade: AeadFacade
 	let symmetricKeyDeriver: SymmetricKeyDeriver
 	let aes256Key: Aes256Key
-	let plainText: Uint8Array
+	let plaintext: Uint8Array
 	let aes128Key: Aes128Key
 	let keyToEncrypt_128: Aes128Key
 	let keyToEncrypt_256: Aes256Key
@@ -47,7 +48,7 @@ o.spec("SymmetricCipherFacadeTest", function () {
 		aes256SubKeys = { cipherVersion: SymmetricCipherVersion.AesCbcThenHmac, encryptionKey: aes256RandomKey(), authenticationKey: aes256RandomKey() }
 		when(symmetricKeyDeriver.deriveSubKeys(aes128Key, matchers.anything())).thenReturn(aes128SubKeys)
 		when(symmetricKeyDeriver.deriveSubKeys(aes256Key, matchers.anything())).thenReturn(aes256SubKeys)
-		plainText = keyToUint8Array(aes256RandomKey()) // just 32 random bytes
+		plaintext = keyToUint8Array(aes256RandomKey()) // just 32 random bytes
 		keyToEncrypt_128 = _aes128RandomKey()
 		keyToEncrypt_256 = aes256RandomKey()
 		macTag = new Uint8Array(32) as MacTag
@@ -55,11 +56,24 @@ o.spec("SymmetricCipherFacadeTest", function () {
 	})
 	o.spec("Encrypt/decrypt bytes", function () {
 		o("encryptBytes", function () {
-			symmetricCipherFacade.encryptBytes(aes256Key, plainText)
+			symmetricCipherFacade.encryptBytes(aes256Key, plaintext)
 			verify(
 				aesCbcFacade.encrypt(
 					aes256SubKeys,
-					plainText,
+					plaintext,
+					matchers.anything(),
+					PaddingStandard.Pkcs5,
+					SymmetricCipherVersion.AesCbcThenHmac,
+					AuthenticationEnforcement.Strict,
+				),
+			)
+		})
+		o("encryptBytes with sub-keys", function () {
+			symmetricCipherFacade.encryptBytes(aes256SubKeys, plaintext)
+			verify(
+				aesCbcFacade.encrypt(
+					aes256SubKeys,
+					plaintext,
 					matchers.anything(),
 					PaddingStandard.Pkcs5,
 					SymmetricCipherVersion.AesCbcThenHmac,
@@ -68,11 +82,11 @@ o.spec("SymmetricCipherFacadeTest", function () {
 			)
 		})
 		o("encryptBytesDeprecatedUnauthenticated", function () {
-			symmetricCipherFacade.encryptBytesDeprecatedUnauthenticated(aes256Key, plainText)
+			symmetricCipherFacade.encryptBytesDeprecatedUnauthenticated(aes256Key, plaintext)
 			verify(
 				aesCbcFacade.encrypt(
 					aes256SubKeys,
-					plainText,
+					plaintext,
 					matchers.anything(),
 					PaddingStandard.Pkcs5,
 					SymmetricCipherVersion.UnusedReservedUnauthenticated,
@@ -81,15 +95,15 @@ o.spec("SymmetricCipherFacadeTest", function () {
 			)
 		})
 		o("encryptBytesDeprecatedCustomIv", function () {
-			symmetricCipherFacade.encryptBytesDeprecatedCustomIv(aes256Key, plainText, customInitializationVector)
-			verify(aesCbcFacade.encrypt(aes256SubKeys, plainText, customInitializationVector, PaddingStandard.Pkcs5, SymmetricCipherVersion.AesCbcThenHmac))
+			symmetricCipherFacade.encryptBytesDeprecatedCustomIv(aes256Key, plaintext, customInitializationVector)
+			verify(aesCbcFacade.encrypt(aes256SubKeys, plaintext, customInitializationVector, PaddingStandard.Pkcs5, SymmetricCipherVersion.AesCbcThenHmac))
 		})
 		o("encryptBytesDeprecatedUnauthenticatedCustomIv", function () {
-			symmetricCipherFacade.encryptBytesDeprecatedUnauthenticatedCustomIv(aes256Key, plainText, customInitializationVector)
+			symmetricCipherFacade.encryptBytesDeprecatedUnauthenticatedCustomIv(aes256Key, plaintext, customInitializationVector)
 			verify(
 				aesCbcFacade.encrypt(
 					aes256SubKeys,
-					plainText,
+					plaintext,
 					customInitializationVector,
 					PaddingStandard.Pkcs5,
 					SymmetricCipherVersion.UnusedReservedUnauthenticated,
@@ -111,9 +125,9 @@ o.spec("SymmetricCipherFacadeTest", function () {
 				parsedCiphertext.ciphertext,
 				macTag,
 			)
-			when(aesCbcFacade.decrypt(aes128SubKeys, parsedCiphertext, PaddingStandard.Pkcs5, AuthenticationEnforcement.Strict)).thenReturn(plainText)
+			when(aesCbcFacade.decrypt(aes128SubKeys, parsedCiphertext, PaddingStandard.Pkcs5, AuthenticationEnforcement.Strict)).thenReturn(plaintext)
 			const decryptedBytes = symmetricCipherFacade.decryptBytes(aes128Key, ciphertext)
-			o(decryptedBytes).equals(plainText)
+			o(decryptedBytes).equals(plaintext)
 		})
 		o("decryptBytes 128 no mac", function () {
 			const parsedCiphertext: ParsedCiphertextAesCbc = {
@@ -123,9 +137,9 @@ o.spec("SymmetricCipherFacadeTest", function () {
 				initializationVectorVariant: InitializationVectorVariant.Random,
 			}
 			const ciphertext = concat(symmetricCipherVersionToUint8Array(parsedCiphertext.cipherVersion), initializationVector, parsedCiphertext.ciphertext)
-			when(aesCbcFacade.decrypt(aes128SubKeys, parsedCiphertext, PaddingStandard.Pkcs5, AuthenticationEnforcement.Strict)).thenReturn(plainText)
+			when(aesCbcFacade.decrypt(aes128SubKeys, parsedCiphertext, PaddingStandard.Pkcs5, AuthenticationEnforcement.Strict)).thenReturn(plaintext)
 			const decryptedBytes = symmetricCipherFacade.decryptBytes(aes128Key, ciphertext)
-			o(decryptedBytes).equals(plainText)
+			o(decryptedBytes).equals(plaintext)
 		})
 		o("decryptBytes 256", function () {
 			const parsedCiphertext: ParsedCiphertextAesCbc = {
@@ -141,9 +155,9 @@ o.spec("SymmetricCipherFacadeTest", function () {
 				parsedCiphertext.ciphertext,
 				macTag,
 			)
-			when(aesCbcFacade.decrypt(aes256SubKeys, parsedCiphertext, PaddingStandard.Pkcs5, AuthenticationEnforcement.Strict)).thenReturn(plainText)
+			when(aesCbcFacade.decrypt(aes256SubKeys, parsedCiphertext, PaddingStandard.Pkcs5, AuthenticationEnforcement.Strict)).thenReturn(plaintext)
 			const decryptedBytes = symmetricCipherFacade.decryptBytes(aes256Key, ciphertext)
-			o(decryptedBytes).equals(plainText)
+			o(decryptedBytes).equals(plaintext)
 		})
 		o("decryptBytesDeprecatedUnauthenticated 256 no mac succeeds", async function () {
 			const parsedCiphertext: ParsedCiphertextAesCbc = {
@@ -153,9 +167,17 @@ o.spec("SymmetricCipherFacadeTest", function () {
 				initializationVectorVariant: InitializationVectorVariant.Random,
 			}
 			const ciphertext = concat(symmetricCipherVersionToUint8Array(parsedCiphertext.cipherVersion), initializationVector, parsedCiphertext.ciphertext)
-			when(aesCbcFacade.decrypt(aes256SubKeys, parsedCiphertext, PaddingStandard.Pkcs5, AuthenticationEnforcement.Relaxed)).thenReturn(plainText)
+			when(aesCbcFacade.decrypt(aes256SubKeys, parsedCiphertext, PaddingStandard.Pkcs5, AuthenticationEnforcement.Relaxed)).thenReturn(plaintext)
 			const decryptedBytes = symmetricCipherFacade.decryptBytesDeprecatedUnauthenticated(aes256Key, ciphertext)
-			o(decryptedBytes).equals(plainText)
+			o(decryptedBytes).equals(plaintext)
+		})
+		o("encrypt bytes with Aead", () => {
+			const subKeys: AeadSubKeys = object()
+			const associatedData = Uint8Array.from("associatedData")
+			const ciphertext = Uint8Array.from("ciphertext")
+			when(aeadFacade.encrypt(subKeys, plaintext, associatedData)).thenReturn(ciphertext)
+			const encryptedPlaintext = symmetricCipherFacade.encryptBytesWithAead(subKeys, plaintext, associatedData)
+			o.check(encryptedPlaintext).deepEquals(ciphertext)
 		})
 	})
 	o.spec("Encrypt/Decrypt key", function () {
