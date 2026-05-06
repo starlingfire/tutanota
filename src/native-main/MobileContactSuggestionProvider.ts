@@ -1,6 +1,6 @@
-import { PermissionError } from "@tutao/common-min"
+import { PermissionError } from "../common-min/PermissionError"
 import { ContactSuggestion, MobileContactsFacade } from "@tutao/native-bridge/common"
-import { ContactSuggestionProvider } from "@tutao/main"
+import { ContactSuggestionProvider } from "../main/misc/RecipientsSearchModel"
 
 export class MobileContactSuggestionProvider implements ContactSuggestionProvider {
 	private gotPermissionError: boolean = false

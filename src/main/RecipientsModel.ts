@@ -1,16 +1,16 @@
 import type { ContactModel } from "./contactsFunctionality/ContactModel.js"
 import type { LoginController } from "./LoginController.js"
-import type { MailFacade } from "@tutao/worker-lazy"
+import type { MailFacade } from "../worker-lazy/MailFacade"
 import type { EntityClient } from "@tutao/network"
 import { getContactDisplayName } from "./contactsFunctionality/ContactUtils.js"
-import { PartialRecipient, Recipient, RecipientType } from "@tutao/common"
+import { PartialRecipient, Recipient, RecipientType } from "../common/recipients/Recipient"
 import { BoundedExecutor, LazyLoaded } from "@tutao/utils"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { cleanMailAddress } from "@tutao/common"
+import { cleanMailAddress } from "../common/utils/CommonCalendarUtils"
 import { createNewContact, isTutaMailAddress } from "./mailFunctionality/SharedMailUtils.js"
 import { EncryptionKeyVerificationState, PresentableKeyVerificationState, ProgrammingError } from "@tutao/app-env"
 import { KeyVerificationMismatchError } from "@tutao/network"
-import { VerifiedPublicEncryptionKey } from "@tutao/worker-lazy"
+import { VerifiedPublicEncryptionKey } from "../worker-lazy/KeyVerificationFacade"
 
 /**
  * A recipient that can be resolved to obtain contact and recipient type

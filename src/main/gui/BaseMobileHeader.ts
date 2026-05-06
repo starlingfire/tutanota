@@ -1,4 +1,4 @@
-import { pureComponent } from "@tutao/gui-base"
+import { pureComponent } from "../../gui-base/PureComponent"
 import m, { Children } from "mithril"
 import { component_size, px, size } from "./size.js"
 

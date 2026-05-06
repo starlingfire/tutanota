@@ -1,6 +1,6 @@
-import type { KeyVerificationFacade } from "@tutao/worker-lazy"
-import { PublicIdentityKeyProvider } from "@tutao/worker"
-import { MailAddressAndName } from "@tutao/common"
+import type { KeyVerificationFacade } from "../../worker-lazy/KeyVerificationFacade"
+import { PublicIdentityKeyProvider } from "../../worker/facades/PublicIdentityKeyProvider"
+import { MailAddressAndName } from "../../common/CommonMailUtils"
 import { IdentityKeySourceOfTrust, PublicKeyIdentifierType } from "@tutao/app-env"
 
 /**

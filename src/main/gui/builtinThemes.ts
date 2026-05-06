@@ -3,7 +3,7 @@
  */
 import type { Theme, ThemeId } from "./theme"
 import { assertMainOrNodeBoot } from "@tutao/app-env"
-import { getAppLogo } from "@tutao/gui-base"
+import { getAppLogo } from "../../gui-base/Logo"
 import { client } from "@tutao/app-env"
 
 assertMainOrNodeBoot()

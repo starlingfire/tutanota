@@ -2,10 +2,10 @@ import m, { Children, Component, Vnode } from "mithril"
 import { IconButton } from "./IconButton.js"
 import { Icons } from "./icons/Icons.js"
 import { ButtonColor } from "./Button.js"
-import type { MaybeTranslation } from "@tutao/main"
+import type { MaybeTranslation } from "../main/misc/LanguageViewModel"
 import { ButtonSize } from "./ButtonSize.js"
 import { ClickHandler } from "./GuiUtils"
-import { component_size, size } from "@tutao/main"
+import { component_size, size } from "../main/gui/size"
 
 export type FloatingActionButtonAttrs = {
 	title: MaybeTranslation

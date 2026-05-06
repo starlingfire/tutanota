@@ -1,5 +1,5 @@
 import Stream from "mithril/stream"
-import { TranslationKey } from "@tutao/main"
+import { TranslationKey } from "../../main/misc/LanguageViewModel"
 import { PaymentInterval } from "./utils/PriceUtils.js"
 import { downcast, getFromMap } from "@tutao/utils"
 import { PlanTypeToName, sysTypeRefs } from "@tutao/typerefs"

@@ -23,7 +23,7 @@ import { CustomCacheHandlerMap } from "@tutao/local-store"
 import { ProgrammingError } from "@tutao/app-env"
 import { ModelMapper } from "@tutao/instance-pipeline"
 import { expandId } from "@tutao/network"
-import type { SpamClassificationModel } from "@tutao/spam-classifier"
+import type { SpamClassificationModel } from "../../spam-classifier/SpamClassifier"
 import { CacheStorage, LastUpdateTime } from "@tutao/local-store"
 import type { EphemeralStorageInitArgs } from "@tutao/local-store/types"
 

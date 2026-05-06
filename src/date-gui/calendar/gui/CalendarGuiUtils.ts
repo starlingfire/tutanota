@@ -1,11 +1,11 @@
 import m, { Child, ChildArray, Children } from "mithril"
-import type { TranslationKey } from "@tutao/main"
-import { lang } from "@tutao/main"
-import { ButtonType } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
-import { Dialog } from "@tutao/gui-base"
-import type { MousePosAndBounds } from "@tutao/gui-base"
-import { Time } from "@tutao/date"
+import type { TranslationKey } from "../../../main/misc/LanguageViewModel"
+import { lang } from "../../../main/misc/LanguageViewModel"
+import { ButtonType } from "../../../gui-base/Button"
+import { Icons } from "../../../gui-base/icons/Icons"
+import { Dialog } from "../../../gui-base/Dialog"
+import type { MousePosAndBounds } from "../../../gui-base/GuiUtils"
+import { Time } from "../../../date/Time"
 import {
 	assert,
 	assertNotNull,
@@ -21,8 +21,15 @@ import {
 	numberRange,
 	typedValues,
 } from "@tutao/utils"
-import { IconButton } from "@tutao/gui-base"
-import { formatDateTime, formatDateWithMonth, formatDateWithWeekday, formatMonthWithFullYear, formatTime, timeStringFromParts } from "@tutao/main"
+import { IconButton } from "../../../gui-base/IconButton"
+import {
+	formatDateTime,
+	formatDateWithMonth,
+	formatDateWithWeekday,
+	formatMonthWithFullYear,
+	formatTime,
+	timeStringFromParts,
+} from "../../../main/misc/Formatter"
 import {
 	AlarmInterval,
 	alarmIntervalToLuxonDurationLikeObject,
@@ -43,7 +50,7 @@ import {
 	getWeekNumber,
 	incrementByRepeatPeriod,
 	StandardAlarmInterval,
-} from "@tutao/date"
+} from "../../../date/CalendarUtils"
 import {
 	AccountType,
 	CalendarAttendeeStatus,
@@ -59,30 +66,30 @@ import {
 	Weekday,
 	WeekStart,
 } from "@tutao/app-env"
-import { AllIcons } from "@tutao/gui-base"
-import { SelectorItemList } from "@tutao/gui-base"
+import { AllIcons } from "../../../gui-base/Icon"
+import { SelectorItemList } from "../../../gui-base/DropDownSelector"
 import { DateTime, Duration } from "luxon"
-import { CalendarEventTimes, CalendarViewType, cleanMailAddress, isAllDayEvent } from "@tutao/common"
+import { CalendarEventTimes, CalendarViewType, cleanMailAddress, isAllDayEvent } from "../../../common/utils/CommonCalendarUtils"
 import { clone, tutanotaTypeRefs } from "@tutao/typerefs"
-import { layout_size } from "@tutao/main"
-import { hslToHex, MAX_HUE_ANGLE } from "@tutao/gui-base"
-import { GroupColors } from "@tutao/calendar-view"
+import { layout_size } from "../../../main/gui/size"
+import { hslToHex, MAX_HUE_ANGLE } from "../../../gui-base/Color"
+import { GroupColors } from "../../../calendar-view/CalendarView"
 import { CalendarInfo } from "../model/CalendarModel.js"
 import { EventType } from "./eventeditor-model/CalendarEventModel.js"
-import { hasCapabilityOnGroup } from "@tutao/sharing"
-import { EventsOnDays, EventWrapper } from "@tutao/calendar-view"
+import { hasCapabilityOnGroup } from "../../../sharing/GroupUtils"
+import { EventsOnDays, EventWrapper } from "../../../calendar-view/CalendarViewModel"
 import { CalendarEventPreviewViewModel } from "./eventpopup/CalendarEventPreviewViewModel.js"
-import { createAsyncDropdown } from "@tutao/gui-base"
-import { UserController } from "@tutao/main"
-import { SelectOption } from "@tutao/gui-base"
-import { RadioGroupOption } from "@tutao/gui-base"
-import { ColorPickerModel } from "@tutao/gui-base"
-import { isDarkTheme, isLightTheme } from "@tutao/main"
+import { createAsyncDropdown } from "../../../gui-base/Dropdown"
+import { UserController } from "../../../main/UserController"
+import { SelectOption } from "../../../gui-base/Select"
+import { RadioGroupOption } from "../../../gui-base/RadioGroup"
+import { ColorPickerModel } from "../../../gui-base/colorPicker/ColorPickerModel"
+import { isDarkTheme, isLightTheme } from "../../../main/gui/theme"
 import { WeekdayToTranslation } from "./eventeditor-view/WeekdaySelector.js"
 import { ByDayRule } from "./eventeditor-view/RepeatRuleEditor.js"
-import { getStartOfTheWeekOffset } from "@tutao/main"
-import { EventInviteEmailType } from "@tutao/calendar-view"
-import { Key } from "@tutao/main"
+import { getStartOfTheWeekOffset } from "../../../main/misc/weekOffset"
+import { EventInviteEmailType } from "../../../calendar-view/CalendarNotificationSender"
+import { Key } from "../../../main/misc/KeyManager"
 import { IcsCalendarEvent } from "../../ImportExportUtils.js"
 
 export interface IntervalOption {

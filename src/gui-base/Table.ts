@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { lang, MaybeTranslation } from "@tutao/main"
+import { lang, MaybeTranslation } from "../main/misc/LanguageViewModel"
 import { progressIcon } from "./Icon"
 import { downcast, neverNull } from "@tutao/utils"
 import { createDropdown, DropdownButtonAttrs } from "./Dropdown.js"
@@ -8,7 +8,7 @@ import type { ClickHandler } from "./GuiUtils"
 import { assertMainOrNode } from "@tutao/app-env"
 import { IconButton, IconButtonAttrs } from "./IconButton.js"
 import { ButtonSize } from "./ButtonSize.js"
-import { component_size, px, size } from "@tutao/main"
+import { component_size, px, size } from "../main/gui/size"
 import { InfoIcon } from "./InfoIcon.js"
 
 assertMainOrNode()

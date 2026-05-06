@@ -2,9 +2,9 @@ import m, { Children, Component, VnodeDOM } from "mithril"
 import { LayerType } from "../RootView"
 import { lazy, makeSingleUse, newPromise } from "@tutao/utils"
 import { assertMainOrNodeBoot } from "@tutao/app-env"
-import { component_size, px } from "@tutao/main"
-import { styles } from "@tutao/main"
-import { getSafeAreaInsetBottom } from "@tutao/main"
+import { component_size, px } from "../main/gui/size"
+import { styles } from "../main/gui/styles"
+import { getSafeAreaInsetBottom } from "../main/gui/HtmlUtils"
 
 assertMainOrNodeBoot()
 export type PositionRect = {

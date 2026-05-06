@@ -1,4 +1,4 @@
-import type { MaybeTranslation } from "@tutao/main"
+import type { MaybeTranslation } from "../main/misc/LanguageViewModel"
 import m, { Children, Component, Vnode } from "mithril"
 import { RadioSelectorItem, RadioSelectorItemAttrs, RadioSelectorOption } from "./RadioSelectorItem"
 

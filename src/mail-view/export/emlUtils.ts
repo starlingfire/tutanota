@@ -1,7 +1,7 @@
-import { MailBundle, MailBundleRecipient, MailExportMode } from "@tutao/main"
+import { MailBundle, MailBundleRecipient, MailExportMode } from "../../main/mailFunctionality/SharedMailUtils"
 import { createDataFile, DataFile, getCleanedMimeType } from "@tutao/typerefs"
 import { assertNotNull, formatSortableDateTime, pad, stringToBase64, stringToUtf8Uint8Array, uint8ArrayToBase64 } from "@tutao/utils"
-import { sanitizeFilename } from "@tutao/common"
+import { sanitizeFilename } from "../../common/utils/FileUtils"
 
 export function mailToEmlFile(mail: MailBundle, fileName: string): DataFile {
 	const data = stringToUtf8Uint8Array(mailToEml(mail))

@@ -27,7 +27,7 @@ import {
 	OperationType,
 	TutanotaError,
 } from "@tutao/app-env"
-import { EventController } from "@tutao/main"
+import { EventController } from "../../../main/EventController"
 import Stream from "mithril/stream"
 import {
 	clone,
@@ -43,16 +43,16 @@ import {
 	sysTypeRefs,
 	tutanotaTypeRefs,
 } from "@tutao/typerefs"
-import type { LoginController } from "@tutao/main"
+import type { LoginController } from "../../../main/LoginController"
 import * as restError from "@tutao/rest-client/error"
-import { ParserError } from "@tutao/common-min"
-import { ProgressTracker } from "@tutao/main"
-import type { IProgressMonitor } from "@tutao/common"
-import { NoopProgressMonitor } from "@tutao/common"
+import { ParserError } from "../../../common-min/ParserCombinator"
+import { ProgressTracker } from "../../../main/ProgressTracker"
+import type { IProgressMonitor } from "../../../common/utils/ProgressMonitor"
+import { NoopProgressMonitor } from "../../../common/utils/ProgressMonitor"
 import { EntityClient } from "@tutao/network"
-import type { MailboxModel } from "@tutao/main"
-import type { AlarmScheduler } from "@tutao/date"
-import { Notifications, NotificationType } from "@tutao/main"
+import type { MailboxModel } from "../../../main/mailFunctionality/MailboxModel"
+import type { AlarmScheduler } from "../../../date/AlarmScheduler"
+import { Notifications, NotificationType } from "../../../main/gui/Notifications"
 import m from "mithril"
 import {
 	AlarmInfoTemplate,
@@ -62,13 +62,13 @@ import {
 	CalendarEventProgenitor,
 	CalendarEventUidIndexEntry,
 	CalendarFacade,
-} from "@tutao/worker-lazy"
+} from "../../../worker-lazy/CalendarFacade"
 import { IServiceExecutor } from "@tutao/network"
-import { FileController } from "@tutao/main"
-import { findAttendeeInAddresses, isAllDayEvent, serializeAlarmInterval } from "@tutao/common"
+import { FileController } from "../../../main/file/FileController"
+import { findAttendeeInAddresses, isAllDayEvent, serializeAlarmInterval } from "../../../common/utils/CommonCalendarUtils"
 import { SessionKeyNotFoundError } from "@tutao/crypto"
-import { ObservableLazyLoaded } from "@tutao/common"
-import { UserController } from "@tutao/main"
+import { ObservableLazyLoaded } from "../../../common/utils/ObservableLazyLoaded"
+import { UserController } from "../../../main/UserController"
 
 import {
 	AlarmInterval,
@@ -81,10 +81,10 @@ import {
 	getTimeZone,
 	hasSourceUrl,
 	isBirthdayCalendar,
-} from "@tutao/date"
-import { getSharedGroupName, isSharedGroupOwner, loadGroupMembers } from "@tutao/sharing"
+} from "../../../date/CalendarUtils"
+import { getSharedGroupName, isSharedGroupOwner, loadGroupMembers } from "../../../sharing/GroupUtils"
 import { ExternalCalendarFacade } from "@tutao/native-bridge/common"
-import { DeviceConfig } from "@tutao/main"
+import { DeviceConfig } from "../../../main/misc/DeviceConfig"
 import { locator } from "../../CommonLocator.js"
 import {
 	EventAlarmsTuple,
@@ -100,14 +100,14 @@ import {
 	sortOutParsedEvents,
 	SyncStatus,
 } from "../../ImportExportUtils.js"
-import { UserError } from "@tutao/main"
-import { LanguageViewModel } from "@tutao/main"
-import { NativePushServiceApp } from "@tutao/native-main"
-import { SyncDonePriority, SyncTracker } from "@tutao/main"
+import { UserError } from "../../../main/UserError"
+import { LanguageViewModel } from "../../../main/misc/LanguageViewModel"
+import { NativePushServiceApp } from "../../../native-main/NativePushServiceApp"
+import { SyncDonePriority, SyncTracker } from "../../../main/SyncTracker"
 import { CacheMode } from "@tutao/network"
 import { getEnabledMailAddressesForGroupInfo } from "@tutao/network"
-import { ContactModel } from "@tutao/main"
-import { formatNotificationForDisplay } from "@tutao/main"
+import { ContactModel } from "../../../main/contactsFunctionality/ContactModel"
+import { formatNotificationForDisplay } from "../../../main/misc/Formatter"
 
 type CalendarEvent = tutanotaTypeRefs.CalendarEvent
 type CalendarGroupRoot = tutanotaTypeRefs.CalendarGroupRoot
@@ -690,7 +690,7 @@ export class CalendarModel {
 	}
 
 	private async loadOrCreateCalendarInfo(progressMonitor: IProgressMonitor): Promise<ReadonlyMap<Id, CalendarInfo>> {
-		const { findFirstPrivateCalendar } = await import("@tutao/date")
+		const { findFirstPrivateCalendar } = await import("../../../date/index")
 		const calendarInfos = await this.loadCalendarInfos(progressMonitor)
 
 		const firstPrivateCalendar = findFirstPrivateCalendar(calendarInfos)
@@ -743,7 +743,7 @@ export class CalendarModel {
 	private async doCreate(event: CalendarEvent, zone: string, groupRoot: CalendarGroupRoot, alarmInfos: ReadonlyArray<AlarmInfoTemplate>): Promise<void> {
 		// If the event was copied it might still carry some fields for re-encryption. We can't reuse them.
 		removeTechnicalFields(event)
-		const { assignEventId } = await import("@tutao/date")
+		const { assignEventId } = await import("../../../date/index")
 		// if values of the existing events have changed that influence the alarm time then delete the old event and create a new
 		// one.
 		assignEventId(event, zone, groupRoot)
@@ -773,7 +773,7 @@ export class CalendarModel {
 	): Promise<void> {
 		// If the event was copied it might still carry some fields for re-encryption. We can't reuse them.
 		removeTechnicalFields(newEvent)
-		const { assignEventId } = await import("@tutao/date")
+		const { assignEventId } = await import("../../../date/index")
 		// if values of the existing events have changed that influence the alarm time then delete the old event and create a new
 		// one.
 		assignEventId(newEvent, zone, groupRoot)
@@ -1492,7 +1492,7 @@ export class CalendarModel {
 /** return false when the given events (representing the new and old version of the same event) are both long events
  * or both short events, true otherwise */
 async function didLongStateChange(newEvent: CalendarEvent, existingEvent: CalendarEvent, zone: string): Promise<boolean> {
-	const { isLongEvent } = await import("@tutao/date")
+	const { isLongEvent } = await import("../../../date/index")
 	return isLongEvent(newEvent, zone) !== isLongEvent(existingEvent, zone)
 }
 

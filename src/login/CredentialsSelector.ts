@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Button, ButtonType } from "@tutao/gui-base"
-import { PrimaryButton } from "@tutao/gui-base"
+import { Button, ButtonType } from "../gui-base/Button"
+import { PrimaryButton } from "../gui-base/buttons/VariantButtons"
 import { CredentialsInfo } from "@tutao/native-bridge/common"
-import { lang } from "@tutao/main"
+import { lang } from "../main/misc/LanguageViewModel"
 
 export type CredentialsSelectorAttrs = {
 	credentials: ReadonlyArray<CredentialsInfo>

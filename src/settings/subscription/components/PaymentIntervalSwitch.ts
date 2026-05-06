@@ -1,9 +1,9 @@
 import m, { ClassComponent, Vnode, VnodeDOM } from "mithril"
-import { AriaRole } from "@tutao/main"
+import { AriaRole } from "../../../main/gui/AriaUtils"
 import { Keys, TabIndex } from "@tutao/app-env"
-import { isKeyPressed } from "@tutao/main"
-import { locator } from "@tutao/date-gui"
-import { theme } from "@tutao/main"
+import { isKeyPressed } from "../../../main/misc/KeyManager"
+import { locator } from "../../../date-gui/CommonLocator"
+import { theme } from "../../../main/gui/theme"
 
 type SwitchState = "left" | "right"
 

@@ -1,23 +1,23 @@
 import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import m, { Children } from "mithril"
-import { lang } from "@tutao/main"
-import { LegacyTextField } from "@tutao/gui-base"
+import { lang } from "../../main/misc/LanguageViewModel"
+import { LegacyTextField } from "../../gui-base/LegacyTextField"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { downcast, noOp, ofClass } from "@tutao/utils"
-import { Dialog } from "@tutao/gui-base"
+import { Dialog } from "../../gui-base/Dialog"
 import { sendAcceptNotificationEmail, sendRejectNotificationEmail } from "../GroupSharingUtils.js"
 import { getCapabilityText, getDefaultGroupName, getInvitationGroupType, isTemplateGroup } from "../GroupUtils.js"
-import { showPlanUpgradeRequiredDialog } from "@tutao/main"
+import { showPlanUpgradeRequiredDialog } from "../../main/misc/SubscriptionDialogs"
 import type { GroupSharingTexts } from "../GroupGuiUtils.js"
 import { getTextsForGroupType } from "../GroupGuiUtils.js"
 import { GroupType, UpgradePromptType } from "@tutao/app-env"
-import { locator } from "@tutao/date-gui"
-import { PrimaryButton } from "@tutao/gui-base"
-import { AlarmInterval } from "@tutao/date"
-import { getMailAddressDisplayText } from "@tutao/main"
-import { serializeAlarmInterval } from "@tutao/common"
-import { ColorPickerView } from "@tutao/gui-base"
+import { locator } from "../../date-gui/CommonLocator"
+import { PrimaryButton } from "../../gui-base/buttons/VariantButtons"
+import { AlarmInterval } from "../../date/CalendarUtils"
+import { getMailAddressDisplayText } from "../../main/mailFunctionality/SharedMailUtils"
+import { serializeAlarmInterval } from "../../common/utils/CommonCalendarUtils"
+import { ColorPickerView } from "../../gui-base/colorPicker/ColorPickerView"
 import * as restError from "@tutao/rest-client/error"
 
 export function showGroupInvitationDialog(invitation: sysTypeRefs.ReceivedGroupInvitation) {
@@ -125,14 +125,14 @@ export function showGroupInvitationDialog(invitation: sysTypeRefs.ReceivedGroupI
  * @param invitation
  */
 async function checkCanAcceptGroupInvitation(invitation: sysTypeRefs.ReceivedGroupInvitation): Promise<boolean> {
-	const SubscriptionDialogUtils = await import("@tutao/main")
+	const SubscriptionDialogUtils = await import("../../main/index")
 	const allowed = await SubscriptionDialogUtils.checkPaidSubscription(UpgradePromptType.ACCEPT_GROUP_INVITATION)
 	if (!allowed) {
 		return false
 	}
 	const planConfig = await locator.logins.getUserController().getPlanConfig()
 	if (isTemplateGroup(getInvitationGroupType(invitation)) && !planConfig.templates) {
-		const { getAvailablePlansWithTemplates } = await import("@tutao/settings")
+		const { getAvailablePlansWithTemplates } = await import("../../settings/index")
 		const plans = await getAvailablePlansWithTemplates()
 		return showPlanUpgradeRequiredDialog(UpgradePromptType.ACCEPT_GROUP_INVITATION, plans)
 	} else {

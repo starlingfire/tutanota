@@ -4,13 +4,13 @@ import type { ButtonAttrs } from "./Button.js"
 import { ButtonType } from "./Button.js"
 import { Icons } from "./icons/Icons"
 import { Icon, IconSize } from "./Icon"
-import { theme } from "@tutao/main"
-import { lang, MaybeTranslation, TranslationKey } from "@tutao/main"
+import { theme } from "../main/gui/theme"
+import { lang, MaybeTranslation, TranslationKey } from "../main/misc/LanguageViewModel"
 import type { DialogHeaderBarAttrs } from "./DialogHeaderBar"
 import { Keys, TabIndex } from "@tutao/app-env"
 import { assertMainOrNode } from "@tutao/app-env"
 import { $Promisable } from "@tutao/utils"
-import { windowFacade } from "@tutao/main"
+import { windowFacade } from "../main/misc/WindowFacade"
 
 assertMainOrNode()
 

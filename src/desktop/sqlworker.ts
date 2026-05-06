@@ -15,8 +15,8 @@ import { parentPort, workerData } from "node:worker_threads"
 import { DesktopSqlCipher } from "./db/DesktopSqlCipher.js"
 import { MessageDispatcher } from "@tutao/native-bridge/shared"
 import { Command, Request } from "@tutao/native-bridge/shared"
-import { NodeWorkerTransport } from "@tutao/common"
-import { objToError } from "@tutao/common"
+import { NodeWorkerTransport } from "../common/threading/NodeWorkerTransport"
+import { objToError } from "../common/utils/ErrorUtils"
 import { SqlCipherFacade } from "@tutao/native-bridge/common"
 
 /** make this generic over all possible facades? The generic parameter needs some constraint to not expand this to any */

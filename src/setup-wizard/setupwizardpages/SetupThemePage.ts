@@ -1,12 +1,12 @@
 import m, { Children } from "mithril"
-import { WizardPageAttrs, WizardPageN } from "@tutao/gui-base"
-import { lang, TranslationKey } from "@tutao/main"
-import { RadioSelector, RadioSelectorAttrs } from "@tutao/gui-base"
-import { themeOptions, ThemePreference } from "@tutao/main"
+import { WizardPageAttrs, WizardPageN } from "../../gui-base/WizardDialog"
+import { lang, TranslationKey } from "../../main/misc/LanguageViewModel"
+import { RadioSelector, RadioSelectorAttrs } from "../../gui-base/RadioSelector"
+import { themeOptions, ThemePreference } from "../../main/gui/theme"
 import { SetupPageLayout } from "./SetupPageLayout.js"
-import { locator } from "@tutao/date-gui"
+import { locator } from "../../date-gui/CommonLocator"
 import { client } from "@tutao/app-env"
-import { type RadioSelectorOption } from "@tutao/gui-base"
+import { type RadioSelectorOption } from "../../gui-base/RadioSelectorItem"
 
 export class SetupThemePage implements WizardPageN<SetupThemePageAttrs> {
 	// The whitelabel themes formatted as `RadioSelectorOption`s.

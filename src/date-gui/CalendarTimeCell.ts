@@ -1,8 +1,8 @@
 import { noOp } from "@tutao/utils"
 import m, { ClassComponent, Vnode } from "mithril"
-import { getTimeFromClickInteraction } from "@tutao/date"
+import { getTimeFromClickInteraction } from "../date/CalendarUtils"
 import { RowBounds } from "./CalendarTimeGrid"
-import { Time } from "@tutao/date"
+import { Time } from "../date/Time"
 import { CalendarTimeColumn } from "./CalendarTimeColumn"
 
 /**

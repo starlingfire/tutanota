@@ -1,6 +1,6 @@
-import { AllIcons, Icon, IconSize } from "@tutao/gui-base"
+import { AllIcons, Icon, IconSize } from "../../gui-base/Icon"
 import m, { Children, Component, Vnode } from "mithril"
-import { Card } from "@tutao/gui-base"
+import { Card } from "../../gui-base/Card"
 
 export type SettingsTitleSectionAttrsType = {
 	icon?: AllIcons

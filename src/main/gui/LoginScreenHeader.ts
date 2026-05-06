@@ -1,7 +1,7 @@
-import { pureComponent } from "@tutao/gui-base"
+import { pureComponent } from "../../gui-base/PureComponent"
 import { styles } from "./styles.js"
 import m from "mithril"
-import { DesktopBaseHeader } from "@tutao/gui-base"
+import { DesktopBaseHeader } from "../../gui-base/DesktopBaseHeader"
 import { AriaLandmarks, landmarkAttrs } from "./AriaUtils.js"
 import { theme } from "./theme.js"
 

@@ -1,6 +1,6 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
 import { Autocomplete, LegacyTextField, LegacyTextFieldType } from "./LegacyTextField.js"
-import { MaybeTranslation, Translation } from "@tutao/main"
+import { MaybeTranslation, Translation } from "../main/misc/LanguageViewModel"
 import { Keys } from "@tutao/app-env"
 import { createAsyncDropdown, DropdownChildAttrs } from "./Dropdown.js"
 import { lazy } from "@tutao/utils"

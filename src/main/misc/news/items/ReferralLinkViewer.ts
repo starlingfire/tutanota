@@ -1,14 +1,14 @@
 import { InfoLink, lang } from "../../LanguageViewModel.js"
-import { locator } from "@tutao/date-gui"
+import { locator } from "../../../../date-gui/CommonLocator"
 import { copyToClipboard } from "../../ClipboardUtils.js"
-import { showInfoSnackbar } from "@tutao/gui-base"
+import { showInfoSnackbar } from "../../../../gui-base/SnackBar"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
-import { LegacyTextField, LegacyTextFieldAttrs } from "@tutao/gui-base"
+import { LegacyTextField, LegacyTextFieldAttrs } from "../../../../gui-base/LegacyTextField"
 import m, { Children, Component, Vnode } from "mithril"
-import { IconButton } from "@tutao/gui-base"
-import { ButtonSize } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
-import { ifAllowedTutaLinks } from "@tutao/gui-base"
+import { IconButton } from "../../../../gui-base/IconButton"
+import { ButtonSize } from "../../../../gui-base/ButtonSize"
+import { Icons } from "../../../../gui-base/icons/Icons"
+import { ifAllowedTutaLinks } from "../../../../gui-base/GuiUtils"
 import { UserController } from "../../../UserController.js"
 import { MoreInfoLink } from "../MoreInfoLink.js"
 import { isApp } from "@tutao/app-env"
@@ -72,7 +72,7 @@ export class ReferralLinkViewer implements Component<ReferralLinkAttrs> {
 			return locator.systemFacade.shareText(shareMessage, lang.get("referralSettings_label")).then()
 		} else {
 			// otherwise share via MailEditor
-			import("@tutao/mail-editor").then((mailEditorModule) => mailEditorModule.writeInviteMail(referralLink))
+			import("../../../../mail-editor/index").then((mailEditorModule) => mailEditorModule.writeInviteMail(referralLink))
 		}
 	}
 

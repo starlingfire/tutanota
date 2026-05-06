@@ -1,5 +1,5 @@
 import type { DesktopNotifier } from "./notifications/DesktopNotifier"
-import { lang } from "@tutao/main"
+import { lang } from "../main/misc/LanguageViewModel"
 import type { DesktopConfig } from "./config/DesktopConfig"
 import { assertNotNull, delay, downcast, LazyLoaded, neverNull, newPromise } from "@tutao/utils"
 import { DesktopNativeCryptoFacade } from "./DesktopNativeCryptoFacade"

@@ -1,4 +1,4 @@
-import type { LoginController } from "@tutao/main"
+import type { LoginController } from "../../main/LoginController"
 import { FeatureType } from "@tutao/app-env"
 import { Mode } from "@tutao/app-env"
 

@@ -1,13 +1,13 @@
-import { Dialog, DialogType } from "@tutao/gui-base"
-import { lang } from "@tutao/main"
-import { DialogHeaderBar } from "@tutao/gui-base"
-import { ButtonType } from "@tutao/gui-base"
+import { Dialog, DialogType } from "../../gui-base/Dialog"
+import { lang } from "../../main/misc/LanguageViewModel"
+import { DialogHeaderBar } from "../../gui-base/DialogHeaderBar"
+import { ButtonType } from "../../gui-base/Button"
 import m from "mithril"
-import { DropDownSelector, DropDownSelectorAttrs } from "@tutao/gui-base"
+import { DropDownSelector, DropDownSelectorAttrs } from "../../gui-base/DropDownSelector"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { IndentedFolder } from "@tutao/common"
+import { IndentedFolder } from "../../common/mail/FolderSystem"
 import { repeat } from "@tutao/utils"
-import { Icons } from "@tutao/gui-base"
+import { Icons } from "../../gui-base/icons/Icons"
 
 /**
  * Shows a dialog with the users mailSets that are able to import mails.

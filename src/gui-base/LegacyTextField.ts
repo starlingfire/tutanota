@@ -1,14 +1,14 @@
 import m, { Children, ClassComponent, CVnode } from "mithril"
-import { font_size, px, size } from "@tutao/main"
-import { DefaultAnimationTime } from "@tutao/main"
-import { theme } from "@tutao/main"
-import type { MaybeTranslation } from "@tutao/main"
-import { lang } from "@tutao/main"
+import { font_size, px, size } from "../main/gui/size"
+import { DefaultAnimationTime } from "../main/gui/animation/Animations"
+import { theme } from "../main/gui/theme"
+import type { MaybeTranslation } from "../main/misc/LanguageViewModel"
+import { lang } from "../main/misc/LanguageViewModel"
 import type { lazy } from "@tutao/utils"
-import { isKeyPressed, keyHandler, useKeyHandler } from "@tutao/main"
+import { isKeyPressed, keyHandler, useKeyHandler } from "../main/misc/KeyManager"
 import { Keys, TabIndex } from "@tutao/app-env"
 import { ClickHandler, getOperatingClasses } from "./GuiUtils"
-import { AriaPopupType } from "@tutao/main"
+import { AriaPopupType } from "../main/gui/AriaUtils"
 
 export type LegacyTextFieldAttrs = {
 	id?: string

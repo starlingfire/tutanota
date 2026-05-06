@@ -1,7 +1,7 @@
 import { InterWindowEventFacade } from "@tutao/native-bridge/common"
-import { LoginController } from "@tutao/main"
-import { WindowFacade } from "@tutao/main"
-import { DeviceConfig } from "@tutao/main"
+import { LoginController } from "../main/LoginController"
+import { WindowFacade } from "../main/misc/WindowFacade"
+import { DeviceConfig } from "../main/misc/DeviceConfig"
 
 /**
  * receiving side of the InterWindowEventBus

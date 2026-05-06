@@ -1,9 +1,9 @@
-import { emitWizardEvent, WizardEventType, WizardPageAttrs, WizardPageN } from "@tutao/gui-base"
+import { emitWizardEvent, WizardEventType, WizardPageAttrs, WizardPageN } from "../../gui-base/WizardDialog"
 import { LeavingUserSurveyData } from "./LeavingUserSurveyWizard.js"
 import m, { Vnode, VnodeDOM } from "mithril"
-import { DropDownSelector, type DropDownSelectorAttrs } from "@tutao/gui-base"
-import { lang, type TranslationKey } from "@tutao/main"
-import { theme } from "@tutao/main"
+import { DropDownSelector, type DropDownSelectorAttrs } from "../../gui-base/DropDownSelector"
+import { lang, type TranslationKey } from "../../main/misc/LanguageViewModel"
+import { theme } from "../../main/gui/theme"
 import { SetupLeavingUserSurveyPage } from "./SetupLeavingUserSurveyPage.js"
 
 export class LeavingUserSurveyCategoryPage implements WizardPageN<LeavingUserSurveyData> {

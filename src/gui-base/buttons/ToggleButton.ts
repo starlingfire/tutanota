@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { AllIcons, Icon, IconSize } from "../Icon.js"
-import { lang, Translation, MaybeTranslation } from "@tutao/main"
+import { lang, Translation, MaybeTranslation } from "../../main/misc/LanguageViewModel"
 import { ButtonColor, getColors } from "../Button.js"
 import { ButtonSize } from "../ButtonSize.js"
 import { BaseButton } from "./BaseButton.js"

@@ -2,13 +2,13 @@ import { app, BrowserWindow, WebContents } from "electron"
 import path from "node:path"
 import { defer } from "@tutao/utils"
 import { ElectronWebContentsTransport } from "./ipc/ElectronWebContentsTransport.js"
-import { NativeToWebRequest, WebToNativeRequest } from "@tutao/native-main"
+import { NativeToWebRequest, WebToNativeRequest } from "../native-main/WebauthnNativeBridge"
 import { MessageDispatcher } from "@tutao/native-bridge/shared"
-import { exposeRemote } from "@tutao/common"
+import { exposeRemote } from "../common/WorkerProxy"
 import { CancelledError } from "@tutao/app-env"
 import { register } from "./electron-localshortcut/LocalShortcut.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { objToError } from "@tutao/common"
+import { objToError } from "../common/utils/ErrorUtils"
 
 export const webauthnIpcConfig = Object.freeze({
 	renderToMainEvent: "to-main-webdialog",

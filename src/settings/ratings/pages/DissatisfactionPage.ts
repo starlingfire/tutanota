@@ -1,14 +1,14 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "@tutao/gui-base"
-import { SectionButton } from "@tutao/gui-base"
-import { lang } from "@tutao/main"
+import { Dialog } from "../../../gui-base/Dialog"
+import { SectionButton } from "../../../gui-base/buttons/SectionButton"
+import { lang } from "../../../main/misc/LanguageViewModel"
 import { UserSatisfactionDialogPage } from "../UserSatisfactionDialog.js"
-import { Icons } from "@tutao/gui-base"
-import { Card } from "@tutao/gui-base"
+import { Icons } from "../../../gui-base/icons/Icons"
+import { Card } from "../../../gui-base/Card"
 import { client } from "@tutao/app-env"
-import { px } from "@tutao/main"
-import { theme } from "@tutao/main"
-import { DynamicColorSvg } from "@tutao/gui-base"
+import { px } from "../../../main/gui/size"
+import { theme } from "../../../main/gui/theme"
+import { DynamicColorSvg } from "../../../gui-base/DynamicColorSvg"
 
 interface DissatisfactionPageAttrs {
 	dialog: Dialog

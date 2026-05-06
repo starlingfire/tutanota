@@ -1,4 +1,4 @@
-import type { HashingVectorizer } from "@tutao/spam-classifier"
+import type { HashingVectorizer } from "../../../spam-classifier/HashingVectorizer"
 import { htmlToText } from "../IndexUtils"
 import {
 	ML_BITCOIN_REGEX,
@@ -82,7 +82,7 @@ export class SpamMailProcessor {
 		private readonly sparseVectorCompressor: SparseVectorCompressor = new SparseVectorCompressor(),
 		public readonly byteForServerClassificationData: number = BYTES_FOR_SERVER_CLASSIFICATION_DATA,
 		private readonly vectorizer: lazyAsync<HashingVectorizer> = lazyMemoized(async () => {
-			const { HashingVectorizer } = await import("@tutao/spam-classifier")
+			const { HashingVectorizer } = await import("../../../spam-classifier/index")
 			return new HashingVectorizer(this.sparseVectorCompressor.dimension)
 		}),
 	) {}

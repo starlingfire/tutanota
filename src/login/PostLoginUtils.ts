@@ -1,8 +1,8 @@
 import { Const } from "@tutao/app-env"
-import { UserController } from "@tutao/main"
+import { UserController } from "../main/UserController"
 import { assertNotNull } from "@tutao/utils"
-import { UserManagementFacade } from "@tutao/worker-lazy"
-import { CustomerFacade } from "@tutao/worker-lazy"
+import { UserManagementFacade } from "../worker-lazy/UserManagementFacade"
+import { CustomerFacade } from "../worker-lazy/CustomerFacade"
 import { isIOSApp } from "@tutao/app-env"
 
 // the customer may have been reminded when they were a free account, so we can't use lastUpgradeReminder being null as a marker.

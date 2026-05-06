@@ -1,12 +1,12 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { IconButton } from "@tutao/gui-base"
-import { createDropdown, Dropdown, DROPDOWN_MARGIN, DropdownButtonAttrs } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
+import { IconButton } from "../gui-base/IconButton"
+import { createDropdown, Dropdown, DROPDOWN_MARGIN, DropdownButtonAttrs } from "../gui-base/Dropdown"
+import { Icons } from "../gui-base/icons/Icons"
 import { LabelsPopupOpts, ShowMoveMailsDropdownOpts } from "./MailGuiUtils.js"
-import { modal } from "@tutao/gui-base"
+import { modal } from "../gui-base/Modal"
 import type { MailViewerMoreActions } from "./MailViewerUtils.js"
 import { multipleMailViewerMoreActions } from "./MailViewerUtils.js"
-import { component_size, px } from "@tutao/main"
+import { component_size, px } from "../main/gui/size"
 
 import { PosRect } from "@tutao/native-bridge/shared"
 

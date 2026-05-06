@@ -1,17 +1,17 @@
 import m, { Children, ClassComponent, Vnode, VnodeDOM } from "mithril"
 import { createResizeObserver, debounce, memoized, numberRange } from "@tutao/utils"
-import { component_size, px, size } from "@tutao/main"
-import { isKeyPressed } from "@tutao/main"
+import { component_size, px, size } from "../main/gui/size"
+import { isKeyPressed } from "../main/misc/KeyManager"
 import { Keys, TabIndex } from "@tutao/app-env"
 import { client } from "@tutao/app-env"
 import { progressIcon } from "./Icon.js"
 import { Button, ButtonType } from "./Button.js"
 import { ListSwipeHandler } from "./ListSwipeHandler.js"
-import { applySafeAreaInsetMarginLR } from "@tutao/main"
-import { theme, ThemeId } from "@tutao/main"
+import { applySafeAreaInsetMarginLR } from "../main/gui/HtmlUtils"
+import { theme, ThemeId } from "../main/gui/theme"
 import { ProgrammingError } from "@tutao/app-env"
 import { Coordinate2D } from "./SwipeHandler.js"
-import { styles } from "@tutao/main"
+import { styles } from "../main/gui/styles"
 
 export type ListState<T> = Readonly<{
 	items: ReadonlyArray<T>

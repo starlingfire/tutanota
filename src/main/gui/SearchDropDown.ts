@@ -1,5 +1,5 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { scrollListDom } from "@tutao/gui-base"
+import { scrollListDom } from "../../gui-base/GuiUtils"
 import { px, size } from "./size.js"
 import { windowFacade } from "../misc/WindowFacade.js"
 

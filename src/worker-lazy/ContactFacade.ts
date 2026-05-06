@@ -2,7 +2,7 @@ import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { EntityClient } from "@tutao/network"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { SetupMultipleError } from "@tutao/network"
-import { ImportError } from "@tutao/common-min"
+import { ImportError } from "../common-min/ImportError"
 
 assertWorkerOrNode()
 

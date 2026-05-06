@@ -1,52 +1,52 @@
 import { client } from "@tutao/app-env"
 import m from "mithril"
 import Mithril, { Children, ClassComponent, Component, RouteDefs, RouteResolver, Vnode, VnodeDOM } from "mithril"
-import { lang, languageCodeToTag, languages } from "@tutao/main"
+import { lang, languageCodeToTag, languages } from "../main/misc/LanguageViewModel"
 import { root } from "../RootView.js"
 import { assertNotNull, isSessionStorageAvailable, neverNull } from "@tutao/utils"
-import { windowFacade } from "@tutao/main"
-import { styles } from "@tutao/main"
-import { deviceConfig } from "@tutao/main"
-import { Logger, replaceNativeLogger } from "@tutao/common-min"
-import { applicationPaths } from "@tutao/main"
+import { windowFacade } from "../main/misc/WindowFacade"
+import { styles } from "../main/gui/styles"
+import { deviceConfig } from "../main/misc/DeviceConfig"
+import { Logger, replaceNativeLogger } from "../common-min/Logger"
+import { applicationPaths } from "../main/ApplicationPaths"
 import { isAdminClient, ProgrammingError } from "@tutao/app-env"
-import { LoginView, LoginViewAttrs } from "@tutao/login"
-import { LoginViewModel } from "@tutao/login"
-import { TerminationView, TerminationViewAttrs } from "@tutao/settings"
-import { TerminationViewModel } from "@tutao/settings"
-import { MobileWebauthnAttrs, MobileWebauthnView } from "@tutao/login"
-import { BrowserWebauthn } from "@tutao/main"
-import { CalendarView, CalendarViewAttrs } from "@tutao/calendar-view"
-import { DrawerMenuAttrs } from "@tutao/main"
-import { MailView, MailViewAttrs, MailViewCache } from "@tutao/mail-view"
-import { ContactView, ContactViewAttrs } from "@tutao/contacts"
-import { SettingsView } from "@tutao/mail-settings"
-import { SearchView, SearchViewAttrs } from "@tutao/search"
+import { LoginView, LoginViewAttrs } from "../login/LoginView"
+import { LoginViewModel } from "../login/LoginViewModel"
+import { TerminationView, TerminationViewAttrs } from "../settings/termination/TerminationView"
+import { TerminationViewModel } from "../settings/termination/TerminationViewModel"
+import { MobileWebauthnAttrs, MobileWebauthnView } from "../login/MobileWebauthnView"
+import { BrowserWebauthn } from "../main/misc/2fa/webauthn/BrowserWebauthn"
+import { CalendarView, CalendarViewAttrs } from "../calendar-view/CalendarView"
+import { DrawerMenuAttrs } from "../main/gui/nav/DrawerMenu"
+import { MailView, MailViewAttrs, MailViewCache } from "../mail-view/MailView"
+import { ContactView, ContactViewAttrs } from "../contacts/view/ContactView"
+import { SettingsView } from "../mail-settings/SettingsView"
+import { SearchView, SearchViewAttrs } from "../search/view/SearchView"
 import { TopLevelAttrs, TopLevelView } from "../TopLevelView.js"
-import { AppHeaderAttrs } from "@tutao/main"
-import { CalendarViewModel } from "@tutao/calendar-view"
-import { ExternalLoginView, ExternalLoginViewAttrs, ExternalLoginViewModel } from "@tutao/mail-view"
-import { LoginController } from "@tutao/main"
-import { MailViewModel } from "@tutao/mail-view"
-import { SearchViewModel } from "@tutao/search"
-import { ContactViewModel } from "@tutao/contacts"
-import { ContactListViewModel } from "@tutao/contacts"
+import { AppHeaderAttrs } from "../main/gui/Header"
+import { CalendarViewModel } from "../calendar-view/CalendarViewModel"
+import { ExternalLoginView, ExternalLoginViewAttrs, ExternalLoginViewModel } from "../mail-view/ExternalLoginView"
+import { LoginController } from "../main/LoginController"
+import { MailViewModel } from "../mail-view/MailViewModel"
+import { SearchViewModel } from "../search/view/SearchViewModel"
+import { ContactViewModel } from "../contacts/view/ContactViewModel"
+import { ContactListViewModel } from "../contacts/view/ContactListViewModel"
 import { assertMainOrNodeBoot, bootFinished } from "@tutao/app-env"
-import { SettingsViewAttrs } from "@tutao/settings"
-import { disableErrorHandlingDuringLogout, handleUncaughtError } from "@tutao/main"
-import { ContactModel } from "@tutao/main"
+import { SettingsViewAttrs } from "../settings/Interfaces"
+import { disableErrorHandlingDuringLogout, handleUncaughtError } from "../main/misc/ErrorHandler"
+import { ContactModel } from "../main/contactsFunctionality/ContactModel"
 import { CacheMode } from "@tutao/network"
 import { SessionType } from "@tutao/app-env"
-import { UndoModel } from "@tutao/main"
+import { UndoModel } from "../main/UndoModel"
 import { FeatureType } from "@tutao/app-env"
-import { CommonLocator } from "@tutao/date-gui"
-import { SignupView, SignupViewAttrs, SignupViewModel } from "@tutao/signup"
-import { DriveView, DriveViewAttrs } from "@tutao/drive"
-import { DriveViewModel } from "@tutao/drive"
-import { PartnerView, PartnerViewAttrs } from "@tutao/settings"
+import { CommonLocator } from "../date-gui/CommonLocator"
+import { SignupView, SignupViewAttrs, SignupViewModel } from "../signup/SignupView"
+import { DriveView, DriveViewAttrs } from "../drive/view/DriveView"
+import { DriveViewModel } from "../drive/view/DriveViewModel"
+import { PartnerView, PartnerViewAttrs } from "../settings/partner/PartnerView"
 import { isApp, isBrowser, isDesktop, isIOSApp, Mode } from "@tutao/app-env"
 import { AppType } from "@tutao/app-env"
-import type { DriveFilePicker } from "@tutao/drive"
+import type { DriveFilePicker } from "../drive/view/DriveFilePicker"
 
 assertMainOrNodeBoot()
 bootFinished()
@@ -115,27 +115,27 @@ history.replaceState(null, "", urlPrefixes.prefix + startRoute)
 
 registerForMailto()
 
-import("@tutao/translations")
+import("../translations/index")
 	.then((en) => lang.init(en.default))
 	.then(async () => {
-		await import("@tutao/main")
+		await import("../main/index")
 
 		// do this after lang initialized
-		const { initCommonLocator } = await import("@tutao/date-gui")
-		const { mailLocator } = await import("@tutao/main")
+		const { initCommonLocator } = await import("../date-gui/index")
+		const { mailLocator } = await import("../main/index")
 		await mailLocator.init()
 
 		initCommonLocator(mailLocator)
 
-		const { setupNavShortcuts } = await import("@tutao/main")
+		const { setupNavShortcuts } = await import("../main/index")
 		setupNavShortcuts({ quickActionsModel: () => mailLocator.quickActionsModel(), logins: mailLocator.logins })
 
-		const { BottomNav } = await import("@tutao/main")
+		const { BottomNav } = await import("../main/index")
 
 		// this needs to stay after client.init
 		windowFacade.init(mailLocator.logins, mailLocator.connectivityModel)
 		if (isDesktop()) {
-			import("@tutao/native-main").then(({ registerForUpdates }) => registerForUpdates(mailLocator.desktopSettingsFacade))
+			import("../native-main/index").then(({ registerForUpdates }) => registerForUpdates(mailLocator.desktopSettingsFacade))
 		}
 
 		const userLanguage = deviceConfig.getLanguage() && languages.find((l) => l.code === deviceConfig.getLanguage())
@@ -217,11 +217,11 @@ import("@tutao/translations")
 					if (mailLocator.logins.isInternalUserLoggedIn()) {
 						mailLocator.quickActionsModel().then((model) => {
 							model.register(async () => {
-								const { quickMailActions } = await import("@tutao/main")
+								const { quickMailActions } = await import("../main/index")
 								return quickMailActions(mailLocator.mailboxModel, mailLocator.mailModel, mailLocator.logins, mailLocator.throttledRouter())
 							})
 							model.register(async () => {
-								const { quickCalendarActions } = await import("@tutao/calendar-view")
+								const { quickCalendarActions } = await import("../calendar-view/index")
 								const factory: CommonLocator["calendarEventModel"] = mailLocator.calendarEventModel.bind(mailLocator)
 								return quickCalendarActions(
 									mailLocator.throttledRouter(),
@@ -232,12 +232,12 @@ import("@tutao/translations")
 								)
 							})
 							model.register(async () => {
-								const { quickContactsActions } = await import("@tutao/contacts")
+								const { quickContactsActions } = await import("../contacts/index")
 								return quickContactsActions(mailLocator.contactModel, mailLocator.throttledRouter(), mailLocator.entityClient)
 							})
 							if (mailLocator.logins.isEnabled(FeatureType.DriveInternalBeta)) {
 								model.register(async () => {
-									const { quickDriveActions } = await import("@tutao/drive")
+									const { quickDriveActions } = await import("../drive/index")
 									return quickDriveActions(
 										mailLocator.throttledRouter(),
 										await mailLocator.driveViewModel(),
@@ -246,7 +246,7 @@ import("@tutao/translations")
 								})
 							}
 							model.register(async () => {
-								const { quickSettingsActions } = await import("@tutao/settings")
+								const { quickSettingsActions } = await import("../settings/index")
 								return quickSettingsActions(mailLocator.throttledRouter(), mailLocator.logins)
 							})
 						})
@@ -256,7 +256,7 @@ import("@tutao/translations")
 		})
 
 		if (!isBrowser() && !isAdminClient()) {
-			const { CachePostLoginAction } = await import("@tutao/date-gui")
+			const { CachePostLoginAction } = await import("../date-gui/index")
 			mailLocator.logins.addPostLoginAction(
 				async () =>
 					new CachePostLoginAction(
@@ -270,21 +270,21 @@ import("@tutao/translations")
 					),
 			)
 			mailLocator.logins.addPostLoginAction(async () => {
-				const { MailIndexerPostLoginAction } = await import("@tutao/main")
+				const { MailIndexerPostLoginAction } = await import("../main/index")
 				const offlineStorageSettings = await mailLocator.offlineStorageSettingsModel()
 				return new MailIndexerPostLoginAction(assertNotNull(offlineStorageSettings), mailLocator.indexerFacade, mailLocator.syncTracker)
 			})
 		}
 
 		mailLocator.logins.addPostLoginAction(async () => {
-			const { SpamClassificationPostLoginAction } = await import("@tutao/main")
+			const { SpamClassificationPostLoginAction } = await import("../main/index")
 			return new SpamClassificationPostLoginAction(mailLocator.spamClassifier, mailLocator.customerFacade, mailLocator.syncTracker)
 		})
 
 		mailLocator.logins.addPostLoginAction(async () => {
-			const { OpenLocallySavedDraftAction } = await import("@tutao/mail-editor")
-			const { newMailEditorFromLocalDraftData } = await import("@tutao/mail-editor")
-			const { createEditDraftDialog } = await import("@tutao/mail-view")
+			const { OpenLocallySavedDraftAction } = await import("../mail-editor/index")
+			const { newMailEditorFromLocalDraftData } = await import("../mail-editor/index")
+			const { createEditDraftDialog } = await import("../mail-view/index")
 			return new OpenLocallySavedDraftAction(mailLocator.autosaveFacade, mailLocator.mailboxModel, mailLocator.entityClient, {
 				newMailEditorFromLocalDraftData,
 				createEditDraftDialog,
@@ -321,7 +321,7 @@ import("@tutao/translations")
 		>(
 			{
 				prepareRoute: async () => {
-					const { ContactView } = await import("@tutao/contacts")
+					const { ContactView } = await import("../contacts/index")
 					const drawerAttrsFactory = await mailLocator.drawerAttrsFactory()
 					return {
 						component: ContactView,
@@ -353,7 +353,7 @@ import("@tutao/translations")
 				async onmatch(...args) {
 					if (actualResolver == null) {
 						// new signup
-						const { SignupView, SignupViewModel } = await import("@tutao/signup")
+						const { SignupView, SignupViewModel } = await import("../signup/index")
 						actualResolver = makeViewResolver<SignupViewAttrs, SignupView, { viewModel: SignupViewModel }>(
 							{
 								prepareRoute: async () => {
@@ -390,7 +390,7 @@ import("@tutao/translations")
 						const migrator = await mailLocator.credentialFormatMigrator()
 						await migrator.migrate()
 
-						const { LoginView } = await import("@tutao/login")
+						const { LoginView } = await import("../login/index")
 						const makeViewModel = await mailLocator.loginViewModelFactory()
 						return {
 							component: LoginView,
@@ -414,8 +414,8 @@ import("@tutao/translations")
 			>(
 				{
 					prepareRoute: async () => {
-						const { TerminationViewModel } = await import("@tutao/settings")
-						const { TerminationView } = await import("@tutao/settings")
+						const { TerminationViewModel } = await import("../settings/index")
+						const { TerminationView } = await import("../settings/index")
 						return {
 							component: TerminationView,
 							cache: {
@@ -447,7 +447,7 @@ import("@tutao/translations")
 			>(
 				{
 					prepareRoute: async () => {
-						const { ExternalLoginView } = await import("@tutao/mail-view")
+						const { ExternalLoginView } = await import("../mail-view/index")
 						const makeViewModel = await mailLocator.externalLoginViewModelFactory()
 						return {
 							component: ExternalLoginView,
@@ -472,7 +472,7 @@ import("@tutao/translations")
 			>(
 				{
 					prepareRoute: async (previousCache) => {
-						const { MailView } = await import("@tutao/mail-view")
+						const { MailView } = await import("../mail-view/index")
 						return {
 							component: MailView,
 							cache: previousCache ?? {
@@ -510,7 +510,7 @@ import("@tutao/translations")
 			>(
 				{
 					prepareRoute: async () => {
-						const { SettingsView } = await import("@tutao/mail-settings")
+						const { SettingsView } = await import("../mail-settings/index")
 						const drawerAttrsFactory = await mailLocator.drawerAttrsFactory()
 						return {
 							component: SettingsView,
@@ -541,7 +541,7 @@ import("@tutao/translations")
 			>(
 				{
 					prepareRoute: async () => {
-						const { SearchView } = await import("@tutao/search")
+						const { SearchView } = await import("../search/index")
 						const drawerAttrsFactory = await mailLocator.drawerAttrsFactory()
 						return {
 							component: SearchView,
@@ -577,8 +577,8 @@ import("@tutao/translations")
 			>(
 				{
 					prepareRoute: async (cache) => {
-						const { CalendarView } = await import("@tutao/calendar-view")
-						const { lazySearchBar } = await import("@tutao/main")
+						const { CalendarView } = await import("../calendar-view/index")
+						const { lazySearchBar } = await import("../main/index")
 						const drawerAttrsFactory = await mailLocator.drawerAttrsFactory()
 						return {
 							component: CalendarView,
@@ -618,8 +618,8 @@ import("@tutao/translations")
 			>(
 				{
 					prepareRoute: async (cache) => {
-						const { DriveView } = await import("@tutao/drive")
-						const { lazySearchBar } = await import("@tutao/main")
+						const { DriveView } = await import("../drive/index")
+						const { lazySearchBar } = await import("../main/index")
 						const drawerAttrsFactory = await mailLocator.drawerAttrsFactory()
 						const filePicker = await mailLocator.driveFilePicker()
 						return {
@@ -659,7 +659,7 @@ import("@tutao/translations")
 			>(
 				{
 					prepareRoute: async () => {
-						const { PartnerView } = await import("@tutao/settings")
+						const { PartnerView } = await import("../settings/index")
 						const drawerAttrsFactory = await mailLocator.drawerAttrsFactory()
 						return {
 							component: PartnerView,
@@ -686,7 +686,7 @@ import("@tutao/translations")
 			signup: makeSignupViewResolver(),
 			giftcard: {
 				async onmatch() {
-					const { showGiftCardDialog } = await import("@tutao/main")
+					const { showGiftCardDialog } = await import("../main/index")
 					showGiftCardDialog(location.hash)
 					m.route.set("/login", {
 						keepSession: true,
@@ -696,7 +696,7 @@ import("@tutao/translations")
 			},
 			recover: {
 				async onmatch(args: any) {
-					const { showRecoverDialog } = await import("@tutao/main")
+					const { showRecoverDialog } = await import("../main/index")
 					const resetAction = args.resetAction === "password" || args.resetAction === "secondFactor" ? args.resetAction : "password"
 					const mailAddress = typeof args.mailAddress === "string" ? args.mailAddress : ""
 					showRecoverDialog(mailAddress, resetAction)
@@ -708,9 +708,9 @@ import("@tutao/translations")
 			},
 			webauthn: makeOldViewResolver(
 				async () => {
-					const { BrowserWebauthn } = await import("@tutao/main")
-					const { NativeWebauthnView } = await import("@tutao/login")
-					const { WebauthnNativeBridge } = await import("@tutao/native-main")
+					const { BrowserWebauthn } = await import("../main/index")
+					const { NativeWebauthnView } = await import("../login/index")
+					const { WebauthnNativeBridge } = await import("../native-main/index")
 					// getCurrentDomainConfig() takes env.staticUrl into account but we actually don't care about it in this case.
 					// Scenario when it can differ: local desktop client which opens webauthn window and that window is also built with the static URL because
 					// it is the same client build.
@@ -733,8 +733,8 @@ import("@tutao/translations")
 			>(
 				{
 					prepareRoute: async () => {
-						const { MobileWebauthnView } = await import("@tutao/login")
-						const { BrowserWebauthn } = await import("@tutao/main")
+						const { MobileWebauthnView } = await import("../login/index")
+						const { BrowserWebauthn } = await import("../main/index")
 						// see /webauthn view resolver for the explanation
 						const domainConfig = mailLocator.domainConfigProvider().getDomainConfigForHostname(location.hostname, location.protocol, location.port)
 						return {
@@ -769,7 +769,7 @@ import("@tutao/translations")
 		// append catch all at the end because mithril will stop at the first match
 		resolvers["/:path..."] = {
 			onmatch: async () => {
-				const { NotFoundPage } = await import("@tutao/gui-base")
+				const { NotFoundPage } = await import("../gui-base/index")
 				return {
 					view: () => m(root, m(NotFoundPage)),
 				}
@@ -785,12 +785,12 @@ import("@tutao/translations")
 			await mailLocator.native.init()
 		}
 		if (isDesktop()) {
-			const { exposeNativeInterface } = await import("@tutao/common")
+			const { exposeNativeInterface } = await import("../common/index")
 			mailLocator.logins.addPostLoginAction(async () => exposeNativeInterface(mailLocator.native).postLoginActions)
 		}
 		// after we set up prefixWithoutFile
 		const domainConfig = mailLocator.domainConfigProvider().getCurrentDomainConfig()
-		const serviceworker = await import("@tutao/main")
+		const serviceworker = await import("../main/index")
 		serviceworker.init(domainConfig)
 
 		printJobsMessage(domainConfig)

@@ -1,8 +1,8 @@
 import m, { Child, Children, Component, Vnode } from "mithril"
-import { layout_size, px } from "@tutao/main"
-import { Icon } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
-import { ClickHandler, colorForBg, normalizeColorHex } from "@tutao/gui-base"
+import { layout_size, px } from "../main/gui/size"
+import { Icon } from "../gui-base/Icon"
+import { Icons } from "../gui-base/icons/Icons"
+import { ClickHandler, colorForBg, normalizeColorHex } from "../gui-base/GuiUtils"
 import { TabIndex } from "@tutao/app-env"
 
 export type LegacyCalendarEventBubbleAttrs = {

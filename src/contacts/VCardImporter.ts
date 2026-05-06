@@ -1,6 +1,6 @@
 import { decodeBase64, decodeQuotedPrintable } from "@tutao/utils"
-import { birthdayToIsoDate, isValidBirthday } from "@tutao/common"
-import { ParsingError } from "@tutao/common-min"
+import { birthdayToIsoDate, isValidBirthday } from "../common/utils/BirthdayUtils"
+import { ParsingError } from "../common-min/ParsingError"
 import {
 	assertMainOrNode,
 	ContactAddressType,

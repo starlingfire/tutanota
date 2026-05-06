@@ -1,4 +1,4 @@
-import type { Parser } from "@tutao/common-min"
+import type { Parser } from "../../../common-min/ParserCombinator"
 import {
 	combineParsers,
 	makeCharacterParser,
@@ -10,7 +10,7 @@ import {
 	mapParser,
 	ParserError,
 	StringIterator,
-} from "@tutao/common-min"
+} from "../../../common-min/ParserCombinator"
 
 type ParsedCsv = {
 	rows: Array<Array<string>>

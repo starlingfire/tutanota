@@ -1,8 +1,8 @@
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { stringToCustomId } from "@tutao/utils"
 import { StrippedEntity } from "@tutao/typerefs"
-import type { AlarmInterval } from "@tutao/date"
-import { IcsCalendarEvent, StrippedCalendarEventAttendee } from "@tutao/date-gui"
+import type { AlarmInterval } from "../../date/CalendarUtils"
+import { IcsCalendarEvent, StrippedCalendarEventAttendee } from "../../date-gui/ImportExportUtils"
 import { DAY_IN_MILLIS } from "@tutao/app-env"
 
 export type CalendarEventTimes = Pick<tutanotaTypeRefs.CalendarEvent, "startTime" | "endTime">

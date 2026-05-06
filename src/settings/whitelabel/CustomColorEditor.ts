@@ -1,14 +1,14 @@
 import m, { Child, Children, Component, Vnode, VnodeDOM } from "mithril"
-import type { LegacyTextFieldAttrs } from "@tutao/gui-base"
-import { LegacyTextField } from "@tutao/gui-base"
+import type { LegacyTextFieldAttrs } from "../../gui-base/LegacyTextField"
+import { LegacyTextField } from "../../gui-base/LegacyTextField"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
-import { DropDownSelector } from "@tutao/gui-base"
-import { lang } from "@tutao/main"
+import { DropDownSelector } from "../../gui-base/DropDownSelector"
+import { lang } from "../../main/misc/LanguageViewModel"
 import { CustomColorsEditorViewModel } from "./CustomColorsEditorViewModel"
 import { CustomColorEditorPreview } from "./CustomColorEditorPreview"
 import { downcast } from "@tutao/utils"
-import { BaseThemeId } from "@tutao/main"
+import { BaseThemeId } from "../../main/gui/theme"
 
 export type SimpleCustomColorEditorAttrs = {
 	model: CustomColorsEditorViewModel

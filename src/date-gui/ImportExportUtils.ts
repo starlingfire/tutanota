@@ -1,10 +1,10 @@
 import { tutanotaTypeRefs, Stripped, StrippedEntity, sysTypeRefs } from "@tutao/typerefs"
-import { AlarmInfoTemplate } from "@tutao/worker-lazy"
-import { assignEventId, CalendarEventValidity, checkEventValidity, getTimeZone } from "@tutao/date"
+import { AlarmInfoTemplate } from "../worker-lazy/CalendarFacade"
+import { assignEventId, CalendarEventValidity, checkEventValidity, getTimeZone } from "../date/CalendarUtils"
 import { assertValidURL, deepEqual, getFromMap, groupBy, insertIntoSortedArray } from "@tutao/utils"
-import { generateEventElementId } from "@tutao/common"
+import { generateEventElementId } from "../common/utils/CommonCalendarUtils"
 import { parseCalendarEvents, parseICalendar } from "./calendar/export/CalendarParser.js"
-import { lang, type TranslationKey } from "@tutao/main"
+import { lang, type TranslationKey } from "../main/misc/LanguageViewModel"
 
 export enum EventImportRejectionReason {
 	Pre1970,

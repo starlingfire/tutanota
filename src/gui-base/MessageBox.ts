@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { theme } from "@tutao/main"
+import { theme } from "../main/gui/theme"
 import { assertMainOrNode } from "@tutao/app-env"
 
 assertMainOrNode()

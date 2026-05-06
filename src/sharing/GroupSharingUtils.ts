@@ -1,10 +1,10 @@
-import { locator } from "@tutao/date-gui"
+import { locator } from "../date-gui/CommonLocator"
 import { MailMethod } from "@tutao/app-env"
-import { showProgressDialog } from "@tutao/main"
+import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog"
 import type { GroupSharingTexts } from "./GroupGuiUtils"
 import { getDefaultGroupName, getInvitationGroupType, getSharedGroupName } from "./GroupUtils"
-import { PartialRecipient, Recipients } from "@tutao/common"
-import { getDefaultSender, getSenderNameForUser, isAliasEnabledWithUser } from "@tutao/main"
+import { PartialRecipient, Recipients } from "../common/recipients/Recipient"
+import { getDefaultSender, getSenderNameForUser, isAliasEnabledWithUser } from "../main/mailFunctionality/SharedMailUtils"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 export function sendShareNotificationEmail(sharedGroupInfo: sysTypeRefs.GroupInfo, recipients: Array<PartialRecipient>, texts: GroupSharingTexts) {
@@ -82,7 +82,7 @@ export function sendRejectNotificationEmail(invitation: sysTypeRefs.ReceivedGrou
 }
 
 function _sendNotificationEmail(recipients: Recipients, subject: string, body: string, senderMailAddress: string) {
-	import("@tutao/sanitizer").then(({ getHtmlSanitizer }) => {
+	import("../sanitizer/index").then(({ getHtmlSanitizer }) => {
 		const sanitizedBody = getHtmlSanitizer().sanitizeHTML(body, {
 			blockExternalContent: false,
 			allowRelativeLinks: false,

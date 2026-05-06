@@ -4,14 +4,14 @@ import { isDomainName, isRegularExpression } from "../../misc/FormatValidator"
 import { assertNotNull, asyncFind, Nullable } from "@tutao/utils"
 import { lang } from "../../misc/LanguageViewModel"
 import type { MailboxDetail } from "../../mailFunctionality/MailboxModel.js"
-import type { SelectorItemList } from "@tutao/gui-base"
+import type { SelectorItemList } from "../../../gui-base/DropDownSelector"
 import { assertMainOrNode, InboxRuleType, MailSetKind } from "@tutao/app-env"
-import { MailFacade } from "@tutao/worker-lazy"
+import { MailFacade } from "../../../worker-lazy/MailFacade"
 import { LoginController } from "../../LoginController.js"
 import { getMailHeaders } from "./MailUtils.js"
 import { MailModel } from "./MailModel"
 import { UnencryptedProcessInboxDatum } from "./ProcessInboxHandler"
-import { ClientClassifierType } from "@tutao/common"
+import { ClientClassifierType } from "../../../common/ClientClassifierType"
 
 assertMainOrNode()
 

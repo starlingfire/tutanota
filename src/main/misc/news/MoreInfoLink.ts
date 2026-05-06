@@ -1,8 +1,8 @@
 import { InfoLink, lang, TranslationKey } from "../LanguageViewModel.js"
 import m, { Children, Component, Vnode } from "mithril"
-import { ExternalLink, relDocument } from "@tutao/gui-base"
-import { Icon, IconSize } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
+import { ExternalLink, relDocument } from "../../../gui-base/ExternalLink"
+import { Icon, IconSize } from "../../../gui-base/Icon"
+import { Icons } from "../../../gui-base/icons/Icons"
 import { theme } from "../../gui/theme"
 
 export type MoreInfoLinkAttrs = {

@@ -1,29 +1,29 @@
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
 import { getCategoryName, getTopicIssue, SupportDialogState } from "../SupportDialog.js"
-import { clientInfoString, getLogAttachments } from "@tutao/main"
+import { clientInfoString, getLogAttachments } from "../../../main/misc/ErrorReporter"
 import { DataFile } from "@tutao/typerefs"
 import { Thunk } from "@tutao/utils"
-import { locator } from "@tutao/date-gui"
-import { lang } from "@tutao/main"
-import { Card } from "@tutao/gui-base"
-import { PrimaryButton } from "@tutao/gui-base"
-import { getHtmlSanitizer, HtmlSanitizer } from "@tutao/sanitizer"
+import { locator } from "../../../date-gui/CommonLocator"
+import { lang } from "../../../main/misc/LanguageViewModel"
+import { Card } from "../../../gui-base/Card"
+import { PrimaryButton } from "../../../gui-base/buttons/VariantButtons"
+import { getHtmlSanitizer, HtmlSanitizer } from "../../../sanitizer/HtmlSanitizer"
 import { MailMethod } from "@tutao/app-env"
-import type { SendMailModel } from "@tutao/mail-editor"
-import { convertTextToHtml } from "@tutao/main"
-import { showProgressDialog } from "@tutao/main"
-import { Switch } from "@tutao/gui-base"
-import { SectionButton } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
-import { Icon } from "@tutao/gui-base"
-import { BaseButton } from "@tutao/gui-base"
-import { ButtonColor, getColors } from "@tutao/gui-base"
-import { px, size } from "@tutao/main"
-import type { HtmlEditor } from "@tutao/mail-editor"
-import { chooseAndAttachFile } from "@tutao/mail-editor"
+import type { SendMailModel } from "../../../mail-editor/SendMailModel"
+import { convertTextToHtml } from "../../../main/misc/Formatter"
+import { showProgressDialog } from "../../../main/gui/dialogs/ProgressDialog"
+import { Switch } from "../../../gui-base/Switch"
+import { SectionButton } from "../../../gui-base/buttons/SectionButton"
+import { Icons } from "../../../gui-base/icons/Icons"
+import { Icon } from "../../../gui-base/Icon"
+import { BaseButton } from "../../../gui-base/buttons/BaseButton"
+import { ButtonColor, getColors } from "../../../gui-base/Button"
+import { px, size } from "../../../main/gui/size"
+import type { HtmlEditor } from "../../../mail-editor/editor/HtmlEditor"
+import { chooseAndAttachFile } from "../../../mail-editor/MailEditorViewModel"
 import { getSupportUsageTestStage } from "../SupportUsageTestUtils.js"
 import { PlanTypeToName } from "@tutao/typerefs"
-import { theme } from "@tutao/main"
+import { theme } from "../../../main/gui/theme"
 
 type Props = {
 	data: SupportDialogState
@@ -56,7 +56,7 @@ export class ContactSupportPage implements Component<Props> {
 	}
 
 	async oncreate({ attrs: { data } }: Vnode<Props>): Promise<void> {
-		const { HtmlEditor } = await import("@tutao/mail-editor")
+		const { HtmlEditor } = await import("../../../mail-editor/index")
 		this.htmlEditor = new HtmlEditor().setMinHeight(250).setEnabled(true)
 
 		// "Technical Issues" -> Other -> use contactTemplate from category - "Technical Issues"

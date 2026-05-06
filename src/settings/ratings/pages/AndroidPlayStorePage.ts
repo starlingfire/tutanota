@@ -1,12 +1,12 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "@tutao/gui-base"
+import { Dialog } from "../../../gui-base/Dialog"
 import { client } from "@tutao/app-env"
-import { windowFacade } from "@tutao/main"
+import { windowFacade } from "../../../main/misc/WindowFacade"
 import { TUTA_CALENDAR_GOOGLE_PLAY_URL, TUTA_MAIL_GOOGLE_PLAY_URL } from "@tutao/app-env"
 import { completeRatingStage, TriggerType } from "../UserSatisfactionUtils.js"
-import { deviceConfig } from "@tutao/main"
-import { ImageWithOptionsDialog } from "@tutao/main"
-import { px } from "@tutao/main"
+import { deviceConfig } from "../../../main/misc/DeviceConfig"
+import { ImageWithOptionsDialog } from "../../../main/gui/dialogs/ImageWithOptionsDialog"
+import { px } from "../../../main/gui/size"
 
 interface AndroidPlayStorePageAttrs {
 	triggerType: TriggerType

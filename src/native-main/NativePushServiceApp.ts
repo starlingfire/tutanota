@@ -1,16 +1,16 @@
 import { getElementId, sysModelInfo, sysTypeRefs } from "@tutao/typerefs"
 import { assertNotNull } from "@tutao/utils"
-import { lang } from "@tutao/main"
-import { LoginController } from "@tutao/main"
+import { lang } from "../main/misc/LanguageViewModel"
+import { LoginController } from "../main/LoginController"
 import { client } from "@tutao/app-env"
-import { DeviceConfig } from "@tutao/main"
-import { locator } from "@tutao/date-gui"
-import { DeviceStorageUnavailableError } from "@tutao/common-min"
+import { DeviceConfig } from "../main/misc/DeviceConfig"
+import { locator } from "../date-gui/CommonLocator"
+import { DeviceStorageUnavailableError } from "../common-min/DeviceStorageUnavailableError"
 import { ExtendedNotificationMode, NativePushFacade } from "@tutao/native-bridge/common"
 import { EntityClient } from "@tutao/network"
-import { CalendarFacade } from "@tutao/worker-lazy"
+import { CalendarFacade } from "../worker-lazy/CalendarFacade"
 import { AppType, isAndroidApp, isApp, isDesktop, isIOSApp, PushServiceType } from "@tutao/app-env"
-import { CryptoFacade } from "@tutao/worker"
+import { CryptoFacade } from "../worker/facades/CryptoFacade"
 
 // keep in sync with SYS_MODEL_VERSION in app-android/app/build.gradle
 // keep in sync with SYS_MODEL_VERSION in app-android/calendar/build.gradle.kts

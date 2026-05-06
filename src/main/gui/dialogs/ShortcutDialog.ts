@@ -1,8 +1,8 @@
 import { lang, Translation } from "../../misc/LanguageViewModel"
 import m, { Component, Vnode } from "mithril"
-import { Dialog } from "@tutao/gui-base"
+import { Dialog } from "../../../gui-base/Dialog"
 import { Keys } from "@tutao/app-env"
-import { LegacyTextField } from "@tutao/gui-base"
+import { LegacyTextField } from "../../../gui-base/LegacyTextField"
 import type { Shortcut } from "../../misc/KeyManager"
 import { isAppleDevice } from "@tutao/app-env"
 

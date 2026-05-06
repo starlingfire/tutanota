@@ -1,4 +1,4 @@
-import { deviceConfig } from "@tutao/main"
+import { deviceConfig } from "../../main/misc/DeviceConfig"
 import {
 	completeEvaluationStage,
 	completeTriggerStage,
@@ -7,31 +7,31 @@ import {
 	isEventHappyMoment,
 	TriggerType,
 } from "./UserSatisfactionUtils.js"
-import { MultiPageDialog } from "@tutao/main"
+import { MultiPageDialog } from "../../main/gui/dialogs/MultiPageDialog"
 import { EvaluationPage } from "./pages/EvaluationPage.js"
 import m from "mithril"
 import { DateTime } from "luxon"
-import { ButtonType } from "@tutao/gui-base"
+import { ButtonType } from "../../gui-base/Button"
 import { AndroidPlayStorePage } from "./pages/AndroidPlayStorePage.js"
 import { SupportTutaPage } from "./pages/SupportTutaPage.js"
 import { DissatisfactionPage } from "./pages/DissatisfactionPage.js"
 import { SuggestionPage } from "./pages/SuggestionPage.js"
-import { lang } from "@tutao/main"
+import { lang } from "../../main/misc/LanguageViewModel"
 import Stream from "mithril/stream"
 import { getCurrentDate, tutanotaTypeRefs } from "@tutao/typerefs"
-import { SupportDialogState } from "@tutao/ui-extra"
-import { showSnackBar } from "@tutao/gui-base"
+import { SupportDialogState } from "../../ui-extra/support/SupportDialog"
+import { showSnackBar } from "../../gui-base/SnackBar"
 import { client } from "@tutao/app-env"
-import { windowFacade } from "@tutao/main"
+import { windowFacade } from "../../main/misc/WindowFacade"
 import { TUTA_MAIL_APP_STORE_URL, TUTA_MAIL_GOOGLE_PLAY_URL } from "@tutao/app-env"
 import { isEmpty, noOp } from "@tutao/utils"
-import { Dialog } from "@tutao/gui-base"
+import { Dialog } from "../../gui-base/Dialog"
 import { isApp, isIOSApp } from "@tutao/app-env"
 
 export type UserSatisfactionDialogPage = "evaluation" | "dissatisfaction" | "androidPlayStore" | "supportTuta" | "suggestion" | "contactSupport"
 
 export async function showUserSatisfactionDialog(triggerType: TriggerType): Promise<void> {
-	const { ContactSupportPage } = await import("@tutao/ui-extra")
+	const { ContactSupportPage } = await import("../../ui-extra/index")
 	completeTriggerStage(triggerType)
 
 	deviceConfig.setNextEvaluationDate(DateTime.now().plus({ month: 4 }).toJSDate())

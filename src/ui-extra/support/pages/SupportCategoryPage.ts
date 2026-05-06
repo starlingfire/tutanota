@@ -1,12 +1,12 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { SectionButton } from "@tutao/gui-base"
-import { lang } from "@tutao/main"
+import { SectionButton } from "../../../gui-base/buttons/SectionButton"
+import { lang } from "../../../main/misc/LanguageViewModel"
 import { getCategoryIntroduction, getCategoryName, getTopicIssue, SupportDialogState } from "../SupportDialog.js"
 import { Thunk } from "@tutao/utils"
 import { NoSolutionSectionButton } from "../NoSolutionSectionButton.js"
 import { getSupportUsageTestStage } from "../SupportUsageTestUtils.js"
-import { TitleSection } from "@tutao/main"
-import { AllIcons } from "@tutao/gui-base"
+import { TitleSection } from "../../../main/gui/TitleSection"
+import { AllIcons } from "../../../gui-base/Icon"
 
 type Props = {
 	data: SupportDialogState

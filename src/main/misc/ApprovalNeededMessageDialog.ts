@@ -1,10 +1,10 @@
-import { Dialog, DialogType } from "@tutao/gui-base"
+import { Dialog, DialogType } from "../../gui-base/Dialog"
 import { InfoLink, lang } from "./LanguageViewModel.js"
 import { assertNotNull, defer } from "@tutao/utils"
 import m from "mithril"
-import { CommonButtonAttrs, PrimaryButton, PrimaryButtonAttrs, SecondaryButton } from "@tutao/gui-base"
+import { CommonButtonAttrs, PrimaryButton, PrimaryButtonAttrs, SecondaryButton } from "../../gui-base/buttons/VariantButtons"
 import { CancelledError } from "@tutao/app-env"
-import { locator } from "@tutao/date-gui"
+import { locator } from "../../date-gui/CommonLocator"
 import { renderMoreInfoLink } from "./news/MoreInfoLink"
 import { ApprovalStatus, Keys } from "@tutao/app-env"
 
@@ -13,7 +13,7 @@ import { ApprovalStatus, Keys } from "@tutao/app-env"
 // mailto=approval@tutao.de, subject=Approval Mail for example@tutanota.de
 export const fastTrackAction = async (dialog?: Dialog) => {
 	const mailAddress = assertNotNull(locator.logins.getUserController().userGroupInfo.mailAddress)
-	const { newMailtoUrlMailEditor } = await import("@tutao/mail-editor")
+	const { newMailtoUrlMailEditor } = await import("../../mail-editor/index")
 	try {
 		const editor = await newMailtoUrlMailEditor("mailto:approval@tutao.de?&body=" + lang.getTranslation("approvalMailBody_msg").text, false)
 		editor?.show()

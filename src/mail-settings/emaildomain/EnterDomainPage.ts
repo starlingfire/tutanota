@@ -1,14 +1,14 @@
 import m, { Children, Vnode, VnodeDOM } from "mithril"
-import { Autocapitalize, LegacyTextField } from "@tutao/gui-base"
-import { isDomainName } from "@tutao/main"
-import { Dialog } from "@tutao/gui-base"
+import { Autocapitalize, LegacyTextField } from "../../gui-base/LegacyTextField"
+import { isDomainName } from "../../main/misc/FormatValidator"
+import { Dialog } from "../../gui-base/Dialog"
 import type { AddDomainData } from "./AddDomainWizard"
-import type { TranslationKey } from "@tutao/main"
-import { lang } from "@tutao/main"
-import type { WizardPageAttrs, WizardPageN } from "@tutao/gui-base"
-import { emitWizardEvent, WizardEventType } from "@tutao/gui-base"
+import type { TranslationKey } from "../../main/misc/LanguageViewModel"
+import { lang } from "../../main/misc/LanguageViewModel"
+import type { WizardPageAttrs, WizardPageN } from "../../gui-base/WizardDialog"
+import { emitWizardEvent, WizardEventType } from "../../gui-base/WizardDialog"
 import { assertMainOrNode } from "@tutao/app-env"
-import { PrimaryButton } from "@tutao/gui-base"
+import { PrimaryButton } from "../../gui-base/buttons/VariantButtons"
 
 assertMainOrNode()
 

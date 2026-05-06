@@ -1,11 +1,11 @@
 import m, { Children } from "mithril"
 import { assertMainOrNode, PlanType } from "@tutao/app-env"
-import { formatDateWithMonth } from "@tutao/main"
-import { lang } from "@tutao/main"
-import { LegacyTextField } from "@tutao/gui-base"
+import { formatDateWithMonth } from "../../main/misc/Formatter"
+import { lang } from "../../main/misc/LanguageViewModel"
+import { LegacyTextField } from "../../gui-base/LegacyTextField"
 import { UpdatableSettingsDetailsViewer } from "../Interfaces.js"
 import { getDisplayNameOfPlanType } from "../subscription/FeatureListProvider"
-import { Button, ButtonType } from "@tutao/gui-base"
+import { Button, ButtonType } from "../../gui-base/Button"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
 
 assertMainOrNode()

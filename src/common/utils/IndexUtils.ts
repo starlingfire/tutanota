@@ -1,5 +1,5 @@
 import { isSameTypeRef, TypeRef } from "@tutao/typerefs"
-import type { IndexUpdate, SearchIndexMetadataEntry, SearchRestriction } from "@tutao/worker-search"
+import type { IndexUpdate, SearchIndexMetadataEntry, SearchRestriction } from "../../worker-search/SearchTypes"
 import { FULL_INDEXED_TIMESTAMP, NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import type { TypeModel } from "@tutao/typerefs"
 import { sysTypeRefs, tutanotaTypeModels, tutanotaTypeRefs } from "@tutao/typerefs"

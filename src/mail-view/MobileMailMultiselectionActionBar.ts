@@ -1,10 +1,10 @@
 import m, { Children, Vnode } from "mithril"
-import { IconButton } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
-import { DROPDOWN_MARGIN } from "@tutao/gui-base"
-import { MobileBottomActionBar } from "@tutao/main"
+import { IconButton } from "../gui-base/IconButton"
+import { Icons } from "../gui-base/icons/Icons"
+import { DROPDOWN_MARGIN } from "../gui-base/Dropdown"
+import { MobileBottomActionBar } from "../main/gui/MobileBottomActionBar"
 import { LabelsPopupOpts, ShowMoveMailsDropdownOpts } from "./MailGuiUtils"
-import { component_size, px } from "@tutao/main"
+import { component_size, px } from "../main/gui/size"
 
 import { PosRect } from "@tutao/native-bridge/shared"
 

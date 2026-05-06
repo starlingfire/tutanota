@@ -1,7 +1,7 @@
 import m from "mithril"
 import { base64ToBase64Url, base64UrlToBase64, decodeBase64, filterInt, getEndOfDay, getStartOfDay, incrementMonth, stringToBase64 } from "@tutao/utils"
 import { RouteSetFn, throttleRoute } from "../../../misc/RouteChange"
-import type { SearchRestriction } from "@tutao/worker-search"
+import type { SearchRestriction } from "../../../../worker-search/SearchTypes"
 import { assertMainOrNode } from "@tutao/app-env"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { getElementId } from "@tutao/typerefs"

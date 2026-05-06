@@ -1,5 +1,5 @@
 import m, { Component, Vnode } from "mithril"
-import { AllIcons, Icon, IconSize } from "@tutao/gui-base"
+import { AllIcons, Icon, IconSize } from "../../gui-base/Icon"
 
 const DEFAULT_SCRAMBLE_CHARS = "#$%&*?@/\\+=-_~<>[]{}"
 const DEFAULT_TRANSITION_MS = 500

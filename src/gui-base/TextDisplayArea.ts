@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode } from "mithril"
-import type { TranslationKey, MaybeTranslation } from "@tutao/main"
-import { lang } from "@tutao/main"
-import { theme } from "@tutao/main"
-import { font_size, px, size } from "@tutao/main"
+import type { TranslationKey, MaybeTranslation } from "../main/misc/LanguageViewModel"
+import { lang } from "../main/misc/LanguageViewModel"
+import { theme } from "../main/gui/theme"
+import { font_size, px, size } from "../main/gui/size"
 import type { lazy } from "@tutao/utils"
 
 export type TextDisplayAreaAttrs = {

@@ -1,5 +1,5 @@
 import { Thunk } from "@tutao/utils"
-import { Scheduler } from "@tutao/common"
+import { Scheduler } from "../../common/utils/Scheduler"
 import { DateProvider } from "@tutao/utils"
 
 // exported for testing

@@ -1,12 +1,12 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { AriaLandmarks, landmarkAttrs } from "@tutao/main"
+import { AriaLandmarks, landmarkAttrs } from "../main/gui/AriaUtils"
 import { LayerType } from "../RootView"
 import { lazy, MaybeLazy, resolveMaybeLazy } from "@tutao/utils"
 import { assertMainOrNode } from "@tutao/app-env"
-import { lang, MaybeTranslation } from "@tutao/main"
+import { lang, MaybeTranslation } from "../main/misc/LanguageViewModel"
 import { TabIndex } from "@tutao/app-env"
-import { layout_size, px, size } from "@tutao/main"
-import { styles } from "@tutao/main"
+import { layout_size, px, size } from "../main/gui/size"
+import { styles } from "../main/gui/styles"
 
 assertMainOrNode()
 

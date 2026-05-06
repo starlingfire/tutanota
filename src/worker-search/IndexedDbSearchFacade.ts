@@ -54,18 +54,18 @@ import {
 	printMeasure,
 	TypeInfo,
 	typeRefToTypeInfo,
-} from "@tutao/common"
+} from "../common/utils/IndexUtils"
 import { MailIndexer } from "./MailIndexer.js"
 import { SuggestionFacade } from "./SuggestionFacade.js"
 import * as restError from "@tutao/rest-client/error"
 import { iterateBinaryBlocks } from "./SearchIndexEncoding.js"
 import type { BrowserData } from "@tutao/app-env"
 import { EntityClient } from "@tutao/network"
-import type { UserFacade } from "@tutao/worker"
+import type { UserFacade } from "../worker/facades/UserFacade"
 import { ElementDataOS, SearchIndexMetaDataOS, SearchIndexOS, SearchIndexWordsIndex } from "./IndexTables.js"
 import { EncryptedDbWrapper } from "./EncryptedDbWrapper"
 import { SearchFacade } from "./SearchFacade"
-import { SearchToken, splitQuery } from "@tutao/common"
+import { SearchToken, splitQuery } from "../common/utils/QueryTokenUtils"
 import { decryptMetaData, decryptSearchIndexEntry, encryptIndexKeyBase64 } from "./IndexEncryptionUtils"
 
 type RowsToReadForIndexKey = {

@@ -1,8 +1,8 @@
 import m from "mithril"
-import { show as showNotificationOverlay } from "@tutao/gui-base"
+import { show as showNotificationOverlay } from "../../gui-base/NotificationOverlay"
 import { lang, TranslationKey } from "../misc/LanguageViewModel"
 import { assertMainOrNode } from "@tutao/app-env"
-import { SearchIndexStateInfo } from "@tutao/worker-search"
+import { SearchIndexStateInfo } from "../../worker-search/SearchTypes"
 
 assertMainOrNode()
 

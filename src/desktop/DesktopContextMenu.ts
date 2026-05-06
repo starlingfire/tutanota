@@ -1,5 +1,5 @@
 import type { ContextMenuParams, Menu, WebContents } from "electron"
-import { lang } from "@tutao/main"
+import { lang } from "../main/misc/LanguageViewModel"
 import { WindowManager } from "./DesktopWindowManager.js"
 import { client } from "@tutao/app-env"
 

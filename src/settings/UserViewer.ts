@@ -1,30 +1,30 @@
 import m, { Children } from "mithril"
 import { assertMainOrNode, BookingItemFeatureType, GroupType, OperationType, UnsubscribeFailureReason } from "@tutao/app-env"
-import { Dialog } from "@tutao/gui-base"
-import { formatDateWithMonth, formatStorageSize } from "@tutao/main"
-import { lang } from "@tutao/main"
+import { Dialog } from "../gui-base/Dialog"
+import { formatDateWithMonth, formatStorageSize } from "../main/misc/Formatter"
+import { lang } from "../main/misc/LanguageViewModel"
 import { entityUpdateUtils, isSameId, sysTypeRefs } from "@tutao/typerefs"
 import { asyncFind, getFirstOrThrow, LazyLoaded, neverNull, ofClass, promiseMap } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
-import { ColumnWidth, Table, TableAttrs } from "@tutao/gui-base"
+import { ColumnWidth, Table, TableAttrs } from "../gui-base/Table"
 import { getGroupTypeDisplayName } from "./groups/GroupDetailsView.js"
-import { Icons } from "@tutao/gui-base"
+import { Icons } from "../gui-base/icons/Icons"
 import { SecondFactorsEditForm } from "./login/secondfactor/SecondFactorsEditForm.js"
-import { showProgressDialog } from "@tutao/main"
+import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog"
 
-import { HtmlEditor as Editor, HtmlEditorMode } from "@tutao/mail-editor"
+import { HtmlEditor as Editor, HtmlEditorMode } from "../mail-editor/editor/HtmlEditor"
 import { checkAndImportUserData, CSV_USER_FORMAT } from "./ImportUsersViewer.js"
 import { MailAddressTable } from "./mailaddress/MailAddressTable.js"
 import { compareGroupInfos, getGroupInfoDisplayName } from "@tutao/network"
 import { showBuyDialog } from "./subscription/BuyDialog.js"
-import { LegacyTextField } from "@tutao/gui-base"
-import { locator } from "@tutao/date-gui"
-import { DropDownSelector } from "@tutao/gui-base"
+import { LegacyTextField } from "../gui-base/LegacyTextField"
+import { locator } from "../date-gui/CommonLocator"
+import { DropDownSelector } from "../gui-base/DropDownSelector"
 import { showChangeOwnPasswordDialog, showChangeUserPasswordAsAdminDialog } from "./login/ChangePasswordDialogs.js"
-import { IconButton, IconButtonAttrs } from "@tutao/gui-base"
-import { ButtonSize } from "@tutao/gui-base"
+import { IconButton, IconButtonAttrs } from "../gui-base/IconButton"
+import { ButtonSize } from "../gui-base/ButtonSize"
 import { MailAddressTableModel } from "./mailaddress/MailAddressTableModel.js"
-import { progressIcon } from "@tutao/gui-base"
+import { progressIcon } from "../gui-base/Icon"
 import { toFeatureType } from "./subscription/utils/SubscriptionUtils.js"
 import { UpdatableSettingsDetailsViewer } from "./Interfaces.js"
 
@@ -488,7 +488,7 @@ export async function showAddGroupDialog(userConfirmedAddingGroup: () => void) {
 		},
 	])
 	if (isCreateNewGroupSelected) {
-		const { showAddGroupDialog } = await import("@tutao/mail-settings")
+		const { showAddGroupDialog } = await import("../mail-settings/index")
 		showAddGroupDialog()
 		userConfirmedAddingGroup()
 	}

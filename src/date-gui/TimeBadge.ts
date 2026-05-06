@@ -1,5 +1,5 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { Time } from "@tutao/date"
+import { Time } from "../date/Time"
 
 export enum TimeBadgeVarient {
 	SMALL,

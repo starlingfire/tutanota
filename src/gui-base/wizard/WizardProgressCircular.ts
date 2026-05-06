@@ -1,8 +1,8 @@
 import m, { Component, Vnode } from "mithril"
 import { WizardProgressAttrs } from "./WizardProgress"
 import { drawArc, scaleValue } from "./WizardProgressUtils"
-import { theme } from "@tutao/main"
-import { px } from "@tutao/main"
+import { theme } from "../../main/gui/theme"
+import { px } from "../../main/gui/size"
 
 type ProgressSegment = {
 	total: number

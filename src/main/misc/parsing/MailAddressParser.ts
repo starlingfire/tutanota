@@ -1,5 +1,5 @@
 import { isMailAddress } from "../FormatValidator"
-import { PartialRecipient } from "@tutao/common"
+import { PartialRecipient } from "../../../common/recipients/Recipient"
 import { convertTextToHtml } from "../Formatter.js"
 
 export type ParsedMailto = {

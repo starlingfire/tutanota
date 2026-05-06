@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { CalendarSwipeHandler } from "./CalendarSwipeHandler.js"
-import { lang, TranslationKey } from "@tutao/main"
+import { lang, TranslationKey } from "../main/misc/LanguageViewModel"
 
 type Slide = { label: TranslationKey; element: Children }
 

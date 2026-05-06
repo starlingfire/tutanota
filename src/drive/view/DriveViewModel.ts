@@ -1,26 +1,26 @@
 import { EntityClient, loadMultipleFromLists } from "@tutao/network"
-import { BreadcrumbEntry, DriveFacade, DriveFolderType, DriveRootFolders } from "@tutao/worker-lazy"
-import { Router } from "@tutao/main"
+import { BreadcrumbEntry, DriveFacade, DriveFolderType, DriveRootFolders } from "../../worker-lazy/DriveFacade"
+import { Router } from "../../main/gui/ScopedRouter"
 import { driveTypeRefs, elementIdPart, entityUpdateUtils, getElementId, isSameId, listIdPart } from "@tutao/typerefs"
 import m from "mithril"
 import * as restError from "@tutao/rest-client/error"
 import { assertNotNull, debounceStart, filterInt, last, memoizedWithHiddenArgument, noOp, partition } from "@tutao/utils"
 import { DriveTransferController, DriveTransferState } from "./DriveTransferController"
-import { getDefaultSenderFromUser } from "@tutao/main"
-import { EventController } from "@tutao/main"
+import { getDefaultSenderFromUser } from "../../main/mailFunctionality/SharedMailUtils"
+import { EventController } from "../../main/EventController"
 
 import { Const, OperationStatus, OperationType, SECOND_IN_MILLIS } from "@tutao/app-env"
-import { ListModel } from "@tutao/main"
-import { ListAutoSelectBehavior } from "@tutao/main"
-import { ListFetchResult } from "@tutao/gui-base"
-import { ListState } from "@tutao/gui-base"
+import { ListModel } from "../../main/misc/ListModel"
+import { ListAutoSelectBehavior } from "../../main/misc/DeviceConfig"
+import { ListFetchResult } from "../../gui-base/ListUtils"
+import { ListState } from "../../gui-base/List"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
-import { UserManagementFacade } from "@tutao/worker-lazy"
-import { LoginController } from "@tutao/main"
-import { isDriveEnabled } from "@tutao/common"
-import { TransferProgressDispatcher } from "@tutao/main"
-import { DownloadProgressInfo, TransferId, UploadProgressInfo } from "@tutao/common"
+import { UserManagementFacade } from "../../worker-lazy/UserManagementFacade"
+import { LoginController } from "../../main/LoginController"
+import { isDriveEnabled } from "../../common/drive/DriveUtils"
+import { TransferProgressDispatcher } from "../../main/TransferProgressDispatcher"
+import { DownloadProgressInfo, TransferId, UploadProgressInfo } from "../../common/drive/DriveTypes"
 import {
 	deduplicateItemNames,
 	FileFolderItem,
@@ -32,11 +32,11 @@ import {
 	moveItems,
 	pickNewFileName,
 } from "./DriveUtils"
-import { UserError } from "@tutao/main"
-import { MoveCycleError } from "@tutao/common-min"
-import { MoveToTrashError } from "@tutao/common-min"
-import { MoveDestinationIsSourceError } from "@tutao/common-min"
-import { FileReference, isWebFile, WebFile } from "@tutao/common"
+import { UserError } from "../../main/UserError"
+import { MoveCycleError } from "../../common-min/MoveCycleError"
+import { MoveToTrashError } from "../../common-min/MoveToTrashError"
+import { MoveDestinationIsSourceError } from "../../common-min/MoveDestinationIsSourceError"
+import { FileReference, isWebFile, WebFile } from "../../common/utils/FileUtils"
 
 export interface RegularFolder {
 	type: DriveFolderType.Regular

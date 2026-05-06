@@ -54,7 +54,7 @@ import {
 	uint8ArrayToBase64,
 } from "@tutao/utils"
 import { elementIdPart, generatedIdToTimestamp, listIdPart, tutanotaTypeRefs, TypeRef } from "@tutao/typerefs"
-import { compareMetaEntriesOldest, getIdFromEncSearchIndexEntry, typeRefToTypeInfo } from "@tutao/common"
+import { compareMetaEntriesOldest, getIdFromEncSearchIndexEntry, typeRefToTypeInfo } from "../common/utils/IndexUtils"
 import type {
 	AttributeHandler,
 	B64EncIndexKey,
@@ -74,7 +74,7 @@ import type {
 import { CancelledError } from "@tutao/app-env"
 import { FULL_INDEXED_TIMESTAMP, NOTHING_INDEXED_TIMESTAMP, ProgrammingError } from "@tutao/app-env"
 import type { BrowserData } from "@tutao/app-env"
-import { InvalidDatabaseStateError } from "@tutao/common-min"
+import { InvalidDatabaseStateError } from "../common-min/InvalidDatabaseStateError"
 import {
 	appendBinaryBlocks,
 	calculateNeededSpaceForNumbers,

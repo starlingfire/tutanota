@@ -1,7 +1,7 @@
-import { NativePushServiceApp } from "@tutao/native-main"
-import { ConfigurationDatabase } from "@tutao/worker-lazy"
+import { NativePushServiceApp } from "../native-main/NativePushServiceApp"
+import { ConfigurationDatabase } from "../worker-lazy/ConfigurationDatabase"
 import { CredentialsInfo } from "@tutao/native-bridge/common"
-import { DeviceStorageUnavailableError } from "@tutao/common-min"
+import { DeviceStorageUnavailableError } from "../common-min/DeviceStorageUnavailableError"
 
 export interface CredentialRemovalHandler {
 	onCredentialsRemoved(credentialInfo: CredentialsInfo): Promise<void>

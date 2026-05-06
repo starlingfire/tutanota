@@ -1,10 +1,10 @@
 import m, { Children, Component, redraw, Vnode } from "mithril"
-import { AppHeaderAttrs, Header } from "@tutao/main"
-import { ColumnType, ViewColumn } from "@tutao/gui-base"
-import { lang } from "@tutao/main"
-import { ViewSlider } from "@tutao/main"
-import { isKeyPressed, Key, keyboardEventToKeyPress, keyManager, Shortcut } from "@tutao/main"
-import { Icons } from "@tutao/gui-base"
+import { AppHeaderAttrs, Header } from "../main/gui/Header"
+import { ColumnType, ViewColumn } from "../gui-base/ViewColumn"
+import { lang } from "../main/misc/LanguageViewModel"
+import { ViewSlider } from "../main/gui/nav/ViewSlider"
+import { isKeyPressed, Key, keyboardEventToKeyPress, keyManager, Shortcut } from "../main/misc/KeyManager"
+import { Icons } from "../gui-base/icons/Icons"
 import { base64ToBase64Url, base64UrlToBase64, decodeBase64, downcast, getStartOfDay, last, noOp, ofClass, stringToBase64 } from "@tutao/utils"
 import { elementIdPart, reverse, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import {
@@ -19,7 +19,7 @@ import {
 	UpgradePromptType,
 	WeekStart,
 } from "@tutao/app-env"
-import { locator } from "@tutao/date-gui"
+import { locator } from "../date-gui/CommonLocator"
 import {
 	CalendarType,
 	extractContactIdFromEvent,
@@ -29,58 +29,63 @@ import {
 	isBirthdayCalendar,
 	isBirthdayEvent,
 	parseAlarmInterval,
-} from "@tutao/date"
-import { ButtonColor } from "@tutao/gui-base"
+} from "../date/CalendarUtils"
+import { ButtonColor } from "../gui-base/Button"
 import { CalendarMonthView } from "./CalendarMonthView"
 import { DateTime } from "luxon"
 import * as restError from "@tutao/rest-client/error"
 import { CalendarAgendaView, CalendarAgendaViewAttrs } from "./CalendarAgendaView"
-import { type CalendarProperties, handleUrlSubscription, showCreateEditCalendarDialog, showEditBirthdayCalendarDialog } from "@tutao/date-gui"
-import { styles } from "@tutao/main"
+import {
+	type CalendarProperties,
+	handleUrlSubscription,
+	showCreateEditCalendarDialog,
+	showEditBirthdayCalendarDialog,
+} from "../date-gui/calendar/gui/EditCalendarDialog"
+import { styles } from "../main/gui/styles"
 import { CalendarTimeBasedView, CalendarTimeBasedViewAttrs } from "./CalendarTimeBasedView"
-import { Dialog } from "@tutao/gui-base"
-import { component_size, layout_size } from "@tutao/main"
-import { FolderColumnView } from "@tutao/main"
-import { deviceConfig } from "@tutao/main"
-import { exportCalendar, handleCalendarImport } from "@tutao/date-gui"
-import { showNotAvailableForFreeDialog, showPlanUpgradeRequiredDialog } from "@tutao/main"
-import { getSharedGroupName, hasCapabilityOnGroup, loadGroupMembers } from "@tutao/sharing"
-import { GroupInvitationFolderRow } from "@tutao/sharing"
-import { SidebarSection } from "@tutao/main"
-import { HtmlSanitizer } from "@tutao/sanitizer"
+import { Dialog } from "../gui-base/Dialog"
+import { component_size, layout_size } from "../main/gui/size"
+import { FolderColumnView } from "../main/gui/FolderColumnView"
+import { deviceConfig } from "../main/misc/DeviceConfig"
+import { exportCalendar, handleCalendarImport } from "../date-gui/CalendarImporterDialog"
+import { showNotAvailableForFreeDialog, showPlanUpgradeRequiredDialog } from "../main/misc/SubscriptionDialogs"
+import { getSharedGroupName, hasCapabilityOnGroup, loadGroupMembers } from "../sharing/GroupUtils"
+import { GroupInvitationFolderRow } from "../sharing/view/GroupInvitationFolderRow"
+import { SidebarSection } from "../main/gui/SidebarSection"
+import { HtmlSanitizer } from "../sanitizer/HtmlSanitizer"
 import { ProgrammingError } from "@tutao/app-env"
-import { calendarNavConfiguration, daysHaveEvents, shouldDefaultToAmPmTimeFormat, showDeletePopup } from "@tutao/date-gui"
+import { calendarNavConfiguration, daysHaveEvents, shouldDefaultToAmPmTimeFormat, showDeletePopup } from "../date-gui/calendar/gui/CalendarGuiUtils"
 import { CalendarEventBubbleKeyDownHandler, CalendarPreviewModels, CalendarViewModel, MouseOrPointerEvent, ScrollByListener } from "./CalendarViewModel"
-import { CalendarEventPopup } from "@tutao/date-gui"
-import { showProgressDialog } from "@tutao/main"
-import { CalendarInfo, CalendarInfoBase, CalendarModel } from "@tutao/date-gui"
+import { CalendarEventPopup } from "../date-gui/calendar/gui/eventpopup/CalendarEventPopup"
+import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog"
+import { CalendarInfo, CalendarInfoBase, CalendarModel } from "../date-gui/calendar/model/CalendarModel"
 import type Stream from "mithril/stream"
-import { IconButton } from "@tutao/gui-base"
-import { createDropdown, DropdownChildAttrs } from "@tutao/gui-base"
-import { ButtonSize } from "@tutao/gui-base"
-import { DrawerMenuAttrs } from "@tutao/main"
-import { BaseTopLevelView } from "@tutao/main"
+import { IconButton } from "../gui-base/IconButton"
+import { createDropdown, DropdownChildAttrs } from "../gui-base/Dropdown"
+import { ButtonSize } from "../gui-base/ButtonSize"
+import { DrawerMenuAttrs } from "../main/gui/nav/DrawerMenu"
+import { BaseTopLevelView } from "../main/gui/BaseTopLevelView"
 import { TopLevelAttrs, TopLevelView } from "../TopLevelView.js"
-import { CalendarViewType, getEventWithDefaultTimes, serializeAlarmInterval, setNextHalfHour } from "@tutao/common"
-import { BackgroundColumnLayout } from "@tutao/main"
-import { theme } from "@tutao/main"
+import { CalendarViewType, getEventWithDefaultTimes, serializeAlarmInterval, setNextHalfHour } from "../common/utils/CommonCalendarUtils"
+import { BackgroundColumnLayout } from "../main/gui/BackgroundColumnLayout"
+import { theme } from "../main/gui/theme"
 import { CalendarMobileHeader } from "./CalendarMobileHeader.js"
 import { CalendarDesktopToolbar } from "./CalendarDesktopToolbar.js"
-import { DaySelectorSidebar } from "@tutao/date-gui"
-import { CalendarOperation } from "@tutao/date-gui"
-import { DaySelectorPopup } from "@tutao/date-gui"
-import { CalendarEventPreviewViewModel } from "@tutao/date-gui"
+import { DaySelectorSidebar } from "../date-gui/calendar/gui/day-selector/DaySelectorSidebar"
+import { CalendarOperation } from "../date-gui/calendar/gui/eventeditor-model/CalendarEventModel"
+import { DaySelectorPopup } from "../date-gui/calendar/gui/day-selector/DaySelectorPopup"
+import { CalendarEventPreviewViewModel } from "../date-gui/calendar/gui/eventpopup/CalendarEventPreviewViewModel"
 import { client } from "@tutao/app-env"
-import { FloatingActionButton } from "@tutao/gui-base"
-import { progressIcon } from "@tutao/gui-base"
-import { getExternalCalendarName, parseCalendarStringData, ParsedEvent } from "@tutao/date-gui"
-import { showSnackBar } from "@tutao/gui-base"
-import { ContactEventPopup } from "@tutao/date-gui"
-import { CalendarContactPreviewViewModel } from "@tutao/date-gui"
-import { ContactEditor } from "@tutao/contacts"
-import { EventEditorDialog } from "@tutao/date-gui"
-import { getStartOfTheWeekOffset, getStartOfTheWeekOffsetForUser } from "@tutao/main"
-import { MobileHeader } from "@tutao/main"
+import { FloatingActionButton } from "../gui-base/FloatingActionButton"
+import { progressIcon } from "../gui-base/Icon"
+import { getExternalCalendarName, parseCalendarStringData, ParsedEvent } from "../date-gui/ImportExportUtils"
+import { showSnackBar } from "../gui-base/SnackBar"
+import { ContactEventPopup } from "../date-gui/calendar/gui/eventpopup/CalendarContactPopup"
+import { CalendarContactPreviewViewModel } from "../date-gui/calendar/gui/eventpopup/CalendarContactPreviewViewModel"
+import { ContactEditor } from "../contacts/ContactEditor"
+import { EventEditorDialog } from "../date-gui/calendar/gui/eventeditor-view/CalendarEventEditDialog"
+import { getStartOfTheWeekOffset, getStartOfTheWeekOffsetForUser } from "../main/misc/weekOffset"
+import { MobileHeader } from "../main/gui/MobileHeader"
 import {
 	EventDetailsView,
 	EventDetailsViewAttrs,
@@ -88,13 +93,13 @@ import {
 	handleEventEditButtonClick,
 	handleSendUpdatesClick,
 } from "./EventDetailsView.js"
-import { ContactCardViewer } from "@tutao/contacts"
-import { calendarLocator } from "@tutao/main"
-import { PartialRecipient } from "@tutao/common"
-import { simulateMailToClick } from "@tutao/date-gui"
-import { CalendarSidebarRow, CalendarSidebarRowAttrs } from "@tutao/date-gui"
-import { showGroupSharingDialog } from "@tutao/sharing"
-import { UserController } from "@tutao/main"
+import { ContactCardViewer } from "../contacts/view/ContactCardViewer"
+import { calendarLocator } from "../main/calendarLocator"
+import { PartialRecipient } from "../common/recipients/Recipient"
+import { simulateMailToClick } from "../date-gui/calendar/gui/eventpopup/ContactPreviewView"
+import { CalendarSidebarRow, CalendarSidebarRowAttrs } from "../date-gui/calendar/gui/CalendarSidebarRow"
+import { showGroupSharingDialog } from "../sharing/view/GroupSharingDialog"
+import { UserController } from "../main/UserController"
 
 import { PosRect } from "@tutao/native-bridge/shared"
 
@@ -130,7 +135,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 
 		this.viewModel = attrs.calendarViewModel
 		this.currentViewType = deviceConfig.getDefaultCalendarView(userId) || CalendarViewType.MONTH
-		this.htmlSanitizer = import("@tutao/sanitizer").then((m) => m.getHtmlSanitizer())
+		this.htmlSanitizer = import("../sanitizer/index").then((m) => m.getHtmlSanitizer())
 		this.sidebarColumn = new ViewColumn(
 			{
 				view: () =>
@@ -423,7 +428,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 										new ContactEditor(locator.entityClient, contact).show()
 									},
 									onWriteMail: async (recipient) => {
-										const { writeMail } = await import("@tutao/contacts")
+										const { writeMail } = await import("../contacts/index")
 										writeMail(recipient)
 									},
 								} satisfies CalendarAgendaViewAttrs),

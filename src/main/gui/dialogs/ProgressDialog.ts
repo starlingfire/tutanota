@@ -1,15 +1,15 @@
 import m from "mithril"
 import { assertMainOrNode, isAdminClient } from "@tutao/app-env"
-import { Dialog, DialogType } from "@tutao/gui-base"
+import { Dialog, DialogType } from "../../../gui-base/Dialog"
 import { DefaultAnimationTime } from "../animation/Animations"
 import type { MaybeTranslation } from "../../misc/LanguageViewModel"
 import { lang } from "../../misc/LanguageViewModel"
-import { progressIcon } from "@tutao/gui-base"
+import { progressIcon } from "../../../gui-base/Icon"
 import { CompletenessIndicator } from "../CompletenessIndicator.js"
 import Stream from "mithril/stream"
 import { TabIndex } from "@tutao/app-env"
 import { delay, MaybeLazy, resolveMaybeLazy } from "@tutao/utils"
-import { DialogHeaderBar, DialogHeaderBarAttrs } from "@tutao/gui-base"
+import { DialogHeaderBar, DialogHeaderBarAttrs } from "../../../gui-base/DialogHeaderBar"
 import { Mode } from "@tutao/app-env"
 
 assertMainOrNode()

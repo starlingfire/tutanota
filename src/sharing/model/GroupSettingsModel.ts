@@ -13,7 +13,7 @@
  *   - current user is not the group owner. In this case we display both names, it is only possible to edit "customized
  *     name"
  */
-import { LoginController } from "@tutao/main"
+import { LoginController } from "../../main/LoginController"
 import { EntityClient } from "@tutao/network"
 import { getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { getCustomSharedGroupName, getSharedGroupName, isSharedGroupOwner, loadGroupMembers } from "../GroupUtils"

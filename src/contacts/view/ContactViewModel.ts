@@ -1,15 +1,15 @@
-import { ContactModel } from "@tutao/main"
+import { ContactModel } from "../../main/contactsFunctionality/ContactModel"
 import { EntityClient } from "@tutao/network"
-import { EventController } from "@tutao/main"
-import { ListElementListModel } from "@tutao/main"
+import { EventController } from "../../main/EventController"
+import { ListElementListModel } from "../../main/misc/ListElementListModel"
 import { entityUpdateUtils, getElementId, tutanotaTypeRefs } from "@tutao/typerefs"
 import { compareContacts } from "./ContactGuiUtils.js"
-import { ListState } from "@tutao/gui-base"
+import { ListState } from "../../gui-base/List"
 import { assertNotNull, lazyMemoized } from "@tutao/utils"
 import Stream from "mithril/stream"
-import { Router } from "@tutao/main"
+import { Router } from "../../main/gui/ScopedRouter"
 
-import { ListAutoSelectBehavior } from "@tutao/main"
+import { ListAutoSelectBehavior } from "../../main/misc/DeviceConfig"
 
 /** ViewModel for the overall contact view. */
 export class ContactViewModel {

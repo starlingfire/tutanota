@@ -1,7 +1,7 @@
-import { pureComponent } from "@tutao/gui-base"
+import { pureComponent } from "../../gui-base/PureComponent"
 import m from "mithril"
-import { IconButton } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
+import { IconButton } from "../../gui-base/IconButton"
+import { Icons } from "../../gui-base/icons/Icons"
 
 export const EnterMultiselectIconButton = pureComponent(({ clickAction }: { clickAction: () => unknown }) =>
 	m(IconButton, {

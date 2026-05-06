@@ -1,11 +1,11 @@
-import type { SelectorItem } from "@tutao/gui-base"
+import type { SelectorItem } from "../../../gui-base/DropDownSelector"
 import type { TranslationKey } from "../../misc/LanguageViewModel"
-import { locator } from "@tutao/date-gui"
+import { locator } from "../../../date-gui/CommonLocator"
 
 export async function showSpellcheckLanguageDialog(): Promise<string> {
 	const { DesktopConfigKey } = await import("@tutao/app-env")
 	const current = await getCurrentSpellcheckLanguage()
-	const { Dialog } = await import("@tutao/gui-base")
+	const { Dialog } = await import("../../../gui-base/index")
 	const items = await getItems()
 	// this is a language code
 	const newLang = await Dialog.showDropDownSelectionDialog("spelling_label", "language_label", null, items, current)

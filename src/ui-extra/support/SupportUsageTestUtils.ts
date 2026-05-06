@@ -1,4 +1,4 @@
-import { locator } from "@tutao/date-gui"
+import { locator } from "../../date-gui/CommonLocator"
 
 export function getSupportUsageTestStage(stageNumber: number) {
 	const isPaidAccount = locator.logins.getUserController().isPaidAccount()

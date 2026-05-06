@@ -1,9 +1,9 @@
 import m, { Children, Component, Vnode } from "mithril"
-import type { MaybeTranslation } from "@tutao/main"
-import { lang } from "@tutao/main"
+import type { MaybeTranslation } from "../main/misc/LanguageViewModel"
+import { lang } from "../main/misc/LanguageViewModel"
 import type { AllIcons } from "./Icon"
 import { Icon } from "./Icon"
-import { px, size } from "@tutao/main"
+import { px, size } from "../main/gui/size"
 import { assertMainOrNode } from "@tutao/app-env"
 
 assertMainOrNode()

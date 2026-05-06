@@ -15,7 +15,7 @@ import {
 } from "@tutao/app-env"
 import { DataFile, PaymentData, sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, lazyAsync, neverNull, noOp, Nullable, ofClass, stringToUtf8Uint8Array, uint8ArrayToBase64, uint8ArrayToHex } from "@tutao/utils"
-import type { CryptoFacade } from "@tutao/worker"
+import type { CryptoFacade } from "../worker/facades/CryptoFacade"
 import type { UserManagementFacade } from "./UserManagementFacade.js"
 import type { GroupManagementFacade } from "./GroupManagementFacade.js"
 import { CounterFacade } from "@tutao/network"
@@ -24,20 +24,20 @@ import type { RsaImplementation } from "@tutao/native-bridge/worker"
 import { EntityClient } from "@tutao/network"
 import { IServiceExecutor } from "@tutao/network"
 import { BookingFacade } from "./BookingFacade.js"
-import type { UserFacade } from "@tutao/worker"
-import { PaymentInterval } from "@tutao/settings"
-import { ExposedOperationProgressTracker, OperationId } from "@tutao/main"
-import { formatNameAndAddress } from "@tutao/common"
-import type { PQFacade } from "@tutao/worker"
-import { getWhitelabelDomainInfo } from "@tutao/common"
-import type { PdfWriter } from "@tutao/pdf"
-import type { KeyLoaderFacade } from "@tutao/worker"
+import type { UserFacade } from "../worker/facades/UserFacade"
+import { PaymentInterval } from "../settings/subscription/utils/PriceUtils"
+import { ExposedOperationProgressTracker, OperationId } from "../main/OperationProgressTracker"
+import { formatNameAndAddress } from "../common/utils/CommonFormatter"
+import type { PQFacade } from "../worker/facades/PQFacade"
+import { getWhitelabelDomainInfo } from "../common/utils/CustomerUtils"
+import type { PdfWriter } from "../pdf/PdfWriter"
+import type { KeyLoaderFacade } from "../worker/facades/KeyLoaderFacade"
 import { RecoverCodeFacade } from "./RecoverCodeFacade.js"
-import type { AsymmetricCryptoFacade } from "@tutao/worker"
-import type { PublicEncryptionKeyProvider } from "@tutao/worker"
-import { isInternalUser } from "@tutao/common"
+import type { AsymmetricCryptoFacade } from "../worker/facades/AsymmetricCryptoFacade"
+import type { PublicEncryptionKeyProvider } from "../worker/facades/PublicEncryptionKeyProvider"
+import { isInternalUser } from "../common/utils/UserUtils"
 import { CacheMode } from "@tutao/network"
-import { SubscriptionApp } from "@tutao/settings"
+import { SubscriptionApp } from "../settings/subscription/utils/SubscriptionUtils"
 import {
 	_encryptKeyWithVersionedKey,
 	cryptoUtils,
@@ -397,7 +397,7 @@ export class CustomerFacade {
 	async generatePdfInvoice(invoiceNumber: string): Promise<DataFile> {
 		const invoiceData = await this.serviceExecutor.get(sysServices.InvoiceDataService, sysTypeRefs.createInvoiceDataGetIn({ invoiceNumber }))
 		const writer = await this.pdfWriter()
-		const { PdfInvoiceGenerator } = await import("@tutao/pdf")
+		const { PdfInvoiceGenerator } = await import("../pdf/index")
 		const pdfGenerator = new PdfInvoiceGenerator(writer, invoiceData, invoiceNumber, this.getCustomerId())
 		const pdfFile = await pdfGenerator.generate()
 		return {
@@ -412,7 +412,7 @@ export class CustomerFacade {
 
 	async generatePdfRecoveryDocument(recoveryCode: string, email: string): Promise<DataFile> {
 		const writer = await this.pdfWriter()
-		const { PdfRecoveryDocumentGenerator } = await import("@tutao/pdf")
+		const { PdfRecoveryDocumentGenerator } = await import("../pdf/index")
 		const pdfGenerator = new PdfRecoveryDocumentGenerator(writer, recoveryCode, email)
 		const pdfFile = await pdfGenerator.generate()
 
@@ -431,7 +431,7 @@ export class CustomerFacade {
 		const customer = await this.entityClient.load(sysTypeRefs.CustomerTypeRef, assertNotNull(this.userFacade.getUser()?.customer))
 		const customerInfo = await this.entityClient.load(sysTypeRefs.CustomerInfoTypeRef, customer.customerInfo)
 		const invoiceData = await this.serviceExecutor.get(sysServices.InvoiceDataService, sysTypeRefs.createInvoiceDataGetIn({ invoiceNumber }))
-		const { XRechnungInvoiceGenerator } = await import("@tutao/pdf")
+		const { XRechnungInvoiceGenerator } = await import("../pdf/index")
 		const xRechnungGenerator = new XRechnungInvoiceGenerator(invoiceData, invoiceNumber, this.getCustomerId(), customerInfo.registrationMailAddress)
 		const xRechnungFile = xRechnungGenerator.generate()
 		return {

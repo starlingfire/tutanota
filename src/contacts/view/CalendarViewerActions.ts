@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { IconButton } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
-import { keyManager, Shortcut } from "@tutao/main"
+import { IconButton } from "../../gui-base/IconButton"
+import { Icons } from "../../gui-base/icons/Icons"
+import { keyManager, Shortcut } from "../../main/misc/KeyManager"
 import { Keys } from "@tutao/app-env"
 
 export interface CalendarViewToolbarAttrs {

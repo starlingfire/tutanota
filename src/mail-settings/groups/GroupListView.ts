@@ -1,30 +1,30 @@
 import m, { Children } from "mithril"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
 import { LazyLoaded, memoized, noOp } from "@tutao/utils"
-import { GroupDetailsView } from "@tutao/settings"
+import { GroupDetailsView } from "../../settings/groups/GroupDetailsView"
 import * as AddGroupDialog from "./AddGroupDialog.js"
-import { Icon } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
-import { locator } from "@tutao/date-gui"
-import { ListColumnWrapper } from "@tutao/main"
+import { Icon } from "../../gui-base/Icon"
+import { Icons } from "../../gui-base/icons/Icons"
+import { locator } from "../../date-gui/CommonLocator"
+import { ListColumnWrapper } from "../../main/gui/ListColumnWrapper"
 import { assertMainOrNode, UpgradePromptType } from "@tutao/app-env"
 import { GroupDetailsModel } from "./GroupDetailsModel.js"
-import { SelectableRowContainer, SelectableRowSelectedSetter, setVisibility } from "@tutao/main"
+import { SelectableRowContainer, SelectableRowSelectedSetter, setVisibility } from "../../main/gui/SelectableRowContainer"
 import Stream from "mithril/stream"
-import { List, ListAttrs, MultiselectMode, RenderConfig } from "@tutao/gui-base"
-import { component_size } from "@tutao/main"
-import { ListElementListModel } from "@tutao/main"
+import { List, ListAttrs, MultiselectMode, RenderConfig } from "../../gui-base/List"
+import { component_size } from "../../main/gui/size"
+import { ListElementListModel } from "../../main/misc/ListElementListModel"
 import { compareGroupInfos } from "@tutao/network"
 import * as restError from "@tutao/rest-client/error"
-import { listSelectionKeyboardShortcuts, onlySingleSelection, VirtualRow } from "@tutao/gui-base"
-import { keyManager } from "@tutao/main"
-import { BaseSearchBar, BaseSearchBarAttrs } from "@tutao/gui-base"
-import { lang } from "@tutao/main"
-import { ColumnEmptyMessageBox } from "@tutao/gui-base"
-import { theme } from "@tutao/main"
-import { IconButton } from "@tutao/gui-base"
-import { ListAutoSelectBehavior } from "@tutao/main"
-import { UpdatableSettingsViewer } from "@tutao/settings"
+import { listSelectionKeyboardShortcuts, onlySingleSelection, VirtualRow } from "../../gui-base/ListUtils"
+import { keyManager } from "../../main/misc/KeyManager"
+import { BaseSearchBar, BaseSearchBarAttrs } from "../../gui-base/BaseSearchBar"
+import { lang } from "../../main/misc/LanguageViewModel"
+import { ColumnEmptyMessageBox } from "../../gui-base/ColumnEmptyMessageBox"
+import { theme } from "../../main/gui/theme"
+import { IconButton } from "../../gui-base/IconButton"
+import { ListAutoSelectBehavior } from "../../main/misc/DeviceConfig"
+import { UpdatableSettingsViewer } from "../../settings/Interfaces"
 
 assertMainOrNode()
 const className = "group-list"
@@ -133,7 +133,7 @@ export class GroupListView implements UpdatableSettingsViewer {
 			AddGroupDialog.showAddGroupDialog()
 		} else {
 			const msg = lang.makeTranslation("upgrade_text", lang.get("newPaidPlanRequired_msg") + " " + lang.get("sharedMailboxesMultiUser_msg"))
-			const wizard = await import("@tutao/settings")
+			const wizard = await import("../../settings/index")
 			await wizard.showUpgradeWizard({ upgradePromptType: UpgradePromptType.SHARED_MAILBOX, logins: locator.logins, msg })
 		}
 	}

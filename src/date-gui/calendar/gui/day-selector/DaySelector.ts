@@ -1,14 +1,14 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { assertNotNull, getStartOfDay, incrementDate, isSameDayOfDate } from "@tutao/utils"
 import { DateTime } from "luxon"
-import { Carousel } from "@tutao/gui-base"
+import { Carousel } from "../../../../gui-base/Carousel"
 import { changePeriodOnWheel, getCalendarMonth, getDayCircleClass } from "../CalendarGuiUtils.js"
-import { CalendarDay, CalendarMonth } from "@tutao/date"
-import { DefaultAnimationTime } from "@tutao/main"
-import { theme } from "@tutao/main"
-import { px, size } from "@tutao/main"
-import { styles } from "@tutao/main"
-import { ExpanderPanel } from "@tutao/gui-base"
+import { CalendarDay, CalendarMonth } from "../../../../date/CalendarUtils"
+import { DefaultAnimationTime } from "../../../../main/gui/animation/Animations"
+import { theme } from "../../../../main/gui/theme"
+import { px, size } from "../../../../main/gui/size"
+import { styles } from "../../../../main/gui/styles"
+import { ExpanderPanel } from "../../../../gui-base/Expander"
 
 export interface DaySelectorAttrs {
 	selectedDate: Date | null

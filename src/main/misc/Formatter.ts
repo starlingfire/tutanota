@@ -3,7 +3,7 @@ import { isSameDay, isSameDayOfDate, pad } from "@tutao/utils"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { TimeFormat } from "@tutao/app-env"
 import { assertMainOrNode } from "@tutao/app-env"
-import { cleanMailAddress } from "@tutao/common"
+import { cleanMailAddress } from "../../common/utils/CommonCalendarUtils"
 
 assertMainOrNode()
 

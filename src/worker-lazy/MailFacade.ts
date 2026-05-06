@@ -1,4 +1,4 @@
-import type { CryptoFacade } from "@tutao/worker"
+import type { CryptoFacade } from "../worker/facades/CryptoFacade"
 import {
 	containsId,
 	DataFile,
@@ -86,22 +86,22 @@ import {
 import { BlobFacade } from "./BlobFacade.js"
 import { EntityClient } from "@tutao/network"
 import { getEnabledMailAddressesForGroupInfo, getUserGroupMemberships, isAliasEnabledForGroupInfo } from "@tutao/network"
-import { htmlToText } from "@tutao/common"
-import { MailBodyTooLargeError } from "@tutao/common-min"
+import { htmlToText } from "../common/utils/IndexUtils"
+import { MailBodyTooLargeError } from "../common-min/MailBodyTooLargeError"
 import { OwnerEncSessionKeyProvider, UNCOMPRESSED_MAX_SIZE } from "@tutao/instance-pipeline"
-import { isDataFile, isFileReference } from "@tutao/common"
+import { isDataFile, isFileReference } from "../common/utils/FileUtils"
 import { IServiceExecutor } from "@tutao/network"
-import type { UserFacade } from "@tutao/worker"
-import { PartialRecipient, Recipient, RecipientList, RecipientType } from "@tutao/common"
+import type { UserFacade } from "../worker/facades/UserFacade"
+import { PartialRecipient, Recipient, RecipientList, RecipientType } from "../common/recipients/Recipient"
 import { NativeFileApp } from "@tutao/native-bridge/common"
-import type { LoginFacade } from "@tutao/worker"
-import type { KeyLoaderFacade } from "@tutao/worker"
-import type { PublicEncryptionKeyProvider } from "@tutao/worker"
+import type { LoginFacade } from "../worker/facades/LoginFacade"
+import type { KeyLoaderFacade } from "../worker/facades/KeyLoaderFacade"
+import type { PublicEncryptionKeyProvider } from "../worker/facades/PublicEncryptionKeyProvider"
 import { KeyVerificationMismatchError } from "@tutao/network"
 import { VerifiedPublicEncryptionKey } from "./KeyVerificationFacade"
-import { UnencryptedProcessInboxDatum } from "@tutao/main"
-import { UnencryptedPopulateClientSpamTrainingDatum } from "@tutao/spam-classifier"
-import { createSpamMailDatum, SpamMailProcessor } from "@tutao/common"
+import { UnencryptedProcessInboxDatum } from "../main/mail/model/ProcessInboxHandler"
+import { UnencryptedPopulateClientSpamTrainingDatum } from "../spam-classifier/SpamClassifierDataDealer"
+import { createSpamMailDatum, SpamMailProcessor } from "../common/utils/spamClassificationUtils/SpamMailProcessor"
 
 assertWorkerOrNode()
 type Attachments = ReadonlyArray<tutanotaTypeRefs.File | DataFile | FileReference>

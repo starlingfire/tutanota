@@ -245,7 +245,7 @@ export class WindowFacade {
 			}
 		}
 		if (isApp() || isDesktop() || isAdminClient()) {
-			const { locator } = await import("@tutao/date-gui")
+			const { locator } = await import("../../date-gui/index")
 			await locator.commonSystemFacade.reload(stringifiedArgs)
 		} else {
 			if (isSessionStorageAvailable()) {

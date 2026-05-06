@@ -21,18 +21,18 @@ import {
 import type { DatabaseEntry, DbKey, DbTransaction } from "./DbFacade.js"
 import { b64UserIdHash, DbFacade } from "./DbFacade.js"
 import { contains, defer, downcast, isNotNull, millisToDays, neverNull, promiseMap } from "@tutao/utils"
-import { filterIndexMemberships } from "@tutao/common"
+import { filterIndexMemberships } from "../common/utils/IndexUtils"
 import type { GroupData } from "./SearchTypes.js"
 import { IndexingErrorReason } from "./SearchTypes.js"
 import { ContactIndexer } from "./ContactIndexer.js"
 import { MailIndexer } from "./MailIndexer.js"
 import { IndexerCore } from "./IndexerCore.js"
-import { DbError } from "@tutao/common-min"
-import { type QueuedBatch, EventQueue } from "@tutao/common"
-import { MembershipRemovedError } from "@tutao/common-min"
-import { InvalidDatabaseStateError } from "@tutao/common-min"
+import { DbError } from "../common-min/DbError"
+import { type QueuedBatch, EventQueue } from "../common/utils/EventQueue"
+import { MembershipRemovedError } from "../common-min/MembershipRemovedError"
+import { InvalidDatabaseStateError } from "../common-min/InvalidDatabaseStateError"
 import { EntityClient } from "@tutao/network"
-import { deleteObjectStores } from "@tutao/common"
+import { deleteObjectStores } from "../common/utils/DbUtils"
 import {
 	_encryptKeyWithVersionedKey,
 	aes256EncryptSearchIndexEntry,
@@ -44,7 +44,7 @@ import {
 	random,
 	VersionedKey,
 } from "@tutao/crypto"
-import { InfoMessageHandler } from "@tutao/main"
+import { InfoMessageHandler } from "../main/gui/InfoMessageHandler"
 import {
 	ElementDataOS,
 	EncryptedIndexerMetaData,
@@ -56,12 +56,12 @@ import {
 	SearchIndexWordsIndex,
 	SearchTermSuggestionsOS,
 } from "./IndexTables.js"
-import type { KeyLoaderFacade } from "@tutao/worker"
-import { getIndexerMetaData, updateEncryptionMetadata } from "@tutao/worker-lazy"
+import type { KeyLoaderFacade } from "../worker/facades/KeyLoaderFacade"
+import { getIndexerMetaData, updateEncryptionMetadata } from "../worker-lazy/ConfigurationDatabase"
 import { Indexer, IndexerInitParams } from "./Indexer"
 import { EncryptedDbWrapper } from "./EncryptedDbWrapper"
 import { DateProvider } from "@tutao/utils"
-import { IndexingNotSupportedError } from "@tutao/common-min"
+import { IndexingNotSupportedError } from "../common-min/IndexingNotSupportedError"
 import { OutOfSyncError } from "@tutao/local-store"
 
 export type InitParams = {

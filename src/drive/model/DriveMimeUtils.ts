@@ -1,6 +1,6 @@
-import { getFileExtension } from "@tutao/common"
-import { Icons } from "@tutao/gui-base"
-import { theme } from "@tutao/main"
+import { getFileExtension } from "../../common/utils/FileUtils"
+import { Icons } from "../../gui-base/icons/Icons"
+import { theme } from "../../main/gui/theme"
 
 export enum FileType {
 	Generic,

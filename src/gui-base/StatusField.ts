@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
-import type { TranslationKey } from "@tutao/main"
-import { lang } from "@tutao/main"
+import type { TranslationKey } from "../main/misc/LanguageViewModel"
+import { lang } from "../main/misc/LanguageViewModel"
 import { assertMainOrNode } from "@tutao/app-env"
 
 assertMainOrNode()

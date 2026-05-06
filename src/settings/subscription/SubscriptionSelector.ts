@@ -1,10 +1,10 @@
 import m, { Children, Component, Vnode } from "mithril"
-import type { MaybeTranslation, TranslationKey } from "@tutao/main"
-import { lang } from "@tutao/main"
+import type { MaybeTranslation, TranslationKey } from "../../main/misc/LanguageViewModel"
+import { lang } from "../../main/misc/LanguageViewModel"
 import type { BuyOptionBoxAttr, BuyOptionDetailsAttr } from "./BuyOptionBox"
 import { BOX_MARGIN, BuyOptionBox, BuyOptionDetails, getActiveSubscriptionActionButtonReplacement } from "./BuyOptionBox"
-import type { SegmentControlItem } from "@tutao/gui-base"
-import { SegmentControl } from "@tutao/gui-base"
+import type { SegmentControlItem } from "../../gui-base/SegmentControl"
+import { SegmentControl } from "../../gui-base/SegmentControl"
 import { formatMonthlyPrice, PaymentInterval, PriceAndConfigProvider, PriceType } from "./utils/PriceUtils"
 import {
 	FeatureCategory,
@@ -15,10 +15,10 @@ import {
 	UpgradePriceType,
 } from "./FeatureListProvider"
 import { ProgrammingError } from "@tutao/app-env"
-import { Button, ButtonType } from "@tutao/gui-base"
+import { Button, ButtonType } from "../../gui-base/Button"
 import { assertNotNull, downcast, lazy, NBSP } from "@tutao/utils"
-import { px, size } from "@tutao/main"
-import { locator } from "@tutao/date-gui"
+import { px, size } from "../../main/gui/size"
+import { locator } from "../../date-gui/CommonLocator"
 import {
 	getApplePriceStr,
 	getFeaturePlaceholderReplacement,
@@ -30,7 +30,7 @@ import {
 } from "./utils/SubscriptionUtils.js"
 import { PlanTypeToName, sysTypeRefs } from "@tutao/typerefs"
 import { AvailablePlanType, isIOSApp, LegacyPlans, LegacyPrivatePlans, NewBusinessPlans, NewPersonalPlans, PaymentMethodType, PlanType } from "@tutao/app-env"
-import { PrimaryButton, PrimaryButtonAttrs } from "@tutao/gui-base"
+import { PrimaryButton, PrimaryButtonAttrs } from "../../gui-base/buttons/VariantButtons"
 
 const BusinessUseItems: SegmentControlItem<boolean>[] = [
 	{

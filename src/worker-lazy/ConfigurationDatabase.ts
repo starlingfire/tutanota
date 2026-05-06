@@ -1,4 +1,4 @@
-import { DbFacade } from "@tutao/worker-search"
+import { DbFacade } from "../worker-search/DbFacade"
 import { assertNotNull, concat, downcast, LazyLoaded, Nullable, stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
 import { ExternalImageRule, NewsletterBannerRule, OperationType } from "@tutao/app-env"
 import {
@@ -17,7 +17,7 @@ import {
 	random,
 	VersionedKey,
 } from "@tutao/crypto"
-import type { UserFacade } from "@tutao/worker"
+import type { UserFacade } from "../worker/facades/UserFacade"
 import {
 	EncryptedDbKeyBaseMetaData,
 	EncryptedIndexerMetaData,
@@ -25,14 +25,14 @@ import {
 	Metadata,
 	ObjectStoreName,
 	SpamClassificationModelOS,
-} from "@tutao/worker-search"
-import { DbError } from "@tutao/common-min"
-import type { KeyLoaderFacade } from "@tutao/worker"
+} from "../worker-search/IndexTables"
+import { DbError } from "../common-min/DbError"
+import type { KeyLoaderFacade } from "../worker/facades/KeyLoaderFacade"
 import { AutosaveFacade, decodeLocalAutosavedDraftData, encodeLocalAutosavedDraftData, LOCAL_DRAFT_KEY, LocalAutosavedDraftData } from "./AutosaveFacade"
 import { decodeSpamClassificationModel, encodeSpamClassificationModel, SpamClassifierStorageFacade } from "./SpamClassifierStorageFacade"
-import { SpamClassificationModel } from "@tutao/spam-classifier"
+import { SpamClassificationModel } from "../spam-classifier/SpamClassifier"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
-import { b64UserIdHash } from "@tutao/common"
+import { b64UserIdHash } from "../common/utils/DbUtils"
 
 const VERSION: number = 5
 const DB_KEY_PREFIX: string = "ConfigStorage"

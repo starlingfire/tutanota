@@ -1,24 +1,24 @@
 import m, { Children, Component } from "mithril"
 import type { ModalComponent } from "./Modal"
 import { modal } from "./Modal"
-import { alpha, AlphaEnum, AnimationPromise, animations, DefaultAnimationTime, opacity, transform, TransformEnum } from "@tutao/main"
-import { ease } from "@tutao/main"
-import type { MaybeTranslation, TranslationKey } from "@tutao/main"
-import { lang } from "@tutao/main"
-import type { Shortcut } from "@tutao/main"
-import { focusNext, focusPrevious, keyManager } from "@tutao/main"
-import { getElevatedBackground, theme, ThemeId } from "@tutao/main"
-import { px, size } from "@tutao/main"
+import { alpha, AlphaEnum, AnimationPromise, animations, DefaultAnimationTime, opacity, transform, TransformEnum } from "../main/gui/animation/Animations"
+import { ease } from "../main/gui/animation/Easing"
+import type { MaybeTranslation, TranslationKey } from "../main/misc/LanguageViewModel"
+import { lang } from "../main/misc/LanguageViewModel"
+import type { Shortcut } from "../main/misc/KeyManager"
+import { focusNext, focusPrevious, keyManager } from "../main/misc/KeyManager"
+import { getElevatedBackground, theme, ThemeId } from "../main/gui/theme"
+import { px, size } from "../main/gui/size"
 import { HabReminderImage, Icons } from "./icons/Icons"
-import { windowFacade } from "@tutao/main"
+import { windowFacade } from "../main/misc/WindowFacade"
 import { Button, ButtonAttrs, ButtonColor, ButtonType } from "./Button.js"
 import { DialogHeaderBar, DialogHeaderBarAttrs } from "./DialogHeaderBar"
 import { LegacyTextField, LegacyTextFieldType } from "./LegacyTextField.js"
 import type { DropDownSelectorAttrs, SelectorItemList } from "./DropDownSelector.js"
 import { DropDownSelector } from "./DropDownSelector.js"
 import { assertMainOrNode, DEFAULT_ERROR, Keys, TabIndex } from "@tutao/app-env"
-import { AriaWindow } from "@tutao/main"
-import { styles } from "@tutao/main"
+import { AriaWindow } from "../main/gui/AriaUtils"
+import { styles } from "../main/gui/styles"
 import { $Promisable, assertNotNull, getAsLazy, identity, lazy, mapLazily, MaybeLazy, newPromise, noOp, Thunk } from "@tutao/utils"
 import type { DialogInjectionRightAttrs } from "./DialogInjectionRight"
 import { DialogInjectionRight } from "./DialogInjectionRight"
@@ -699,7 +699,7 @@ export class Dialog implements ModalComponent {
 	}
 
 	static async updateReminder(allowDefer: boolean, updateConfirm: () => unknown): Promise<void> {
-		const { ImageWithOptionsDialog } = await import("@tutao/main")
+		const { ImageWithOptionsDialog } = await import("../main/index")
 
 		return newPromise((resolve) => {
 			let dialog: Dialog
@@ -802,7 +802,7 @@ export class Dialog implements ModalComponent {
 	}
 
 	static async showUnsubscribeFinishedDialog(success: boolean): Promise<void> {
-		const { ImageWithOptionsDialog } = await import("@tutao/main")
+		const { ImageWithOptionsDialog } = await import("../main/index")
 		return newPromise((resolve) => {
 			let dialog: Dialog
 
@@ -892,7 +892,7 @@ export class Dialog implements ModalComponent {
 
 			if (validationResult instanceof Promise) {
 				// breaking hard circular dependency
-				import("@tutao/main").then((module) => module.showProgressDialog("pleaseWait_msg", finalizer))
+				import("../main/index").then((module) => module.showProgressDialog("pleaseWait_msg", finalizer))
 			}
 		}
 

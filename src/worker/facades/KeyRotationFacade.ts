@@ -1,5 +1,5 @@
-import { ShareFacade } from "@tutao/worker-lazy"
-import { GroupManagementFacade } from "@tutao/worker-lazy"
+import { ShareFacade } from "../../worker-lazy/ShareFacade"
+import { GroupManagementFacade } from "../../worker-lazy/GroupManagementFacade"
 import { RecipientsNotFoundError } from "@tutao/network"
 
 import { EntityClient } from "@tutao/network"
@@ -62,7 +62,7 @@ import { PublicKeySignatureFacade } from "./PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "./AdminKeyLoaderFacade"
 import { KeyVerificationMismatchError } from "@tutao/network"
 import { RolloutAction } from "./RolloutFacade"
-import { RecoverCodeFacade } from "@tutao/worker-lazy"
+import { RecoverCodeFacade } from "../../worker-lazy/RecoverCodeFacade"
 import { brandKeyMac, KeyAuthenticationFacade } from "@tutao/network"
 
 assertWorkerOrNode()

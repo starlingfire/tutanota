@@ -1,13 +1,13 @@
 import m, { Children, Component } from "mithril"
 import SquireEditor from "squire-rte"
 import { defer } from "@tutao/utils"
-import { px } from "@tutao/main"
-import { Dialog } from "@tutao/gui-base"
-import { isMailAddress } from "@tutao/main"
+import { px } from "../../main/gui/size"
+import { Dialog } from "../../gui-base/Dialog"
+import { isMailAddress } from "../../main/misc/FormatValidator"
 import { TabIndex } from "@tutao/app-env"
-import { LegacyTextFieldType } from "@tutao/gui-base"
+import { LegacyTextFieldType } from "../../gui-base/LegacyTextField"
 import { HTML_EDITOR_LINE_HEIGHT } from "./HtmlEditor.js"
-import type { ImageHandler } from "@tutao/main"
+import type { ImageHandler } from "../../main/mailFunctionality/SharedMailUtils"
 
 type SanitizerFn = (html: string, isPaste: boolean) => DocumentFragment
 export type ImagePasteEvent = CustomEvent<{ clipboardData: DataTransfer }>

@@ -1,5 +1,5 @@
-import { lang } from "@tutao/main"
-import { ExpanderButton, ExpanderPanel } from "@tutao/gui-base"
+import { lang } from "../main/misc/LanguageViewModel"
+import { ExpanderButton, ExpanderPanel } from "../gui-base/Expander"
 import m, { Child, ChildArray, Children, ClassComponent, Component, Vnode } from "mithril"
 import Stream from "mithril/stream"
 

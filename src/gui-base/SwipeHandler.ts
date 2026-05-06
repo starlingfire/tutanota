@@ -1,4 +1,4 @@
-import { component_size, size } from "@tutao/main"
+import { component_size, size } from "../main/gui/size"
 
 export const enum DirectionLock {
 	Horizontal,

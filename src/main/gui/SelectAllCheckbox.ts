@@ -1,4 +1,4 @@
-import { pureComponent } from "@tutao/gui-base"
+import { pureComponent } from "../../gui-base/PureComponent"
 import m from "mithril"
 import { lang } from "../misc/LanguageViewModel.js"
 

@@ -1,8 +1,8 @@
 import m from "mithril"
-import { lang } from "@tutao/main"
-import { ButtonType } from "@tutao/gui-base"
+import { lang } from "../main/misc/LanguageViewModel"
+import { ButtonType } from "../gui-base/Button"
 import { assertMainOrNode } from "@tutao/app-env"
-import { show } from "@tutao/gui-base"
+import { show } from "../gui-base/NotificationOverlay"
 import { SettingsFacade } from "@tutao/native-bridge/common"
 
 assertMainOrNode()

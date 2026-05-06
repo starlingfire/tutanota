@@ -2,7 +2,7 @@ import { SqlCipherFacade } from "@tutao/native-bridge/common"
 import { TaggedSqlValue } from "@tutao/typerefs"
 import { ProgrammingError } from "@tutao/app-env"
 import { log } from "../DesktopLog.js"
-import { OfflineDbClosedError } from "@tutao/common-min"
+import { OfflineDbClosedError } from "../../common-min/OfflineDbClosedError"
 import { OfflineDbRefCounter } from "./OfflineDbRefCounter.js"
 
 const TAG = "[PerWindowSqlCipherFacade]"

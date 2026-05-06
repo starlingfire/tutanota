@@ -1,7 +1,7 @@
 import { CustomCacheHandler } from "@tutao/local-store"
 import { isSameId, sysTypeRefs } from "@tutao/typerefs"
 import { difference } from "@tutao/utils"
-import { SpamClassifierStorageFacade } from "@tutao/worker-lazy"
+import { SpamClassifierStorageFacade } from "../../../worker-lazy/SpamClassifierStorageFacade"
 import { GroupType } from "@tutao/app-env"
 import { CacheStorage } from "@tutao/local-store"
 

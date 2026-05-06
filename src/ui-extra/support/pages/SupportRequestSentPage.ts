@@ -1,16 +1,16 @@
 import m from "mithril"
 import Mithril, { Children, Component } from "mithril"
-import { Card } from "@tutao/gui-base"
-import { lang } from "@tutao/main"
+import { Card } from "../../../gui-base/Card"
+import { lang } from "../../../main/misc/LanguageViewModel"
 import { client } from "@tutao/app-env"
-import { SectionButton } from "@tutao/gui-base"
-import { windowFacade } from "@tutao/main"
-import { Icons } from "@tutao/gui-base"
+import { SectionButton } from "../../../gui-base/buttons/SectionButton"
+import { windowFacade } from "../../../main/misc/WindowFacade"
+import { Icons } from "../../../gui-base/icons/Icons"
 import { TUTA_MAIL_APP_STORE_URL, TUTA_MAIL_GOOGLE_PLAY_URL } from "@tutao/app-env"
 import { SupportDialogState } from "../SupportDialog.js"
 import { getSupportUsageTestStage } from "../SupportUsageTestUtils.js"
 import { isIOSApp } from "@tutao/app-env"
-import { DynamicColorSvg } from "@tutao/gui-base"
+import { DynamicColorSvg } from "../../../gui-base/DynamicColorSvg"
 
 type SupportRequestSentPageAttrs = {
 	data: SupportDialogState

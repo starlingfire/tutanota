@@ -1,7 +1,7 @@
 import m, { Children, Component, Vnode } from "mithril"
 import type { DialogHeaderBarAttrs } from "./DialogHeaderBar"
 import { DialogHeaderBar } from "./DialogHeaderBar"
-import { px } from "@tutao/main"
+import { px } from "../main/gui/size"
 import type { MaybeLazy } from "@tutao/utils"
 import { resolveMaybeLazy } from "@tutao/utils"
 import Stream from "mithril/stream"

@@ -1,10 +1,10 @@
-import { LegacyTextField, LegacyTextFieldType } from "@tutao/gui-base"
-import { Dialog } from "@tutao/gui-base"
-import { lang } from "@tutao/main"
+import { LegacyTextField, LegacyTextFieldType } from "../../gui-base/LegacyTextField"
+import { Dialog } from "../../gui-base/Dialog"
+import { lang } from "../../main/misc/LanguageViewModel"
 import m, { Children, Component, Vnode } from "mithril"
-import { Icons } from "@tutao/gui-base"
-import { IconButton } from "@tutao/gui-base"
-import { ButtonSize } from "@tutao/gui-base"
+import { Icons } from "../../gui-base/icons/Icons"
+import { IconButton } from "../../gui-base/IconButton"
+import { ButtonSize } from "../../gui-base/ButtonSize"
 
 export type WhitelabelCustomMetaTagsSettingsAttrs = {
 	metaTags: string

@@ -26,19 +26,19 @@ import {
 	stringToUtf8Uint8Array,
 	uint8arrayToCustomId,
 } from "@tutao/utils"
-import type { CryptoFacade } from "@tutao/worker"
-import type { DefaultEntityRestCache } from "@tutao/worker"
+import type { CryptoFacade } from "../worker/facades/CryptoFacade"
+import type { DefaultEntityRestCache } from "../worker/rest/DefaultEntityRestCache"
 import * as restError from "@tutao/rest-client/error"
 import { EntityClient, loadMultipleFromLists } from "@tutao/network"
 import { GroupManagementFacade } from "./GroupManagementFacade.js"
 import { SetupMultipleError } from "@tutao/network"
-import { ImportError } from "@tutao/common-min"
+import { ImportError } from "../common-min/ImportError"
 import { aes256RandomKey, AesKey, encryptKey, keyToBase64, sha256Hash } from "@tutao/crypto"
 import { IServiceExecutor } from "@tutao/network"
-import type { UserFacade } from "@tutao/worker"
+import type { UserFacade } from "../worker/facades/UserFacade"
 import { NativePushFacade } from "@tutao/native-bridge/common"
-import { ExposedOperationProgressTracker, OperationId } from "@tutao/main"
-import { InfoMessageHandler } from "@tutao/main"
+import { ExposedOperationProgressTracker, OperationId } from "../main/OperationProgressTracker"
+import { InfoMessageHandler } from "../main/gui/InfoMessageHandler"
 import {
 	addDaysForEventInstance,
 	addDaysForRecurringEvent,
@@ -47,13 +47,13 @@ import {
 	hasAlarmsForTheUser,
 	hasSourceUrl,
 	isBirthdayCalendar,
-} from "@tutao/date"
-import { CalendarInfo } from "@tutao/date-gui"
-import { geEventElementMaxId, getEventElementMinId } from "@tutao/common"
-import { DaysToEvents } from "@tutao/date"
-import type { EventAlarmsTuple } from "@tutao/date-gui"
+} from "../date/CalendarUtils"
+import { CalendarInfo } from "../date-gui/calendar/model/CalendarModel"
+import { geEventElementMaxId, getEventElementMinId } from "../common/utils/CommonCalendarUtils"
+import { DaysToEvents } from "../date/CalendarEventsRepository"
+import type { EventAlarmsTuple } from "../date-gui/ImportExportUtils"
 import { InstancePipeline } from "@tutao/instance-pipeline"
-import { EventWrapper } from "@tutao/calendar-view"
+import { EventWrapper } from "../calendar-view/CalendarViewModel"
 import { isOfflineError } from "@tutao/network"
 
 assertWorkerOrNode()

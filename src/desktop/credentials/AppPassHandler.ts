@@ -1,13 +1,13 @@
 import { CredentialEncryptionMode, DesktopConfigKey } from "@tutao/app-env"
 import { Aes256Key, AesKeyLength, Argon2IDExports, generateKeyFromPassphraseArgon2id, getKeyLengthInBytes } from "@tutao/crypto"
 import { base64ToUint8Array, newPromise, Thunk, uint8ArrayToBase64 } from "@tutao/utils"
-import { KeyPermanentlyInvalidatedError } from "@tutao/common-min"
+import { KeyPermanentlyInvalidatedError } from "../../common-min/KeyPermanentlyInvalidatedError"
 import { CryptoError } from "@tutao/crypto/error"
 import { CancelledError } from "@tutao/app-env"
 import { DesktopNativeCryptoFacade } from "../DesktopNativeCryptoFacade.js"
 import { DesktopConfig } from "../config/DesktopConfig.js"
 import { CommonNativeFacade } from "@tutao/native-bridge/common"
-import { LanguageViewModel } from "@tutao/main"
+import { LanguageViewModel } from "../../main/misc/LanguageViewModel"
 import { DesktopCredentialsMode } from "./CredentialCommons.js"
 
 export class AppPassHandler {

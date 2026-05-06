@@ -1,10 +1,10 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { theme } from "@tutao/main"
+import { theme } from "../../main/gui/theme"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { ContactViewer } from "./ContactViewer.js"
-import { PartialRecipient } from "@tutao/common"
-import { responsiveCardHMargin } from "@tutao/main"
-import { SearchToken } from "@tutao/common"
+import { PartialRecipient } from "../../common/recipients/Recipient"
+import { responsiveCardHMargin } from "../../main/gui/cards"
+import { SearchToken } from "../../common/utils/QueryTokenUtils"
 
 export interface ContactCardAttrs {
 	contact: tutanotaTypeRefs.Contact

@@ -6,10 +6,10 @@ import { noselect, position_absolute } from "./mixins"
 import { assertMainOrNode, isAdminClient, isApp, isDesktop } from "@tutao/app-env"
 import { getElevatedBackground, getNavigationMenuBg, isLightTheme, theme } from "./theme"
 import { goEuropeanBlue } from "./builtinThemes.js"
-import { FontIcons } from "@tutao/gui-base"
+import { FontIcons } from "../../gui-base/icons/FontIcons"
 import { DefaultAnimationTime } from "./animation/Animations.js"
-import { locator } from "@tutao/date-gui"
-import { hexToRGBAString } from "@tutao/gui-base"
+import { locator } from "../../date-gui/CommonLocator"
+import { hexToRGBAString } from "../../gui-base/Color"
 
 assertMainOrNode()
 

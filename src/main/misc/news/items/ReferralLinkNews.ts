@@ -1,7 +1,7 @@
 import { NewsListItem } from "../NewsListItem.js"
 import m, { Children } from "mithril"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { Button, ButtonAttrs, ButtonType } from "@tutao/gui-base"
+import { Button, ButtonAttrs, ButtonType } from "../../../../gui-base/Button"
 import { NewsModel } from "../NewsModel.js"
 import { getReferralLink, ReferralLinkViewer } from "./ReferralLinkViewer.js"
 import { DateProvider } from "@tutao/utils"

@@ -1,10 +1,10 @@
 import { MessageDispatcher } from "@tutao/native-bridge/shared"
-import { exposeLocalDelayed } from "@tutao/common"
+import { exposeLocalDelayed } from "../common/WorkerProxy"
 import { assertNotNull, defer, DeferredObject } from "@tutao/utils"
 import { DesktopNativeTransport } from "@tutao/native-bridge/main"
-import { BrowserWebauthn } from "@tutao/main"
+import { BrowserWebauthn } from "../main/misc/2fa/webauthn/BrowserWebauthn"
 import { Commands, Request } from "@tutao/native-bridge/shared"
-import { objToError } from "@tutao/common"
+import { objToError } from "../common/utils/ErrorUtils"
 
 export type WebToNativeRequest = "init"
 export type NativeToWebRequest = "facade"

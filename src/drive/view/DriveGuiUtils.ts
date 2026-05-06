@@ -1,12 +1,12 @@
-import { DropdownButtonAttrs, DropdownChildAttrs } from "@tutao/gui-base"
-import { lang, Translation } from "@tutao/main"
-import { Dialog } from "@tutao/gui-base"
+import { DropdownButtonAttrs, DropdownChildAttrs } from "../../gui-base/Dropdown"
+import { lang, Translation } from "../../main/misc/LanguageViewModel"
+import { Dialog } from "../../gui-base/Dialog"
 import { driveTypeRefs } from "@tutao/typerefs"
-import { DriveFolderType } from "@tutao/worker-lazy"
+import { DriveFolderType } from "../../worker-lazy/DriveFacade"
 import { FileFolderItem, FolderFolderItem, FolderItem, FolderItemId } from "./DriveUtils"
-import { DropType } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
-import { styles } from "@tutao/main"
+import { DropType } from "../../gui-base/GuiUtils"
+import { Icons } from "../../gui-base/icons/Icons"
+import { styles } from "../../main/gui/styles"
 
 export function newItemActions({
 	onNewFile,

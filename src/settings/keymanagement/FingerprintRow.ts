@@ -1,13 +1,13 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Card } from "@tutao/gui-base"
-import { IconButton } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
-import { ButtonSize } from "@tutao/gui-base"
-import { MonospaceTextDisplay } from "@tutao/gui-base"
+import { Card } from "../../gui-base/Card"
+import { IconButton } from "../../gui-base/IconButton"
+import { Icons } from "../../gui-base/icons/Icons"
+import { ButtonSize } from "../../gui-base/ButtonSize"
+import { MonospaceTextDisplay } from "../../gui-base/MonospaceTextDisplay"
 
-import { AllIcons, Icon, IconSize } from "@tutao/gui-base"
-import { MaybeTranslation } from "@tutao/main"
-import { theme } from "@tutao/main"
+import { AllIcons, Icon, IconSize } from "../../gui-base/Icon"
+import { MaybeTranslation } from "../../main/misc/LanguageViewModel"
+import { theme } from "../../main/gui/theme"
 
 type Action = {
 	onClick: (mailAddress: string) => void

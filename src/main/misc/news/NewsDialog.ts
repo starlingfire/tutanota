@@ -1,12 +1,12 @@
-import { ButtonAttrs, ButtonType } from "@tutao/gui-base"
+import { ButtonAttrs, ButtonType } from "../../../gui-base/Button"
 import m, { Component } from "mithril"
-import { DialogHeaderBar, DialogHeaderBarAttrs } from "@tutao/gui-base"
+import { DialogHeaderBar, DialogHeaderBarAttrs } from "../../../gui-base/DialogHeaderBar"
 import { lang } from "../LanguageViewModel.js"
-import { Dialog, DialogType } from "@tutao/gui-base"
+import { Dialog, DialogType } from "../../../gui-base/Dialog"
 import { Keys } from "@tutao/app-env"
 import { NewsList } from "./NewsList.js"
 import { NewsModel } from "./NewsModel.js"
-import { progressIcon } from "@tutao/gui-base"
+import { progressIcon } from "../../../gui-base/Icon"
 
 export function showNewsDialog(newsModel: NewsModel) {
 	const closeButton: ButtonAttrs = {

@@ -3,11 +3,11 @@ import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { Editor, ImagePasteEvent } from "./editor/Editor"
 import { InitAsResponseArgs, SEND_LATER_MAX_DAYS_IN_FUTURE, SEND_LATER_MIN_MINUTES_IN_FUTURE, SendAtStatus, SendMailModel } from "./SendMailModel.js"
-import { Dialog } from "@tutao/gui-base"
-import { InfoLink, lang, Translation } from "@tutao/main"
-import { MailboxDetail, MailboxModel } from "@tutao/main"
-import { checkApprovalStatus } from "@tutao/main"
-import { locator } from "@tutao/date-gui"
+import { Dialog } from "../gui-base/Dialog"
+import { InfoLink, lang, Translation } from "../main/misc/LanguageViewModel"
+import { MailboxDetail, MailboxModel } from "../main/mailFunctionality/MailboxModel"
+import { checkApprovalStatus } from "../main/misc/LoginUtils"
+import { locator } from "../date-gui/CommonLocator"
 import {
 	ALLOWED_IMAGE_FORMATS,
 	ConversationType,
@@ -26,24 +26,30 @@ import {
 	UpgradePromptType,
 } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
-import type { DialogHeaderBarAttrs } from "@tutao/gui-base"
-import { Button, ButtonColor, ButtonType } from "@tutao/gui-base"
-import { attachDropdown, createDropdown, DropdownChildAttrs } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
-import { AnimationPromise, animations, height, opacity } from "@tutao/main"
-import type { LegacyTextFieldAttrs } from "@tutao/gui-base"
-import { Autocomplete, LegacyTextField } from "@tutao/gui-base"
+import type { DialogHeaderBarAttrs } from "../gui-base/DialogHeaderBar"
+import { Button, ButtonColor, ButtonType } from "../gui-base/Button"
+import { attachDropdown, createDropdown, DropdownChildAttrs } from "../gui-base/Dropdown"
+import { Icons } from "../gui-base/icons/Icons"
+import { AnimationPromise, animations, height, opacity } from "../main/gui/animation/Animations"
+import type { LegacyTextFieldAttrs } from "../gui-base/LegacyTextField"
+import { Autocomplete, LegacyTextField } from "../gui-base/LegacyTextField"
 import { chooseAndAttachFile, cleanupInlineAttachments, createAttachmentBubbleAttrs, getConfidentialStateMessage } from "./MailEditorViewModel"
-import { ExpanderPanel } from "@tutao/gui-base"
-import { windowFacade } from "@tutao/main"
-import { UserError } from "@tutao/main"
-import { showProgressDialog } from "@tutao/main"
-import { getHtmlSanitizer, HtmlSanitizer } from "@tutao/sanitizer"
-import { DropDownSelector } from "@tutao/gui-base"
+import { ExpanderPanel } from "../gui-base/Expander"
+import { windowFacade } from "../main/misc/WindowFacade"
+import { UserError } from "../main/UserError"
+import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog"
+import { getHtmlSanitizer, HtmlSanitizer } from "../sanitizer/HtmlSanitizer"
+import { DropDownSelector } from "../gui-base/DropDownSelector"
 import { Attachment, createDataFile, DataFile, FileReference, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
-import { FileOpenError } from "@tutao/common-min"
+import { FileOpenError } from "../common-min/FileOpenError"
 import { assertNotNull, cleanMatch, debounce, downcast, isNotNull, lazy, noOp, ofClass, throttle, typedValues } from "@tutao/utils"
-import { createInlineImage, replaceCidsWithInlineImages, replaceInlineImagesWithCids, showDownloadProgressDialog, showUndoMailSnackbar } from "@tutao/mail-view"
+import {
+	createInlineImage,
+	replaceCidsWithInlineImages,
+	replaceInlineImagesWithCids,
+	showDownloadProgressDialog,
+	showUndoMailSnackbar,
+} from "../mail-view/MailGuiUtils"
 import { client } from "@tutao/app-env"
 import { appendEmailSignature } from "./signature/Signature"
 import { showTemplatePopupInEditor } from "./templates/view/TemplatePopup"
@@ -51,34 +57,34 @@ import { registerTemplateShortcutListener } from "./templates/view/TemplateShort
 import { TemplatePopupModel } from "./templates/model/TemplatePopupModel"
 import { createKnowledgeBaseDialogInjection } from "./knowledgebase/view/KnowledgeBaseDialog"
 import { KnowledgeBaseModel } from "./knowledgebase/model/KnowledgeBaseModel"
-import { styles } from "@tutao/main"
-import { showMinimizedMailEditor } from "@tutao/mail-view"
-import { MinimizedMailEditorViewModel, SaveErrorReason, SaveStatus, SaveStatusEnum } from "@tutao/main"
-import { fileListToArray, isTutanotaFile } from "@tutao/common"
-import { parseMailtoUrl } from "@tutao/main"
+import { styles } from "../main/gui/styles"
+import { showMinimizedMailEditor } from "../mail-view/MinimizedMailEditorOverlay"
+import { MinimizedMailEditorViewModel, SaveErrorReason, SaveStatus, SaveStatusEnum } from "../main/mail/model/MinimizedMailEditorViewModel"
+import { fileListToArray, isTutanotaFile } from "../common/utils/FileUtils"
+import { parseMailtoUrl } from "../main/misc/parsing/MailAddressParser"
 import { CancelledError } from "@tutao/app-env"
-import { Shortcut } from "@tutao/main"
-import { Recipients, RecipientType } from "@tutao/common"
-import { showUserError } from "@tutao/main"
-import { MailRecipientsTextField } from "@tutao/main"
-import { getContactDisplayName } from "@tutao/main"
-import { ResolvableRecipient } from "@tutao/main"
+import { Shortcut } from "../main/misc/KeyManager"
+import { Recipients, RecipientType } from "../common/recipients/Recipient"
+import { showUserError } from "../main/misc/ErrorHandlerImpl"
+import { MailRecipientsTextField } from "../main/gui/MailRecipientsTextField"
+import { getContactDisplayName } from "../main/contactsFunctionality/ContactUtils"
+import { ResolvableRecipient } from "../main/RecipientsModel"
 
-import { animateToolbar, RichTextToolbar } from "@tutao/gui-base"
-import { readLocalFiles } from "@tutao/main"
-import { IconButton, IconButtonAttrs } from "@tutao/gui-base"
-import { ToggleButton, ToggleButtonAttrs } from "@tutao/gui-base"
-import { ButtonSize } from "@tutao/gui-base"
-import { DialogInjectionRightAttrs } from "@tutao/gui-base"
+import { animateToolbar, RichTextToolbar } from "../gui-base/RichTextToolbar"
+import { readLocalFiles } from "../main/file/FileController"
+import { IconButton, IconButtonAttrs } from "../gui-base/IconButton"
+import { ToggleButton, ToggleButtonAttrs } from "../gui-base/buttons/ToggleButton"
+import { ButtonSize } from "../gui-base/ButtonSize"
+import { DialogInjectionRightAttrs } from "../gui-base/DialogInjectionRight"
 import { KnowledgebaseDialogContentAttrs } from "./knowledgebase/view/KnowledgeBaseDialogContent.js"
-import { RecipientsSearchModel } from "@tutao/main"
-import { AttachmentBubble } from "@tutao/main"
-import { ContentBlockingStatus } from "@tutao/mail-view"
-import { canSeeTutaLinks } from "@tutao/gui-base"
-import { InfoBannerButtonAttrs, InfoBanner } from "@tutao/gui-base"
-import { isCustomizationEnabledForCustomer } from "@tutao/common"
-import { PasswordField } from "@tutao/main"
-import { InlineImages } from "@tutao/main"
+import { RecipientsSearchModel } from "../main/misc/RecipientsSearchModel"
+import { AttachmentBubble } from "../main/gui/AttachmentBubble"
+import { ContentBlockingStatus } from "../mail-view/MailViewerViewModel"
+import { canSeeTutaLinks } from "../gui-base/GuiUtils"
+import { InfoBannerButtonAttrs, InfoBanner } from "../gui-base/InfoBanner"
+import { isCustomizationEnabledForCustomer } from "../common/utils/CustomerUtils"
+import { PasswordField } from "../main/misc/passwords/PasswordField"
+import { InlineImages } from "../main/mailFunctionality/inlineImagesUtils"
 import {
 	checkAttachmentSize,
 	createNewContact,
@@ -86,23 +92,23 @@ import {
 	getEnabledMailAddressesWithUser,
 	getMailAddressDisplayText,
 	RecipientField,
-} from "@tutao/main"
-import { mailLocator } from "@tutao/main"
+} from "../main/mailFunctionality/SharedMailUtils"
+import { mailLocator } from "../main/mailLocator"
 
-import { isDarkTheme, theme } from "@tutao/main"
-import { px, size } from "@tutao/main"
+import { isDarkTheme, theme } from "../main/gui/theme"
+import { px, size } from "../main/gui/size"
 
-import type { AutosaveFacade, LocalAutosavedDraftData } from "@tutao/worker-lazy"
+import type { AutosaveFacade, LocalAutosavedDraftData } from "../worker-lazy/AutosaveFacade"
 import { showOverwriteDraftDialog, showOverwriteRemoteDraftDialog } from "./OverwriteDraftDialogs"
-import { DatePicker } from "@tutao/date-gui"
-import { TimePicker, TimePickerAttrs } from "@tutao/date-gui"
-import { Time } from "@tutao/date"
-import { getStartOfTheWeekOffsetForUser } from "@tutao/main"
-import { getTimeFormatForUser } from "@tutao/common"
-import { showNotAvailableForFreeDialog } from "@tutao/main"
-import { deviceConfig } from "@tutao/main"
-import { showInfoSnackbar } from "@tutao/gui-base"
-import { loadMailDetails } from "@tutao/mail-view"
+import { DatePicker } from "../date-gui/calendar/gui/pickers/DatePicker"
+import { TimePicker, TimePickerAttrs } from "../date-gui/calendar/gui/pickers/TimePicker"
+import { Time } from "../date/Time"
+import { getStartOfTheWeekOffsetForUser } from "../main/misc/weekOffset"
+import { getTimeFormatForUser } from "../common/utils/UserUtils"
+import { showNotAvailableForFreeDialog } from "../main/misc/SubscriptionDialogs"
+import { deviceConfig } from "../main/misc/DeviceConfig"
+import { showInfoSnackbar } from "../gui-base/SnackBar"
+import { loadMailDetails } from "../mail-view/MailViewerUtils"
 import { isOfflineError } from "@tutao/network"
 
 // Interval where we save drafts locally.
@@ -545,7 +551,7 @@ export class MailEditor implements Component<MailEditorAttrs> {
 					{
 						label: "add_action",
 						click: () => {
-							import("@tutao/settings").then(({ showAddOrEditNotificationEmailDialog }) =>
+							import("../settings/index").then(({ showAddOrEditNotificationEmailDialog }) =>
 								showAddOrEditNotificationEmailDialog(locator.logins.getUserController()),
 							)
 						},
@@ -553,7 +559,7 @@ export class MailEditor implements Component<MailEditorAttrs> {
 					{
 						label: "edit_action",
 						click: () => {
-							import("@tutao/settings").then(({ showAddOrEditNotificationEmailDialog }) =>
+							import("../settings/index").then(({ showAddOrEditNotificationEmailDialog }) =>
 								showAddOrEditNotificationEmailDialog(locator.logins.getUserController(), model.getSelectedNotificationLanguageCode()),
 							)
 						},
@@ -1049,7 +1055,7 @@ export class MailEditor implements Component<MailEditorAttrs> {
 				contextButtons.push({
 					label: "editContact_label",
 					click: () => {
-						import("@tutao/contacts").then(({ ContactEditor }) => new ContactEditor(entity, recipient.contact).show())
+						import("../contacts/index").then(({ ContactEditor }) => new ContactEditor(entity, recipient.contact).show())
 					},
 				})
 			} else {
@@ -1059,7 +1065,7 @@ export class MailEditor implements Component<MailEditorAttrs> {
 						// contact list
 						contactModel.getContactListId().then((contactListId: Id) => {
 							const newContact = createNewContact(locator.logins.getUserController().user, recipient.address, recipient.name)
-							import("@tutao/contacts").then(({ ContactEditor }) => {
+							import("../contacts/index").then(({ ContactEditor }) => {
 								// external users don't see edit buttons
 								new ContactEditor(entity, newContact, assertNotNull(contactListId), createdContactReceiver).show()
 							})
@@ -1277,7 +1283,7 @@ async function createMailEditorDialog(model: SendMailModel, blockExternalContent
 					showInfoSnackbar("emailSent_msg")
 				}
 
-				const { handleRatingByEvent } = await import("@tutao/settings")
+				const { handleRatingByEvent } = await import("../settings/index")
 				void handleRatingByEvent("Mail")
 			}
 		} catch (e) {

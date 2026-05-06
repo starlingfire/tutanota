@@ -1,10 +1,10 @@
 import m, { Component, Vnode } from "mithril"
-import { Theme, theme } from "@tutao/main"
-import { px, size } from "@tutao/main"
-import { Translation } from "@tutao/main"
+import { Theme, theme } from "../../../main/gui/theme"
+import { px, size } from "../../../main/gui/size"
+import { Translation } from "../../../main/misc/LanguageViewModel"
 import { CAMPAIGN_NAME, PlanBoxPosition } from "../utils/PlanSelectorUtils"
-import { DynamicColorSvg } from "@tutao/gui-base"
-import { styles } from "@tutao/main"
+import { DynamicColorSvg } from "../../../gui-base/DynamicColorSvg"
+import { styles } from "../../../main/gui/styles"
 
 interface PromotionRibbonAttrs {
 	translation: Translation

@@ -1,6 +1,6 @@
-import type { TranslationKey } from "@tutao/main"
+import type { TranslationKey } from "../../../main/misc/LanguageViewModel"
 import { downcast, isEmpty, LazyLoaded } from "@tutao/utils"
-import { locator } from "@tutao/date-gui"
+import { locator } from "../../../date-gui/CommonLocator"
 import { entityUpdateUtils, getClientType, getPaymentMethodType, PlanTypeToName, sysServices, sysTypeRefs } from "@tutao/typerefs"
 import {
 	AccountType,

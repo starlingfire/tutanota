@@ -1,10 +1,10 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { lang } from "@tutao/main"
+import { lang } from "../main/misc/LanguageViewModel"
 import { neverNull } from "@tutao/utils"
-import { Icons } from "@tutao/gui-base"
-import { attachDropdown } from "@tutao/gui-base"
-import { IconButton } from "@tutao/gui-base"
-import { ButtonSize } from "@tutao/gui-base"
+import { Icons } from "../gui-base/icons/Icons"
+import { attachDropdown } from "../gui-base/Dropdown"
+import { IconButton } from "../gui-base/IconButton"
+import { ButtonSize } from "../gui-base/ButtonSize"
 
 export interface IdentifierRowAttrs {
 	name: string

@@ -1,7 +1,7 @@
-import type { HtmlSanitizer } from "@tutao/sanitizer"
+import type { HtmlSanitizer } from "../../sanitizer/HtmlSanitizer"
 import { noOp } from "@tutao/utils"
 import { convertTextToHtml } from "./Formatter.js"
-import { prepareCalendarDescription } from "@tutao/common"
+import { prepareCalendarDescription } from "../../common/utils/CommonCalendarUtils"
 
 export class SanitizedTextViewModel {
 	private sanitizedText: string | null = null

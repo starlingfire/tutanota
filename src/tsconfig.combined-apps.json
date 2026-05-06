@@ -38,6 +38,7 @@
 		"../libs/luxon.js",
 		"../libs/tensorflow-platform-stub.js"
 	],
+	"exclude": ["common/dist"],
 	"compilerOptions": {
 		"rootDir": "..",
 		"outDir": "../build/common",

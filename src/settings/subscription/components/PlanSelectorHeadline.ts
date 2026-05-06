@@ -1,8 +1,8 @@
 import m, { Component, Vnode } from "mithril"
-import { AllIcons, Icon, IconSize } from "@tutao/gui-base"
-import { theme } from "@tutao/main"
-import { Translation } from "@tutao/main"
-import { px } from "@tutao/main"
+import { AllIcons, Icon, IconSize } from "../../../gui-base/Icon"
+import { theme } from "../../../main/gui/theme"
+import { Translation } from "../../../main/misc/LanguageViewModel"
+import { px } from "../../../main/gui/size"
 
 interface PlanSelectorHeadlineAttrs {
 	translation: Translation

@@ -1,10 +1,10 @@
 import { getEtId, GroupTypeNameByCode, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { GroupType, ShareCapability } from "@tutao/app-env"
-import { lang } from "@tutao/main"
+import { lang } from "../main/misc/LanguageViewModel"
 import { downcast, ofClass, promiseMap } from "@tutao/utils"
 import type { EntityClient } from "@tutao/network"
 import * as restError from "@tutao/rest-client/error"
-import { UserController } from "@tutao/main"
+import { UserController } from "../main/UserController"
 
 /**
  * Whether or not a user has a given capability for a shared group. If the group type is not shareable, this will always return false

@@ -5,7 +5,7 @@ import { defer } from "@tutao/utils"
 import { NativeInterface, WebGlobalDispatcher } from "@tutao/native-bridge/common"
 import { AndroidNativeTransport, DesktopNativeTransport, IosNativeTransport } from "@tutao/native-bridge/main"
 import { Request, Transport } from "@tutao/native-bridge/shared"
-import { objToError } from "@tutao/common"
+import { objToError } from "../common/utils/ErrorUtils"
 
 assertMainOrNode()
 

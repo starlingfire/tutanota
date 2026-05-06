@@ -29,8 +29,8 @@ import {
 	WeekStart,
 } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
-import { LoginController } from "@tutao/main"
-import { IProgressMonitor } from "@tutao/common"
+import { LoginController } from "../main/LoginController"
+import { IProgressMonitor } from "../common/utils/ProgressMonitor"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import {
@@ -46,36 +46,42 @@ import {
 	isBirthdayCalendar,
 	isEventBetweenDays,
 	isSameEventInstance,
-} from "@tutao/date"
-import { isAllDayEvent } from "@tutao/common"
-import { CalendarEventModel, CalendarOperation, EventSaveResult, EventType, getNonOrganizerAttendees } from "@tutao/date-gui"
-import { askIfShouldSendCalendarUpdatesToAttendees, getEventType, shouldDisplayEvent } from "@tutao/date-gui"
-import { ReceivedGroupInvitationsModel } from "@tutao/sharing"
-import type { CalendarInfo, CalendarInfoBase, CalendarModel } from "@tutao/date-gui"
-import { EventController } from "@tutao/main"
+} from "../date/CalendarUtils"
+import { isAllDayEvent } from "../common/utils/CommonCalendarUtils"
+import {
+	CalendarEventModel,
+	CalendarOperation,
+	EventSaveResult,
+	EventType,
+	getNonOrganizerAttendees,
+} from "../date-gui/calendar/gui/eventeditor-model/CalendarEventModel"
+import { askIfShouldSendCalendarUpdatesToAttendees, getEventType, shouldDisplayEvent } from "../date-gui/calendar/gui/CalendarGuiUtils"
+import { ReceivedGroupInvitationsModel } from "../sharing/model/ReceivedGroupInvitationsModel"
+import type { CalendarInfo, CalendarInfoBase, CalendarModel } from "../date-gui/calendar/model/CalendarModel"
+import { EventController } from "../main/EventController"
 import { EntityClient } from "@tutao/network"
-import { ProgressTracker } from "@tutao/main"
-import { deviceConfig, DeviceConfig } from "@tutao/main"
+import { ProgressTracker } from "../main/ProgressTracker"
+import { deviceConfig, DeviceConfig } from "../main/misc/DeviceConfig"
 import type { EventDragHandlerCallbacks } from "./EventDragHandler"
-import { CalendarEventsRepository, DaysToEvents } from "@tutao/date"
-import { CalendarEventPreviewViewModel } from "@tutao/date-gui"
+import { CalendarEventsRepository, DaysToEvents } from "../date/CalendarEventsRepository"
+import { CalendarEventPreviewViewModel } from "../date-gui/calendar/gui/eventpopup/CalendarEventPreviewViewModel"
 
-import { MailboxModel } from "@tutao/main"
-import { getEnabledMailAddressesWithUser } from "@tutao/main"
-import { ContactModel } from "@tutao/main"
-import { lang } from "@tutao/main"
-import { CalendarContactPreviewViewModel } from "@tutao/date-gui"
-import { Dialog } from "@tutao/gui-base"
-import { SearchToken } from "@tutao/common"
-import { GroupNameData, GroupSettingsModel } from "@tutao/sharing"
-import { EventEditorDialog } from "@tutao/date-gui"
-import { showPlanUpgradeRequiredDialog } from "@tutao/main"
-import { formatDate, formatTime } from "@tutao/main"
-import { Icons } from "@tutao/gui-base"
-import { SyncStatus } from "@tutao/date-gui"
-import { CalendarSidebarRowIconData } from "@tutao/date-gui"
-import { Time } from "@tutao/date"
-import { getTimeFormatForUser } from "@tutao/common"
+import { MailboxModel } from "../main/mailFunctionality/MailboxModel"
+import { getEnabledMailAddressesWithUser } from "../main/mailFunctionality/SharedMailUtils"
+import { ContactModel } from "../main/contactsFunctionality/ContactModel"
+import { lang } from "../main/misc/LanguageViewModel"
+import { CalendarContactPreviewViewModel } from "../date-gui/calendar/gui/eventpopup/CalendarContactPreviewViewModel"
+import { Dialog } from "../gui-base/Dialog"
+import { SearchToken } from "../common/utils/QueryTokenUtils"
+import { GroupNameData, GroupSettingsModel } from "../sharing/model/GroupSettingsModel"
+import { EventEditorDialog } from "../date-gui/calendar/gui/eventeditor-view/CalendarEventEditDialog"
+import { showPlanUpgradeRequiredDialog } from "../main/misc/SubscriptionDialogs"
+import { formatDate, formatTime } from "../main/misc/Formatter"
+import { Icons } from "../gui-base/icons/Icons"
+import { SyncStatus } from "../date-gui/ImportExportUtils"
+import { CalendarSidebarRowIconData } from "../date-gui/calendar/gui/CalendarSidebarRow"
+import { Time } from "../date/Time"
+import { getTimeFormatForUser } from "../common/utils/UserUtils"
 
 export interface EventWrapperFlags {
 	/**

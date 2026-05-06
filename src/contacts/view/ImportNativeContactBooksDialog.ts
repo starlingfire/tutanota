@@ -1,9 +1,9 @@
-import { Dialog, DialogType } from "@tutao/gui-base"
+import { Dialog, DialogType } from "../../gui-base/Dialog"
 import { ContactBook } from "@tutao/native-bridge/common"
 import m, { Children } from "mithril"
-import { Checkbox } from "@tutao/gui-base"
+import { Checkbox } from "../../gui-base/Checkbox"
 import { defer } from "@tutao/utils"
-import { lang } from "@tutao/main"
+import { lang } from "../../main/misc/LanguageViewModel"
 
 /**
  * Displays a list of contact books to import contacts from.

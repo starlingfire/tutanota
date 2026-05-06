@@ -1,15 +1,15 @@
 import m from "mithril"
 import { CancelledError } from "@tutao/app-env"
 import { assertMainOrNode } from "@tutao/app-env"
-import { locator } from "@tutao/date-gui"
-import { modal } from "@tutao/gui-base"
-import { showUpgradeDialog } from "@tutao/main"
-import { CALENDAR_PREFIX, CONTACTS_PREFIX, SEARCH_PREFIX, SETTINGS_PREFIX } from "@tutao/main"
+import { locator } from "../date-gui/CommonLocator"
+import { modal } from "../gui-base/Modal"
+import { showUpgradeDialog } from "../main/gui/nav/NavFunctions"
+import { CALENDAR_PREFIX, CONTACTS_PREFIX, SEARCH_PREFIX, SETTINGS_PREFIX } from "../main/misc/RouteChange"
 import { last } from "@tutao/utils"
 import { CloseEventBusOption, SECOND_MS, UpgradePromptType } from "@tutao/app-env"
 import { MobileFacade } from "@tutao/native-bridge/common"
-import { styles } from "@tutao/main"
-import { WebsocketConnectivityModel } from "@tutao/main"
+import { styles } from "../main/gui/styles"
+import { WebsocketConnectivityModel } from "../main/misc/WebsocketConnectivityModel"
 import { TopLevelView } from "../TopLevelView.js"
 import stream from "mithril/stream"
 
@@ -99,7 +99,7 @@ export class WebMobileFacade implements MobileFacade {
 	}
 
 	async keyboardSizeChanged(newSize: number): Promise<void> {
-		const { windowFacade } = await import("@tutao/main")
+		const { windowFacade } = await import("../main/index")
 		return windowFacade.onKeyboardSizeChanged(newSize)
 	}
 

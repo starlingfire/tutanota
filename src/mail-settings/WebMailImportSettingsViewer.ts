@@ -1,8 +1,8 @@
 import m, { Children } from "mithril"
-import { lang } from "@tutao/main"
-import { PrimaryButton } from "@tutao/gui-base"
-import { UpdatableSettingsViewer } from "@tutao/settings"
-import { mailLocator } from "@tutao/main"
+import { lang } from "../main/misc/LanguageViewModel"
+import { PrimaryButton } from "../gui-base/buttons/VariantButtons"
+import { UpdatableSettingsViewer } from "../settings/Interfaces"
+import { mailLocator } from "../main/mailLocator"
 import { Mode } from "@tutao/app-env"
 import { entityUpdateUtils } from "@tutao/typerefs"
 

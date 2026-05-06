@@ -1,5 +1,5 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import type { SearchBar, SearchBarAttrs } from "@tutao/search"
+import type { SearchBar, SearchBarAttrs } from "../search/SearchBar"
 import { LazyLoaded } from "@tutao/utils"
 
 /**
@@ -9,7 +9,7 @@ import { LazyLoaded } from "@tutao/utils"
  */
 export class LazySearchBar implements ClassComponent<SearchBarAttrs> {
 	private static searchBar: LazyLoaded<SearchBar> = new LazyLoaded(async () => {
-		const { searchBar } = await import("@tutao/search")
+		const { searchBar } = await import("../search/index")
 		m.redraw()
 		return searchBar
 	})

@@ -1,5 +1,5 @@
 import { AddressToName, MailAddressNameChanger } from "./MailAddressTableModel.js"
-import { MailAddressFacade } from "@tutao/worker-lazy"
+import { MailAddressFacade } from "../../worker-lazy/MailAddressFacade"
 
 /**
  *  A {@link MailAddressNameChanger} intended for admins to set names for aliases bound to user mailboxes.

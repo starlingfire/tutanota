@@ -1,5 +1,5 @@
 import m from "mithril"
-import { LoginController } from "@tutao/main"
+import { LoginController } from "../main/LoginController"
 
 /**
  * Handles requests for opening settings paths from native.

@@ -11,7 +11,7 @@ import { ApplicationWindow } from "../ApplicationWindow.js"
 import { ElectronWebContentsTransport, IpcConfig } from "./ElectronWebContentsTransport.js"
 import { MessageDispatcher } from "@tutao/native-bridge/shared"
 import { DesktopCommonSystemFacade } from "../DesktopCommonSystemFacade.js"
-import { objToError } from "@tutao/common"
+import { objToError } from "../../common/utils/ErrorUtils"
 
 export interface SendingFacades {
 	desktopFacade: DesktopFacade

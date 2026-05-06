@@ -1,12 +1,12 @@
-import { SendMailModel } from "@tutao/mail-editor"
-import { CalendarNotificationSender } from "@tutao/calendar-view"
-import { LoginController } from "@tutao/main"
+import { SendMailModel } from "../../../../mail-editor/SendMailModel"
+import { CalendarNotificationSender } from "../../../../calendar-view/CalendarNotificationSender"
+import { LoginController } from "../../../../main/LoginController"
 import { clone, tutanotaTypeRefs } from "@tutao/typerefs"
 import { AccountType, CalendarAttendeeStatus, ProgrammingError } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
-import { UserError } from "@tutao/main"
+import { UserError } from "../../../../main/UserError"
 import { getNonOrganizerAttendees } from "./CalendarEventModel.js"
-import { UpgradeRequiredError } from "@tutao/main"
+import { UpgradeRequiredError } from "../../../../main/UpgradeRequiredError"
 
 /** all the people that may be interested in changes to an event get stored in these models.
  * if one of them is null, it's because there is no one that needs that kind of update.
@@ -47,7 +47,7 @@ export class CalendarNotificationModel {
 			(sendModels.updateModel != null || sendModels.cancelModel != null || sendModels.inviteModel != null) &&
 			!(await hasPlanWithInvites(this.loginController))
 		) {
-			const { getAvailablePlansWithCalendarInvites } = await import("@tutao/settings")
+			const { getAvailablePlansWithCalendarInvites } = await import("../../../../settings/index")
 			throw new UpgradeRequiredError("upgradeRequired_msg", await getAvailablePlansWithCalendarInvites())
 		}
 		// we need to exclude the exclusions that are only there because of altered instances specifically

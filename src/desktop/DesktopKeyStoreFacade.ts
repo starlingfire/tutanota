@@ -3,7 +3,7 @@ import { DesktopNativeCryptoFacade } from "./DesktopNativeCryptoFacade"
 import { log } from "./DesktopLog"
 import { getFromMap } from "@tutao/utils"
 import { Aes256Key, base64ToKey, keyToBase64 } from "@tutao/crypto"
-import { DeviceStorageUnavailableError } from "@tutao/common-min"
+import { DeviceStorageUnavailableError } from "../common-min/DeviceStorageUnavailableError"
 import { CancelledError } from "@tutao/app-env"
 
 interface NativeKeySpec {

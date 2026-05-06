@@ -1,5 +1,5 @@
 import { AddressToName, MailAddressNameChanger } from "./MailAddressTableModel.js"
-import { MailboxModel } from "@tutao/main"
+import { MailboxModel } from "../../main/mailFunctionality/MailboxModel"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { EntityClient } from "@tutao/network"
 import { findAndRemove } from "@tutao/utils"

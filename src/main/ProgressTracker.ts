@@ -1,6 +1,6 @@
 import stream from "mithril/stream"
-import { IProgressMonitor, ProgressMonitorId } from "@tutao/common"
-import { EstimatingProgressMonitor } from "@tutao/common"
+import { IProgressMonitor, ProgressMonitorId } from "../common/utils/ProgressMonitor"
+import { EstimatingProgressMonitor } from "../common/utils/EstimatingProgressMonitor"
 import { takeFromMap } from "@tutao/utils"
 
 export type ExposedProgressTracker = Pick<

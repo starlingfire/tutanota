@@ -35,12 +35,12 @@ import {
 } from "@tutao/native-bridge/common"
 import { isAdminClient, isBrowser, isDesktop, Mode, ProgrammingError } from "@tutao/app-env"
 import { EntityClient } from "@tutao/network"
-import { deviceConfig } from "@tutao/main"
-import { CalendarFacade } from "@tutao/worker-lazy"
-import { LoginController } from "@tutao/main"
+import { deviceConfig } from "../main/misc/DeviceConfig"
+import { CalendarFacade } from "../worker-lazy/CalendarFacade"
+import { LoginController } from "../main/LoginController"
 import { WebMobileFacade } from "./WebMobileFacade.js"
 import { AppType } from "@tutao/app-env"
-import { CryptoFacade } from "@tutao/worker"
+import { CryptoFacade } from "../worker/facades/CryptoFacade"
 
 export type NativeInterfaces = {
 	native: NativeInterfaceMain

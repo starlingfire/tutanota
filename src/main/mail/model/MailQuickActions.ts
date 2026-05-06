@@ -6,7 +6,7 @@ import { getIndentedFolderNameForDropdown, getPathToFolderString } from "./MailU
 import { Router } from "../../gui/ScopedRouter"
 import { getElementId } from "@tutao/typerefs"
 import { lang } from "../../misc/LanguageViewModel"
-import { IndentedFolder } from "@tutao/common"
+import { IndentedFolder } from "../../../common/mail/FolderSystem"
 import { MAIL_PREFIX } from "../../misc/RouteChange"
 import { QuickAction } from "../../misc/quickactions/QuickActionsModel"
 
@@ -29,7 +29,7 @@ export async function quickMailActions(
 		const newEmailAction: QuickAction = {
 			description: `${mailboxName} ${lang.getTranslationText("newMail_action")}`,
 			exec: async () => {
-				const { newMailEditor } = await import("@tutao/mail-editor")
+				const { newMailEditor } = await import("../../../mail-editor/index")
 				const dialog = await newMailEditor(mailboxDetail)
 				dialog?.show()
 			},

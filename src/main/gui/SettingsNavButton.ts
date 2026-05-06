@@ -1,9 +1,9 @@
-import { Icon, IconSize, lazyIcon } from "@tutao/gui-base"
+import { Icon, IconSize, lazyIcon } from "../../gui-base/Icon"
 import { lang, MaybeTranslation } from "../misc/LanguageViewModel.js"
-import { ClickHandler } from "@tutao/gui-base"
+import { ClickHandler } from "../../gui-base/GuiUtils"
 import m, { Children, Component, Vnode } from "mithril"
-import { BaseButton } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
+import { BaseButton } from "../../gui-base/buttons/BaseButton"
+import { Icons } from "../../gui-base/icons/Icons"
 import { lazyStringValue } from "@tutao/utils"
 
 export interface SettingsNavButtonAttrs {

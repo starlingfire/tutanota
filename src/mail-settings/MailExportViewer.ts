@@ -1,11 +1,11 @@
 import m, { Children } from "mithril"
 import { assertMainOrNode } from "@tutao/app-env"
-import { lang } from "@tutao/main"
-import { UpdatableSettingsViewer } from "@tutao/settings"
-import { mailLocator } from "@tutao/main"
+import { lang } from "../main/misc/LanguageViewModel"
+import { UpdatableSettingsViewer } from "../settings/Interfaces"
+import { mailLocator } from "../main/mailLocator"
 import { MailExportSettings } from "./MailExportSettings"
-import { MailExportController } from "@tutao/native-main"
-import { PrimaryButton } from "@tutao/gui-base"
+import { MailExportController } from "../native-main/MailExportController"
+import { PrimaryButton } from "../gui-base/buttons/VariantButtons"
 import { isDesktop, Mode } from "@tutao/app-env"
 
 assertMainOrNode()

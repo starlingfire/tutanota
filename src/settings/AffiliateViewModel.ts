@@ -1,5 +1,5 @@
 import { IServiceExecutor } from "@tutao/network"
-import { locator } from "@tutao/date-gui"
+import { locator } from "../date-gui/CommonLocator"
 import { sysServices } from "@tutao/typerefs"
 import { sysTypeRefs } from "@tutao/typerefs"
 

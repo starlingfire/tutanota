@@ -1,18 +1,18 @@
 import { entityUpdateUtils, getElementId, getEtId, getLetId, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
 import { EntityClient } from "@tutao/network"
 import { knowledgeBaseSearch } from "./KnowledgeBaseSearchFilter.js"
-import type { LanguageCode } from "@tutao/main"
-import { lang } from "@tutao/main"
+import type { LanguageCode } from "../../../main/misc/LanguageViewModel"
+import { lang } from "../../../main/misc/LanguageViewModel"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { ShareCapability } from "@tutao/app-env"
 import { downcast, LazyLoaded, noOp, promiseMap, SortedArray } from "@tutao/utils"
 import type { TemplateGroupInstance } from "../../templates/model/TemplateGroupModel.js"
 import { loadTemplateGroupInstance } from "../../templates/model/TemplatePopupModel.js"
-import type { UserController } from "@tutao/main"
-import { hasCapabilityOnGroup } from "@tutao/sharing"
+import type { UserController } from "../../../main/UserController"
+import { hasCapabilityOnGroup } from "../../../sharing/GroupUtils"
 
-import { EventController } from "@tutao/main"
+import { EventController } from "../../../main/EventController"
 import { OperationType } from "@tutao/app-env"
 
 type KnowledgeBaseEntry = tutanotaTypeRefs.KnowledgeBaseEntry

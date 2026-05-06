@@ -1,11 +1,11 @@
-import { Autocapitalize, LegacyTextField, LegacyTextFieldType } from "@tutao/gui-base"
-import { lang, MaybeTranslation, TranslationKey } from "@tutao/main"
+import { Autocapitalize, LegacyTextField, LegacyTextFieldType } from "../gui-base/LegacyTextField"
+import { lang, MaybeTranslation, TranslationKey } from "../main/misc/LanguageViewModel"
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
-import { Icons } from "@tutao/gui-base"
-import { animations, height, opacity } from "@tutao/main"
-import { attachDropdown } from "@tutao/gui-base"
-import { IconButton } from "@tutao/gui-base"
-import { ButtonSize } from "@tutao/gui-base"
+import { Icons } from "../gui-base/icons/Icons"
+import { animations, height, opacity } from "../main/gui/animation/Animations"
+import { attachDropdown } from "../gui-base/Dropdown"
+import { IconButton } from "../gui-base/IconButton"
+import { ButtonSize } from "../gui-base/ButtonSize"
 
 export type AggregateEditorAttrs<AggregateType> = {
 	value: string

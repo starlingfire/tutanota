@@ -1,7 +1,7 @@
 import { assertMainOrNodeBoot } from "@tutao/app-env"
 import { client } from "@tutao/app-env"
 import { isColorLight } from "./Color.js"
-import { theme } from "@tutao/main"
+import { theme } from "../main/gui/theme"
 import { isApp } from "@tutao/app-env"
 
 assertMainOrNodeBoot()

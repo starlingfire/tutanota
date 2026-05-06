@@ -1,6 +1,6 @@
 import type { App } from "electron"
 import type { WindowManager } from "./DesktopWindowManager"
-import { isMailAddress } from "@tutao/main"
+import { isMailAddress } from "../main/misc/FormatValidator"
 import { log } from "./DesktopLog"
 import type { TimeoutSetter } from "@tutao/utils"
 import { NetExports } from "./ElectronExportTypes"

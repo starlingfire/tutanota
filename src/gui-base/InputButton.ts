@@ -1,7 +1,7 @@
 import m, { ClassComponent, Component, Vnode } from "mithril"
-import { theme } from "@tutao/main"
+import { theme } from "../main/gui/theme"
 import { SingleLineTextField } from "./SingleLineTextField.js"
-import { px, size } from "@tutao/main"
+import { px, size } from "../main/gui/size"
 import { LegacyTextFieldType } from "./LegacyTextField.js"
 import { TabIndex } from "@tutao/app-env"
 

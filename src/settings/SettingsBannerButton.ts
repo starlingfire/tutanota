@@ -1,8 +1,8 @@
-import { TranslationKey } from "@tutao/main"
-import { ClickHandler } from "@tutao/gui-base"
+import { TranslationKey } from "../main/misc/LanguageViewModel"
+import { ClickHandler } from "../gui-base/GuiUtils"
 import m from "mithril"
-import { BannerButton } from "@tutao/gui-base"
-import { theme } from "@tutao/main"
+import { BannerButton } from "../gui-base/buttons/BannerButton"
+import { theme } from "../main/gui/theme"
 
 /// Renders a banner button used in the onboarding wizard and notification permission dialog
 export function renderSettingsBannerButton(text: TranslationKey, onclick: ClickHandler, isDisabled?: boolean, classes?: string) {

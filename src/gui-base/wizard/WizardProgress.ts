@@ -2,9 +2,9 @@ import m, { Component, Vnode } from "mithril"
 import type { WizardProgressViewItem } from "./WizardController"
 import { Icon, IconSize } from "../Icon"
 import { Icons } from "../icons/Icons"
-import { theme } from "@tutao/main"
-import { component_size, layout_size, px, size } from "@tutao/main"
-import { styles } from "@tutao/main"
+import { theme } from "../../main/gui/theme"
+import { component_size, layout_size, px, size } from "../../main/gui/size"
+import { styles } from "../../main/gui/styles"
 
 export interface WizardProgressAttrs {
 	progressState: WizardProgressViewItem[]

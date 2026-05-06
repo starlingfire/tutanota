@@ -9,7 +9,7 @@ import type {
 	SearchIndexMetaDataRow,
 } from "./SearchTypes"
 import { calculateNeededSpaceForNumber, calculateNeededSpaceForNumbers, decodeNumberBlock, decodeNumbers, encodeNumbers } from "./SearchIndexEncoding"
-import { getIdFromEncSearchIndexEntry } from "@tutao/common"
+import { getIdFromEncSearchIndexEntry } from "../common/utils/IndexUtils"
 
 export function encryptIndexKeyBase64(key: Aes256Key, indexKey: string, dbIv: Uint8Array): Base64 {
 	return uint8ArrayToBase64(encryptIndexKeyUint8Array(key, indexKey, dbIv))

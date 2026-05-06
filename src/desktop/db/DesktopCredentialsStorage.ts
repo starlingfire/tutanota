@@ -1,7 +1,7 @@
 import { log } from "../DesktopLog.js"
 import { Database } from "@signalapp/sqlcipher"
 import fs from "node:fs"
-import { OfflineDbClosedError } from "@tutao/common-min"
+import { OfflineDbClosedError } from "../../common-min/OfflineDbClosedError"
 import { CryptoError } from "@tutao/crypto/error"
 import { SqlValue } from "@tutao/typerefs"
 import { CredentialEncryptionMode, CredentialType } from "@tutao/app-env"

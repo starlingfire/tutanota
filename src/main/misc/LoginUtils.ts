@@ -1,19 +1,19 @@
 import type { LoginController } from "../LoginController"
-import { Dialog } from "@tutao/gui-base"
+import { Dialog } from "../../gui-base/Dialog"
 import { generatedIdToTimestamp, getCustomerApprovalStatus, sysTypeRefs } from "@tutao/typerefs"
 import { lang, LanguageCode, languageCodeToTag, LanguageNames, MaybeTranslation } from "./LanguageViewModel"
 import * as restError from "@tutao/rest-client/error"
 import { CancelledError } from "@tutao/app-env"
-import type { ResetAction } from "@tutao/ui-extra"
+import type { ResetAction } from "../../ui-extra/recover/RecoverLoginDialog"
 import { showProgressDialog } from "../gui/dialogs/ProgressDialog"
 import { UserError } from "../UserError"
 import { noOp, ofClass } from "@tutao/utils"
 import { showUserError } from "./ErrorHandlerImpl"
-import type { ReferralData, SubscriptionParameters } from "@tutao/settings"
-import { locator } from "@tutao/date-gui"
-import { CredentialAuthenticationError } from "@tutao/common-min"
+import type { ReferralData, SubscriptionParameters } from "../../settings/subscription/UpgradeSubscriptionWizard"
+import { locator } from "../../date-gui/CommonLocator"
+import { CredentialAuthenticationError } from "../../common-min/CredentialAuthenticationError"
 import { Params } from "mithril"
-import { LoginState } from "@tutao/login"
+import { LoginState } from "../../login/LoginViewModel"
 import { showApprovalNeededMessageDialog } from "./ApprovalNeededMessageDialog.js"
 import { deviceConfig } from "./DeviceConfig"
 import { CacheMode } from "@tutao/network"
@@ -82,7 +82,7 @@ export async function checkApprovalStatus(logins: LoginController, includeInvoic
 		const confirmed = await Dialog.upgradeReminder(lang.get("upgradeReminderTitle_msg"), message)
 		if (confirmed) {
 			// fire-and-forget since the wizard only resolves after the upgrade is done.
-			import("@tutao/settings").then((module) =>
+			import("../../settings/index").then((module) =>
 				module.showUpgradeWizard({
 					logins,
 
@@ -170,7 +170,7 @@ export function getLoginErrorStateAndMessage(error: Error): { errorMessage: Mayb
 }
 
 export async function showSignupDialog(urlParams: Params) {
-	const { canSubscribeToPlan } = await import("@tutao/settings")
+	const { canSubscribeToPlan } = await import("../../settings/index")
 
 	const subscriptionParams = getSubscriptionParameters(urlParams)
 	const registrationDataId = getRegistrationDataIdFromParams(urlParams)
@@ -188,7 +188,7 @@ export async function showSignupDialog(urlParams: Params) {
 	await showProgressDialog(
 		"loading_msg",
 		locator.worker.initialized.then(async () => {
-			const { loadSignupWizard } = await import("@tutao/settings")
+			const { loadSignupWizard } = await import("../../settings/index")
 			await loadSignupWizard(subscriptionParams, registrationDataId, referralData, availablePlans)
 		}),
 	).catch(
@@ -275,7 +275,7 @@ export function getBusinessOnly(urlParams: Params): boolean {
 }
 
 async function loadRedeemGiftCardWizard(urlHash: string): Promise<Dialog> {
-	const wizard = await import("@tutao/settings")
+	const wizard = await import("../../settings/index")
 	return wizard.loadRedeemGiftCardWizard(urlHash)
 }
 
@@ -293,6 +293,6 @@ export async function showGiftCardDialog(urlHash: string) {
 }
 
 export async function showRecoverDialog(mailAddress: string, resetAction: ResetAction) {
-	const dialog = await import("@tutao/ui-extra")
+	const dialog = await import("../../ui-extra/index")
 	dialog.show(mailAddress, resetAction)
 }

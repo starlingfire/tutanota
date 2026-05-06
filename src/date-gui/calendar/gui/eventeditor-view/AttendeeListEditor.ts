@@ -1,35 +1,35 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { RecipientType } from "@tutao/common"
-import { ToggleButton } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
-import { ButtonSize } from "@tutao/gui-base"
-import { lang } from "@tutao/main"
+import { RecipientType } from "../../../../common/recipients/Recipient"
+import { ToggleButton } from "../../../../gui-base/buttons/ToggleButton"
+import { Icons } from "../../../../gui-base/icons/Icons"
+import { ButtonSize } from "../../../../gui-base/ButtonSize"
+import { lang } from "../../../../main/misc/LanguageViewModel"
 import { CalendarAttendeeStatus, UpgradePromptType } from "@tutao/app-env"
-import { RecipientsSearchModel } from "@tutao/main"
-import { Guest } from "@tutao/calendar-view"
-import { theme } from "@tutao/main"
-import { IconButton } from "@tutao/gui-base"
-import { component_size, px, size } from "@tutao/main"
+import { RecipientsSearchModel } from "../../../../main/misc/RecipientsSearchModel"
+import { Guest } from "../../../../calendar-view/CalendarInvites"
+import { theme } from "../../../../main/gui/theme"
+import { IconButton } from "../../../../gui-base/IconButton"
+import { component_size, px, size } from "../../../../main/gui/size"
 import { CalendarEventWhoModel } from "../eventeditor-model/CalendarEventWhoModel.js"
-import { LoginController } from "@tutao/main"
+import { LoginController } from "../../../../main/LoginController"
 import { CalendarEventModel, CalendarOperation } from "../eventeditor-model/CalendarEventModel.js"
-import { showPlanUpgradeRequiredDialog } from "@tutao/main"
+import { showPlanUpgradeRequiredDialog } from "../../../../main/misc/SubscriptionDialogs"
 import { hasPlanWithInvites } from "../eventeditor-model/CalendarNotificationModel.js"
-import { Dialog } from "@tutao/gui-base"
+import { Dialog } from "../../../../gui-base/Dialog"
 
 import { AttendingItem, calendarAttendeeStatusText, createAttendingItems } from "../CalendarGuiUtils.js"
-import { Card } from "@tutao/gui-base"
-import { Select, SelectAttributes } from "@tutao/gui-base"
+import { Card } from "../../../../gui-base/Card"
+import { Select, SelectAttributes } from "../../../../gui-base/Select"
 import stream from "mithril/stream"
 import { OrganizerSelectItem } from "./CalendarEventEditView.js"
 import { GuestPicker } from "../pickers/GuestPicker.js"
-import { IconMessageBox } from "@tutao/gui-base"
-import { PasswordInput } from "@tutao/main"
-import { Switch } from "@tutao/gui-base"
-import { Divider } from "@tutao/main"
-import { getContactDisplayName } from "@tutao/main"
+import { IconMessageBox } from "../../../../gui-base/ColumnEmptyMessageBox"
+import { PasswordInput } from "../../../../main/gui/PasswordInput"
+import { Switch } from "../../../../gui-base/Switch"
+import { Divider } from "../../../../main/gui/Divider"
+import { getContactDisplayName } from "../../../../main/contactsFunctionality/ContactUtils"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { cleanMailAddress } from "@tutao/common"
+import { cleanMailAddress } from "../../../../common/utils/CommonCalendarUtils"
 import { AccountType } from "@tutao/app-env"
 
 export type AttendeeListEditorAttrs = {
@@ -124,7 +124,7 @@ export class AttendeeListEditor implements Component<AttendeeListEditorAttrs> {
 							if (!(await hasPlanWithInvites(logins)) && !this.hasPlanWithInvites) {
 								if (logins.getUserController().user.accountType === AccountType.EXTERNAL) return
 								if (logins.getUserController().isGlobalAdmin()) {
-									const { getAvailablePlansWithEventInvites } = await import("@tutao/settings")
+									const { getAvailablePlansWithEventInvites } = await import("../../../../settings/index")
 									const plansWithEventInvites = await getAvailablePlansWithEventInvites()
 									if (plansWithEventInvites.length === 0) return
 									//entity event updates are too slow to call updateBusinessFeature()
@@ -264,7 +264,7 @@ export class AttendeeListEditor implements Component<AttendeeListEditorAttrs> {
 							? m(IconButton, {
 									title: "sendMail_alt",
 									click: async () =>
-										(await import("@tutao/contacts")).writeMail(
+										(await import("../../../../contacts/index")).writeMail(
 											organizer,
 											lang.get("repliedToEventInvite_msg", {
 												"{event}": model.editModels.summary.content,

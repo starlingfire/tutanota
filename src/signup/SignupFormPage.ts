@@ -1,12 +1,12 @@
 import m, { ClassComponent, Vnode } from "mithril"
-import { WizardStepComponentAttrs } from "@tutao/gui-base"
+import { WizardStepComponentAttrs } from "../gui-base/wizard/WizardStep"
 import { SignupViewModel } from "./SignupView"
-import { createAccount } from "@tutao/settings"
+import { createAccount } from "../settings/subscription/utils/PaymentUtils"
 import { SignupFormNew } from "./components/SignupFormNew"
-import { lang } from "@tutao/main"
-import { theme } from "@tutao/main"
-import { layout_size, px, size } from "@tutao/main"
-import { styles } from "@tutao/main"
+import { lang } from "../main/misc/LanguageViewModel"
+import { theme } from "../main/gui/theme"
+import { layout_size, px, size } from "../main/gui/size"
+import { styles } from "../main/gui/styles"
 import { PlanType } from "@tutao/app-env"
 
 export class SignupFormPage implements ClassComponent<WizardStepComponentAttrs<SignupViewModel>> {

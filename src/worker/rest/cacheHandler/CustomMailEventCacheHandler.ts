@@ -1,8 +1,8 @@
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, lazy, lazyAsync } from "@tutao/utils"
-import { MailIndexer } from "@tutao/worker-search"
+import { MailIndexer } from "../../../worker-search/MailIndexer"
 import { CustomCacheHandler } from "@tutao/local-store"
-import { OfflineStoragePersistence } from "@tutao/worker-search"
+import { OfflineStoragePersistence } from "../../../worker-search/OfflineStoragePersistence"
 
 /**
  * Handles telling the indexer to index or un-index mail data on updates.

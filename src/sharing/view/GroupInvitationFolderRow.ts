@@ -1,12 +1,12 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { component_size } from "@tutao/main"
+import { component_size } from "../../main/gui/size"
 import { getCapabilityText } from "../GroupUtils"
 import { downcast } from "@tutao/utils"
 import { showGroupInvitationDialog } from "./ReceivedGroupInvitationDialog.js"
-import { Icons } from "@tutao/gui-base"
-import type { AllIcons } from "@tutao/gui-base"
-import { IconButton } from "@tutao/gui-base"
-import { getMailAddressDisplayText } from "@tutao/main"
+import { Icons } from "../../gui-base/icons/Icons"
+import type { AllIcons } from "../../gui-base/Icon"
+import { IconButton } from "../../gui-base/IconButton"
+import { getMailAddressDisplayText } from "../../main/mailFunctionality/SharedMailUtils"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 export type GroupInvitationFolderRowAttrs = {

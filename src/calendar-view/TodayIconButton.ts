@@ -1,9 +1,9 @@
-import { IconButtonAttrs } from "@tutao/gui-base"
+import { IconButtonAttrs } from "../gui-base/IconButton"
 import m, { Children, Component, Vnode } from "mithril"
-import { Icons } from "@tutao/gui-base"
-import { BaseButton } from "@tutao/gui-base"
-import { Icon, IconSize } from "@tutao/gui-base"
-import { theme } from "@tutao/main"
+import { Icons } from "../gui-base/icons/Icons"
+import { BaseButton } from "../gui-base/buttons/BaseButton"
+import { Icon, IconSize } from "../gui-base/Icon"
+import { theme } from "../main/gui/theme"
 
 type TodayIconButtonAttrs = Pick<IconButtonAttrs, "click">
 

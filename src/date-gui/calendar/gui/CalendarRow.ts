@@ -1,16 +1,16 @@
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import m, { Children, VnodeDOM } from "mithril"
 
-import { SelectableRowContainer, SelectableRowContainerAttrs, SelectableRowSelectedSetter } from "@tutao/main"
-import { setHTMLElementTextWithHighlighting, VirtualRow } from "@tutao/gui-base"
-import { getTimeZone } from "@tutao/date"
-import { ViewHolder } from "@tutao/gui-base"
-import { styles } from "@tutao/main"
-import { DefaultAnimationTime } from "@tutao/main"
+import { SelectableRowContainer, SelectableRowContainerAttrs, SelectableRowSelectedSetter } from "../../../main/gui/SelectableRowContainer"
+import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../../gui-base/ListUtils"
+import { getTimeZone } from "../../../date/CalendarUtils"
+import { ViewHolder } from "../../../gui-base/List"
+import { styles } from "../../../main/gui/styles"
+import { DefaultAnimationTime } from "../../../main/gui/animation/Animations"
 
 import { formatEventDuration, getEventColor } from "./CalendarGuiUtils.js"
-import { GroupColors } from "@tutao/calendar-view"
-import { SearchToken } from "@tutao/common"
+import { GroupColors } from "../../../calendar-view/CalendarView"
+import { SearchToken } from "../../../common/utils/QueryTokenUtils"
 import { CalendarInfoBase } from "../model/CalendarModel"
 
 type CalendarEvent = tutanotaTypeRefs.CalendarEvent

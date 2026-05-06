@@ -1,6 +1,6 @@
 import m, { Component, Vnode } from "mithril"
 import { lang, TranslationKey } from "../../misc/LanguageViewModel"
-import { BaseButton } from "@tutao/gui-base"
+import { BaseButton } from "../../../gui-base/buttons/BaseButton"
 import { component_size, px, size } from "../size"
 import { theme } from "../theme"
 

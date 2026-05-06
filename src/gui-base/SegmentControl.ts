@@ -1,7 +1,7 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { px } from "@tutao/main"
-import { theme } from "@tutao/main"
-import { goEuropeanBlue } from "@tutao/main"
+import { px } from "../main/gui/size"
+import { theme } from "../main/gui/theme"
+import { goEuropeanBlue } from "../main/gui/builtinThemes"
 
 export type SegmentControlItem<T> = {
 	name: string

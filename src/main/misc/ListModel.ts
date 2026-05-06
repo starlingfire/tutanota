@@ -1,4 +1,4 @@
-import { ListLoadingState, ListState } from "@tutao/gui-base"
+import { ListLoadingState, ListState } from "../../gui-base/List"
 import {
 	assertNonNull,
 	defer,
@@ -20,7 +20,7 @@ import {
 } from "@tutao/utils"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
-import { ListFetchResult, PageSize } from "@tutao/gui-base"
+import { ListFetchResult, PageSize } from "../../gui-base/ListUtils"
 import { ListAutoSelectBehavior } from "./DeviceConfig.js"
 import { isOfflineError } from "@tutao/network"
 

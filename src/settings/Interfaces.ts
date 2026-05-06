@@ -1,8 +1,8 @@
 import { Children, Component } from "mithril"
 import { TopLevelAttrs } from "../TopLevelView.js"
-import { DrawerMenuAttrs } from "@tutao/main"
-import { AppHeaderAttrs } from "@tutao/main"
-import { LoginController } from "@tutao/main"
+import { DrawerMenuAttrs } from "../main/gui/nav/DrawerMenu"
+import { AppHeaderAttrs } from "../main/gui/Header"
+import { LoginController } from "../main/LoginController"
 import { entityUpdateUtils } from "@tutao/typerefs"
 
 /** UI component shown in the second column of settings. */

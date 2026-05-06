@@ -1,11 +1,11 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { NavButton } from "@tutao/gui-base"
+import { NavButton } from "../../gui-base/NavButton"
 import { font_size } from "./size"
 import { CALENDAR_PREFIX, CONTACTS_PREFIX, DRIVE_PREFIX, MAIL_PREFIX, SEARCH_PREFIX } from "../misc/RouteChange"
 import { FeatureType } from "@tutao/app-env"
-import { locator } from "@tutao/date-gui"
-import { isDriveEnabled } from "@tutao/common"
-import { Icons } from "@tutao/gui-base"
+import { locator } from "../../date-gui/CommonLocator"
+import { isDriveEnabled } from "../../common/drive/DriveUtils"
+import { Icons } from "../../gui-base/icons/Icons"
 
 type Attrs = void
 const fontSize = font_size.small

@@ -1,11 +1,11 @@
 import m, { Component, Vnode } from "mithril"
-import { lang } from "@tutao/main"
-import { TitleSection } from "@tutao/main"
-import { Icons } from "@tutao/gui-base"
-import { theme } from "@tutao/main"
-import { Card } from "@tutao/gui-base"
-import { ExternalLink } from "@tutao/gui-base"
-import { PrimaryButton } from "@tutao/gui-base"
+import { lang } from "../../../main/misc/LanguageViewModel"
+import { TitleSection } from "../../../main/gui/TitleSection"
+import { Icons } from "../../../gui-base/icons/Icons"
+import { theme } from "../../../main/gui/theme"
+import { Card } from "../../../gui-base/Card"
+import { ExternalLink } from "../../../gui-base/ExternalLink"
+import { PrimaryButton } from "../../../gui-base/buttons/VariantButtons"
 
 type VerificationErrorRejectPageAttrs = {
 	contactMailAddress: string

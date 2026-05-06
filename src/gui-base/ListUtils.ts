@@ -1,11 +1,11 @@
 import { ListElement } from "@tutao/typerefs"
-import { Shortcut } from "@tutao/main"
+import { Shortcut } from "../main/misc/KeyManager"
 import { Keys } from "@tutao/app-env"
 import { mapLazily, NBSP } from "@tutao/utils"
 import { ListState, MultiselectMode } from "./List.js"
 import { Children } from "mithril"
-import { ListElementListModel } from "@tutao/main"
-import { SearchToken, splitTextForHighlighting } from "@tutao/common"
+import { ListElementListModel } from "../main/misc/ListElementListModel"
+import { SearchToken, splitTextForHighlighting } from "../common/utils/QueryTokenUtils"
 import { isBrowser } from "@tutao/app-env"
 
 export const ACTION_DISTANCE = 150

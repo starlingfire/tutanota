@@ -1,5 +1,5 @@
 import { remove } from "@tutao/utils"
-import { DownloadProgressInfo, UploadProgressInfo } from "@tutao/common"
+import { DownloadProgressInfo, UploadProgressInfo } from "../common/drive/DriveTypes"
 
 export type UploadListener = (info: UploadProgressInfo) => unknown
 export type DownloadListener = (info: DownloadProgressInfo) => unknown

@@ -1,9 +1,9 @@
 import m from "mithril"
-import { assertSystemFolderOfType } from "@tutao/main"
+import { assertSystemFolderOfType } from "../main/mail/model/MailUtils"
 import { getElementId } from "@tutao/typerefs"
-import { LoginController } from "@tutao/main"
-import { MailModel } from "@tutao/main"
-import { MailboxModel } from "@tutao/main"
+import { LoginController } from "../main/LoginController"
+import { MailModel } from "../main/mail/model/MailModel"
+import { MailboxModel } from "../main/mailFunctionality/MailboxModel"
 import { MailSetKind } from "@tutao/app-env"
 
 /**

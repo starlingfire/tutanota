@@ -1,21 +1,21 @@
 import { CommonNativeFacade } from "@tutao/native-bridge/common"
-import { lang, MaybeTranslation, TranslationKey } from "@tutao/main"
+import { lang, MaybeTranslation, TranslationKey } from "../main/misc/LanguageViewModel"
 import { decodeBase64, lazyAsync, newPromise, noOp, ofClass } from "@tutao/utils"
 import { CancelledError } from "@tutao/app-env"
-import { UserError } from "@tutao/main"
+import { UserError } from "../main/UserError"
 import m from "mithril"
-import { Dialog } from "@tutao/gui-base"
-import { AttachmentType, getAttachmentType } from "@tutao/main"
-import { showRequestPasswordDialog } from "@tutao/main"
-import { LoginController } from "@tutao/main"
-import { MailboxModel } from "@tutao/main"
+import { Dialog } from "../gui-base/Dialog"
+import { AttachmentType, getAttachmentType } from "../main/gui/AttachmentBubble"
+import { showRequestPasswordDialog } from "../main/misc/passwords/PasswordRequestDialog"
+import { LoginController } from "../main/LoginController"
+import { MailboxModel } from "../main/mailFunctionality/MailboxModel"
 import { UsageTestController } from "@tutao/usagetests"
 import { NativeFileApp } from "@tutao/native-bridge/common"
 import { NativePushServiceApp } from "./NativePushServiceApp.js"
-import { locator } from "@tutao/date-gui"
+import { locator } from "../date-gui/CommonLocator"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { CalendarOpenAction } from "@tutao/native-bridge/common"
-import { BlobFacade } from "@tutao/worker-lazy"
+import { BlobFacade } from "../worker-lazy/BlobFacade"
 import { isDesktop, isHighestTierPlan } from "@tutao/app-env"
 import { AppType } from "@tutao/app-env"
 
@@ -35,7 +35,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 	) {}
 
 	async sendLogs(logs: string): Promise<void> {
-		const { showSendErrorDialog } = await import("@tutao/main")
+		const { showSendErrorDialog } = await import("../main/index")
 
 		await this.logins.waitForFullLogin()
 		return await showSendErrorDialog({
@@ -47,7 +47,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 
 	async openContactEditor(contactId: string): Promise<void> {
 		await this.logins.waitForFullLogin()
-		const { ContactEditor } = await import("@tutao/contacts")
+		const { ContactEditor } = await import("../contacts/index")
 		const decodedContactId = decodeBase64("utf-8", contactId)
 		const idParts = decodedContactId.split("/")
 		try {
@@ -78,8 +78,8 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 		subject: string,
 		mailToUrlString: string,
 	): Promise<void> {
-		const { newMailEditorFromTemplate, newMailtoUrlMailEditor } = await import("@tutao/mail-editor")
-		const signatureModule = await import("@tutao/mail-editor")
+		const { newMailEditorFromTemplate, newMailtoUrlMailEditor } = await import("../mail-editor/index")
+		const signatureModule = await import("../mail-editor/index")
 		await this.logins.waitForPartialLogin()
 		const mailboxDetails = await this.mailboxModel.getUserMailboxDetails()
 
@@ -177,7 +177,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 	}
 
 	async showAlertDialog(translationKey: string): Promise<void> {
-		const { Dialog } = await import("@tutao/gui-base")
+		const { Dialog } = await import("../gui-base/index")
 		return Dialog.message(translationKey as TranslationKey)
 	}
 
@@ -190,7 +190,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 	 * don't support bcrypt for this one.
 	 */
 	async promptForNewPassword(title: string, oldPassword: string | null): Promise<string> {
-		const [{ Dialog }, { PasswordForm, PasswordModel }] = await Promise.all([import("@tutao/gui-base"), import("@tutao/settings")])
+		const [{ Dialog }, { PasswordForm, PasswordModel }] = await Promise.all([import("../gui-base/index"), import("../settings/index")])
 		const model = new PasswordModel(this.usageTestController, this.logins, {
 			checkOldPassword: false,
 			enforceStrength: false,
@@ -220,7 +220,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 	}
 
 	async promptForPassword(title: string): Promise<string> {
-		const { Dialog } = await import("@tutao/gui-base")
+		const { Dialog } = await import("../gui-base/index")
 
 		return newPromise((resolve, reject) => {
 			const dialog = showRequestPasswordDialog({

@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { px } from "@tutao/main"
-import { DefaultAnimationTime } from "@tutao/main"
+import { px } from "../main/gui/size"
+import { DefaultAnimationTime } from "../main/gui/animation/Animations"
 import { displayOverlay } from "./Overlay"
 import type { ButtonAttrs } from "./Button.js"
 import { Button, ButtonType } from "./Button.js"

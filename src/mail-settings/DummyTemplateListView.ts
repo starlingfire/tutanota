@@ -1,13 +1,13 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { ListColumnWrapper } from "@tutao/main"
-import { theme } from "@tutao/main"
-import { ColumnEmptyMessageBox } from "@tutao/gui-base"
-import { createInitialTemplateListIfAllowed } from "@tutao/mail-editor"
+import { ListColumnWrapper } from "../main/gui/ListColumnWrapper"
+import { theme } from "../main/gui/theme"
+import { ColumnEmptyMessageBox } from "../gui-base/ColumnEmptyMessageBox"
+import { createInitialTemplateListIfAllowed } from "../mail-editor/templates/TemplateGroupUtils"
 import { showTemplateEditor } from "./TemplateEditor"
-import { BaseSearchBar, BaseSearchBarAttrs } from "@tutao/gui-base"
-import { lang } from "@tutao/main"
-import { IconButton } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
+import { BaseSearchBar, BaseSearchBarAttrs } from "../gui-base/BaseSearchBar"
+import { lang } from "../main/misc/LanguageViewModel"
+import { IconButton } from "../gui-base/IconButton"
+import { Icons } from "../gui-base/icons/Icons"
 
 export type DummyTemplateListViewAttrs = void
 

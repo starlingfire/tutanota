@@ -1,22 +1,28 @@
 import m from "mithril"
-import { Dialog } from "@tutao/gui-base"
-import { lang, TranslationKey } from "@tutao/main"
+import { Dialog } from "../gui-base/Dialog"
+import { lang, TranslationKey } from "../main/misc/LanguageViewModel"
 import { assertMainOrNode, InboxRuleType, MailSetKind, UpgradePromptType } from "@tutao/app-env"
-import { isDomainName, isMailAddress, isRegularExpression } from "@tutao/main"
-import { getInboxRuleTypeNameMapping } from "@tutao/main"
+import { isDomainName, isMailAddress, isRegularExpression } from "../main/misc/FormatValidator"
+import { getInboxRuleTypeNameMapping } from "../main/mail/model/InboxRuleHandler"
 import { elementIdPart, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
-import type { MailboxDetail } from "@tutao/main"
+import type { MailboxDetail } from "../main/mailFunctionality/MailboxModel"
 import stream from "mithril/stream"
-import { DropDownSelector } from "@tutao/gui-base"
-import { Autocapitalize, LegacyTextField } from "@tutao/gui-base"
+import { DropDownSelector } from "../gui-base/DropDownSelector"
+import { Autocapitalize, LegacyTextField } from "../gui-base/LegacyTextField"
 import { neverNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
-import { showNotAvailableForFreeDialog } from "@tutao/main"
-import { locator } from "@tutao/date-gui"
-import { mailLocator } from "@tutao/main"
-import { assertSystemFolderOfType, getExistingRuleForType, getFolderName, getIndentedFolderNameForDropdown, getPathToFolderString } from "@tutao/main"
-import type { IndentedFolder } from "@tutao/common"
-import { Checkbox } from "@tutao/gui-base"
+import { showNotAvailableForFreeDialog } from "../main/misc/SubscriptionDialogs"
+import { locator } from "../date-gui/CommonLocator"
+import { mailLocator } from "../main/mailLocator"
+import {
+	assertSystemFolderOfType,
+	getExistingRuleForType,
+	getFolderName,
+	getIndentedFolderNameForDropdown,
+	getPathToFolderString,
+} from "../main/mail/model/MailUtils"
+import type { IndentedFolder } from "../common/mail/FolderSystem"
+import { Checkbox } from "../gui-base/Checkbox"
 import { isOfflineError } from "@tutao/network"
 
 assertMainOrNode()

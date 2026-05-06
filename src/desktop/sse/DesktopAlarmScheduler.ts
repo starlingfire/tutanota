@@ -3,12 +3,12 @@ import type { DesktopNotifier } from "../notifications/DesktopNotifier"
 import type { WindowManager } from "../DesktopWindowManager"
 import type { DesktopAlarmStorage } from "./DesktopAlarmStorage"
 import { log } from "../DesktopLog"
-import type { AlarmScheduler } from "@tutao/date"
+import type { AlarmScheduler } from "../../date/AlarmScheduler"
 
 import { sysTypeRefs } from "@tutao/typerefs"
 
-import { formatNotificationForDisplay } from "@tutao/main"
-import { isAllDayEvent } from "@tutao/common"
+import { formatNotificationForDisplay } from "../../main/misc/Formatter"
+import { isAllDayEvent } from "../../common/utils/CommonCalendarUtils"
 
 export class DesktopAlarmScheduler {
 	constructor(

@@ -1,4 +1,4 @@
-import { FolderSystem, IndentedFolder } from "@tutao/common"
+import { FolderSystem, IndentedFolder } from "../../../common/mail/FolderSystem"
 import { isFolderReadOnly, isSameId, MOVE_SYSTEM_FOLDERS, sortCompareByReverseId, tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, first } from "@tutao/utils"
 import { MailModel } from "./MailModel.js"

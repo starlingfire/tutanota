@@ -3,7 +3,7 @@ import type { ButtonAttrs } from "./Button.js"
 import { Button } from "./Button.js"
 import type { lazy, MaybeLazy } from "@tutao/utils"
 import { resolveMaybeLazy } from "@tutao/utils"
-import { lang, MaybeTranslation } from "@tutao/main"
+import { lang, MaybeTranslation } from "../main/misc/LanguageViewModel"
 
 //If there is left/right Children it will override left/right
 export type DialogHeaderBarAttrs = {

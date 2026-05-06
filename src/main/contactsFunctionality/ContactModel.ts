@@ -7,11 +7,11 @@ import { EntityClient, loadMultipleFromLists } from "@tutao/network"
 import { LoginController } from "../LoginController.js"
 import { EventController } from "../EventController.js"
 import { LoginIncompleteError } from "@tutao/network"
-import { cleanMailAddress } from "@tutao/common"
-import { DbError } from "@tutao/common-min"
+import { cleanMailAddress } from "../../common/utils/CommonCalendarUtils"
+import { DbError } from "../../common-min/DbError"
 import * as restError from "@tutao/rest-client/error"
 
-import { ContactSearchFacade } from "@tutao/worker-search"
+import { ContactSearchFacade } from "../../worker-search/ContactSearchFacade"
 
 assertMainOrNode()
 
@@ -178,8 +178,8 @@ export class ContactModel {
 		const group = await this.entityClient.load(sysTypeRefs.GroupTypeRef, groupInfo.group)
 		const groupRoot = await this.entityClient.load(tutanotaTypeRefs.ContactListGroupRootTypeRef, groupInfo.group)
 		const userController = this.loginController.getUserController()
-		const { getSharedGroupName } = await import("@tutao/sharing")
-		const { hasCapabilityOnGroup, isSharedGroupOwner } = await import("@tutao/sharing")
+		const { getSharedGroupName } = await import("../../sharing/index")
+		const { hasCapabilityOnGroup, isSharedGroupOwner } = await import("../../sharing/index")
 
 		return {
 			name: getSharedGroupName(groupInfo, userController.userSettingsGroupRoot, true),

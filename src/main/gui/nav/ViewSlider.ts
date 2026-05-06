@@ -1,5 +1,5 @@
 import m, { Children, Component } from "mithril"
-import { ColumnType, ViewColumn } from "@tutao/gui-base"
+import { ColumnType, ViewColumn } from "../../../gui-base/ViewColumn"
 import type { windowSizeListener } from "../../misc/WindowFacade.js"
 import { windowFacade } from "../../misc/WindowFacade.js"
 import { px, size } from "../size.js"

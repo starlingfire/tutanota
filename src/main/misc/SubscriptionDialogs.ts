@@ -1,8 +1,8 @@
 import { assertNotNull, downcast, isEmpty, neverNull } from "@tutao/utils"
-import { Dialog } from "@tutao/gui-base"
+import { Dialog } from "../../gui-base/Dialog"
 import { lang, TranslationKey } from "./LanguageViewModel"
-import type { ClickHandler } from "@tutao/gui-base"
-import { locator } from "@tutao/date-gui"
+import type { ClickHandler } from "../../gui-base/GuiUtils"
+import { locator } from "../../date-gui/CommonLocator"
 import type { UserController } from "../UserController.js"
 import { GENERATED_MAX_ID, sysTypeRefs } from "@tutao/typerefs"
 import { Const, NewPaidPlans, UpgradePromptType } from "@tutao/app-env"
@@ -22,7 +22,7 @@ export async function showNotAvailableForFreeDialog(
 	if (!upgradeDialogShowing) {
 		upgradeDialogShowing = true
 		try {
-			const wizard = await import("@tutao/settings")
+			const wizard = await import("../../settings/index")
 			const customerInfo = await locator.logins.getUserController().loadCustomerInfo()
 
 			const businessPlanRequired =
@@ -77,11 +77,11 @@ export async function showMoreStorageNeededOrderDialog(messageIdOrMessageFunctio
 	const confirmed = await Dialog.confirm(messageIdOrMessageFunction, "upgrade_action")
 	if (confirmed) {
 		if (userController.isFreeAccount()) {
-			const wizard = await import("@tutao/settings")
+			const wizard = await import("../../settings/index")
 			return wizard.showUpgradeWizard({ upgradePromptType: UpgradePromptType.MORE_STORAGE_NEEDED, logins: locator.logins })
 		} else {
 			const usedStorage = Number(await locator.userManagementFacade.readUsedUserStorage(userController.user))
-			const { getAvailableMatchingPlans } = await import("@tutao/settings")
+			const { getAvailableMatchingPlans } = await import("../../settings/index")
 			const plansWithMoreStorage = await getAvailableMatchingPlans(
 				locator.serviceExecutor,
 				(config) => Number(config.storageGb) * Const.MEMORY_GB_FACTOR > usedStorage,
@@ -132,7 +132,7 @@ export async function showUpgradeWizardOrSwitchSubscriptionDialog(
 	acceptedPlans: readonly AvailablePlanType[] = NewPaidPlans,
 ): Promise<void> {
 	if (userController.isFreeAccount()) {
-		const { showUpgradeWizard } = await import("@tutao/settings")
+		const { showUpgradeWizard } = await import("../../settings/index")
 		await showUpgradeWizard({ upgradePromptType, logins: locator.logins, acceptedPlans: acceptedPlans })
 	} else {
 		await showSwitchPlanDialog(userController, acceptedPlans)
@@ -142,7 +142,7 @@ export async function showUpgradeWizardOrSwitchSubscriptionDialog(
 async function showSwitchPlanDialog(userController: UserController, acceptedPlans: readonly AvailablePlanType[], reason?: TranslationKey): Promise<void> {
 	let customerInfo = await userController.loadCustomerInfo()
 	const bookings = await locator.entityClient.loadRange(sysTypeRefs.BookingTypeRef, neverNull(customerInfo.bookings).items, GENERATED_MAX_ID, 1, true)
-	const { showSwitchDialog } = await import("@tutao/settings")
+	const { showSwitchDialog } = await import("../../settings/index")
 	return showSwitchDialog({
 		customer: await userController.reloadCustomer(),
 		accountingInfo: await userController.loadAccountingInfo(),

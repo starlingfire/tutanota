@@ -1,7 +1,7 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Autocomplete, LegacyTextField } from "@tutao/gui-base"
+import { Autocomplete, LegacyTextField } from "../../gui-base/LegacyTextField"
 import { SimplifiedCreditCardViewModel } from "./SimplifiedCreditCardInputModel.js"
-import { lang, TranslationKey } from "@tutao/main"
+import { lang, TranslationKey } from "../../main/misc/LanguageViewModel"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 export type SimplifiedCreditCardAttrs = {

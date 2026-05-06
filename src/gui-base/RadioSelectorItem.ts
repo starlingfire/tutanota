@@ -1,13 +1,13 @@
-import type { MaybeTranslation } from "@tutao/main"
-import { lang } from "@tutao/main"
+import type { MaybeTranslation } from "../main/misc/LanguageViewModel"
+import { lang } from "../main/misc/LanguageViewModel"
 import m, { Children, Component, Vnode } from "mithril"
-import { theme } from "@tutao/main"
+import { theme } from "../main/gui/theme"
 import { lazy } from "@tutao/utils"
-import { component_size, px, size } from "@tutao/main"
+import { component_size, px, size } from "../main/gui/size"
 import { ExpanderPanel } from "./Expander"
 import { Keys, TabIndex } from "@tutao/app-env"
-import { isKeyPressed } from "@tutao/main"
-import { styles } from "@tutao/main"
+import { isKeyPressed } from "../main/misc/KeyManager"
+import { styles } from "../main/gui/styles"
 
 export type RadioSelectorOption<T> = {
 	readonly name: MaybeTranslation

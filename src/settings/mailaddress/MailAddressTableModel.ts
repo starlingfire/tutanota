@@ -1,17 +1,17 @@
 import { EntityClient } from "@tutao/network"
 import { entityUpdateUtils, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import { MailAddressFacade } from "@tutao/worker-lazy"
-import { LoginController } from "@tutao/main"
-import { EventController } from "@tutao/main"
+import { MailAddressFacade } from "../../worker-lazy/MailAddressFacade"
+import { LoginController } from "../../main/LoginController"
+import { EventController } from "../../main/EventController"
 import { EmailDomainData, getAvailableDomains } from "./MailAddressesUtils.js"
 import { assertNotNull, lazyMemoized } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
-import { UserError } from "@tutao/main"
-import { UpgradeRequiredError } from "@tutao/main"
+import { UserError } from "../../main/UserError"
+import { UpgradeRequiredError } from "../../main/UpgradeRequiredError"
 import { IServiceExecutor } from "@tutao/network"
 import { getAvailableMatchingPlans } from "../subscription/utils/SubscriptionUtils.js"
 
-import { isTutaMailAddress } from "@tutao/main"
+import { isTutaMailAddress } from "../../main/mailFunctionality/SharedMailUtils"
 import { OperationType } from "@tutao/app-env"
 
 export enum AddressStatus {

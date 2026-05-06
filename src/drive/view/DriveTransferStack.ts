@@ -1,11 +1,11 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { DriveTransferState } from "./DriveTransferController"
-import { px, size } from "@tutao/main"
-import { TransferId } from "@tutao/common"
-import { ProgressSnackBar, ProgressSnackBarAttrs, ProgressState } from "@tutao/main"
-import { TranslationKeyType } from "@tutao/main"
-import { fabBottomSpacing } from "@tutao/gui-base"
-import { lang, Translation } from "@tutao/main"
+import { px, size } from "../../main/gui/size"
+import { TransferId } from "../../common/drive/DriveTypes"
+import { ProgressSnackBar, ProgressSnackBarAttrs, ProgressState } from "../../main/gui/ProgressSnackBar"
+import { TranslationKeyType } from "../../main/misc/TranslationKey"
+import { fabBottomSpacing } from "../../gui-base/FloatingActionButton"
+import { lang, Translation } from "../../main/misc/LanguageViewModel"
 
 export interface DriveTransferStackAttrs {
 	transfers: readonly DriveTransferState[]

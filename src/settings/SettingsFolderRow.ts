@@ -1,6 +1,6 @@
 import m, { Child, Children, Component, Vnode } from "mithril"
-import type { NavButtonAttrs } from "@tutao/gui-base"
-import { isNavButtonSelected, NavButton } from "@tutao/gui-base"
+import type { NavButtonAttrs } from "../gui-base/NavButton"
+import { isNavButtonSelected, NavButton } from "../gui-base/NavButton"
 
 export type SettingsFolderRowAttrs = {
 	mainButtonAttrs: NavButtonAttrs

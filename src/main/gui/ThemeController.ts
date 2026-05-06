@@ -1,5 +1,5 @@
 import { DeviceConfig } from "../misc/DeviceConfig"
-import type { HtmlSanitizer } from "@tutao/sanitizer"
+import type { HtmlSanitizer } from "../../sanitizer/HtmlSanitizer"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { assertMainOrNodeBoot } from "@tutao/app-env"
@@ -13,7 +13,7 @@ import {
 	UnknownThemeCustomizations,
 	WHITELABEL_CUSTOMIZATION_VERSION,
 } from "../misc/WhitelabelCustomizations"
-import { getCalendarLogoSvg, getMailLogoSvg } from "@tutao/gui-base"
+import { getCalendarLogoSvg, getMailLogoSvg } from "../../gui-base/Logo"
 import { ThemeFacade } from "@tutao/native-bridge/common"
 import type { WhitelabelThemeGenerator } from "./WhitelabelThemeGenerator"
 import { isApp, isDesktop } from "@tutao/app-env"

@@ -1,17 +1,17 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { BubbleTextField, BubbleTextFieldAttrs, BubbleTextFieldClickBehaviour } from "@tutao/gui-base"
-import { Recipient } from "@tutao/common"
+import { BubbleTextField, BubbleTextFieldAttrs, BubbleTextFieldClickBehaviour } from "../../gui-base/BubbleTextField"
+import { Recipient } from "../../common/recipients/Recipient"
 import { component_size, px } from "./size.js"
-import { Icon, IconSize, progressIcon } from "@tutao/gui-base"
+import { Icon, IconSize, progressIcon } from "../../gui-base/Icon"
 import { lang, TranslationKey } from "../misc/LanguageViewModel.js"
 import { stringToNameAndMailAddress } from "../misc/parsing/MailAddressParser.js"
-import { DropdownChildAttrs } from "@tutao/gui-base"
+import { DropdownChildAttrs } from "../../gui-base/Dropdown"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { RecipientsSearchModel } from "../misc/RecipientsSearchModel.js"
 import { getFirstOrThrow, lazy } from "@tutao/utils"
-import { Dialog } from "@tutao/gui-base"
+import { Dialog } from "../../gui-base/Dialog"
 import { SearchDropDown } from "./SearchDropDown.js"
-import { Icons } from "@tutao/gui-base"
+import { Icons } from "../../gui-base/icons/Icons"
 import { theme } from "./theme.js"
 import { getMailAddressDisplayText } from "../mailFunctionality/SharedMailUtils.js"
 import { ResolvableRecipient } from "../RecipientsModel"
@@ -111,7 +111,7 @@ export class MailRecipientsTextField implements ClassComponent<MailRecipientsTex
 			},
 			onClick: (recipient: ResolvableRecipient) => {
 				if (recipient.verificationState === PresentableKeyVerificationState.ALERT) {
-					import("@tutao/settings").then(async ({ SenderKeyVerificationRecoveryDialogPages, showSenderKeyVerificationRecoveryDialog }) =>
+					import("../../settings/index").then(async ({ SenderKeyVerificationRecoveryDialogPages, showSenderKeyVerificationRecoveryDialog }) =>
 						showSenderKeyVerificationRecoveryDialog(await recipient.resolve(), SenderKeyVerificationRecoveryDialogPages.INFO),
 					)
 					return BubbleTextFieldClickBehaviour.SKIP_DROPDOWN

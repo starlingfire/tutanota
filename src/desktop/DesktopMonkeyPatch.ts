@@ -3,7 +3,7 @@ import path from "node:path"
 import { app } from "electron"
 import { execSync } from "node:child_process"
 import { last, neverNull } from "@tutao/utils"
-import { Logger, replaceNativeLogger } from "@tutao/common-min"
+import { Logger, replaceNativeLogger } from "../common-min/Logger"
 import { log, rebindDesktopLog } from "./DesktopLog"
 
 const logger = new Logger()

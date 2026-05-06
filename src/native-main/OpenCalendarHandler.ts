@@ -1,8 +1,8 @@
 import m from "mithril"
-import { LoginController } from "@tutao/main"
+import { LoginController } from "../main/LoginController"
 import { CalendarOpenAction } from "@tutao/native-bridge/common"
-import { CalendarEventModel, CalendarOperation } from "@tutao/date-gui"
-import { formatJSDate } from "@tutao/common"
+import { CalendarEventModel, CalendarOperation } from "../date-gui/calendar/gui/eventeditor-model/CalendarEventModel"
+import { formatJSDate } from "../common/utils/CommonCalendarUtils"
 
 /**
  * Handles requests for opening calendar paths from native.
@@ -46,7 +46,7 @@ export class OpenCalendarHandler {
 
 	async openCalendarEventEditor(date: string): Promise<void> {
 		await this.logins.waitForFullLogin()
-		const { EventEditorDialog } = await import("@tutao/date-gui")
+		const { EventEditorDialog } = await import("../date-gui/index")
 
 		const model = await this.eventModelFactory(CalendarOperation.Create, new Date(date))
 

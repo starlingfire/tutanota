@@ -5,7 +5,7 @@ import type { SearchIndexEntry } from "./SearchTypes"
 import { EntityClient } from "@tutao/network"
 import { SuggestionFacade } from "./SuggestionFacade"
 import { assertNotNull, neverNull, tokenize } from "@tutao/utils"
-import { _createNewIndexUpdate, typeRefToTypeInfo } from "@tutao/common"
+import { _createNewIndexUpdate, typeRefToTypeInfo } from "../common/utils/IndexUtils"
 import { FULL_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 

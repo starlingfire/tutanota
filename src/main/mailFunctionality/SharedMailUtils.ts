@@ -21,7 +21,7 @@ import { MailboxDetail } from "./MailboxModel.js"
 import { LoginController } from "../LoginController.js"
 import { EntityClient } from "@tutao/network"
 import { showFileChooser } from "../file/FileController.js"
-import { Dialog } from "@tutao/gui-base"
+import { Dialog } from "../../gui-base/Dialog"
 
 assertMainOrNode()
 export const LINE_BREAK = "<br>"

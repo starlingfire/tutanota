@@ -2,13 +2,13 @@ import { noOp, promiseMap, sortableTimestamp, splitInChunks } from "@tutao/utils
 import { DataFile, elementIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
 import { downloadMailBundle } from "./Bundler"
 import type { EntityClient } from "@tutao/network"
-import { locator } from "@tutao/date-gui"
-import { FileController, zipDataFiles } from "@tutao/main"
-import { MailFacade } from "@tutao/worker-lazy"
-import { OperationId } from "@tutao/main"
+import { locator } from "../../date-gui/CommonLocator"
+import { FileController, zipDataFiles } from "../../main/file/FileController"
+import { MailFacade } from "../../worker-lazy/MailFacade"
+import { OperationId } from "../../main/OperationProgressTracker"
 import { CancelledError } from "@tutao/app-env"
-import { CryptoFacade } from "@tutao/worker"
-import { MailBundle, MailExportMode } from "@tutao/main"
+import { CryptoFacade } from "../../worker/facades/CryptoFacade"
+import { MailBundle, MailExportMode } from "../../main/mailFunctionality/SharedMailUtils"
 import { generateExportFileName, mailToEmlFile } from "./emlUtils.js"
 import { isDesktop } from "@tutao/app-env"
 
@@ -72,7 +72,7 @@ export async function exportMails(
 			if (cancelled) throw new CancelledError("export cancelled")
 		}
 
-		const { getHtmlSanitizer } = await import("@tutao/sanitizer")
+		const { getHtmlSanitizer } = await import("../../sanitizer/index")
 		const htmlSanitizer = getHtmlSanitizer()
 		const mailChunks = splitInChunks<tutanotaTypeRefs.Mail>(EXPORT_CHUNK_SIZE, mails)
 		for (const [index, mailsChunk] of mailChunks.entries()) {

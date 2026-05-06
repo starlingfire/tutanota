@@ -6,7 +6,7 @@ import { DesktopIntegrator } from "../integration/DesktopIntegrator.js"
 import { ElectronUpdater } from "../ElectronUpdater.js"
 import * as electron from "electron"
 import { UpdateInfo } from "electron-updater"
-import { LanguageViewModel } from "@tutao/main"
+import { LanguageViewModel } from "../../main/misc/LanguageViewModel"
 
 export class DesktopSettingsFacade implements SettingsFacade {
 	constructor(

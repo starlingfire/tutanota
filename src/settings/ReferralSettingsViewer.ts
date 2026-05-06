@@ -1,7 +1,7 @@
 import m, { Children } from "mithril"
 import type { UpdatableSettingsViewer } from "./Interfaces.js"
-import { getReferralLink, ReferralLinkViewer } from "@tutao/main"
-import { locator } from "@tutao/date-gui"
+import { getReferralLink, ReferralLinkViewer } from "../main/misc/news/items/ReferralLinkViewer"
+import { locator } from "../date-gui/CommonLocator"
 import { entityUpdateUtils } from "@tutao/typerefs"
 
 /**

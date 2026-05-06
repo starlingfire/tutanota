@@ -1,7 +1,7 @@
-import { SearchRestriction } from "@tutao/worker-search"
-import { getRestriction, getSearchParameters } from "@tutao/main"
+import { SearchRestriction } from "../../worker-search/SearchTypes"
+import { getRestriction, getSearchParameters } from "../../main/search/model/SearchUtils"
 import m from "mithril"
-import { Router } from "@tutao/main"
+import { Router } from "../../main/gui/ScopedRouter"
 import { memoizedWithHiddenArgument } from "@tutao/utils"
 
 export type SearchSelection = {

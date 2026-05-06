@@ -1,13 +1,13 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { BaseButton } from "@tutao/gui-base"
-import { lang } from "@tutao/main"
-import { PayPalLogo } from "@tutao/gui-base"
-import { ClickHandler } from "@tutao/gui-base"
+import { BaseButton } from "../../gui-base/buttons/BaseButton"
+import { lang } from "../../main/misc/LanguageViewModel"
+import { PayPalLogo } from "../../gui-base/icons/Icons"
+import { ClickHandler } from "../../gui-base/GuiUtils"
 import { noOp, promiseMap } from "@tutao/utils"
 
-import { locator } from "@tutao/date-gui"
-import { SignupViewModel } from "@tutao/signup"
-import { component_size, px } from "@tutao/main"
+import { locator } from "../../date-gui/CommonLocator"
+import { SignupViewModel } from "../../signup/SignupView"
+import { component_size, px } from "../../main/gui/size"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
 
 export interface PaypalButtonNewAttrs {

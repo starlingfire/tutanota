@@ -1,7 +1,7 @@
 import type { WindowManager } from "../DesktopWindowManager"
 import { ExtendedNotificationMode, NativeCredentialsFacade, UnencryptedCredentials } from "@tutao/native-bridge/common"
 import { DesktopNotifier } from "../notifications/DesktopNotifier"
-import { LanguageViewModel } from "@tutao/main"
+import { LanguageViewModel } from "../../main/misc/LanguageViewModel"
 import {
 	AttributeModel,
 	ClientTypeModelResolver,

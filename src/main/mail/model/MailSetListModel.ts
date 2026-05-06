@@ -1,6 +1,6 @@
 import { elementIdPart, entityUpdateUtils, getElementId, listIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
 import { ListFilter } from "../../misc/ListModel"
-import { ListLoadingState, ListState } from "@tutao/gui-base"
+import { ListLoadingState, ListState } from "../../../gui-base/List"
 import Stream from "mithril/stream"
 import { MailModel } from "./MailModel"
 import { groupByAndMap, isEmpty, promiseFilter } from "@tutao/utils"

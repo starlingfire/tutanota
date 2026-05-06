@@ -2,9 +2,9 @@ import { DataFile, DownloadableFileEntity, FileReference } from "@tutao/typerefs
 import { ArchiveDataType, assertMainOrNode } from "@tutao/app-env"
 import { downloadAndDecryptFromArchive, FileController, openDataFileInBrowser, zipDataFiles } from "./FileController.js"
 import { sortableTimestamp } from "@tutao/utils"
-import { BlobFacade } from "@tutao/worker-lazy"
-import { assertOnlyDataFiles } from "@tutao/common"
-import { TransferId } from "@tutao/common"
+import { BlobFacade } from "../../worker-lazy/BlobFacade"
+import { assertOnlyDataFiles } from "../../common/utils/FileUtils"
+import { TransferId } from "../../common/drive/DriveTypes"
 
 assertMainOrNode()
 

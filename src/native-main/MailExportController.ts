@@ -1,19 +1,19 @@
-import { MailboxDetail, MailboxModel } from "@tutao/main"
+import { MailboxDetail, MailboxModel } from "../main/mailFunctionality/MailboxModel"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { GENERATED_MAX_ID, getElementId, isSameId, MailboxExportState, storageTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, delay, filterInt, isNotNull, lastThrow } from "@tutao/utils"
-import { HtmlSanitizer } from "@tutao/sanitizer"
+import { HtmlSanitizer } from "../sanitizer/HtmlSanitizer"
 import { ExportFacade } from "@tutao/native-bridge/common"
-import { LoginController } from "@tutao/main"
+import { LoginController } from "../main/LoginController"
 import { CancelledError } from "@tutao/app-env"
-import { FileOpenError } from "@tutao/common-min"
-import { MailExportFacade } from "@tutao/worker-lazy"
-import { SuspensionError } from "@tutao/common-min"
-import { Scheduler } from "@tutao/common"
-import { ExportError, ExportErrorReason } from "@tutao/common-min"
+import { FileOpenError } from "../common-min/FileOpenError"
+import { MailExportFacade } from "../worker-lazy/MailExportFacade"
+import { SuspensionError } from "../common-min/SuspensionError"
+import { Scheduler } from "../common/utils/Scheduler"
+import { ExportError, ExportErrorReason } from "../common-min/ExportError"
 import { assertMainOrNode } from "@tutao/app-env"
-import { MailModel } from "@tutao/main"
+import { MailModel } from "../main/mail/model/MailModel"
 import { isOfflineError } from "@tutao/network"
 
 assertMainOrNode()
@@ -194,7 +194,7 @@ export class MailExportController {
 	private async exportMailBag(mailBag: tutanotaTypeRefs.MailBag, startId: Id): Promise<void> {
 		let currentStartId = startId
 		let currentMailId: IdTuple | null = null
-		const { makeMailBundle } = await import("@tutao/mail-view")
+		const { makeMailBundle } = await import("../mail-view/index")
 		while (true) {
 			try {
 				currentMailId = null

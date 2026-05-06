@@ -1,11 +1,11 @@
 import m, { Component, Vnode } from "mithril"
-import { theme } from "@tutao/main"
-import { Icon, IconAttrs, IconSize } from "@tutao/gui-base"
-import { Icons } from "@tutao/gui-base"
+import { theme } from "../../main/gui/theme"
+import { Icon, IconAttrs, IconSize } from "../../gui-base/Icon"
+import { Icons } from "../../gui-base/icons/Icons"
 import { FolderItem } from "./DriveUtils"
 import { Keys, TabIndex } from "@tutao/app-env"
-import { lang } from "@tutao/main"
-import { isKeyPressed } from "@tutao/main"
+import { lang } from "../../main/misc/LanguageViewModel"
+import { isKeyPressed } from "../../main/misc/KeyManager"
 
 export interface DriveFolderBrowserEntryAttrs {
 	item: FolderItem

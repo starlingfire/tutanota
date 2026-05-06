@@ -28,10 +28,10 @@ import {
 	TypeRef,
 } from "@tutao/typerefs"
 import { RouteSetFn, throttleRoute } from "../../misc/RouteChange"
-import { SearchRestriction, type SearchResult } from "@tutao/worker-search"
+import { SearchRestriction, type SearchResult } from "../../../worker-search/SearchTypes"
 import { assertMainOrNode } from "@tutao/app-env"
 import { TranslationKey } from "../../misc/LanguageViewModel"
-import { locator } from "@tutao/date-gui"
+import { locator } from "../../../date-gui/CommonLocator"
 import { SearchQuery } from "./SearchModel"
 
 assertMainOrNode()

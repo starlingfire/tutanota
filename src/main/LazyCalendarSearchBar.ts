@@ -1,7 +1,7 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import type { SearchBarAttrs } from "@tutao/search"
+import type { SearchBarAttrs } from "../search/SearchBar"
 import { LazyLoaded } from "@tutao/utils"
-import { CalendarSearchBar } from "@tutao/search"
+import { CalendarSearchBar } from "../search/calendar/CalendarSearchBar"
 
 /**
  * Lazy wrapper around SearchBar which unfortunately resides in the search chunk right now and cannot be imported from some files.
@@ -10,7 +10,7 @@ import { CalendarSearchBar } from "@tutao/search"
  */
 export class LazyCalendarSearchBar implements ClassComponent<SearchBarAttrs> {
 	private static searchBar: LazyLoaded<CalendarSearchBar> = new LazyLoaded(async () => {
-		const { calendarSearchBar } = await import("@tutao/search")
+		const { calendarSearchBar } = await import("../search/index")
 		m.redraw()
 		return calendarSearchBar
 	})

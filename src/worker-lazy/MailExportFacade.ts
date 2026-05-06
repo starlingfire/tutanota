@@ -8,9 +8,9 @@ import {
 	tutanotaTypeRefs,
 } from "@tutao/typerefs"
 import { ArchiveDataType, assertWorkerOrNode } from "@tutao/app-env"
-import { BulkMailLoader, MailWithMailDetails } from "@tutao/worker-search"
+import { BulkMailLoader, MailWithMailDetails } from "../worker-search/BulkMailLoader"
 import { BlobFacade } from "./BlobFacade.js"
-import type { CryptoFacade } from "@tutao/worker"
+import type { CryptoFacade } from "../worker/facades/CryptoFacade"
 import { MailExportTokenFacade } from "./MailExportTokenFacade.js"
 import { assertNotNull, isNotNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"

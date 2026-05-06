@@ -4,14 +4,14 @@ import * as restError from "@tutao/rest-client/error"
 import { assertWorkerOrNode, isMainOrNode, ProgrammingError } from "@tutao/app-env"
 import { initLocator, locator, resetLocator } from "./CalendarWorkerLocator.js"
 import type { BrowserData } from "@tutao/app-env"
-import { DelayedImpls, exposeLocalDelayed, exposeRemote } from "@tutao/common"
+import { DelayedImpls, exposeLocalDelayed, exposeRemote } from "../../../common/WorkerProxy"
 import { random } from "@tutao/crypto"
 import type { NativeInterface } from "@tutao/native-bridge/common"
-import { WebWorkerTransport } from "@tutao/common"
+import { WebWorkerTransport } from "../../../common/threading/WebTransport"
 import { CommonWorkerInterface, MainInterface } from "../../workerInterfaces.js"
 import { CryptoError } from "@tutao/crypto/error"
 import { errorToObj } from "@tutao/utils"
-import { objToError } from "@tutao/common"
+import { objToError } from "../../../common/utils/ErrorUtils"
 
 assertWorkerOrNode()
 

@@ -1,14 +1,14 @@
 import { DataFile, getLetId, tutanotaTypeRefs } from "@tutao/typerefs"
 import type { EntityClient } from "@tutao/network"
-import type { HtmlSanitizer } from "@tutao/sanitizer"
+import type { HtmlSanitizer } from "../../sanitizer/HtmlSanitizer"
 import { promiseMap } from "@tutao/utils"
-import { FileController } from "@tutao/main"
-import { MailFacade } from "@tutao/worker-lazy"
-import { CryptoFacade } from "@tutao/worker"
-import { getDisplayedSender, getMailBodyText, MailAddressAndName } from "@tutao/common"
+import { FileController } from "../../main/file/FileController"
+import { MailFacade } from "../../worker-lazy/MailFacade"
+import { CryptoFacade } from "../../worker/facades/CryptoFacade"
+import { getDisplayedSender, getMailBodyText, MailAddressAndName } from "../../common/CommonMailUtils"
 import { loadMailDetails } from "../MailViewerUtils.js"
-import { MailBundle } from "@tutao/main"
-import { isDraft } from "@tutao/main"
+import { MailBundle } from "../../main/mailFunctionality/SharedMailUtils"
+import { isDraft } from "../../main/mail/model/MailChecks"
 
 export function makeMailBundle(
 	sanitizer: HtmlSanitizer,

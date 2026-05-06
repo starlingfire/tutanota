@@ -1,9 +1,9 @@
-import type { MaybeTranslation } from "@tutao/main"
-import { lang } from "@tutao/main"
+import type { MaybeTranslation } from "../main/misc/LanguageViewModel"
+import { lang } from "../main/misc/LanguageViewModel"
 import m, { Child, Children, Component, Vnode } from "mithril"
-import { isKeyPressed } from "@tutao/main"
+import { isKeyPressed } from "../main/misc/KeyManager"
 import { Keys } from "@tutao/app-env"
-import { AriaRole } from "@tutao/main"
+import { AriaRole } from "../main/gui/AriaUtils"
 
 export interface SingularOrPluralLabel {
 	singular: MaybeTranslation

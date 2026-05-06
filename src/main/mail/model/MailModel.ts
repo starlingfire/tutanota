@@ -1,7 +1,7 @@
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { MailboxCounters, MailboxDetail, MailboxModel } from "../../mailFunctionality/MailboxModel.js"
-import { FolderSystem } from "@tutao/common"
+import { FolderSystem } from "../../../common/mail/FolderSystem"
 import {
 	assertNotNull,
 	collectToMap,
@@ -48,10 +48,10 @@ import { EventController } from "../../EventController.js"
 import { WebsocketConnectivityModel } from "../../misc/WebsocketConnectivityModel.js"
 import { EntityClient } from "@tutao/network"
 import { LoginController } from "../../LoginController.js"
-import { MailFacade } from "@tutao/worker-lazy"
+import { MailFacade } from "../../../worker-lazy/MailFacade"
 import { assertSystemFolderOfType } from "./MailUtils.js"
 import { ProcessInboxHandler } from "./ProcessInboxHandler"
-import { BulkMailLoader, MailWithMailDetails } from "@tutao/worker-search"
+import { BulkMailLoader, MailWithMailDetails } from "../../../worker-search/BulkMailLoader"
 import { EntityRestClientLoadOptions } from "@tutao/network"
 import { isExpectedErrorForSynchronization } from "@tutao/network"
 

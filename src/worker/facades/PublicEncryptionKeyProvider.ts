@@ -15,7 +15,7 @@ import {
 import { KeyVersion, lazyAsync, uint8ArrayToHex, Versioned } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { CryptoError } from "@tutao/crypto/error"
-import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "@tutao/worker-lazy"
+import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../../worker-lazy/KeyVerificationFacade"
 import { MaybeSignedPublicKey, PublicEncryptionKeyCache } from "@tutao/local-store"
 import { PublicKeyIdentifier, CryptoTypes } from "@tutao/crypto"
 

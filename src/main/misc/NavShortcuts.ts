@@ -6,7 +6,7 @@ import { showQuickActionBar } from "./quickactions/QuickActionBar"
 import { LoginController } from "../LoginController"
 import { QuickActionsModel } from "./quickactions/QuickActionsModel"
 import { SessionType } from "@tutao/app-env"
-import { isDriveEnabled } from "@tutao/common"
+import { isDriveEnabled } from "../../common/drive/DriveUtils"
 
 export function setupNavShortcuts({ quickActionsModel, logins }: { quickActionsModel: () => Promise<QuickActionsModel>; logins: LoginController }) {
 	function hasInAppNavigation() {

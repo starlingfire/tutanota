@@ -1,8 +1,8 @@
-import { lang, MaybeTranslation } from "@tutao/main"
+import { lang, MaybeTranslation } from "../../main/misc/LanguageViewModel"
 import m, { Children, Component, Vnode } from "mithril"
-import { px, size } from "@tutao/main"
+import { px, size } from "../../main/gui/size"
 import { BaseButton } from "./BaseButton.js"
-import { theme } from "@tutao/main"
+import { theme } from "../../main/gui/theme"
 import { ClickHandler } from "../GuiUtils.js"
 
 export type BannerButtonAttrs = {

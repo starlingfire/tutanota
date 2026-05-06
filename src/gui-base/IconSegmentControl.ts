@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { AllIcons, Icon, IconSize } from "./Icon.js"
-import { lang, MaybeTranslation } from "@tutao/main"
-import { px } from "@tutao/main"
-import { theme } from "@tutao/main"
+import { lang, MaybeTranslation } from "../main/misc/LanguageViewModel"
+import { px } from "../main/gui/size"
+import { theme } from "../main/gui/theme"
 
 export interface IconSegmentControlItem<T> {
 	icon: AllIcons

@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { Keys, TabIndex } from "@tutao/app-env"
-import { isKeyPressed } from "@tutao/main"
+import { isKeyPressed } from "../main/misc/KeyManager"
 
 export type relDocument = "privacy-policy" | "terms-of-service" | "license" | "me"
 

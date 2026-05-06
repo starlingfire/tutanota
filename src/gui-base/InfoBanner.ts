@@ -1,15 +1,15 @@
 import { AllIcons, Icon } from "./Icon.js"
 import m, { Children, Component, Vnode } from "mithril"
-import { theme } from "@tutao/main"
-import type { InfoLink, TranslationKey } from "@tutao/main"
-import { lang } from "@tutao/main"
+import { theme } from "../main/gui/theme"
+import type { InfoLink, TranslationKey } from "../main/misc/LanguageViewModel"
+import { lang } from "../main/misc/LanguageViewModel"
 import type { ButtonAttrs } from "./Button.js"
 import { Button, ButtonType } from "./Button.js"
 import { NavButton } from "./NavButton.js"
 import type { lazy } from "@tutao/utils"
 import { isNotNull } from "@tutao/utils"
 import { Icons } from "./icons/Icons.js"
-import { px, size } from "@tutao/main"
+import { px, size } from "../main/gui/size"
 
 export const enum BannerType {
 	Info = "info",

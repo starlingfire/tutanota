@@ -1,10 +1,10 @@
-import { generateEventElementId, serializeAlarmInterval } from "@tutao/common"
+import { generateEventElementId, serializeAlarmInterval } from "../../../../common/utils/CommonCalendarUtils"
 import { deepEqual, findAllAndRemove, isEmpty, noOp } from "@tutao/utils"
 import { EventType } from "./CalendarEventModel.js"
 import { DateProvider } from "@tutao/utils"
-import { AlarmInterval, alarmIntervalToLuxonDurationLikeObject, parseAlarmInterval } from "@tutao/date"
+import { AlarmInterval, alarmIntervalToLuxonDurationLikeObject, parseAlarmInterval } from "../../../../date/CalendarUtils"
 import { Duration } from "luxon"
-import { AlarmInfoTemplate } from "@tutao/worker-lazy"
+import { AlarmInfoTemplate } from "../../../../worker-lazy/CalendarFacade"
 import { isSameId } from "@tutao/typerefs"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 
