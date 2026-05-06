@@ -20,10 +20,11 @@ import {
 import { symmetricCipherVersionToUint8Array } from "@tutao/crypto/symmetric-cipher-version"
 import { PaddingStandard } from "@tutao/crypto/aes-cbc-facade"
 import { matchers, object, when } from "testdouble"
-import { concat, stringToUtf8Uint8Array } from "@tutao/utils"
+import { AppNameEnum, concat, stringToUtf8Uint8Array } from "@tutao/utils"
 import { KDF_NONCE_LENGTH_BYTES, validateInitializationVectorLength, validateKdfNonceLength } from "@tutao/crypto/symmetric-cipher-utils"
 import { CryptoError } from "@tutao/crypto/error"
 import o, { assertThrows } from "@tutao/otest"
+import { InstanceTypeId } from "@tutao/crypto/symmetric-key-deriver"
 
 o.spec("ValueDecryptorTest", () => {
 	let symmetricCipherFacade: SymmetricCipherFacade
@@ -33,6 +34,7 @@ o.spec("ValueDecryptorTest", () => {
 	let aes256Key: Aes256Key
 	let macTag: MacTag
 	let initializationVector: InitializationVector
+	let instanceTypeId: InstanceTypeId
 
 	o.beforeEach(function () {
 		aesCbcFacade = object()
@@ -42,10 +44,14 @@ o.spec("ValueDecryptorTest", () => {
 		aes256Key = aes256RandomKey()
 		macTag = new Uint8Array(32) as MacTag
 		initializationVector = validateInitializationVectorLength(new Uint8Array(16))
+		instanceTypeId = {
+			applicationName: AppNameEnum.Tutanota,
+			typeId: 0,
+		}
 	})
 
 	o.test("AesCbc, unauthenticated with session key present", () => {
-		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(aes256Key, null, "")
+		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(aes256Key, null, instanceTypeId)
 		const parsedCiphertext: ParsedCiphertextAesCbc = {
 			cipherVersion: SymmetricCipherVersion.UnusedReservedUnauthenticated,
 			initializationVector,
@@ -63,7 +69,7 @@ o.spec("ValueDecryptorTest", () => {
 	})
 
 	o.test("AesCbcThenHmac, with session key present", () => {
-		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(aes256Key, null, "")
+		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(aes256Key, null, instanceTypeId)
 		const parsedCiphertext: ParsedCiphertextAesCbc = {
 			cipherVersion: SymmetricCipherVersion.AesCbcThenHmac,
 			initializationVector,
@@ -83,7 +89,7 @@ o.spec("ValueDecryptorTest", () => {
 
 	o.test("AesCbc with session key missing", () => {
 		for (const cipherVersion of [SymmetricCipherVersion.UnusedReservedUnauthenticated, SymmetricCipherVersion.AesCbcThenHmac]) {
-			const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(null, null, "")
+			const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(null, null, instanceTypeId)
 			const ciphertext = concat(Uint8Array.of(cipherVersion), initializationVector, macTag)
 			const valueDecryptor = instanceDecryptor.getValueDecryptor(ciphertext, "")
 			o.check(valueDecryptor).equals(MissingSessionKey)
@@ -92,7 +98,7 @@ o.spec("ValueDecryptorTest", () => {
 
 	o.test("AeadWithGroupKey", async () => {
 		const kdfNonce = validateKdfNonceLength(new Uint8Array(KDF_NONCE_LENGTH_BYTES))
-		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(null, kdfNonce, "")
+		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(null, kdfNonce, instanceTypeId)
 		const keyVersionLengthByte = 0
 		const groupKeyVersion = 0
 		const ciphertext = new Uint8Array()
@@ -112,7 +118,7 @@ o.spec("ValueDecryptorTest", () => {
 	})
 
 	o.test("AeadWithSessionKey with session key present", () => {
-		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(aes256Key, null, "")
+		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(aes256Key, null, instanceTypeId)
 		const cipherVersion = SymmetricCipherVersion.AeadWithSessionKey
 		const ciphertext = new Uint8Array()
 		const versionedCiphertext = concat(Uint8Array.of(cipherVersion), initializationVector, ciphertext, macTag)
@@ -126,7 +132,7 @@ o.spec("ValueDecryptorTest", () => {
 	})
 
 	o.test("AeadWithSessionKey with session key missing", () => {
-		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(null, null, "")
+		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(null, null, instanceTypeId)
 		const cipherVersion = SymmetricCipherVersion.AeadWithSessionKey
 		const ciphertext = new Uint8Array()
 		const versionedCiphertext = concat(Uint8Array.of(cipherVersion), initializationVector, ciphertext, macTag)

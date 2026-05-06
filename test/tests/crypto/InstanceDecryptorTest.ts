@@ -12,9 +12,9 @@ import {
 	ValueDecryptor,
 } from "@tutao/crypto"
 import { matchers, object, verify, when } from "testdouble"
-import { concat, KeyVersion } from "@tutao/utils"
+import { AppNameEnum, concat, KeyVersion } from "@tutao/utils"
 import { KDF_NONCE_LENGTH_BYTES, validateInitializationVectorLength, validateKdfNonceLength } from "@tutao/crypto/symmetric-cipher-utils"
-import { AeadWithGroupKeySubKeys } from "@tutao/crypto/symmetric-key-deriver"
+import { AeadWithGroupKeySubKeys, InstanceTypeId } from "@tutao/crypto/symmetric-key-deriver"
 
 o.spec("InstanceDecryptorTest", () => {
 	let symmetricKeyDeriver: SymmetricKeyDeriver
@@ -25,6 +25,7 @@ o.spec("InstanceDecryptorTest", () => {
 	let initializationVector: InitializationVector
 	let macTag: MacTag
 	let aeadGroupKey256SubKeys: AeadWithGroupKeySubKeys
+	let instanceTypeId: InstanceTypeId
 
 	o.beforeEach(function () {
 		symmetricKeyDeriver = object()
@@ -40,13 +41,17 @@ o.spec("InstanceDecryptorTest", () => {
 			encryptionKey: aes256RandomKey(),
 			authenticationKey: aes256RandomKey(),
 		}
+		instanceTypeId = {
+			applicationName: AppNameEnum.Tutanota,
+			typeId: 0,
+		}
 	})
 
 	o.test("Aes sub-keys get cached", () => {
 		const cipherVersion = SymmetricCipherVersion.AesCbcThenHmac
 		const differentAes256Key = aes256RandomKey()
 		when(symmetricKeyDeriver.deriveSubKeys(differentAes256Key, cipherVersion)).thenReturn(aes256SubKeys)
-		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(differentAes256Key, null, "")
+		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(differentAes256Key, null, instanceTypeId)
 		const ciphertext = new Uint8Array()
 		const versionedCiphertext = concat(Uint8Array.of(cipherVersion), initializationVector, ciphertext, macTag)
 		const firstValueDecryptor = instanceDecryptor.getValueDecryptor(versionedCiphertext, "") as ValueDecryptor
@@ -65,7 +70,7 @@ o.spec("InstanceDecryptorTest", () => {
 		const versionedDifferentAes256Key = { object: differentAes256Key, version: groupKeyVersion }
 		const kdfNonce = validateKdfNonceLength(new Uint8Array(KDF_NONCE_LENGTH_BYTES))
 		when(symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedDifferentAes256Key, kdfNonce, matchers.anything())).thenReturn(aeadGroupKey256SubKeys)
-		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(null, kdfNonce, "")
+		const instanceDecryptor = symmetricCipherFacade.getInstanceDecryptor(null, kdfNonce, instanceTypeId)
 		const keyVersionLengthByte = 0
 		const cipherVersion = SymmetricCipherVersion.AeadWithGroupKey
 		const ciphertext = new Uint8Array()

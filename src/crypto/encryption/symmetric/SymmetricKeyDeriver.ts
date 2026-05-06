@@ -4,7 +4,7 @@ import { Aes256Key, AesKey, KdfNonce, keyToUint8Array, uint8ArrayToKey } from ".
 import { sha256Hash } from "../../hashes/Sha256.js"
 import { sha512Hash } from "../../hashes/Sha512.js"
 import { blake3Kdf } from "../../hashes/Blake3.js"
-import { concat, KeyVersion } from "@tutao/utils"
+import { AppName, concat, KeyVersion } from "@tutao/utils"
 import { CryptoError } from "../../error.js"
 import { DomainSeparator, UNIT_SEPARATOR_CHAR } from "../../misc/Constants.js"
 import { VersionedKey } from "../../CryptoWrapper"
@@ -45,6 +45,11 @@ const DEFAULT_TOTAL_KEY_LENGTH_BYTES = 2 * DEFAULT_LENGTH_PER_KEY_BYTES
 const AEAD_GROUP_KEY_NONCE_DERIVATION: DomainSeparator = `GK and nonce instanceMessageKey${UNIT_SEPARATOR_CHAR}`
 const AEAD_SESSION_KEY_DERIVATION: DomainSeparator = `SK instanceSessionKey${UNIT_SEPARATOR_CHAR}`
 
+export interface InstanceTypeId {
+	applicationName: AppName
+	typeId: number
+}
+
 /**
  * Derives keys for symmetric encryption schemes.
  *
@@ -84,8 +89,8 @@ export class SymmetricKeyDeriver {
 	/**
 	 * Derive encryption and authentication keys for AEAD from groupKey in the correct version and kdfNonce for the instance type.
 	 */
-	deriveSubKeysAeadFromGroupKey(groupKey: VersionedKey, kdfNonce: KdfNonce, globalInstanceTypeId: string): AeadSubKeys {
-		const context = AEAD_GROUP_KEY_NONCE_DERIVATION + globalInstanceTypeId
+	deriveSubKeysAeadFromGroupKey(groupKey: VersionedKey, kdfNonce: KdfNonce, instanceTypeId: InstanceTypeId): AeadSubKeys {
+		const context = `${AEAD_GROUP_KEY_NONCE_DERIVATION}${instanceTypeId.applicationName}/${instanceTypeId.typeId}`
 		const inputKeyMaterial = concat(keyToUint8Array(groupKey.object), kdfNonce)
 		return this.deriveAeadSubKeys(inputKeyMaterial, context, { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKeyVersion: groupKey.version })
 	}
@@ -93,8 +98,8 @@ export class SymmetricKeyDeriver {
 	/**
 	 * Derive encryption and authentication keys for AEAD from the session key for the instance type.
 	 */
-	deriveSubKeysAeadFromSessionKey(sessionKey: AesKey, globalInstanceTypeId: string): AeadSubKeys {
-		const context = AEAD_SESSION_KEY_DERIVATION + globalInstanceTypeId
+	deriveSubKeysAeadFromSessionKey(sessionKey: AesKey, instanceTypeId: InstanceTypeId): AeadSubKeys {
+		const context = `${AEAD_SESSION_KEY_DERIVATION}${instanceTypeId.applicationName}/${instanceTypeId.typeId}`
 		const inputKeyMaterial = keyToUint8Array(sessionKey)
 		return this.deriveAeadSubKeys(inputKeyMaterial, context, { cipherVersion: SymmetricCipherVersion.AeadWithSessionKey })
 	}

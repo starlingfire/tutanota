@@ -14,7 +14,7 @@ import {
 } from "@tutao/crypto"
 import { SymmetricCipherVersion } from "@tutao/crypto/symmetric-cipher-version"
 import { _aes128RandomKey } from "./AesTest.js"
-import { freshVersioned } from "@tutao/utils"
+import { AppNameEnum, freshVersioned } from "@tutao/utils"
 import { generateKdfNonce, KdfNonce } from "@tutao/crypto/symmetric-cipher-utils"
 
 o.spec("SymmetricKeyDeriverTest", function () {
@@ -65,33 +65,36 @@ o.spec("SymmetricKeyDeriverTest", function () {
 	})
 
 	o.spec("AEAD", function () {
-		const globalMailTypeId = "tutanota/97"
+		const instanceTypeId = {
+			applicationName: AppNameEnum.Tutanota,
+			typeId: 97,
+		}
 		let kdfNonce: KdfNonce
 		o.beforeEach(function () {
 			kdfNonce = generateKdfNonce()
 		})
 
 		o.test("derive from group key and nonce is reproducible", function () {
-			const derivedKeys = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedAes256Key, kdfNonce, globalMailTypeId)
-			const derivedKeysSecond = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedAes256Key, kdfNonce, globalMailTypeId)
+			const derivedKeys = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedAes256Key, kdfNonce, instanceTypeId)
+			const derivedKeysSecond = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedAes256Key, kdfNonce, instanceTypeId)
 			o.check(derivedKeys).deepEquals(derivedKeysSecond)
 		})
 
 		o.test("derive from group key and nonce is reproducible for legacy 128bit group key", function () {
-			const derivedKeys = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedAes128Key, kdfNonce, globalMailTypeId)
-			const derivedKeysSecond = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedAes128Key, kdfNonce, globalMailTypeId)
+			const derivedKeys = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedAes128Key, kdfNonce, instanceTypeId)
+			const derivedKeysSecond = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedAes128Key, kdfNonce, instanceTypeId)
 			o.check(derivedKeys).deepEquals(derivedKeysSecond)
 		})
 
 		o.test("derive from session key is reproducible", function () {
-			const derivedKeys = symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(aes256Key, globalMailTypeId)
-			const derivedKeysSecond = symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(aes256Key, globalMailTypeId)
+			const derivedKeys = symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(aes256Key, instanceTypeId)
+			const derivedKeysSecond = symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(aes256Key, instanceTypeId)
 			o.check(derivedKeys).deepEquals(derivedKeysSecond)
 		})
 
 		o.test("domain separation between key derivations", function () {
-			const derivedKeysGroupKey = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedAes256Key, kdfNonce, globalMailTypeId)
-			const derivedKeysSessionKey = symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(aes256Key, globalMailTypeId)
+			const derivedKeysGroupKey = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(versionedAes256Key, kdfNonce, instanceTypeId)
+			const derivedKeysSessionKey = symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(aes256Key, instanceTypeId)
 			o.check(derivedKeysGroupKey.encryptionKey).notDeepEquals(derivedKeysSessionKey.encryptionKey)
 			o.check(derivedKeysGroupKey.authenticationKey).notDeepEquals(derivedKeysSessionKey.authenticationKey)
 		})

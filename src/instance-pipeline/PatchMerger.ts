@@ -30,6 +30,8 @@ import { AesKey, InstanceDecryptor, SymmetricCipherFacade } from "@tutao/crypto"
 import { CryptoError } from "@tutao/crypto/error"
 import { KdfNonce, validateKdfNonceLength } from "../crypto/encryption/symmetric/SymmetricCipherUtils"
 
+import { InstanceTypeId } from "../crypto/encryption/symmetric/SymmetricKeyDeriver"
+
 export type SessionKeyResolver = (instance: Entity) => Promise<Nullable<AesKey>>
 
 /*
@@ -69,7 +71,11 @@ export class PatchMerger {
 			const sk = await this.sessionKeyResolver(instance)
 			const ownerGroup = instance._ownerGroup ?? null
 			const kdfNonce = validateKdfNonceLength(instance._kdfNonce ?? null)
-			const instanceDecryptor = this.symmetricCipherFacade.getInstanceDecryptor(sk, kdfNonce, `${instanceType.app}/${instanceType.typeId}`)
+			const instanceTypeId: InstanceTypeId = {
+				applicationName: instanceType.app,
+				typeId: instanceType.typeId,
+			}
+			const instanceDecryptor = this.symmetricCipherFacade.getInstanceDecryptor(sk, kdfNonce, instanceTypeId)
 			// We need to preserve the order of patches, so no promiseMap here
 			for (const patch of patches) {
 				const appliedSuccessfully = await this.applySinglePatch(parsedInstance, typeModel, patch, sk, kdfNonce, ownerGroup, instanceDecryptor)

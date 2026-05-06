@@ -52,10 +52,12 @@ import {
 	x25519Encapsulate,
 } from "@tutao/crypto"
 import {
+	AppName,
 	base64ToUint8Array,
 	byteArraysToBytes,
 	bytesToByteArrays,
 	concat,
+	filterInt,
 	freshVersioned,
 	hexToUint8Array,
 	neverNull,
@@ -76,6 +78,7 @@ import { blake3Hash, blake3Kdf, blake3Mac, blake3MacVerify } from "@tutao/crypto
 import { loadArgon2WASM, loadLibOQSWASM } from "../../../crypto/WebAssemblyTestUtils"
 import { validateKdfNonceLength } from "@tutao/crypto/symmetric-cipher-utils"
 import { ParsedCiphertextAead, parseVersionedCiphertext } from "../../../../../src/crypto/encryption/symmetric/decryption/ParsedCiphertext"
+import { InstanceTypeId } from "@tutao/crypto/symmetric-key-deriver"
 
 const originalRandom = random.generateRandomData
 
@@ -313,7 +316,7 @@ o.spec("CompatibilityTest", function () {
 			} else {
 				try {
 					byteArraysToBytes(byteArrays)
-					throw new Error(" encoding error no thrown")
+					throw new Error(" encoding error not thrown")
 				} catch (e) {
 					o(td.encodingError).equals(e.message)
 				}
@@ -518,11 +521,15 @@ o.spec("CompatibilityTest", function () {
 			for (const td of testData.aeadKeyDerivationTests) {
 				const symmetricKeyDeriver = new SymmetricKeyDeriver()
 				const kdfNonce = validateKdfNonceLength(hexToUint8Array(td.kdfNonceHex))
-				const globalInstanceId = td.globalInstanceTypeId
+				const splitGlobalInstanceTypeId = td.globalInstanceTypeId.split("/")
+				const instanceTypeId: InstanceTypeId = {
+					applicationName: splitGlobalInstanceTypeId[0] as AppName,
+					typeId: filterInt(splitGlobalInstanceTypeId[1]),
+				}
 				const keysFrom256 = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(
 					freshVersioned(uint8ArrayToKey(hexToUint8Array(td.groupKey256Hex))),
 					kdfNonce,
-					globalInstanceId,
+					instanceTypeId,
 				)
 				o.check(keysFrom256).deepEquals({
 					cipherVersion: SymmetricCipherVersion.AeadWithGroupKey,
@@ -534,7 +541,7 @@ o.spec("CompatibilityTest", function () {
 				const keysFrom128 = symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(
 					freshVersioned(uint8ArrayToKey(hexToUint8Array(td.groupKey128Hex))),
 					kdfNonce,
-					globalInstanceId,
+					instanceTypeId,
 				)
 				o.check(keysFrom128).deepEquals({
 					cipherVersion: SymmetricCipherVersion.AeadWithGroupKey,
@@ -545,7 +552,7 @@ o.spec("CompatibilityTest", function () {
 
 				const keysFromSessionKey = symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(
 					uint8ArrayToKey(hexToUint8Array(td.sessionKeyHex)),
-					globalInstanceId,
+					instanceTypeId,
 				)
 				o.check(keysFromSessionKey).deepEquals({
 					cipherVersion: SymmetricCipherVersion.AeadWithSessionKey,

@@ -47,6 +47,8 @@ import { EntityAdapter } from "./EntityAdapter.js"
 import { KdfNonce } from "../crypto/encryption/symmetric/SymmetricCipherUtils"
 import { SubKeyInfo, SubKeyProvider } from "../crypto/encryption/symmetric/encryption/SubKeyProvider"
 
+import { InstanceTypeId } from "../crypto/encryption/symmetric/SymmetricKeyDeriver"
+
 export interface SymmetricGroupKeyLoader {
 	loadSymGroupKey(groupId: Id, requestedVersion: KeyVersion, currentGroupKey?: VersionedKey): Promise<AesKey>
 }
@@ -83,7 +85,11 @@ export class CryptoMapper {
 		fieldPathPrefix: string = "",
 	): Promise<ServerModelParsedInstance> {
 		const decrypted: ServerModelParsedInstance = {} as ServerModelParsedInstance
-		const instanceDecryptor = this.symmetricCipherFacade.getInstanceDecryptor(sessionKey, kdfNonce, `${serverTypeModel.app}/${serverTypeModel.id}`)
+		const instanceTypeId: InstanceTypeId = {
+			applicationName: serverTypeModel.app,
+			typeId: serverTypeModel.id,
+		}
+		const instanceDecryptor = this.symmetricCipherFacade.getInstanceDecryptor(sessionKey, kdfNonce, instanceTypeId)
 
 		for (const [valueIdStr, valueInfo] of Object.entries(serverTypeModel.values)) {
 			const valueId = parseInt(valueIdStr)

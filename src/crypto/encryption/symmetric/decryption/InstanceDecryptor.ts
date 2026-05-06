@@ -2,7 +2,7 @@ import { Nullable, stringToUtf8Uint8Array } from "@tutao/utils"
 import { AesKey, KdfNonce } from "../SymmetricCipherUtils"
 import { AesCbcFacade } from "../AesCbcFacade"
 import { AeadFacade } from "../AeadFacade"
-import { SymmetricKeyDeriver } from "../SymmetricKeyDeriver"
+import { InstanceTypeId, SymmetricKeyDeriver } from "../SymmetricKeyDeriver"
 import { SymmetricCipherVersion } from "../SymmetricCipherVersion"
 import { CryptoError } from "@tutao/crypto/error"
 import { InstanceAeadSubKeyCache, InstanceAesSubKeyCache, serializeInstanceSubKeyCacheKey, subKeyCache } from "./SubKeyCache"
@@ -23,7 +23,7 @@ export class InstanceDecryptor {
 	constructor(
 		private readonly sessionKey: Nullable<AesKey>,
 		private readonly nullableKdfNonce: Nullable<KdfNonce>,
-		private readonly globalInstanceTypeId: string,
+		private readonly instanceTypeId: InstanceTypeId,
 		private readonly aesCbcFacade: AesCbcFacade,
 		private readonly aeadFacade: AeadFacade,
 		private readonly symmetricKeyDeriver: SymmetricKeyDeriver,
@@ -48,7 +48,7 @@ export class InstanceDecryptor {
 					parsedCiphertext,
 					this.aeadFacade,
 					this.nullableKdfNonce,
-					this.globalInstanceTypeId,
+					this.instanceTypeId,
 					this.symmetricKeyDeriver,
 					associatedData,
 					this.instanceAeadSubKeyCache,
@@ -63,7 +63,7 @@ export class InstanceDecryptor {
 					parsedCiphertext,
 					this.aeadFacade,
 					this.sessionKey,
-					this.globalInstanceTypeId,
+					this.instanceTypeId,
 					this.symmetricKeyDeriver,
 					associatedData,
 					this.instanceAeadSubKeyCache,

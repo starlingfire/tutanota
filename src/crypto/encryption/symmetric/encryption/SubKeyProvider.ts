@@ -2,6 +2,7 @@ import { lazyMemoized, Nullable } from "@tutao/utils"
 import { AesCbcThenHmacSubKeys, AesKey, KdfNonce, SymmetricCipherVersion, SymmetricKeyDeriver, VersionedKey } from "@tutao/crypto"
 import { ClientTypeModel } from "@tutao/typerefs"
 import { CryptoError } from "@tutao/crypto/error"
+import { InstanceTypeId } from "../SymmetricKeyDeriver"
 
 export type SubKeyInfo = Nullable<
 	| {
@@ -37,20 +38,21 @@ export class SubKeyProvider {
 				if (this.subKeyInfo.groupKey == null || this.subKeyInfo.kdfNonce == null) {
 					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a group key and KDF nonce!`)
 				}
-				return this.symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(
-					this.subKeyInfo.groupKey,
-					this.subKeyInfo.kdfNonce,
-					`${this.clientTypeModel.app}/${this.clientTypeModel.id}`,
-				)
+				const instanceTypeId: InstanceTypeId = {
+					applicationName: this.clientTypeModel.app,
+					typeId: this.clientTypeModel.id,
+				}
+				return this.symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(this.subKeyInfo.groupKey, this.subKeyInfo.kdfNonce, instanceTypeId)
 			}
 			case SymmetricCipherVersion.AeadWithSessionKey: {
 				if (this.subKeyInfo.sessionKey == null) {
 					throw new CryptoError(`Encrypting ${this.clientTypeModel.app}/${this.clientTypeModel.name} requires a session key!`)
 				}
-				return this.symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(
-					this.subKeyInfo.sessionKey,
-					`${this.clientTypeModel.app}/${this.clientTypeModel.id}`,
-				)
+				const instanceTypeId: InstanceTypeId = {
+					applicationName: this.clientTypeModel.app,
+					typeId: this.clientTypeModel.id,
+				}
+				return this.symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(this.subKeyInfo.sessionKey, instanceTypeId)
 			}
 		}
 	})

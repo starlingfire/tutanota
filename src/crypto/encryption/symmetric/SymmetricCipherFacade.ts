@@ -4,7 +4,7 @@ import { SymmetricAesCipherVersion, SymmetricCipherVersion } from "./SymmetricCi
 import { Nullable } from "@tutao/utils"
 import { AesKeyLength, getAndVerifyAesKeyLength } from "./AesKeyLength"
 import { AEAD_FACADE, AeadFacade } from "./AeadFacade.js"
-import { AeadSubKeys, AesSubKeys, SYMMETRIC_KEY_DERIVER, SymmetricKeyDeriver } from "./SymmetricKeyDeriver.js"
+import { AeadSubKeys, AesSubKeys, InstanceTypeId, SYMMETRIC_KEY_DERIVER, SymmetricKeyDeriver } from "./SymmetricKeyDeriver.js"
 import { ClientTypeModel } from "@tutao/typerefs"
 import { SubKeyInfo, SubKeyProvider } from "./encryption/SubKeyProvider"
 import { InstanceDecryptor } from "./decryption/InstanceDecryptor"
@@ -42,10 +42,10 @@ export class SymmetricCipherFacade {
 	 *
 	 * @param sessionKey		The session key of the instance. It can be null if no value is encrypted using it.
 	 * @param kdfNonce			The KDF nonce of the instance. It can be null if no value is encrypted using the group key.
-	 * @param instanceTypeId	"applicationName/TypeId" TODO change this
+	 * @param instanceTypeId	The instance type ID of the instance being decrypted.
 	 * @return					The instance decryptor.
 	 */
-	getInstanceDecryptor(sessionKey: Nullable<AesKey>, kdfNonce: Nullable<KdfNonce>, instanceTypeId: string): InstanceDecryptor {
+	getInstanceDecryptor(sessionKey: Nullable<AesKey>, kdfNonce: Nullable<KdfNonce>, instanceTypeId: InstanceTypeId): InstanceDecryptor {
 		return new InstanceDecryptor(sessionKey, kdfNonce, instanceTypeId, this.aesCbcFacade, this.aeadFacade, this.symmetricKeyDeriver)
 	}
 

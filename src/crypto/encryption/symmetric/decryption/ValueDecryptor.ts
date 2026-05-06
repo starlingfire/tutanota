@@ -2,7 +2,7 @@ import { KeyVersion, Nullable } from "@tutao/utils"
 import { AesKey, KdfNonce } from "../SymmetricCipherUtils"
 import { AesCbcFacade, PaddingStandard } from "../AesCbcFacade"
 import { InstanceAeadSubKeyCache, InstanceAesSubKeyCache } from "./SubKeyCache"
-import { SymmetricKeyDeriver } from "../SymmetricKeyDeriver"
+import { InstanceTypeId, SymmetricKeyDeriver } from "../SymmetricKeyDeriver"
 import { AeadFacade } from "../AeadFacade"
 import { SymmetricCipherVersion } from "../SymmetricCipherVersion"
 import { CryptoError } from "@tutao/crypto/error"
@@ -45,7 +45,7 @@ export class AeadWithGroupKeyDecryptor implements ValueDecryptor {
 		private readonly parsedCiphertext: ParsedCiphertextAeadWithGroupKey,
 		private readonly aeadFacade: AeadFacade,
 		private readonly kdfNonce: KdfNonce,
-		private readonly globalInstanceTypeId: string,
+		private readonly instanceTypeId: InstanceTypeId,
 		private readonly symmetricKeyDeriver: SymmetricKeyDeriver,
 		private readonly associatedData: Uint8Array,
 		private readonly instanceAeadSubKeyCache: InstanceAeadSubKeyCache,
@@ -66,7 +66,7 @@ export class AeadWithGroupKeyDecryptor implements ValueDecryptor {
 			subKeys = this.symmetricKeyDeriver.deriveSubKeysAeadFromGroupKey(
 				{ object: key, version: this.parsedCiphertext.groupKeyVersion },
 				this.kdfNonce,
-				this.globalInstanceTypeId,
+				this.instanceTypeId,
 			)
 			this.instanceAeadSubKeyCache.set(instanceAeadSubKeyCacheKey, subKeys)
 		}
@@ -80,7 +80,7 @@ export class AeadWithSessionKeyDecryptor implements ValueDecryptor {
 		private readonly parsedCiphertext: ParsedCiphertextAeadWithSessionKey,
 		private readonly aeadFacade: AeadFacade,
 		private readonly sessionKey: AesKey,
-		private readonly globalInstanceTypeId: string,
+		private readonly instanceTypeId: InstanceTypeId,
 		private readonly symmetricKeyDeriver: SymmetricKeyDeriver,
 		private readonly associatedData: Uint8Array,
 		private readonly instanceAeadSubKeyCache: InstanceAeadSubKeyCache,
@@ -92,7 +92,7 @@ export class AeadWithSessionKeyDecryptor implements ValueDecryptor {
 		}
 		let subKeys = this.instanceAeadSubKeyCache.get(instanceAeadSubKeyCacheKey)
 		if (subKeys === undefined) {
-			subKeys = this.symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(this.sessionKey, this.globalInstanceTypeId)
+			subKeys = this.symmetricKeyDeriver.deriveSubKeysAeadFromSessionKey(this.sessionKey, this.instanceTypeId)
 			this.instanceAeadSubKeyCache.set(instanceAeadSubKeyCacheKey, subKeys)
 		}
 		return this.aeadFacade.decrypt(subKeys, this.parsedCiphertext, this.associatedData)
