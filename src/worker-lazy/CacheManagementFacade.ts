@@ -1,8 +1,8 @@
 import { isSameId, SomeEntity, sysTypeRefs, TypeRef } from "@tutao/typerefs"
 import { EntityClient } from "@tutao/network"
 import { assertWorkerOrNode } from "@tutao/app-env"
-import { UserFacade } from "@tutao/worker"
-import { DefaultEntityRestCache } from "@tutao/worker"
+import type { UserFacade } from "@tutao/worker"
+import type { DefaultEntityRestCache } from "@tutao/worker"
 import { CacheManagementInterface } from "@tutao/local-store"
 
 assertWorkerOrNode()

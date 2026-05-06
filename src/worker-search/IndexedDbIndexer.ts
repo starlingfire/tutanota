@@ -28,12 +28,11 @@ import { ContactIndexer } from "./ContactIndexer.js"
 import { MailIndexer } from "./MailIndexer.js"
 import { IndexerCore } from "./IndexerCore.js"
 import { DbError } from "@tutao/common-min"
-import type { QueuedBatch } from "@tutao/worker"
-import { EventQueue } from "@tutao/worker"
+import { type QueuedBatch, EventQueue } from "@tutao/common"
 import { MembershipRemovedError } from "@tutao/common-min"
 import { InvalidDatabaseStateError } from "@tutao/common-min"
 import { EntityClient } from "@tutao/network"
-import { deleteObjectStores } from "@tutao/worker"
+import { deleteObjectStores } from "@tutao/common"
 import {
 	_encryptKeyWithVersionedKey,
 	aes256EncryptSearchIndexEntry,
@@ -57,7 +56,7 @@ import {
 	SearchIndexWordsIndex,
 	SearchTermSuggestionsOS,
 } from "./IndexTables.js"
-import { KeyLoaderFacade } from "@tutao/worker"
+import type { KeyLoaderFacade } from "@tutao/worker"
 import { getIndexerMetaData, updateEncryptionMetadata } from "@tutao/worker-lazy"
 import { Indexer, IndexerInitParams } from "./Indexer"
 import { EncryptedDbWrapper } from "./EncryptedDbWrapper"

@@ -1,5 +1,5 @@
 import * as restError from "@tutao/rest-client/error"
-import { ProgressMonitorDelegate } from "./ProgressMonitorDelegate.js"
+import type { IProgressMonitor } from "./ProgressMonitor.js"
 import { purgeSyncMetrics, syncMetrics } from "@tutao/utils"
 import { entityUpdateUtils } from "@tutao/typerefs"
 
@@ -18,7 +18,7 @@ export class EventQueue {
 	public readonly eventQueue: Array<WritableQueuedBatch>
 	private processingBatch: QueuedBatch | null
 	private paused: boolean
-	private progressMonitor: ProgressMonitorDelegate | null
+	private progressMonitor: IProgressMonitor | null
 	private emptyQueueEventTarget: EventTarget
 
 	/**
@@ -42,7 +42,7 @@ export class EventQueue {
 		}
 	}
 
-	setProgressMonitor(progressMonitor: ProgressMonitorDelegate) {
+	setProgressMonitor(progressMonitor: IProgressMonitor) {
 		this.progressMonitor?.completed() // make sure any old monitor does not have pending work
 		this.progressMonitor = progressMonitor
 	}

@@ -17,7 +17,7 @@ import {
 	random,
 	VersionedKey,
 } from "@tutao/crypto"
-import { UserFacade } from "@tutao/worker"
+import type { UserFacade } from "@tutao/worker"
 import {
 	EncryptedDbKeyBaseMetaData,
 	EncryptedIndexerMetaData,
@@ -27,12 +27,12 @@ import {
 	SpamClassificationModelOS,
 } from "@tutao/worker-search"
 import { DbError } from "@tutao/common-min"
-import { KeyLoaderFacade } from "@tutao/worker"
+import type { KeyLoaderFacade } from "@tutao/worker"
 import { AutosaveFacade, decodeLocalAutosavedDraftData, encodeLocalAutosavedDraftData, LOCAL_DRAFT_KEY, LocalAutosavedDraftData } from "./AutosaveFacade"
 import { decodeSpamClassificationModel, encodeSpamClassificationModel, SpamClassifierStorageFacade } from "./SpamClassifierStorageFacade"
 import { SpamClassificationModel } from "@tutao/spam-classifier"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
-import { b64UserIdHash } from "@tutao/worker"
+import { b64UserIdHash } from "@tutao/common"
 
 const VERSION: number = 5
 const DB_KEY_PREFIX: string = "ConfigStorage"

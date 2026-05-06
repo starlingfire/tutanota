@@ -28,6 +28,7 @@ import { EntityClient } from "@tutao/network"
 import type { GiftCardFacade } from "@tutao/worker-lazy"
 import type { ConfigurationDatabase } from "@tutao/worker-lazy"
 import { DeviceEncryptionFacade } from "../../facades/DeviceEncryptionFacade.js"
+import { DatabaseKeyFactory } from "../../credentials/DatabaseKeyFactory.js"
 import type { NativeInterface } from "@tutao/native-bridge/common"
 import { NativeFileApp } from "@tutao/native-bridge/common"
 import { AesApp } from "@tutao/native-bridge/worker"
@@ -476,7 +477,6 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	}
 
 	locator.deviceEncryptionFacade = new DeviceEncryptionFacade()
-	const { DatabaseKeyFactory } = await import("@tutao/main")
 
 	locator.login = new LoginFacade(
 		locator.restClient,

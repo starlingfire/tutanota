@@ -10,7 +10,7 @@ import {
 import { ArchiveDataType, assertWorkerOrNode } from "@tutao/app-env"
 import { BulkMailLoader, MailWithMailDetails } from "@tutao/worker-search"
 import { BlobFacade } from "./BlobFacade.js"
-import { CryptoFacade } from "@tutao/worker"
+import type { CryptoFacade } from "@tutao/worker"
 import { MailExportTokenFacade } from "./MailExportTokenFacade.js"
 import { assertNotNull, isNotNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"

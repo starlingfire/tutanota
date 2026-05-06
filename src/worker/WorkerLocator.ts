@@ -30,6 +30,7 @@ import { RestClient, restError, restSuspension as susHandler } from "@tutao/rest
 import type { GiftCardFacade } from "@tutao/worker-lazy"
 import type { ConfigurationDatabase } from "@tutao/worker-lazy"
 import { DeviceEncryptionFacade } from "./facades/DeviceEncryptionFacade.js"
+import { DatabaseKeyFactory } from "./credentials/DatabaseKeyFactory.js"
 import type { NativeInterface } from "@tutao/native-bridge/common"
 import {
 	ExportFacadeSendDispatcher,
@@ -661,7 +662,6 @@ export async function initLocator(worker: WorkerImpl, browserData: BrowserData) 
 	}
 
 	locator.deviceEncryptionFacade = new DeviceEncryptionFacade()
-	const { DatabaseKeyFactory } = await import("@tutao/main")
 
 	locator.login = new LoginFacade(
 		locator.restClient,

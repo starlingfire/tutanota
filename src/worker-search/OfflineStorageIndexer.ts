@@ -1,4 +1,4 @@
-import { UserFacade } from "@tutao/worker"
+import type { UserFacade } from "@tutao/worker"
 import { MailIndexer } from "./MailIndexer"
 import { assertNotNull, difference } from "@tutao/utils"
 import { filterIndexMemberships } from "@tutao/common"

@@ -15,11 +15,11 @@ import {
 	VersionedKey,
 } from "@tutao/crypto"
 import { IServiceExecutor } from "@tutao/network"
-import { UserFacade } from "@tutao/worker"
+import type { UserFacade } from "@tutao/worker"
 import { EntityClient } from "@tutao/network"
-import { KeyLoaderFacade } from "@tutao/worker"
+import type { KeyLoaderFacade } from "@tutao/worker"
 import { KeyVerificationMismatchError } from "@tutao/network"
-import { CryptoFacade } from "@tutao/worker"
+import type { CryptoFacade } from "@tutao/worker"
 
 assertWorkerOrNode()
 

@@ -1,8 +1,5 @@
-import { assertWorkerOrNode } from "@tutao/app-env"
 import { stringToUtf8Uint8Array, uint8ArrayToBase64 } from "@tutao/utils"
 import { sha256Hash } from "@tutao/crypto"
-
-assertWorkerOrNode()
 
 export function deleteObjectStores(db: IDBDatabase, ...oss: string[]) {
 	for (let os of oss) {

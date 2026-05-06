@@ -5,7 +5,7 @@ import { Nullable } from "@tutao/utils"
 import { EphemeralCacheStorage } from "./EphemeralCacheStorage"
 import { CustomCacheHandlerMap } from "@tutao/local-store"
 import { CacheStorage, LastUpdateTime } from "@tutao/local-store"
-import { CacheStorageInitReturn, CacheStorageLateInitializer, EphemeralStorageArgs, OfflineStorageArgs } from "@tutao/local-store"
+import type { CacheStorageInitReturn, CacheStorageLateInitializer, EphemeralStorageArgs, OfflineStorageArgs } from "@tutao/local-store/types"
 
 /**
  * This is necessary so that we can release local-store storage mode without having to rewrite the credentials handling system. Since it's possible that

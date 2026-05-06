@@ -25,7 +25,7 @@ import { ModelMapper } from "@tutao/instance-pipeline"
 import { expandId } from "@tutao/network"
 import type { SpamClassificationModel } from "@tutao/spam-classifier"
 import { CacheStorage, LastUpdateTime } from "@tutao/local-store"
-import { EphemeralStorageInitArgs } from "@tutao/local-store"
+import type { EphemeralStorageInitArgs } from "@tutao/local-store/types"
 
 /** Cache for a single list. */
 type ListCache = {
