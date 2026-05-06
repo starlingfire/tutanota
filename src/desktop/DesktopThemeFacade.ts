@@ -1,4 +1,4 @@
-import type { Theme, ThemeId, ThemePreference } from "../main/gui/theme"
+import type { Theme, ThemeId, ThemePreference } from "@tutao/main"
 import { DesktopConfig } from "./config/DesktopConfig"
 import { DesktopConfigKey } from "@tutao/app-env"
 import { ThemeFacade } from "@tutao/native-bridge/common"

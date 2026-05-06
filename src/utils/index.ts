@@ -202,6 +202,7 @@ export type {
 export {
 	callWebAssemblyFunctionWithArguments,
 	allocateBuffer,
+	loadWasmFromFileOrNetwork,
 	type Ptr,
 	type ConstPtr,
 	type FreeFN,

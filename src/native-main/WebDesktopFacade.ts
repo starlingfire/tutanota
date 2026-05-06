@@ -1,11 +1,11 @@
 import { DesktopFacade } from "@tutao/native-bridge/common"
-import { showSpellcheckLanguageDialog } from "../main/gui/dialogs/SpellcheckLanguageDialog"
+import { showSpellcheckLanguageDialog } from "@tutao/main"
 import { ElectronResult } from "@tutao/native-bridge/common"
 import { ErrorInfo } from "@tutao/native-bridge/common"
 import { NativeShortcut } from "@tutao/native-bridge/common"
-import { Shortcut } from "../main/misc/KeyManager.js"
+import { Shortcut } from "@tutao/main"
 import { Keys } from "@tutao/app-env"
-import { LoginController } from "../main/LoginController.js"
+import { LoginController } from "@tutao/main"
 import { lazyAsync } from "@tutao/utils"
 import { NativeInterfaceMain } from "./NativeInterfaceMain.js"
 
@@ -25,19 +25,19 @@ export class WebDesktopFacade implements DesktopFacade {
 	}
 
 	async applySearchResultToOverlay(result: ElectronResult | null): Promise<void> {
-		const { searchInPageOverlay } = await import("../main/gui/SearchInPageOverlay.js")
+		const { searchInPageOverlay } = await import("@tutao/main")
 		searchInPageOverlay.applyNextResult(result)
 		return Promise.resolve()
 	}
 
 	async openFindInPage(): Promise<void> {
-		const { searchInPageOverlay } = await import("../main/gui/SearchInPageOverlay.js")
+		const { searchInPageOverlay } = await import("@tutao/main")
 		searchInPageOverlay.open()
 		return Promise.resolve()
 	}
 
 	async reportError(errorInfo: ErrorInfo): Promise<void> {
-		const { showErrorNotification } = await import("../main/misc/ErrorReporter.js")
+		const { showErrorNotification } = await import("@tutao/main")
 		await this.logins.waitForPartialLogin()
 		await showErrorNotification(errorInfo)
 	}
@@ -87,7 +87,7 @@ export class WebDesktopFacade implements DesktopFacade {
 			key: Keys.F,
 		}
 		const fixedShortcuts: Array<Shortcut> = shortcuts.map((nsc) => Object.assign({}, baseShortcut, nsc))
-		const { keyManager } = await import("../main/misc/KeyManager.js")
+		const { keyManager } = await import("@tutao/main")
 		keyManager.registerDesktopShortcuts(fixedShortcuts)
 	}
 

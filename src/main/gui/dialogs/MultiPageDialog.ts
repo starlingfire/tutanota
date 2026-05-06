@@ -1,14 +1,14 @@
 import { noOp } from "@tutao/utils"
-import { Dialog } from "../../../gui-base/Dialog.js"
-import { ButtonAttrs } from "../../../gui-base/Button.js"
+import { Dialog } from "@tutao/gui-base"
+import { ButtonAttrs } from "@tutao/gui-base"
 import stream from "mithril/stream"
 import { theme } from "../theme.js"
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
-import { client } from "../../../app-env/boot/ClientDetector.js"
+import { client } from "@tutao/app-env"
 import { px, size } from "../size.js"
 import { ProgrammingError } from "@tutao/app-env"
 import { windowFacade, windowSizeListener } from "../../misc/WindowFacade.js"
-import { DialogHeaderBarAttrs } from "../../../gui-base/DialogHeaderBar.js"
+import { DialogHeaderBarAttrs } from "@tutao/gui-base"
 import { lang } from "../../misc/LanguageViewModel.js"
 
 type Pages<PageKey extends string> = {

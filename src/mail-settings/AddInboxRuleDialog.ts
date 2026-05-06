@@ -1,29 +1,23 @@
 import m from "mithril"
-import { Dialog } from "../gui-base/Dialog"
-import { lang, TranslationKey } from "../main/misc/LanguageViewModel"
+import { Dialog } from "@tutao/gui-base"
+import { lang, TranslationKey } from "@tutao/main"
 import { assertMainOrNode, InboxRuleType, MailSetKind, UpgradePromptType } from "@tutao/app-env"
-import { isDomainName, isMailAddress, isRegularExpression } from "../main/misc/FormatValidator"
-import { getInboxRuleTypeNameMapping } from "../main/mail/model/InboxRuleHandler"
+import { isDomainName, isMailAddress, isRegularExpression } from "@tutao/main"
+import { getInboxRuleTypeNameMapping } from "@tutao/main"
 import { elementIdPart, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
-import type { MailboxDetail } from "../main/mailFunctionality/MailboxModel.js"
+import type { MailboxDetail } from "@tutao/main"
 import stream from "mithril/stream"
-import { DropDownSelector } from "../gui-base/DropDownSelector.js"
-import { Autocapitalize, LegacyTextField } from "../gui-base/LegacyTextField.js"
+import { DropDownSelector } from "@tutao/gui-base"
+import { Autocapitalize, LegacyTextField } from "@tutao/gui-base"
 import { neverNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
-import { showNotAvailableForFreeDialog } from "../main/misc/SubscriptionDialogs"
-import { locator } from "../date-gui/CommonLocator"
-import { mailLocator } from "../main/mailLocator.js"
-import {
-	assertSystemFolderOfType,
-	getExistingRuleForType,
-	getFolderName,
-	getIndentedFolderNameForDropdown,
-	getPathToFolderString,
-} from "../main/mail/model/MailUtils.js"
-import type { IndentedFolder } from "../common/mail/FolderSystem.js"
-import { Checkbox } from "../gui-base/Checkbox"
-import { isOfflineError } from "../network/error/NetworkErrorUtils"
+import { showNotAvailableForFreeDialog } from "@tutao/main"
+import { locator } from "@tutao/date-gui"
+import { mailLocator } from "@tutao/main"
+import { assertSystemFolderOfType, getExistingRuleForType, getFolderName, getIndentedFolderNameForDropdown, getPathToFolderString } from "@tutao/main"
+import type { IndentedFolder } from "@tutao/common"
+import { Checkbox } from "@tutao/gui-base"
+import { isOfflineError } from "@tutao/network"
 
 assertMainOrNode()
 
@@ -33,7 +27,7 @@ export type InboxRuleTemplate = Pick<tutanotaTypeRefs.InboxRule, "type" | "value
 	excludeFromSpamFilter?: tutanotaTypeRefs.InboxRule["excludeFromSpamFilter"]
 }
 
-export async function show(mailBoxDetail: MailboxDetail, ruleOrTemplate: InboxRuleTemplate) {
+export async function showAddInboxRuleDialog(mailBoxDetail: MailboxDetail, ruleOrTemplate: InboxRuleTemplate) {
 	if (locator.logins.getUserController().isFreeAccount()) {
 		showNotAvailableForFreeDialog(UpgradePromptType.INBOX_RULES)
 	} else if (mailBoxDetail) {

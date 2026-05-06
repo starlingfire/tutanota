@@ -1,15 +1,15 @@
 import m from "mithril"
 import stream from "mithril/stream"
 import * as restError from "@tutao/rest-client/error"
-import { showProgressDialog } from "../../main/gui/dialogs/ProgressDialog"
-import { isMailAddress } from "../../main/misc/FormatValidator.js"
-import { InfoLink, lang } from "../../main/misc/LanguageViewModel.js"
-import { Autocomplete, LegacyTextField, LegacyTextFieldType } from "../../gui-base/LegacyTextField.js"
-import { Dialog, DialogType } from "../../gui-base/Dialog"
-import { locator } from "../../date-gui/CommonLocator"
+import { showProgressDialog } from "@tutao/main"
+import { isMailAddress } from "@tutao/main"
+import { InfoLink, lang } from "@tutao/main"
+import { Autocomplete, LegacyTextField, LegacyTextFieldType } from "@tutao/gui-base"
+import { Dialog, DialogType } from "@tutao/gui-base"
+import { locator } from "@tutao/date-gui"
 import { assertMainOrNode } from "@tutao/app-env"
-import { MoreInfoLink } from "../../main/misc/news/MoreInfoLink.js"
-import { RecoverCodeInput } from "../../settings/login/RecoverCodeDialog.js"
+import { MoreInfoLink } from "@tutao/main"
+import { RecoverCodeInput } from "@tutao/settings"
 
 assertMainOrNode()
 

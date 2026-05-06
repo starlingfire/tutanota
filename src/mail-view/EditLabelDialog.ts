@@ -1,13 +1,13 @@
-import { Dialog } from "../gui-base/Dialog"
-import { LegacyTextField, LegacyTextFieldAttrs } from "../gui-base/LegacyTextField"
+import { Dialog } from "@tutao/gui-base"
+import { LegacyTextField, LegacyTextFieldAttrs } from "@tutao/gui-base"
 import m from "mithril"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import * as restError from "@tutao/rest-client/error"
 import { MailViewModel } from "./MailViewModel"
-import { ColorPickerView } from "../gui-base/colorPicker/ColorPickerView"
-import { showNotAvailableForFreeDialog } from "../main/misc/SubscriptionDialogs"
+import { ColorPickerView } from "@tutao/gui-base"
+import { showNotAvailableForFreeDialog } from "@tutao/main"
 import { UpgradePromptType } from "@tutao/app-env"
-import { isOfflineError } from "../network/error/NetworkErrorUtils"
+import { isOfflineError } from "@tutao/network"
 
 const LIMIT_EXCEEDED_ERROR = "limitReached"
 

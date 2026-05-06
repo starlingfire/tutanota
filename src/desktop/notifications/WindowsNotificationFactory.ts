@@ -1,7 +1,7 @@
 import type { Notifier } from "@indutny/simple-windows-notifications"
 import { assertNotNull, lazyNumberRange, noOp, takeFromMap } from "@tutao/utils"
 import { TUTA_PROTOCOL_NOTIFICATION_ACTION } from "../DesktopUtils"
-import { urlEncodeHtmlTags } from "../../main/misc/Formatter"
+import { urlEncodeHtmlTags } from "@tutao/main"
 import { Dismisser, NotificationFactory, NotificationParameters } from "./NotificationFactory"
 
 // Maximum notifications we are able to keep track of (to avoid excessive amounts of notifications leaking memory)

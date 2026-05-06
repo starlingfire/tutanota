@@ -1,15 +1,15 @@
 import m, { Children, Component, Vnode } from "mithril"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
-import { liveDataAttrs } from "../main/gui/AriaUtils"
-import { lang, TranslationKey } from "../main/misc/LanguageViewModel.js"
-import { Autocomplete, LegacyTextField, LegacyTextFieldType } from "../gui-base/LegacyTextField.js"
-import { Checkbox } from "../gui-base/Checkbox.js"
-import { client } from "../app-env/boot/ClientDetector.js"
-import { PrimaryButton } from "../gui-base/buttons/VariantButtons.js"
-import { PasswordField } from "../main/misc/passwords/PasswordField.js"
+import { liveDataAttrs } from "@tutao/main"
+import { lang, TranslationKey } from "@tutao/main"
+import { Autocomplete, LegacyTextField, LegacyTextFieldType } from "@tutao/gui-base"
+import { Checkbox } from "@tutao/gui-base"
+import { client } from "@tutao/app-env"
+import { PrimaryButton } from "@tutao/gui-base"
+import { PasswordField } from "@tutao/main"
 import { isAdminClient, Keys } from "@tutao/app-env"
-import { useKeyHandler } from "../main/misc/KeyManager.js"
+import { useKeyHandler } from "@tutao/main"
 import { isApp, isBrowser, isDesktop, Mode } from "@tutao/app-env"
 
 export type LoginFormAttrs = {
@@ -168,9 +168,7 @@ export class LoginForm implements Component<LoginFormAttrs> {
 											// We import the dialog directly rather than redirecting to /recover here in order to not pass the password in plaintext via the URL
 											href: "#",
 											onclick: (e: MouseEvent) => {
-												import("../ui-extra/recover/TakeOverDeletedAddressDialog.js").then(({ showTakeOverDialog }) =>
-													showTakeOverDialog(a.mailAddress(), a.password()),
-												)
+												import("@tutao/ui-extra").then(({ showTakeOverDialog }) => showTakeOverDialog(a.mailAddress(), a.password()))
 												e.preventDefault()
 											},
 										},

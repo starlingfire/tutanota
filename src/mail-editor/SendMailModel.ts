@@ -12,7 +12,7 @@ import {
 	ReplyType,
 } from "@tutao/app-env"
 import { Attachment, elementIdPart, entityUpdateUtils, getElementId, isSameId, monitorTypeRefs, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import { PartialRecipient, Recipient, RecipientList, Recipients, RecipientType } from "../common/recipients/Recipient.js"
+import { PartialRecipient, Recipient, RecipientList, Recipients, RecipientType } from "@tutao/common"
 import {
 	assertNotNull,
 	cleanMatch,
@@ -34,54 +34,39 @@ import {
 } from "@tutao/utils"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
-import {
-	checkAttachmentSize,
-	getDefaultSender,
-	getTemplateLanguages,
-	isAliasEnabledWithUser,
-	isUserEmail,
-	RecipientField,
-} from "../main/mailFunctionality/SharedMailUtils.js"
-import { cloneInlineImages, InlineImages, revokeInlineImages } from "../main/mailFunctionality/inlineImagesUtils.js"
-import { RecipientsModel, ResolvableRecipient } from "../main/RecipientsModel.js"
-import {
-	getAvailableLanguageCode,
-	getSubstitutedLanguageCode,
-	lang,
-	Language,
-	languages,
-	MaybeTranslation,
-	TranslationKey,
-} from "../main/misc/LanguageViewModel.js"
-import { MailFacade } from "../worker-lazy/MailFacade.js"
-import { EntityClient } from "../network/EntityClient.js"
-import { LoginController } from "../main/LoginController.js"
-import { EventController } from "../main/EventController.js"
-import { DateProvider } from "../utils/DateProvider.js"
+import { checkAttachmentSize, getDefaultSender, getTemplateLanguages, isAliasEnabledWithUser, isUserEmail, RecipientField } from "@tutao/main"
+import { cloneInlineImages, InlineImages, revokeInlineImages } from "@tutao/main"
+import { RecipientsModel, ResolvableRecipient } from "@tutao/main"
+import { getAvailableLanguageCode, getSubstitutedLanguageCode, lang, Language, languages, MaybeTranslation, TranslationKey } from "@tutao/main"
+import { MailFacade } from "@tutao/worker-lazy"
+import { EntityClient } from "@tutao/network"
+import { LoginController } from "@tutao/main"
+import { EventController } from "@tutao/main"
+import { DateProvider } from "@tutao/utils"
 
-import { UserController } from "../main/UserController.js"
-import { cleanMailAddress, findRecipientWithAddress } from "../common/utils/CommonCalendarUtils.js"
-import { getPasswordStrengthForUser, isSecurePassword, PASSWORD_MIN_SECURE_VALUE } from "../main/misc/passwords/PasswordUtils.js"
+import { UserController } from "@tutao/main"
+import { cleanMailAddress, findRecipientWithAddress } from "@tutao/common"
+import { getPasswordStrengthForUser, isSecurePassword, PASSWORD_MIN_SECURE_VALUE } from "@tutao/main"
 import * as restError from "@tutao/rest-client/error"
-import { UserError } from "../main/UserError.js"
-import { getSenderName } from "../main/misc/MailboxPropertiesUtils.js"
-import { RecipientNotResolvedError } from "../network/error/RecipientNotResolvedError.js"
-import { RecipientsNotFoundError } from "../network/error/RecipientsNotFoundError.js"
-import { checkApprovalStatus } from "../main/misc/LoginUtils.js"
-import { FileNotFoundError } from "../common-min/FileNotFoundError.js"
-import { MailBodyTooLargeError } from "../common-min/MailBodyTooLargeError.js"
-import { isMailAddress } from "../main/misc/FormatValidator.js"
-import { MailboxDetail, MailboxModel } from "../main/mailFunctionality/MailboxModel.js"
-import { ContactModel } from "../main/contactsFunctionality/ContactModel.js"
-import { getContactDisplayName } from "../main/contactsFunctionality/ContactUtils.js"
-import { getMailBodyText } from "../common/CommonMailUtils.js"
-import { KeyVerificationMismatchError } from "../network/error/KeyVerificationMismatchError"
-import { EventInviteEmailType } from "../calendar-view/CalendarNotificationSender"
-import { SyncTracker } from "../main/SyncTracker"
-import { AutosaveFacade } from "../worker-lazy/AutosaveFacade"
-import { Time } from "../date/Time"
-import { UndoModel } from "../main/UndoModel"
-import { isAliasEnabledForGroupInfo } from "../network/GroupUtils"
+import { UserError } from "@tutao/main"
+import { getSenderName } from "@tutao/main"
+import { RecipientNotResolvedError } from "@tutao/network"
+import { RecipientsNotFoundError } from "@tutao/network"
+import { checkApprovalStatus } from "@tutao/main"
+import { FileNotFoundError } from "@tutao/common-min"
+import { MailBodyTooLargeError } from "@tutao/common-min"
+import { isMailAddress } from "@tutao/main"
+import { MailboxDetail, MailboxModel } from "@tutao/main"
+import { ContactModel } from "@tutao/main"
+import { getContactDisplayName } from "@tutao/main"
+import { getMailBodyText } from "@tutao/common"
+import { KeyVerificationMismatchError } from "@tutao/network"
+import { EventInviteEmailType } from "@tutao/calendar-view"
+import { SyncTracker } from "@tutao/main"
+import { AutosaveFacade } from "@tutao/worker-lazy"
+import { Time } from "@tutao/date"
+import { UndoModel } from "@tutao/main"
+import { isAliasEnabledForGroupInfo } from "@tutao/network"
 
 assertMainOrNode()
 
@@ -1121,7 +1106,7 @@ export class SendMailModel {
 						}
 					}
 
-					import("../settings/keymanagement/KeyVerificationRecoveryDialog.js").then(({ showMultiRecipientsKeyVerificationRecoveryDialog }) =>
+					import("@tutao/settings").then(({ showMultiRecipientsKeyVerificationRecoveryDialog }) =>
 						showMultiRecipientsKeyVerificationRecoveryDialog(failedRecipients),
 					)
 
@@ -1231,7 +1216,7 @@ export class SendMailModel {
 	private async getSanitizedBody(): Promise<string> {
 		const unsanitized_body = this.getBody()
 
-		const { getHtmlSanitizer } = await import("../sanitizer/HtmlSanitizer.js")
+		const { getHtmlSanitizer } = await import("@tutao/sanitizer")
 		return getHtmlSanitizer().sanitizeHTML(unsanitized_body, {
 			// store the draft always with external links preserved. this reverts
 			// the draft-src and draft-srcset attribute stow.

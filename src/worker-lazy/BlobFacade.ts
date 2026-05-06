@@ -1,7 +1,7 @@
 import { addParamsToUrl, MAX_BLOB_SIZE_BYTES, RestClient, restSuspension } from "@tutao/rest-client"
 import * as restError from "@tutao/rest-client/error"
-import { HttpMethod, MediaType } from "@tutao/rest-client/types"
-import { CryptoFacade } from "../worker/facades/CryptoFacade.js"
+import { HttpMethod, MediaType } from "@tutao/rest-client"
+import { CryptoFacade } from "@tutao/worker"
 import {
 	assertNonNull,
 	assertNotNull,
@@ -34,14 +34,14 @@ import {
 import { _encryptBytes, aesDecrypt, AesKey, asyncDecryptBytes, sha256Hash } from "@tutao/crypto"
 import type { FileUri, NativeFileApp } from "@tutao/native-bridge/common"
 import type { AesApp } from "@tutao/native-bridge/worker"
-import { splitFileIntoChunks } from "../common/utils/FileUtils.js"
+import { splitFileIntoChunks } from "@tutao/common"
 import { doBlobRequestWithRetry, tryServers } from "@tutao/network"
-import { BlobAccessTokenFacade, BlobLoadOptions } from "../network/BlobAccessTokenFacade.js"
+import { BlobAccessTokenFacade, BlobLoadOptions } from "@tutao/network"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { CryptoError } from "@tutao/crypto/error"
-import { TransferId, UploadProgressInfo } from "../common/drive/DriveTypes"
+import { TransferId, UploadProgressInfo } from "@tutao/common"
 import { CancelledError } from "@tutao/app-env"
-import { TransferProgressDispatcher } from "../main/TransferProgressDispatcher"
+import { TransferProgressDispatcher } from "@tutao/main"
 
 assertWorkerOrNode()
 export const BLOB_SERVICE_REST_PATH = `/rest/${storageServices.BlobService.app}/${storageServices.BlobService.name.toLowerCase()}`

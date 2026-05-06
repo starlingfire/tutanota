@@ -1,8 +1,8 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { lang, MaybeTranslation, TranslationKey } from "../../main/misc/LanguageViewModel.js"
+import { lang, MaybeTranslation, TranslationKey } from "@tutao/main"
 import { ClickHandler } from "../GuiUtils.js"
 import { BaseButton, BaseButtonAttrs } from "./BaseButton.js"
-import { theme } from "../../main/gui/theme.js"
+import { theme } from "@tutao/main"
 
 export interface OutlineButtonAttrs {
 	label: TranslationKey

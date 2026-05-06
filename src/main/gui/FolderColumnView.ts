@@ -3,7 +3,7 @@ import m, { Children, Component, Vnode } from "mithril"
 import type { MaybeTranslation, TranslationKey } from "../misc/LanguageViewModel.js"
 import { lang } from "../misc/LanguageViewModel.js"
 import { AriaLandmarks, landmarkAttrs } from "./AriaUtils.js"
-import type { ClickHandler } from "../../gui-base/GuiUtils.js"
+import type { ClickHandler } from "@tutao/gui-base"
 import { MainCreateButton } from "./MainCreateButton.js"
 
 export type Attrs = {

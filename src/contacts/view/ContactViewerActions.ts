@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { IconButton } from "../../gui-base/IconButton.js"
-import { Icons } from "../../gui-base/icons/Icons.js"
-import { keyManager, Shortcut } from "../../main/misc/KeyManager.js"
+import { IconButton } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { keyManager, Shortcut } from "@tutao/main"
 import { Keys } from "@tutao/app-env"
 type Contact = tutanotaTypeRefs.Contact
 export interface ContactViewToolbarAttrs {

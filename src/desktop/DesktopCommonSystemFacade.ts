@@ -1,7 +1,7 @@
 import { CommonSystemFacade } from "@tutao/native-bridge/common"
 import { ApplicationWindow } from "./ApplicationWindow.js"
 import { defer, DeferredObject } from "@tutao/utils"
-import { Logger } from "../common-min/Logger.js"
+import { Logger } from "@tutao/common-min"
 import type { DesktopNetworkClient } from "./net/DesktopNetworkClient"
 
 export class DesktopCommonSystemFacade implements CommonSystemFacade {

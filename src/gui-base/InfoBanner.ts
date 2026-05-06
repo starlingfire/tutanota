@@ -1,28 +1,28 @@
 import { AllIcons, Icon } from "./Icon.js"
 import m, { Children, Component, Vnode } from "mithril"
-import { theme } from "../main/gui/theme.js"
-import type { InfoLink, TranslationKey } from "../main/misc/LanguageViewModel.js"
-import { lang } from "../main/misc/LanguageViewModel.js"
+import { theme } from "@tutao/main"
+import type { InfoLink, TranslationKey } from "@tutao/main"
+import { lang } from "@tutao/main"
 import type { ButtonAttrs } from "./Button.js"
 import { Button, ButtonType } from "./Button.js"
 import { NavButton } from "./NavButton.js"
 import type { lazy } from "@tutao/utils"
 import { isNotNull } from "@tutao/utils"
 import { Icons } from "./icons/Icons.js"
-import { px, size } from "../main/gui/size.js"
+import { px, size } from "@tutao/main"
 
 export const enum BannerType {
 	Info = "info",
 	Warning = "warning",
 }
 
-export type BannerButtonAttrs = Omit<ButtonAttrs, "type">
+export type InfoBannerButtonAttrs = Omit<ButtonAttrs, "type">
 
 export interface InfoBannerAttrs {
 	message: TranslationKey | lazy<Children>
 	icon: AllIcons
 	helpLink?: InfoLink | null
-	buttons: ReadonlyArray<BannerButtonAttrs | null>
+	buttons: ReadonlyArray<InfoBannerButtonAttrs | null>
 	type?: BannerType
 }
 
@@ -75,7 +75,7 @@ export class InfoBanner implements Component<InfoBannerAttrs> {
 		})
 	}
 
-	renderButtons(buttons: ReadonlyArray<BannerButtonAttrs | null>): Children {
+	renderButtons(buttons: ReadonlyArray<InfoBannerButtonAttrs | null>): Children {
 		if (buttons.length === 0) return null
 		return m(
 			".small.flex.row",

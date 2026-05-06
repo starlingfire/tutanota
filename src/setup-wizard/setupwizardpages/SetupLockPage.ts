@@ -1,11 +1,11 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { WizardPageAttrs } from "../../gui-base/WizardDialog.js"
-import { lang, type TranslationKey } from "../../main/misc/LanguageViewModel.js"
+import { WizardPageAttrs } from "@tutao/gui-base"
+import { lang, type TranslationKey } from "@tutao/main"
 import { SetupPageLayout } from "./SetupPageLayout.js"
-import { SelectAppLockMethodView } from "../../native-main/SelectAppLockMethodDialog.js"
+import { SelectAppLockMethodView } from "@tutao/native-main"
 import { AppLockMethod } from "@tutao/native-bridge/common"
 import { MobileSystemFacade } from "@tutao/native-bridge/common"
-import { CredentialAuthenticationError } from "../../common-min/CredentialAuthenticationError.js"
+import { CredentialAuthenticationError } from "@tutao/common-min"
 import { CancelledError } from "@tutao/app-env"
 
 export class SetupLockPage implements Component<SetupLockPageAttrs> {

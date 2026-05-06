@@ -1,38 +1,38 @@
-import { component_size, font_size, px } from "../main/gui/size"
+import { component_size, font_size, px } from "@tutao/main"
 import m, { Children, Component, Vnode } from "mithril"
 import stream from "mithril/stream"
-import { windowFacade, windowSizeListener } from "../main/misc/WindowFacade"
+import { windowFacade, windowSizeListener } from "@tutao/main"
 import { assertMainOrNode, FeatureType, InboxRuleType, Keys, MailSetKind, SpamRuleFieldType, SpamRuleType } from "@tutao/app-env"
 import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import { lang } from "../main/misc/LanguageViewModel"
+import { lang } from "@tutao/main"
 import { assertNonNull, assertNotNull, createResizeObserver, defer, DeferredObject, memoized, noOp, ofClass } from "@tutao/utils"
-import { IconMessageBox } from "../gui-base/ColumnEmptyMessageBox"
-import type { Shortcut } from "../main/misc/KeyManager"
-import { keyManager } from "../main/misc/KeyManager"
-import { Icon, progressIcon } from "../gui-base/Icon"
-import { Icons } from "../gui-base/icons/Icons"
-import { isDarkTheme, theme } from "../main/gui/theme"
-import { client } from "../app-env/boot/ClientDetector"
-import { styles } from "../main/gui/styles"
-import { DropdownButtonAttrs, showDropdownAtPosition } from "../gui-base/Dropdown.js"
+import { IconMessageBox } from "@tutao/gui-base"
+import type { Shortcut } from "@tutao/main"
+import { keyManager } from "@tutao/main"
+import { Icon, progressIcon } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { isDarkTheme, theme } from "@tutao/main"
+import { client } from "@tutao/app-env"
+import { styles } from "@tutao/main"
+import { DropdownButtonAttrs, showDropdownAtPosition } from "@tutao/gui-base"
 import { applyDarkThemeFix, replaceCidsWithInlineImages } from "./MailGuiUtils"
-import { getCoordsOfMouseOrTouchEvent } from "../gui-base/GuiUtils"
-import { copyToClipboard } from "../main/misc/ClipboardUtils"
+import { getCoordsOfMouseOrTouchEvent } from "@tutao/gui-base"
+import { copyToClipboard } from "@tutao/main"
 import { ContentBlockingStatus, MailViewerViewModel } from "./MailViewerViewModel"
-import { UserError } from "../main/UserError"
-import { isNewMailActionAvailable } from "../main/gui/nav/NavFunctions"
+import { UserError } from "@tutao/main"
+import { isNewMailActionAvailable } from "@tutao/main"
 import { CancelledError } from "@tutao/app-env"
 import { MailHeaderActions, MailViewerHeader } from "./MailViewerHeader.js"
 import { editDraft, MailViewerMoreActions, showHeaderDialog, showSourceDialog } from "./MailViewerUtils.js"
-import { ToggleButton } from "../gui-base/buttons/ToggleButton.js"
-import { locator } from "../date-gui/CommonLocator.js"
-import { PinchZoom } from "../main/gui/PinchZoom.js"
-import { responsiveCardHMargin, responsiveCardHPadding } from "../main/gui/cards.js"
-import { Dialog } from "../gui-base/Dialog.js"
-import { createNewContact, isTutaTeamMail } from "../main/mailFunctionality/SharedMailUtils.js"
-import { getExistingRuleForType } from "../main/mail/model/MailUtils.js"
-import { SearchToken } from "../common/utils/QueryTokenUtils"
-import { highlightTextInQueryAsChildren } from "../main/gui/TextHighlightViewUtils"
+import { ToggleButton } from "@tutao/gui-base"
+import { locator } from "@tutao/date-gui"
+import { PinchZoom } from "@tutao/main"
+import { responsiveCardHMargin, responsiveCardHPadding } from "@tutao/main"
+import { Dialog } from "@tutao/gui-base"
+import { createNewContact, isTutaTeamMail } from "@tutao/main"
+import { getExistingRuleForType } from "@tutao/main"
+import { SearchToken } from "@tutao/common"
+import { highlightTextInQueryAsChildren } from "@tutao/main"
 
 assertMainOrNode()
 
@@ -628,7 +628,7 @@ export class MailViewer implements Component<MailViewerAttrs> {
 						label: "createContact_action",
 						click: () => {
 							this.viewModel.contactModel.getContactListId().then((contactListId) => {
-								import("../contacts/ContactEditor").then(({ ContactEditor }) => {
+								import("@tutao/contacts").then(({ ContactEditor }) => {
 									const contact = createNewContact(locator.logins.getUserController().user, mailAddress.address, mailAddress.name)
 									new ContactEditor(this.viewModel.entityClient, contact, assertNotNull(contactListId)).show()
 								})
@@ -656,10 +656,10 @@ export class MailViewer implements Component<MailViewerAttrs> {
 							if (mailboxDetails == null) {
 								return
 							}
-							const { show, createInboxRuleTemplate } = await import("../mail-settings/AddInboxRuleDialog")
+							const { showAddGroupDialog, createInboxRuleTemplate, showAddInboxRuleDialog } = await import("@tutao/mail-settings")
 							const newRule = rule ?? createInboxRuleTemplate(defaultInboxRuleField, mailAddress.address.trim().toLowerCase())
 
-							show(mailboxDetails, newRule)
+							showAddInboxRuleDialog(mailboxDetails, newRule)
 						},
 					})
 				}
@@ -700,7 +700,7 @@ export class MailViewer implements Component<MailViewerAttrs> {
 				break
 		}
 
-		import("../mail-settings/AddSpamRuleDialog").then(async ({ showAddSpamRuleDialog }) => {
+		import("@tutao/mail-settings").then(async ({ showAddSpamRuleDialog }) => {
 			const value = address.trim().toLowerCase()
 			showAddSpamRuleDialog(
 				sysTypeRefs.createEmailSenderListElement({
@@ -722,7 +722,7 @@ export class MailViewer implements Component<MailViewerAttrs> {
 
 				if (isNewMailActionAvailable()) {
 					// disable new mails for external users.
-					import("../mail-editor/MailEditor").then(({ newMailtoUrlMailEditor }) => {
+					import("@tutao/mail-editor").then(({ newMailtoUrlMailEditor }) => {
 						newMailtoUrlMailEditor(href, !locator.logins.getUserController().props.defaultUnconfidential)
 							.then((editor) => editor?.show())
 							.catch(ofClass(CancelledError, noOp))

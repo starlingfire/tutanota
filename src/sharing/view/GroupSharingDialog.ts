@@ -1,33 +1,33 @@
 import m, { Children, Component, Vnode } from "mithril"
 import stream from "mithril/stream"
-import { Dialog, DialogType } from "../../gui-base/Dialog"
-import type { TableLineAttrs } from "../../gui-base/Table.js"
-import { ColumnWidth, Table } from "../../gui-base/Table.js"
+import { Dialog, DialogType } from "@tutao/gui-base"
+import type { TableLineAttrs } from "@tutao/gui-base"
+import { ColumnWidth, Table } from "@tutao/gui-base"
 import { assert, assertNotNull, contains, downcast, findAndRemove, neverNull, remove } from "@tutao/utils"
-import { Icons } from "../../gui-base/icons/Icons"
-import { lang } from "../../main/misc/LanguageViewModel"
-import { ButtonType } from "../../gui-base/Button.js"
-import { showProgressDialog } from "../../main/gui/dialogs/ProgressDialog"
+import { Icons } from "@tutao/gui-base"
+import { lang } from "@tutao/main"
+import { ButtonType } from "@tutao/gui-base"
+import { showProgressDialog } from "@tutao/main"
 import { GroupType, ShareCapability, UpgradePromptType } from "@tutao/app-env"
-import { DropDownSelector } from "../../gui-base/DropDownSelector.js"
+import { DropDownSelector } from "@tutao/gui-base"
 import * as restError from "@tutao/rest-client/error"
-import { LegacyTextField } from "../../gui-base/LegacyTextField.js"
+import { LegacyTextField } from "@tutao/gui-base"
 import { getCapabilityText, getMemberCapability, getSharedGroupName, hasCapabilityOnGroup, isShareableGroupType, isSharedGroupOwner } from "../GroupUtils"
 import { sendShareNotificationEmail } from "../GroupSharingUtils"
 import { GroupSharingModel } from "../model/GroupSharingModel"
-import { locator } from "../../date-gui/CommonLocator"
-import { UserError } from "../../main/UserError"
-import { showUserError } from "../../main/misc/ErrorHandlerImpl"
-import { getConfirmation } from "../../gui-base/GuiUtils"
+import { locator } from "@tutao/date-gui"
+import { UserError } from "@tutao/main"
+import { showUserError } from "@tutao/main"
+import { getConfirmation } from "@tutao/gui-base"
 import type { GroupSharingTexts } from "../GroupGuiUtils"
 import { getTextsForGroupType } from "../GroupGuiUtils"
-import { ResolvableRecipient } from "../../main/RecipientsModel"
-import { MailRecipientsTextField } from "../../main/gui/MailRecipientsTextField.js"
-import { cleanMailAddress, findRecipientWithAddress } from "../../common/utils/CommonCalendarUtils.js"
-import { showPlanUpgradeRequiredDialog } from "../../main/misc/SubscriptionDialogs.js"
-import { getMailAddressDisplayText } from "../../main/mailFunctionality/SharedMailUtils.js"
-import { IconButtonAttrs } from "../../gui-base/IconButton.js"
-import { KeyVerificationMismatchError } from "../../network/error/KeyVerificationMismatchError"
+import { ResolvableRecipient } from "@tutao/main"
+import { MailRecipientsTextField } from "@tutao/main"
+import { cleanMailAddress, findRecipientWithAddress } from "@tutao/common"
+import { showPlanUpgradeRequiredDialog } from "@tutao/main"
+import { getMailAddressDisplayText } from "@tutao/main"
+import { IconButtonAttrs } from "@tutao/gui-base"
+import { KeyVerificationMismatchError } from "@tutao/network"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 export async function showGroupSharingDialog(groupInfo: sysTypeRefs.GroupInfo, allowGroupNameOverride: boolean) {
@@ -257,7 +257,7 @@ async function showAddParticipantDialog(model: GroupSharingModel, texts: GroupSh
 				return Dialog.message("noRecipients_msg")
 			}
 
-			const { checkPaidSubscription, showPlanUpgradeRequiredDialog } = await import("../../main/misc/SubscriptionDialogs")
+			const { checkPaidSubscription, showPlanUpgradeRequiredDialog } = await import("@tutao/main")
 			if (await checkPaidSubscription(UpgradePromptType.CALENDAR_EVENT_INVITATIONS)) {
 				try {
 					const invitedMailAddresses = await showProgressDialog(
@@ -278,12 +278,12 @@ async function showAddParticipantDialog(model: GroupSharingModel, texts: GroupSh
 							}
 						}
 
-						await import("../../settings/keymanagement/KeyVerificationRecoveryDialog.js").then(
-							({ showMultiRecipientsKeyVerificationRecoveryDialog }) => showMultiRecipientsKeyVerificationRecoveryDialog(failedRecipients),
+						await import("@tutao/settings").then(({ showMultiRecipientsKeyVerificationRecoveryDialog }) =>
+							showMultiRecipientsKeyVerificationRecoveryDialog(failedRecipients),
 						)
 					} else if (e instanceof restError.PreconditionFailedError && e.data !== "keys.absent") {
 						if (locator.logins.getUserController().isGlobalAdmin()) {
-							const { getAvailablePlansWithSharing } = await import("../../settings/subscription/utils/SubscriptionUtils.js")
+							const { getAvailablePlansWithSharing } = await import("@tutao/settings")
 							const plans = await getAvailablePlansWithSharing()
 							await showPlanUpgradeRequiredDialog(UpgradePromptType.CALENDAR_EVENT_INVITATIONS, plans)
 						} else {

@@ -19,13 +19,13 @@ import {
 	TypeRef,
 } from "@tutao/typerefs"
 import { assertNotNull, filterNull, getFromMap, Nullable, remove } from "@tutao/utils"
-import { CustomCacheHandlerMap } from "../../local-store/CustomCacheHandler.js"
+import { CustomCacheHandlerMap } from "@tutao/local-store"
 import { ProgrammingError } from "@tutao/app-env"
 import { ModelMapper } from "@tutao/instance-pipeline"
 import { expandId } from "@tutao/network"
-import type { SpamClassificationModel } from "../../spam-classifier/SpamClassifier"
-import { CacheStorage, LastUpdateTime } from "../../local-store/CacheStorage"
-import { EphemeralStorageInitArgs } from "../../local-store/types"
+import type { SpamClassificationModel } from "@tutao/spam-classifier"
+import { CacheStorage, LastUpdateTime } from "@tutao/local-store"
+import { EphemeralStorageInitArgs } from "@tutao/local-store"
 
 /** Cache for a single list. */
 type ListCache = {

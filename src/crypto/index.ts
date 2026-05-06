@@ -23,6 +23,8 @@ import {
 	bytesToEd25519Signature,
 	type Ed25519KeyPair,
 	type Ed25519PrivateKey,
+	type EncodedEd25519Signature,
+	type SigningPublicKey,
 	ed25519PrivateKeyToBytes,
 	type Ed25519PublicKey,
 	ed25519PublicKeyToBytes,
@@ -37,8 +39,10 @@ import {
 export {
 	type Ed25519PrivateKey,
 	type Ed25519PublicKey,
+	type SigningPublicKey,
 	type Ed25519KeyPair,
 	type Ed25519Signature,
+	type EncodedEd25519Signature,
 	generateEd25519KeyPair,
 	signWithEd25519,
 	verifyEd25519Signature,
@@ -179,3 +183,4 @@ export {
 } from "./encryption/symmetric/SymmetricCipherFacade.js"
 export { AesCbcFacade } from "./encryption/symmetric/AesCbcFacade.js"
 export * from "./CryptoTypes.js"
+export { CryptoError, SessionKeyNotFoundError } from "./error.js"

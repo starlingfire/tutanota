@@ -12,48 +12,48 @@ import {
 	UNDO_SEND_TIMEOUT_SECONDS,
 	UpgradePromptType,
 } from "@tutao/app-env"
-import { lang, type MaybeTranslation } from "../main/misc/LanguageViewModel"
+import { lang, type MaybeTranslation } from "@tutao/main"
 import { elementIdPart, entityUpdateUtils, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { defer, LazyLoaded, noOp, ofClass, promiseMap } from "@tutao/utils"
-import { getInboxRuleTypeName } from "../main/mail/model/InboxRuleHandler"
-import { MailAddressTable } from "../settings/mailaddress/MailAddressTable.js"
-import { Dialog } from "../gui-base/Dialog"
-import { Icons } from "../gui-base/icons/Icons"
-import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog"
-import type { MailboxDetail } from "../main/mailFunctionality/MailboxModel.js"
+import { getInboxRuleTypeName } from "@tutao/main"
+import { MailAddressTable } from "@tutao/settings"
+import { Dialog } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { showProgressDialog } from "@tutao/main"
+import type { MailboxDetail } from "@tutao/main"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
-import type { DropDownSelectorAttrs } from "../gui-base/DropDownSelector.js"
-import { DropDownSelector } from "../gui-base/DropDownSelector.js"
-import type { LegacyTextFieldAttrs } from "../gui-base/LegacyTextField.js"
-import { LegacyTextField } from "../gui-base/LegacyTextField.js"
-import type { TableAttrs, TableLineAttrs } from "../gui-base/Table.js"
-import { ColumnWidth, createRowActions, Table } from "../gui-base/Table.js"
+import type { DropDownSelectorAttrs } from "@tutao/gui-base"
+import { DropDownSelector } from "@tutao/gui-base"
+import type { LegacyTextFieldAttrs } from "@tutao/gui-base"
+import { LegacyTextField } from "@tutao/gui-base"
+import type { TableAttrs, TableLineAttrs } from "@tutao/gui-base"
+import { ColumnWidth, createRowActions, Table } from "@tutao/gui-base"
 import * as AddInboxRuleDialog from "./AddInboxRuleDialog"
 import { createInboxRuleTemplate } from "./AddInboxRuleDialog"
-import { ExpanderButton, ExpanderPanel } from "../gui-base/Expander"
-import { IndexingNotSupportedError } from "../common-min/IndexingNotSupportedError"
+import { ExpanderButton, ExpanderPanel } from "@tutao/gui-base"
+import { IndexingNotSupportedError } from "@tutao/common-min"
 import * as restError from "@tutao/rest-client/error"
 import { showEditOutOfOfficeNotificationDialog } from "./EditOutOfOfficeNotificationDialog"
-import { formatActivateState, loadOutOfOfficeNotification } from "../main/misc/OutOfOfficeNotificationUtils"
+import { formatActivateState, loadOutOfOfficeNotification } from "@tutao/main"
 import { getSignatureType, show as showEditSignatureDialog } from "./EditSignatureDialog"
-import { showNotAvailableForFreeDialog } from "../main/misc/SubscriptionDialogs"
-import { deviceConfig, ListAutoSelectBehavior, MailListDisplayMode } from "../main/misc/DeviceConfig"
-import { IconButton, IconButtonAttrs } from "../gui-base/IconButton.js"
-import { ButtonSize } from "../gui-base/ButtonSize.js"
-import { getReportMovedMailsType } from "../main/misc/MailboxPropertiesUtils.js"
-import { MailAddressTableModel } from "../settings/mailaddress/MailAddressTableModel.js"
-import { getEnabledMailAddressesForGroupInfo } from "../network/GroupUtils.js"
-import { formatDate, formatStorageSize } from "../main/misc/Formatter.js"
-import { getDefaultSenderFromUser, getMailAddressDisplayText } from "../main/mailFunctionality/SharedMailUtils.js"
-import { UpdatableSettingsViewer } from "../settings/Interfaces.js"
-import { mailLocator } from "../main/mailLocator.js"
-import { getFolderName } from "../main/mail/model/MailUtils.js"
-import { DatePicker, DatePickerAttrs } from "../date-gui/calendar/gui/pickers/DatePicker"
-import { OfflineStorageSettingsModel } from "../main/offline/OfflineStorageSettingsModel"
-import { client } from "../app-env/boot/ClientDetector"
-import { ProgressBar, ProgressBarType } from "../gui-base/ProgressBar"
-import { PrimaryButton } from "../gui-base/buttons/VariantButtons.js"
+import { showNotAvailableForFreeDialog } from "@tutao/main"
+import { deviceConfig, ListAutoSelectBehavior, MailListDisplayMode } from "@tutao/main"
+import { IconButton, IconButtonAttrs } from "@tutao/gui-base"
+import { ButtonSize } from "@tutao/gui-base"
+import { getReportMovedMailsType } from "@tutao/main"
+import { MailAddressTableModel } from "@tutao/settings"
+import { getEnabledMailAddressesForGroupInfo } from "@tutao/network"
+import { formatDate, formatStorageSize } from "@tutao/main"
+import { getDefaultSenderFromUser, getMailAddressDisplayText } from "@tutao/main"
+import { UpdatableSettingsViewer } from "@tutao/settings"
+import { mailLocator } from "@tutao/main"
+import { getFolderName } from "@tutao/main"
+import { DatePicker, DatePickerAttrs } from "@tutao/date-gui"
+import { OfflineStorageSettingsModel } from "@tutao/main"
+import { client } from "@tutao/app-env"
+import { ProgressBar, ProgressBarType } from "@tutao/gui-base"
+import { PrimaryButton } from "@tutao/gui-base"
 
 assertMainOrNode()
 
@@ -291,7 +291,10 @@ export class MailSettingsViewer implements UpdatableSettingsViewer {
 		const templateRule = createInboxRuleTemplate(InboxRuleType.RECIPIENT_TO_EQUALS, "")
 		const addInboxRuleButtonAttrs: IconButtonAttrs = {
 			title: "addInboxRule_action",
-			click: () => mailLocator.mailboxModel.getUserMailboxDetails().then((mailboxDetails) => AddInboxRuleDialog.show(mailboxDetails, templateRule)),
+			click: () =>
+				mailLocator.mailboxModel
+					.getUserMailboxDetails()
+					.then((mailboxDetails) => AddInboxRuleDialog.showAddInboxRuleDialog(mailboxDetails, templateRule)),
 			icon: Icons.Plus,
 			size: ButtonSize.Compact,
 		}
@@ -538,7 +541,7 @@ export class MailSettingsViewer implements UpdatableSettingsViewer {
 							[
 								{
 									label: "edit_action",
-									click: () => AddInboxRuleDialog.show(mailboxDetails, rule),
+									click: () => AddInboxRuleDialog.showAddInboxRuleDialog(mailboxDetails, rule),
 								},
 							],
 						),

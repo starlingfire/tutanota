@@ -1,8 +1,8 @@
 import m, { Children, ClassComponent, CVnode, CVnodeDOM, Vnode } from "mithril"
 import type { TranslationKey } from "../misc/LanguageViewModel"
 import { lang } from "../misc/LanguageViewModel"
-import { Icon } from "../../gui-base/Icon"
-import { Icons } from "../../gui-base/icons/Icons"
+import { Icon } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
 import type { MaybeLazy } from "@tutao/utils"
 import { resolveMaybeLazy } from "@tutao/utils"
 

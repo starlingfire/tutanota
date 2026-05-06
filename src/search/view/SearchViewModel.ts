@@ -1,7 +1,7 @@
-import { ListElementListModel } from "../../main/misc/ListElementListModel.js"
+import { ListElementListModel } from "@tutao/main"
 import { SearchResultListEntry } from "./SearchListView.js"
-import { SearchIndexStateInfo, SearchRestriction, SearchResult } from "../../worker-search/SearchTypes.js"
-import { EventController } from "../../main/EventController.js"
+import { SearchIndexStateInfo, SearchRestriction, SearchResult } from "@tutao/worker-search"
+import { EventController } from "@tutao/main"
 import {
 	assertIsEntity,
 	assertIsEntity2,
@@ -20,7 +20,7 @@ import {
 	TypeRef,
 } from "@tutao/typerefs"
 import { FULL_INDEXED_TIMESTAMP, isAdminClient, isBrowser, MailSetKind, Mode, NOTHING_INDEXED_TIMESTAMP, OperationType, ProgrammingError } from "@tutao/app-env"
-import { ListLoadingState, ListState } from "../../gui-base/List.js"
+import { ListLoadingState, ListState } from "@tutao/gui-base"
 import {
 	assertNotNull,
 	collectToMap,
@@ -40,10 +40,10 @@ import {
 	stringToBase64,
 	YEAR_IN_MILLIS,
 } from "@tutao/utils"
-import { SearchModel } from "../../main/search/model/SearchModel.js"
+import { SearchModel } from "@tutao/main"
 import * as restError from "@tutao/rest-client/error"
-import { compareContacts } from "../../contacts/view/ContactGuiUtils.js"
-import { ConversationViewModel, ConversationViewModelFactory } from "../../mail-view/ConversationViewModel.js"
+import { compareContacts } from "@tutao/contacts"
+import { ConversationViewModel, ConversationViewModelFactory } from "@tutao/mail-view"
 import {
 	areResultsForTheSameQuery,
 	areResultsForTheSameQueryWithRangeExtended,
@@ -56,29 +56,29 @@ import {
 	isSameSearchRestriction,
 	searchCategoryForRestriction,
 	SearchCategoryTypes,
-} from "../../main/search/model/SearchUtils.js"
+} from "@tutao/main"
 import Stream from "mithril/stream"
-import { MailboxDetail, MailboxModel } from "../../main/mailFunctionality/MailboxModel.js"
-import { LoginController } from "../../main/LoginController.js"
-import { EntityClient, loadMultipleFromLists } from "../../network/EntityClient.js"
+import { MailboxDetail, MailboxModel } from "@tutao/main"
+import { LoginController } from "@tutao/main"
+import { EntityClient, loadMultipleFromLists } from "@tutao/network"
 import { SearchRouter } from "./SearchRouter.js"
-import { MailOpenedListener } from "../../mail-view/MailViewModel.js"
+import { MailOpenedListener } from "@tutao/mail-view"
 
-import { CalendarInfoBase, CalendarModel, isBirthdayCalendarInfo, isCalendarInfo } from "../../date-gui/calendar/model/CalendarModel.js"
-import { CalendarFacade } from "../../worker-lazy/CalendarFacade.js"
-import { ProgressTracker } from "../../main/ProgressTracker.js"
-import { ListAutoSelectBehavior } from "../../main/misc/DeviceConfig.js"
-import { generateCalendarInstancesInRange, isBirthdayCalendar, retrieveBirthdayEventsForUser } from "../../date/CalendarUtils.js"
-import { mailLocator } from "../../main/mailLocator.js"
-import { getMailFilterForType, MailFilterType } from "../../mail-view/MailViewerUtils.js"
-import { CalendarEventsRepository } from "../../date/CalendarEventsRepository.js"
-import { ListFilter } from "../../main/misc/ListModel"
-import { client } from "../../app-env/boot/ClientDetector"
-import { OfflineStorageSettingsModel } from "../../main/offline/OfflineStorageSettingsModel"
-import { getStartOfTheWeekOffsetForUser } from "../../main/misc/weekOffset"
-import { Indexer } from "../../worker-search/Indexer"
-import { SearchToken } from "../../common/utils/QueryTokenUtils"
-import { isMailDeletable } from "../../main/mail/model/MailChecks"
+import { CalendarInfoBase, CalendarModel, isBirthdayCalendarInfo, isCalendarInfo } from "@tutao/date-gui"
+import { CalendarFacade } from "@tutao/worker-lazy"
+import { ProgressTracker } from "@tutao/main"
+import { ListAutoSelectBehavior } from "@tutao/main"
+import { generateCalendarInstancesInRange, isBirthdayCalendar, retrieveBirthdayEventsForUser } from "@tutao/date"
+import { mailLocator } from "@tutao/main"
+import { getMailFilterForType, MailFilterType } from "@tutao/mail-view"
+import { CalendarEventsRepository } from "@tutao/date"
+import { ListFilter } from "@tutao/main"
+import { client } from "@tutao/app-env"
+import { OfflineStorageSettingsModel } from "@tutao/main"
+import { getStartOfTheWeekOffsetForUser } from "@tutao/main"
+import { Indexer } from "@tutao/worker-search"
+import { SearchToken } from "@tutao/common"
+import { isMailDeletable } from "@tutao/main"
 
 const SEARCH_PAGE_SIZE = 100
 

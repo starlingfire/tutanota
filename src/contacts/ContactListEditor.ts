@@ -1,21 +1,21 @@
 import { clone, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
-import { locator } from "../date-gui/CommonLocator.js"
-import { DialogHeaderBarAttrs } from "../gui-base/DialogHeaderBar.js"
-import { ButtonType } from "../gui-base/Button.js"
-import { Dialog } from "../gui-base/Dialog.js"
+import { locator } from "@tutao/date-gui"
+import { DialogHeaderBarAttrs } from "@tutao/gui-base"
+import { ButtonType } from "@tutao/gui-base"
+import { Dialog } from "@tutao/gui-base"
 import m, { Children, Component, Vnode } from "mithril"
-import { LegacyTextField } from "../gui-base/LegacyTextField.js"
-import { component_size, px, size } from "../main/gui/size.js"
-import { IconButton } from "../gui-base/IconButton.js"
-import { Icons } from "../gui-base/icons/Icons.js"
-import { MailRecipientsTextField } from "../main/gui/MailRecipientsTextField.js"
-import { RecipientsSearchModel } from "../main/misc/RecipientsSearchModel.js"
+import { LegacyTextField } from "@tutao/gui-base"
+import { component_size, px, size } from "@tutao/main"
+import { IconButton } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { MailRecipientsTextField } from "@tutao/main"
+import { RecipientsSearchModel } from "@tutao/main"
 import { lazy, noOp } from "@tutao/utils"
-import { lang, TranslationKey } from "../main/misc/LanguageViewModel.js"
+import { lang, TranslationKey } from "@tutao/main"
 import { Keys } from "@tutao/app-env"
-import { isMailAddress } from "../main/misc/FormatValidator.js"
-import { cleanMailAddress } from "../common/utils/CommonCalendarUtils.js"
-import { GroupNameData } from "../sharing/model/GroupSettingsModel"
+import { isMailAddress } from "@tutao/main"
+import { cleanMailAddress } from "@tutao/common"
+import { GroupNameData } from "@tutao/sharing"
 import { ContactListEditorModel } from "./ContactListEditorModel"
 
 export async function showContactListEditor(
@@ -76,7 +76,7 @@ export async function showContactListEditor(
 }
 
 export async function showContactListNameEditor(contactListNameData: Readonly<GroupNameData>, save: (data: GroupNameData) => void): Promise<void> {
-	const { GroupSettingNameInputFields } = await import("../sharing/view/GroupSettingNameInputFields")
+	const { GroupSettingNameInputFields } = await import("@tutao/sharing")
 
 	const newData = clone<GroupNameData>(contactListNameData)
 	const form: () => Children = () => m(GroupSettingNameInputFields, { groupNameData: newData })

@@ -1,12 +1,12 @@
 import { assertNotNull, findLastIndex, groupBy, groupByAndMap, isEmpty, last, lastThrow, neverNull, promiseMap, splitInChunks } from "@tutao/utils"
-import { EntityClient } from "../network/EntityClient.js"
+import { EntityClient } from "@tutao/network"
 import { constructMailSetEntryId, deconstructMailSetEntryId, elementIdPart, GENERATED_MAX_ID, getElementId, isSameId, listIdPart } from "@tutao/typerefs"
 import { CacheMode, EntityRestClientLoadOptions } from "@tutao/network"
 import { tutanotaTypeRefs, TypeRef } from "@tutao/typerefs"
 import { SomeEntity } from "@tutao/typerefs"
 import { cryptoUtils } from "@tutao/crypto"
 import { ProgrammingError } from "@tutao/app-env"
-import { MailFacade } from "../worker-lazy/MailFacade"
+import { MailFacade } from "@tutao/worker-lazy"
 import { OwnerEncSessionKeyProvider } from "@tutao/instance-pipeline"
 
 export const ENTITY_INDEXER_CHUNK = 20

@@ -1,7 +1,7 @@
 import m, { ClassComponent, Vnode, VnodeDOM } from "mithril"
 import { Keys, TabIndex } from "@tutao/app-env"
-import { isKeyPressed } from "../main/misc/KeyManager.js"
-import { AriaRole } from "../main/gui/AriaUtils.js"
+import { isKeyPressed } from "@tutao/main"
+import { AriaRole } from "@tutao/main"
 
 type SwitchVariant = "normal" | "expanded"
 type TogglePillPosition = "left" | "right"

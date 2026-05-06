@@ -1,4 +1,4 @@
-import { locator } from "../../../date-gui/CommonLocator.js"
+import { locator } from "@tutao/date-gui"
 import { PaymentInterval, PaymentIntervalToName } from "../utils/PriceUtils.js"
 import { AvailablePlanType, NewBusinessPlans, PaymentMethodType, PlanType } from "@tutao/app-env"
 import { PlanTypeToName } from "@tutao/typerefs"

@@ -2,15 +2,15 @@ import { AccountType, assertMainOrNode, FeatureType, getApiBaseUrl, GroupType, i
 import { assertNotNull, downcast, first, mapAndFilterNull, newPromise, ofClass } from "@tutao/utils"
 import { elementIdPart, entityUpdateUtils, isSameId, listIdPart, sysServices, sysTypeModels, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import * as restError from "@tutao/rest-client/error"
-import { locator } from "../date-gui/CommonLocator"
+import { locator } from "@tutao/date-gui"
 import { getWhitelabelCustomizations } from "./misc/WhitelabelCustomizations"
-import { EntityClient } from "../network/EntityClient"
-import { SessionType } from "../app-env/SessionType"
-import { IServiceExecutor } from "../network/ServiceRequest.js"
-import { isCustomizationEnabledForCustomer } from "../common/utils/CustomerUtils.js"
-import { isGlobalAdmin, isInternalUser } from "../common/utils/UserUtils.js"
+import { EntityClient } from "@tutao/network"
+import { SessionType } from "@tutao/app-env"
+import { IServiceExecutor } from "@tutao/network"
+import { isCustomizationEnabledForCustomer } from "@tutao/common"
+import { isGlobalAdmin, isInternalUser } from "@tutao/common"
 import { CacheMode } from "@tutao/network"
-import { MediaType } from "@tutao/rest-client/types"
+import { MediaType } from "@tutao/rest-client"
 
 assertMainOrNode()
 

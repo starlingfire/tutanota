@@ -1,7 +1,7 @@
 import type { ContextMenuParams, Menu, WebContents } from "electron"
-import { lang } from "../main/misc/LanguageViewModel"
+import { lang } from "@tutao/main"
 import { WindowManager } from "./DesktopWindowManager.js"
-import { client } from "../app-env/boot/ClientDetector.js"
+import { client } from "@tutao/app-env"
 
 type Electron = typeof Electron.CrossProcessExports
 

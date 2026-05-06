@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import type { MaybeTranslation } from "../main/misc/LanguageViewModel"
+import type { MaybeTranslation } from "@tutao/main"
 import { AllIcons, Icon, IconSize } from "./Icon"
 import type { ClickHandler } from "./GuiUtils"
 import { assertMainOrNode } from "@tutao/app-env"

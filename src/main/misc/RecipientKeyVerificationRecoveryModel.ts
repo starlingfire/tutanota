@@ -1,5 +1,5 @@
-import type { KeyVerificationFacade } from "../../worker-lazy/KeyVerificationFacade"
-import { PublicIdentityKeyProvider } from "../../worker/facades/PublicIdentityKeyProvider"
+import type { KeyVerificationFacade } from "@tutao/worker-lazy"
+import { PublicIdentityKeyProvider } from "@tutao/worker"
 import { IdentityKeySourceOfTrust, PublicKeyIdentifierType } from "@tutao/app-env"
 import { ResolvableRecipient } from "../RecipientsModel"
 import { ProgrammingError } from "@tutao/app-env"

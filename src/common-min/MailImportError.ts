@@ -1,7 +1,7 @@
 //@bundleInto:common-min
 
 import { TutanotaError } from "@tutao/app-env"
-import type { ImportErrorData } from "../desktop/mailimport/DesktopMailImportFacade.js"
+import type { ImportErrorData } from "@tutao/desktop"
 
 export const enum ImportErrorCategories {
 	ImportFeatureDisabled,

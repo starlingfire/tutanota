@@ -2,7 +2,7 @@ import { lang } from "../misc/LanguageViewModel"
 import { windowFacade } from "../misc/WindowFacade"
 import m, { Component } from "mithril"
 import { handleUncaughtError } from "../misc/ErrorHandler"
-import { isNotSupportedError, isSecurityError, objToError } from "../../common/utils/ErrorUtils.js"
+import { isNotSupportedError, isSecurityError, objToError } from "@tutao/common"
 import { isApp, isDesktop } from "@tutao/app-env"
 
 function showUpdateOverlay({ showChangelogLink, onUpdate }: { showChangelogLink: boolean; onUpdate: () => void }) {
@@ -24,7 +24,7 @@ function showUpdateOverlay({ showChangelogLink, onUpdate }: { showChangelogLink:
 			])
 		},
 	}
-	Promise.all([import("../../gui-base/NotificationOverlay"), import("../../gui-base/Button.js")]).then(([notificationOverlay, { ButtonType }]) => {
+	Promise.all([import("@tutao/gui-base"), import("@tutao/gui-base")]).then(([notificationOverlay, { ButtonType }]) => {
 		notificationOverlay.show(
 			notificationMessage,
 			{

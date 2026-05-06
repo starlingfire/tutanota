@@ -1,12 +1,12 @@
 import { CacheInfo, LoginFacade, LoginFailReason, LoginListener } from "../../facades/LoginFacade.js"
 import { EntityRestClient, EntityRestInterface, KeyAuthenticationFacade, ServiceExecutor } from "@tutao/network"
-import type { UserManagementFacade } from "../../../worker-lazy/UserManagementFacade.js"
+import type { UserManagementFacade } from "@tutao/worker-lazy"
 import { DefaultEntityRestCache } from "../../rest/DefaultEntityRestCache.js"
-import type { GroupManagementFacade } from "../../../worker-lazy/GroupManagementFacade.js"
-import type { MailFacade } from "../../../worker-lazy/MailFacade.js"
-import type { MailAddressFacade } from "../../../worker-lazy/MailAddressFacade.js"
-import type { CustomerFacade } from "../../../worker-lazy/CustomerFacade.js"
-import type { CounterFacade } from "../../../network/CounterFacade.js"
+import type { GroupManagementFacade } from "@tutao/worker-lazy"
+import type { MailFacade } from "@tutao/worker-lazy"
+import type { MailAddressFacade } from "@tutao/worker-lazy"
+import type { CustomerFacade } from "@tutao/worker-lazy"
+import type { CounterFacade } from "@tutao/network"
 import { EventBusClient } from "../../EventBusClient.js"
 import {
 	assertWorkerOrNode,
@@ -20,29 +20,29 @@ import {
 	ProgrammingError,
 	SessionType,
 } from "@tutao/app-env"
-import type { BrowserData } from "../../../app-env/boot/ClientConstants.js"
-import type { CalendarFacade } from "../../../worker-lazy/CalendarFacade.js"
-import type { ShareFacade } from "../../../worker-lazy/ShareFacade.js"
+import type { BrowserData } from "@tutao/app-env"
+import type { CalendarFacade } from "@tutao/worker-lazy"
+import type { ShareFacade } from "@tutao/worker-lazy"
 import { RestClient, restSuspension } from "@tutao/rest-client"
-import { EntityClient } from "../../../network/EntityClient.js"
-import type { GiftCardFacade } from "../../../worker-lazy/GiftCardFacade.js"
-import type { ConfigurationDatabase } from "../../../worker-lazy/ConfigurationDatabase.js"
+import { EntityClient } from "@tutao/network"
+import type { GiftCardFacade } from "@tutao/worker-lazy"
+import type { ConfigurationDatabase } from "@tutao/worker-lazy"
 import { DeviceEncryptionFacade } from "../../facades/DeviceEncryptionFacade.js"
-import type { NativeInterface } from "../../../native-bridge/common/NativeInterface.js"
-import { NativeFileApp } from "../../../native-bridge/common/FileApp.js"
-import { AesApp } from "../../../native-bridge/worker/AesApp.js"
-import type { RsaImplementation } from "../../../native-bridge/worker/RsaImplementation.js"
-import { createRsaImplementation } from "../../../native-bridge/worker/RsaImplementation.js"
+import type { NativeInterface } from "@tutao/native-bridge/common"
+import { NativeFileApp } from "@tutao/native-bridge/common"
+import { AesApp } from "@tutao/native-bridge/worker"
+import type { RsaImplementation } from "@tutao/native-bridge/worker"
+import { createRsaImplementation } from "@tutao/native-bridge/worker"
 import { CryptoFacade } from "../../facades/CryptoFacade.js"
 import { SleepDetector } from "../../utils/SleepDetector.js"
-import { SchedulerImpl } from "../../../common/utils/Scheduler.js"
-import { NoZoneDateProvider } from "../../../common/utils/NoZoneDateProvider.js"
+import { SchedulerImpl } from "@tutao/common"
+import { NoZoneDateProvider } from "@tutao/common"
 import { LateInitializedCacheStorageImpl } from "../../rest/CacheStorageProxy.js"
-import { IServiceExecutor } from "../../../network/ServiceRequest.js"
-import type { BookingFacade } from "../../../worker-lazy/BookingFacade.js"
-import type { BlobFacade } from "../../../worker-lazy/BlobFacade.js"
+import { IServiceExecutor } from "@tutao/network"
+import type { BookingFacade } from "@tutao/worker-lazy"
+import type { BlobFacade } from "@tutao/worker-lazy"
 import { UserFacade } from "../../facades/UserFacade.js"
-import { OfflineStorage } from "../../../local-store/OfflineStorage.js"
+import { OfflineStorage } from "@tutao/local-store"
 import { InstanceSessionKeysCache, KeyCache, OFFLINE_STORAGE_MIGRATIONS, OfflineStorageMigrator } from "@tutao/local-store"
 import {
 	ExportFacadeSendDispatcher,
@@ -56,49 +56,49 @@ import {
 import { CryptoWrapper, random, SYMMETRIC_CIPHER_FACADE } from "@tutao/crypto"
 import { lazyAsync, lazyMemoized, noOp } from "@tutao/utils"
 import { EntropyFacade } from "../../facades/EntropyFacade.js"
-import { BlobAccessTokenFacade } from "../../../network/BlobAccessTokenFacade.js"
+import { BlobAccessTokenFacade } from "@tutao/network"
 import { EventBusEventCoordinator } from "../../EventBusEventCoordinator.js"
 import { WorkerFacade } from "../../facades/WorkerFacade.js"
 import { ClientModelInfo, ServerModelInfo, sysTypeRefs, tutanotaTypeRefs, TypeModelResolver } from "@tutao/typerefs"
 import { NativeArgon2idFacade } from "../../facades/NativeArgon2idFacade.js"
-import { DomainConfigProvider } from "../../../common/DomainConfigProvider.js"
+import { DomainConfigProvider } from "@tutao/common"
 import { KyberFacade, NativeKyberFacade, WASMKyberFacade } from "../../facades/KyberFacade.js"
 import { PQFacade } from "../../facades/PQFacade.js"
-import { PdfWriter } from "../../../pdf/PdfWriter.js"
-import { ContactFacade } from "../../../worker-lazy/ContactFacade.js"
+import { PdfWriter } from "@tutao/pdf"
+import { ContactFacade } from "@tutao/worker-lazy"
 import { KeyLoaderFacade } from "../../facades/KeyLoaderFacade.js"
 import { KeyRotationFacade } from "../../facades/KeyRotationFacade.js"
-import { RecoverCodeFacade } from "../../../worker-lazy/RecoverCodeFacade.js"
-import { CacheManagementFacade } from "../../../worker-lazy/CacheManagementFacade.js"
+import { RecoverCodeFacade } from "@tutao/worker-lazy"
+import { CacheManagementFacade } from "@tutao/worker-lazy"
 import { CalendarWorkerImpl } from "./CalendarWorkerImpl.js"
 import { CalendarOfflineCleaner } from "../offline/CalendarOfflineCleaner.js"
 import { AsymmetricCryptoFacade } from "../../facades/AsymmetricCryptoFacade.js"
 import { InstancePipeline, PatchMerger, UpdateAppTypesHashMiddleware } from "@tutao/instance-pipeline"
-import { KeyVerificationFacade } from "../../../worker-lazy/KeyVerificationFacade"
+import { KeyVerificationFacade } from "@tutao/worker-lazy"
 import { PublicEncryptionKeyProvider } from "../../facades/PublicEncryptionKeyProvider.js"
-import { ApplicationTypesFacade } from "../../../instance-pipeline/ApplicationTypesFacade"
+import { ApplicationTypesFacade } from "@tutao/instance-pipeline"
 import { Ed25519Facade, NativeEd25519Facade, WASMEd25519Facade } from "../../facades/Ed25519Facade"
-import { CustomCacheHandlerMap } from "../../../local-store/CustomCacheHandler"
+import { CustomCacheHandlerMap } from "@tutao/local-store"
 import { CustomUserCacheHandler } from "../../rest/cacheHandler/CustomUserCacheHandler"
 import { EphemeralCacheStorage } from "../../rest/EphemeralCacheStorage"
 import { CustomCalendarEventCacheHandler } from "../../rest/cacheHandler/CustomCalendarEventCacheHandler"
 import { RolloutFacade } from "../../facades/RolloutFacade"
 import { PublicKeySignatureFacade } from "../../facades/PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "../../facades/AdminKeyLoaderFacade"
-import { IdentityKeyCreator } from "../../../worker-lazy/IdentityKeyCreator"
+import { IdentityKeyCreator } from "@tutao/worker-lazy"
 import { PublicIdentityKeyProvider } from "../../facades/PublicIdentityKeyProvider"
-import { IdentityKeyTrustDatabase, KeyVerificationTableDefinitions } from "../../../local-store/IdentityKeyTrustDatabase"
-import { PublicEncryptionKeyCache } from "../../../local-store/PublicEncryptionKeyCache"
-import { DriveFacade } from "../../../worker-lazy/DriveFacade"
+import { IdentityKeyTrustDatabase, KeyVerificationTableDefinitions } from "@tutao/local-store"
+import { PublicEncryptionKeyCache } from "@tutao/local-store"
+import { DriveFacade } from "@tutao/worker-lazy"
 import {
 	LastProcessedEventBatchStorageFacade,
 	NoOpLastProcessedEventBatchStorageFacade,
 	OfflineStorageLastProcessedEventBatchStorageFacade,
 } from "../../LastProcessedEventBatchStorageFacade"
-import { DateProvider } from "../../../utils/DateProvider"
-import { CacheStorage } from "../../../local-store/CacheStorage"
-import { EntityRestCache } from "../../../network/EntityRestCacheInterface"
-import { Credentials } from "../../../network/Constants"
+import { DateProvider } from "@tutao/utils"
+import { CacheStorage } from "@tutao/local-store"
+import { EntityRestCache } from "@tutao/network"
+import { Credentials } from "@tutao/network"
 import { Argon2idFacade, WASMArgon2idFacade } from "../../facades/WasmArgon2idFacade"
 
 assertWorkerOrNode()
@@ -230,7 +230,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	locator.native = worker
 
 	locator.booking = lazyMemoized(async () => {
-		const { BookingFacade } = await import("../../../worker-lazy/BookingFacade.js")
+		const { BookingFacade } = await import("@tutao/worker-lazy")
 		return new BookingFacade(locator.serviceExecutor)
 	})
 
@@ -263,7 +263,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 		offlineStorageProvider = async () => null
 	}
 	locator.pdfWriter = async () => {
-		const { PdfWriter } = await import("../../../pdf/PdfWriter.js")
+		const { PdfWriter } = await import("@tutao/pdf")
 		return new PdfWriter(new TextEncoder(), undefined)
 	}
 
@@ -307,7 +307,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	const nonCachingEntityClient = new EntityClient(entityRestClient, typeModelResolver)
 
 	locator.cacheManagement = lazyMemoized(async () => {
-		const { CacheManagementFacade } = await import("../../../worker-lazy/CacheManagementFacade.js")
+		const { CacheManagementFacade } = await import("@tutao/worker-lazy")
 		return new CacheManagementFacade(locator.user, locator.cachingEntityClient, locator.cache as DefaultEntityRestCache)
 	})
 
@@ -338,7 +338,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 		locator.identityKeyTrustDatabase,
 	)
 	locator.keyVerification = lazyMemoized(async () => {
-		const { KeyVerificationFacade } = await import("../../../worker-lazy/KeyVerificationFacade.js")
+		const { KeyVerificationFacade } = await import("@tutao/worker-lazy")
 		return new KeyVerificationFacade(locator.publicKeySignatureFacade, locator.publicIdentityKeyProvider, locator.identityKeyTrustDatabase)
 	})
 
@@ -386,20 +386,20 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	)
 
 	locator.recoverCode = lazyMemoized(async () => {
-		const { RecoverCodeFacade } = await import("../../../worker-lazy/RecoverCodeFacade.js")
+		const { RecoverCodeFacade } = await import("@tutao/worker-lazy")
 		return new RecoverCodeFacade(locator.user, locator.cachingEntityClient, locator.login, locator.keyLoader)
 	})
 	locator.share = lazyMemoized(async () => {
-		const { ShareFacade } = await import("../../../worker-lazy/ShareFacade.js")
+		const { ShareFacade } = await import("@tutao/worker-lazy")
 		return new ShareFacade(locator.user, locator.crypto, locator.serviceExecutor, locator.cachingEntityClient, locator.keyLoader)
 	})
 	locator.counters = lazyMemoized(async () => {
-		const { CounterFacade } = await import("../../../network/CounterFacade.js")
+		const { CounterFacade } = await import("@tutao/network")
 		return new CounterFacade(locator.serviceExecutor)
 	})
 
 	locator.identityKeyCreator = lazyMemoized(async () => {
-		const { IdentityKeyCreator } = await import("../../../worker-lazy/IdentityKeyCreator.js")
+		const { IdentityKeyCreator } = await import("@tutao/worker-lazy")
 		return new IdentityKeyCreator(
 			locator.user,
 			locator.cachingEntityClient,
@@ -416,7 +416,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	})
 
 	locator.groupManagement = lazyMemoized(async () => {
-		const { GroupManagementFacade } = await import("../../../worker-lazy/GroupManagementFacade.js")
+		const { GroupManagementFacade } = await import("@tutao/worker-lazy")
 		return new GroupManagementFacade(
 			locator.user,
 			await locator.counters(),
@@ -476,7 +476,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	}
 
 	locator.deviceEncryptionFacade = new DeviceEncryptionFacade()
-	const { DatabaseKeyFactory } = await import("../../../main/misc/credentials/DatabaseKeyFactory.js")
+	const { DatabaseKeyFactory } = await import("@tutao/main")
 
 	locator.login = new LoginFacade(
 		locator.restClient,
@@ -506,7 +506,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	)
 
 	locator.userManagement = lazyMemoized(async () => {
-		const { UserManagementFacade } = await import("../../../worker-lazy/UserManagementFacade.js")
+		const { UserManagementFacade } = await import("@tutao/worker-lazy")
 		return new UserManagementFacade(
 			locator.user,
 			await locator.groupManagement(),
@@ -522,7 +522,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 		)
 	})
 	locator.customer = lazyMemoized(async () => {
-		const { CustomerFacade } = await import("../../../worker-lazy/CustomerFacade.js")
+		const { CustomerFacade } = await import("@tutao/worker-lazy")
 		return new CustomerFacade(
 			locator.user,
 			await locator.groupManagement(),
@@ -545,7 +545,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	})
 	const aesApp = new AesApp(nativeCryptoFacadeSendDispatcher, random)
 	locator.blob = lazyMemoized(async () => {
-		const { BlobFacade } = await import("../../../worker-lazy/BlobFacade.js")
+		const { BlobFacade } = await import("@tutao/worker-lazy")
 		return new BlobFacade(
 			locator.restClient,
 			suspensionHandler,
@@ -558,7 +558,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 		)
 	})
 	locator.mail = lazyMemoized(async () => {
-		const { MailFacade } = await import("../../../worker-lazy/MailFacade.js")
+		const { MailFacade } = await import("@tutao/worker-lazy")
 		return new MailFacade(
 			locator.user,
 			locator.cachingEntityClient,
@@ -574,7 +574,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	})
 	const nativePushFacade = new NativePushFacadeSendDispatcher(worker)
 	locator.calendar = lazyMemoized(async () => {
-		const { CalendarFacade } = await import("../../../worker-lazy/CalendarFacade.js")
+		const { CalendarFacade } = await import("@tutao/worker-lazy")
 		return new CalendarFacade(
 			locator.user,
 			await locator.groupManagement(),
@@ -591,7 +591,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	})
 
 	locator.mailAddress = lazyMemoized(async () => {
-		const { MailAddressFacade } = await import("../../../worker-lazy/MailAddressFacade.js")
+		const { MailAddressFacade } = await import("@tutao/worker-lazy")
 		return new MailAddressFacade(
 			locator.user,
 			locator.adminKeyLoader,
@@ -603,7 +603,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	const scheduler = new SchedulerImpl(dateProvider, self, self)
 
 	locator.configFacade = lazyMemoized(async () => {
-		const { ConfigurationDatabase } = await import("../../../worker-lazy/ConfigurationDatabase.js")
+		const { ConfigurationDatabase } = await import("@tutao/worker-lazy")
 		return new ConfigurationDatabase(locator.keyLoader, locator.user)
 	})
 
@@ -651,11 +651,11 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	locator.login.init(locator.eventBusClient)
 	locator.Const = Const
 	locator.giftCards = lazyMemoized(async () => {
-		const { GiftCardFacade } = await import("../../../worker-lazy/GiftCardFacade.js")
+		const { GiftCardFacade } = await import("@tutao/worker-lazy")
 		return new GiftCardFacade(locator.user, await locator.customer(), locator.serviceExecutor, locator.crypto, locator.keyLoader)
 	})
 	locator.contactFacade = lazyMemoized(async () => {
-		const { ContactFacade } = await import("../../../worker-lazy/ContactFacade.js")
+		const { ContactFacade } = await import("@tutao/worker-lazy")
 		return new ContactFacade(new EntityClient(locator.cache, typeModelResolver))
 	})
 }

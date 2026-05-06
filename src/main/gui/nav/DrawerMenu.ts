@@ -1,13 +1,13 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { ButtonColor } from "../../../gui-base/Button.js"
+import { ButtonColor } from "@tutao/gui-base"
 import { showSupportDialog, showUpgradeDialog } from "./NavFunctions"
 import { LogoutUrl, PARTNER_PREFIX, SETTINGS_PREFIX } from "../../misc/RouteChange"
 import { getSafeAreaInsetLeft } from "../HtmlUtils"
-import { Icons } from "../../../gui-base/icons/Icons"
+import { Icons } from "@tutao/gui-base"
 import { AriaLandmarks, landmarkAttrs } from "../AriaUtils"
-import { createDropdown } from "../../../gui-base/Dropdown.js"
+import { createDropdown } from "@tutao/gui-base"
 import { keyManager } from "../../misc/KeyManager"
-import { CounterBadge } from "../../../gui-base/CounterBadge.js"
+import { CounterBadge } from "@tutao/gui-base"
 import { px, size } from "../size.js"
 import { theme } from "../theme.js"
 import { showNewsDialog } from "../../misc/news/NewsDialog.js"
@@ -15,8 +15,8 @@ import { LoginController } from "../../LoginController.js"
 import { NewsModel } from "../../misc/news/NewsModel.js"
 import { DesktopSystemFacade } from "@tutao/native-bridge/common"
 import { styles } from "../styles.js"
-import { IconButton } from "../../../gui-base/IconButton.js"
-import { locator } from "../../../date-gui/CommonLocator"
+import { IconButton } from "@tutao/gui-base"
+import { locator } from "@tutao/date-gui"
 import { FeatureType, UpgradePromptType } from "@tutao/app-env"
 import { isIOSApp, Mode } from "@tutao/app-env"
 
@@ -74,7 +74,7 @@ export class DrawerMenu implements Component<DrawerMenuAttrs> {
 							title: "buyGiftCard_label",
 							click: () => {
 								m.route.set("/settings/subscription")
-								import("../../../settings/subscription/giftcards/PurchaseGiftCardDialog").then(({ showPurchaseGiftCardDialog }) => {
+								import("@tutao/settings").then(({ showPurchaseGiftCardDialog }) => {
 									return showPurchaseGiftCardDialog()
 								})
 							},

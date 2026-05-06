@@ -1,7 +1,7 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { AriaLandmarks, landmarkAttrs } from "../main/gui/AriaUtils.js"
-import { layout_size, px, size } from "../main/gui/size.js"
-import { theme } from "../main/gui/theme.js"
+import { AriaLandmarks, landmarkAttrs } from "@tutao/main"
+import { layout_size, px, size } from "@tutao/main"
+import { theme } from "@tutao/main"
 
 export interface DesktopBaseHeaderAttrs {
 	firstColWidth: number

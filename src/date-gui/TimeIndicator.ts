@@ -1,6 +1,6 @@
-import { Time } from "../date/Time"
+import { Time } from "@tutao/date"
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { layout_size, px, size } from "../main/gui/size"
+import { layout_size, px, size } from "@tutao/main"
 import { TimeBadge, TimeBadgeAttrs, TimeBadgeVarient } from "./TimeBadge"
 import { DAY_IN_MINUTES } from "@tutao/app-env"
 

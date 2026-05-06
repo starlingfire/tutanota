@@ -1,7 +1,7 @@
 import { filterInt, neverNull } from "@tutao/utils"
 import { DateTime, Duration, IANAZone } from "luxon"
 import { reverse, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import type { Parser } from "../../../common-min/ParserCombinator"
+import type { Parser } from "@tutao/common-min"
 import {
 	combineParsers,
 	makeCharacterParser,
@@ -14,13 +14,13 @@ import {
 	numberParser,
 	ParserError,
 	StringIterator,
-} from "../../../common-min/ParserCombinator"
+} from "@tutao/common-min"
 import WindowsZones from "./WindowsZones"
-import { isMailAddress } from "../../../main/misc/FormatValidator"
+import { isMailAddress } from "@tutao/main"
 import { CalendarAttendeeStatus, CalendarMethod, DAY_IN_MILLIS, EndType, RepeatPeriod } from "@tutao/app-env"
-import { AlarmInterval, AlarmIntervalUnit, BYRULE_MAP } from "../../../date/CalendarUtils.js"
-import { AlarmInfoTemplate } from "../../../worker-lazy/CalendarFacade.js"
-import { serializeAlarmInterval } from "../../../common/utils/CommonCalendarUtils.js"
+import { AlarmInterval, AlarmIntervalUnit, BYRULE_MAP } from "@tutao/date"
+import { AlarmInfoTemplate } from "@tutao/worker-lazy"
+import { serializeAlarmInterval } from "@tutao/common"
 import { IcsCalendarEvent, ParsedCalendarData, ParsedEvent } from "../../ImportExportUtils"
 
 function parseDateString(dateString: string): {

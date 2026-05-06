@@ -15,10 +15,10 @@ import {
 	NewsletterBannerRule,
 	OperationType,
 } from "@tutao/app-env"
-import { EntityClient } from "../network/EntityClient"
-import { MailboxDetail, MailboxModel } from "../main/mailFunctionality/MailboxModel.js"
-import { ContactModel } from "../main/contactsFunctionality/ContactModel.js"
-import { ConfigurationDatabase } from "../worker-lazy/ConfigurationDatabase.js"
+import { EntityClient } from "@tutao/network"
+import { MailboxDetail, MailboxModel } from "@tutao/main"
+import { ContactModel } from "@tutao/main"
+import { ConfigurationDatabase } from "@tutao/worker-lazy"
 import stream from "mithril/stream"
 import {
 	addAll,
@@ -36,47 +36,47 @@ import {
 	startsWith,
 	utf8Uint8ArrayToString,
 } from "@tutao/utils"
-import { lang } from "../main/misc/LanguageViewModel"
-import { LoginController } from "../main/LoginController"
+import { lang } from "@tutao/main"
+import { LoginController } from "@tutao/main"
 import m from "mithril"
 import * as restError from "@tutao/rest-client/error"
 import { getReferencedAttachments, loadInlineImages, moveMails, moveMailsToSystemFolder, showDownloadProgressDialog } from "./MailGuiUtils"
-import { SanitizedFragment } from "../sanitizer/HtmlSanitizer"
-import { CALENDAR_MIME_TYPE, FileController } from "../main/file/FileController"
+import { SanitizedFragment } from "@tutao/sanitizer"
+import { CALENDAR_MIME_TYPE, FileController } from "@tutao/main"
 import { exportMails } from "./export/Exporter.js"
-import { IndexingNotSupportedError } from "../common-min/IndexingNotSupportedError"
-import { FileOpenError } from "../common-min/FileOpenError"
-import { Dialog } from "../gui-base/Dialog"
-import { checkApprovalStatus } from "../main/misc/LoginUtils"
-import { formatDateTime, urlEncodeHtmlTags } from "../main/misc/Formatter"
-import { UserError } from "../main/UserError"
-import { showUserError } from "../main/misc/ErrorHandlerImpl"
-import { LoadingStateTracker } from "../main/offline/LoadingState"
+import { IndexingNotSupportedError } from "@tutao/common-min"
+import { FileOpenError } from "@tutao/common-min"
+import { Dialog } from "@tutao/gui-base"
+import { checkApprovalStatus } from "@tutao/main"
+import { formatDateTime, urlEncodeHtmlTags } from "@tutao/main"
+import { UserError } from "@tutao/main"
+import { showUserError } from "@tutao/main"
+import { LoadingStateTracker } from "@tutao/main"
 import { ProgrammingError } from "@tutao/app-env"
-import { InitAsResponseArgs } from "../mail-editor/SendMailModel.js"
-import { EventController } from "../main/EventController.js"
-import { WorkerFacade } from "../worker/facades/WorkerFacade.js"
-import { SearchModel } from "../main/search/model/SearchModel.js"
-import { ParsedIcalFileContent } from "../calendar-view/CalendarInvites.js"
-import { MailFacade } from "../worker-lazy/MailFacade.js"
-import { CryptoFacade } from "../worker/facades/CryptoFacade.js"
-import { AttachmentType, getAttachmentType } from "../main/gui/AttachmentBubble.js"
-import type { ContactImporter } from "../contacts/ContactImporter.js"
-import { InlineImages, revokeInlineImages } from "../main/mailFunctionality/inlineImagesUtils.js"
-import { getDefaultSender, getEnabledMailAddressesWithUser, getMailboxName, isTutaTeamMail } from "../main/mailFunctionality/SharedMailUtils.js"
-import { getDisplayedSender, getMailBodyText, MailAddressAndName } from "../common/CommonMailUtils.js"
-import { MailModel, MoveMode } from "../main/mail/model/MailModel.js"
+import { InitAsResponseArgs } from "@tutao/mail-editor"
+import { EventController } from "@tutao/main"
+import { WorkerFacade } from "@tutao/worker"
+import { SearchModel } from "@tutao/main"
+import { ParsedIcalFileContent } from "@tutao/calendar-view"
+import { MailFacade } from "@tutao/worker-lazy"
+import { CryptoFacade } from "@tutao/worker"
+import { AttachmentType, getAttachmentType } from "@tutao/main"
+import type { ContactImporter } from "@tutao/contacts"
+import { InlineImages, revokeInlineImages } from "@tutao/main"
+import { getDefaultSender, getEnabledMailAddressesWithUser, getMailboxName, isTutaTeamMail } from "@tutao/main"
+import { getDisplayedSender, getMailBodyText, MailAddressAndName } from "@tutao/common"
+import { MailModel, MoveMode } from "@tutao/main"
 import { isNoReplyTeamAddress, isSystemNotification, loadMailDetails } from "./MailViewerUtils.js"
-import { assertSystemFolderOfType, getFolderName, getPathToFolderString, loadMailHeaders } from "../main/mail/model/MailUtils.js"
-import { isDraft, isEditableDraft, isMailDeletable, isMailMovable, isMailScheduled } from "../main/mail/model/MailChecks"
-import type { SearchToken } from "../common/utils/QueryTokenUtils"
-import { CalendarEventsRepository } from "../date/CalendarEventsRepository.js"
-import { mailLocator } from "../main/mailLocator.js"
-import { UndoModel } from "../main/UndoModel"
+import { assertSystemFolderOfType, getFolderName, getPathToFolderString, loadMailHeaders } from "@tutao/main"
+import { isDraft, isEditableDraft, isMailDeletable, isMailMovable, isMailScheduled } from "@tutao/main"
+import type { SearchToken } from "@tutao/common"
+import { CalendarEventsRepository } from "@tutao/date"
+import { mailLocator } from "@tutao/main"
+import { UndoModel } from "@tutao/main"
 import { CommonSystemFacade } from "@tutao/native-bridge/common"
-import { TransferProgressDispatcher } from "../main/TransferProgressDispatcher"
-import { locator } from "../date-gui/CommonLocator"
-import { isOfflineError } from "../network/error/NetworkErrorUtils"
+import { TransferProgressDispatcher } from "@tutao/main"
+import { locator } from "@tutao/date-gui"
+import { isOfflineError } from "@tutao/network"
 
 export const enum ContentBlockingStatus {
 	Block = "0",
@@ -997,19 +997,18 @@ export class MailViewerViewModel {
 		const calendarFile = files.find((a) => a.mimeType && a.mimeType.startsWith(CALENDAR_MIME_TYPE))
 
 		if (calendarFile && (mail.method === MailMethod.ICAL_REQUEST || mail.method === MailMethod.ICAL_REPLY) && mail.state === MailState.RECEIVED) {
-			Promise.all([
-				import("../calendar-view/CalendarInvites.js").then(({ getEventsFromFile }) => getEventsFromFile(calendarFile)),
-				this.getSenderOfResponseMail(),
-			]).then(([contents, recipient]) => {
-				this.calendarEventAttachment =
-					contents != null
-						? {
-								contents,
-								recipient,
-							}
-						: null
-				m.redraw()
-			})
+			Promise.all([import("@tutao/calendar-view").then(({ getEventsFromFile }) => getEventsFromFile(calendarFile)), this.getSenderOfResponseMail()]).then(
+				([contents, recipient]) => {
+					this.calendarEventAttachment =
+						contents != null
+							? {
+									contents,
+									recipient,
+								}
+							: null
+					m.redraw()
+				},
+			)
 		}
 	}
 
@@ -1047,7 +1046,7 @@ export class MailViewerViewModel {
 		const sendAllowed = await checkApprovalStatus(this.logins, false)
 		if (sendAllowed) {
 			const args = await this.createResponseMailArgsForForwarding([], [], true)
-			const [mailboxDetails, { newMailEditorAsResponse }] = await Promise.all([this.getMailboxDetails(), import("../mail-editor/MailEditor")])
+			const [mailboxDetails, { newMailEditorAsResponse }] = await Promise.all([this.getMailboxDetails(), import("@tutao/mail-editor")])
 			if (mailboxDetails == null) {
 				return
 			}
@@ -1096,7 +1095,7 @@ export class MailViewerViewModel {
 		const mailSubject = this.getSubject() || ""
 		infoLine += lang.get("subject_label") + ": " + urlEncodeHtmlTags(mailSubject)
 		const body = infoLine + '<br><br><blockquote class="tutanota_quote">' + this.getMailBody() + "</blockquote>"
-		const { prependEmailSignature } = await import("../mail-editor/signature/Signature")
+		const { prependEmailSignature } = await import("@tutao/mail-editor")
 		const senderMailAddress = await this.getSenderOfResponseMail()
 		return {
 			previousMail: this.mail,
@@ -1170,8 +1169,8 @@ export class MailViewerViewModel {
 				}
 			}
 
-			const { prependEmailSignature } = await import("../mail-editor/signature/Signature.js")
-			const { newMailEditorAsResponse } = await import("../mail-editor/MailEditor")
+			const { prependEmailSignature } = await import("@tutao/mail-editor")
+			const { newMailEditorAsResponse } = await import("@tutao/mail-editor")
 
 			const isReloadNeeded = !this.sanitizeResult || this.mail.attachments.length !== this.attachments.length
 			if (isReloadNeeded) {
@@ -1215,7 +1214,7 @@ export class MailViewerViewModel {
 	}
 
 	private async sanitizeMailBody(mail: tutanotaTypeRefs.Mail, blockExternalContent: boolean): Promise<SanitizedFragment> {
-		const { getHtmlSanitizer } = await import("../sanitizer/HtmlSanitizer")
+		const { getHtmlSanitizer } = await import("@tutao/sanitizer")
 		const rawBody = this.getMailBody()
 		const urlified = await this.workerFacade.urlify(rawBody).catch((e) => {
 			console.warn("Failed to urlify mail body!", e)
@@ -1311,7 +1310,7 @@ export class MailViewerViewModel {
 	private async importCalendar(file: tutanotaTypeRefs.File) {
 		file = (await this.cryptoFacade.enforceSessionKeyUpdateIfNeeded(this._mail, [file]))[0]
 		try {
-			const { importCalendarFile, parseCalendarFile } = await import("../date-gui/CalendarImporter.js")
+			const { importCalendarFile, parseCalendarFile } = await import("@tutao/date-gui")
 			const dataFile = await this.fileController.getAsDataFile(file)
 			const data = parseCalendarFile(dataFile)
 			await importCalendarFile(await mailLocator.calendarModel(), this.logins.getUserController(), data.contents)

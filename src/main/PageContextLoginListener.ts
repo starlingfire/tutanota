@@ -1,11 +1,11 @@
 import { SecondFactorHandler } from "./misc/2fa/SecondFactorHandler.js"
 import { arrayEquals, assertNotNull, defer, DeferredObject } from "@tutao/utils"
-import { CacheInfo, LoginFailReason, LoginListener } from "../worker/facades/LoginFacade.js"
+import { CacheInfo, LoginFailReason, LoginListener } from "@tutao/worker"
 import { SessionType } from "@tutao/app-env"
 import { CredentialsProvider } from "./misc/credentials/CredentialsProvider.js"
 import { PersistedCredentials } from "@tutao/native-bridge/common"
 import { sysTypeRefs } from "@tutao/typerefs"
-import { Credentials } from "../network/Constants"
+import { Credentials } from "@tutao/network"
 
 /** Listener for the login events from the worker side. */
 export class PageContextLoginListener implements LoginListener {

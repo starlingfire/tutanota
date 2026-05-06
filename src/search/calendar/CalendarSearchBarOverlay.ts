@@ -2,13 +2,13 @@ import { CalendarSearchBarState, Entry, ShowMoreAction } from "./CalendarSearchB
 import m, { Children, Component, Vnode } from "mithril"
 import { downcast, isEmpty } from "@tutao/utils"
 import { isSameTypeRef, tutanotaTypeRefs, TypeRef } from "@tutao/typerefs"
-import { px, size } from "../../main/gui/size.js"
-import { lang } from "../../main/misc/LanguageViewModel.js"
-import { locator } from "../../date-gui/CommonLocator.js"
+import { px, size } from "@tutao/main"
+import { lang } from "@tutao/main"
+import { locator } from "@tutao/date-gui"
 import { FULL_INDEXED_TIMESTAMP } from "@tutao/app-env"
-import { formatDate } from "../../main/misc/Formatter.js"
-import { formatEventDuration } from "../../date-gui/calendar/gui/CalendarGuiUtils.js"
-import { getTimeZone } from "../../date/CalendarUtils.js"
+import { formatDate } from "@tutao/main"
+import { formatEventDuration } from "@tutao/date-gui"
+import { getTimeZone } from "@tutao/date"
 
 type CalendarSearchBarOverlayAttrs = {
 	state: CalendarSearchBarState

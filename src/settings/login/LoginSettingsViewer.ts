@@ -1,34 +1,34 @@
 import m, { Children } from "mithril"
 import stream from "mithril/stream"
-import type { LegacyTextFieldAttrs } from "../../gui-base/LegacyTextField.js"
-import { LegacyTextField } from "../../gui-base/LegacyTextField.js"
-import { InfoLink, lang } from "../../main/misc/LanguageViewModel.js"
-import { Icons } from "../../gui-base/icons/Icons.js"
+import type { LegacyTextFieldAttrs } from "@tutao/gui-base"
+import { LegacyTextField } from "@tutao/gui-base"
+import { InfoLink, lang } from "@tutao/main"
+import { Icons } from "@tutao/gui-base"
 import { elementIdPart, entityUpdateUtils, getElementId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, LazyLoaded, neverNull, ofClass } from "@tutao/utils"
-import { formatDateTimeFromYesterdayOn } from "../../main/misc/Formatter.js"
+import { formatDateTimeFromYesterdayOn } from "@tutao/main"
 import { assertMainOrNode, CredentialEncryptionMode, isDesktop, SessionState } from "@tutao/app-env"
 import { SecondFactorsEditForm } from "./secondfactor/SecondFactorsEditForm.js"
 
 import * as restError from "@tutao/rest-client/error"
 import * as RecoverCodeDialog from "./RecoverCodeDialog.js"
-import { attachDropdown } from "../../gui-base/Dropdown.js"
-import { ExpanderButton, ExpanderPanel } from "../../gui-base/Expander.js"
-import { ColumnWidth, Table } from "../../gui-base/Table.js"
-import { ifAllowedTutaLinks } from "../../gui-base/GuiUtils.js"
-import { CredentialsProvider } from "../../main/misc/credentials/CredentialsProvider.js"
-import { showCredentialsEncryptionModeDialog } from "../../main/gui/dialogs/SelectCredentialsEncryptionModeDialog.js"
-import { locator } from "../../date-gui/CommonLocator.js"
+import { attachDropdown } from "@tutao/gui-base"
+import { ExpanderButton, ExpanderPanel } from "@tutao/gui-base"
+import { ColumnWidth, Table } from "@tutao/gui-base"
+import { ifAllowedTutaLinks } from "@tutao/gui-base"
+import { CredentialsProvider } from "@tutao/main"
+import { showCredentialsEncryptionModeDialog } from "@tutao/main"
+import { locator } from "@tutao/date-gui"
 import { showChangeOwnPasswordDialog } from "./ChangePasswordDialogs.js"
-import { IconButton, IconButtonAttrs } from "../../gui-base/IconButton.js"
-import { ButtonSize } from "../../gui-base/ButtonSize.js"
-import { DropDownSelector, DropDownSelectorAttrs } from "../../gui-base/DropDownSelector.js"
-import { UsageTestModel } from "../../main/misc/UsageTestModel.js"
-import { Dialog } from "../../gui-base/Dialog.js"
-import { MoreInfoLink } from "../../main/misc/news/MoreInfoLink.js"
+import { IconButton, IconButtonAttrs } from "@tutao/gui-base"
+import { ButtonSize } from "@tutao/gui-base"
+import { DropDownSelector, DropDownSelectorAttrs } from "@tutao/gui-base"
+import { UsageTestModel } from "@tutao/main"
+import { Dialog } from "@tutao/gui-base"
+import { MoreInfoLink } from "@tutao/main"
 import { AppLockMethod, MobileSystemFacade } from "@tutao/native-bridge/common"
 import { UpdatableSettingsViewer } from "../Interfaces.js"
-import { UserController } from "../../main/UserController"
+import { UserController } from "@tutao/main"
 
 assertMainOrNode()
 
@@ -238,7 +238,7 @@ export class LoginSettingsViewer implements UpdatableSettingsViewer {
 		// On mobile we display app lock dialog, on desktop credential encryption dialog. They are similar but different.
 		if (mobileSystemFacade) {
 			const onEdit = async () => {
-				const { showAppLockMethodDialog } = await import("../../native-main/SelectAppLockMethodDialog.js")
+				const { showAppLockMethodDialog } = await import("@tutao/native-main")
 				await showAppLockMethodDialog(mobileSystemFacade)
 				await this.updateAppLockData()
 			}

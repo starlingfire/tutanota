@@ -1,4 +1,4 @@
-import { getHtmlSanitizer } from "../../sanitizer/HtmlSanitizer"
+import { getHtmlSanitizer } from "@tutao/sanitizer"
 import QRCode from "qrcode-svg"
 import { KeyVerificationQrPayload } from "./KeyVerificationQrPayload"
 

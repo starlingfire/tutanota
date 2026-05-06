@@ -1,6 +1,6 @@
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { formatSortableDate } from "@tutao/utils"
-import { ParsingError } from "../../common-min/ParsingError"
+import { ParsingError } from "@tutao/common-min"
 
 /**
  * Converts the birthday object to iso Date format (yyyy-mm-dd) or iso Date without year (--mm-dd)

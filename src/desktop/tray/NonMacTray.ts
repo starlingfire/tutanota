@@ -1,7 +1,7 @@
 import type { NativeImage } from "electron"
 import { app, Menu, MenuItem, Tray } from "electron"
 import type { WindowManager } from "../DesktopWindowManager"
-import { lang } from "../../main/misc/LanguageViewModel"
+import { lang } from "@tutao/main"
 import type { PlatformTray } from "./DesktopTray"
 import { getResourcePath } from "../resources"
 

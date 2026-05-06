@@ -1,6 +1,6 @@
 import * as cborg from "cborg"
-import { customTypeDecoders, customTypeEncoders } from "../local-store/OfflineStorage"
-import { SpamClassificationModel } from "../spam-classifier/SpamClassifier"
+import { customTypeDecoders, customTypeEncoders } from "@tutao/local-store"
+import { SpamClassificationModel } from "@tutao/spam-classifier"
 import { Nullable } from "@tutao/utils"
 
 /**

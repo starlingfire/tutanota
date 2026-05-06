@@ -1,15 +1,15 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { px, size } from "../../main/gui/size.js"
+import { px, size } from "@tutao/main"
 import { ExpanderButton, ExpanderPanel } from "../Expander.js"
 import { LegacyTextField } from "../LegacyTextField.js"
-import { lang } from "../../main/misc/LanguageViewModel.js"
+import { lang } from "@tutao/main"
 import { hexToHSL, hslToHex, isValidCSSHexColor, MAX_HUE_ANGLE, normalizeHueAngle } from "../Color.js"
 import { ColorPickerModel } from "./ColorPickerModel.js"
-import { client } from "../../app-env/boot/ClientDetector.js"
-import { isDarkTheme, theme } from "../../main/gui/theme.js"
+import { client } from "@tutao/app-env"
+import { isDarkTheme, theme } from "@tutao/main"
 import { assertNotNull, clamp, filterInt } from "@tutao/utils"
 import { Keys, TabIndex } from "@tutao/app-env"
-import { isKeyPressed } from "../../main/misc/KeyManager"
+import { isKeyPressed } from "@tutao/main"
 
 const HUE_GRADIENT_BORDER_WIDTH = 1
 const HUE_GRADIENT_HEIGHT = 40

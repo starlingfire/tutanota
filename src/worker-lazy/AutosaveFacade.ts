@@ -1,5 +1,5 @@
 import * as cborg from "cborg"
-import { customTypeDecoders, customTypeEncoders } from "../local-store/OfflineStorage"
+import { customTypeDecoders, customTypeEncoders } from "@tutao/local-store"
 
 /**
  * Version of the format

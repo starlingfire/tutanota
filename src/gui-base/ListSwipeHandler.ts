@@ -1,6 +1,6 @@
 import { Coordinate2D, SwipeHandler } from "./SwipeHandler.js"
-import { animations, DefaultAnimationTime, opacity, transform, TransformEnum } from "../main/gui/animation/Animations.js"
-import { ease } from "../main/gui/animation/Easing.js"
+import { animations, DefaultAnimationTime, opacity, transform, TransformEnum } from "@tutao/main"
+import { ease } from "@tutao/main"
 import { ListRow, ListSwipeDecision, ViewHolder } from "./List.js"
 import { ACTION_DISTANCE } from "./ListUtils.js"
 

@@ -3,19 +3,19 @@ import { Editor } from "../../editor/Editor.js"
 import type { KnowledgebaseDialogContentAttrs } from "./KnowledgeBaseDialogContent.js"
 import { KnowledgeBaseDialogContent } from "./KnowledgeBaseDialogContent.js"
 import { showTemplatePopupInEditor } from "../../templates/view/TemplatePopup.js"
-import type { ButtonAttrs } from "../../../gui-base/Button.js"
-import { ButtonType } from "../../../gui-base/Button.js"
-import type { DialogHeaderBarAttrs } from "../../../gui-base/DialogHeaderBar.js"
-import { lang } from "../../../main/misc/LanguageViewModel.js"
+import type { ButtonAttrs } from "@tutao/gui-base"
+import { ButtonType } from "@tutao/gui-base"
+import type { DialogHeaderBarAttrs } from "@tutao/gui-base"
+import { lang } from "@tutao/main"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import type { lazy } from "@tutao/utils"
-import { createDropdown } from "../../../gui-base/Dropdown.js"
+import { createDropdown } from "@tutao/gui-base"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
-import type { DialogInjectionRightAttrs } from "../../../gui-base/DialogInjectionRight.js"
+import type { DialogInjectionRightAttrs } from "@tutao/gui-base"
 import { TemplatePopupModel } from "../../templates/model/TemplatePopupModel.js"
 
-import { getSharedGroupName } from "../../../sharing/GroupUtils.js"
+import { getSharedGroupName } from "@tutao/sharing"
 
 export function createKnowledgeBaseDialogInjection(
 	knowledgeBase: KnowledgeBaseModel,
@@ -105,7 +105,7 @@ function createAddButtonAttrs(model: KnowledgeBaseModel): ButtonAttrs {
 }
 
 function showKnowledgeBaseEditor(entryToEdit: tutanotaTypeRefs.KnowledgeBaseEntry | null, groupRoot: tutanotaTypeRefs.TemplateGroupRoot) {
-	import("../../../mail-settings/KnowledgeBaseEditor.js").then((editor) => {
+	import("@tutao/mail-settings").then((editor) => {
 		editor.showKnowledgeBaseEditor(entryToEdit, groupRoot)
 	})
 }

@@ -1,8 +1,8 @@
 import { pureComponent } from "./PureComponent.js"
 import m from "mithril"
 import { colorForBg } from "./GuiUtils.js"
-import { size } from "../main/gui/size.js"
-import { theme, isDarkTheme } from "../main/gui/theme.js"
+import { size } from "@tutao/main"
+import { theme, isDarkTheme } from "@tutao/main"
 
 const supportsRelativeHslColors = typeof CSS !== "undefined" ? CSS.supports("color", `hsl(from #ccc h calc(min(50, s)) l)`) : false
 

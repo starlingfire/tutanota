@@ -1,23 +1,23 @@
 import m, { Children, Vnode } from "mithril"
-import { ViewSlider } from "../main/gui/nav/ViewSlider.js"
-import { ColumnType, ViewColumn } from "../gui-base/ViewColumn"
-import { lang } from "../main/misc/LanguageViewModel"
-import { Dialog } from "../gui-base/Dialog"
+import { ViewSlider } from "@tutao/main"
+import { ColumnType, ViewColumn } from "@tutao/gui-base"
+import { lang } from "@tutao/main"
+import { Dialog } from "@tutao/gui-base"
 import { assertMainOrNode, FeatureType, isApp, Keys, MailReportType, MailSetKind, SystemFolderType } from "@tutao/app-env"
-import { AppHeaderAttrs, Header } from "../main/gui/Header.js"
+import { AppHeaderAttrs, Header } from "@tutao/main"
 import { getElementId, getMailFolderType, isFolder, isFolderReadOnly, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, first, getFirstOrThrow, isEmpty, isNotEmpty, noOp, ofClass } from "@tutao/utils"
 import { MailListView } from "./MailListView"
-import type { Shortcut } from "../main/misc/KeyManager"
-import { keyManager } from "../main/misc/KeyManager"
+import type { Shortcut } from "@tutao/main"
+import { keyManager } from "@tutao/main"
 import { getMailSelectionMessage, MultiItemViewer } from "./MultiItemViewer.js"
-import { Icons } from "../gui-base/icons/Icons"
-import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog"
-import type { MailboxDetail } from "../main/mailFunctionality/MailboxModel.js"
-import { locator } from "../date-gui/CommonLocator"
-import { PermissionError } from "../common-min/PermissionError"
-import { styles } from "../main/gui/styles"
-import { layout_size, px, size } from "../main/gui/size"
+import { Icons } from "@tutao/gui-base"
+import { showProgressDialog } from "@tutao/main"
+import type { MailboxDetail } from "@tutao/main"
+import { locator } from "@tutao/date-gui"
+import { PermissionError } from "@tutao/common-min"
+import { styles } from "@tutao/main"
+import { layout_size, px, size } from "@tutao/main"
 import {
 	getConversationTitle,
 	LabelsPopupOpts,
@@ -29,62 +29,62 @@ import {
 	ShowMoveMailsDropdownOpts,
 	showMoveMailsFromFolderDropdown,
 } from "./MailGuiUtils"
-import { isNewMailActionAvailable } from "../main/gui/nav/NavFunctions"
+import { isNewMailActionAvailable } from "@tutao/main"
 import { CancelledError } from "@tutao/app-env"
 import Stream from "mithril/stream"
-import { readLocalFiles } from "../main/file/FileController.js"
+import { readLocalFiles } from "@tutao/main"
 import { MobileMailActionBar } from "./MobileMailActionBar.js"
-import { deviceConfig } from "../main/misc/DeviceConfig.js"
-import { DrawerMenuAttrs } from "../main/gui/nav/DrawerMenu.js"
-import { BaseTopLevelView } from "../main/gui/BaseTopLevelView.js"
+import { deviceConfig } from "@tutao/main"
+import { DrawerMenuAttrs } from "@tutao/main"
+import { BaseTopLevelView } from "@tutao/main"
 import { showEditFolderDialog } from "./EditFolderDialog.js"
 import { MailFoldersView } from "./MailFoldersView.js"
-import { FolderColumnView } from "../main/gui/FolderColumnView.js"
-import { SidebarSection } from "../main/gui/SidebarSection.js"
+import { FolderColumnView } from "@tutao/main"
+import { SidebarSection } from "@tutao/main"
 import { EditFoldersDialog } from "./EditFoldersDialog.js"
 import { TopLevelAttrs, TopLevelView } from "../TopLevelView.js"
 import { ConversationViewModel } from "./ConversationViewModel.js"
 import { conversationCardMargin, ConversationViewer } from "./ConversationViewer.js"
-import { IconButton } from "../gui-base/IconButton.js"
-import { BackgroundColumnLayout } from "../main/gui/BackgroundColumnLayout.js"
+import { IconButton } from "@tutao/gui-base"
+import { BackgroundColumnLayout } from "@tutao/main"
 import { MailViewerActions } from "./MailViewerToolbar.js"
-import { theme } from "../main/gui/theme.js"
+import { theme } from "@tutao/main"
 import { MobileMailMultiselectionActionBar } from "./MobileMailMultiselectionActionBar.js"
-import { SelectAllCheckbox } from "../main/gui/SelectAllCheckbox.js"
-import { DesktopListToolbar, DesktopViewerToolbar } from "../main/gui/DesktopToolbars.js"
-import { MobileHeader } from "../main/gui/MobileHeader.js"
-import { LazySearchBar } from "../main/LazySearchBar.js"
-import { MultiselectMobileHeader } from "../main/gui/MultiselectMobileHeader.js"
+import { SelectAllCheckbox } from "@tutao/main"
+import { DesktopListToolbar, DesktopViewerToolbar } from "@tutao/main"
+import { MobileHeader } from "@tutao/main"
+import { LazySearchBar } from "@tutao/main"
+import { MultiselectMobileHeader } from "@tutao/main"
 import { MailViewModel } from "./MailViewModel.js"
-import { selectionAttrsForList } from "../main/misc/ListModel.js"
-import { ListLoadingState, MultiselectMode } from "../gui-base/List.js"
-import { EnterMultiselectIconButton } from "../main/gui/EnterMultiselectIconButton.js"
+import { selectionAttrsForList } from "@tutao/main"
+import { ListLoadingState, MultiselectMode } from "@tutao/gui-base"
+import { EnterMultiselectIconButton } from "@tutao/main"
 import { MailFilterButton } from "./MailFilterButton.js"
-import { listSelectionKeyboardShortcuts } from "../gui-base/ListUtils.js"
-import { getMailboxName } from "../main/mailFunctionality/SharedMailUtils.js"
-import { BottomNav } from "../main/gui/BottomNav.js"
-import { mailLocator } from "../main/mailLocator.js"
-import { showSnackBar } from "../gui-base/SnackBar.js"
-import { getFolderName } from "../main/mail/model/MailUtils.js"
+import { listSelectionKeyboardShortcuts } from "@tutao/gui-base"
+import { getMailboxName } from "@tutao/main"
+import { BottomNav } from "@tutao/main"
+import { mailLocator } from "@tutao/main"
+import { showSnackBar } from "@tutao/gui-base"
+import { getFolderName } from "@tutao/main"
 import { canDoDragAndDropExport, editDraft, getMailViewerMoreActions, MailFilterType, showReportPhishingMailDialog, startExport } from "./MailViewerUtils.js"
-import { isDraft, isMailMovable, isSpamOrTrashFolder } from "../main/mail/model/MailChecks.js"
+import { isDraft, isMailMovable, isSpamOrTrashFolder } from "@tutao/main"
 import { showEditLabelDialog } from "./EditLabelDialog"
-import { SidebarSectionRow } from "../gui-base/SidebarSectionRow"
-import { attachDropdown } from "../gui-base/Dropdown"
-import { ButtonSize } from "../gui-base/ButtonSize"
-import { RowButton } from "../gui-base/buttons/RowButton"
-import { getLabelColor } from "../gui-base/Label.js"
-import { MAIL_PREFIX } from "../main/misc/RouteChange"
-import { DropData, DropType, FileDropData, FolderDropData, getDetachedDropdownBounds, MailDropData } from "../gui-base/GuiUtils"
-import { fileListToArray } from "../common/utils/FileUtils.js"
-import { UserError } from "../main/UserError"
-import { showUserError } from "../main/misc/ErrorHandlerImpl"
+import { SidebarSectionRow } from "@tutao/gui-base"
+import { attachDropdown } from "@tutao/gui-base"
+import { ButtonSize } from "@tutao/gui-base"
+import { RowButton } from "@tutao/gui-base"
+import { getLabelColor } from "@tutao/gui-base"
+import { MAIL_PREFIX } from "@tutao/main"
+import { DropData, DropType, FileDropData, FolderDropData, getDetachedDropdownBounds, MailDropData } from "@tutao/gui-base"
+import { fileListToArray } from "@tutao/common"
+import { UserError } from "@tutao/main"
+import { showUserError } from "@tutao/main"
 import * as restError from "@tutao/rest-client/error"
 import { MailViewerViewModel } from "./MailViewerViewModel"
-import { MoveMode } from "../main/mail/model/MailModel"
-import { UndoModel } from "../main/UndoModel"
+import { MoveMode } from "@tutao/main"
+import { UndoModel } from "@tutao/main"
 
-import { PosRect } from "../native-bridge/shared/PosRect"
+import { PosRect } from "@tutao/native-bridge/shared"
 
 assertMainOrNode()
 
@@ -945,7 +945,7 @@ export class MailView extends BaseTopLevelView implements TopLevelView<MailViewA
 	}
 
 	private async pressRelease() {
-		const { openPressReleaseEditor } = await import("../mail-editor/press/PressReleaseEditor")
+		const { openPressReleaseEditor } = await import("@tutao/mail-editor")
 		const mailboxDetails = await this.mailViewModel.getMailboxDetails()
 		if (mailboxDetails) {
 			openPressReleaseEditor(mailboxDetails)
@@ -1169,7 +1169,7 @@ export class MailView extends BaseTopLevelView implements TopLevelView<MailViewA
 			if (location.hash.length > 5) {
 				let url = location.hash.substring(5)
 				let decodedUrl = decodeURIComponent(url)
-				Promise.all([locator.mailboxModel.getUserMailboxDetails(), import("../mail-editor/MailEditor")]).then(
+				Promise.all([locator.mailboxModel.getUserMailboxDetails(), import("@tutao/mail-editor")]).then(
 					([mailboxDetails, { newMailtoUrlMailEditor }]) => {
 						newMailtoUrlMailEditor(decodedUrl, false, mailboxDetails)
 							.then((editor) => editor?.show())
@@ -1179,7 +1179,7 @@ export class MailView extends BaseTopLevelView implements TopLevelView<MailViewA
 				)
 			}
 		} else if (args.action === "supportMail" && locator.logins.isGlobalAdminUserLoggedIn()) {
-			import("../ui-extra/support/SupportDialog.js").then(({ showSupportDialog }) => showSupportDialog(locator.logins))
+			import("@tutao/ui-extra").then(({ showSupportDialog }) => showSupportDialog(locator.logins))
 		}
 
 		if (isApp()) {
@@ -1222,8 +1222,8 @@ export class MailView extends BaseTopLevelView implements TopLevelView<MailViewA
 			const [mailbox, dataFiles, { appendEmailSignature }, { newMailEditorFromTemplate }] = await Promise.all([
 				this.mailViewModel.getMailboxDetails(),
 				readLocalFiles(fileDrop.files),
-				import("../mail-editor/signature/Signature"),
-				import("../mail-editor/MailEditor"),
+				import("@tutao/mail-editor"),
+				import("@tutao/mail-editor"),
 			])
 
 			if (mailbox != null) {
@@ -1357,7 +1357,7 @@ export class MailView extends BaseTopLevelView implements TopLevelView<MailViewA
 		if (mailboxDetails == null) {
 			return
 		}
-		const { newMailEditor } = await import("../mail-editor/MailEditor")
+		const { newMailEditor } = await import("@tutao/mail-editor")
 		const dialog = await newMailEditor(mailboxDetails)
 		dialog?.show()
 	}

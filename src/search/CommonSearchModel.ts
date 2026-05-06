@@ -1,7 +1,7 @@
 import Stream from "mithril/stream"
-import type { SearchRestriction, SearchResult } from "../worker-search/SearchTypes.js"
-import { SearchQuery } from "../main/calendar/search/model/CalendarSearchModel.js"
-import { ProgressTracker } from "../main/ProgressTracker.js"
+import type { SearchRestriction, SearchResult } from "@tutao/worker-search"
+import { SearchQuery } from "@tutao/main"
+import { ProgressTracker } from "@tutao/main"
 
 export interface CommonSearchModel {
 	result: Stream<SearchResult | null>

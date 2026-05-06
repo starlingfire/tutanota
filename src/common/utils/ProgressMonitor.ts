@@ -1,4 +1,4 @@
-import type { ProgressTracker } from "../../main/ProgressTracker"
+import type { ProgressTracker } from "@tutao/main"
 import { assertNotNull } from "@tutao/utils"
 
 export type ProgressMonitorId = number

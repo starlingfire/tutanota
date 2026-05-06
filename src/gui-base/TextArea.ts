@@ -1,5 +1,5 @@
 import m, { Children, ClassComponent, Vnode, VnodeDOM } from "mithril"
-import { theme } from "../main/gui/theme.js"
+import { theme } from "@tutao/main"
 
 type TextAreaVariant = "normal" | "outlined"
 

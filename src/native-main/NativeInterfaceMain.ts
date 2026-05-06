@@ -1,11 +1,11 @@
 import { assertMainOrNode, isAdminClient, isAndroidApp, isDesktop, isIOSApp, Mode, ProgrammingError } from "@tutao/app-env"
-import { MessageDispatcher } from "../native-bridge/shared/MessageDispatcher.js"
+import { MessageDispatcher } from "@tutao/native-bridge/shared"
 import type { DeferredObject } from "@tutao/utils"
 import { defer } from "@tutao/utils"
 import { NativeInterface, WebGlobalDispatcher } from "@tutao/native-bridge/common"
 import { AndroidNativeTransport, DesktopNativeTransport, IosNativeTransport } from "@tutao/native-bridge/main"
-import { Request, Transport } from "../native-bridge/shared/MessageTypes"
-import { objToError } from "../common/utils/ErrorUtils"
+import { Request, Transport } from "@tutao/native-bridge/shared"
+import { objToError } from "@tutao/common"
 
 assertMainOrNode()
 

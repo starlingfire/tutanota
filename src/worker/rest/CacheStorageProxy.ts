@@ -1,11 +1,11 @@
-import { OfflineStorage, Range } from "../../local-store/OfflineStorage.js"
+import { OfflineStorage, Range } from "@tutao/local-store"
 import { ProgrammingError } from "@tutao/app-env"
 import { Entity, ListElementEntity, ServerModelParsedInstance, SomeEntity, TypeRef } from "@tutao/typerefs"
 import { Nullable } from "@tutao/utils"
 import { EphemeralCacheStorage } from "./EphemeralCacheStorage"
-import { CustomCacheHandlerMap } from "../../local-store/CustomCacheHandler.js"
-import { CacheStorage, LastUpdateTime } from "../../local-store/CacheStorage.js"
-import { CacheStorageInitReturn, CacheStorageLateInitializer, EphemeralStorageArgs, OfflineStorageArgs } from "@tutao/local-store/types"
+import { CustomCacheHandlerMap } from "@tutao/local-store"
+import { CacheStorage, LastUpdateTime } from "@tutao/local-store"
+import { CacheStorageInitReturn, CacheStorageLateInitializer, EphemeralStorageArgs, OfflineStorageArgs } from "@tutao/local-store"
 
 /**
  * This is necessary so that we can release local-store storage mode without having to rewrite the credentials handling system. Since it's possible that

@@ -1,7 +1,7 @@
 import stream from "mithril/stream"
 import { identity } from "@tutao/utils"
 import { CloseEventBusOption } from "@tutao/app-env"
-import { ExposedEventBus } from "../../worker/workerInterfaces.js"
+import { ExposedEventBus } from "@tutao/worker"
 import { sysTypeRefs } from "@tutao/typerefs"
 import { WsConnectionState } from "@tutao/network"
 

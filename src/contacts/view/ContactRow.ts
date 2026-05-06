@@ -1,18 +1,11 @@
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import {
-	checkboxOpacity,
-	scaleXHide,
-	scaleXShow,
-	selectableRowAnimParams,
-	SelectableRowContainer,
-	SelectableRowSelectedSetter,
-} from "../../main/gui/SelectableRowContainer.js"
-import { getContactListName } from "../../main/contactsFunctionality/ContactUtils.js"
+import { checkboxOpacity, scaleXHide, scaleXShow, selectableRowAnimParams, SelectableRowContainer, SelectableRowSelectedSetter } from "@tutao/main"
+import { getContactListName } from "@tutao/main"
 import { NBSP, noOp } from "@tutao/utils"
 import m, { Children } from "mithril"
-import { component_size, px, size } from "../../main/gui/size.js"
-import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../gui-base/ListUtils.js"
-import { splitTextForHighlighting, SearchToken } from "../../common/utils/QueryTokenUtils"
+import { component_size, px, size } from "@tutao/main"
+import { setHTMLElementTextWithHighlighting, VirtualRow } from "@tutao/gui-base"
+import { splitTextForHighlighting, SearchToken } from "@tutao/common"
 
 export const shiftByForCheckbox = px(component_size.checkbox_size + size.spacing_12)
 export const translateXShow = `translateX(${shiftByForCheckbox})`

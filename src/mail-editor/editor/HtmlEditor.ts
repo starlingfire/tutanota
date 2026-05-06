@@ -1,13 +1,13 @@
 import m, { Children, Component } from "mithril"
 import stream from "mithril/stream"
 import { Editor } from "./Editor.js"
-import type { MaybeTranslation, TranslationKey } from "../../main/misc/LanguageViewModel"
-import { lang } from "../../main/misc/LanguageViewModel"
-import { px } from "../../main/gui/size"
-import { getHtmlSanitizer, HtmlSanitizer } from "../../sanitizer/HtmlSanitizer"
+import type { MaybeTranslation, TranslationKey } from "@tutao/main"
+import { lang } from "@tutao/main"
+import { px } from "@tutao/main"
+import { getHtmlSanitizer, HtmlSanitizer } from "@tutao/sanitizer"
 import { assertNotNull } from "@tutao/utils"
-import { DropDownSelector } from "../../gui-base/DropDownSelector.js"
-import { RichTextToolbar, RichTextToolbarAttrs } from "../../gui-base/RichTextToolbar.js"
+import { DropDownSelector } from "@tutao/gui-base"
+import { RichTextToolbar, RichTextToolbarAttrs } from "@tutao/gui-base"
 
 export enum HtmlEditorMode {
 	HTML = "html",

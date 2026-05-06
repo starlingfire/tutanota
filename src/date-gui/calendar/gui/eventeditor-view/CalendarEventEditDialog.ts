@@ -6,31 +6,31 @@
  * and which methods to call to save the changes.
  */
 
-import { Dialog } from "../../../../gui-base/Dialog.js"
-import { lang } from "../../../../main/misc/LanguageViewModel.js"
-import { ButtonAttrs, ButtonType } from "../../../../gui-base/Button.js"
+import { Dialog } from "@tutao/gui-base"
+import { lang } from "@tutao/main"
+import { ButtonAttrs, ButtonType } from "@tutao/gui-base"
 import { Keys, UpgradePromptType } from "@tutao/app-env"
-import { AlarmInterval, parseAlarmInterval } from "../../../../date/CalendarUtils.js"
-import { client } from "../../../../app-env/boot/ClientDetector.js"
+import { AlarmInterval, parseAlarmInterval } from "@tutao/date"
+import { client } from "@tutao/app-env"
 import { assertNotNull, noOp, Thunk } from "@tutao/utils"
-import type { HtmlEditor } from "../../../../mail-editor/editor/HtmlEditor.js"
+import type { HtmlEditor } from "@tutao/mail-editor"
 import { locator } from "../../../CommonLocator.js"
 import { CalendarEventEditView, EditorPages } from "./CalendarEventEditView.js"
 import { askIfShouldSendCalendarUpdatesToAttendees } from "../CalendarGuiUtils.js"
 import { CalendarEventIdentity, CalendarEventModel, EventSaveResult } from "../eventeditor-model/CalendarEventModel.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { UpgradeRequiredError } from "../../../../main/UpgradeRequiredError.js"
-import { showPlanUpgradeRequiredDialog } from "../../../../main/misc/SubscriptionDialogs.js"
-import { convertTextToHtml } from "../../../../main/misc/Formatter.js"
-import { UserError } from "../../../../main/UserError.js"
-import { showUserError } from "../../../../main/misc/ErrorHandlerImpl.js"
-import { theme } from "../../../../main/gui/theme.js"
+import { UpgradeRequiredError } from "@tutao/main"
+import { showPlanUpgradeRequiredDialog } from "@tutao/main"
+import { convertTextToHtml } from "@tutao/main"
+import { UserError } from "@tutao/main"
+import { showUserError } from "@tutao/main"
+import { theme } from "@tutao/main"
 import stream from "mithril/stream"
-import { getStartOfTheWeekOffsetForUser } from "../../../../main/misc/weekOffset"
+import { getStartOfTheWeekOffsetForUser } from "@tutao/main"
 import { newPromise } from "@tutao/utils"
-import { getTimeFormatForUser } from "../../../../common/utils/UserUtils"
+import { getTimeFormatForUser } from "@tutao/common"
 
-import { PosRect } from "../../../../native-bridge/shared/PosRect"
+import { PosRect } from "@tutao/native-bridge/shared"
 
 const enum ConfirmationResult {
 	Cancel,
@@ -86,7 +86,7 @@ export class EventEditorDialog {
 	 */
 	async showCalendarEventEditDialog(model: CalendarEventModel, handler: EditDialogOkHandler): Promise<void> {
 		const recipientsSearch = await locator.recipientsSearchModel()
-		const { HtmlEditor } = await import("../../../../mail-editor/editor/HtmlEditor.js")
+		const { HtmlEditor } = await import("@tutao/mail-editor")
 		const groupSettings = locator.logins.getUserController().userSettingsGroupRoot.groupSettings
 
 		const groupColors: Map<Id, string> = groupSettings.reduce((acc, gc) => {
@@ -195,7 +195,7 @@ export class EventEditorDialog {
 					finished = true
 					await okActionCallback?.()
 					finish()
-					const { handleRatingByEvent } = await import("../../../../settings/ratings/UserSatisfactionDialog.js")
+					const { handleRatingByEvent } = await import("@tutao/settings")
 					void handleRatingByEvent("Calendar")
 				}
 			} catch (e) {

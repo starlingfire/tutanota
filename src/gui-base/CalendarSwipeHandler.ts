@@ -1,5 +1,5 @@
 import { SwipeHandler } from "./SwipeHandler.js"
-import { animations, transform, TransformEnum } from "../main/gui/animation/Animations.js"
+import { animations, transform, TransformEnum } from "@tutao/main"
 
 export class CalendarSwipeHandler extends SwipeHandler {
 	_onGestureCompleted: (next: boolean) => unknown

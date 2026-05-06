@@ -1,6 +1,6 @@
 import * as PathModule from "node:path"
 import * as FsModule from "node:fs"
-import { DeviceStorageUnavailableError } from "../../common-min/DeviceStorageUnavailableError.js"
+import { DeviceStorageUnavailableError } from "@tutao/common-min"
 import { log } from "../DesktopLog"
 
 export function preselectGnomeLibsecret(electron: typeof Electron.CrossProcessExports) {

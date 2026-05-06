@@ -1,13 +1,13 @@
-import { IndexerCore } from "../worker-search/IndexerCore"
+import { IndexerCore } from "@tutao/worker-search"
 import { SqlCipherFacade } from "@tutao/native-bridge/common"
-import { sql } from "../local-store/Sql"
+import { sql } from "@tutao/local-store"
 import { TaggedSqlValue } from "@tutao/typerefs"
 import { lazyAsync, noOp } from "@tutao/utils"
 import { EphemeralCacheStorage } from "./rest/EphemeralCacheStorage"
-import { IndexingNotSupportedError } from "../common-min/IndexingNotSupportedError"
-import { InvalidDatabaseStateError } from "../common-min/InvalidDatabaseStateError"
-import { MailIndexer } from "../worker-search/MailIndexer"
-import { OfflineDbClosedError } from "../common-min/OfflineDbClosedError"
+import { IndexingNotSupportedError } from "@tutao/common-min"
+import { InvalidDatabaseStateError } from "@tutao/common-min"
+import { MailIndexer } from "@tutao/worker-search"
+import { OfflineDbClosedError } from "@tutao/common-min"
 
 export interface LastProcessedEventBatchStorageFacade {
 	getLastEntityEventBatchForGroup(groupId: Id): Promise<Id | null>

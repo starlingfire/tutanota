@@ -1,11 +1,11 @@
 import { log } from "../DesktopLog.js"
 import { Database } from "@signalapp/sqlcipher"
 import fs from "node:fs"
-import { OfflineDbClosedError } from "../../common-min/OfflineDbClosedError.js"
+import { OfflineDbClosedError } from "@tutao/common-min"
 import { CryptoError } from "@tutao/crypto/error"
 import { SqlValue } from "@tutao/typerefs"
 import { CredentialEncryptionMode, CredentialType } from "@tutao/app-env"
-import { UntaggedQuery, usql } from "../../local-store/Sql.js"
+import { UntaggedQuery, usql } from "@tutao/local-store"
 import { PersistedCredentials } from "@tutao/native-bridge/common"
 
 const TableDefinitions = Object.freeze({

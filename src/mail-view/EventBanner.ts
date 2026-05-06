@@ -1,17 +1,17 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { LazyLoaded } from "@tutao/utils"
-import { ParsedIcalFileContent, ReplyResult } from "../calendar-view/CalendarInvites.js"
-import { mailLocator } from "../main/mailLocator.js"
-import { CalendarEventsRepository } from "../date/CalendarEventsRepository.js"
+import { ParsedIcalFileContent, ReplyResult } from "@tutao/calendar-view"
+import { mailLocator } from "@tutao/main"
+import { CalendarEventsRepository } from "@tutao/date"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { CalendarAttendeeStatus } from "@tutao/app-env"
-import { findAttendeeInAddresses } from "../common/utils/CommonCalendarUtils"
-import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog"
-import { Dialog } from "../gui-base/Dialog"
-import { locator } from "../date-gui/CommonLocator"
-import type { EventBannerImpl, EventBannerImplAttrs } from "../date-gui/EventBannerImpl"
-import { EventBannerSkeleton } from "../main/gui/EventBannerSkeleton"
-import { type IcsCalendarEvent } from "../date-gui/ImportExportUtils"
+import { findAttendeeInAddresses } from "@tutao/common"
+import { showProgressDialog } from "@tutao/main"
+import { Dialog } from "@tutao/gui-base"
+import { locator } from "@tutao/date-gui"
+import type { EventBannerImpl, EventBannerImplAttrs } from "@tutao/date-gui"
+import { EventBannerSkeleton } from "@tutao/main"
+import { type IcsCalendarEvent } from "@tutao/date-gui"
 
 export type EventBannerAttrs = {
 	iCalContents: ParsedIcalFileContent
@@ -30,7 +30,7 @@ export type EventBannerAttrs = {
 export class EventBanner implements Component<EventBannerAttrs> {
 	private impl: LazyLoaded<{
 		EventBannerImpl: Class<EventBannerImpl>
-	}> = new LazyLoaded(() => import("../date-gui/EventBannerImpl.js").finally(() => m.redraw()))
+	}> = new LazyLoaded(() => import("@tutao/date-gui").finally(() => m.redraw()))
 
 	oninit() {
 		this.impl.load()
@@ -64,7 +64,7 @@ export function sendResponse(
 ): Promise<boolean> {
 	return showProgressDialog(
 		"pleaseWait_msg",
-		import("../calendar-view/CalendarInvites.js").then(async ({ getLatestEvent }) => {
+		import("@tutao/calendar-view").then(async ({ getLatestEvent }) => {
 			const latestEvent = await getLatestEvent(event)
 			const ownAttendee = findAttendeeInAddresses(latestEvent.attendees, [recipient])
 			const calendarInviteHandler = await locator.calendarInviteHandler()

@@ -2,9 +2,9 @@ import m, { Component, Vnode } from "mithril"
 import { BaseButton } from "./BaseButton.js"
 import { AllIcons, Icon, IconSize } from "../Icon.js"
 import { ClickHandler } from "../GuiUtils.js"
-import { AriaRole } from "../../main/gui/AriaUtils.js"
-import { theme } from "../../main/gui/theme.js"
-import { lang, MaybeTranslation } from "../../main/misc/LanguageViewModel.js"
+import { AriaRole } from "@tutao/main"
+import { theme } from "@tutao/main"
+import { lang, MaybeTranslation } from "@tutao/main"
 
 export interface RowButtonAttrs {
 	/** accessibility & tooltip description */

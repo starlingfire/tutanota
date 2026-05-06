@@ -1,10 +1,10 @@
-import { EntityClient } from "../network/EntityClient"
-import { ContactModel } from "../main/contactsFunctionality/ContactModel"
-import { lang } from "../main/misc/LanguageViewModel"
-import { Router } from "../main/gui/ScopedRouter"
+import { EntityClient } from "@tutao/network"
+import { ContactModel } from "@tutao/main"
+import { lang } from "@tutao/main"
+import { Router } from "@tutao/main"
 import { ContactEditor } from "./ContactEditor"
-import { CONTACTS_PREFIX } from "../main/misc/RouteChange"
-import { QuickAction } from "../main/misc/quickactions/QuickActionsModel"
+import { CONTACTS_PREFIX } from "@tutao/main"
+import { QuickAction } from "@tutao/main"
 
 export async function quickContactsActions(contactModel: ContactModel, router: Router, entityClient: EntityClient): Promise<readonly QuickAction[]> {
 	const newContactAction: QuickAction = {

@@ -2,13 +2,13 @@
  * The most recently published version of the terms and conditions
  */
 import m, { Children } from "mithril"
-import { InfoLink, lang } from "../../main/misc/LanguageViewModel"
-import { requestFromWebsite } from "../../main/misc/Website"
-import { Dialog } from "../../gui-base/Dialog"
-import { getHtmlSanitizer } from "../../sanitizer/HtmlSanitizer"
-import { DialogHeaderBarAttrs } from "../../gui-base/DialogHeaderBar"
-import { ButtonType } from "../../gui-base/Button.js"
-import { locator } from "../../date-gui/CommonLocator.js"
+import { InfoLink, lang } from "@tutao/main"
+import { requestFromWebsite } from "@tutao/main"
+import { Dialog } from "@tutao/gui-base"
+import { getHtmlSanitizer } from "@tutao/sanitizer"
+import { DialogHeaderBarAttrs } from "@tutao/gui-base"
+import { ButtonType } from "@tutao/gui-base"
+import { locator } from "@tutao/date-gui"
 import { isApp } from "@tutao/app-env"
 
 /**

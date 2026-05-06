@@ -1,5 +1,5 @@
 import m, { ClassComponent, Vnode } from "mithril"
-import { EventWrapper } from "../calendar-view/CalendarViewModel"
+import { EventWrapper } from "@tutao/calendar-view"
 import { ColumnBounds, DEFAULT_EVENT_COLUMN_SPAN_SIZE, SUBROWS_PER_INTERVAL } from "./CalendarTimeGrid"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { downcast, getFirstOrThrow } from "@tutao/utils"
@@ -10,13 +10,13 @@ import {
 	EventBubbleInteractions,
 	RangeOverflowData,
 } from "./CalendarEventBubble"
-import { eventEndsAfterDay, eventStartsBeforeDay, getEventEnd, getEventStart, getStartOfDayWithZone, getTimeZone } from "../date/CalendarUtils"
+import { eventEndsAfterDay, eventStartsBeforeDay, getEventEnd, getEventStart, getStartOfDayWithZone, getTimeZone } from "@tutao/date"
 import { getRowDateFromMousePos, getTimeFromMousePos } from "./calendar/gui/CalendarGuiUtils"
-import { getPosAndBoundsFromMouseEvent } from "../gui-base/GuiUtils"
-import { isAllDayEvent } from "../common/utils/CommonCalendarUtils"
-import { Time } from "../date/Time"
-import { DefaultAnimationTime } from "../main/gui/animation/Animations"
-import { layout_size, px, size } from "../main/gui/size"
+import { getPosAndBoundsFromMouseEvent } from "@tutao/gui-base"
+import { isAllDayEvent } from "@tutao/common"
+import { Time } from "@tutao/date"
+import { DefaultAnimationTime } from "@tutao/main"
+import { layout_size, px, size } from "@tutao/main"
 
 /**
  * Internal data structure tracking events within a single row.

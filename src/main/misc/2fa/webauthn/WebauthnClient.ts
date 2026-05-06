@@ -3,7 +3,7 @@ import { downcast, getFirstOrThrow, partitionAsync, stringToUtf8Uint8Array } fro
 import { WebAuthnFacade } from "@tutao/native-bridge/common"
 import { WebauthnKeyDescriptor } from "@tutao/native-bridge/common"
 import { Const } from "@tutao/app-env"
-import { DomainConfigProvider } from "../../../../common/DomainConfigProvider.js"
+import { DomainConfigProvider } from "@tutao/common"
 import { sysTypeRefs } from "@tutao/typerefs"
 import { getApiBaseUrl } from "@tutao/app-env"
 

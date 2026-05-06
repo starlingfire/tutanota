@@ -1,11 +1,11 @@
 import type { Children, Vnode } from "mithril"
 import m from "mithril"
-import { DialogHeaderBar, DialogHeaderBarAttrs } from "../gui-base/DialogHeaderBar.js"
-import { SecondFactorImage } from "../gui-base/icons/Icons.js"
-import { progressIcon } from "../gui-base/Icon.js"
-import { lang } from "../main/misc/LanguageViewModel.js"
-import { ButtonType } from "../gui-base/Button.js"
-import { BrowserWebauthn } from "../main/misc/2fa/webauthn/BrowserWebauthn.js"
+import { DialogHeaderBar, DialogHeaderBarAttrs } from "@tutao/gui-base"
+import { SecondFactorImage } from "@tutao/gui-base"
+import { progressIcon } from "@tutao/gui-base"
+import { lang } from "@tutao/main"
+import { ButtonType } from "@tutao/gui-base"
+import { BrowserWebauthn } from "@tutao/main"
 import { WebAuthnSignChallenge } from "@tutao/native-bridge/common"
 import { stringToBase64 } from "@tutao/utils"
 import { WebAuthnRegistrationChallenge } from "@tutao/native-bridge/common"
@@ -85,7 +85,7 @@ export class MobileWebauthnView implements TopLevelView<MobileWebauthnAttrs> {
 	}
 
 	private async sendResultObject(result: object, cbUrlTemplate: string) {
-		const { encodeValueForNative } = await import("../native-bridge/common/NativeLineProtocol.js")
+		const { encodeValueForNative } = await import("@tutao/native-bridge/common")
 		const serializedResult = encodeValueForNative(result)
 		const base64Result = stringToBase64(serializedResult)
 		const cbUrl = cbUrlTemplate.replace("{result}", base64Result)
@@ -95,7 +95,7 @@ export class MobileWebauthnView implements TopLevelView<MobileWebauthnAttrs> {
 	async authenticate(attrs: MobileWebauthnAttrs) {
 		const { challenge, cbUrlTemplate } = await this.getParams(attrs)
 		try {
-			const { decodeValueFromNative } = await import("../native-bridge/common/NativeLineProtocol.js")
+			const { decodeValueFromNative } = await import("@tutao/native-bridge/common")
 			const rawChallengeObj = decodeValueFromNative(challenge) as WebAuthnSignChallenge
 			const signResult = await attrs.browserWebauthn.sign({
 				challenge: rawChallengeObj.challenge,
@@ -112,7 +112,7 @@ export class MobileWebauthnView implements TopLevelView<MobileWebauthnAttrs> {
 		const { challenge, cbUrlTemplate } = await this.getParams(attrs)
 
 		try {
-			const { decodeValueFromNative } = await import("../native-bridge/common/NativeLineProtocol.js")
+			const { decodeValueFromNative } = await import("@tutao/native-bridge/common")
 			const rawChallengeObj = decodeValueFromNative(challenge) as WebAuthnRegistrationChallenge
 			const registrationResult = await attrs.browserWebauthn.register({
 				challenge: rawChallengeObj.challenge,

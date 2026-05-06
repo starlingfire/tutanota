@@ -1,5 +1,5 @@
 import { FeatureType, UpgradePromptType } from "@tutao/app-env"
-import { locator } from "../../../date-gui/CommonLocator.js"
+import { locator } from "@tutao/date-gui"
 import { LoginController } from "../../LoginController.js"
 
 /**
@@ -8,7 +8,7 @@ import { LoginController } from "../../LoginController.js"
  */
 export async function showUpgradeDialog(upgradePromptType: UpgradePromptType, isCalledBySatisfactionDialog = false): Promise<void> {
 	await (
-		await import("../../../settings/subscription/UpgradeSubscriptionWizard.js")
+		await import("@tutao/settings")
 	).showUpgradeWizard({
 		upgradePromptType,
 		logins: locator.logins,
@@ -17,8 +17,8 @@ export async function showUpgradeDialog(upgradePromptType: UpgradePromptType, is
 }
 
 export async function showSupportDialog(logins: LoginController) {
-	const supportModule = await import("../../../ui-extra/support/SupportDialog.js")
-	const { getSupportUsageTestStage } = await import("../../../ui-extra/support/SupportUsageTestUtils.js")
+	const supportModule = await import("@tutao/ui-extra")
+	const { getSupportUsageTestStage } = await import("@tutao/ui-extra")
 
 	const triggerStage = getSupportUsageTestStage(0)
 	triggerStage.setMetric({ name: "Trigger", value: "Sidebar" })

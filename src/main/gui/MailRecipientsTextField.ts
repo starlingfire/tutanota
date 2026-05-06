@@ -1,17 +1,17 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { BubbleTextField, BubbleTextFieldAttrs, BubbleTextFieldClickBehaviour } from "../../gui-base/BubbleTextField.js"
-import { Recipient } from "../../common/recipients/Recipient.js"
+import { BubbleTextField, BubbleTextFieldAttrs, BubbleTextFieldClickBehaviour } from "@tutao/gui-base"
+import { Recipient } from "@tutao/common"
 import { component_size, px } from "./size.js"
-import { Icon, IconSize, progressIcon } from "../../gui-base/Icon.js"
+import { Icon, IconSize, progressIcon } from "@tutao/gui-base"
 import { lang, TranslationKey } from "../misc/LanguageViewModel.js"
 import { stringToNameAndMailAddress } from "../misc/parsing/MailAddressParser.js"
-import { DropdownChildAttrs } from "../../gui-base/Dropdown.js"
+import { DropdownChildAttrs } from "@tutao/gui-base"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { RecipientsSearchModel } from "../misc/RecipientsSearchModel.js"
 import { getFirstOrThrow, lazy } from "@tutao/utils"
-import { Dialog } from "../../gui-base/Dialog.js"
+import { Dialog } from "@tutao/gui-base"
 import { SearchDropDown } from "./SearchDropDown.js"
-import { Icons } from "../../gui-base/icons/Icons.js"
+import { Icons } from "@tutao/gui-base"
 import { theme } from "./theme.js"
 import { getMailAddressDisplayText } from "../mailFunctionality/SharedMailUtils.js"
 import { ResolvableRecipient } from "../RecipientsModel"
@@ -111,9 +111,8 @@ export class MailRecipientsTextField implements ClassComponent<MailRecipientsTex
 			},
 			onClick: (recipient: ResolvableRecipient) => {
 				if (recipient.verificationState === PresentableKeyVerificationState.ALERT) {
-					import("../../settings/keymanagement/KeyVerificationRecoveryDialog.js").then(
-						async ({ SenderKeyVerificationRecoveryDialogPages, showSenderKeyVerificationRecoveryDialog }) =>
-							showSenderKeyVerificationRecoveryDialog(await recipient.resolve(), SenderKeyVerificationRecoveryDialogPages.INFO),
+					import("@tutao/settings").then(async ({ SenderKeyVerificationRecoveryDialogPages, showSenderKeyVerificationRecoveryDialog }) =>
+						showSenderKeyVerificationRecoveryDialog(await recipient.resolve(), SenderKeyVerificationRecoveryDialogPages.INFO),
 					)
 					return BubbleTextFieldClickBehaviour.SKIP_DROPDOWN
 				} else {

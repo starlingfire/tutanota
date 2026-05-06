@@ -1,7 +1,7 @@
 import m, { Children, ClassComponent, Component, Vnode, VnodeDOM } from "mithril"
 import { LegacyTextFieldType } from "./LegacyTextField.js"
 import { AllIcons, Icon, IconSize } from "./Icon.js"
-import { px, size } from "../main/gui/size.js"
+import { px, size } from "@tutao/main"
 import { filterInt } from "@tutao/utils"
 
 export enum InputMode {

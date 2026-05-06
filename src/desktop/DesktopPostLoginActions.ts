@@ -1,4 +1,4 @@
-import { PostLoginAction } from "../main/LoginController"
+import { PostLoginAction } from "@tutao/main"
 import { WindowManager } from "./DesktopWindowManager"
 import { DesktopErrorHandler } from "./DesktopErrorHandler.js"
 import { DesktopNotifier } from "./notifications/DesktopNotifier.js"

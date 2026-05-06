@@ -1,26 +1,26 @@
 import m, { Children, VnodeDOM } from "mithril"
 import { modal, ModalComponent } from "./Modal"
-import { animations, opacity, transform, TransformEnum } from "../main/gui/animation/Animations"
-import { ease } from "../main/gui/animation/Easing"
-import { component_size, px } from "../main/gui/size"
-import { focusNext, focusPrevious, Shortcut } from "../main/misc/KeyManager"
+import { animations, opacity, transform, TransformEnum } from "@tutao/main"
+import { ease } from "@tutao/main"
+import { component_size, px } from "@tutao/main"
+import { focusNext, focusPrevious, Shortcut } from "@tutao/main"
 import type { ButtonAttrs } from "./Button.js"
-import { lang, MaybeTranslation } from "../main/misc/LanguageViewModel"
+import { lang, MaybeTranslation } from "@tutao/main"
 import { assertMainOrNode, Keys, TabIndex } from "@tutao/app-env"
-import { getSafeAreaInsetBottom, getSafeAreaInsetTop } from "../main/gui/HtmlUtils"
+import { getSafeAreaInsetBottom, getSafeAreaInsetTop } from "@tutao/main"
 import { $Promisable, assertNotNull, delay, downcast, filterNull, lazy, lazyAsync, makeSingleUse, noOp, Thunk } from "@tutao/utils"
 import { pureComponent } from "./PureComponent"
 import type { ClickHandler } from "./GuiUtils"
 import { IconButtonAttrs } from "./IconButton.js"
 import { AllIcons } from "./Icon.js"
 import { RowButton, RowButtonAttrs } from "./buttons/RowButton.js"
-import { AriaRole } from "../main/gui/AriaUtils.js"
+import { AriaRole } from "@tutao/main"
 import { BaseButton } from "./buttons/BaseButton"
-import { client } from "../app-env/boot/ClientDetector"
+import { client } from "@tutao/app-env"
 import { InputAttrs, SingleLineTextField } from "./SingleLineTextField"
 import { LegacyTextFieldType } from "./LegacyTextField"
 
-import { PosRect } from "../native-bridge/shared/PosRect"
+import { PosRect } from "@tutao/native-bridge/shared"
 
 assertMainOrNode()
 export type DropdownInfoAttrs = {
@@ -465,7 +465,7 @@ export function createAsyncDropdown({
 		// If the promise is pending and does not resolve in 100ms, show progress dialog
 		buttons = Promise.race([
 			originalButtons,
-			Promise.all([delay(100), import("../main/gui/dialogs/ProgressDialog.js")]).then(([_, module]) => {
+			Promise.all([delay(100), import("@tutao/main")]).then(([_, module]) => {
 				if (!buttonsResolved) {
 					return module.showProgressDialog("loading_msg", originalButtons)
 				} else {

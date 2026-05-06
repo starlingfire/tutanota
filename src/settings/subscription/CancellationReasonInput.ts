@@ -1,7 +1,7 @@
 import m, { Children, Vnode } from "mithril"
-import { lang } from "../../main/misc/LanguageViewModel"
-import { DropDownSelector, type DropDownSelectorAttrs } from "../../gui-base/DropDownSelector.js"
-import { LegacyTextField } from "../../gui-base/LegacyTextField.js"
+import { lang } from "@tutao/main"
+import { DropDownSelector, type DropDownSelectorAttrs } from "@tutao/gui-base"
+import { LegacyTextField } from "@tutao/gui-base"
 
 export type CancellationReasonInputAttrs = {
 	category: NumberString | null

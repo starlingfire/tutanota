@@ -1,4 +1,4 @@
-import { ListLoadingState, ListState } from "../../gui-base/List.js"
+import { ListLoadingState, ListState } from "@tutao/gui-base"
 import {
 	assertNonNull,
 	defer,
@@ -20,9 +20,9 @@ import {
 } from "@tutao/utils"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
-import { ListFetchResult, PageSize } from "../../gui-base/ListUtils.js"
+import { ListFetchResult, PageSize } from "@tutao/gui-base"
 import { ListAutoSelectBehavior } from "./DeviceConfig.js"
-import { isOfflineError } from "../../network/error/NetworkErrorUtils"
+import { isOfflineError } from "@tutao/network"
 
 /**
  * Specifies methods for retrieving items, fetching items, and comparing items for a ListModel.

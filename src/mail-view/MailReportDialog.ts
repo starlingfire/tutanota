@@ -1,15 +1,15 @@
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { Checkbox } from "../gui-base/Checkbox.js"
-import { lang } from "../main/misc/LanguageViewModel"
+import { Checkbox } from "@tutao/gui-base"
+import { lang } from "@tutao/main"
 import m from "mithril"
 import { MailReportType, ReportMovedMailsType } from "@tutao/app-env"
-import { ButtonAttrs, ButtonType } from "../gui-base/Button.js"
-import { Dialog } from "../gui-base/Dialog"
-import type { MailboxDetail, MailboxModel } from "../main/mailFunctionality/MailboxModel.js"
-import { MailModel } from "../main/mail/model/MailModel.js"
+import { ButtonAttrs, ButtonType } from "@tutao/gui-base"
+import { Dialog } from "@tutao/gui-base"
+import type { MailboxDetail, MailboxModel } from "@tutao/main"
+import { MailModel } from "@tutao/main"
 
 import { newPromise } from "@tutao/utils"
-import { isTutaTeamMail } from "../main/mailFunctionality/SharedMailUtils"
+import { isTutaTeamMail } from "@tutao/main"
 
 function confirmMailReportDialog(mailModel: MailModel, mailboxDetails: MailboxDetail): Promise<boolean> {
 	return newPromise((resolve) => {

@@ -1,4 +1,4 @@
-import { CustomCacheHandler } from "../../../local-store/CustomCacheHandler"
+import { CustomCacheHandler } from "@tutao/local-store"
 import {
 	AttributeModel,
 	CUSTOM_MAX_ID,
@@ -12,10 +12,10 @@ import {
 	TypeModel,
 	TypeModelResolver,
 } from "@tutao/typerefs"
-import { Range } from "../../../local-store/OfflineStorage.js"
+import { Range } from "@tutao/local-store"
 import { EntityRestClient } from "@tutao/network"
 import { ProgrammingError } from "@tutao/app-env"
-import { CacheStorage } from "../../../local-store/CacheStorage"
+import { CacheStorage } from "@tutao/local-store"
 
 /**
  * implements range loading in JS because the custom Ids of calendar events prevent us from doing

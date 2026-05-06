@@ -1,9 +1,9 @@
-import type { MailboxModel } from "../main/mailFunctionality/MailboxModel.js"
+import type { MailboxModel } from "@tutao/main"
 import { DataFile, elementIdPart, getIdOfInstance, getIds, getMailFolderType, isSameId, SimpleMoveMailTarget, tutanotaTypeRefs } from "@tutao/typerefs"
 import * as restError from "@tutao/rest-client/error"
-import { Dialog } from "../gui-base/Dialog"
-import { AllIcons } from "../gui-base/Icon"
-import { Icons } from "../gui-base/icons/Icons"
+import { Dialog } from "@tutao/gui-base"
+import { AllIcons } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
 import { $Promisable, assertNotNull, clamp, delay, filterInt, first, isEmpty, isNotEmpty, lazyMemoized, neverNull, noOp, promiseMap } from "@tutao/utils"
 import {
 	EncryptionAuthStatus,
@@ -17,15 +17,15 @@ import {
 	SystemFolderType,
 } from "@tutao/app-env"
 import { getReportConfirmation } from "./MailReportDialog"
-import { lang, Translation } from "../main/misc/LanguageViewModel"
-import { DownloadReturn, FileController, handleDownloadErrors } from "../main/file/FileController"
-import { DomRectReadOnlyPolyfilled, Dropdown, DropdownChildAttrs } from "../gui-base/Dropdown.js"
-import { modal } from "../gui-base/Modal.js"
+import { lang, Translation } from "@tutao/main"
+import { DownloadReturn, FileController, handleDownloadErrors } from "@tutao/main"
+import { DomRectReadOnlyPolyfilled, Dropdown, DropdownChildAttrs } from "@tutao/gui-base"
+import { modal } from "@tutao/gui-base"
 import { ConversationViewModel } from "./ConversationViewModel.js"
-import { PinchZoom } from "../main/gui/PinchZoom.js"
-import { InlineImageReference, InlineImages } from "../main/mailFunctionality/inlineImagesUtils.js"
-import { MailModel, MoveMode } from "../main/mail/model/MailModel.js"
-import { isTutaTeamMail } from "../main/mailFunctionality/SharedMailUtils.js"
+import { PinchZoom } from "@tutao/main"
+import { InlineImageReference, InlineImages } from "@tutao/main"
+import { MailModel, MoveMode } from "@tutao/main"
+import { isTutaTeamMail } from "@tutao/main"
 import {
 	FolderInfo,
 	getFolderName,
@@ -36,28 +36,28 @@ import {
 	MoveService,
 	RegularMoveTargets,
 	SimpleMoveTargets,
-} from "../main/mail/model/MailUtils.js"
-import { FontIcons } from "../gui-base/icons/FontIcons.js"
-import { isOfTypeOrSubfolderOf } from "../main/mail/model/MailChecks.js"
+} from "@tutao/main"
+import { FontIcons } from "@tutao/gui-base"
+import { isOfTypeOrSubfolderOf } from "@tutao/main"
 import { LabelsPopup } from "./LabelsPopup"
-import { styles } from "../main/gui/styles"
-import { showSnackBar } from "../gui-base/SnackBar"
-import { UndoModel } from "../main/UndoModel"
-import { IndentedFolder } from "../common/mail/FolderSystem"
-import { computeColor, rgbToHSL } from "../gui-base/Color"
-import { getDetachedDropdownBounds } from "../gui-base/GuiUtils"
-import { DownloadListener, TransferProgressDispatcher } from "../main/TransferProgressDispatcher"
+import { styles } from "@tutao/main"
+import { showSnackBar } from "@tutao/gui-base"
+import { UndoModel } from "@tutao/main"
+import { IndentedFolder } from "@tutao/common"
+import { computeColor, rgbToHSL } from "@tutao/gui-base"
+import { getDetachedDropdownBounds } from "@tutao/gui-base"
+import { DownloadListener, TransferProgressDispatcher } from "@tutao/main"
 import stream from "mithril/stream"
-import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog"
+import { showProgressDialog } from "@tutao/main"
 import { CancelledError } from "@tutao/app-env"
 import { LabelsPopupViewModel } from "./LabelsPopupViewModel"
 import m from "mithril"
-import { ContactModel } from "../main/contactsFunctionality/ContactModel"
-import { cleanMailAddress } from "../common/utils/CommonCalendarUtils"
-import { ContactSelectionDialogAttrs } from "../contacts/view/ContactSelectionDialog"
-import { TransferId } from "../common/drive/DriveTypes"
+import { ContactModel } from "@tutao/main"
+import { cleanMailAddress } from "@tutao/common"
+import { ContactSelectionDialogAttrs } from "@tutao/contacts"
+import { TransferId } from "@tutao/common"
 
-import { PosRect } from "../native-bridge/shared/PosRect"
+import { PosRect } from "@tutao/native-bridge/shared"
 
 type Mail = tutanotaTypeRefs.Mail
 type MailSet = tutanotaTypeRefs.MailSet
@@ -197,7 +197,7 @@ export async function showUndoMailSnackbar(
 }
 
 async function warnUsersIfMovingContactMailToSpam(contactModel: ContactModel, mailModel: MailModel, mailIds: ReadonlyArray<IdTuple>) {
-	const { showContactSelectionDialog } = await import("../contacts/view/ContactSelectionDialog")
+	const { showContactSelectionDialog } = await import("@tutao/contacts")
 	const mailWithDetails = await mailModel.loadAllMailsWithDetails(mailIds)
 	const senderAddresses = mailWithDetails
 		.filter((mailWithMailDetails) => mailWithMailDetails.mailDetails.authStatus === MailAuthenticationStatus.AUTHENTICATED)
@@ -558,7 +558,7 @@ export async function loadInlineImages(
 	const inlineImages = new Map()
 	return promiseMap(filesToLoad, async (file) => {
 		let dataFile = await fileController.getAsDataFile(file)
-		const { getHtmlSanitizer } = await import("../sanitizer/HtmlSanitizer")
+		const { getHtmlSanitizer } = await import("@tutao/sanitizer")
 		dataFile = getHtmlSanitizer().sanitizeInlineAttachment(dataFile)
 		const inlineImageReference = createInlineImageReference(dataFile, neverNull(file.cid))
 		inlineImages.set(inlineImageReference.cid, inlineImageReference)

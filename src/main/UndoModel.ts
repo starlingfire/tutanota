@@ -1,4 +1,4 @@
-import { UndoAction } from "../mail-view/MailViewModel"
+import { UndoAction } from "@tutao/mail-view"
 
 /**
  * Model to keep track of and perform undo actions

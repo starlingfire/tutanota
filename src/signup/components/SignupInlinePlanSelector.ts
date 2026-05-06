@@ -1,14 +1,14 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { SignupViewModel } from "../SignupView"
-import { Icons } from "../../gui-base/icons/Icons"
-import { BusinessPlanBox } from "../../settings/subscription/components/BusinessPlanBox"
-import { PlanConfig } from "../../settings/subscription/components/BusinessPlanContainer"
-import { getApplePriceStr, getPriceStr, shouldShowApplePrices } from "../../settings/subscription/utils/SubscriptionUtils"
-import { getDiscountDetails, getHasCampaign } from "../../settings/subscription/utils/PlanSelectorUtils"
-import { PaymentInterval } from "../../settings/subscription/utils/PriceUtils"
-import { px, size } from "../../main/gui/size"
+import { Icons } from "@tutao/gui-base"
+import { BusinessPlanBox } from "@tutao/settings"
+import { PlanConfig } from "@tutao/settings"
+import { getApplePriceStr, getPriceStr, shouldShowApplePrices } from "@tutao/settings"
+import { getDiscountDetails, getHasCampaign } from "@tutao/settings"
+import { PaymentInterval } from "@tutao/settings"
+import { px, size } from "@tutao/main"
 import { AvailablePlanType, NewPersonalPlans, PlanType } from "@tutao/app-env"
-import { SignupFlowUsageTestController } from "../../settings/subscription/usagetest/UpgradeSubscriptionWizardUsageTestUtils"
+import { SignupFlowUsageTestController } from "@tutao/settings"
 
 type SignupInlinePlanSelectorAttrs = {
 	viewModel: SignupViewModel

@@ -2,8 +2,8 @@ import m, { Children, ClassComponent, Vnode, VnodeDOM } from "mithril"
 import { ClickHandler } from "../GuiUtils.js"
 import { assertNotNull } from "@tutao/utils"
 import { TabIndex } from "@tutao/app-env"
-import { AriaRole } from "../../main/gui/AriaUtils.js"
-import { lang, MaybeTranslation } from "../../main/misc/LanguageViewModel.js"
+import { AriaRole } from "@tutao/main"
+import { lang, MaybeTranslation } from "@tutao/main"
 
 // `staticRightText` to be passed as a child
 export interface BaseButtonAttrs {

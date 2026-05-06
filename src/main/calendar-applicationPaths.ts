@@ -16,7 +16,7 @@ type ViewResolvers = {
 	webauthnmobile: RouteResolver
 }
 
-export function applicationPaths({
+export function calendarApplicationPaths({
 	login,
 	termination,
 	search,
@@ -48,8 +48,8 @@ export function applicationPaths({
 	}
 }
 
-export function getPathBases(): Array<string> {
-	const paths = Object.keys(applicationPaths({} as any))
+export function getCalendarPathBases(): Array<string> {
+	const paths = Object.keys(calendarApplicationPaths({} as any))
 	const uniquePathBases = new Set(paths.map((path) => path.split("/")[1]))
 	return Array.from(uniquePathBases)
 }

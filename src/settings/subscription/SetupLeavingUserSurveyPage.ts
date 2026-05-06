@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { styles } from "../../main/gui/styles.js"
-import { PrimaryButton } from "../../gui-base/buttons/VariantButtons.js"
-import { lang, TranslationKey } from "../../main/misc/LanguageViewModel.js"
-import { DynamicColorSvg } from "../../gui-base/DynamicColorSvg.js"
+import { styles } from "@tutao/main"
+import { PrimaryButton } from "@tutao/gui-base"
+import { lang, TranslationKey } from "@tutao/main"
+import { DynamicColorSvg } from "@tutao/gui-base"
 
 export interface SetupLeavingUserSurveyPageAttrs {
 	closeAction: () => void

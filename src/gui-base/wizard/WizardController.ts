@@ -1,5 +1,5 @@
 import m from "mithril"
-import { DefaultAnimationTime } from "../../main/gui/animation/Animations"
+import { DefaultAnimationTime } from "@tutao/main"
 
 export interface WizardProgressItem {
 	label: string

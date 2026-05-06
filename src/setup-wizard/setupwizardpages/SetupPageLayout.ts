@@ -1,8 +1,8 @@
-import { emitWizardEvent, WizardEventType } from "../../gui-base/WizardDialog.js"
+import { emitWizardEvent, WizardEventType } from "@tutao/gui-base"
 import m, { Children, Component, Vnode } from "mithril"
-import { PrimaryButton } from "../../gui-base/buttons/VariantButtons.js"
-import { TranslationKey } from "../../main/misc/LanguageViewModel.js"
-import { DynamicColorSvg } from "../../gui-base/DynamicColorSvg.js"
+import { PrimaryButton } from "@tutao/gui-base"
+import { TranslationKey } from "@tutao/main"
+import { DynamicColorSvg } from "@tutao/gui-base"
 
 interface SetupPageLayoutAttrs {
 	image: string

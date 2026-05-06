@@ -1,14 +1,14 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Icons } from "../../../gui-base/icons/Icons.js"
-import { windowFacade } from "../../../main/misc/WindowFacade.js"
-import { lang } from "../../../main/misc/LanguageViewModel.js"
-import { client } from "../../../app-env/boot/ClientDetector"
+import { Icons } from "@tutao/gui-base"
+import { windowFacade } from "@tutao/main"
+import { lang } from "@tutao/main"
+import { client } from "@tutao/app-env"
 import { TUTA_CALENDAR_APP_STORE_URL, TUTA_CALENDAR_GOOGLE_PLAY_URL, TUTA_MAIL_APP_STORE_URL, TUTA_MAIL_GOOGLE_PLAY_URL } from "@tutao/app-env"
-import { locator } from "../../../date-gui/CommonLocator.js"
-import { Dialog } from "../../../gui-base/Dialog.js"
-import { Card } from "../../../gui-base/Card"
-import { SecondaryButton } from "../../../gui-base/buttons/VariantButtons"
-import { DynamicColorSvg } from "../../../gui-base/DynamicColorSvg.js"
+import { locator } from "@tutao/date-gui"
+import { Dialog } from "@tutao/gui-base"
+import { Card } from "@tutao/gui-base"
+import { SecondaryButton } from "@tutao/gui-base"
+import { DynamicColorSvg } from "@tutao/gui-base"
 
 type SupportSuccessPageAttrs = {
 	dialog: Dialog

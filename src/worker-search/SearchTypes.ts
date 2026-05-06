@@ -1,7 +1,7 @@
-import type { TypeInfo } from "../common/utils/IndexUtils"
+import type { TypeInfo } from "@tutao/common"
 import { TypeRef } from "@tutao/typerefs"
 import { Aes256Key } from "@tutao/crypto"
-import { SearchToken } from "../common/utils/QueryTokenUtils"
+import { SearchToken } from "@tutao/common"
 import { GroupType } from "@tutao/app-env"
 // db types
 

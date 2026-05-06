@@ -1,7 +1,7 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { Weekday } from "@tutao/app-env"
-import { client } from "../../../../app-env/boot/ClientDetector.js"
-import { px } from "../../../../main/gui/size.js"
+import { client } from "@tutao/app-env"
+import { px } from "@tutao/main"
 
 export interface WeekdayToTranslation {
 	value: Weekday

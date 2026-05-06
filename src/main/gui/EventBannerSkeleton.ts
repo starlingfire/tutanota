@@ -1,8 +1,8 @@
-import { pureComponent } from "../../gui-base/PureComponent"
+import { pureComponent } from "@tutao/gui-base"
 import m from "mithril"
 import { styles } from "./styles"
 import { layout_size, px, size } from "./size"
-import { Skeleton } from "../../gui-base/Skeleton"
+import { Skeleton } from "@tutao/gui-base"
 import { theme } from "./theme.js"
 
 export const EventBannerSkeleton = pureComponent(() =>

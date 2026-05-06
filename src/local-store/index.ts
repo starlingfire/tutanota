@@ -27,3 +27,4 @@ import { offline12 } from "./migrations/offline-v12.js"
  * they should rather be in the beginning.
  */
 export const OFFLINE_STORAGE_MIGRATIONS: ReadonlyArray<OfflineMigration> = [offline5, offline6, offline7, offline8, offline9, offline10, offline11, offline12]
+export * from "./types"

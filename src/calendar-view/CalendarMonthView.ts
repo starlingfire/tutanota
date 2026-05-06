@@ -1,5 +1,5 @@
 import m, { ChildArray, Children, ClassComponent, Component, Vnode, VnodeDOM } from "mithril"
-import { layout_size, px, size } from "../main/gui/size"
+import { layout_size, px, size } from "@tutao/main"
 import { EventTextTimeOption, Keys, WeekStart } from "@tutao/app-env"
 import {
 	CalendarDay,
@@ -11,17 +11,17 @@ import {
 	getStartOfNextDayWithZone,
 	getTimeZone,
 	getWeekNumber,
-} from "../date/CalendarUtils"
+} from "@tutao/date"
 import { deepEqual, incrementDate, incrementMonth, isToday, lastThrow, neverNull, ofClass } from "@tutao/utils"
-import { styles } from "../main/gui/styles"
-import { CalendarViewType, isAllDayEvent, isAllDayEventByTimes, isBefore, setNextHalfHour } from "../common/utils/CommonCalendarUtils"
-import { windowFacade } from "../main/misc/WindowFacade"
+import { styles } from "@tutao/main"
+import { CalendarViewType, isAllDayEvent, isAllDayEventByTimes, isBefore, setNextHalfHour } from "@tutao/common"
+import { windowFacade } from "@tutao/main"
 import type { GroupColors } from "./CalendarView"
 import type { EventDragHandlerCallbacks, MousePos } from "./EventDragHandler"
 import { EventDragHandler } from "./EventDragHandler"
-import { colorForBg, getPosAndBoundsFromMouseEvent, normalizeColorHex } from "../gui-base/GuiUtils"
-import { UserError } from "../main/UserError"
-import { showUserError } from "../main/misc/ErrorHandlerImpl"
+import { colorForBg, getPosAndBoundsFromMouseEvent, normalizeColorHex } from "@tutao/gui-base"
+import { UserError } from "@tutao/main"
+import { showUserError } from "@tutao/main"
 import {
 	CALENDAR_EVENT_HEIGHT,
 	changePeriodOnWheel,
@@ -32,19 +32,19 @@ import {
 	layOutEvents,
 	SELECTED_DATE_INDICATOR_THICKNESS,
 	TEMPORARY_EVENT_OPACITY,
-} from "../date-gui/calendar/gui/CalendarGuiUtils.js"
+} from "@tutao/date-gui"
 import type { CalendarEventBubbleClickHandler, CalendarEventBubbleKeyDownHandler, EventsOnDays, EventWrapper } from "./CalendarViewModel"
-import { Time } from "../date/Time.js"
-import { client } from "../app-env/boot/ClientDetector"
-import { locator } from "../date-gui/CommonLocator.js"
-import { PageView } from "../gui-base/PageView.js"
-import { DaysToEvents } from "../date/CalendarEventsRepository.js"
-import { getSafeAreaInsetBottom } from "../main/gui/HtmlUtils"
-import { getStartOfTheWeekOffset } from "../main/misc/weekOffset"
-import { isModifierKeyPressed, Key } from "../main/misc/KeyManager.js"
-import { shallowIsSameEvent } from "../date-gui/ImportExportUtils"
+import { Time } from "@tutao/date"
+import { client } from "@tutao/app-env"
+import { locator } from "@tutao/date-gui"
+import { PageView } from "@tutao/gui-base"
+import { DaysToEvents } from "@tutao/date"
+import { getSafeAreaInsetBottom } from "@tutao/main"
+import { getStartOfTheWeekOffset } from "@tutao/main"
+import { isModifierKeyPressed, Key } from "@tutao/main"
+import { shallowIsSameEvent } from "@tutao/date-gui"
 import { LegacyContinuingCalendarEventBubble, LegacyContinuingCalendarEventBubbleAttrs } from "./LegacyContinuingEventBubble"
-import { theme } from "../main/gui/theme"
+import { theme } from "@tutao/main"
 import { isAppleDevice, isIOSApp } from "@tutao/app-env"
 
 type CalendarMonthAttrs = {

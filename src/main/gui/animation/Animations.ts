@@ -1,7 +1,7 @@
 import type { EasingFunction } from "./Easing"
 import { ease } from "./Easing"
 import { downcast, newPromise } from "@tutao/utils"
-import { hexToRgb } from "../../../gui-base/Color"
+import { hexToRgb } from "@tutao/gui-base"
 import { assertMainOrNodeBoot } from "@tutao/app-env"
 
 assertMainOrNodeBoot()

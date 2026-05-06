@@ -1,12 +1,12 @@
-import { showFileChooser, showNativeFilePicker } from "../../main/file/FileController.js"
+import { showFileChooser, showNativeFilePicker } from "@tutao/main"
 import { utf8Uint8ArrayToString } from "@tutao/utils"
-import { showProgressDialog } from "../../main/gui/dialogs/ProgressDialog.js"
-import { locator } from "../../date-gui/CommonLocator.js"
-import { Dialog } from "../../gui-base/Dialog.js"
-import { ContactModel } from "../../main/contactsFunctionality/ContactModel.js"
+import { showProgressDialog } from "@tutao/main"
+import { locator } from "@tutao/date-gui"
+import { Dialog } from "@tutao/gui-base"
+import { ContactModel } from "@tutao/main"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { exportContacts } from "../VCardExporter.js"
-import { mailLocator } from "../../main/mailLocator.js"
+import { mailLocator } from "@tutao/main"
 import { isApp } from "@tutao/app-env"
 
 export async function importAsVCard() {

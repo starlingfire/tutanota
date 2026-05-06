@@ -1,5 +1,5 @@
-import { IServiceExecutor } from "../network/ServiceRequest.js"
-import { locator } from "../date-gui/CommonLocator.js"
+import { IServiceExecutor } from "@tutao/network"
+import { locator } from "@tutao/date-gui"
 import { sysServices } from "@tutao/typerefs"
 import { sysTypeRefs } from "@tutao/typerefs"
 

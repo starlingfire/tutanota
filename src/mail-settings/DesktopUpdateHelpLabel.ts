@@ -1,9 +1,9 @@
 import m, { Child, Children, Vnode } from "mithril"
-import { Icon } from "../gui-base/Icon"
-import { lang } from "../main/misc/LanguageViewModel"
+import { Icon } from "@tutao/gui-base"
+import { lang } from "@tutao/main"
 import { delay } from "@tutao/utils"
 import Stream from "mithril/stream"
-import { Icons } from "../gui-base/icons/Icons"
+import { Icons } from "@tutao/gui-base"
 
 export type UpdateHelpLabelAttrs = {
 	updateAvailable: Stream<boolean>

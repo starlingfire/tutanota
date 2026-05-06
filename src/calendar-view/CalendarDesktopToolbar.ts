@@ -1,11 +1,11 @@
-import { CalendarNavConfiguration, getIconForViewType } from "../date-gui/calendar/gui/CalendarGuiUtils.js"
+import { CalendarNavConfiguration, getIconForViewType } from "@tutao/date-gui"
 import m, { Children, Component, Vnode } from "mithril"
-import { component_size, px, size } from "../main/gui/size.js"
-import { lang, MaybeTranslation } from "../main/misc/LanguageViewModel.js"
-import { IconSegmentControl } from "../gui-base/IconSegmentControl.js"
-import { AllIcons } from "../gui-base/Icon.js"
+import { component_size, px, size } from "@tutao/main"
+import { lang, MaybeTranslation } from "@tutao/main"
+import { IconSegmentControl } from "@tutao/gui-base"
+import { AllIcons } from "@tutao/gui-base"
 import { TodayIconButton } from "./TodayIconButton.js"
-import { CalendarViewType } from "../common/utils/CommonCalendarUtils.js"
+import { CalendarViewType } from "@tutao/common"
 
 type CalendarDesktopToolbarAttrs = {
 	navConfig: CalendarNavConfiguration

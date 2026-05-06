@@ -1,6 +1,6 @@
 import { TUTA_MAIL_ADDRESS_SIGNUP_DOMAINS } from "@tutao/app-env"
-import { LoginController } from "../../main/LoginController.js"
-import { getCustomMailDomains } from "../../common/utils/CustomerUtils.js"
+import { LoginController } from "@tutao/main"
+import { getCustomMailDomains } from "@tutao/common"
 import { AccountType } from "@tutao/app-env"
 
 export interface EmailDomainData {

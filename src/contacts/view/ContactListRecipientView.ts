@@ -1,14 +1,14 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { assertMainOrNode } from "@tutao/app-env"
-import { ListColumnWrapper } from "../../main/gui/ListColumnWrapper.js"
-import ColumnEmptyMessageBox from "../../gui-base/ColumnEmptyMessageBox.js"
-import { theme } from "../../main/gui/theme.js"
-import { Icons } from "../../gui-base/icons/Icons.js"
-import { List, MultiselectMode, RenderConfig } from "../../gui-base/List.js"
+import { ListColumnWrapper } from "@tutao/main"
+import { ColumnEmptyMessageBox } from "@tutao/gui-base"
+import { theme } from "@tutao/main"
+import { Icons } from "@tutao/gui-base"
+import { List, MultiselectMode, RenderConfig } from "@tutao/gui-base"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { noOp } from "@tutao/utils"
 import { ContactListViewModel } from "./ContactListViewModel.js"
-import { VirtualRow } from "../../gui-base/ListUtils.js"
+import { VirtualRow } from "@tutao/gui-base"
 import {
 	checkboxOpacity,
 	scaleXHide,
@@ -17,10 +17,10 @@ import {
 	SelectableRowContainer,
 	SelectableRowSelectedSetter,
 	shouldAlwaysShowMultiselectCheckbox,
-} from "../../main/gui/SelectableRowContainer.js"
-import { component_size, px } from "../../main/gui/size.js"
+} from "@tutao/main"
+import { component_size, px } from "@tutao/main"
 import { shiftByForCheckbox, translateXHide, translateXShow } from "./ContactRow.js"
-import { styles } from "../../main/gui/styles.js"
+import { styles } from "@tutao/main"
 
 assertMainOrNode()
 

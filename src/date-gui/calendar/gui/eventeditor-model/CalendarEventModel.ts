@@ -55,7 +55,7 @@
  */
 
 import { getStrippedClone, Stripped, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import type { MailboxDetail } from "../../../../main/mailFunctionality/MailboxModel.js"
+import type { MailboxDetail } from "@tutao/main"
 import {
 	AlarmInterval,
 	areRepeatRulesEqual,
@@ -64,33 +64,33 @@ import {
 	getTimeZone,
 	incrementSequence,
 	parseAlarmInterval,
-} from "../../../../date/CalendarUtils.js"
+} from "@tutao/date"
 import { arrayEqualsWithPredicate, assertNonNull, assertNotNull, identity, lazy, Require } from "@tutao/utils"
-import { cleanMailAddress, makeEmptyCalendarEvent } from "../../../../common/utils/CommonCalendarUtils.js"
+import { cleanMailAddress, makeEmptyCalendarEvent } from "@tutao/common"
 import { assertEventValidity, CalendarInfo, CalendarModel } from "../../model/CalendarModel.js"
 import * as restError from "@tutao/rest-client/error"
-import { CalendarNotificationSender } from "../../../../calendar-view/CalendarNotificationSender.js"
-import { SendMailModel } from "../../../../mail-editor/SendMailModel.js"
-import { UserError } from "../../../../main/UserError.js"
-import { EntityClient } from "../../../../network/EntityClient.js"
-import { RecipientsModel } from "../../../../main/RecipientsModel.js"
-import { LoginController } from "../../../../main/LoginController.js"
+import { CalendarNotificationSender } from "@tutao/calendar-view"
+import { SendMailModel } from "@tutao/mail-editor"
+import { UserError } from "@tutao/main"
+import { EntityClient } from "@tutao/network"
+import { RecipientsModel } from "@tutao/main"
+import { LoginController } from "@tutao/main"
 import m from "mithril"
-import { PartialRecipient } from "../../../../common/recipients/Recipient.js"
-import { getPasswordStrengthForUser } from "../../../../main/misc/passwords/PasswordUtils.js"
+import { PartialRecipient } from "@tutao/common"
+import { getPasswordStrengthForUser } from "@tutao/main"
 import { CalendarEventWhenModel } from "./CalendarEventWhenModel.js"
 import { CalendarEventWhoModel } from "./CalendarEventWhoModel.js"
 import { CalendarEventAlarmModel } from "./CalendarEventAlarmModel.js"
-import { SanitizedTextViewModel } from "../../../../main/misc/SanitizedTextViewModel.js"
-import { UserController } from "../../../../main/UserController.js"
+import { SanitizedTextViewModel } from "@tutao/main"
+import { UserController } from "@tutao/main"
 import { CalendarNotificationModel, CalendarNotificationSendModels } from "./CalendarNotificationModel.js"
 import { CalendarEventApplyStrategies, CalendarEventModelStrategy } from "./CalendarEventModelStrategy.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { SimpleTextViewModel } from "../../../../main/misc/SimpleTextViewModel.js"
-import { AlarmInfoTemplate } from "../../../../worker-lazy/CalendarFacade.js"
+import { SimpleTextViewModel } from "@tutao/main"
+import { AlarmInfoTemplate } from "@tutao/worker-lazy"
 import { getEventType } from "../CalendarGuiUtils.js"
-import { getDefaultSender } from "../../../../main/mailFunctionality/SharedMailUtils.js"
-import { CalendarInviteHandler } from "../../../../calendar-view/CalendarInvites"
+import { getDefaultSender } from "@tutao/main"
+import { CalendarInviteHandler } from "@tutao/calendar-view"
 import { AccountType } from "@tutao/app-env"
 
 /** the type of the event determines which edit operations are available to us. */
@@ -174,7 +174,7 @@ export async function makeCalendarEventModel(
 	showProgress: ShowProgressCallback = identity,
 	uiUpdateCallback: () => void = m.redraw,
 ): Promise<CalendarEventModel | null> {
-	const { getHtmlSanitizer } = await import("../../../../sanitizer/HtmlSanitizer.js")
+	const { getHtmlSanitizer } = await import("@tutao/sanitizer")
 	const ownMailAddresses = getOwnMailAddressesWithDefaultSenderInFront(logins, mailboxDetail, mailboxProperties)
 	if (operation === CalendarOperation.DeleteAll || operation === CalendarOperation.EditAll) {
 		assertNonNull(initialValues.uid, "tried to edit/delete all with nonexistent uid")

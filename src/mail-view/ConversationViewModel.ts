@@ -13,17 +13,17 @@ import {
 import { MailViewerViewModel } from "./MailViewerViewModel.js"
 import { CreateMailViewerOptions } from "./MailViewer.js"
 import { assertNotNull, findLast, findLastIndex, groupBy, makeSingleUse, memoizedWithHiddenArgument, ofClass, settledThen } from "@tutao/utils"
-import { EntityClient } from "../network/EntityClient.js"
-import { LoadingStateTracker } from "../main/offline/LoadingState.js"
-import { EventController } from "../main/EventController.js"
+import { EntityClient } from "@tutao/network"
+import { LoadingStateTracker } from "@tutao/main"
+import { EventController } from "@tutao/main"
 import * as restError from "@tutao/rest-client/error"
 
-import { ListAutoSelectBehavior, MailListDisplayMode } from "../main/misc/DeviceConfig.js"
+import { ListAutoSelectBehavior, MailListDisplayMode } from "@tutao/main"
 
-import { MailModel } from "../main/mail/model/MailModel.js"
+import { MailModel } from "@tutao/main"
 
-import { isDraft, isOfTypeOrSubfolderOf } from "../main/mail/model/MailChecks.js"
-import { compareMails } from "../main/mail/model/MailUtils"
+import { isDraft, isOfTypeOrSubfolderOf } from "@tutao/main"
+import { compareMails } from "@tutao/main"
 import { ConversationType, MailSetKind, OperationType } from "@tutao/app-env"
 
 export type MailViewerViewModelFactory = (options: CreateMailViewerOptions) => MailViewerViewModel

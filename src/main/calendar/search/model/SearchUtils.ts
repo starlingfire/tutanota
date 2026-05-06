@@ -1,7 +1,7 @@
 import m from "mithril"
 import { base64ToBase64Url, base64UrlToBase64, decodeBase64, filterInt, getEndOfDay, getStartOfDay, incrementMonth, stringToBase64 } from "@tutao/utils"
 import { RouteSetFn, throttleRoute } from "../../../misc/RouteChange"
-import type { SearchRestriction } from "../../../../worker-search/SearchTypes"
+import type { SearchRestriction } from "@tutao/worker-search"
 import { assertMainOrNode } from "@tutao/app-env"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { getElementId } from "@tutao/typerefs"
@@ -16,13 +16,13 @@ export const enum SearchCategoryTypes {
 
 const routeSetThrottled: RouteSetFn = throttleRoute()
 
-export function setSearchUrl(url: string) {
+export function setCalendarSearchUrl(url: string) {
 	if (url !== m.route.get()) {
 		routeSetThrottled(url, {})
 	}
 }
 
-export function getSearchUrl(
+export function getCalendarSearchUrl(
 	query: string | null,
 	restriction: SearchRestriction,
 	selectionKey: string | null,
@@ -58,7 +58,7 @@ export function getSearchUrl(
 /**
  * Adjusts the restriction according to the account type if necessary
  */
-export function createRestriction(start: number | null, end: number | null, folderIds: Array<string>, eventSeries: boolean): SearchRestriction {
+export function createCalendarRestriction(start: number | null, end: number | null, folderIds: Array<string>, eventSeries: boolean): SearchRestriction {
 	return {
 		type: tutanotaTypeRefs.CalendarEventTypeRef,
 		start: start,
@@ -73,7 +73,7 @@ export function createRestriction(start: number | null, end: number | null, fold
 /**
  * Adjusts the restriction according to the account type if necessary
  */
-export function getRestriction(route: string): SearchRestriction {
+export function getCalendarRestriction(route: string): SearchRestriction {
 	let start: number | null = null
 	let end: number | null = null
 	let folderIds: Array<string> = []
@@ -130,7 +130,7 @@ export function getRestriction(route: string): SearchRestriction {
 		throw new Error("invalid type " + route)
 	}
 
-	return createRestriction(start, end, folderIds, eventSeries)
+	return createCalendarRestriction(start, end, folderIds, eventSeries)
 }
 
 export function decodeCalendarSearchKey(searchKey: string): { id: Id; start: number } {

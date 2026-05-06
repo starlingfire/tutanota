@@ -1,10 +1,10 @@
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
 import { AllIcons, Icon } from "./Icon"
-import { theme } from "../main/gui/theme"
+import { theme } from "@tutao/main"
 import { ClickHandler } from "./GuiUtils"
 import { assertNotNull } from "@tutao/utils"
-import { lang, Translation } from "../main/misc/LanguageViewModel"
-import { component_size, px } from "../main/gui/size"
+import { lang, Translation } from "@tutao/main"
+import { component_size, px } from "@tutao/main"
 import { Icons } from "./icons/Icons"
 
 export interface FilterChipAttrs {

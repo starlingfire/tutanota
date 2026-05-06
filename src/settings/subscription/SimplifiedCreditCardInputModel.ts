@@ -1,6 +1,6 @@
-import { LanguageViewModel, TranslationKey } from "../../main/misc/LanguageViewModel.js"
+import { LanguageViewModel, TranslationKey } from "@tutao/main"
 import { CCViewModel } from "./SimplifiedCreditCardInput.js"
-import { isValidCreditCardNumber } from "../../main/misc/FormatValidator.js"
+import { isValidCreditCardNumber } from "@tutao/main"
 import { typedValues } from "@tutao/utils"
 import { sysTypeRefs } from "@tutao/typerefs"
 

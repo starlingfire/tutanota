@@ -1,9 +1,9 @@
-import { ShareFacade } from "../../worker-lazy/ShareFacade.js"
-import { GroupManagementFacade } from "../../worker-lazy/GroupManagementFacade.js"
-import { RecipientsNotFoundError } from "../../network/error/RecipientsNotFoundError.js"
+import { ShareFacade } from "@tutao/worker-lazy"
+import { GroupManagementFacade } from "@tutao/worker-lazy"
+import { RecipientsNotFoundError } from "@tutao/network"
 
-import { EntityClient } from "../../network/EntityClient.js"
-import { getUserGroupMemberships } from "../../network/GroupUtils.js"
+import { EntityClient } from "@tutao/network"
+import { getUserGroupMemberships } from "@tutao/network"
 import {
 	asPublicKeyIdentifier,
 	assertEnumValue,
@@ -52,7 +52,7 @@ import {
 } from "@tutao/crypto"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { PQFacade } from "./PQFacade.js"
-import { IServiceExecutor } from "../../network/ServiceRequest.js"
+import { IServiceExecutor } from "@tutao/network"
 import { CryptoFacade } from "./CryptoFacade.js"
 import { UserFacade } from "./UserFacade.js"
 import * as restError from "@tutao/rest-client/error"
@@ -60,10 +60,10 @@ import { AsymmetricCryptoFacade } from "./AsymmetricCryptoFacade.js"
 import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
 import { PublicKeySignatureFacade } from "./PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "./AdminKeyLoaderFacade"
-import { KeyVerificationMismatchError } from "../../network/error/KeyVerificationMismatchError"
+import { KeyVerificationMismatchError } from "@tutao/network"
 import { RolloutAction } from "./RolloutFacade"
-import { RecoverCodeFacade } from "../../worker-lazy/RecoverCodeFacade.js"
-import { brandKeyMac, KeyAuthenticationFacade } from "../../network/KeyAuthenticationFacade.js"
+import { RecoverCodeFacade } from "@tutao/worker-lazy"
+import { brandKeyMac, KeyAuthenticationFacade } from "@tutao/network"
 
 assertWorkerOrNode()
 

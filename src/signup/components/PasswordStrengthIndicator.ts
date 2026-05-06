@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { theme } from "../../main/gui/theme"
-import { px } from "../../main/gui/size"
+import { theme } from "@tutao/main"
+import { px } from "@tutao/main"
 
 export interface PasswordStrengthIndicatorAttrs {
 	percentageCompleted: number

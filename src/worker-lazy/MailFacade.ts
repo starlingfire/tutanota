@@ -1,4 +1,4 @@
-import type { CryptoFacade } from "../worker/facades/CryptoFacade.js"
+import type { CryptoFacade } from "@tutao/worker"
 import {
 	containsId,
 	DataFile,
@@ -62,7 +62,7 @@ import {
 	sha256Hash,
 	VersionedKey,
 } from "@tutao/crypto"
-import { RecipientsNotFoundError } from "../network/error/RecipientsNotFoundError.js"
+import { RecipientsNotFoundError } from "@tutao/network"
 import * as restError from "@tutao/rest-client/error"
 import {
 	addressDomain,
@@ -84,24 +84,24 @@ import {
 	stringToCustomId,
 } from "@tutao/utils"
 import { BlobFacade } from "./BlobFacade.js"
-import { EntityClient } from "../network/EntityClient.js"
-import { getEnabledMailAddressesForGroupInfo, getUserGroupMemberships, isAliasEnabledForGroupInfo } from "../network/GroupUtils.js"
-import { htmlToText } from "../common/utils/IndexUtils.js"
-import { MailBodyTooLargeError } from "../common-min/MailBodyTooLargeError.js"
+import { EntityClient } from "@tutao/network"
+import { getEnabledMailAddressesForGroupInfo, getUserGroupMemberships, isAliasEnabledForGroupInfo } from "@tutao/network"
+import { htmlToText } from "@tutao/common"
+import { MailBodyTooLargeError } from "@tutao/common-min"
 import { OwnerEncSessionKeyProvider, UNCOMPRESSED_MAX_SIZE } from "@tutao/instance-pipeline"
-import { isDataFile, isFileReference } from "../common/utils/FileUtils.js"
-import { IServiceExecutor } from "../network/ServiceRequest.js"
-import { UserFacade } from "../worker/facades/UserFacade.js"
-import { PartialRecipient, Recipient, RecipientList, RecipientType } from "../common/recipients/Recipient.js"
+import { isDataFile, isFileReference } from "@tutao/common"
+import { IServiceExecutor } from "@tutao/network"
+import { UserFacade } from "@tutao/worker"
+import { PartialRecipient, Recipient, RecipientList, RecipientType } from "@tutao/common"
 import { NativeFileApp } from "@tutao/native-bridge/common"
-import { LoginFacade } from "../worker/facades/LoginFacade.js"
-import { KeyLoaderFacade } from "../worker/facades/KeyLoaderFacade.js"
-import { PublicEncryptionKeyProvider } from "../worker/facades/PublicEncryptionKeyProvider.js"
-import { KeyVerificationMismatchError } from "../network/error/KeyVerificationMismatchError"
+import { LoginFacade } from "@tutao/worker"
+import { KeyLoaderFacade } from "@tutao/worker"
+import { PublicEncryptionKeyProvider } from "@tutao/worker"
+import { KeyVerificationMismatchError } from "@tutao/network"
 import { VerifiedPublicEncryptionKey } from "./KeyVerificationFacade"
-import { UnencryptedProcessInboxDatum } from "../main/mail/model/ProcessInboxHandler"
-import { UnencryptedPopulateClientSpamTrainingDatum } from "../spam-classifier/SpamClassifierDataDealer"
-import { createSpamMailDatum, SpamMailProcessor } from "../common/utils/spamClassificationUtils/SpamMailProcessor"
+import { UnencryptedProcessInboxDatum } from "@tutao/main"
+import { UnencryptedPopulateClientSpamTrainingDatum } from "@tutao/spam-classifier"
+import { createSpamMailDatum, SpamMailProcessor } from "@tutao/common"
 
 assertWorkerOrNode()
 type Attachments = ReadonlyArray<tutanotaTypeRefs.File | DataFile | FileReference>

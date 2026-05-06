@@ -1,7 +1,7 @@
 import { InterWindowEventFacade } from "@tutao/native-bridge/common"
-import { LoginController } from "../main/LoginController.js"
-import { WindowFacade } from "../main/misc/WindowFacade.js"
-import { DeviceConfig } from "../main/misc/DeviceConfig.js"
+import { LoginController } from "@tutao/main"
+import { WindowFacade } from "@tutao/main"
+import { DeviceConfig } from "@tutao/main"
 
 /**
  * receiving side of the InterWindowEventBus

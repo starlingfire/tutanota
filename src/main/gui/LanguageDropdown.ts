@@ -1,10 +1,10 @@
 import m, { Component, Vnode } from "mithril"
-import { DropDownSelector, type DropDownSelectorAttrs, SelectorItemList } from "../../gui-base/DropDownSelector"
+import { DropDownSelector, type DropDownSelectorAttrs, SelectorItemList } from "@tutao/gui-base"
 import { getLanguage, lang, LanguageCode, languageCodeToTag, languageNative } from "../misc/LanguageViewModel"
 import { deviceConfig } from "../misc/DeviceConfig"
-import { locator } from "../../date-gui/CommonLocator"
+import { locator } from "@tutao/date-gui"
 import { styles } from "./styles"
-import { DropDownSelectorLink } from "../../gui-base/DropDownSelectorLink"
+import { DropDownSelectorLink } from "@tutao/gui-base"
 import { isDesktop } from "@tutao/app-env"
 
 interface LanguageDropdownAttrs {

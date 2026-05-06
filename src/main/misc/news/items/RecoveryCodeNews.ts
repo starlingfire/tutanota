@@ -2,16 +2,16 @@ import { NewsListItem } from "../NewsListItem.js"
 import m, { Children } from "mithril"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { lang } from "../../LanguageViewModel.js"
-import { Button, ButtonType } from "../../../../gui-base/Button.js"
+import { Button, ButtonType } from "@tutao/gui-base"
 import { NewsModel } from "../NewsModel.js"
-import { Dialog, DialogType } from "../../../../gui-base/Dialog.js"
+import { Dialog, DialogType } from "@tutao/gui-base"
 import * as restError from "@tutao/rest-client/error"
 import { LazyLoaded, noOp, ofClass } from "@tutao/utils"
 import { copyToClipboard } from "../../ClipboardUtils.js"
 import { UserController } from "../../../UserController.js"
-import { progressIcon } from "../../../../gui-base/Icon.js"
+import { progressIcon } from "@tutao/gui-base"
 import { showRequestPasswordDialog } from "../../passwords/PasswordRequestDialog.js"
-import { RecoverCodeFacade } from "../../../../worker-lazy/RecoverCodeFacade.js"
+import { RecoverCodeFacade } from "@tutao/worker-lazy"
 import { daysToMillis, isApp } from "@tutao/app-env"
 
 /**
@@ -20,7 +20,7 @@ import { daysToMillis, isApp } from "@tutao/app-env"
 export class RecoveryCodeNews implements NewsListItem {
 	private recoveryCode: string | null = null
 	private readonly recoverCodeField = new LazyLoaded(async () => {
-		const { RecoverCodeField } = await import("../../../../settings/login/RecoverCodeDialog.js")
+		const { RecoverCodeField } = await import("@tutao/settings")
 		m.redraw()
 		return RecoverCodeField
 	})

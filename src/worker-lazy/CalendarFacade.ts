@@ -26,19 +26,19 @@ import {
 	stringToUtf8Uint8Array,
 	uint8arrayToCustomId,
 } from "@tutao/utils"
-import { CryptoFacade } from "../worker/facades/CryptoFacade.js"
-import { DefaultEntityRestCache } from "../worker/rest/DefaultEntityRestCache.js"
+import { CryptoFacade } from "@tutao/worker"
+import { DefaultEntityRestCache } from "@tutao/worker"
 import * as restError from "@tutao/rest-client/error"
-import { EntityClient, loadMultipleFromLists } from "../network/EntityClient.js"
+import { EntityClient, loadMultipleFromLists } from "@tutao/network"
 import { GroupManagementFacade } from "./GroupManagementFacade.js"
-import { SetupMultipleError } from "../network/error/SetupMultipleError.js"
-import { ImportError } from "../common-min/ImportError.js"
+import { SetupMultipleError } from "@tutao/network"
+import { ImportError } from "@tutao/common-min"
 import { aes256RandomKey, AesKey, encryptKey, keyToBase64, sha256Hash } from "@tutao/crypto"
-import { IServiceExecutor } from "../network/ServiceRequest.js"
-import { UserFacade } from "../worker/facades/UserFacade.js"
+import { IServiceExecutor } from "@tutao/network"
+import { UserFacade } from "@tutao/worker"
 import { NativePushFacade } from "@tutao/native-bridge/common"
-import { ExposedOperationProgressTracker, OperationId } from "../main/OperationProgressTracker.js"
-import { InfoMessageHandler } from "../main/gui/InfoMessageHandler.js"
+import { ExposedOperationProgressTracker, OperationId } from "@tutao/main"
+import { InfoMessageHandler } from "@tutao/main"
 import {
 	addDaysForEventInstance,
 	addDaysForRecurringEvent,
@@ -47,14 +47,14 @@ import {
 	hasAlarmsForTheUser,
 	hasSourceUrl,
 	isBirthdayCalendar,
-} from "../date/CalendarUtils.js"
-import { CalendarInfo } from "../date-gui/calendar/model/CalendarModel.js"
-import { geEventElementMaxId, getEventElementMinId } from "../common/utils/CommonCalendarUtils.js"
-import { DaysToEvents } from "../date/CalendarEventsRepository.js"
-import type { EventAlarmsTuple } from "../date-gui/ImportExportUtils.js"
+} from "@tutao/date"
+import { CalendarInfo } from "@tutao/date-gui"
+import { geEventElementMaxId, getEventElementMinId } from "@tutao/common"
+import { DaysToEvents } from "@tutao/date"
+import type { EventAlarmsTuple } from "@tutao/date-gui"
 import { InstancePipeline } from "@tutao/instance-pipeline"
-import { EventWrapper } from "../calendar-view/CalendarViewModel.js"
-import { isOfflineError } from "../network/error/NetworkErrorUtils"
+import { EventWrapper } from "@tutao/calendar-view"
+import { isOfflineError } from "@tutao/network"
 
 assertWorkerOrNode()
 

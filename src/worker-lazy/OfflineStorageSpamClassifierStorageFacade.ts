@@ -1,8 +1,8 @@
 import { SqlCipherFacade } from "@tutao/native-bridge/common"
-import { sql } from "../local-store/Sql"
+import { sql } from "@tutao/local-store"
 import { untagSqlObject } from "@tutao/typerefs"
-import type { OfflineStorageTable } from "../local-store/OfflineStorage"
-import type { SpamClassificationModel } from "../spam-classifier/SpamClassifier"
+import type { OfflineStorageTable } from "@tutao/local-store"
+import type { SpamClassificationModel } from "@tutao/spam-classifier"
 import { Nullable } from "@tutao/utils"
 import { decodeSpamClassificationModel, encodeSpamClassificationModel, SpamClassifierStorageFacade } from "./SpamClassifierStorageFacade"
 

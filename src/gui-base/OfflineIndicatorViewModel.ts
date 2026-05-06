@@ -1,12 +1,12 @@
 import { PROGRESS_DONE } from "./ProgressBar.js"
 import Stream from "mithril/stream"
-import { PageContextLoginListener } from "../main/PageContextLoginListener.js"
-import { LoginController } from "../main/LoginController.js"
+import { PageContextLoginListener } from "@tutao/main"
+import { LoginController } from "@tutao/main"
 import { OfflineIndicatorAttrs, OfflineIndicatorState } from "./OfflineIndicator.js"
-import { WebsocketConnectivityModel } from "../main/misc/WebsocketConnectivityModel.js"
-import { ProgressTracker } from "../main/ProgressTracker.js"
-import { styles } from "../main/gui/styles.js"
-import { ExposedCacheStorage } from "../local-store/CacheStorage"
+import { WebsocketConnectivityModel } from "@tutao/main"
+import { ProgressTracker } from "@tutao/main"
+import { styles } from "@tutao/main"
+import { ExposedCacheStorage } from "@tutao/local-store"
 
 import { WsConnectionState } from "@tutao/network"
 

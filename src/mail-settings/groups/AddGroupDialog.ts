@@ -1,23 +1,23 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { assertMainOrNode, BookingItemFeatureType, FeatureType, GroupType, UpgradePromptType } from "@tutao/app-env"
-import { Dialog } from "../../gui-base/Dialog.js"
-import type { ValidationResult } from "../../settings/SelectMailAddressForm.js"
-import { SelectMailAddressForm } from "../../settings/SelectMailAddressForm.js"
-import { getGroupTypeDisplayName } from "../../settings/groups/GroupDetailsView.js"
-import { showProgressDialog } from "../../main/gui/dialogs/ProgressDialog.js"
-import { InfoLink, lang, TranslationKey } from "../../main/misc/LanguageViewModel.js"
-import { showBuyDialog } from "../../settings/subscription/BuyDialog.js"
+import { Dialog } from "@tutao/gui-base"
+import type { ValidationResult } from "@tutao/settings"
+import { SelectMailAddressForm } from "@tutao/settings"
+import { getGroupTypeDisplayName } from "@tutao/settings"
+import { showProgressDialog } from "@tutao/main"
+import { InfoLink, lang, TranslationKey } from "@tutao/main"
+import { showBuyDialog } from "@tutao/settings"
 import * as restError from "@tutao/rest-client/error"
-import { showPlanUpgradeRequiredDialog } from "../../main/misc/SubscriptionDialogs.js"
-import { TemplateGroupPreconditionFailedReason } from "../../sharing/GroupUtils.js"
-import { DropDownSelector } from "../../gui-base/DropDownSelector.js"
-import { LegacyTextField } from "../../gui-base/LegacyTextField.js"
+import { showPlanUpgradeRequiredDialog } from "@tutao/main"
+import { TemplateGroupPreconditionFailedReason } from "@tutao/sharing"
+import { DropDownSelector } from "@tutao/gui-base"
+import { LegacyTextField } from "@tutao/gui-base"
 import { getFirstOrThrow, ofClass } from "@tutao/utils"
-import type { GroupManagementFacade } from "../../worker-lazy/GroupManagementFacade.js"
-import { locator } from "../../date-gui/CommonLocator.js"
-import { EmailDomainData, getAvailableDomains } from "../../settings/mailaddress/MailAddressesUtils.js"
-import { getAvailablePlansWithTemplates, toFeatureType } from "../../settings/subscription/utils/SubscriptionUtils.js"
-import { MoreInfoLink } from "../../main/misc/news/MoreInfoLink.js"
+import type { GroupManagementFacade } from "@tutao/worker-lazy"
+import { locator } from "@tutao/date-gui"
+import { EmailDomainData, getAvailableDomains } from "@tutao/settings"
+import { getAvailablePlansWithTemplates, toFeatureType } from "@tutao/settings"
+import { MoreInfoLink } from "@tutao/main"
 
 assertMainOrNode()
 
@@ -128,7 +128,7 @@ export class AddGroupDialogViewModel {
 	}
 }
 
-export function show(): void {
+export function showAddGroupDialog(): void {
 	getAvailableDomains(locator.logins).then((availableDomains) => {
 		const viewModel = new AddGroupDialogViewModel(availableDomains, locator.groupManagementFacade)
 		if (viewModel.getAvailableGroupTypes().length === 0) return Dialog.message("selectionNotAvailable_msg")

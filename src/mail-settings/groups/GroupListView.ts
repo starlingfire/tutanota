@@ -1,30 +1,30 @@
 import m, { Children } from "mithril"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
 import { LazyLoaded, memoized, noOp } from "@tutao/utils"
-import { GroupDetailsView } from "../../settings/groups/GroupDetailsView.js"
+import { GroupDetailsView } from "@tutao/settings"
 import * as AddGroupDialog from "./AddGroupDialog.js"
-import { Icon } from "../../gui-base/Icon.js"
-import { Icons } from "../../gui-base/icons/Icons.js"
-import { locator } from "../../date-gui/CommonLocator.js"
-import { ListColumnWrapper } from "../../main/gui/ListColumnWrapper.js"
+import { Icon } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { locator } from "@tutao/date-gui"
+import { ListColumnWrapper } from "@tutao/main"
 import { assertMainOrNode, UpgradePromptType } from "@tutao/app-env"
 import { GroupDetailsModel } from "./GroupDetailsModel.js"
-import { SelectableRowContainer, SelectableRowSelectedSetter, setVisibility } from "../../main/gui/SelectableRowContainer.js"
+import { SelectableRowContainer, SelectableRowSelectedSetter, setVisibility } from "@tutao/main"
 import Stream from "mithril/stream"
-import { List, ListAttrs, MultiselectMode, RenderConfig } from "../../gui-base/List.js"
-import { component_size } from "../../main/gui/size.js"
-import { ListElementListModel } from "../../main/misc/ListElementListModel.js"
-import { compareGroupInfos } from "../../network/GroupUtils.js"
+import { List, ListAttrs, MultiselectMode, RenderConfig } from "@tutao/gui-base"
+import { component_size } from "@tutao/main"
+import { ListElementListModel } from "@tutao/main"
+import { compareGroupInfos } from "@tutao/network"
 import * as restError from "@tutao/rest-client/error"
-import { listSelectionKeyboardShortcuts, onlySingleSelection, VirtualRow } from "../../gui-base/ListUtils.js"
-import { keyManager } from "../../main/misc/KeyManager.js"
-import { BaseSearchBar, BaseSearchBarAttrs } from "../../gui-base/BaseSearchBar.js"
-import { lang } from "../../main/misc/LanguageViewModel.js"
-import ColumnEmptyMessageBox from "../../gui-base/ColumnEmptyMessageBox.js"
-import { theme } from "../../main/gui/theme.js"
-import { IconButton } from "../../gui-base/IconButton.js"
-import { ListAutoSelectBehavior } from "../../main/misc/DeviceConfig.js"
-import { UpdatableSettingsViewer } from "../../settings/Interfaces.js"
+import { listSelectionKeyboardShortcuts, onlySingleSelection, VirtualRow } from "@tutao/gui-base"
+import { keyManager } from "@tutao/main"
+import { BaseSearchBar, BaseSearchBarAttrs } from "@tutao/gui-base"
+import { lang } from "@tutao/main"
+import { ColumnEmptyMessageBox } from "@tutao/gui-base"
+import { theme } from "@tutao/main"
+import { IconButton } from "@tutao/gui-base"
+import { ListAutoSelectBehavior } from "@tutao/main"
+import { UpdatableSettingsViewer } from "@tutao/settings"
 
 assertMainOrNode()
 const className = "group-list"
@@ -130,10 +130,10 @@ export class GroupListView implements UpdatableSettingsViewer {
 
 	async addButtonClicked() {
 		if (await locator.logins.getUserController().isNewPaidPlan()) {
-			AddGroupDialog.show()
+			AddGroupDialog.showAddGroupDialog()
 		} else {
 			const msg = lang.makeTranslation("upgrade_text", lang.get("newPaidPlanRequired_msg") + " " + lang.get("sharedMailboxesMultiUser_msg"))
-			const wizard = await import("../../settings/subscription/UpgradeSubscriptionWizard")
+			const wizard = await import("@tutao/settings")
 			await wizard.showUpgradeWizard({ upgradePromptType: UpgradePromptType.SHARED_MAILBOX, logins: locator.logins, msg })
 		}
 	}

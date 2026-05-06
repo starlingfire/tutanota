@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { px } from "../../../main/gui/size"
+import { px } from "@tutao/main"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { TEMPLATE_SHORTCUT_PREFIX } from "../model/TemplatePopupModel.js"
 import { TEMPLATE_LIST_ENTRY_HEIGHT } from "./TemplateConstants.js"

@@ -3,8 +3,8 @@ import { getElementId } from "@tutao/typerefs"
 import { DriveFolderBrowserEntry, DriveFolderBrowserEntryAttrs } from "./DriveFolderBrowserEntry"
 import { FolderItem, folderItemEntity } from "./DriveUtils"
 import { isEmpty, lastIndex } from "@tutao/utils"
-import { lang } from "../../main/misc/LanguageViewModel"
-import { isKeyPressed } from "../../main/misc/KeyManager"
+import { lang } from "@tutao/main"
+import { isKeyPressed } from "@tutao/main"
 import { Keys } from "@tutao/app-env"
 
 export interface DriveFolderBrowserAttrs {

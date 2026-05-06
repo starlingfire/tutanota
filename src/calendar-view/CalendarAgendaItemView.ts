@@ -1,10 +1,10 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { theme } from "../main/gui/theme.js"
-import { styles } from "../main/gui/styles.js"
-import { DefaultAnimationTime } from "../main/gui/animation/Animations.js"
-import { px } from "../main/gui/size.js"
+import { theme } from "@tutao/main"
+import { styles } from "@tutao/main"
+import { DefaultAnimationTime } from "@tutao/main"
+import { px } from "@tutao/main"
 import { TabIndex } from "@tutao/app-env"
-import { getDisplayEventTitle } from "../date-gui/calendar/gui/CalendarGuiUtils.js"
+import { getDisplayEventTitle } from "@tutao/date-gui"
 import { EventWrapper } from "./CalendarViewModel.js"
 
 export interface CalendarAgendaItemViewAttrs {

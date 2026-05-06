@@ -1,13 +1,13 @@
 import m, { Children, Vnode, VnodeDOM } from "mithril"
 import type { UpgradeSubscriptionData } from "./UpgradeSubscriptionWizard"
-import type { WizardPageAttrs, WizardPageN } from "../../gui-base/WizardDialog.js"
-import { emitWizardEvent, WizardEventType } from "../../gui-base/WizardDialog.js"
+import type { WizardPageAttrs, WizardPageN } from "@tutao/gui-base"
+import { emitWizardEvent, WizardEventType } from "@tutao/gui-base"
 import { SignupForm } from "./SignupForm"
 import { getDisplayNameOfPlanType } from "./FeatureListProvider"
-import { lang, Translation } from "../../main/misc/LanguageViewModel.js"
+import { lang, Translation } from "@tutao/main"
 import { SignupFlowStage, SignupFlowUsageTestController } from "./usagetest/UpgradeSubscriptionWizardUsageTestUtils.js"
 import { createAccount } from "./utils/PaymentUtils"
-import { Dialog } from "../../gui-base/Dialog"
+import { Dialog } from "@tutao/gui-base"
 import { isIOSApp, PlanType } from "@tutao/app-env"
 
 export class SignupPage implements WizardPageN<UpgradeSubscriptionData> {

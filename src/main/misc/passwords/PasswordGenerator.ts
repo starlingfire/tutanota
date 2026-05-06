@@ -1,6 +1,6 @@
 import { assertMainOrNode } from "@tutao/app-env"
 import { assert } from "@tutao/utils"
-import { WorkerRandomizer } from "../../../worker/workerInterfaces.js"
+import { WorkerRandomizer } from "@tutao/worker"
 
 assertMainOrNode()
 

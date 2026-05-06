@@ -2,7 +2,7 @@ import { entityUpdateUtils, ListElementEntity, SomeEntity } from "@tutao/typeref
 import { ProgrammingError } from "@tutao/app-env"
 import { TypeRef } from "@tutao/typerefs"
 import { EntityRestClientLoadOptions } from "@tutao/network"
-import { EntityRestCache } from "../../network/EntityRestCacheInterface"
+import { EntityRestCache } from "@tutao/network"
 
 export class AdminClientDummyEntityRestCache implements EntityRestCache {
 	async entityEventsReceived(

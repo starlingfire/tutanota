@@ -1,5 +1,5 @@
 import m, { Children, Component } from "mithril"
-import { ColumnType, ViewColumn } from "../../../gui-base/ViewColumn.js"
+import { ColumnType, ViewColumn } from "@tutao/gui-base"
 import type { windowSizeListener } from "../../misc/WindowFacade.js"
 import { windowFacade } from "../../misc/WindowFacade.js"
 import { px, size } from "../size.js"
@@ -11,7 +11,7 @@ import { styles } from "../styles.js"
 import { AriaLandmarks } from "../AriaUtils.js"
 import { LayerType } from "../../../RootView.js"
 import { assertMainOrNode } from "@tutao/app-env"
-import { client } from "../../../app-env/boot/ClientDetector.js"
+import { client } from "@tutao/app-env"
 
 assertMainOrNode()
 export type GestureInfo = {

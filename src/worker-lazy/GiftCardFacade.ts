@@ -11,12 +11,12 @@ import {
 } from "@tutao/utils"
 import { elementIdPart, GENERATED_MAX_ID, sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { _encryptKeyWithVersionedKey, aes256RandomKey, base64ToKey, keyToUint8Array, sha256Hash } from "@tutao/crypto"
-import { IServiceExecutor } from "../network/ServiceRequest.js"
-import { CryptoFacade } from "../worker/facades/CryptoFacade.js"
-import { UserFacade } from "../worker/facades/UserFacade.js"
+import { IServiceExecutor } from "@tutao/network"
+import { CryptoFacade } from "@tutao/worker"
+import { UserFacade } from "@tutao/worker"
 import { GroupType, ProgrammingError } from "@tutao/app-env"
 import { CustomerFacade } from "./CustomerFacade.js"
-import { KeyLoaderFacade } from "../worker/facades/KeyLoaderFacade.js"
+import { KeyLoaderFacade } from "@tutao/worker"
 
 const ID_LENGTH = GENERATED_MAX_ID.length
 const KEY_LENGTH_128_BIT_B64 = 24

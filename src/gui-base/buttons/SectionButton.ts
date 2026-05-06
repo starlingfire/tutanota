@@ -1,13 +1,13 @@
 import { AllIcons, Icon, IconSize } from "../Icon.js"
-import { lang, MaybeTranslation, TranslationKey } from "../../main/misc/LanguageViewModel.js"
+import { lang, MaybeTranslation, TranslationKey } from "@tutao/main"
 import m, { Children, Component, Vnode } from "mithril"
 import { ClickHandler } from "../GuiUtils.js"
 import { Card, CardAttrs } from "../Card.js"
 import { ButtonColor, getColors } from "../Button.js"
 import { Icons } from "../icons/Icons.js"
 import { BaseButton } from "./BaseButton.js"
-import { AriaRole } from "../../main/gui/AriaUtils.js"
-import { px, size } from "../../main/gui/size"
+import { AriaRole } from "@tutao/main"
+import { px, size } from "@tutao/main"
 
 export interface SectionButtonAttrs {
 	/**

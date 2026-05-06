@@ -1,12 +1,12 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { memoized, neverNull, noOp, ofClass, startsWith } from "@tutao/utils"
-import { getHtmlSanitizer, HtmlSanitizer } from "../../../sanitizer/HtmlSanitizer.js"
-import { Icons } from "../../../gui-base/icons/Icons.js"
-import { locator } from "../../../date-gui/CommonLocator.js"
-import { getConfirmation } from "../../../gui-base/GuiUtils.js"
+import { getHtmlSanitizer, HtmlSanitizer } from "@tutao/sanitizer"
+import { Icons } from "@tutao/gui-base"
+import { locator } from "@tutao/date-gui"
+import { getConfirmation } from "@tutao/gui-base"
 import * as restError from "@tutao/rest-client/error"
-import { IconButton } from "../../../gui-base/IconButton.js"
+import { IconButton } from "@tutao/gui-base"
 
 type KnowledgeBaseEntryViewAttrs = {
 	entry: tutanotaTypeRefs.KnowledgeBaseEntry
@@ -80,7 +80,7 @@ export class KnowledgeBaseEntryView implements Component<KnowledgeBaseEntryViewA
 			title: "edit_action",
 			icon: Icons.PenFilled,
 			click: () => {
-				import("../../../mail-settings/KnowledgeBaseEditor.js").then(({ showKnowledgeBaseEditor }) => {
+				import("@tutao/mail-settings").then(({ showKnowledgeBaseEditor }) => {
 					locator.entityClient.load(tutanotaTypeRefs.TemplateGroupRootTypeRef, neverNull(entry._ownerGroup)).then((groupRoot) => {
 						showKnowledgeBaseEditor(entry, groupRoot)
 					})

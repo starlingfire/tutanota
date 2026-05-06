@@ -1,15 +1,15 @@
-import type { PostLoginAction } from "../main/LoginController"
-import type { AutosaveFacade, LocalAutosavedDraftData } from "../worker-lazy/AutosaveFacade"
-import type { MailboxModel } from "../main/mailFunctionality/MailboxModel"
-import type { Dialog } from "../gui-base/Dialog"
-import type { MailViewerViewModel } from "../mail-view/MailViewerViewModel"
-import type { EntityClient } from "../network/EntityClient"
+import type { PostLoginAction } from "@tutao/main"
+import type { AutosaveFacade, LocalAutosavedDraftData } from "@tutao/worker-lazy"
+import type { MailboxModel } from "@tutao/main"
+import type { Dialog } from "@tutao/gui-base"
+import type { MailViewerViewModel } from "@tutao/mail-view"
+import type { EntityClient } from "@tutao/network"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import type { CreateMailViewerOptions } from "../mail-view/MailViewer"
+import type { CreateMailViewerOptions } from "@tutao/mail-view"
 import m from "mithril"
 import { SessionType } from "@tutao/app-env"
 import { LoggedInEvent } from "@tutao/native-bridge/common"
-import { isOfflineError } from "../network/error/NetworkErrorUtils"
+import { isOfflineError } from "@tutao/network"
 
 export interface OpenDraftFunctions {
 	newMailEditorFromLocalDraftData(mailboxModel: MailboxModel, draft: LocalAutosavedDraftData): Promise<Dialog | null>

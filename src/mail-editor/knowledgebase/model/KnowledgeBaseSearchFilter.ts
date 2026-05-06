@@ -1,5 +1,5 @@
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { search } from "../../../common/utils/PlainTextSearch.js"
+import { search } from "@tutao/common"
 
 export function knowledgeBaseSearch(
 	input: string,

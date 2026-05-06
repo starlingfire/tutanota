@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { Weekday } from "@tutao/app-env"
-import { Select, SelectAttributes } from "../../../../gui-base/Select.js"
+import { Select, SelectAttributes } from "@tutao/gui-base"
 import { IntervalOption } from "../CalendarGuiUtils.js"
-import { lang } from "../../../../main/misc/LanguageViewModel.js"
+import { lang } from "@tutao/main"
 import stream from "mithril/stream"
 
 export interface WeekRepetitionSelectorAttrs {

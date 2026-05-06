@@ -1,4 +1,4 @@
-import { DbFacade } from "../worker-search/DbFacade.js"
+import { DbFacade } from "@tutao/worker-search"
 import { assertNotNull, concat, downcast, LazyLoaded, Nullable, stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
 import { ExternalImageRule, NewsletterBannerRule, OperationType } from "@tutao/app-env"
 import {
@@ -17,7 +17,7 @@ import {
 	random,
 	VersionedKey,
 } from "@tutao/crypto"
-import { UserFacade } from "../worker/facades/UserFacade.js"
+import { UserFacade } from "@tutao/worker"
 import {
 	EncryptedDbKeyBaseMetaData,
 	EncryptedIndexerMetaData,
@@ -25,14 +25,14 @@ import {
 	Metadata,
 	ObjectStoreName,
 	SpamClassificationModelOS,
-} from "../worker-search/IndexTables.js"
-import { DbError } from "../common-min/DbError.js"
-import { KeyLoaderFacade } from "../worker/facades/KeyLoaderFacade.js"
+} from "@tutao/worker-search"
+import { DbError } from "@tutao/common-min"
+import { KeyLoaderFacade } from "@tutao/worker"
 import { AutosaveFacade, decodeLocalAutosavedDraftData, encodeLocalAutosavedDraftData, LOCAL_DRAFT_KEY, LocalAutosavedDraftData } from "./AutosaveFacade"
 import { decodeSpamClassificationModel, encodeSpamClassificationModel, SpamClassifierStorageFacade } from "./SpamClassifierStorageFacade"
-import { SpamClassificationModel } from "../spam-classifier/SpamClassifier.js"
+import { SpamClassificationModel } from "@tutao/spam-classifier"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
-import { b64UserIdHash } from "../worker/utils/DbUtils"
+import { b64UserIdHash } from "@tutao/worker"
 
 const VERSION: number = 5
 const DB_KEY_PREFIX: string = "ConfigStorage"

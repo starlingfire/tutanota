@@ -1,7 +1,7 @@
 import type { MailboxDetail } from "../../mailFunctionality/MailboxModel.js"
 import type { LoginController } from "../../LoginController"
 import { assertMainOrNode } from "@tutao/app-env"
-import { PartialRecipient } from "../../../common/recipients/Recipient"
+import { PartialRecipient } from "@tutao/common"
 import { getEnabledMailAddressesWithUser, getMailboxName } from "../../mailFunctionality/SharedMailUtils.js"
 import { theme } from "../../gui/theme"
 

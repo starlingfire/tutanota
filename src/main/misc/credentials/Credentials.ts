@@ -1,6 +1,6 @@
 import { ProgrammingError } from "@tutao/app-env"
 import { UnencryptedCredentials } from "@tutao/native-bridge/common"
-import { Credentials } from "../../../network/Constants"
+import { Credentials } from "@tutao/network"
 
 export function credentialsToUnencrypted(credentials: Credentials, databaseKey: Uint8Array | null): UnencryptedCredentials {
 	if (credentials.encryptedPassword == null) {

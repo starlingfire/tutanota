@@ -1,11 +1,11 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { DriveBreadcrumbs } from "./DriveBreadcrumbs"
-import { IconButton } from "../../gui-base/IconButton"
-import { Icons } from "../../gui-base/icons/Icons"
+import { IconButton } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
 import { driveTypeRefs } from "@tutao/typerefs"
 import { isNotNull } from "@tutao/utils"
-import { theme } from "../../main/gui/theme"
-import { component_size, px, size } from "../../main/gui/size"
+import { theme } from "@tutao/main"
+import { component_size, px, size } from "@tutao/main"
 
 import { FolderItem } from "./DriveUtils"
 

@@ -1,10 +1,10 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { lang } from "../../../main/misc/LanguageViewModel"
+import { lang } from "@tutao/main"
 import { KeyVerificationModel } from "../KeyVerificationModel"
-import { TitleSection } from "../../../main/gui/TitleSection"
+import { TitleSection } from "@tutao/main"
 import { FingerprintRow } from "../FingerprintRow"
-import { Icons } from "../../../gui-base/icons/Icons"
-import { theme } from "../../../main/gui/theme"
+import { Icons } from "@tutao/gui-base"
+import { theme } from "@tutao/main"
 
 export class VerificationResultPage implements Component<VerificationResultPageAttrs> {
 	view(vnode: Vnode<VerificationResultPageAttrs>): Children {

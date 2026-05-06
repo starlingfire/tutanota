@@ -1,7 +1,7 @@
 import m, { Component, Vnode } from "mithril"
-import { px, size } from "../../../main/gui/size.js"
-import { lang, TranslationKey } from "../../../main/misc/LanguageViewModel"
-import { theme } from "../../../main/gui/theme"
+import { px, size } from "@tutao/main"
+import { lang, TranslationKey } from "@tutao/main"
+import { theme } from "@tutao/main"
 
 export type PlanBadgeAttrs = {
 	langKey: TranslationKey

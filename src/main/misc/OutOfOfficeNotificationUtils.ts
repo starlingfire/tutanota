@@ -1,6 +1,6 @@
 import { formatDate } from "./Formatter"
 import { lang } from "./LanguageViewModel"
-import { locator } from "../../date-gui/CommonLocator"
+import { locator } from "@tutao/date-gui"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { getDayShifted } from "@tutao/utils"
 

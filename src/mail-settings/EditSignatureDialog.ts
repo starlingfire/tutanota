@@ -1,22 +1,22 @@
 import m from "mithril"
-import { Dialog, DialogType } from "../gui-base/Dialog"
-import { lang } from "../main/misc/LanguageViewModel"
+import { Dialog, DialogType } from "@tutao/gui-base"
+import { lang } from "@tutao/main"
 import { assertMainOrNode, EmailSignatureType, FeatureType, isApp } from "@tutao/app-env"
-import { HtmlEditor } from "../mail-editor/editor/HtmlEditor"
+import { HtmlEditor } from "@tutao/mail-editor"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import * as restError from "@tutao/rest-client/error"
-import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog"
+import { showProgressDialog } from "@tutao/main"
 import { downcast, neverNull, ofClass } from "@tutao/utils"
-import { locator } from "../date-gui/CommonLocator"
-import { DropDownSelector } from "../gui-base/DropDownSelector.js"
-import { insertInlineImageB64ClickHandler } from "../main/mailFunctionality/SharedMailUtils.js"
+import { locator } from "@tutao/date-gui"
+import { DropDownSelector } from "@tutao/gui-base"
+import { insertInlineImageB64ClickHandler } from "@tutao/main"
 
 assertMainOrNode()
 // signatures can become large, for example if they include a base64 embedded image. we ask for confirmation in such cases
 const RECOMMENDED_SIGNATURE_SIZE_LIMIT = 15 * 1024
 
 export function show(props: tutanotaTypeRefs.TutanotaProperties) {
-	import("../mail-editor/signature/Signature").then(({ getDefaultSignature }) => {
+	import("@tutao/mail-editor").then(({ getDefaultSignature }) => {
 		const defaultSignature = getDefaultSignature()
 		let currentCustomSignature = locator.logins.getUserController().props.customEmailSignature
 

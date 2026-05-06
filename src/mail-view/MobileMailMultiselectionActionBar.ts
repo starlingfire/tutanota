@@ -1,12 +1,12 @@
 import m, { Children, Vnode } from "mithril"
-import { IconButton } from "../gui-base/IconButton.js"
-import { Icons } from "../gui-base/icons/Icons.js"
-import { DROPDOWN_MARGIN } from "../gui-base/Dropdown.js"
-import { MobileBottomActionBar } from "../main/gui/MobileBottomActionBar.js"
+import { IconButton } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { DROPDOWN_MARGIN } from "@tutao/gui-base"
+import { MobileBottomActionBar } from "@tutao/main"
 import { LabelsPopupOpts, ShowMoveMailsDropdownOpts } from "./MailGuiUtils"
-import { component_size, px } from "../main/gui/size"
+import { component_size, px } from "@tutao/main"
 
-import { PosRect } from "../native-bridge/shared/PosRect"
+import { PosRect } from "@tutao/native-bridge/shared"
 
 export interface MobileMailMultiselectionActionBarAttrs {
 	selectNone: () => unknown

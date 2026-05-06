@@ -1,8 +1,8 @@
-import { FontIcons } from "../gui-base/icons/FontIcons"
+import { FontIcons } from "@tutao/gui-base"
 import { getMailFolderType, tutanotaTypeRefs } from "@tutao/typerefs"
-import { formatTimeOrDateOrYesterday } from "../main/misc/Formatter.js"
+import { formatTimeOrDateOrYesterday } from "@tutao/main"
 import m, { Children } from "mithril"
-import Badge from "../gui-base/Badge"
+import { Badge } from "@tutao/gui-base"
 import {
 	checkboxOpacity,
 	scaleXHide,
@@ -12,23 +12,23 @@ import {
 	SelectableRowSelectedSetter,
 	setVisibility,
 	shouldAlwaysShowMultiselectCheckbox,
-} from "../main/gui/SelectableRowContainer.js"
-import { component_size, px, size } from "../main/gui/size.js"
+} from "@tutao/main"
+import { component_size, px, size } from "@tutao/main"
 import { noOp } from "@tutao/utils"
-import { setHTMLElementTextWithHighlighting, VirtualRow } from "../gui-base/ListUtils.js"
-import { companyTeamLabel } from "../app-env/boot/ClientConstants.js"
+import { setHTMLElementTextWithHighlighting, VirtualRow } from "@tutao/gui-base"
+import { companyTeamLabel } from "@tutao/app-env"
 import { getConfidentialFontIcon } from "./MailGuiUtils.js"
-import { mailLocator } from "../main/mailLocator.js"
+import { mailLocator } from "@tutao/main"
 import { getSenderOrRecipientHeading } from "./MailViewerUtils.js"
-import { getLabelColor } from "../gui-base/Label"
-import { colorForBg } from "../gui-base/GuiUtils"
-import { theme } from "../main/gui/theme"
-import { SearchToken } from "../common/utils/QueryTokenUtils"
-import { lang } from "../main/misc/LanguageViewModel"
-import { getFolderName } from "../main/mail/model/MailUtils"
-import { client } from "../app-env/boot/ClientDetector"
-import { isTutaTeamMail } from "../main/mailFunctionality/SharedMailUtils"
-import { isEditableDraft } from "../main/mail/model/MailChecks"
+import { getLabelColor } from "@tutao/gui-base"
+import { colorForBg } from "@tutao/gui-base"
+import { theme } from "@tutao/main"
+import { SearchToken } from "@tutao/common"
+import { lang } from "@tutao/main"
+import { getFolderName } from "@tutao/main"
+import { client } from "@tutao/app-env"
+import { isTutaTeamMail } from "@tutao/main"
+import { isEditableDraft } from "@tutao/main"
 import { MailSetKind, ReplyType } from "@tutao/app-env"
 
 const iconMap: Record<MailSetKind, string> = {

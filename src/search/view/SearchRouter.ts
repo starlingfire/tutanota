@@ -1,7 +1,7 @@
-import { SearchRestriction } from "../../worker-search/SearchTypes.js"
-import { getRestriction, getSearchParameters } from "../../main/search/model/SearchUtils.js"
+import { SearchRestriction } from "@tutao/worker-search"
+import { getRestriction, getSearchParameters } from "@tutao/main"
 import m from "mithril"
-import { Router } from "../../main/gui/ScopedRouter.js"
+import { Router } from "@tutao/main"
 import { memoizedWithHiddenArgument } from "@tutao/utils"
 
 export type SearchSelection = {

@@ -1,19 +1,19 @@
 import m, { Children } from "mithril"
-import { Icons } from "../../../gui-base/icons/Icons"
-import { locator } from "../../../date-gui/CommonLocator"
-import { lang, MaybeTranslation } from "../../../main/misc/LanguageViewModel"
-import { UserError } from "../../../main/UserError"
-import { Dialog } from "../../../gui-base/Dialog"
-import { ButtonType } from "../../../gui-base/Button.js"
-import { DefaultAnimationTime } from "../../../main/gui/animation/Animations"
-import { copyToClipboard } from "../../../main/misc/ClipboardUtils"
-import { Checkbox } from "../../../gui-base/Checkbox.js"
+import { Icons } from "@tutao/gui-base"
+import { locator } from "@tutao/date-gui"
+import { lang, MaybeTranslation } from "@tutao/main"
+import { UserError } from "@tutao/main"
+import { Dialog } from "@tutao/gui-base"
+import { ButtonType } from "@tutao/gui-base"
+import { DefaultAnimationTime } from "@tutao/main"
+import { copyToClipboard } from "@tutao/main"
+import { Checkbox } from "@tutao/gui-base"
 import { Keys } from "@tutao/app-env"
 import { CURRENT_GIFT_CARD_TERMS_VERSION, renderTermsAndConditionsButton, TermsSection } from "../TermsAndConditions"
-import { IconButton } from "../../../gui-base/IconButton.js"
+import { IconButton } from "@tutao/gui-base"
 import { formatPrice } from "../utils/PriceUtils.js"
-import { getHtmlSanitizer } from "../../../sanitizer/HtmlSanitizer.js"
-import { urlEncodeHtmlTags } from "../../../main/misc/Formatter.js"
+import { getHtmlSanitizer } from "@tutao/sanitizer"
+import { urlEncodeHtmlTags } from "@tutao/main"
 import QRCode from "qrcode-svg"
 import { sysTypeRefs } from "@tutao/typerefs"
 import { isAndroidApp, isApp } from "@tutao/app-env"
@@ -94,10 +94,7 @@ export function showGiftCardToShare(giftCard: sysTypeRefs.GiftCard) {
 						m(IconButton, {
 							click: () => {
 								dialog.close()
-								setTimeout(
-									() => import("../../../mail-editor/MailEditor").then((editor) => editor.writeGiftCardMail(link)),
-									DefaultAnimationTime,
-								)
+								setTimeout(() => import("@tutao/mail-editor").then((editor) => editor.writeGiftCardMail(link)), DefaultAnimationTime)
 							},
 							title: "shareViaEmail_action",
 							icon: Icons.MailFilled,

@@ -1,17 +1,17 @@
-import { modal, ModalComponent } from "../../../../gui-base/Modal.js"
-import { Shortcut } from "../../../../main/misc/KeyManager.js"
+import { modal, ModalComponent } from "@tutao/gui-base"
+import { Shortcut } from "@tutao/main"
 import m, { Children } from "mithril"
 import { Keys } from "@tutao/app-env"
 import { DaySelector } from "./DaySelector.js"
-import { animations, opacity, transform, TransformEnum } from "../../../../main/gui/animation/Animations.js"
-import { ease } from "../../../../main/gui/animation/Easing.js"
-import { px } from "../../../../main/gui/size.js"
-import { formatMonthWithFullYear } from "../../../../main/misc/Formatter.js"
+import { animations, opacity, transform, TransformEnum } from "@tutao/main"
+import { ease } from "@tutao/main"
+import { px } from "@tutao/main"
+import { formatMonthWithFullYear } from "@tutao/main"
 import { incrementMonth } from "@tutao/utils"
-import { styles } from "../../../../main/gui/styles.js"
-import renderSwitchMonthArrowIcon from "../../../../gui-base/buttons/ArrowButton.js"
+import { styles } from "@tutao/main"
+import { renderSwitchMonthArrowIcon } from "@tutao/gui-base"
 
-import { PosRect } from "../../../../native-bridge/shared/PosRect"
+import { PosRect } from "@tutao/native-bridge/shared"
 
 export interface DaySelectorPopupAttrs {
 	selectedDate: Date

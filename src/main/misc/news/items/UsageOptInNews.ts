@@ -2,13 +2,13 @@ import { NewsListItem } from "../NewsListItem.js"
 import m, { Children } from "mithril"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { InfoLink, lang } from "../../LanguageViewModel.js"
-import { Dialog } from "../../../../gui-base/Dialog.js"
-import { Button, ButtonAttrs, ButtonType } from "../../../../gui-base/Button.js"
+import { Dialog } from "@tutao/gui-base"
+import { Button, ButtonAttrs, ButtonType } from "@tutao/gui-base"
 import { NewsModel } from "../NewsModel.js"
 import { UsageTestModel } from "../../UsageTestModel.js"
 import { MoreInfoLink } from "../MoreInfoLink.js"
-import { Checkbox, CheckboxAttrs } from "../../../../gui-base/Checkbox"
-import { locator } from "../../../../date-gui/CommonLocator"
+import { Checkbox, CheckboxAttrs } from "@tutao/gui-base"
+import { locator } from "@tutao/date-gui"
 
 /**
  * News item that informs users about the usage data opt-in.

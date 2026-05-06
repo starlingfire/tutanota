@@ -1,10 +1,10 @@
 import m, { Children } from "mithril"
 import { assertMainOrNode, OperationType } from "@tutao/app-env"
-import { AccountMaintenanceSettings, AccountMaintenanceUpdateNotifier } from "../settings/AccountMaintenanceSettings.js"
-import { UpdatableSettingsViewer } from "../settings/Interfaces.js"
+import { AccountMaintenanceSettings, AccountMaintenanceUpdateNotifier } from "@tutao/settings"
+import { UpdatableSettingsViewer } from "@tutao/settings"
 import { LazyLoaded, neverNull, noOp, promiseMap } from "@tutao/utils"
 import stream from "mithril/stream"
-import { calendarLocator } from "../main/calendarLocator.js"
+import { calendarLocator } from "@tutao/main"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
 
 assertMainOrNode()

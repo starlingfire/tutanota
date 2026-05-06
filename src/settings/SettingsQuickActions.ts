@@ -1,9 +1,9 @@
-import { lang } from "../main/misc/LanguageViewModel"
-import { Router } from "../main/gui/ScopedRouter"
+import { lang } from "@tutao/main"
+import { Router } from "@tutao/main"
 import { isNotNull } from "@tutao/utils"
-import { LoginController } from "../main/LoginController"
-import { SETTINGS_PREFIX } from "../main/misc/RouteChange"
-import { QuickAction } from "../main/misc/quickactions/QuickActionsModel"
+import { LoginController } from "@tutao/main"
+import { SETTINGS_PREFIX } from "@tutao/main"
+import { QuickAction } from "@tutao/main"
 import { isAdminClient, isApp, isBrowser, isDesktop, Mode } from "@tutao/app-env"
 
 export async function quickSettingsActions(router: Router, logins: LoginController): Promise<readonly QuickAction[]> {

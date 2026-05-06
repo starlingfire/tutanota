@@ -1,5 +1,5 @@
-import type { IProgressMonitor, ProgressMonitorId } from "../common/utils/ProgressMonitor"
-import { ExposedProgressTracker } from "../main/ProgressTracker.js"
+import type { IProgressMonitor, ProgressMonitorId } from "@tutao/common"
+import { ExposedProgressTracker } from "@tutao/main"
 
 /** A wrapper that will send completed work remotely */
 export class ProgressMonitorDelegate implements IProgressMonitor {

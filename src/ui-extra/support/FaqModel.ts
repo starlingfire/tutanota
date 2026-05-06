@@ -1,9 +1,9 @@
-import type { LanguageViewModelType } from "../../main/misc/LanguageViewModel"
-import { lang, LanguageViewModel } from "../../main/misc/LanguageViewModel"
+import type { LanguageViewModelType } from "@tutao/main"
+import { lang, LanguageViewModel } from "@tutao/main"
 import { delay, downcast, LazyLoaded } from "@tutao/utils"
-import { search } from "../../common/utils/PlainTextSearch"
+import { search } from "@tutao/common"
 import { ProgrammingError } from "@tutao/app-env"
-import { getHtmlSanitizer, HtmlSanitizer } from "../../sanitizer/HtmlSanitizer.js"
+import { getHtmlSanitizer, HtmlSanitizer } from "@tutao/sanitizer"
 
 export type FaqEntry = {
 	id: string

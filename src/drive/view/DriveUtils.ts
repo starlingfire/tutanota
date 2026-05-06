@@ -1,6 +1,6 @@
-import { EntityClient, loadMultipleFromLists } from "../../network/EntityClient"
-import { DriveFacade, FolderContents } from "../../worker-lazy/DriveFacade"
-import { getFileBaseNameAndExtensions } from "../../common/utils/FileUtils"
+import { EntityClient, loadMultipleFromLists } from "@tutao/network"
+import { DriveFacade, FolderContents } from "@tutao/worker-lazy"
+import { getFileBaseNameAndExtensions } from "@tutao/common"
 import { driveTypeRefs, getElementId } from "@tutao/typerefs"
 import { partition } from "@tutao/utils"
 

@@ -1,14 +1,14 @@
 import m, { ClassComponent, Vnode } from "mithril"
-import { WizardStepComponentAttrs } from "../gui-base/wizard/WizardStep"
+import { WizardStepComponentAttrs } from "@tutao/gui-base"
 import { SignupViewModel } from "./SignupView"
-import { PrimaryButton, SecondaryButton, TertiaryButton } from "../gui-base/buttons/VariantButtons.js"
-import { lang } from "../main/misc/LanguageViewModel"
-import { px, size } from "../main/gui/size"
-import { theme } from "../main/gui/theme"
-import { RadioSelectorOption } from "../gui-base/RadioSelectorItem"
-import { TextField } from "../gui-base/TextField"
-import { Icons } from "../gui-base/icons/Icons"
-import { RadioSelector, RadioSelectorAttrs } from "../gui-base/RadioSelector"
+import { PrimaryButton, SecondaryButton, TertiaryButton } from "@tutao/gui-base"
+import { lang } from "@tutao/main"
+import { px, size } from "@tutao/main"
+import { theme } from "@tutao/main"
+import { RadioSelectorOption } from "@tutao/gui-base"
+import { TextField } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { RadioSelector, RadioSelectorAttrs } from "@tutao/gui-base"
 
 export class RadioTestPage implements ClassComponent<WizardStepComponentAttrs<SignupViewModel>> {
 	private currentOption = 0

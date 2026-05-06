@@ -1,8 +1,8 @@
 import m, { Children, Component } from "mithril"
-import { px } from "../main/gui/size"
-import { AriaLandmarks, landmarkAttrs } from "../main/gui/AriaUtils"
+import { px } from "@tutao/main"
+import { AriaLandmarks, landmarkAttrs } from "@tutao/main"
 import { assertMainOrNode } from "@tutao/app-env"
-import { lang } from "../main/misc/LanguageViewModel.js"
+import { lang } from "@tutao/main"
 import { Button, ButtonType } from "./Button.js"
 
 assertMainOrNode()

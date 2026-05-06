@@ -1,12 +1,12 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { IconButton } from "../gui-base/IconButton.js"
-import { Icons } from "../gui-base/icons/Icons.js"
-import { EventPreviewView } from "../date-gui/calendar/gui/eventpopup/EventPreviewView.js"
-import { createAsyncDropdown } from "../gui-base/Dropdown.js"
-import { Dialog } from "../gui-base/Dialog.js"
-import { CalendarEventPreviewViewModel } from "../date-gui/calendar/gui/eventpopup/CalendarEventPreviewViewModel.js"
-import { styles } from "../main/gui/styles.js"
-import { SearchToken } from "../common/utils/QueryTokenUtils"
+import { IconButton } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { EventPreviewView } from "@tutao/date-gui"
+import { createAsyncDropdown } from "@tutao/gui-base"
+import { Dialog } from "@tutao/gui-base"
+import { CalendarEventPreviewViewModel } from "@tutao/date-gui"
+import { styles } from "@tutao/main"
+import { SearchToken } from "@tutao/common"
 
 export interface EventDetailsViewAttrs {
 	eventPreviewModel: CalendarEventPreviewViewModel

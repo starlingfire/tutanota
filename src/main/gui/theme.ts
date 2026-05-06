@@ -1,5 +1,5 @@
 import { assertMainOrNodeBoot } from "@tutao/app-env"
-import { isColorLight } from "../../gui-base/Color"
+import { isColorLight } from "@tutao/gui-base"
 
 assertMainOrNodeBoot()
 

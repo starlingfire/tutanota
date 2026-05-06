@@ -1,16 +1,16 @@
-import { LoginController, PostLoginAction } from "../main/LoginController.js"
+import { LoginController, PostLoginAction } from "@tutao/main"
 import { CalendarModel } from "./calendar/model/CalendarModel.js"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { CUSTOM_MIN_ID } from "@tutao/typerefs"
-import { EntityClient } from "../network/EntityClient.js"
-import { ProgressTracker } from "../main/ProgressTracker.js"
+import { EntityClient } from "@tutao/network"
+import { ProgressTracker } from "@tutao/main"
 import { promiseMap } from "@tutao/utils"
-import { NoopProgressMonitor } from "../common/utils/ProgressMonitor.js"
+import { NoopProgressMonitor } from "@tutao/common"
 import { SessionType } from "@tutao/app-env"
-import { OfflineStorageSettingsModel } from "../main/offline/OfflineStorageSettingsModel"
-import { SyncDonePriority, SyncTracker } from "../main/SyncTracker"
+import { OfflineStorageSettingsModel } from "@tutao/main"
+import { SyncDonePriority, SyncTracker } from "@tutao/main"
 import { LoggedInEvent } from "@tutao/native-bridge/common"
-import { ExposedCacheStorage } from "../local-store/CacheStorage"
+import { ExposedCacheStorage } from "@tutao/local-store"
 
 export class CachePostLoginAction implements PostLoginAction {
 	constructor(

@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { SwipeHandler } from "./SwipeHandler"
-import { animations, transform, TransformEnum } from "../main/gui/animation/Animations"
+import { animations, transform, TransformEnum } from "@tutao/main"
 
 type Page = {
 	key: string | number

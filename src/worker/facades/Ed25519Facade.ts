@@ -16,7 +16,7 @@ import {
 } from "@tutao/crypto"
 import { LazyLoaded } from "@tutao/utils"
 import { IPCEd25519PrivateKey, IPCEd25519PublicKey, IPCEd25519Signature, NativeCryptoFacade } from "@tutao/native-bridge/common"
-import { EncodedEd25519Signature } from "../../crypto/encryption/Ed25519"
+import { EncodedEd25519Signature } from "@tutao/crypto"
 
 assertWorkerOrNode()
 

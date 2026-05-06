@@ -1,7 +1,7 @@
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
-import { CalendarInfo, CalendarModel } from "../date-gui/calendar/model/CalendarModel.js"
-import { IProgressMonitor } from "../common/utils/ProgressMonitor.js"
+import { CalendarInfo, CalendarModel } from "@tutao/date-gui"
+import { IProgressMonitor } from "@tutao/common"
 import {
 	addDaysForRecurringEvent,
 	calculateContactsAge,
@@ -19,18 +19,18 @@ import {
 } from "./CalendarUtils.js"
 import { elementIdPart, entityUpdateUtils, getElementId, getListId, isSameId, listIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
 import { DateTime } from "luxon"
-import { CalendarFacade } from "../worker-lazy/CalendarFacade.js"
-import { EntityClient } from "../network/EntityClient.js"
+import { CalendarFacade } from "@tutao/worker-lazy"
+import { EntityClient } from "@tutao/network"
 import { deepEqual, findAllAndRemove, isNotEmpty, mapAndFilterNull, stringToBase64 } from "@tutao/utils"
 import { BIRTHDAY_CALENDAR_BASE_ID, DEFAULT_BIRTHDAY_CALENDAR_COLOR, DEFAULT_CALENDAR_COLOR, OperationType, RepeatPeriod } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
-import { EventController } from "../main/EventController.js"
+import { EventController } from "@tutao/main"
 
-import { generateLocalEventElementId } from "../common/utils/CommonCalendarUtils.js"
-import { ContactModel } from "../main/contactsFunctionality/ContactModel.js"
-import { LoginController } from "../main/LoginController.js"
-import { isoDateToBirthday } from "../common/utils/BirthdayUtils.js"
-import { EventWrapper } from "../calendar-view/CalendarViewModel.js"
+import { generateLocalEventElementId } from "@tutao/common"
+import { ContactModel } from "@tutao/main"
+import { LoginController } from "@tutao/main"
+import { isoDateToBirthday } from "@tutao/common"
+import { EventWrapper } from "@tutao/calendar-view"
 
 const LIMIT_PAST_EVENTS_YEARS = 100
 

@@ -1,10 +1,10 @@
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
-import { theme } from "../main/gui/theme"
+import { theme } from "@tutao/main"
 import type { lazy } from "@tutao/utils"
 import { memoized } from "@tutao/utils"
 import { assertMainOrNode } from "@tutao/app-env"
 import { Icons } from "./icons/Icons"
-import { px, size } from "../main/gui/size.js"
+import { px, size } from "@tutao/main"
 
 assertMainOrNode()
 

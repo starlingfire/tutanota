@@ -2,8 +2,8 @@ import { assertWorkerOrNode, Const, CounterType, DEFAULT_KDF_TYPE, GroupType } f
 import { sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
 import { freshVersioned, getFirstOrThrow, neverNull } from "@tutao/utils"
 import type { GroupManagementFacade } from "./GroupManagementFacade.js"
-import { LoginFacade } from "../worker/facades/LoginFacade.js"
-import { CounterFacade } from "../network/CounterFacade.js"
+import { LoginFacade } from "@tutao/worker"
+import { CounterFacade } from "@tutao/network"
 import {
 	_encryptBytes,
 	_encryptKeyWithVersionedKey,
@@ -16,13 +16,13 @@ import {
 	random,
 	VersionedKey,
 } from "@tutao/crypto"
-import { IServiceExecutor } from "../network/ServiceRequest.js"
-import { UserFacade } from "../worker/facades/UserFacade.js"
-import { ExposedOperationProgressTracker, OperationId } from "../main/OperationProgressTracker.js"
-import { PQFacade } from "../worker/facades/PQFacade.js"
-import { KeyLoaderFacade } from "../worker/facades/KeyLoaderFacade.js"
+import { IServiceExecutor } from "@tutao/network"
+import { UserFacade } from "@tutao/worker"
+import { ExposedOperationProgressTracker, OperationId } from "@tutao/main"
+import { PQFacade } from "@tutao/worker"
+import { KeyLoaderFacade } from "@tutao/worker"
 import { RecoverCodeFacade, RecoverData } from "./RecoverCodeFacade.js"
-import { AdminKeyLoaderFacade } from "../worker/facades/AdminKeyLoaderFacade"
+import { AdminKeyLoaderFacade } from "@tutao/worker"
 import { IdentityKeyCreator } from "./IdentityKeyCreator"
 
 assertWorkerOrNode()

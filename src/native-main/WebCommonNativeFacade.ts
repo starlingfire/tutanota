@@ -1,21 +1,21 @@
 import { CommonNativeFacade } from "@tutao/native-bridge/common"
-import { lang, MaybeTranslation, TranslationKey } from "../main/misc/LanguageViewModel.js"
+import { lang, MaybeTranslation, TranslationKey } from "@tutao/main"
 import { decodeBase64, lazyAsync, newPromise, noOp, ofClass } from "@tutao/utils"
 import { CancelledError } from "@tutao/app-env"
-import { UserError } from "../main/UserError.js"
+import { UserError } from "@tutao/main"
 import m from "mithril"
-import { Dialog } from "../gui-base/Dialog.js"
-import { AttachmentType, getAttachmentType } from "../main/gui/AttachmentBubble.js"
-import { showRequestPasswordDialog } from "../main/misc/passwords/PasswordRequestDialog.js"
-import { LoginController } from "../main/LoginController.js"
-import { MailboxModel } from "../main/mailFunctionality/MailboxModel.js"
+import { Dialog } from "@tutao/gui-base"
+import { AttachmentType, getAttachmentType } from "@tutao/main"
+import { showRequestPasswordDialog } from "@tutao/main"
+import { LoginController } from "@tutao/main"
+import { MailboxModel } from "@tutao/main"
 import { UsageTestController } from "@tutao/usagetests"
-import { NativeFileApp } from "../native-bridge/common/FileApp.js"
+import { NativeFileApp } from "@tutao/native-bridge/common"
 import { NativePushServiceApp } from "./NativePushServiceApp.js"
-import { locator } from "../date-gui/CommonLocator.js"
+import { locator } from "@tutao/date-gui"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { CalendarOpenAction } from "@tutao/native-bridge/common"
-import { BlobFacade } from "../worker-lazy/BlobFacade"
+import { BlobFacade } from "@tutao/worker-lazy"
 import { isDesktop, isHighestTierPlan } from "@tutao/app-env"
 import { AppType } from "@tutao/app-env"
 
@@ -35,7 +35,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 	) {}
 
 	async sendLogs(logs: string): Promise<void> {
-		const { showSendErrorDialog } = await import("../main/misc/ErrorReporter.js")
+		const { showSendErrorDialog } = await import("@tutao/main")
 
 		await this.logins.waitForFullLogin()
 		return await showSendErrorDialog({
@@ -47,7 +47,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 
 	async openContactEditor(contactId: string): Promise<void> {
 		await this.logins.waitForFullLogin()
-		const { ContactEditor } = await import("../contacts/ContactEditor.js")
+		const { ContactEditor } = await import("@tutao/contacts")
 		const decodedContactId = decodeBase64("utf-8", contactId)
 		const idParts = decodedContactId.split("/")
 		try {
@@ -78,8 +78,8 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 		subject: string,
 		mailToUrlString: string,
 	): Promise<void> {
-		const { newMailEditorFromTemplate, newMailtoUrlMailEditor } = await import("../mail-editor/MailEditor.js")
-		const signatureModule = await import("../mail-editor/signature/Signature")
+		const { newMailEditorFromTemplate, newMailtoUrlMailEditor } = await import("@tutao/mail-editor")
+		const signatureModule = await import("@tutao/mail-editor")
 		await this.logins.waitForPartialLogin()
 		const mailboxDetails = await this.mailboxModel.getUserMailboxDetails()
 
@@ -177,7 +177,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 	}
 
 	async showAlertDialog(translationKey: string): Promise<void> {
-		const { Dialog } = await import("../gui-base/Dialog.js")
+		const { Dialog } = await import("@tutao/gui-base")
 		return Dialog.message(translationKey as TranslationKey)
 	}
 
@@ -190,7 +190,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 	 * don't support bcrypt for this one.
 	 */
 	async promptForNewPassword(title: string, oldPassword: string | null): Promise<string> {
-		const [{ Dialog }, { PasswordForm, PasswordModel }] = await Promise.all([import("../gui-base/Dialog.js"), import("../settings/PasswordForm.js")])
+		const [{ Dialog }, { PasswordForm, PasswordModel }] = await Promise.all([import("@tutao/gui-base"), import("@tutao/settings")])
 		const model = new PasswordModel(this.usageTestController, this.logins, {
 			checkOldPassword: false,
 			enforceStrength: false,
@@ -220,7 +220,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 	}
 
 	async promptForPassword(title: string): Promise<string> {
-		const { Dialog } = await import("../gui-base/Dialog.js")
+		const { Dialog } = await import("@tutao/gui-base")
 
 		return newPromise((resolve, reject) => {
 			const dialog = showRequestPasswordDialog({

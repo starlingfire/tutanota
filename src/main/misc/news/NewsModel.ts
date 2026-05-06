@@ -1,5 +1,5 @@
 import { tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
-import { IServiceExecutor } from "../../../network/ServiceRequest.js"
+import { IServiceExecutor } from "@tutao/network"
 import * as restError from "@tutao/rest-client/error"
 import { NewsListItem } from "./NewsListItem.js"
 import { isIOSApp } from "@tutao/app-env"

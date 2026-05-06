@@ -1,42 +1,42 @@
 import { isApp, isBrowser, isDesktop, Keys, MailState, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/app-env"
 import { $Promisable, assertNotNull, groupByAndMap, isEmpty, neverNull, promiseMap } from "@tutao/utils"
-import { InfoLink, lang, TranslationKey } from "../main/misc/LanguageViewModel"
-import { Dialog, DialogType } from "../gui-base/Dialog"
+import { InfoLink, lang, TranslationKey } from "@tutao/main"
+import { Dialog, DialogType } from "@tutao/gui-base"
 import m from "mithril"
-import { Button, ButtonType } from "../gui-base/Button.js"
-import { progressIcon } from "../gui-base/Icon.js"
-import { checkApprovalStatus } from "../main/misc/LoginUtils.js"
-import { locator } from "../date-gui/CommonLocator.js"
-import { UserError } from "../main/UserError.js"
-import { showUserError } from "../main/misc/ErrorHandlerImpl.js"
+import { Button, ButtonType } from "@tutao/gui-base"
+import { progressIcon } from "@tutao/gui-base"
+import { checkApprovalStatus } from "@tutao/main"
+import { locator } from "@tutao/date-gui"
+import { UserError } from "@tutao/main"
+import { showUserError } from "@tutao/main"
 import { ContentBlockingStatus, MailViewerViewModel, UnsubscribeAction, UnsubscribeType } from "./MailViewerViewModel.js"
-import { DropdownButtonAttrs } from "../gui-base/Dropdown.js"
-import { Icons } from "../gui-base/icons/Icons.js"
-import { client } from "../app-env/boot/ClientDetector.js"
-import { showProgressDialog } from "../main/gui/dialogs/ProgressDialog.js"
+import { DropdownButtonAttrs } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { client } from "@tutao/app-env"
+import { showProgressDialog } from "@tutao/main"
 import * as restError from "@tutao/rest-client/error"
-import { ifAllowedTutaLinks } from "../gui-base/GuiUtils.js"
-import { ExternalLink } from "../gui-base/ExternalLink.js"
+import { ifAllowedTutaLinks } from "@tutao/gui-base"
+import { ExternalLink } from "@tutao/gui-base"
 import { SourceCodeViewer } from "./SourceCodeViewer.js"
-import { getMailAddressDisplayText, hasValidEncryptionAuthForTeamOrSystemMail } from "../main/mailFunctionality/SharedMailUtils.js"
-import { mailLocator } from "../main/mailLocator.js"
+import { getMailAddressDisplayText, hasValidEncryptionAuthForTeamOrSystemMail } from "@tutao/main"
+import { mailLocator } from "@tutao/main"
 import { elementIdPart, listIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
-import { getDisplayedSender } from "../common/CommonMailUtils.js"
-import { MailFacade } from "../worker-lazy/MailFacade.js"
+import { getDisplayedSender } from "@tutao/common"
+import { MailFacade } from "@tutao/worker-lazy"
 
-import { ListFilter } from "../main/misc/ListModel.js"
-import { isDraft } from "../main/mail/model/MailChecks.js"
-import { DialogHeaderBar, DialogHeaderBarAttrs } from "../gui-base/DialogHeaderBar"
+import { ListFilter } from "@tutao/main"
+import { isDraft } from "@tutao/main"
+import { DialogHeaderBar, DialogHeaderBarAttrs } from "@tutao/gui-base"
 import { exportMails } from "./export/Exporter"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
-import { ExpanderButton, ExpanderPanel } from "../gui-base/Expander"
-import { ColumnWidth, Table } from "../gui-base/Table"
-import { OperationHandle } from "../main/OperationProgressTracker"
-import { ContentWithOptionsDialog } from "../main/gui/dialogs/ContentWithOptionsDialog"
-import { Card } from "../gui-base/Card"
-import { isDarkTheme, theme } from "../main/gui/theme"
-import { LocalAutosavedDraftData } from "../worker-lazy/AutosaveFacade"
+import { ExpanderButton, ExpanderPanel } from "@tutao/gui-base"
+import { ColumnWidth, Table } from "@tutao/gui-base"
+import { OperationHandle } from "@tutao/main"
+import { ContentWithOptionsDialog } from "@tutao/main"
+import { Card } from "@tutao/gui-base"
+import { isDarkTheme, theme } from "@tutao/main"
+import { LocalAutosavedDraftData } from "@tutao/worker-lazy"
 
 export type MailViewerMoreActions = {
 	disallowExternalContentAction?: () => void
@@ -115,7 +115,7 @@ export async function createEditDraftDialog(viewModel: MailViewerViewModel, loca
 			try {
 				const [mailboxDetails, { newMailEditorFromDraft }] = await Promise.all([
 					viewModel.mailModel.getMailboxDetailsForMail(viewModel.mail),
-					import("../mail-editor/MailEditor"),
+					import("@tutao/mail-editor"),
 				])
 				if (mailboxDetails == null) {
 					return null
@@ -524,7 +524,7 @@ async function showUnsubscribeDialog(nextUnsubscribeActions: Array<UnsubscribeAc
 								mainActionText: dialogAttrs.button,
 								mainActionClick: async () => {
 									if (nextUnsubscribeAction?.type === UnsubscribeType.MAILTO_UNSUBSCRIBE) {
-										const { newMailtoUrlMailEditor } = await import("../mail-editor/MailEditor")
+										const { newMailtoUrlMailEditor } = await import("@tutao/mail-editor")
 										const newMailDialog = await newMailtoUrlMailEditor(
 											nextUnsubscribeAction.requestUrl!,
 											false,

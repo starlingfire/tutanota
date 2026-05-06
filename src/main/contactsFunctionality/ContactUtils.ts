@@ -11,7 +11,7 @@ import {
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { formatDate } from "../misc/Formatter.js"
 import { lang } from "../misc/LanguageViewModel.js"
-import { isoDateToBirthday } from "../../common/utils/BirthdayUtils.js"
+import { isoDateToBirthday } from "@tutao/common"
 import {
 	StructuredAddress,
 	StructuredContact,

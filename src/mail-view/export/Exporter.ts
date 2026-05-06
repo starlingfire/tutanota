@@ -1,14 +1,14 @@
 import { noOp, promiseMap, sortableTimestamp, splitInChunks } from "@tutao/utils"
 import { DataFile, elementIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
 import { downloadMailBundle } from "./Bundler"
-import type { EntityClient } from "../../network/EntityClient"
-import { locator } from "../../date-gui/CommonLocator"
-import { FileController, zipDataFiles } from "../../main/file/FileController"
-import { MailFacade } from "../../worker-lazy/MailFacade.js"
-import { OperationId } from "../../main/OperationProgressTracker.js"
+import type { EntityClient } from "@tutao/network"
+import { locator } from "@tutao/date-gui"
+import { FileController, zipDataFiles } from "@tutao/main"
+import { MailFacade } from "@tutao/worker-lazy"
+import { OperationId } from "@tutao/main"
 import { CancelledError } from "@tutao/app-env"
-import { CryptoFacade } from "../../worker/facades/CryptoFacade.js"
-import { MailBundle, MailExportMode } from "../../main/mailFunctionality/SharedMailUtils.js"
+import { CryptoFacade } from "@tutao/worker"
+import { MailBundle, MailExportMode } from "@tutao/main"
 import { generateExportFileName, mailToEmlFile } from "./emlUtils.js"
 import { isDesktop } from "@tutao/app-env"
 
@@ -20,7 +20,7 @@ export async function generateMailFile(bundle: MailBundle, fileName: string, mod
 
 export async function getMailExportMode(): Promise<MailExportMode> {
 	if (isDesktop()) {
-		const ConfigKeys = await import("../../app-env/ConfigKeys")
+		const ConfigKeys = await import("@tutao/app-env")
 		const mailExportMode = (await locator.desktopSettingsFacade
 			.getStringConfigValue(ConfigKeys.DesktopConfigKey.mailExportMode)
 			.catch(noOp)) as MailExportMode
@@ -72,7 +72,7 @@ export async function exportMails(
 			if (cancelled) throw new CancelledError("export cancelled")
 		}
 
-		const { getHtmlSanitizer } = await import("../../sanitizer/HtmlSanitizer")
+		const { getHtmlSanitizer } = await import("@tutao/sanitizer")
 		const htmlSanitizer = getHtmlSanitizer()
 		const mailChunks = splitInChunks<tutanotaTypeRefs.Mail>(EXPORT_CHUNK_SIZE, mails)
 		for (const [index, mailsChunk] of mailChunks.entries()) {

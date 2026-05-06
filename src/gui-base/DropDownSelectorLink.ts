@@ -1,5 +1,5 @@
 import m, { Children, Vnode, VnodeDOM } from "mithril"
-import { lang } from "../main/misc/LanguageViewModel"
+import { lang } from "@tutao/main"
 import { getOperatingClasses } from "./GuiUtils"
 import { DropDownSelector, DropDownSelectorAttrs } from "./DropDownSelector"
 

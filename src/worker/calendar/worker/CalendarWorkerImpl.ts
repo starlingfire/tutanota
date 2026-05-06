@@ -1,17 +1,17 @@
-import { Commands, Request } from "../../../native-bridge/shared/MessageTypes"
-import { MessageDispatcher } from "../../../native-bridge/shared/MessageDispatcher.js"
+import { Commands, Request } from "@tutao/native-bridge/shared"
+import { MessageDispatcher } from "@tutao/native-bridge/shared"
 import * as restError from "@tutao/rest-client/error"
 import { assertWorkerOrNode, isMainOrNode, ProgrammingError } from "@tutao/app-env"
 import { initLocator, locator, resetLocator } from "./CalendarWorkerLocator.js"
-import type { BrowserData } from "../../../app-env/boot/ClientConstants.js"
-import { DelayedImpls, exposeLocalDelayed, exposeRemote } from "../../../common/WorkerProxy.js"
+import type { BrowserData } from "@tutao/app-env"
+import { DelayedImpls, exposeLocalDelayed, exposeRemote } from "@tutao/common"
 import { random } from "@tutao/crypto"
 import type { NativeInterface } from "@tutao/native-bridge/common"
-import { WebWorkerTransport } from "../../../common/threading/WebTransport.js"
+import { WebWorkerTransport } from "@tutao/common"
 import { CommonWorkerInterface, MainInterface } from "../../workerInterfaces.js"
 import { CryptoError } from "@tutao/crypto/error"
 import { errorToObj } from "@tutao/utils"
-import { objToError } from "../../../common/utils/ErrorUtils"
+import { objToError } from "@tutao/common"
 
 assertWorkerOrNode()
 

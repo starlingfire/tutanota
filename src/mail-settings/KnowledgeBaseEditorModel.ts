@@ -1,9 +1,9 @@
-import { EntityClient } from "../network/EntityClient"
+import { EntityClient } from "@tutao/network"
 import { deduplicate, LazyLoaded, localeCompare, noOp, ofClass } from "@tutao/utils"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import * as restError from "@tutao/rest-client/error"
-import { UserError } from "../main/UserError"
+import { UserError } from "@tutao/main"
 import { clone, tutanotaTypeRefs } from "@tutao/typerefs"
 
 export class KnowledgeBaseEditorModel {

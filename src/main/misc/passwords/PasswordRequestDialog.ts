@@ -4,11 +4,11 @@
  */
 import { PasswordField, PasswordFieldAttrs } from "./PasswordField.js"
 import { MaybeTranslation, TranslationKey } from "../LanguageViewModel.js"
-import { Dialog, INPUT } from "../../../gui-base/Dialog.js"
+import { Dialog, INPUT } from "@tutao/gui-base"
 import m from "mithril"
-import { Autocomplete } from "../../../gui-base/LegacyTextField.js"
-import { Icon } from "../../../gui-base/Icon.js"
-import { Icons } from "../../../gui-base/icons/Icons"
+import { Autocomplete } from "@tutao/gui-base"
+import { Icon } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
 
 export function showRequestPasswordDialog(props: {
 	title?: MaybeTranslation

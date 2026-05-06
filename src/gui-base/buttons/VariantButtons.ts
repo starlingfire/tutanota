@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type */
 import m, { Children, ClassComponent, Vnode } from "mithril"
 import { BaseButton, BaseButtonAttrs } from "./BaseButton.js"
-import { lang } from "../../main/misc/LanguageViewModel.js"
-import { DefaultAnimationTime } from "../../main/gui/animation/Animations.js"
+import { lang } from "@tutao/main"
+import { DefaultAnimationTime } from "@tutao/main"
 import { ButtonSize, ButtonVariant, ButtonWidth, resolveButtonClasses } from "./ButtonStyles.js"
 import { AllIcons, Icon, IconSize } from "../Icon"
-import { theme } from "../../main/gui/theme"
+import { theme } from "@tutao/main"
 
 const BUTTON_TRANSITION = `background ${DefaultAnimationTime}ms ease-in-out, color ${DefaultAnimationTime}ms ease-in-out, opacity ${DefaultAnimationTime}ms ease-in-out`
 

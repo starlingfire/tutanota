@@ -60,19 +60,19 @@ import {
 	VersionedKey,
 	X25519PublicKey,
 } from "@tutao/crypto"
-import { RecipientNotResolvedError } from "../../network/error/RecipientNotResolvedError"
-import { IServiceExecutor } from "../../network/ServiceRequest"
+import { RecipientNotResolvedError } from "@tutao/network"
+import { IServiceExecutor } from "@tutao/network"
 import { UserFacade } from "./UserFacade"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { EntityAdapter, InstancePipeline, OwnerKeyProvider, SessionKeyResolver } from "@tutao/instance-pipeline"
 import { AsymmetricCryptoFacade, AuthenticateSenderReturnType } from "./AsymmetricCryptoFacade.js"
 import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
 import { KeyRotationFacade } from "./KeyRotationFacade.js"
-import { KeyVerificationMismatchError } from "../../network/error/KeyVerificationMismatchError"
-import { NotFoundError } from "@tutao/rest-client/error"
-import { isOfflineError } from "../../network/error/NetworkErrorUtils"
+import { KeyVerificationMismatchError } from "@tutao/network"
+import { NotFoundError } from "@tutao/rest-client"
+import { isOfflineError } from "@tutao/network"
 import { CacheManagementInterface, InstanceSessionKeysCache } from "@tutao/local-store"
-import { CryptoNetworkHelper } from "../../network/CryptoNetworkHelper"
+import { CryptoNetworkHelper } from "@tutao/network"
 
 assertWorkerOrNode()
 

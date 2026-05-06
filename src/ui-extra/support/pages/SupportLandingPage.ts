@@ -1,13 +1,13 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { lang } from "../../../main/misc/LanguageViewModel.js"
-import { SectionButton, SectionButtonAttrs } from "../../../gui-base/buttons/SectionButton.js"
+import { lang } from "@tutao/main"
+import { SectionButton, SectionButtonAttrs } from "@tutao/gui-base"
 import { getCategoryName, SupportDialogState } from "../SupportDialog.js"
 import { Thunk } from "@tutao/utils"
-import { AllIcons, progressIcon } from "../../../gui-base/Icon.js"
-import { Icons } from "../../../gui-base/icons/Icons.js"
-import { theme } from "../../../main/gui/theme.js"
-import { TitleSection } from "../../../main/gui/TitleSection"
-import { windowFacade } from "../../../main/misc/WindowFacade"
+import { AllIcons, progressIcon } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { theme } from "@tutao/main"
+import { TitleSection } from "@tutao/main"
+import { windowFacade } from "@tutao/main"
 
 type Props = {
 	data: SupportDialogState

@@ -1,5 +1,5 @@
 import m, { Child, ClassComponent, Vnode } from "mithril"
-import { theme } from "../main/gui/theme.js"
+import { theme } from "@tutao/main"
 
 interface SkeletonAttrs {
 	style: Pick<CSSStyleDeclaration, "width" | "height"> & Partial<Pick<CSSStyleDeclaration, "backgroundColor">>

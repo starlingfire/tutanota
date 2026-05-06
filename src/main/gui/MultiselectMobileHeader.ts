@@ -1,9 +1,9 @@
-import { pureComponent } from "../../gui-base/PureComponent.js"
+import { pureComponent } from "@tutao/gui-base"
 import { SelectAllCheckbox, SelectAllCheckboxAttrs } from "./SelectAllCheckbox.js"
 import m from "mithril"
 import { BaseMobileHeader } from "./BaseMobileHeader.js"
-import { IconButton } from "../../gui-base/IconButton.js"
-import { Icons } from "../../gui-base/icons/Icons.js"
+import { IconButton } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
 import { lang, MaybeTranslation } from "../misc/LanguageViewModel.js"
 
 type MultiselectMobileHeaderAttrs = SelectAllCheckboxAttrs & {

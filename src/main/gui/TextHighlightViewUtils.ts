@@ -1,5 +1,5 @@
 import m, { Children } from "mithril"
-import { SearchToken, splitTextForHighlighting } from "../../common/utils/QueryTokenUtils"
+import { SearchToken, splitTextForHighlighting } from "@tutao/common"
 
 /**
  * Process {@param text} highlighting {@param query} occurrences.

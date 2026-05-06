@@ -1,15 +1,15 @@
 import { styles } from "./styles"
 import { component_size, font_size, layout_size, px, size } from "./size"
-import { client } from "../../app-env/boot/ClientDetector"
+import { client } from "@tutao/app-env"
 import { lang } from "../misc/LanguageViewModel"
 import { noselect, position_absolute } from "./mixins"
 import { assertMainOrNode, isAdminClient, isApp, isDesktop } from "@tutao/app-env"
 import { getElevatedBackground, getNavigationMenuBg, isLightTheme, theme } from "./theme"
 import { goEuropeanBlue } from "./builtinThemes.js"
-import { FontIcons } from "../../gui-base/icons/FontIcons.js"
+import { FontIcons } from "@tutao/gui-base"
 import { DefaultAnimationTime } from "./animation/Animations.js"
-import { locator } from "../../date-gui/CommonLocator.js"
-import { hexToRGBAString } from "../../gui-base/Color"
+import { locator } from "@tutao/date-gui"
+import { hexToRGBAString } from "@tutao/gui-base"
 
 assertMainOrNode()
 

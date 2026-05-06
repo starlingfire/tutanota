@@ -1,4 +1,4 @@
-import { EntityClient } from "../../network/EntityClient.js"
+import { EntityClient } from "@tutao/network"
 import {
 	AesKey,
 	AsymmetricKeyPair,
@@ -15,10 +15,10 @@ import { customIdToString, KeyVersion, lazyAsync, promiseMap, stringToCustomId, 
 import { UserFacade } from "./UserFacade.js"
 import * as restError from "@tutao/rest-client/error"
 import { getElementId, isSameId, sysTypeRefs, TypeId } from "@tutao/typerefs"
-import { KeyCache } from "../../local-store/KeyCache.js"
+import { KeyCache } from "@tutao/local-store"
 import { GroupType, ProgrammingError } from "@tutao/app-env"
 import { CryptoError } from "@tutao/crypto/error"
-import { CacheManagementInterface } from "../../local-store/CacheManagementInterface"
+import { CacheManagementInterface } from "@tutao/local-store"
 import { SymmetricGroupKeyLoader } from "@tutao/instance-pipeline"
 
 function convertCustomIdToKeyVersion(customId: Id): KeyVersion {

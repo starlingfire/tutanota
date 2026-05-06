@@ -1,5 +1,5 @@
-import { FileReference, WebFile } from "../../common/utils/FileUtils"
-import { showStandardsFileChooser } from "../../main/file/FileController"
+import { FileReference, WebFile } from "@tutao/common"
+import { showStandardsFileChooser } from "@tutao/main"
 import { NativeFileApp } from "@tutao/native-bridge/common"
 import { isApp, isDesktop, ProgrammingError } from "@tutao/app-env"
 import { PosRect } from "@tutao/native-bridge/shared"

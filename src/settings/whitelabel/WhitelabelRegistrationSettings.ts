@@ -1,11 +1,11 @@
 import m, { Children, Component, Vnode } from "mithril"
-import type { SelectorItemList } from "../../gui-base/DropDownSelector.js"
-import { DropDownSelector } from "../../gui-base/DropDownSelector.js"
-import { Dialog } from "../../gui-base/Dialog"
-import { Icons } from "../../gui-base/icons/Icons"
-import { LegacyTextField } from "../../gui-base/LegacyTextField.js"
-import { IconButton } from "../../gui-base/IconButton.js"
-import { ButtonSize } from "../../gui-base/ButtonSize.js"
+import type { SelectorItemList } from "@tutao/gui-base"
+import { DropDownSelector } from "@tutao/gui-base"
+import { Dialog } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { LegacyTextField } from "@tutao/gui-base"
+import { IconButton } from "@tutao/gui-base"
+import { ButtonSize } from "@tutao/gui-base"
 
 export type WhitelabelRegistrationSettingsAttrs = {
 	whitelabelCode: string

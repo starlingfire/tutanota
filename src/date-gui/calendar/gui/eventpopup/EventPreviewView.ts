@@ -1,31 +1,25 @@
 import { getAttendeeStatus, hasError, tutanotaTypeRefs } from "@tutao/typerefs"
 import m, { Children, Component, Vnode } from "mithril"
-import { AllIcons, Icon, IconSize } from "../../../../gui-base/Icon.js"
-import { theme } from "../../../../main/gui/theme.js"
-import { Icons } from "../../../../gui-base/icons/Icons.js"
-import {
-	areAllAdvancedRepeatRulesValid,
-	ByRule,
-	CALENDAR_TYPE_TRANSLATION_MAP,
-	getRepeatEndTimeForDisplay,
-	getTimeZone,
-} from "../../../../date/CalendarUtils.js"
+import { AllIcons, Icon, IconSize } from "@tutao/gui-base"
+import { theme } from "@tutao/main"
+import { Icons } from "@tutao/gui-base"
+import { areAllAdvancedRepeatRulesValid, ByRule, CALENDAR_TYPE_TRANSLATION_MAP, getRepeatEndTimeForDisplay, getTimeZone } from "@tutao/date"
 import { CalendarAttendeeStatus, EndType, RepeatPeriod, UpgradePromptType } from "@tutao/app-env"
 import { downcast, memoized } from "@tutao/utils"
-import { lang, TranslationKey } from "../../../../main/misc/LanguageViewModel.js"
-import { cleanMailAddress, findAttendeeInAddresses, isAllDayEvent } from "../../../../common/utils/CommonCalendarUtils.js"
-import { formatDateWithMonth } from "../../../../main/misc/Formatter.js"
-import { BannerButton, BannerButtonAttrs } from "../../../../gui-base/buttons/BannerButton.js"
-import { pureComponent } from "../../../../gui-base/PureComponent.js"
+import { lang, TranslationKey } from "@tutao/main"
+import { cleanMailAddress, findAttendeeInAddresses, isAllDayEvent } from "@tutao/common"
+import { formatDateWithMonth } from "@tutao/main"
+import { BannerButton, BannerButtonAttrs } from "@tutao/gui-base"
+import { pureComponent } from "@tutao/gui-base"
 import { CalendarEventPreviewViewModel } from "./CalendarEventPreviewViewModel.js"
-import { UpgradeRequiredError } from "../../../../main/UpgradeRequiredError.js"
-import { showPlanUpgradeRequiredDialog } from "../../../../main/misc/SubscriptionDialogs.js"
-import { ExternalLink } from "../../../../gui-base/ExternalLink.js"
+import { UpgradeRequiredError } from "@tutao/main"
+import { showPlanUpgradeRequiredDialog } from "@tutao/main"
+import { ExternalLink } from "@tutao/gui-base"
 import { calendarAttendeeStatusSymbol, formatEventDuration, getDisplayEventTitle, repeatRuleOptions } from "../CalendarGuiUtils.js"
-import { font_size, px, size } from "../../../../main/gui/size.js"
-import { SearchToken } from "../../../../common/utils/QueryTokenUtils"
-import { highlightTextInQueryAsChildren } from "../../../../main/gui/TextHighlightViewUtils"
-import { ExpandableTextArea, ExpandableTextAreaAttrs } from "../../../../gui-base/ExpandableTextArea.js"
+import { font_size, px, size } from "@tutao/main"
+import { SearchToken } from "@tutao/common"
+import { highlightTextInQueryAsChildren } from "@tutao/main"
+import { ExpandableTextArea, ExpandableTextAreaAttrs } from "@tutao/gui-base"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 export type EventPreviewViewAttrs = {

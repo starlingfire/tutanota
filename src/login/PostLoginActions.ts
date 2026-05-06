@@ -1,17 +1,17 @@
 import m, { Component } from "mithril"
-import type { PostLoginAction } from "../main/LoginController"
-import { LoginController } from "../main/LoginController"
+import type { PostLoginAction } from "@tutao/main"
+import { LoginController } from "@tutao/main"
 import { assertNotNull, isEmpty, LazyLoaded, neverNull, newPromise, noOp, ofClass } from "@tutao/utils"
-import { windowFacade } from "../main/misc/WindowFacade.js"
-import { checkApprovalStatus } from "../main/misc/LoginUtils.js"
-import { locator } from "../date-gui/CommonLocator"
+import { windowFacade } from "@tutao/main"
+import { checkApprovalStatus } from "@tutao/main"
+import { locator } from "@tutao/date-gui"
 import { GENERATED_MIN_ID, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
-import { lang } from "../main/misc/LanguageViewModel.js"
-import { getHourCycle } from "../main/misc/Formatter.js"
-import { isNotificationCurrentlyActive, loadOutOfOfficeNotification } from "../main/misc/OutOfOfficeNotificationUtils.js"
-import * as notificationOverlay from "../gui-base/NotificationOverlay"
-import { ButtonType } from "../gui-base/Button.js"
-import { Dialog } from "../gui-base/Dialog"
+import { lang } from "@tutao/main"
+import { getHourCycle } from "@tutao/main"
+import { isNotificationCurrentlyActive, loadOutOfOfficeNotification } from "@tutao/main"
+import * as notificationOverlay from "@tutao/gui-base"
+import { ButtonType } from "@tutao/gui-base"
+import { Dialog } from "@tutao/gui-base"
 import {
 	CloseEventBusOption,
 	Const,
@@ -25,26 +25,26 @@ import {
 	SecondFactorType,
 	UpgradePromptType,
 } from "@tutao/app-env"
-import { showMoreStorageNeededOrderDialog } from "../main/misc/SubscriptionDialogs.js"
-import { notifications } from "../main/gui/Notifications"
+import { showMoreStorageNeededOrderDialog } from "@tutao/main"
+import { notifications } from "@tutao/main"
 import * as restError from "@tutao/rest-client/error"
-import { CredentialsProvider, usingKeychainAuthenticationWithOptions } from "../main/misc/credentials/CredentialsProvider.js"
-import { getThemeCustomizations } from "../main/misc/WhitelabelCustomizations.js"
-import { SecondFactorHandler } from "../main/misc/2fa/SecondFactorHandler.js"
+import { CredentialsProvider, usingKeychainAuthenticationWithOptions } from "@tutao/main"
+import { getThemeCustomizations } from "@tutao/main"
+import { SecondFactorHandler } from "@tutao/main"
 import { SessionType } from "@tutao/app-env"
-import { StorageBehavior } from "../main/misc/UsageTestModel.js"
-import type { WebsocketConnectivityModel } from "../main/misc/WebsocketConnectivityModel.js"
-import { DateProvider } from "../utils/DateProvider.js"
-import { EntityClient } from "../network/EntityClient.js"
+import { StorageBehavior } from "@tutao/main"
+import type { WebsocketConnectivityModel } from "@tutao/main"
+import { DateProvider } from "@tutao/utils"
+import { EntityClient } from "@tutao/network"
 import { shouldShowStorageWarning, shouldShowUpgradeReminder } from "./PostLoginUtils.js"
-import { UserManagementFacade } from "../worker-lazy/UserManagementFacade.js"
-import { CustomerFacade } from "../worker-lazy/CustomerFacade.js"
-import { deviceConfig } from "../main/misc/DeviceConfig.js"
-import { ThemeController } from "../main/gui/ThemeController.js"
-import { showSnackBar } from "../gui-base/SnackBar"
-import { SyncDonePriority, SyncTracker } from "../main/SyncTracker"
-import { showRequestPasswordDialog } from "../main/misc/passwords/PasswordRequestDialog"
-import { LoginFacade } from "../worker/facades/LoginFacade"
+import { UserManagementFacade } from "@tutao/worker-lazy"
+import { CustomerFacade } from "@tutao/worker-lazy"
+import { deviceConfig } from "@tutao/main"
+import { ThemeController } from "@tutao/main"
+import { showSnackBar } from "@tutao/gui-base"
+import { SyncDonePriority, SyncTracker } from "@tutao/main"
+import { showRequestPasswordDialog } from "@tutao/main"
+import { LoginFacade } from "@tutao/worker"
 import { LoggedInEvent } from "@tutao/native-bridge/common"
 
 /**
@@ -286,7 +286,7 @@ export class PostLoginActions implements PostLoginAction {
 		if (await shouldShowUpgradeReminder(this.logins.getUserController(), new Date(this.dateProvider.now()))) {
 			const confirmed = await Dialog.upgradeReminder(lang.get("upgradeReminderTitle_msg"), lang.get("premiumOffer_msg"))
 			if (confirmed) {
-				const wizard = await import("../settings/subscription/UpgradeSubscriptionWizard.js")
+				const wizard = await import("@tutao/settings")
 				await wizard.showUpgradeWizard({
 					upgradePromptType: UpgradePromptType.UPGRADE_REMINDER,
 					logins: this.logins,
@@ -307,7 +307,7 @@ export class PostLoginActions implements PostLoginAction {
 
 	private async enforcePasswordChange(): Promise<void> {
 		if (this.logins.getUserController().user.requirePasswordUpdate) {
-			const { showChangeOwnPasswordDialog } = await import("../settings/login/ChangePasswordDialogs.js")
+			const { showChangeOwnPasswordDialog } = await import("@tutao/settings")
 			await showChangeOwnPasswordDialog(false)
 		}
 
@@ -376,7 +376,7 @@ export class PostLoginActions implements PostLoginAction {
 				const dialog = showRequestPasswordDialog({
 					action: async (passphrase) => {
 						try {
-							const { SecondFactorEditDialog } = await import("../settings/login/secondfactor/SecondFactorEditDialog.js")
+							const { SecondFactorEditDialog } = await import("@tutao/settings")
 							const token = await this.loginFacade.getVerifierToken(passphrase)
 
 							await SecondFactorEditDialog.loadAndShow(this.entityClient, LazyLoaded.newLoaded(user), token, {

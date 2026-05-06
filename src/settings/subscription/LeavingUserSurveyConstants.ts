@@ -1,4 +1,4 @@
-import { TranslationKey } from "../../main/misc/LanguageViewModel.js"
+import { TranslationKey } from "@tutao/main"
 
 /**
  * File containing all types, enums, maps and helper functions for the 'leaving user survey' wizard.

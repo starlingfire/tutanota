@@ -1,13 +1,13 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { WizardPageAttrs } from "../../gui-base/WizardDialog.js"
-import { lang, type TranslationKey } from "../../main/misc/LanguageViewModel.js"
+import { WizardPageAttrs } from "@tutao/gui-base"
+import { lang, type TranslationKey } from "@tutao/main"
 import { SetupPageLayout } from "./SetupPageLayout.js"
-import { NativeContactsSyncManager } from "../../main/contacts/model/NativeContactsSyncManager.js"
-import { ContactImporter } from "../../contacts/ContactImporter.js"
-import { Dialog } from "../../gui-base/Dialog.js"
+import { NativeContactsSyncManager } from "@tutao/main"
+import { ContactImporter } from "@tutao/contacts"
+import { Dialog } from "@tutao/gui-base"
 import { MobileSystemFacade } from "@tutao/native-bridge/common"
-import { renderSettingsBannerButton } from "../../settings/SettingsBannerButton.js"
-import { CURRENT_PRIVACY_VERSION, renderTermsAndConditionsButton, TermsSection } from "../../settings/subscription/TermsAndConditions"
+import { renderSettingsBannerButton } from "@tutao/settings"
+import { CURRENT_PRIVACY_VERSION, renderTermsAndConditionsButton, TermsSection } from "@tutao/settings"
 
 export class SetupContactsPage implements Component<SetupContactsPageAttrs> {
 	view({ attrs }: Vnode<SetupContactsPageAttrs>): Children {

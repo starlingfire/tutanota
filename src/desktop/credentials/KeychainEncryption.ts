@@ -1,4 +1,4 @@
-import { KeyPermanentlyInvalidatedError } from "../../common-min/KeyPermanentlyInvalidatedError.js"
+import { KeyPermanentlyInvalidatedError } from "@tutao/common-min"
 import { assertSupportedEncryptionMode, DesktopCredentialsMode } from "./CredentialCommons.js"
 import { DesktopKeyStoreFacade } from "../DesktopKeyStoreFacade.js"
 import { AppPassHandler } from "./AppPassHandler.js"

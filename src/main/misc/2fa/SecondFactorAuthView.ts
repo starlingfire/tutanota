@@ -1,13 +1,13 @@
 import m, { Children, Component, Vnode } from "mithril"
 import type { TranslationKey } from "../LanguageViewModel"
 import { lang } from "../LanguageViewModel"
-import { Icon, IconSize, progressIcon } from "../../../gui-base/Icon"
-import { Icons, SecondFactorImage } from "../../../gui-base/icons/Icons"
+import { Icon, IconSize, progressIcon } from "@tutao/gui-base"
+import { Icons, SecondFactorImage } from "@tutao/gui-base"
 import { theme } from "../../gui/theme"
 import type { Thunk } from "@tutao/utils"
-import { Autocomplete, LegacyTextField } from "../../../gui-base/LegacyTextField.js"
-import { PrimaryButton } from "../../../gui-base/buttons/VariantButtons.js"
-import { ExternalLink } from "../../../gui-base/ExternalLink.js"
+import { Autocomplete, LegacyTextField } from "@tutao/gui-base"
+import { PrimaryButton } from "@tutao/gui-base"
+import { ExternalLink } from "@tutao/gui-base"
 
 type WebauthnState = { state: "init" } | { state: "progress" } | { state: "error"; error: TranslationKey }
 

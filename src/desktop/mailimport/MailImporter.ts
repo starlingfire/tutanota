@@ -1,13 +1,13 @@
-import { Dialog, DialogType } from "../../gui-base/Dialog.js"
-import { lang } from "../../main/misc/LanguageViewModel.js"
-import { DialogHeaderBar } from "../../gui-base/DialogHeaderBar.js"
-import { ButtonType } from "../../gui-base/Button.js"
+import { Dialog, DialogType } from "@tutao/gui-base"
+import { lang } from "@tutao/main"
+import { DialogHeaderBar } from "@tutao/gui-base"
+import { ButtonType } from "@tutao/gui-base"
 import m from "mithril"
-import { DropDownSelector, DropDownSelectorAttrs } from "../../gui-base/DropDownSelector.js"
+import { DropDownSelector, DropDownSelectorAttrs } from "@tutao/gui-base"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { IndentedFolder } from "../../common/mail/FolderSystem"
+import { IndentedFolder } from "@tutao/common"
 import { repeat } from "@tutao/utils"
-import { Icons } from "../../gui-base/icons/Icons"
+import { Icons } from "@tutao/gui-base"
 
 /**
  * Shows a dialog with the users mailSets that are able to import mails.

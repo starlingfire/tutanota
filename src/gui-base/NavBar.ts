@@ -1,5 +1,5 @@
 import m, { Child, Children, Component, Vnode } from "mithril"
-import { AriaLandmarks, landmarkAttrs } from "../main/gui/AriaUtils"
+import { AriaLandmarks, landmarkAttrs } from "@tutao/main"
 import { assertMainOrNode } from "@tutao/app-env"
 
 assertMainOrNode()

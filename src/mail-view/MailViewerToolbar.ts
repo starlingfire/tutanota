@@ -1,14 +1,14 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { IconButton } from "../gui-base/IconButton.js"
+import { IconButton } from "@tutao/gui-base"
 import { isEmpty } from "@tutao/utils"
-import { Icons } from "../gui-base/icons/Icons.js"
-import { createDropdown, DropdownButtonAttrs } from "../gui-base/Dropdown.js"
+import { Icons } from "@tutao/gui-base"
+import { createDropdown, DropdownButtonAttrs } from "@tutao/gui-base"
 import type { MailViewerMoreActions } from "./MailViewerUtils.js"
 import { multipleMailViewerMoreActions } from "./MailViewerUtils.js"
 import { ShowMoveMailsDropdownOpts } from "./MailGuiUtils"
 
-import { PosRect } from "../native-bridge/shared/PosRect"
+import { PosRect } from "@tutao/native-bridge/shared"
 
 /*
 	note that mailViewerViewModel has a mailModel, so you do not need to pass both if you pass a mailViewerViewModel

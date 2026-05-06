@@ -1,6 +1,6 @@
-import type { TranslationKey } from "../../../main/misc/LanguageViewModel"
+import type { TranslationKey } from "@tutao/main"
 import { downcast, isEmpty, LazyLoaded } from "@tutao/utils"
-import { locator } from "../../../date-gui/CommonLocator"
+import { locator } from "@tutao/date-gui"
 import { entityUpdateUtils, getClientType, getPaymentMethodType, PlanTypeToName, sysServices, sysTypeRefs } from "@tutao/typerefs"
 import {
 	AccountType,
@@ -17,9 +17,9 @@ import {
 	PlanType,
 	ProgrammingError,
 } from "@tutao/app-env"
-import { IServiceExecutor } from "../../../network/ServiceRequest.js"
+import { IServiceExecutor } from "@tutao/network"
 import { MobilePaymentSubscriptionOwnership } from "@tutao/native-bridge/common"
-import { client } from "../../../app-env/boot/ClientDetector"
+import { client } from "@tutao/app-env"
 import { formatMonthlyPrice, PaymentInterval, PriceAndConfigProvider } from "./PriceUtils.js"
 import { ReplacementKey, UpgradePriceType } from "../FeatureListProvider.js"
 import { CacheMode } from "@tutao/network"

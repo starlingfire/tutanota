@@ -1,9 +1,9 @@
 import m, { Component, Vnode } from "mithril"
 import { lang, TranslationKey } from "../../misc/LanguageViewModel"
-import { BaseButton } from "../../../gui-base/buttons/BaseButton"
+import { BaseButton } from "@tutao/gui-base"
 import { component_size, px, size } from "../size"
 import { theme } from "../theme"
-import { DynamicColorSvg } from "../../../gui-base/DynamicColorSvg.js"
+import { DynamicColorSvg } from "@tutao/gui-base"
 
 // The subActionText is optional, if null is passed it will not display the second Option
 interface ImageWithOptionsDialogAttrs {

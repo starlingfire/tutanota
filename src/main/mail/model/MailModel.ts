@@ -1,7 +1,7 @@
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { MailboxCounters, MailboxDetail, MailboxModel } from "../../mailFunctionality/MailboxModel.js"
-import { FolderSystem } from "../../../common/mail/FolderSystem.js"
+import { FolderSystem } from "@tutao/common"
 import {
 	assertNotNull,
 	collectToMap,
@@ -46,14 +46,14 @@ import * as restError from "@tutao/rest-client/error"
 import { UserError } from "../../UserError.js"
 import { EventController } from "../../EventController.js"
 import { WebsocketConnectivityModel } from "../../misc/WebsocketConnectivityModel.js"
-import { EntityClient } from "../../../network/EntityClient.js"
+import { EntityClient } from "@tutao/network"
 import { LoginController } from "../../LoginController.js"
-import { MailFacade } from "../../../worker-lazy/MailFacade.js"
+import { MailFacade } from "@tutao/worker-lazy"
 import { assertSystemFolderOfType } from "./MailUtils.js"
 import { ProcessInboxHandler } from "./ProcessInboxHandler"
-import { BulkMailLoader, MailWithMailDetails } from "../../../worker-search/BulkMailLoader"
+import { BulkMailLoader, MailWithMailDetails } from "@tutao/worker-search"
 import { EntityRestClientLoadOptions } from "@tutao/network"
-import { isExpectedErrorForSynchronization } from "../../../network/error/NetworkErrorUtils"
+import { isExpectedErrorForSynchronization } from "@tutao/network"
 
 interface MailboxSets {
 	folders: FolderSystem

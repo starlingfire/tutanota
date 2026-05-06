@@ -1,6 +1,6 @@
 import { PostLoginAction } from "../../LoginController"
 import { OfflineStorageSettingsModel } from "../../offline/OfflineStorageSettingsModel"
-import { Indexer } from "../../../worker-search/Indexer"
+import { Indexer } from "@tutao/worker-search"
 import { SessionType } from "@tutao/app-env"
 import { SyncDonePriority, SyncTracker } from "../../SyncTracker"
 import { LoggedInEvent } from "@tutao/native-bridge/common"

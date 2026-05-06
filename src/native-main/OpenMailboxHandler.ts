@@ -1,9 +1,9 @@
 import m from "mithril"
-import { assertSystemFolderOfType } from "../main/mail/model/MailUtils.js"
+import { assertSystemFolderOfType } from "@tutao/main"
 import { getElementId } from "@tutao/typerefs"
-import { LoginController } from "../main/LoginController.js"
-import { MailModel } from "../main/mail/model/MailModel.js"
-import { MailboxModel } from "../main/mailFunctionality/MailboxModel.js"
+import { LoginController } from "@tutao/main"
+import { MailModel } from "@tutao/main"
+import { MailboxModel } from "@tutao/main"
 import { MailSetKind } from "@tutao/app-env"
 
 /**

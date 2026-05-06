@@ -1,9 +1,9 @@
 import m, { Children, ClassComponent, Vnode, VnodeDOM } from "mithril"
-import { theme } from "../main/gui/theme.js"
+import { theme } from "@tutao/main"
 import { TextArea, TextAreaAttrs } from "./TextArea.js"
 import { Icon, IconSize } from "./Icon.js"
-import { px, size } from "../main/gui/size.js"
-import { DefaultAnimationTime } from "../main/gui/animation/Animations.js"
+import { px, size } from "@tutao/main"
+import { DefaultAnimationTime } from "@tutao/main"
 import { Icons } from "./icons/Icons"
 
 type TextAreaVariant = "normal" | "outlined"

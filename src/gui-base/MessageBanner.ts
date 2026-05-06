@@ -1,8 +1,8 @@
 import m, { Component, Vnode, VnodeDOM } from "mithril"
 import { AllIcons, Icon, IconSize } from "./Icon"
-import { theme } from "../main/gui/theme"
-import { Translation } from "../main/misc/LanguageViewModel"
-import { px } from "../main/gui/size"
+import { theme } from "@tutao/main"
+import { Translation } from "@tutao/main"
+import { px } from "@tutao/main"
 import { Icons } from "./icons/Icons"
 
 type MessageBannerType = "success" | "warning" | "error" | "base"

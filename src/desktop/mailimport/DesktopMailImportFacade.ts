@@ -3,9 +3,9 @@ import { NativeMailImportFacade, UnencryptedCredentials } from "@tutao/native-br
 import { CredentialType, ProgrammingError } from "@tutao/app-env"
 import { assertNotNull, clear, defer, DeferredObject } from "@tutao/utils"
 import { ElectronExports } from "../ElectronExportTypes.js"
-import { ImportErrorCategories, MailImportError } from "../../common-min/MailImportError.js"
+import { ImportErrorCategories, MailImportError } from "@tutao/common-min"
 import { DesktopNotifier } from "../notifications/DesktopNotifier.js"
-import { LanguageViewModel } from "../../main/misc/LanguageViewModel.js"
+import { LanguageViewModel } from "@tutao/main"
 import path from "node:path"
 
 const TAG = "[DesktopMailImportFacade]"

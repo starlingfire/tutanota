@@ -1,9 +1,9 @@
-import { IconButtonAttrs } from "../gui-base/IconButton.js"
+import { IconButtonAttrs } from "@tutao/gui-base"
 import m, { Children, Component, Vnode } from "mithril"
-import { Icons } from "../gui-base/icons/Icons.js"
-import { BaseButton } from "../gui-base/buttons/BaseButton.js"
-import { Icon, IconSize } from "../gui-base/Icon.js"
-import { theme } from "../main/gui/theme.js"
+import { Icons } from "@tutao/gui-base"
+import { BaseButton } from "@tutao/gui-base"
+import { Icon, IconSize } from "@tutao/gui-base"
+import { theme } from "@tutao/main"
 
 type TodayIconButtonAttrs = Pick<IconButtonAttrs, "click">
 

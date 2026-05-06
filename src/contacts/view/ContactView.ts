@@ -1,69 +1,69 @@
 import m, { Children, Vnode } from "mithril"
-import { ViewSlider } from "../../main/gui/nav/ViewSlider.js"
-import { ColumnType, ViewColumn } from "../../gui-base/ViewColumn"
-import { AppHeaderAttrs, Header } from "../../main/gui/Header.js"
-import { Button, ButtonColor, ButtonType } from "../../gui-base/Button.js"
+import { ViewSlider } from "@tutao/main"
+import { ColumnType, ViewColumn } from "@tutao/gui-base"
+import { AppHeaderAttrs, Header } from "@tutao/main"
+import { Button, ButtonColor, ButtonType } from "@tutao/gui-base"
 import { ContactEditor } from "../ContactEditor"
 import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { ContactListView } from "./ContactListView"
-import { lang, Translation, TranslationKey } from "../../main/misc/LanguageViewModel"
+import { lang, Translation, TranslationKey } from "@tutao/main"
 import { assertNotNull, clear, getFirstOrThrow, isEmpty, isNotEmpty, noOp, ofClass } from "@tutao/utils"
 import { assertMainOrNode, ContactMergeAction, isApp, Keys, UpgradePromptType } from "@tutao/app-env"
-import type { Shortcut } from "../../main/misc/KeyManager"
-import { keyManager } from "../../main/misc/KeyManager"
-import { Icons } from "../../gui-base/icons/Icons"
-import { Dialog } from "../../gui-base/Dialog"
+import type { Shortcut } from "@tutao/main"
+import { keyManager } from "@tutao/main"
+import { Icons } from "@tutao/gui-base"
+import { Dialog } from "@tutao/gui-base"
 import * as restError from "@tutao/rest-client/error"
 import { getContactSelectionMessage, MultiContactViewer } from "./MultiContactViewer"
-import { showProgressDialog } from "../../main/gui/dialogs/ProgressDialog"
-import { locator } from "../../date-gui/CommonLocator"
+import { showProgressDialog } from "@tutao/main"
+import { locator } from "@tutao/date-gui"
 import { ContactMergeView } from "./ContactMergeView"
 import { getMergeableContacts, mergeContacts } from "../ContactMergeUtils"
 import { exportContacts } from "../VCardExporter"
-import { styles } from "../../main/gui/styles"
-import { layout_size } from "../../main/gui/size"
-import { FolderColumnView } from "../../main/gui/FolderColumnView.js"
-import { getGroupInfoDisplayName } from "../../network/GroupUtils"
-import { SidebarSection, SidebarSectionAttrs } from "../../main/gui/SidebarSection"
-import { attachDropdown, createDropdown, DropdownButtonAttrs } from "../../gui-base/Dropdown.js"
-import { IconButton, IconButtonAttrs } from "../../gui-base/IconButton.js"
-import { ButtonSize } from "../../gui-base/ButtonSize.js"
-import { DrawerMenuAttrs } from "../../main/gui/nav/DrawerMenu.js"
-import { BaseTopLevelView } from "../../main/gui/BaseTopLevelView.js"
+import { styles } from "@tutao/main"
+import { layout_size } from "@tutao/main"
+import { FolderColumnView } from "@tutao/main"
+import { getGroupInfoDisplayName } from "@tutao/network"
+import { SidebarSection, SidebarSectionAttrs } from "@tutao/main"
+import { attachDropdown, createDropdown, DropdownButtonAttrs } from "@tutao/gui-base"
+import { IconButton, IconButtonAttrs } from "@tutao/gui-base"
+import { ButtonSize } from "@tutao/gui-base"
+import { DrawerMenuAttrs } from "@tutao/main"
+import { BaseTopLevelView } from "@tutao/main"
 import { TopLevelAttrs, TopLevelView } from "../../TopLevelView.js"
 import { ContactCardViewer } from "./ContactCardViewer.js"
-import { MobileActionBar } from "../../main/gui/MobileActionBar.js"
-import { appendEmailSignature } from "../../mail-editor/signature/Signature.js"
-import { PartialRecipient } from "../../common/recipients/Recipient.js"
-import { newMailEditorFromTemplate } from "../../mail-editor/MailEditor.js"
-import { BackgroundColumnLayout } from "../../main/gui/BackgroundColumnLayout.js"
-import { theme } from "../../main/gui/theme.js"
-import { DesktopListToolbar, DesktopViewerToolbar } from "../../main/gui/DesktopToolbars.js"
-import { SelectAllCheckbox } from "../../main/gui/SelectAllCheckbox.js"
+import { MobileActionBar } from "@tutao/main"
+import { appendEmailSignature } from "@tutao/mail-editor"
+import { PartialRecipient } from "@tutao/common"
+import { newMailEditorFromTemplate } from "@tutao/mail-editor"
+import { BackgroundColumnLayout } from "@tutao/main"
+import { theme } from "@tutao/main"
+import { DesktopListToolbar, DesktopViewerToolbar } from "@tutao/main"
+import { SelectAllCheckbox } from "@tutao/main"
 import { ContactViewerActions } from "./ContactViewerActions.js"
-import { MobileBottomActionBar } from "../../main/gui/MobileBottomActionBar.js"
+import { MobileBottomActionBar } from "@tutao/main"
 import { exportAsVCard, importAsVCard } from "./ImportAsVCard.js"
-import { MobileHeader } from "../../main/gui/MobileHeader.js"
-import { LazySearchBar } from "../../main/LazySearchBar.js"
-import { MultiselectMobileHeader } from "../../main/gui/MultiselectMobileHeader.js"
-import { MultiselectMode } from "../../gui-base/List.js"
-import { EnterMultiselectIconButton } from "../../main/gui/EnterMultiselectIconButton.js"
-import { selectionAttrsForList } from "../../main/misc/ListModel.js"
+import { MobileHeader } from "@tutao/main"
+import { LazySearchBar } from "@tutao/main"
+import { MultiselectMobileHeader } from "@tutao/main"
+import { MultiselectMode } from "@tutao/gui-base"
+import { EnterMultiselectIconButton } from "@tutao/main"
+import { selectionAttrsForList } from "@tutao/main"
 import { ContactViewModel } from "./ContactViewModel.js"
-import { listSelectionKeyboardShortcuts } from "../../gui-base/ListUtils.js"
+import { listSelectionKeyboardShortcuts } from "@tutao/gui-base"
 import { ContactListViewModel } from "./ContactListViewModel.js"
 import { ContactListRecipientView } from "./ContactListRecipientView.js"
 import { showContactListEditor, showContactListNameEditor } from "../ContactListEditor.js"
 import { ContactListEntryViewer, getContactListEntriesSelectionMessage } from "./ContactListEntryViewer.js"
-import { showPlanUpgradeRequiredDialog } from "../../main/misc/SubscriptionDialogs.js"
-import ColumnEmptyMessageBox from "../../gui-base/ColumnEmptyMessageBox.js"
-import { ContactListInfo } from "../../main/contactsFunctionality/ContactModel.js"
-import { CONTACTLIST_PREFIX } from "../../main/misc/RouteChange.js"
-import { mailLocator } from "../../main/mailLocator.js"
-import { BottomNav } from "../../main/gui/BottomNav.js"
-import { SidebarSectionRow, SidebarSectionRowAttrs } from "../../gui-base/SidebarSectionRow"
-import { client } from "../../app-env/boot/ClientDetector"
-import { GroupNameData } from "../../sharing/model/GroupSettingsModel"
+import { showPlanUpgradeRequiredDialog } from "@tutao/main"
+import { ColumnEmptyMessageBox } from "@tutao/gui-base"
+import { ContactListInfo } from "@tutao/main"
+import { CONTACTLIST_PREFIX } from "@tutao/main"
+import { mailLocator } from "@tutao/main"
+import { BottomNav } from "@tutao/main"
+import { SidebarSectionRow, SidebarSectionRowAttrs } from "@tutao/gui-base"
+import { client } from "@tutao/app-env"
+import { GroupNameData } from "@tutao/sharing"
 
 assertMainOrNode()
 
@@ -541,7 +541,7 @@ export class ContactView extends BaseTopLevelView implements TopLevelView<Contac
 		if (isEmpty(receivedInvitations)) {
 			this.contactListInvitationSection = null
 		} else {
-			import("../../sharing/view/GroupInvitationFolderRow.js").then(({ GroupInvitationFolderRow }) => {
+			import("@tutao/sharing").then(({ GroupInvitationFolderRow }) => {
 				const invitationRows = receivedInvitations.map((invitation) =>
 					m(GroupInvitationFolderRow, {
 						invitation,
@@ -647,7 +647,7 @@ export class ContactView extends BaseTopLevelView implements TopLevelView<Contac
 						label: "sharing_label",
 						icon: Icons.PersonAddFilled,
 						click: async () => {
-							const { showGroupSharingDialog } = await import("../../sharing/view/GroupSharingDialog.js")
+							const { showGroupSharingDialog } = await import("@tutao/sharing")
 							showGroupSharingDialog(contactListInfo.groupInfo, true)
 						},
 					},
@@ -905,7 +905,7 @@ export class ContactView extends BaseTopLevelView implements TopLevelView<Contac
 			})
 		} else {
 			if (locator.logins.getUserController().isGlobalAdmin()) {
-				const { getAvailablePlansWithContactList } = await import("../../settings/subscription/utils/SubscriptionUtils.js")
+				const { getAvailablePlansWithContactList } = await import("@tutao/settings")
 				const plans = await getAvailablePlansWithContactList()
 				await showPlanUpgradeRequiredDialog(UpgradePromptType.CONTACT_LISTS, plans)
 			} else {

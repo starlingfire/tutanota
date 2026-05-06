@@ -15,13 +15,13 @@ import { Attachment, DataFile, sysTypeRefs, tutanotaTypeRefs } from "@tutao/type
 import { fullNameToFirstAndLastName, mailAddressToFirstAndLastName } from "../misc/parsing/MailAddressParser.js"
 import { assertNotNull, endsWith, neverNull, uint8ArrayToBase64 } from "@tutao/utils"
 import { UserController } from "../UserController.js"
-import { getEnabledMailAddressesForGroupInfo, getGroupInfoDisplayName, isAliasEnabledForGroupInfo } from "../../network/GroupUtils.js"
+import { getEnabledMailAddressesForGroupInfo, getGroupInfoDisplayName, isAliasEnabledForGroupInfo } from "@tutao/network"
 import { lang, Language, TranslationKey } from "../misc/LanguageViewModel.js"
 import { MailboxDetail } from "./MailboxModel.js"
 import { LoginController } from "../LoginController.js"
-import { EntityClient } from "../../network/EntityClient.js"
+import { EntityClient } from "@tutao/network"
 import { showFileChooser } from "../file/FileController.js"
-import { Dialog } from "../../gui-base/Dialog.js"
+import { Dialog } from "@tutao/gui-base"
 
 assertMainOrNode()
 export const LINE_BREAK = "<br>"

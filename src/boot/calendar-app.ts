@@ -1,34 +1,34 @@
-import { client } from "../app-env/boot/ClientDetector.js"
+import { client } from "@tutao/app-env"
 import m from "mithril"
 import Mithril, { Children, ClassComponent, Component, RouteDefs, RouteResolver, Vnode, VnodeDOM } from "mithril"
-import { lang, languageCodeToTag, languages } from "../main/misc/LanguageViewModel.js"
+import { lang, languageCodeToTag, languages } from "@tutao/main"
 import { root } from "../RootView.js"
-import { disableErrorHandlingDuringLogout, handleUncaughtError } from "../main/misc/ErrorHandler.js"
+import { disableErrorHandlingDuringLogout, handleUncaughtError } from "@tutao/main"
 import { assertMainOrNodeBoot, bootFinished, isAdminClient } from "@tutao/app-env"
 import { assertNotNull, neverNull } from "@tutao/utils"
-import { windowFacade } from "../main/misc/WindowFacade.js"
-import { styles } from "../main/gui/styles.js"
-import { deviceConfig } from "../main/misc/DeviceConfig.js"
-import { Logger, replaceNativeLogger } from "../common-min/Logger.js"
-import { applicationPaths } from "../main/calendar-applicationPaths.js"
+import { windowFacade } from "@tutao/main"
+import { styles } from "@tutao/main"
+import { deviceConfig } from "@tutao/main"
+import { Logger, replaceNativeLogger } from "@tutao/common-min"
+import { calendarApplicationPaths as applicationPaths } from "@tutao/main"
 import { ProgrammingError } from "@tutao/app-env"
-import type { LoginView, LoginViewAttrs } from "../login/LoginView.js"
-import type { LoginViewModel } from "../login/LoginViewModel.js"
-import { TerminationView, TerminationViewAttrs } from "../settings/termination/TerminationView.js"
-import { TerminationViewModel } from "../settings/termination/TerminationViewModel.js"
-import { MobileWebauthnAttrs, MobileWebauthnView } from "../login/MobileWebauthnView.js"
-import { BrowserWebauthn } from "../main/misc/2fa/webauthn/BrowserWebauthn.js"
-import { CalendarView, CalendarViewAttrs } from "../calendar-view/CalendarView.js"
-import { DrawerMenuAttrs } from "../main/gui/nav/DrawerMenu.js"
+import type { LoginView, LoginViewAttrs } from "@tutao/login"
+import type { LoginViewModel } from "@tutao/login"
+import { TerminationView, TerminationViewAttrs } from "@tutao/settings"
+import { TerminationViewModel } from "@tutao/settings"
+import { MobileWebauthnAttrs, MobileWebauthnView } from "@tutao/login"
+import { BrowserWebauthn } from "@tutao/main"
+import { CalendarView, CalendarViewAttrs } from "@tutao/calendar-view"
+import { DrawerMenuAttrs } from "@tutao/main"
 import { TopLevelAttrs, TopLevelView } from "../TopLevelView.js"
-import { AppHeaderAttrs } from "../main/gui/Header.js"
-import { CalendarViewModel } from "../calendar-view/CalendarViewModel.js"
-import { LoginController } from "../main/LoginController.js"
-import { CalendarSettingsViewAttrs } from "../settings/Interfaces.js"
-import { CalendarSearchView, CalendarSearchViewAttrs } from "../search/calendar/view/CalendarSearchView.js"
-import { CalendarSettingsView } from "../calendar-settings/CalendarSettingsView.js"
-import { CalendarSearchViewModel } from "../search/calendar/view/CalendarSearchViewModel.js"
-import { ContactModel } from "../main/contactsFunctionality/ContactModel.js"
+import { AppHeaderAttrs } from "@tutao/main"
+import { CalendarViewModel } from "@tutao/calendar-view"
+import { LoginController } from "@tutao/main"
+import { CalendarSettingsViewAttrs } from "@tutao/settings"
+import { CalendarSearchView, CalendarSearchViewAttrs } from "@tutao/search"
+import { CalendarSettingsView } from "@tutao/calendar-settings"
+import { CalendarSearchViewModel } from "@tutao/search"
+import { ContactModel } from "@tutao/main"
 import { isApp, isBrowser, isDesktop, Mode } from "@tutao/app-env"
 import { AppType } from "@tutao/app-env"
 
@@ -69,14 +69,14 @@ window.tutao.appState = urlPrefixes
 const startRoute = getStartUrl(urlQueryParams)
 history.replaceState(null, "", urlPrefixes.prefix + startRoute)
 
-import("../translations/en.js")
+import("@tutao/translations")
 	.then((en) => lang.init(en.default))
 	.then(async () => {
-		await import("../main/gui/main-styles.js")
+		await import("@tutao/main")
 
 		// do this after lang initialized
-		const { initCommonLocator } = await import("../date-gui/CommonLocator.js")
-		const { calendarLocator } = await import("../main/calendarLocator.js")
+		const { initCommonLocator } = await import("@tutao/date-gui")
+		const { calendarLocator } = await import("@tutao/main")
 		await calendarLocator.init()
 
 		initCommonLocator(calendarLocator)
@@ -84,7 +84,7 @@ import("../translations/en.js")
 		// this needs to stay after client.init
 		windowFacade.init(calendarLocator.logins, calendarLocator.connectivityModel)
 		if (isDesktop()) {
-			import("../native-main/UpdatePrompt.js").then(({ registerForUpdates }) => registerForUpdates(calendarLocator.desktopSettingsFacade))
+			import("@tutao/native-main").then(({ registerForUpdates }) => registerForUpdates(calendarLocator.desktopSettingsFacade))
 		}
 
 		const userLanguage = deviceConfig.getLanguage() && languages.find((l) => l.code === deviceConfig.getLanguage())
@@ -116,7 +116,7 @@ import("../translations/en.js")
 		})
 
 		if (!isBrowser() && !isAdminClient()) {
-			const { CachePostLoginAction } = await import("../date-gui/CachePostLoginAction.js")
+			const { CachePostLoginAction } = await import("@tutao/date-gui")
 			calendarLocator.logins.addPostLoginAction(
 				async () =>
 					new CachePostLoginAction(
@@ -139,7 +139,7 @@ import("../translations/en.js")
 						const migrator = await calendarLocator.credentialFormatMigrator()
 						await migrator.migrate()
 
-						const { LoginView } = await import("../login/LoginView.js")
+						const { LoginView } = await import("@tutao/login")
 						const makeViewModel = await calendarLocator.loginViewModelFactory()
 						return {
 							component: LoginView,
@@ -163,8 +163,8 @@ import("../translations/en.js")
 			>(
 				{
 					prepareRoute: async () => {
-						const { TerminationViewModel } = await import("../settings/termination/TerminationViewModel.js")
-						const { TerminationView } = await import("../settings/termination/TerminationView.js")
+						const { TerminationViewModel } = await import("@tutao/settings")
+						const { TerminationView } = await import("@tutao/settings")
 						return {
 							component: TerminationView,
 							cache: {
@@ -187,7 +187,7 @@ import("../translations/en.js")
 			settings: makeViewResolver<CalendarSettingsViewAttrs, CalendarSettingsView, { header: AppHeaderAttrs }>(
 				{
 					prepareRoute: async () => {
-						const { CalendarSettingsView } = await import("../calendar-settings/CalendarSettingsView.js")
+						const { CalendarSettingsView } = await import("@tutao/calendar-settings")
 						return {
 							component: CalendarSettingsView,
 							cache: { header: await calendarLocator.appHeaderAttrs() },
@@ -208,7 +208,7 @@ import("../translations/en.js")
 			>(
 				{
 					prepareRoute: async () => {
-						const { CalendarSearchView } = await import("../search/calendar/view/CalendarSearchView.js")
+						const { CalendarSearchView } = await import("@tutao/search")
 						return {
 							component: CalendarSearchView,
 							cache: {
@@ -238,8 +238,8 @@ import("../translations/en.js")
 			>(
 				{
 					prepareRoute: async (cache) => {
-						const { CalendarView } = await import("../calendar-view/CalendarView.js")
-						const { lazyCalendarSearchBar } = await import("../main/LazyCalendarSearchBar.js")
+						const { CalendarView } = await import("@tutao/calendar-view")
+						const { lazyCalendarSearchBar } = await import("@tutao/main")
 						const drawerAttrsFactory = await calendarLocator.drawerAttrsFactory()
 						return {
 							component: CalendarView,
@@ -272,7 +272,7 @@ import("../translations/en.js")
 			 */
 			signup: {
 				async onmatch() {
-					const { showSignupDialog } = await import("../main/misc/LoginUtils.js")
+					const { showSignupDialog } = await import("@tutao/main")
 					// We have to manually parse it because mithril does not put hash into args of onmatch
 					const urlParams = m.parseQueryString(location.search.substring(1) + "&" + location.hash.substring(1))
 					showSignupDialog(urlParams)
@@ -291,7 +291,7 @@ import("../translations/en.js")
 			},
 			giftcard: {
 				async onmatch() {
-					const { showGiftCardDialog } = await import("../main/misc/LoginUtils.js")
+					const { showGiftCardDialog } = await import("@tutao/main")
 					showGiftCardDialog(location.hash)
 					m.route.set("/login", {
 						keepSession: true,
@@ -301,7 +301,7 @@ import("../translations/en.js")
 			},
 			recover: {
 				async onmatch(args: any) {
-					const { showRecoverDialog } = await import("../main/misc/LoginUtils.js")
+					const { showRecoverDialog } = await import("@tutao/main")
 					const resetAction = args.resetAction === "password" || args.resetAction === "secondFactor" ? args.resetAction : "password"
 					const mailAddress = typeof args.mailAddress === "string" ? args.mailAddress : ""
 					showRecoverDialog(mailAddress, resetAction)
@@ -313,9 +313,9 @@ import("../translations/en.js")
 			},
 			webauthn: makeOldViewResolver(
 				async () => {
-					const { BrowserWebauthn } = await import("../main/misc/2fa/webauthn/BrowserWebauthn.js")
-					const { NativeWebauthnView } = await import("../login/NativeWebauthnView.js")
-					const { WebauthnNativeBridge } = await import("../native-main/WebauthnNativeBridge.js")
+					const { BrowserWebauthn } = await import("@tutao/main")
+					const { NativeWebauthnView } = await import("@tutao/login")
+					const { WebauthnNativeBridge } = await import("@tutao/native-main")
 					// getCurrentDomainConfig() takes env.staticUrl into account but we actually don't care about it in this case.
 					// Scenario when it can differ: local desktop client which opens webauthn window and that window is also built with the static URL because
 					// it is the same client build.
@@ -338,8 +338,8 @@ import("../translations/en.js")
 			>(
 				{
 					prepareRoute: async () => {
-						const { MobileWebauthnView } = await import("../login/MobileWebauthnView.js")
-						const { BrowserWebauthn } = await import("../main/misc/2fa/webauthn/BrowserWebauthn.js")
+						const { MobileWebauthnView } = await import("@tutao/login")
+						const { BrowserWebauthn } = await import("@tutao/main")
 						// see /webauthn view resolver for the explanation
 						const domainConfig = calendarLocator
 							.domainConfigProvider()
@@ -376,7 +376,7 @@ import("../translations/en.js")
 		// append catch all at the end because mithril will stop at the first match
 		resolvers["/:path..."] = {
 			onmatch: async () => {
-				const { NotFoundPage } = await import("../gui-base/NotFoundPage.js")
+				const { NotFoundPage } = await import("@tutao/gui-base")
 				return {
 					view: () => m(root, m(NotFoundPage)),
 				}
@@ -392,12 +392,12 @@ import("../translations/en.js")
 			await calendarLocator.native.init()
 		}
 		// if (isDesktop()) {
-		// 	const { exposeNativeInterface } = await import("../common/ExposeNativeInterface.js")
+		// 	const { exposeNativeInterface } = await import("@tutao/common")
 		// 	calendarLocator.logins.addPostLoginAction(async () => exposeNativeInterface(calendarLocator.native).postLoginActions)
 		// }
 		// after we set up prefixWithoutFile
 		const domainConfig = calendarLocator.domainConfigProvider().getCurrentDomainConfig()
-		const serviceworker = await import("../main/serviceworker/ServiceWorkerClient.js")
+		const serviceworker = await import("@tutao/main")
 		serviceworker.init(domainConfig)
 
 		printJobsMessage(domainConfig)

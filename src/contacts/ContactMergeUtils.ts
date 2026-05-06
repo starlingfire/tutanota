@@ -1,5 +1,5 @@
 import { neverNull } from "@tutao/utils"
-import { isoDateToBirthday } from "../common/utils/BirthdayUtils"
+import { isoDateToBirthday } from "@tutao/common"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { ContactComparisonResult, IndifferentContactComparisonResult } from "@tutao/app-env"
 

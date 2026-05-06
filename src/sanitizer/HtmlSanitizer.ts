@@ -1,8 +1,8 @@
-import { ReplacementImage } from "../gui-base/icons/Icons"
+import { ReplacementImage } from "@tutao/gui-base"
 import { isEmpty, isNotNull, memoized, stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
 import { DataFile } from "@tutao/typerefs"
 import DOMPurify, { Config } from "dompurify"
-import { SearchToken, splitTextForHighlighting } from "../common/utils/QueryTokenUtils"
+import { SearchToken, splitTextForHighlighting } from "@tutao/common"
 import {
 	combineParsers,
 	makeCharacterParser,
@@ -19,7 +19,7 @@ import {
 	ParserError,
 	StringIterator,
 	stringParser,
-} from "../common-min/ParserCombinator"
+} from "@tutao/common-min"
 
 // background attribute is deprecated but still used in common browsers
 const EXTERNAL_CONTENT_ATTRS = Object.freeze([

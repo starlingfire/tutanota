@@ -1,4 +1,4 @@
-import { IServiceExecutor } from "../../network/ServiceRequest.js"
+import { IServiceExecutor } from "@tutao/network"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import {
 	bytesToKyberPublicKey,
@@ -15,9 +15,9 @@ import {
 import { KeyVersion, lazyAsync, uint8ArrayToHex, Versioned } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { CryptoError } from "@tutao/crypto/error"
-import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../../worker-lazy/KeyVerificationFacade"
-import { MaybeSignedPublicKey, PublicEncryptionKeyCache } from "../../local-store/PublicEncryptionKeyCache"
-import { PublicKeyIdentifier, CryptoTypes } from "../../crypto/CryptoTypes"
+import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "@tutao/worker-lazy"
+import { MaybeSignedPublicKey, PublicEncryptionKeyCache } from "@tutao/local-store"
+import { PublicKeyIdentifier, CryptoTypes } from "@tutao/crypto"
 
 /**
  * Load public encryption keys.

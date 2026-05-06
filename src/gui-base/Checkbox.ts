@@ -1,9 +1,9 @@
 import m, { Children, Component, Vnode } from "mithril"
-import type { MaybeTranslation } from "../main/misc/LanguageViewModel"
-import { lang } from "../main/misc/LanguageViewModel"
+import type { MaybeTranslation } from "@tutao/main"
+import { lang } from "@tutao/main"
 import type { lazy } from "@tutao/utils"
 import { getOperatingClasses } from "./GuiUtils.js"
-import { component_size, px } from "../main/gui/size"
+import { component_size, px } from "@tutao/main"
 
 export type CheckboxAttrs = {
 	label: lazy<string | Children>

@@ -3,7 +3,7 @@ import jsQR, { QRCode } from "jsqr"
 import { assertNotNull } from "@tutao/utils"
 import { lang } from "../misc/LanguageViewModel.js"
 import { assertMainOrNode } from "@tutao/app-env"
-import { locator } from "../../date-gui/CommonLocator.js"
+import { locator } from "@tutao/date-gui"
 import { PermissionType } from "@tutao/native-bridge/common"
 import { isApp, isAppleDevice, isDesktop } from "@tutao/app-env"
 

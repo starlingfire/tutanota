@@ -1,5 +1,5 @@
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { LabelState } from "../main/mail/model/MailModel"
+import { LabelState } from "@tutao/main"
 import { MAX_LABELS_PER_MAIL } from "@tutao/app-env"
 import { getElementId } from "@tutao/typerefs"
 

@@ -1,6 +1,6 @@
 import { DeviceConfig, DeviceConfigCredentials } from "../DeviceConfig.js"
 import { AppLockMethod, MobileSystemFacade, NativeCredentialsFacade, PersistedCredentials } from "@tutao/native-bridge/common"
-import { Dialog } from "../../../gui-base/Dialog.js"
+import { Dialog } from "@tutao/gui-base"
 import { base64ToUint8Array, mapNullable } from "@tutao/utils"
 import { lang } from "../LanguageViewModel.js"
 import { CredentialEncryptionMode } from "@tutao/app-env"

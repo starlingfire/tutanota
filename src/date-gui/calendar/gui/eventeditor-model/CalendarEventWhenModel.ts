@@ -1,5 +1,5 @@
-import { CalendarEventTimes, getAllDayDateUTC, getEventWithDefaultTimes, isAllDayEvent, isBefore } from "../../../../common/utils/CommonCalendarUtils.js"
-import { Time } from "../../../../date/Time.js"
+import { CalendarEventTimes, getAllDayDateUTC, getEventWithDefaultTimes, isAllDayEvent, isBefore } from "@tutao/common"
+import { Time } from "@tutao/date"
 import { DateTime, DurationLikeObject } from "luxon"
 import {
 	areAllAdvancedRepeatRulesValid,
@@ -13,11 +13,11 @@ import {
 	getStartOfDayWithZone,
 	getStartOfNextDayWithZone,
 	incrementByRepeatPeriod,
-} from "../../../../date/CalendarUtils.js"
+} from "@tutao/date"
 import { assertNotNull, filterInt, incrementDate, noOp, TIMESTAMP_ZERO_YEAR } from "@tutao/utils"
 import { clone, Stripped, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { EndType, RepeatPeriod, Weekday } from "@tutao/app-env"
-import { UserError } from "../../../../main/UserError.js"
+import { UserError } from "@tutao/main"
 import m from "mithril"
 
 export type CalendarEventWhenModelResult = CalendarEventTimes & {

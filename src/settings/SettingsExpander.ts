@@ -1,11 +1,11 @@
-import type { InfoLink, TranslationKey, MaybeTranslation } from "../main/misc/LanguageViewModel.js"
-import { lang } from "../main/misc/LanguageViewModel.js"
+import type { InfoLink, TranslationKey, MaybeTranslation } from "@tutao/main"
+import { lang } from "@tutao/main"
 import m, { Children, Component, Vnode } from "mithril"
-import { ExpanderButton, ExpanderPanel } from "../gui-base/Expander.js"
-import { ifAllowedTutaLinks } from "../gui-base/GuiUtils.js"
+import { ExpanderButton, ExpanderPanel } from "@tutao/gui-base"
+import { ifAllowedTutaLinks } from "@tutao/gui-base"
 import type { lazy, Thunk } from "@tutao/utils"
 import Stream from "mithril/stream"
-import { locator } from "../date-gui/CommonLocator.js"
+import { locator } from "@tutao/date-gui"
 
 export type SettingsExpanderAttrs = {
 	id?: string

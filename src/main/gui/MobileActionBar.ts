@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { IconButton, IconButtonAttrs } from "../../gui-base/IconButton.js"
-import { ClickHandler } from "../../gui-base/GuiUtils.js"
+import { IconButton, IconButtonAttrs } from "@tutao/gui-base"
+import { ClickHandler } from "@tutao/gui-base"
 
 export interface MobileActionAttrs {
 	icon: IconButtonAttrs["icon"]

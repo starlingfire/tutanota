@@ -3,16 +3,16 @@ import type { Thunk } from "@tutao/utils"
 import { assertNotNull, getFirstOrThrow } from "@tutao/utils"
 import type { TranslationKey } from "../LanguageViewModel.js"
 import * as restError from "@tutao/rest-client/error"
-import { Dialog } from "../../../gui-base/Dialog.js"
+import { Dialog } from "@tutao/gui-base"
 import m from "mithril"
 import { SecondFactorAuthView } from "./SecondFactorAuthView.js"
 import { WebauthnClient } from "./webauthn/WebauthnClient.js"
-import type { LoginFacade } from "../../../worker/facades/LoginFacade.js"
+import type { LoginFacade } from "@tutao/worker"
 import { CancelledError } from "@tutao/app-env"
-import { WebauthnError } from "../../../common-min/WebauthnError.js"
+import { WebauthnError } from "@tutao/common-min"
 import { appIdToLoginUrl } from "./SecondFactorUtils.js"
 
-import { DomainConfigProvider } from "../../../common/DomainConfigProvider.js"
+import { DomainConfigProvider } from "@tutao/common"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 type AuthData = {
@@ -230,7 +230,7 @@ export class SecondFactorAuthDialog {
 
 	private async recoverLogin(mailAddress: string) {
 		this.cancel()
-		const dialog = await import("../../../ui-extra/recover/RecoverLoginDialog")
+		const dialog = await import("@tutao/ui-extra")
 		dialog.show(mailAddress, "secondFactor")
 	}
 }

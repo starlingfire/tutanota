@@ -4,14 +4,14 @@ import { assertMainOrNodeBoot, ExternalUserKeyDeriver, FeatureType, InvalidModel
 import type { UserController, UserControllerInitData } from "./UserController"
 import { getWhitelabelCustomizations } from "./misc/WhitelabelCustomizations.js"
 import * as restError from "@tutao/rest-client/error"
-import { client } from "../app-env/boot/ClientDetector"
-import type { LoginFacade, NewSessionData } from "../worker/facades/LoginFacade"
-import { ResumeSessionErrorReason } from "../worker/facades/LoginFacade"
+import { client } from "@tutao/app-env"
+import type { LoginFacade, NewSessionData } from "@tutao/worker"
+import { ResumeSessionErrorReason } from "@tutao/worker"
 import { LoggedInEvent, UnencryptedCredentials } from "@tutao/native-bridge/common"
 import { PageContextLoginListener } from "./PageContextLoginListener.js"
 import { CacheMode } from "@tutao/network"
-import { CustomerFacade } from "../worker-lazy/CustomerFacade"
-import { Credentials } from "../network/Constants"
+import { CustomerFacade } from "@tutao/worker-lazy"
+import { Credentials } from "@tutao/network"
 
 assertMainOrNodeBoot()
 

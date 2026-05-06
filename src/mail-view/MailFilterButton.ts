@@ -1,7 +1,7 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { Icons } from "../gui-base/icons/Icons.js"
-import { createDropdown } from "../gui-base/Dropdown.js"
-import { ToggleButton } from "../gui-base/buttons/ToggleButton.js"
+import { Icons } from "@tutao/gui-base"
+import { createDropdown } from "@tutao/gui-base"
+import { ToggleButton } from "@tutao/gui-base"
 
 import { MailFilterType } from "./MailViewerUtils.js"
 

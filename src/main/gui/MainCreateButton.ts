@@ -1,9 +1,9 @@
 import { lang, TranslationKey } from "../misc/LanguageViewModel.js"
-import { ClickHandler } from "../../gui-base/GuiUtils.js"
+import { ClickHandler } from "@tutao/gui-base"
 import m, { Children, Component, Vnode } from "mithril"
 import { theme } from "./theme.js"
 import { component_size, px, size } from "./size.js"
-import { BaseButton, BaseButtonAttrs } from "../../gui-base/buttons/BaseButton.js"
+import { BaseButton, BaseButtonAttrs } from "@tutao/gui-base"
 import { boxShadowLow } from "./main-styles.js"
 
 export interface MainCreateButtonAttrs {

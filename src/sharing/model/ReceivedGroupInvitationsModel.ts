@@ -1,10 +1,10 @@
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { entityUpdateUtils, getLetId, isSameId, sysTypeRefs } from "@tutao/typerefs"
-import { EntityClient } from "../../network/EntityClient"
-import { EventController } from "../../main/EventController"
+import { EntityClient } from "@tutao/network"
+import { EventController } from "@tutao/main"
 import { getInvitationGroupType, loadReceivedGroupInvitations, ShareableGroupType } from "../GroupUtils"
-import type { LoginController } from "../../main/LoginController"
+import type { LoginController } from "@tutao/main"
 import { promiseMap } from "@tutao/utils"
 import { OperationType } from "@tutao/app-env"
 

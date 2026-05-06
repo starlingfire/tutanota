@@ -1,7 +1,7 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { lang, TranslationKey } from "../../main/misc/LanguageViewModel"
-import { LegacyTextField, LegacyTextFieldType } from "../../gui-base/LegacyTextField.js"
-import { Icons } from "../../gui-base/icons/Icons"
+import { lang, TranslationKey } from "@tutao/main"
+import { LegacyTextField, LegacyTextFieldType } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
 import { assertNotNull, downcast, memoized, NBSP, noOp } from "@tutao/utils"
 import {
 	getContactAddressTypeLabel,
@@ -12,17 +12,17 @@ import {
 	getContactRelationshipTypeToLabel,
 	getContactSocialTypeLabel,
 } from "./ContactGuiUtils"
-import { formatContactDate, getMessengerHandleUrl, getSocialUrl, getWebsiteUrl } from "../../main/contactsFunctionality/ContactUtils.js"
+import { formatContactDate, getMessengerHandleUrl, getSocialUrl, getWebsiteUrl } from "@tutao/main"
 import { assertMainOrNode, ContactAddressType, ContactPhoneNumberType } from "@tutao/app-env"
-import { IconButton } from "../../gui-base/IconButton.js"
-import { ButtonSize } from "../../gui-base/ButtonSize.js"
-import { PartialRecipient } from "../../common/recipients/Recipient.js"
-import { attachDropdown } from "../../gui-base/Dropdown.js"
-import type { AllIcons } from "../../gui-base/Icon.js"
+import { IconButton } from "@tutao/gui-base"
+import { ButtonSize } from "@tutao/gui-base"
+import { PartialRecipient } from "@tutao/common"
+import { attachDropdown } from "@tutao/gui-base"
+import type { AllIcons } from "@tutao/gui-base"
 
-import { getContactTitle } from "../../gui-base/GuiUtils.js"
-import { SearchToken } from "../../common/utils/QueryTokenUtils"
-import { highlightTextInQueryAsChildren } from "../../main/gui/TextHighlightViewUtils"
+import { getContactTitle } from "@tutao/gui-base"
+import { SearchToken } from "@tutao/common"
+import { highlightTextInQueryAsChildren } from "@tutao/main"
 import { getContactSocialType, getCustomDateType, getRelationshipType, tutanotaTypeRefs } from "@tutao/typerefs"
 
 assertMainOrNode()

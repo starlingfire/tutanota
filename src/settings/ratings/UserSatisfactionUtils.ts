@@ -1,6 +1,6 @@
-import { deviceConfig, DeviceConfig } from "../../main/misc/DeviceConfig.js"
+import { deviceConfig, DeviceConfig } from "@tutao/main"
 import { DateTime } from "luxon"
-import { locator } from "../../date-gui/CommonLocator.js"
+import { locator } from "@tutao/date-gui"
 import { Stage } from "@tutao/usagetests"
 import { isEmpty } from "@tutao/utils"
 import { showUserSatisfactionDialog } from "./UserSatisfactionDialog.js"

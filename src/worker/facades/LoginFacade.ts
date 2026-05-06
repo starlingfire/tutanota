@@ -41,8 +41,8 @@ import {
 } from "@tutao/app-env"
 import { CacheMode, EntityRestClient } from "@tutao/network"
 import { RestClient, restError } from "@tutao/rest-client"
-import { HttpMethod, MediaType } from "@tutao/rest-client/types"
-import { EntityClient } from "../../network/EntityClient"
+import { HttpMethod, MediaType } from "@tutao/rest-client"
+import { EntityClient } from "@tutao/network"
 import {
 	_encryptString,
 	Aes128Key,
@@ -66,22 +66,20 @@ import {
 	VersionedKey,
 } from "@tutao/crypto"
 import { CryptoFacade } from "./CryptoFacade"
-import { IServiceExecutor } from "../../network/ServiceRequest"
+import { IServiceExecutor } from "@tutao/network"
 import { UserFacade } from "./UserFacade"
 import { EntropyFacade } from "./EntropyFacade.js"
-import { BlobAccessTokenFacade } from "../../network/BlobAccessTokenFacade.js"
-import { DatabaseKeyFactory } from "../../main/misc/credentials/DatabaseKeyFactory.js"
+import { BlobAccessTokenFacade } from "@tutao/network"
+import { DatabaseKeyFactory } from "@tutao/main"
 import { ApplicationTypesFacade, InstancePipeline, LoggedInUserProvider, typeModelToRestPath } from "@tutao/instance-pipeline"
 import { KeyRotationFacade, KeyRotationRolloutAction } from "./KeyRotationFacade.js"
 import { RolloutFacade } from "./RolloutFacade"
-import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
-import { ConnectMode, Credentials } from "../../network/Constants"
-import { EventBusClientInterface } from "../../network/EventBusClientInterface"
-import { CacheStorageLateInitializer, SessionTypeProvider } from "@tutao/local-store/types"
+import { LoginIncompleteError } from "@tutao/network"
+import { ConnectMode, Credentials } from "@tutao/network"
+import { EventBusClientInterface } from "@tutao/network"
+import { CacheStorageLateInitializer, SessionTypeProvider } from "@tutao/local-store"
 import { Argon2idFacade } from "./WasmArgon2idFacade"
-import { CacheManagementInterface } from "../../local-store/CacheManagementInterface"
-import { User } from "../../typerefs/entities/sys/TypeRefs"
-import Id from "../../translations/id"
+import { CacheManagementInterface } from "@tutao/local-store"
 
 assertWorkerOrNode()
 
@@ -1075,7 +1073,7 @@ export class LoginFacade implements SessionTypeProvider {
 			isFullyLoggedIn(): boolean {
 				return false
 			}
-			getLoggedInUser(): User {
+			getLoggedInUser(): sysTypeRefs.User {
 				throw new Error("No LoggedIn User")
 			}
 			getCurrentUserGroupKey(): VersionedKey {

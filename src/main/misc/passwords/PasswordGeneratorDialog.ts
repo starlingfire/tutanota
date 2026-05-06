@@ -1,13 +1,13 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "../../../gui-base/Dialog"
+import { Dialog } from "@tutao/gui-base"
 import { PasswordGenerator } from "./PasswordGenerator"
-import { Button, ButtonType } from "../../../gui-base/Button.js"
-import { locator } from "../../../date-gui/CommonLocator"
+import { Button, ButtonType } from "@tutao/gui-base"
+import { locator } from "@tutao/date-gui"
 import { px } from "../../gui/size"
 import { copyToClipboard } from "../ClipboardUtils"
 import { InfoLink, lang } from "../LanguageViewModel.js"
-import { PrimaryButton } from "../../../gui-base/buttons/VariantButtons.js"
-import { ExternalLink } from "../../../gui-base/ExternalLink.js"
+import { PrimaryButton } from "@tutao/gui-base"
+import { ExternalLink } from "@tutao/gui-base"
 
 import { newPromise } from "@tutao/utils"
 

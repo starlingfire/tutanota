@@ -1,5 +1,5 @@
 import type { SearchRestriction, SearchResult } from "./SearchTypes.js"
-import { SearchToken } from "../common/utils/QueryTokenUtils"
+import { SearchToken } from "@tutao/common"
 
 /**
  * Local search functions

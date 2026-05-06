@@ -2,7 +2,7 @@ import { entityUpdateUtils, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tut
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { EventController } from "../EventController.js"
-import { EntityClient } from "../../network/EntityClient.js"
+import { EntityClient } from "@tutao/network"
 import { LoginController } from "../LoginController.js"
 import { assertNotNull, lazyMemoized, newPromise, ofClass } from "@tutao/utils"
 import { getEnabledMailAddressesWithUser } from "./SharedMailUtils.js"

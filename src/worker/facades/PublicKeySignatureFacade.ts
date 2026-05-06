@@ -20,7 +20,7 @@ import {
 	rsaPublicKeyToBytes,
 } from "@tutao/crypto"
 import { sysTypeRefs } from "@tutao/typerefs"
-import { EncodedEd25519Signature } from "../../crypto/encryption/Ed25519"
+import { EncodedEd25519Signature } from "@tutao/crypto"
 
 assertWorkerOrNode()
 

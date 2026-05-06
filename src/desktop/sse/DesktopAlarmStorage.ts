@@ -8,7 +8,7 @@ import {
 	ServerModelUntypedInstance,
 	UntypedInstance,
 } from "@tutao/typerefs"
-import { DesktopConfigKey } from "../../app-env/ConfigKeys"
+import { DesktopConfigKey } from "@tutao/app-env"
 import type { DesktopKeyStoreFacade } from "../DesktopKeyStoreFacade.js"
 import { assertNotNull, base64ToUint8Array, findAllAndRemove, uint8ArrayToBase64 } from "@tutao/utils"
 import { log } from "../DesktopLog"
@@ -16,7 +16,7 @@ import { AesKey, base64ToKey, decryptKey, keyToBase64, uint8ArrayToKey } from "@
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { hasError } from "@tutao/typerefs"
 import { CryptoError } from "@tutao/crypto/error"
-import { EncryptedAlarmNotification } from "../../native-bridge/common/EncryptedAlarmNotification"
+import { EncryptedAlarmNotification } from "@tutao/native-bridge/common"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 /**

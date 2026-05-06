@@ -1,8 +1,8 @@
 import { MobileSystemFacade } from "@tutao/native-bridge/common"
 import { PermissionType } from "@tutao/native-bridge/common"
-import { TranslationKey } from "../main/misc/LanguageViewModel.js"
-import { PermissionError } from "../common-min/PermissionError.js"
-import { Dialog } from "../gui-base/Dialog.js"
+import { TranslationKey } from "@tutao/main"
+import { PermissionError } from "@tutao/common-min"
+import { Dialog } from "@tutao/gui-base"
 import { isIOSApp } from "@tutao/app-env"
 
 export class SystemPermissionHandler {

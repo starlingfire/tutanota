@@ -1,38 +1,38 @@
 import m, { ChildArray, Children, Component, Vnode } from "mithril"
-import { InfoLink, lang } from "../main/misc/LanguageViewModel.js"
-import { theme } from "../main/gui/theme.js"
-import { styles } from "../main/gui/styles.js"
-import { ExpanderButton, ExpanderPanel } from "../gui-base/Expander.js"
+import { InfoLink, lang } from "@tutao/main"
+import { theme } from "@tutao/main"
+import { styles } from "@tutao/main"
+import { ExpanderButton, ExpanderPanel } from "@tutao/gui-base"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { BannerButtonAttrs, BannerType, InfoBanner } from "../gui-base/InfoBanner.js"
-import { Icons } from "../gui-base/icons/Icons.js"
-import { RecipientButton } from "../gui-base/RecipientButton.js"
-import { createAsyncDropdown, createDropdown, DropdownButtonAttrs } from "../gui-base/Dropdown.js"
+import { InfoBannerButtonAttrs, BannerType, InfoBanner } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import { RecipientButton } from "@tutao/gui-base"
+import { createAsyncDropdown, createDropdown, DropdownButtonAttrs } from "@tutao/gui-base"
 import { Keys, MailAuthenticationStatus, NewsletterBannerRule, TabIndex, TimeFormat } from "@tutao/app-env"
-import { Icon, progressIcon } from "../gui-base/Icon.js"
-import { formatDateWithWeekday, formatDateWithWeekdayAndYear, formatStorageSize, formatTime } from "../main/misc/Formatter.js"
-import { Button, ButtonType } from "../gui-base/Button.js"
-import Badge from "../gui-base/Badge.js"
+import { Icon, progressIcon } from "@tutao/gui-base"
+import { formatDateWithWeekday, formatDateWithWeekdayAndYear, formatStorageSize, formatTime } from "@tutao/main"
+import { Button, ButtonType } from "@tutao/gui-base"
+import { Badge } from "@tutao/gui-base"
 import { ContentBlockingStatus, FailureBannerType, MailViewerViewModel } from "./MailViewerViewModel.js"
-import { canSeeTutaLinks } from "../gui-base/GuiUtils.js"
+import { canSeeTutaLinks } from "@tutao/gui-base"
 import { assertNotNull, isEmpty, isNotNull, resolveMaybeLazy } from "@tutao/utils"
-import { IconButton } from "../gui-base/IconButton.js"
+import { IconButton } from "@tutao/gui-base"
 import { getConfidentialIcon, getFolderIconByType } from "./MailGuiUtils.js"
 import { addToggleLightModeButtonAttrs, editDraft, MailViewerMoreActions, singleMailViewerMoreActions, unsubscribe } from "./MailViewerUtils.js"
-import { liveDataAttrs } from "../main/gui/AriaUtils.js"
-import { isKeyPressed } from "../main/misc/KeyManager.js"
-import { AttachmentBubble, getAttachmentType } from "../main/gui/AttachmentBubble.js"
-import { responsiveCardHMargin, responsiveCardHPadding } from "../main/gui/cards.js"
-import { companyTeamLabel } from "../app-env/boot/ClientConstants.js"
-import { getMailAddressDisplayText, isTutaTeamMail } from "../main/mailFunctionality/SharedMailUtils.js"
-import { MailAddressAndName } from "../common/CommonMailUtils.js"
+import { liveDataAttrs } from "@tutao/main"
+import { isKeyPressed } from "@tutao/main"
+import { AttachmentBubble, getAttachmentType } from "@tutao/main"
+import { responsiveCardHMargin, responsiveCardHPadding } from "@tutao/main"
+import { companyTeamLabel } from "@tutao/app-env"
+import { getMailAddressDisplayText, isTutaTeamMail } from "@tutao/main"
+import { MailAddressAndName } from "@tutao/common"
 import { LabelsPopup } from "./LabelsPopup.js"
-import { Label } from "../gui-base/Label.js"
-import { px, size } from "../main/gui/size.js"
-import { highlightTextInQueryAsChildren } from "../main/gui/TextHighlightViewUtils"
+import { Label } from "@tutao/gui-base"
+import { px, size } from "@tutao/main"
+import { highlightTextInQueryAsChildren } from "@tutao/main"
 import { EventBanner, EventBannerAttrs } from "./EventBanner"
-import { getGroupColors } from "../main/misc/GroupColors"
-import { getTimeFormatForUser } from "../common/utils/UserUtils"
+import { getGroupColors } from "@tutao/main"
+import { getTimeFormatForUser } from "@tutao/common"
 import { LabelsPopupViewModel } from "./LabelsPopupViewModel"
 import { InboxRuleType, isAndroidApp, isDesktop, isIOSApp } from "@tutao/app-env"
 
@@ -748,7 +748,7 @@ export class MailViewerHeader implements Component<MailViewerHeaderAttrs> {
 	}
 
 	private renderSoftAuthenticationFailWarning(viewModel: MailViewerViewModel): Children {
-		const buttons: ReadonlyArray<BannerButtonAttrs | null> = [
+		const buttons: ReadonlyArray<InfoBannerButtonAttrs | null> = [
 			{
 				label: "close_alt",
 				click: () => viewModel.setWarningDismissed(true),
@@ -768,7 +768,7 @@ export class MailViewerHeader implements Component<MailViewerHeaderAttrs> {
 	}
 
 	private renderDeprecatedPublicKeyBanner(viewModel: MailViewerViewModel): Children {
-		const buttons: ReadonlyArray<BannerButtonAttrs | null> = [
+		const buttons: ReadonlyArray<InfoBannerButtonAttrs | null> = [
 			{
 				label: "close_alt",
 				click: () => viewModel.setWarningDismissed(true),
@@ -788,7 +788,7 @@ export class MailViewerHeader implements Component<MailViewerHeaderAttrs> {
 			return null
 		}
 
-		const showButton: BannerButtonAttrs = {
+		const showButton: InfoBannerButtonAttrs = {
 			label: "showBlockedContent_action",
 			click: () => attrs.viewModel.setContentBlockingStatus(ContentBlockingStatus.Show),
 		}
@@ -807,7 +807,7 @@ export class MailViewerHeader implements Component<MailViewerHeaderAttrs> {
 				].filter(isNotNull)
 			: []
 		// on narrow screens the buttons will end up on 2 lines if there are too many, this looks bad.
-		const maybeDropdownButtons: ReadonlyArray<BannerButtonAttrs> =
+		const maybeDropdownButtons: ReadonlyArray<InfoBannerButtonAttrs> =
 			styles.isSingleColumnLayout() && alwaysOrNeverAllowButtons.length > 1
 				? [
 						{

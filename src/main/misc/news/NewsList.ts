@@ -1,10 +1,10 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { NewsListItem } from "./NewsListItem.js"
-import ColumnEmptyMessageBox from "../../../gui-base/ColumnEmptyMessageBox.js"
+import { ColumnEmptyMessageBox } from "@tutao/gui-base"
 import { theme } from "../../gui/theme.js"
-import { Icons } from "../../../gui-base/icons/Icons.js"
-import { Dialog } from "../../../gui-base/Dialog.js"
+import { Icons } from "@tutao/gui-base"
+import { Dialog } from "@tutao/gui-base"
 
 export interface NewsListAttrs {
 	liveNewsListItems: Record<string, NewsListItem>

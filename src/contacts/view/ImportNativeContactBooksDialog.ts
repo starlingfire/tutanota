@@ -1,9 +1,9 @@
-import { Dialog, DialogType } from "../../gui-base/Dialog.js"
+import { Dialog, DialogType } from "@tutao/gui-base"
 import { ContactBook } from "@tutao/native-bridge/common"
 import m, { Children } from "mithril"
-import { Checkbox } from "../../gui-base/Checkbox.js"
+import { Checkbox } from "@tutao/gui-base"
 import { defer } from "@tutao/utils"
-import { lang } from "../../main/misc/LanguageViewModel.js"
+import { lang } from "@tutao/main"
 
 /**
  * Displays a list of contact books to import contacts from.

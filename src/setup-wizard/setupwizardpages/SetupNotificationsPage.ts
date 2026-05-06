@@ -1,11 +1,11 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { WizardPageAttrs } from "../../gui-base/WizardDialog.js"
+import { WizardPageAttrs } from "@tutao/gui-base"
 import { PermissionType } from "@tutao/native-bridge/common"
-import { type TranslationKey } from "../../main/misc/LanguageViewModel.js"
+import { type TranslationKey } from "@tutao/main"
 import Stream from "mithril/stream"
 import { SetupPageLayout } from "./SetupPageLayout.js"
-import { SystemPermissionHandler } from "../../native-main/SystemPermissionHandler.js"
-import { NotificationPermissionsBody } from "../../settings/NotificationPermissionsDialog.js"
+import { SystemPermissionHandler } from "@tutao/native-main"
+import { NotificationPermissionsBody } from "@tutao/settings"
 import { isAndroidApp } from "@tutao/app-env"
 
 export interface NotificationPermissionsData {

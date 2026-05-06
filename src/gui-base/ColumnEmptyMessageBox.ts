@@ -1,9 +1,9 @@
 import m, { Children, Component, Vnode } from "mithril"
-import type { MaybeTranslation } from "../main/misc/LanguageViewModel"
-import { lang } from "../main/misc/LanguageViewModel"
+import type { MaybeTranslation } from "@tutao/main"
+import { lang } from "@tutao/main"
 import type { AllIcons } from "./Icon"
 import { Icon } from "./Icon"
-import { px, size } from "../main/gui/size"
+import { px, size } from "@tutao/main"
 import { assertMainOrNode } from "@tutao/app-env"
 
 assertMainOrNode()
@@ -50,7 +50,7 @@ export type ColumnEmptyMessageBoxAttrs = InfoMessaggeBoxAttrs
  * A message displaying a text. A message box can be displayed on the background of a column if the column is empty. The text inside of it will be centered vertically, taking the icon into account.
  */
 
-export default class ColumnEmptyMessageBox implements Component<ColumnEmptyMessageBoxAttrs> {
+export class ColumnEmptyMessageBox implements Component<ColumnEmptyMessageBoxAttrs> {
 	view({ attrs }: Vnode<ColumnEmptyMessageBoxAttrs>): Children {
 		return m(
 			".fill-absolute.flex.col.items-center.justify-center.overflow-hidden",

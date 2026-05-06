@@ -1,7 +1,7 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { lang } from "../../../main/misc/LanguageViewModel"
+import { lang } from "@tutao/main"
 import { assertNotNull } from "@tutao/utils"
-import { px, size } from "../../../main/gui/size.js"
+import { px, size } from "@tutao/main"
 
 export const GIFT_CARD_MESSAGE_COLS = 26
 const GIFT_CARD_MESSAGE_HEIGHT = 5

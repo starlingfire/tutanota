@@ -1,16 +1,16 @@
 import m from "mithril"
 import { entityUpdateUtils, isSameId, sysTypeRefs } from "@tutao/typerefs"
-import { Dialog } from "../../../gui-base/Dialog"
+import { Dialog } from "@tutao/gui-base"
 import { assertMainOrNode, OperationType, SessionState } from "@tutao/app-env"
 import { lang } from "../LanguageViewModel"
 import { neverNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { EventController } from "../../EventController"
-import type { EntityClient } from "../../../network/EntityClient"
+import type { EntityClient } from "@tutao/network"
 import { WebauthnClient } from "./webauthn/WebauthnClient"
 import { SecondFactorAuthDialog } from "./SecondFactorAuthDialog"
-import type { LoginFacade } from "../../../worker/facades/LoginFacade"
-import { DomainConfigProvider } from "../../../common/DomainConfigProvider.js"
+import type { LoginFacade } from "@tutao/worker"
+import { DomainConfigProvider } from "@tutao/common"
 
 assertMainOrNode()
 

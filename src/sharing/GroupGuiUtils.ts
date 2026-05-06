@@ -1,5 +1,5 @@
-import type { MaybeTranslation, TranslationKey } from "../main/misc/LanguageViewModel"
-import { lang } from "../main/misc/LanguageViewModel"
+import type { MaybeTranslation, TranslationKey } from "@tutao/main"
+import { lang } from "@tutao/main"
 import { getDefaultGroupName, ShareableGroupType } from "./GroupUtils"
 import type { lazy } from "@tutao/utils"
 import { sysTypeRefs } from "@tutao/typerefs"

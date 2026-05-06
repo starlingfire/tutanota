@@ -1,7 +1,7 @@
 import http from "node:http"
 import type { DesktopNetworkClient } from "../net/DesktopNetworkClient"
 import { makeTaggedLogger } from "../DesktopLog"
-import { Scheduler } from "../../common/utils/Scheduler.js"
+import { Scheduler } from "@tutao/common"
 import { ProgrammingError } from "@tutao/app-env"
 
 import { newPromise } from "@tutao/utils"

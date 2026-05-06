@@ -1,4 +1,4 @@
-import { Logger, replaceNativeLogger } from "../../../common-min/Logger.js"
+import { Logger, replaceNativeLogger } from "@tutao/common-min"
 import { CalendarWorkerImpl } from "./CalendarWorkerImpl.js"
 
 /**

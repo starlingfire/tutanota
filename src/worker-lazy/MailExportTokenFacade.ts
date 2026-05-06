@@ -1,7 +1,7 @@
 import * as restError from "@tutao/rest-client/error"
 import { tutanotaServices } from "@tutao/typerefs"
-import { IServiceExecutor } from "../network/ServiceRequest.js"
-import { SuspensionBehavior } from "@tutao/rest-client/types"
+import { IServiceExecutor } from "@tutao/network"
+import { SuspensionBehavior } from "@tutao/rest-client"
 
 const TAG = "[MailExportTokenFacade]"
 

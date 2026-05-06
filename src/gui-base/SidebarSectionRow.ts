@@ -2,11 +2,11 @@ import m, { Children, Component, Vnode } from "mithril"
 import { AllIcons, Icon, IconSize } from "./Icon"
 import { isNavButtonSelected, NavButton, NavButtonAttrs } from "./NavButton"
 import { ClickHandler, DropData } from "./GuiUtils"
-import type { MaybeTranslation } from "../main/misc/LanguageViewModel"
+import type { MaybeTranslation } from "@tutao/main"
 import { assertNotNull } from "@tutao/utils"
-import { client } from "../app-env/boot/ClientDetector"
+import { client } from "@tutao/app-env"
 import { IconButton, IconButtonAttrs } from "./IconButton"
-import { theme } from "../main/gui/theme"
+import { theme } from "@tutao/main"
 
 export interface SidebarSectionRowAttrs {
 	icon: AllIcons

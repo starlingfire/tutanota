@@ -2,11 +2,11 @@ import m, { Children, Component, Vnode } from "mithril"
 import { Theme, theme } from "./theme"
 import { boxShadowHigh } from "./main-styles"
 import { component_size, px, size } from "./size"
-import { IconButton } from "../../gui-base/IconButton"
-import { Icons } from "../../gui-base/icons/Icons"
+import { IconButton } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
 import { Translation } from "../misc/LanguageViewModel"
-import { Icon, IconSize } from "../../gui-base/Icon"
-import { ButtonSize } from "../../gui-base/ButtonSize"
+import { Icon, IconSize } from "@tutao/gui-base"
+import { ButtonSize } from "@tutao/gui-base"
 
 export enum ProgressState {
 	done,

@@ -7,7 +7,7 @@ import {
 	expandId,
 	getCacheModeBehavior,
 } from "@tutao/network"
-import { Range } from "../../local-store/OfflineStorage.js"
+import { Range } from "@tutao/local-store"
 import {
 	AttributeModel,
 	CUSTOM_MAX_ID,
@@ -38,9 +38,9 @@ import { assertWorkerOrNode, Mode, OperationType, ProgrammingError } from "@tuta
 import { ENTITY_EVENT_BATCH_EXPIRE_MS } from "../EventBusClient"
 import { OwnerEncSessionKeyProvider, PatchMerger } from "@tutao/instance-pipeline"
 import { LastProcessedEventBatchStorageFacade } from "../LastProcessedEventBatchStorageFacade"
-import { isExpectedErrorForSynchronization } from "../../network/error/NetworkErrorUtils"
-import { CacheStorage } from "../../local-store/CacheStorage"
-import { EntityRestCache } from "../../network/EntityRestCacheInterface"
+import { isExpectedErrorForSynchronization } from "@tutao/network"
+import { CacheStorage } from "@tutao/local-store"
+import { EntityRestCache } from "@tutao/network"
 
 assertWorkerOrNode()
 

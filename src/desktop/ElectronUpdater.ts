@@ -1,12 +1,12 @@
 import type { DesktopNotifier } from "./notifications/DesktopNotifier"
-import { lang } from "../main/misc/LanguageViewModel"
+import { lang } from "@tutao/main"
 import type { DesktopConfig } from "./config/DesktopConfig"
 import { assertNotNull, delay, downcast, LazyLoaded, neverNull, newPromise } from "@tutao/utils"
 import { DesktopNativeCryptoFacade } from "./DesktopNativeCryptoFacade"
 import type { App, NativeImage } from "electron"
 import type { UpdaterWrapper } from "./UpdaterWrapper"
 import type { UpdateDownloadedEvent, UpdateInfo } from "electron-updater"
-import { BuildConfigKey, DesktopConfigKey } from "../app-env/ConfigKeys"
+import { BuildConfigKey, DesktopConfigKey } from "@tutao/app-env"
 import { FsExports } from "./ElectronExportTypes.js"
 
 /**

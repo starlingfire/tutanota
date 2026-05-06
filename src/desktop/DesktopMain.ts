@@ -9,7 +9,7 @@ import { ElectronUpdater } from "./ElectronUpdater.js"
 import { Socketeer } from "./Socketeer"
 import { DesktopAlarmStorage } from "./sse/DesktopAlarmStorage"
 import { DesktopAlarmScheduler } from "./sse/DesktopAlarmScheduler"
-import { InfoLink, lang } from "../main/misc/LanguageViewModel"
+import { InfoLink, lang } from "@tutao/main"
 import { DesktopNetworkClient } from "./net/DesktopNetworkClient.js"
 import { DesktopNativeCryptoFacade } from "./DesktopNativeCryptoFacade"
 import { DesktopTray } from "./tray/DesktopTray"
@@ -25,7 +25,7 @@ import { LocalShortcutManager } from "./electron-localshortcut/LocalShortcut"
 import { cryptoFns } from "./CryptoFns"
 import { DesktopConfigMigrator } from "./config/migrations/DesktopConfigMigrator"
 import { DesktopKeyStoreFacade } from "./DesktopKeyStoreFacade.js"
-import { SchedulerImpl } from "../common/utils/Scheduler.js"
+import { SchedulerImpl } from "@tutao/common"
 import { DesktopThemeFacade } from "./DesktopThemeFacade"
 import { BuildConfigKey, DesktopConfigKey, ProgrammingError } from "@tutao/app-env"
 import { DesktopNativeCredentialsFacade } from "./credentials/DesktopNativeCredentialsFacade.js"
@@ -62,9 +62,9 @@ import { SseStorage } from "./sse/SseStorage.js"
 import { DesktopSseDelay } from "./sse/reconnectDelay.js"
 import { KeychainEncryption } from "./credentials/KeychainEncryption.js"
 import { Argon2IDExports, SYMMETRIC_CIPHER_FACADE } from "@tutao/crypto"
-import { DelayedImpls, exposeLocalDelayed } from "../common/WorkerProxy.js"
-import { DefaultDateProvider } from "../date/CalendarUtils.js"
-import { AlarmScheduler } from "../date/AlarmScheduler.js"
+import { DelayedImpls, exposeLocalDelayed } from "@tutao/common"
+import { DefaultDateProvider } from "@tutao/date"
+import { AlarmScheduler } from "@tutao/date"
 import { DesktopExternalCalendarFacade } from "./ipc/DesktopExternalCalendarFacade.js"
 import { customFetch } from "./net/NetAgent"
 import { DesktopMailImportFacade } from "./mailimport/DesktopMailImportFacade.js"
@@ -148,7 +148,7 @@ if (opts.registerAsMailHandler && opts.unregisterAsMailHandler) {
 const err: DesktopErrorHandler = new DesktopErrorHandler(desktopUtils)
 
 async function createComponents(): Promise<Components> {
-	const en = (await import("../translations/en.js")).default
+	const en = (await import("@tutao/translations")).default
 	lang.init(en)
 	preselectGnomeLibsecret(electron)
 	const secretStorage = new SafeStorageSecretStorage(electron, fs, path)

@@ -1,9 +1,9 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "../gui-base/Dialog"
-import type { Translation, TranslationKey } from "../main/misc/LanguageViewModel"
-import { lang } from "../main/misc/LanguageViewModel"
-import { isMailAddress } from "../main/misc/FormatValidator"
-import { formatBirthdayNumeric, formatContactDate } from "../main/contactsFunctionality/ContactUtils.js"
+import { Dialog } from "@tutao/gui-base"
+import type { Translation, TranslationKey } from "@tutao/main"
+import { lang } from "@tutao/main"
+import { isMailAddress } from "@tutao/main"
+import { formatBirthdayNumeric, formatContactDate } from "@tutao/main"
 import {
 	assertMainOrNode,
 	ContactAddressType,
@@ -19,11 +19,11 @@ import {
 } from "@tutao/app-env"
 import { clone, timestampToGeneratedId, tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertNotNull, downcast, findAndRemove, lastIndex, lastThrow, noOp, typedEntries } from "@tutao/utils"
-import { windowFacade } from "../main/misc/WindowFacade"
+import { windowFacade } from "@tutao/main"
 import * as restError from "@tutao/rest-client/error"
-import type { ButtonAttrs } from "../gui-base/Button.js"
-import { ButtonType } from "../gui-base/Button.js"
-import { birthdayToIsoDate } from "../common/utils/BirthdayUtils"
+import type { ButtonAttrs } from "@tutao/gui-base"
+import { ButtonType } from "@tutao/gui-base"
+import { birthdayToIsoDate } from "@tutao/common"
 import {
 	ContactCustomDateTypeToLabel,
 	ContactCustomWebsiteTypeToLabel,
@@ -40,16 +40,16 @@ import {
 	getContactRelationshipTypeToLabel,
 	getContactSocialTypeLabel,
 } from "./view/ContactGuiUtils"
-import { parseBirthday } from "../date-gui/DateParser"
-import type { LegacyTextFieldAttrs } from "../gui-base/LegacyTextField.js"
-import { Autocapitalize, Autocomplete, LegacyTextField, LegacyTextFieldType } from "../gui-base/LegacyTextField.js"
-import { EntityClient } from "../network/EntityClient"
+import { parseBirthday } from "@tutao/date-gui"
+import type { LegacyTextFieldAttrs } from "@tutao/gui-base"
+import { Autocapitalize, Autocomplete, LegacyTextField, LegacyTextFieldType } from "@tutao/gui-base"
+import { EntityClient } from "@tutao/network"
 import { AggregateEditorAttrs, ContactAggregateEditor } from "./ContactAggregateEditor"
-import { DefaultAnimationTime } from "../main/gui/animation/Animations"
-import { DialogHeaderBarAttrs } from "../gui-base/DialogHeaderBar"
-import { locator } from "../date-gui/CommonLocator.js"
-import { formatDate } from "../main/misc/Formatter.js"
-import { PasswordField } from "../main/misc/passwords/PasswordField.js"
+import { DefaultAnimationTime } from "@tutao/main"
+import { DialogHeaderBarAttrs } from "@tutao/gui-base"
+import { locator } from "@tutao/date-gui"
+import { formatDate } from "@tutao/main"
+import { PasswordField } from "@tutao/main"
 
 assertMainOrNode()
 

@@ -1,24 +1,19 @@
 import { clone, tutanotaTypeRefs } from "@tutao/typerefs"
-import {
-	addDaysForRecurringEvent,
-	calendarEventHasMoreThanOneOccurrencesLeft,
-	CalendarTimeRange,
-	getStartOfDayWithZone,
-} from "../../../../date/CalendarUtils.js"
+import { addDaysForRecurringEvent, calendarEventHasMoreThanOneOccurrencesLeft, CalendarTimeRange, getStartOfDayWithZone } from "@tutao/date"
 import { CalendarEventModel, CalendarOperation, EventSaveResult, EventType, getNonOrganizerAttendees } from "../eventeditor-model/CalendarEventModel.js"
 import * as restError from "@tutao/rest-client/error"
 import { CalendarInfoBase, CalendarModel } from "../../model/CalendarModel.js"
 import { CalendarAttendeeStatus, EndType, ProgrammingError } from "@tutao/app-env"
 import m from "mithril"
 import { deepEqual, incrementDate, isNotEmpty, LazyLoaded, Thunk } from "@tutao/utils"
-import { CalendarEventUidIndexEntry } from "../../../../worker-lazy/CalendarFacade.js"
+import { CalendarEventUidIndexEntry } from "@tutao/worker-lazy"
 import { EventEditorDialog } from "../eventeditor-view/CalendarEventEditDialog.js"
-import { convertTextToHtml } from "../../../../main/misc/Formatter.js"
-import { prepareCalendarDescription } from "../../../../common/utils/CommonCalendarUtils.js"
-import { SearchToken } from "../../../../common/utils/QueryTokenUtils"
-import { lang } from "../../../../main/misc/LanguageViewModel.js"
-import { EventWrapper } from "../../../../calendar-view/CalendarViewModel"
-import { CalendarInviteHandler } from "../../../../calendar-view/CalendarInvites"
+import { convertTextToHtml } from "@tutao/main"
+import { prepareCalendarDescription } from "@tutao/common"
+import { SearchToken } from "@tutao/common"
+import { lang } from "@tutao/main"
+import { EventWrapper } from "@tutao/calendar-view"
+import { CalendarInviteHandler } from "@tutao/calendar-view"
 
 /**
  * makes decisions about which operations are available from the popup and knows how to implement them depending on the event's type.
@@ -373,7 +368,7 @@ export class CalendarEventPreviewViewModel {
 	}
 
 	async sanitizeDescription(): Promise<void> {
-		const { getHtmlSanitizer } = await import("../../../../sanitizer/HtmlSanitizer.js")
+		const { getHtmlSanitizer } = await import("@tutao/sanitizer")
 		this.sanitizedDescription = prepareCalendarDescription(
 			this.calendarEvent.description,
 			(s) =>

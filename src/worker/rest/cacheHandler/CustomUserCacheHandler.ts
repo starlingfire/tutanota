@@ -1,9 +1,9 @@
-import { CustomCacheHandler } from "../../../local-store/CustomCacheHandler"
+import { CustomCacheHandler } from "@tutao/local-store"
 import { isSameId, sysTypeRefs } from "@tutao/typerefs"
 import { difference } from "@tutao/utils"
-import { SpamClassifierStorageFacade } from "../../../worker-lazy/SpamClassifierStorageFacade"
+import { SpamClassifierStorageFacade } from "@tutao/worker-lazy"
 import { GroupType } from "@tutao/app-env"
-import { CacheStorage } from "../../../local-store/CacheStorage"
+import { CacheStorage } from "@tutao/local-store"
 
 /**
  * Handles tracking dropped memberships for users by clearing entities the user no longer has access to.

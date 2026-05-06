@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { lang } from "../../../main/misc/LanguageViewModel"
-import { SectionButton } from "../../../gui-base/buttons/SectionButton"
-import { px, size } from "../../../main/gui/size"
-import { Card } from "../../../gui-base/Card"
+import { lang } from "@tutao/main"
+import { SectionButton } from "@tutao/gui-base"
+import { px, size } from "@tutao/main"
+import { Card } from "@tutao/gui-base"
 import { KeyVerificationModel } from "../KeyVerificationModel"
 import { IdentityKeyVerificationMethod } from "@tutao/app-env"
 

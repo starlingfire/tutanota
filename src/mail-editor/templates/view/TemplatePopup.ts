@@ -1,36 +1,36 @@
 import m, { Children } from "mithril"
-import type { ModalComponent } from "../../../gui-base/Modal"
-import { modal } from "../../../gui-base/Modal"
-import { px } from "../../../main/gui/size"
-import type { Shortcut } from "../../../main/misc/KeyManager"
-import { isKeyPressed } from "../../../main/misc/KeyManager"
+import type { ModalComponent } from "@tutao/gui-base"
+import { modal } from "@tutao/gui-base"
+import { px } from "@tutao/main"
+import type { Shortcut } from "@tutao/main"
+import { isKeyPressed } from "@tutao/main"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { Keys, ShareCapability } from "@tutao/app-env"
 import { TemplatePopupResultRow } from "./TemplatePopupResultRow.js"
-import { Icons } from "../../../gui-base/icons/Icons"
+import { Icons } from "@tutao/gui-base"
 import { TemplateExpander } from "./TemplateExpander.js"
-import type { LanguageCode } from "../../../main/misc/LanguageViewModel"
-import { lang, languageByCode } from "../../../main/misc/LanguageViewModel"
-import type { windowSizeListener } from "../../../main/misc/WindowFacade"
-import { windowFacade } from "../../../main/misc/WindowFacade"
+import type { LanguageCode } from "@tutao/main"
+import { lang, languageByCode } from "@tutao/main"
+import type { windowSizeListener } from "@tutao/main"
+import { windowFacade } from "@tutao/main"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import type { ButtonAttrs } from "../../../gui-base/Button.js"
-import { Button, ButtonColor, ButtonType } from "../../../gui-base/Button.js"
+import type { ButtonAttrs } from "@tutao/gui-base"
+import { Button, ButtonColor, ButtonType } from "@tutao/gui-base"
 import { SELECT_NEXT_TEMPLATE, SELECT_PREV_TEMPLATE, TEMPLATE_SHORTCUT_PREFIX, TemplatePopupModel } from "../model/TemplatePopupModel.js"
-import { attachDropdown, DomRectReadOnlyPolyfilled } from "../../../gui-base/Dropdown.js"
+import { attachDropdown, DomRectReadOnlyPolyfilled } from "@tutao/gui-base"
 import { debounce, downcast, neverNull } from "@tutao/utils"
-import { locator } from "../../../date-gui/CommonLocator"
+import { locator } from "@tutao/date-gui"
 import { TemplateSearchBar } from "./TemplateSearchBar.js"
 import { Editor } from "../../editor/Editor"
-import { getSharedGroupName, hasCapabilityOnGroup } from "../../../sharing/GroupUtils"
+import { getSharedGroupName, hasCapabilityOnGroup } from "@tutao/sharing"
 import { createInitialTemplateListIfAllowed } from "../TemplateGroupUtils.js"
-import { getConfirmation } from "../../../gui-base/GuiUtils"
-import { ScrollSelectList } from "../../../main/gui/ScrollSelectList"
-import { IconButton, IconButtonAttrs } from "../../../gui-base/IconButton.js"
+import { getConfirmation } from "@tutao/gui-base"
+import { ScrollSelectList } from "@tutao/main"
+import { IconButton, IconButtonAttrs } from "@tutao/gui-base"
 import { TEMPLATE_LIST_ENTRY_WIDTH, TEMPLATE_POPUP_HEIGHT, TEMPLATE_POPUP_TWO_COLUMN_MIN_WIDTH } from "./TemplateConstants.js"
 
-import { PosRect } from "../../../native-bridge/shared/PosRect"
+import { PosRect } from "@tutao/native-bridge/shared"
 
 type EmailTemplate = tutanotaTypeRefs.EmailTemplate
 
@@ -473,7 +473,7 @@ export class TemplatePopup implements ModalComponent {
 	}
 
 	showTemplateEditor(templateToEdit: EmailTemplate | null, groupRoot: tutanotaTypeRefs.TemplateGroupRoot) {
-		import("../../../mail-settings/TemplateEditor.js").then((editor) => {
+		import("@tutao/mail-settings").then((editor) => {
 			editor.showTemplateEditor(templateToEdit, groupRoot)
 		})
 	}

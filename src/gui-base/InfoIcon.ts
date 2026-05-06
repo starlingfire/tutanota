@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { px } from "../main/gui/size.js"
-import { isKeyPressed } from "../main/misc/KeyManager.js"
+import { px } from "@tutao/main"
+import { isKeyPressed } from "@tutao/main"
 import { Keys, TabIndex } from "@tutao/app-env"
 
 export interface InfoIconAttrs {

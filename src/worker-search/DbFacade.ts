@@ -1,7 +1,7 @@
-import { DbError } from "../common-min/DbError"
+import { DbError } from "@tutao/common-min"
 import { defer, DeferredObject, delay, downcast, LazyLoaded, newPromise, stringToUtf8Uint8Array, uint8ArrayToBase64 } from "@tutao/utils"
-import { IndexingNotSupportedError } from "../common-min/IndexingNotSupportedError"
-import { QuotaExceededError } from "../common-min/QuotaExceededError"
+import { IndexingNotSupportedError } from "@tutao/common-min"
+import { QuotaExceededError } from "@tutao/common-min"
 import { IndexName, ObjectStoreName } from "./IndexTables.js"
 import { sha256Hash } from "@tutao/crypto"
 

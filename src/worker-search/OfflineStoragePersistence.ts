@@ -1,13 +1,13 @@
 import { SqlCipherFacade } from "@tutao/native-bridge/common"
-import { sql } from "../local-store/Sql"
-import { SqlValue, untagSqlObject, untagSqlValue } from "../typerefs/SqlValue"
+import { sql } from "@tutao/local-store"
+import { SqlValue, untagSqlObject, untagSqlValue } from "@tutao/typerefs"
 import { NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import { MailWithDetailsAndAttachments } from "./MailIndexerBackend"
 import { getTypeString, TypeRef } from "@tutao/typerefs"
 import { elementIdPart, ListElementEntity, listIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
-import { htmlToText } from "../common/utils/IndexUtils"
-import { getMailBodyText } from "../common/CommonMailUtils"
-import type { OfflineStorageTable } from "../local-store/OfflineStorage"
+import { htmlToText } from "@tutao/common"
+import { getMailBodyText } from "@tutao/common"
+import type { OfflineStorageTable } from "@tutao/local-store"
 import { GroupType } from "@tutao/app-env"
 
 export const SearchTableDefinitions: Record<string, OfflineStorageTable> = Object.freeze({

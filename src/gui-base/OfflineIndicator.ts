@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { isSameDayOfDate, noOp } from "@tutao/utils"
-import { lang } from "../main/misc/LanguageViewModel"
+import { lang } from "@tutao/main"
 
 export const enum OfflineIndicatorState {
 	Offline = 0,

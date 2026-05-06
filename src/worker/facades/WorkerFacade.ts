@@ -1,5 +1,5 @@
 import { aes256RandomKey, keyToBase64 } from "@tutao/crypto"
-import { Logger } from "../../common-min/Logger.js"
+import { Logger } from "@tutao/common-min"
 
 /**
  *  Loose collection of functions that should be run on the worker side e.g. because they take too much time and don't belong anywhere else.
@@ -22,7 +22,7 @@ export class WorkerFacade {
 	}
 
 	async urlify(html: string): Promise<string> {
-		const { urlify } = await import("../../linkify/Urlifier.js")
+		const { urlify } = await import("@tutao/linkify")
 		return urlify(html)
 	}
 }

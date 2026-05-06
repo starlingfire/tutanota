@@ -1,4 +1,4 @@
-import { DomainConfigProvider } from "../../../common/DomainConfigProvider.js"
+import { DomainConfigProvider } from "@tutao/common"
 import { Const } from "@tutao/app-env"
 
 /**

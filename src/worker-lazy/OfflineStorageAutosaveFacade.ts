@@ -1,8 +1,8 @@
 import { AutosaveFacade, decodeLocalAutosavedDraftData, encodeLocalAutosavedDraftData, LOCAL_DRAFT_KEY, LocalAutosavedDraftData } from "./AutosaveFacade"
 import { SqlCipherFacade } from "@tutao/native-bridge/common"
-import { sql } from "../local-store/Sql"
+import { sql } from "@tutao/local-store"
 import { untagSqlObject } from "@tutao/typerefs"
-import type { OfflineStorageTable } from "../local-store/OfflineStorage"
+import type { OfflineStorageTable } from "@tutao/local-store"
 
 export const AutosaveDraftsTableDefinitions: Record<string, OfflineStorageTable> = Object.freeze({
 	autosave_drafts: {

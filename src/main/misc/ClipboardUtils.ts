@@ -1,4 +1,4 @@
-import { client } from "../../app-env/boot/ClientDetector"
+import { client } from "@tutao/app-env"
 
 import { newPromise } from "@tutao/utils"
 

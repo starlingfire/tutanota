@@ -1,36 +1,36 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { lang } from "../main/misc/LanguageViewModel"
+import { lang } from "@tutao/main"
 
 import { Keys } from "@tutao/app-env"
 import { getElementId, getLetId, haveSameId, tutanotaTypeRefs } from "@tutao/typerefs"
-import { component_size } from "../main/gui/size"
-import { styles } from "../main/gui/styles"
-import { Icon } from "../gui-base/Icon"
-import { Icons } from "../gui-base/icons/Icons"
-import type { ButtonAttrs } from "../gui-base/Button.js"
-import { Button, ButtonColor, ButtonType } from "../gui-base/Button.js"
-import { Dialog } from "../gui-base/Dialog"
+import { component_size } from "@tutao/main"
+import { styles } from "@tutao/main"
+import { Icon } from "@tutao/gui-base"
+import { Icons } from "@tutao/gui-base"
+import type { ButtonAttrs } from "@tutao/gui-base"
+import { Button, ButtonColor, ButtonType } from "@tutao/gui-base"
+import { Dialog } from "@tutao/gui-base"
 import { assertNotNull, AsyncResult, downcast, neverNull, newPromise, promiseMap } from "@tutao/utils"
-import { locator } from "../date-gui/CommonLocator"
+import { locator } from "@tutao/date-gui"
 import { promptAndDeleteMails } from "./MailGuiUtils"
 import { MailRow } from "./MailRow"
-import { makeTrackedProgressMonitor } from "../common/utils/ProgressMonitor"
+import { makeTrackedProgressMonitor } from "@tutao/common"
 import { generateMailFile, getMailExportMode } from "./export/Exporter"
-import { deduplicateFilenames } from "../common/utils/FileUtils"
+import { deduplicateFilenames } from "@tutao/common"
 import { downloadMailBundle } from "./export/Bundler"
-import { ListColumnWrapper } from "../main/gui/ListColumnWrapper"
+import { ListColumnWrapper } from "@tutao/main"
 import { assertMainOrNode, MailSetKind, SystemFolderType } from "@tutao/app-env"
 import { MailViewModel } from "./MailViewModel.js"
-import { List, ListAttrs, ListSwipeDecision, MultiselectMode, RenderConfig, SwipeConfiguration } from "../gui-base/List.js"
-import ColumnEmptyMessageBox from "../gui-base/ColumnEmptyMessageBox.js"
-import { theme } from "../main/gui/theme.js"
-import { VirtualRow } from "../gui-base/ListUtils.js"
-import { isKeyPressed } from "../main/misc/KeyManager.js"
-import { mailLocator } from "../main/mailLocator.js"
+import { List, ListAttrs, ListSwipeDecision, MultiselectMode, RenderConfig, SwipeConfiguration } from "@tutao/gui-base"
+import { ColumnEmptyMessageBox } from "@tutao/gui-base"
+import { theme } from "@tutao/main"
+import { VirtualRow } from "@tutao/gui-base"
+import { isKeyPressed } from "@tutao/main"
+import { mailLocator } from "@tutao/main"
 import { canDoDragAndDropExport } from "./MailViewerUtils.js"
-import { isDraft, isMailMovable, isOfTypeOrSubfolderOf } from "../main/mail/model/MailChecks.js"
-import { DropType } from "../gui-base/GuiUtils"
-import { ListElementListModel } from "../main/misc/ListElementListModel"
+import { isDraft, isMailMovable, isOfTypeOrSubfolderOf } from "@tutao/main"
+import { DropType } from "@tutao/gui-base"
+import { ListElementListModel } from "@tutao/main"
 import { generateExportFileName } from "./export/emlUtils.js"
 
 assertMainOrNode()
@@ -269,7 +269,7 @@ export class MailListView implements Component<MailListViewAttrs> {
 			new Set(downloaded.map((f) => f.fileName)),
 		)
 
-		const { getHtmlSanitizer } = await import("../sanitizer/HtmlSanitizer")
+		const { getHtmlSanitizer } = await import("@tutao/sanitizer")
 		const htmlSanitizer = getHtmlSanitizer()
 		const [newFiles, existingFiles] = await Promise.all([
 			// Download all the files that need downloading, wait for them, and then return the filename

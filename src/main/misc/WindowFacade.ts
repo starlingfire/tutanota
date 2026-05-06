@@ -1,7 +1,7 @@
 import m, { Params } from "mithril"
 import { assertMainOrNodeBoot, isAdminClient } from "@tutao/app-env"
 import { lang } from "./LanguageViewModel"
-import { client } from "../../app-env/boot/ClientDetector"
+import { client } from "@tutao/app-env"
 import { isSessionStorageAvailable, remove } from "@tutao/utils"
 import { WebsocketConnectivityModel } from "./WebsocketConnectivityModel.js"
 import { LoginController } from "../LoginController.js"
@@ -245,7 +245,7 @@ export class WindowFacade {
 			}
 		}
 		if (isApp() || isDesktop() || isAdminClient()) {
-			const { locator } = await import("../../date-gui/CommonLocator")
+			const { locator } = await import("@tutao/date-gui")
 			await locator.commonSystemFacade.reload(stringifiedArgs)
 		} else {
 			if (isSessionStorageAvailable()) {

@@ -1,10 +1,10 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { BaseButton, BaseButtonAttrs } from "./BaseButton.js"
-import { lang, MaybeTranslation } from "../../main/misc/LanguageViewModel.js"
+import { lang, MaybeTranslation } from "@tutao/main"
 import { AllIcons, Icon } from "../Icon.js"
-import { theme } from "../../main/gui/theme.js"
-import { styles } from "../../main/gui/styles.js"
-import { component_size, px } from "../../main/gui/size.js"
+import { theme } from "@tutao/main"
+import { styles } from "@tutao/main"
+import { component_size, px } from "@tutao/main"
 
 export interface BubbleButtonAttrs {
 	label: MaybeTranslation

@@ -1,5 +1,5 @@
 import { noOp } from "@tutao/utils"
-import { CalendarNotificationIcon, MailNotificationIcon } from "../../gui-base/icons/Icons.js"
+import { CalendarNotificationIcon, MailNotificationIcon } from "@tutao/gui-base"
 import { isApp, isDesktop } from "@tutao/app-env"
 
 export const enum NotificationType {

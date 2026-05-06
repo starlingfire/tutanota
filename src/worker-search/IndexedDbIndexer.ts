@@ -21,19 +21,19 @@ import {
 import type { DatabaseEntry, DbKey, DbTransaction } from "./DbFacade.js"
 import { b64UserIdHash, DbFacade } from "./DbFacade.js"
 import { contains, defer, downcast, isNotNull, millisToDays, neverNull, promiseMap } from "@tutao/utils"
-import { filterIndexMemberships } from "../common/utils/IndexUtils.js"
+import { filterIndexMemberships } from "@tutao/common"
 import type { GroupData } from "./SearchTypes.js"
 import { IndexingErrorReason } from "./SearchTypes.js"
 import { ContactIndexer } from "./ContactIndexer.js"
 import { MailIndexer } from "./MailIndexer.js"
 import { IndexerCore } from "./IndexerCore.js"
-import { DbError } from "../common-min/DbError.js"
-import type { QueuedBatch } from "../worker/EventQueue.js"
-import { EventQueue } from "../worker/EventQueue.js"
-import { MembershipRemovedError } from "../common-min/MembershipRemovedError.js"
-import { InvalidDatabaseStateError } from "../common-min/InvalidDatabaseStateError.js"
-import { EntityClient } from "../network/EntityClient.js"
-import { deleteObjectStores } from "../worker/utils/DbUtils.js"
+import { DbError } from "@tutao/common-min"
+import type { QueuedBatch } from "@tutao/worker"
+import { EventQueue } from "@tutao/worker"
+import { MembershipRemovedError } from "@tutao/common-min"
+import { InvalidDatabaseStateError } from "@tutao/common-min"
+import { EntityClient } from "@tutao/network"
+import { deleteObjectStores } from "@tutao/worker"
 import {
 	_encryptKeyWithVersionedKey,
 	aes256EncryptSearchIndexEntry,
@@ -45,7 +45,7 @@ import {
 	random,
 	VersionedKey,
 } from "@tutao/crypto"
-import { InfoMessageHandler } from "../main/gui/InfoMessageHandler.js"
+import { InfoMessageHandler } from "@tutao/main"
 import {
 	ElementDataOS,
 	EncryptedIndexerMetaData,
@@ -57,13 +57,13 @@ import {
 	SearchIndexWordsIndex,
 	SearchTermSuggestionsOS,
 } from "./IndexTables.js"
-import { KeyLoaderFacade } from "../worker/facades/KeyLoaderFacade.js"
-import { getIndexerMetaData, updateEncryptionMetadata } from "../worker-lazy/ConfigurationDatabase.js"
+import { KeyLoaderFacade } from "@tutao/worker"
+import { getIndexerMetaData, updateEncryptionMetadata } from "@tutao/worker-lazy"
 import { Indexer, IndexerInitParams } from "./Indexer"
 import { EncryptedDbWrapper } from "./EncryptedDbWrapper"
-import { DateProvider } from "../utils/DateProvider"
-import { IndexingNotSupportedError } from "../common-min/IndexingNotSupportedError"
-import { OutOfSyncError } from "../local-store/OutOfSyncError"
+import { DateProvider } from "@tutao/utils"
+import { IndexingNotSupportedError } from "@tutao/common-min"
+import { OutOfSyncError } from "@tutao/local-store"
 
 export type InitParams = {
 	user: sysTypeRefs.User

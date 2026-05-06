@@ -1,9 +1,9 @@
-import type { Dialog } from "../../gui-base/Dialog.js"
+import type { Dialog } from "@tutao/gui-base"
 import { lang } from "../misc/LanguageViewModel.js"
-import { ButtonType } from "../../gui-base/Button.js"
+import { ButtonType } from "@tutao/gui-base"
 import { copyToClipboard } from "../misc/ClipboardUtils.js"
 import m from "mithril"
-import { locator } from "../../date-gui/CommonLocator.js"
+import { locator } from "@tutao/date-gui"
 import { clientInfoString } from "../misc/ErrorReporter.js"
 import { isApp, isDesktop } from "@tutao/app-env"
 
@@ -34,7 +34,7 @@ ${entries.join("\n")}`
 }
 
 export async function showLogsDialog(logContent: string) {
-	const { Dialog: dialog } = await import("../../gui-base/Dialog.js")
+	const { Dialog: dialog } = await import("@tutao/gui-base")
 
 	const dialogComponent: Dialog = dialog.editDialog(
 		{

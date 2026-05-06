@@ -10,19 +10,19 @@ import {
 	listIdPart,
 	tutanotaTypeRefs,
 } from "@tutao/typerefs"
-import { EntityClient } from "../../../network/EntityClient"
-import { ConversationPrefProvider } from "../../../mail-view/ConversationViewModel"
+import { EntityClient } from "@tutao/network"
+import { ConversationPrefProvider } from "@tutao/mail-view"
 import { assertMainOrNode, OperationType } from "@tutao/app-env"
 import { assertNotNull, compare, first, last, memoizedWithHiddenArgument } from "@tutao/utils"
-import { ListLoadingState, ListState } from "../../../gui-base/List"
+import { ListLoadingState, ListState } from "@tutao/gui-base"
 import Stream from "mithril/stream"
 import { MailModel } from "./MailModel"
-import { ListFetchResult } from "../../../gui-base/ListUtils"
+import { ListFetchResult } from "@tutao/gui-base"
 import { applyInboxRulesAndSpamPrediction, LoadedMail, MailSetListModel, resolveMailSetEntries } from "./MailSetListModel"
 import { ProcessInboxHandler } from "./ProcessInboxHandler"
 import { WebsocketConnectivityModel } from "../../misc/WebsocketConnectivityModel"
-import { isExpectedErrorForSynchronization, isOfflineError } from "../../../network/error/NetworkErrorUtils"
-import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
+import { isExpectedErrorForSynchronization, isOfflineError } from "@tutao/network"
+import { ExposedCacheStorage } from "@tutao/local-store"
 
 assertMainOrNode()
 

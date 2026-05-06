@@ -1,7 +1,7 @@
 import { AddressToName, MailAddressNameChanger } from "./MailAddressTableModel.js"
-import { MailboxModel } from "../../main/mailFunctionality/MailboxModel.js"
+import { MailboxModel } from "@tutao/main"
 import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { EntityClient } from "../../network/EntityClient.js"
+import { EntityClient } from "@tutao/network"
 import { findAndRemove } from "@tutao/utils"
 
 /** Name changer for personal mailbox of the currently logged-in user. */

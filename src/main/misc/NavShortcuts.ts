@@ -5,8 +5,8 @@ import { CALENDAR_PREFIX, CONTACTS_PREFIX, DRIVE_PREFIX, LogoutUrl, MAIL_PREFIX,
 import { showQuickActionBar } from "./quickactions/QuickActionBar"
 import { LoginController } from "../LoginController"
 import { QuickActionsModel } from "./quickactions/QuickActionsModel"
-import { SessionType } from "../../app-env/SessionType"
-import { isDriveEnabled } from "../../common/drive/DriveUtils"
+import { SessionType } from "@tutao/app-env"
+import { isDriveEnabled } from "@tutao/common"
 
 export function setupNavShortcuts({ quickActionsModel, logins }: { quickActionsModel: () => Promise<QuickActionsModel>; logins: LoginController }) {
 	function hasInAppNavigation() {

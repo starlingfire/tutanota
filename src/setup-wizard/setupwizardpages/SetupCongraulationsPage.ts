@@ -1,6 +1,6 @@
 import m, { Children } from "mithril"
-import { WizardPageAttrs, WizardPageN } from "../../gui-base/WizardDialog.js"
-import { lang, type TranslationKey } from "../../main/misc/LanguageViewModel.js"
+import { WizardPageAttrs, WizardPageN } from "@tutao/gui-base"
+import { lang, type TranslationKey } from "@tutao/main"
 import { SetupPageLayout } from "./SetupPageLayout.js"
 
 export class SetupCongratulationsPage implements WizardPageN<null> {

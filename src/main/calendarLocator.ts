@@ -16,35 +16,35 @@ import {
 import { EventController } from "./EventController.js"
 import { type MailboxDetail, MailboxModel } from "./mailFunctionality/MailboxModel.js"
 import { ContactModel } from "./contactsFunctionality/ContactModel.js"
-import { EntityClient } from "../network/EntityClient.js"
+import { EntityClient } from "@tutao/network"
 import { ProgressTracker } from "./ProgressTracker.js"
 import { CredentialsProvider } from "./misc/credentials/CredentialsProvider.js"
 import { bootstrapWorker, WorkerClient } from "./WorkerClient.js"
 import { CALENDAR_MIME_TYPE, FileController } from "./file/FileController.js"
 import { SecondFactorHandler } from "./misc/2fa/SecondFactorHandler.js"
 import { WebauthnClient } from "./misc/2fa/webauthn/WebauthnClient.js"
-import { LoginFacade } from "../worker/facades/LoginFacade.js"
+import { LoginFacade } from "@tutao/worker"
 import { LoginController } from "./LoginController.js"
 import { AppHeaderAttrs, Header } from "./gui/Header.js"
-import { CustomerFacade } from "../worker-lazy/CustomerFacade.js"
-import { GiftCardFacade } from "../worker-lazy/GiftCardFacade.js"
-import { GroupManagementFacade } from "../worker-lazy/GroupManagementFacade.js"
-import { ConfigurationDatabase } from "../worker-lazy/ConfigurationDatabase.js"
-import { CalendarFacade } from "../worker-lazy/CalendarFacade.js"
-import { MailFacade } from "../worker-lazy/MailFacade.js"
-import { ShareFacade } from "../worker-lazy/ShareFacade.js"
-import { CounterFacade } from "../network/CounterFacade.js"
-import { BookingFacade } from "../worker-lazy/BookingFacade.js"
-import { MailAddressFacade } from "../worker-lazy/MailAddressFacade.js"
-import { BlobFacade } from "../worker-lazy/BlobFacade.js"
-import { UserManagementFacade } from "../worker-lazy/UserManagementFacade.js"
-import { RecoverCodeFacade } from "../worker-lazy/RecoverCodeFacade.js"
-import { ContactFacade } from "../worker-lazy/ContactFacade.js"
+import { CustomerFacade } from "@tutao/worker-lazy"
+import { GiftCardFacade } from "@tutao/worker-lazy"
+import { GroupManagementFacade } from "@tutao/worker-lazy"
+import { ConfigurationDatabase } from "@tutao/worker-lazy"
+import { CalendarFacade } from "@tutao/worker-lazy"
+import { MailFacade } from "@tutao/worker-lazy"
+import { ShareFacade } from "@tutao/worker-lazy"
+import { CounterFacade } from "@tutao/network"
+import { BookingFacade } from "@tutao/worker-lazy"
+import { MailAddressFacade } from "@tutao/worker-lazy"
+import { BlobFacade } from "@tutao/worker-lazy"
+import { UserManagementFacade } from "@tutao/worker-lazy"
+import { RecoverCodeFacade } from "@tutao/worker-lazy"
+import { ContactFacade } from "@tutao/worker-lazy"
 import { UsageTestController } from "@tutao/usagetests"
 import { EphemeralUsageTestStorage, StorageBehavior, UsageTestModel } from "./misc/UsageTestModel.js"
 import { NewsModel } from "./misc/news/NewsModel.js"
-import { IServiceExecutor } from "../network/ServiceRequest.js"
-import { CryptoFacade } from "../worker/facades/CryptoFacade.js"
+import { IServiceExecutor } from "@tutao/network"
+import { CryptoFacade } from "@tutao/worker"
 import {
 	CommonSystemFacade,
 	ContactSuggestion,
@@ -61,79 +61,79 @@ import {
 	SqlCipherFacade,
 	ThemeFacade,
 } from "@tutao/native-bridge/common"
-import { WorkerFacade } from "../worker/facades/WorkerFacade.js"
+import { WorkerFacade } from "@tutao/worker"
 import { PageContextLoginListener } from "./PageContextLoginListener.js"
 import { WebsocketConnectivityModel } from "./misc/WebsocketConnectivityModel.js"
 import { OperationProgressTracker } from "./OperationProgressTracker.js"
 import { InfoMessageHandler } from "./gui/InfoMessageHandler.js"
-import { NativeInterfaces } from "../native-main/NativeInterfaceFactory.js"
-import { EntropyFacade } from "../worker/facades/EntropyFacade.js"
+import { NativeInterfaces } from "@tutao/native-main"
+import { EntropyFacade } from "@tutao/worker"
 import { assertNotNull, defer, DeferredObject, lazy, lazyAsync, LazyLoaded, lazyMemoized, noOp } from "@tutao/utils"
 import { RecipientsModel } from "./RecipientsModel.js"
-import { NoZoneDateProvider } from "../common/utils/NoZoneDateProvider.js"
+import { NoZoneDateProvider } from "@tutao/common"
 import { ClientModelInfo, ClientTypeModelResolver, tutanotaTypeRefs } from "@tutao/typerefs"
-import { SendMailModel } from "../mail-editor/SendMailModel.js"
-import { OfflineIndicatorViewModel } from "../gui-base/OfflineIndicatorViewModel.js"
+import { SendMailModel } from "@tutao/mail-editor"
+import { OfflineIndicatorViewModel } from "@tutao/gui-base"
 import { Router, ScopedRouter, ThrottledRouter } from "./gui/ScopedRouter.js"
 import { DeviceConfig, deviceConfig } from "./misc/DeviceConfig.js"
-import { CalendarSearchViewModel } from "../search/calendar/view/CalendarSearchViewModel.js"
-import { SearchRouter } from "../search/view/SearchRouter.js"
+import { CalendarSearchViewModel } from "@tutao/search"
+import { SearchRouter } from "@tutao/search"
 import { getEnabledMailAddressesWithUser } from "./mailFunctionality/SharedMailUtils.js"
-import { ShareableGroupType } from "../sharing/GroupUtils.js"
-import { ReceivedGroupInvitationsModel } from "../sharing/model/ReceivedGroupInvitationsModel.js"
-import { CalendarViewModel } from "../calendar-view/CalendarViewModel.js"
-import { CalendarEventModel, CalendarOperation } from "../date-gui/calendar/gui/eventeditor-model/CalendarEventModel.js"
-import { CalendarEventsRepository } from "../date/CalendarEventsRepository.js"
+import { ShareableGroupType } from "@tutao/sharing"
+import { ReceivedGroupInvitationsModel } from "@tutao/sharing"
+import { CalendarViewModel } from "@tutao/calendar-view"
+import { CalendarEventModel, CalendarOperation } from "@tutao/date-gui"
+import { CalendarEventsRepository } from "@tutao/date"
 import { showProgressDialog } from "./gui/dialogs/ProgressDialog.js"
 import { ContactSuggestionProvider, RecipientsSearchModel } from "./misc/RecipientsSearchModel.js"
-import { NativeInterfaceMain } from "../native-main/NativeInterfaceMain.js"
-import { NativePushServiceApp } from "../native-main/NativePushServiceApp.js"
-import { MailAddressNameChanger, MailAddressTableModel, UserInfo } from "../settings/mailaddress/MailAddressTableModel.js"
+import { NativeInterfaceMain } from "@tutao/native-main"
+import { NativePushServiceApp } from "@tutao/native-main"
+import { MailAddressNameChanger, MailAddressTableModel, UserInfo } from "@tutao/settings"
 import { DrawerMenuAttrs } from "./gui/nav/DrawerMenu.js"
-import { DomainConfigProvider } from "../common/DomainConfigProvider.js"
-import { CredentialRemovalHandler } from "../login/CredentialRemovalHandler.js"
-import { LoginViewModel } from "../login/LoginViewModel.js"
+import { DomainConfigProvider } from "@tutao/common"
+import { CredentialRemovalHandler } from "@tutao/login"
+import { LoginViewModel } from "@tutao/login"
 import { EntropyCollector } from "./EntropyCollector.js"
 import { notifications } from "./gui/Notifications.js"
 import { windowFacade } from "./misc/WindowFacade.js"
 import { BrowserWebauthn } from "./misc/2fa/webauthn/BrowserWebauthn.js"
 import { FileControllerBrowser } from "./file/FileControllerBrowser.js"
 import { FileControllerNative } from "./file/FileControllerNative.js"
-import { CalendarInfo, CalendarModel } from "../date-gui/calendar/model/CalendarModel.js"
-import { CalendarInviteHandler } from "../calendar-view/CalendarInvites.js"
-import { AlarmScheduler } from "../date/AlarmScheduler.js"
-import { SchedulerImpl } from "../common/utils/Scheduler.js"
-import type { CalendarEventPreviewViewModel } from "../date-gui/calendar/gui/eventpopup/CalendarEventPreviewViewModel.js"
-import { isCustomizationEnabledForCustomer } from "../common/utils/CustomerUtils.js"
-import { PostLoginActions } from "../login/PostLoginActions.js"
+import { CalendarInfo, CalendarModel } from "@tutao/date-gui"
+import { CalendarInviteHandler } from "@tutao/calendar-view"
+import { AlarmScheduler } from "@tutao/date"
+import { SchedulerImpl } from "@tutao/common"
+import type { CalendarEventPreviewViewModel } from "@tutao/date-gui"
+import { isCustomizationEnabledForCustomer } from "@tutao/common"
+import { PostLoginActions } from "@tutao/login"
 import { CredentialFormatMigrator } from "./misc/credentials/CredentialFormatMigrator.js"
 import { NativeThemeFacade, ThemeController, WebThemeFacade } from "./gui/ThemeController.js"
-import type { HtmlSanitizer } from "../sanitizer/HtmlSanitizer.js"
+import type { HtmlSanitizer } from "@tutao/sanitizer"
 import { theme } from "./gui/theme.js"
 import { CalendarSearchModel } from "./calendar/search/model/CalendarSearchModel.js"
-import { SearchIndexStateInfo } from "../worker-search/SearchTypes.js"
+import { SearchIndexStateInfo } from "@tutao/worker-search"
 import { CALENDAR_PREFIX } from "./misc/RouteChange.js"
-import { WorkerRandomizer } from "../worker/workerInterfaces.js"
-import type { CalendarContactPreviewViewModel } from "../date-gui/calendar/gui/eventpopup/CalendarContactPreviewViewModel.js"
+import { WorkerRandomizer } from "@tutao/worker"
+import type { CalendarContactPreviewViewModel } from "@tutao/date-gui"
 import { SyncTracker } from "./SyncTracker.js"
-import { KeyVerificationFacade } from "../worker-lazy/KeyVerificationFacade"
-import { getEventWithDefaultTimes, setNextHalfHour } from "../common/utils/CommonCalendarUtils.js"
-import { PublicEncryptionKeyProvider } from "../worker/facades/PublicEncryptionKeyProvider"
-import { CommonLocator } from "../date-gui/CommonLocator"
-import { SearchToken } from "../common/utils/QueryTokenUtils"
-import { GroupSettingsModel } from "../sharing/model/GroupSettingsModel"
-import { IdentityKeyCreator } from "../worker-lazy/IdentityKeyCreator"
-import { PublicIdentityKeyProvider } from "../worker/facades/PublicIdentityKeyProvider"
+import { KeyVerificationFacade } from "@tutao/worker-lazy"
+import { getEventWithDefaultTimes, setNextHalfHour } from "@tutao/common"
+import { PublicEncryptionKeyProvider } from "@tutao/worker"
+import { CommonLocator } from "@tutao/date-gui"
+import { SearchToken } from "@tutao/common"
+import { GroupSettingsModel } from "@tutao/sharing"
+import { IdentityKeyCreator } from "@tutao/worker-lazy"
+import { PublicIdentityKeyProvider } from "@tutao/worker"
 import { WhitelabelThemeGenerator } from "./gui/WhitelabelThemeGenerator"
-import type { AutosaveFacade, LocalAutosavedDraftData } from "../worker-lazy/AutosaveFacade"
+import type { AutosaveFacade, LocalAutosavedDraftData } from "@tutao/worker-lazy"
 import { lang } from "./misc/LanguageViewModel.js"
-import { DriveFacade } from "../worker-lazy/DriveFacade"
+import { DriveFacade } from "@tutao/worker-lazy"
 import { TransferProgressDispatcher } from "./TransferProgressDispatcher"
-import { CalendarEventUpdateCoordinator } from "../date-gui/calendar/model/CalendarEventUpdateCoordinator"
-import { ParsedEvent } from "../date-gui/ImportExportUtils"
-import { WebMobileFacade } from "../native-main/WebMobileFacade"
-import { SystemPermissionHandler } from "../native-main/SystemPermissionHandler"
-import { ExposedCacheStorage } from "../local-store/CacheStorage"
+import { CalendarEventUpdateCoordinator } from "@tutao/date-gui"
+import { ParsedEvent } from "@tutao/date-gui"
+import { WebMobileFacade } from "@tutao/native-main"
+import { SystemPermissionHandler } from "@tutao/native-main"
+import { ExposedCacheStorage } from "@tutao/local-store"
 import { AppType } from "@tutao/app-env"
 
 assertMainOrNode()
@@ -242,7 +242,7 @@ class CalendarLocator implements CommonLocator {
 	}
 
 	async searchViewModelFactory(): Promise<() => CalendarSearchViewModel> {
-		const { CalendarSearchViewModel } = await import("../search/calendar/view/CalendarSearchViewModel.js")
+		const { CalendarSearchViewModel } = await import("@tutao/search")
 		const redraw = await this.redraw()
 		const searchRouter = await this.scopedSearchRouter()
 		const calendarEventsRepository = await this.calendarEventsRepository()
@@ -266,23 +266,23 @@ class CalendarLocator implements CommonLocator {
 	readonly throttledRouter: lazy<Router> = lazyMemoized(() => new ThrottledRouter())
 
 	readonly scopedSearchRouter: lazyAsync<SearchRouter> = lazyMemoized(async () => {
-		const { SearchRouter } = await import("../search/view/SearchRouter.js")
+		const { SearchRouter } = await import("@tutao/search")
 		return new SearchRouter(new ScopedRouter(this.throttledRouter(), "/search"))
 	})
 
 	readonly unscopedSearchRouter: lazyAsync<SearchRouter> = lazyMemoized(async () => {
-		const { SearchRouter } = await import("../search/view/SearchRouter.js")
+		const { SearchRouter } = await import("@tutao/search")
 		return new SearchRouter(this.throttledRouter())
 	})
 
 	async receivedGroupInvitationsModel<TypeOfGroup extends ShareableGroupType>(groupType: TypeOfGroup): Promise<ReceivedGroupInvitationsModel<TypeOfGroup>> {
-		const { ReceivedGroupInvitationsModel } = await import("../sharing/model/ReceivedGroupInvitationsModel.js")
+		const { ReceivedGroupInvitationsModel } = await import("@tutao/sharing")
 		return new ReceivedGroupInvitationsModel<TypeOfGroup>(groupType, this.eventController, this.entityClient, this.logins)
 	}
 
 	readonly calendarViewModel = lazyMemoized<Promise<CalendarViewModel>>(async () => {
-		const { CalendarViewModel } = await import("../calendar-view/CalendarViewModel.js")
-		const { DefaultDateProvider } = await import("../date/CalendarUtils")
+		const { CalendarViewModel } = await import("@tutao/calendar-view")
+		const { DefaultDateProvider } = await import("@tutao/date")
 		const timeZone = new DefaultDateProvider().timeZone()
 		return new CalendarViewModel(
 			this.logins,
@@ -308,8 +308,8 @@ class CalendarLocator implements CommonLocator {
 	})
 
 	readonly calendarEventsRepository: lazyAsync<CalendarEventsRepository> = lazyMemoized(async () => {
-		const { CalendarEventsRepository } = await import("../date/CalendarEventsRepository.js")
-		const { DefaultDateProvider } = await import("../date/CalendarUtils")
+		const { CalendarEventsRepository } = await import("@tutao/date")
+		const { DefaultDateProvider } = await import("@tutao/date")
 		const timeZone = new DefaultDateProvider().timeZone()
 		return new CalendarEventsRepository(
 			await this.calendarModel(),
@@ -324,7 +324,7 @@ class CalendarLocator implements CommonLocator {
 
 	/** This ugly bit exists because CalendarEventWhoModel wants a sync factory. */
 	private async sendMailModelSyncFactory(mailboxDetails: MailboxDetail, mailboxProperties: tutanotaTypeRefs.MailboxProperties): Promise<() => SendMailModel> {
-		const { SendMailModel } = await import("../mail-editor/SendMailModel.js")
+		const { SendMailModel } = await import("@tutao/mail-editor")
 		const recipientsModel = await this.recipientsModel()
 		const dateProvider = await this.noZoneDateProvider()
 
@@ -365,9 +365,9 @@ class CalendarLocator implements CommonLocator {
 		responseTo: tutanotaTypeRefs.Mail | null,
 	): Promise<CalendarEventModel | null> {
 		const [{ makeCalendarEventModel }, { getTimeZone }, { calendarNotificationSender }] = await Promise.all([
-			import("../date-gui/calendar/gui/eventeditor-model/CalendarEventModel.js"),
-			import("../date/CalendarUtils.js"),
-			import("../calendar-view/CalendarNotificationSender.js"),
+			import("@tutao/date-gui"),
+			import("@tutao/date"),
+			import("@tutao/calendar-view"),
 		])
 		const sendMailModelFactory = await this.sendMailModelSyncFactory(mailboxDetail, mailboxProperties)
 		const showProgress = <T>(p: Promise<T>) => showProgressDialog("pleaseWait_msg", p)
@@ -397,7 +397,7 @@ class CalendarLocator implements CommonLocator {
 
 	private async contactSuggestionProvider(): Promise<ContactSuggestionProvider> {
 		if (isApp()) {
-			const { MobileContactSuggestionProvider } = await import("../native-main/MobileContactSuggestionProvider.js")
+			const { MobileContactSuggestionProvider } = await import("@tutao/native-main")
 			return new MobileContactSuggestionProvider(this.mobileContactsFacade)
 		} else {
 			return {
@@ -453,7 +453,7 @@ class CalendarLocator implements CommonLocator {
 	}
 
 	async mailAddressTableModelForOwnMailbox(): Promise<MailAddressTableModel> {
-		const { MailAddressTableModel } = await import("../settings/mailaddress/MailAddressTableModel.js")
+		const { MailAddressTableModel } = await import("@tutao/settings")
 		const nameChanger = await this.ownMailAddressNameChanger()
 		return new MailAddressTableModel(
 			this.entityClient,
@@ -468,7 +468,7 @@ class CalendarLocator implements CommonLocator {
 	}
 
 	async mailAddressTableModelForAdmin(mailGroupId: Id, userId: Id, userInfo: UserInfo): Promise<MailAddressTableModel> {
-		const { MailAddressTableModel } = await import("../settings/mailaddress/MailAddressTableModel.js")
+		const { MailAddressTableModel } = await import("@tutao/settings")
 		const nameChanger = await this.adminNameChanger(mailGroupId, userId)
 		return new MailAddressTableModel(
 			this.entityClient,
@@ -483,12 +483,12 @@ class CalendarLocator implements CommonLocator {
 	}
 
 	async ownMailAddressNameChanger(): Promise<MailAddressNameChanger> {
-		const { OwnMailAddressNameChanger } = await import("../settings/mailaddress/OwnMailAddressNameChanger.js")
+		const { OwnMailAddressNameChanger } = await import("@tutao/settings")
 		return new OwnMailAddressNameChanger(this.mailboxModel, this.entityClient)
 	}
 
 	async adminNameChanger(mailGroupId: Id, userId: Id): Promise<MailAddressNameChanger> {
-		const { AnotherUserMailAddressNameChanger } = await import("../settings/mailaddress/AnotherUserMailAddressNameChanger.js")
+		const { AnotherUserMailAddressNameChanger } = await import("@tutao/settings")
 		return new AnotherUserMailAddressNameChanger(this.mailAddressFacade, mailGroupId, userId)
 	}
 
@@ -505,7 +505,7 @@ class CalendarLocator implements CommonLocator {
 	}
 
 	async credentialsRemovalHandler(): Promise<CredentialRemovalHandler> {
-		const { NoopCredentialRemovalHandler, AppsCredentialRemovalHandler } = await import("../login/CredentialRemovalHandler.js")
+		const { NoopCredentialRemovalHandler, AppsCredentialRemovalHandler } = await import("@tutao/login")
 		return isBrowser()
 			? new NoopCredentialRemovalHandler()
 			: new AppsCredentialRemovalHandler(this.pushService, this.configFacade, async () => {
@@ -515,9 +515,9 @@ class CalendarLocator implements CommonLocator {
 	}
 
 	async loginViewModelFactory(): Promise<lazy<LoginViewModel>> {
-		const { LoginViewModel } = await import("../login/LoginViewModel.js")
+		const { LoginViewModel } = await import("@tutao/login")
 		const credentialsRemovalHandler = await calendarLocator.credentialsRemovalHandler()
-		const { MobileAppLock, NoOpAppLock } = await import("../login/AppLock.js")
+		const { MobileAppLock, NoOpAppLock } = await import("@tutao/login")
 		const appLock = isApp()
 			? new MobileAppLock(assertNotNull(this.nativeInterfaces).mobileSystemFacade, assertNotNull(this.nativeInterfaces).nativeCredentialsFacade)
 			: new NoOpAppLock()
@@ -677,19 +677,19 @@ class CalendarLocator implements CommonLocator {
 
 		this.Const = Const
 		if (!isBrowser()) {
-			const { WebDesktopFacade } = await import("../native-main/WebDesktopFacade")
-			const { WebMobileFacade } = await import("../native-main/WebMobileFacade.js")
-			const { WebCommonNativeFacade } = await import("../native-main/WebCommonNativeFacade.js")
-			const { WebInterWindowEventFacade } = await import("../native-main/WebInterWindowEventFacade.js")
+			const { WebDesktopFacade } = await import("@tutao/native-main")
+			const { WebMobileFacade } = await import("@tutao/native-main")
+			const { WebCommonNativeFacade } = await import("@tutao/native-main")
+			const { WebInterWindowEventFacade } = await import("@tutao/native-main")
 			const { WebAuthnFacadeSendDispatcher } = await import("@tutao/native-bridge/common")
-			const { createNativeInterfaces, createDesktopInterfaces } = await import("../native-main/NativeInterfaceFactory.js")
-			const { OpenCalendarHandler } = await import("../native-main/OpenCalendarHandler.js")
+			const { createNativeInterfaces, createDesktopInterfaces } = await import("@tutao/native-main")
+			const { OpenCalendarHandler } = await import("@tutao/native-main")
 			const openCalendarHandler = new OpenCalendarHandler(this.logins, async (mode: CalendarOperation, date: Date) => {
 				const mailboxDetail = await this.mailboxModel.getUserMailboxDetails()
 				const mailboxProperties = await this.mailboxModel.getMailboxProperties(mailboxDetail.mailboxGroupRoot)
 				return await this.calendarEventModel(mode, getEventWithDefaultTimes(setNextHalfHour(new Date(date))), mailboxDetail, mailboxProperties, null)
 			})
-			const { OpenSettingsHandler } = await import("../native-main/OpenSettingsHandler.js")
+			const { OpenSettingsHandler } = await import("@tutao/native-main")
 			const openSettingsHandler = new OpenSettingsHandler(this.logins)
 
 			this.transferProgressDispatcher = new TransferProgressDispatcher()
@@ -729,7 +729,7 @@ class CalendarLocator implements CommonLocator {
 					this.desktopSystemFacade = desktopInterfaces.desktopSystemFacade
 				}
 			} else if (isAndroidApp() || isIOSApp()) {
-				const { SystemPermissionHandler } = await import("../native-main/SystemPermissionHandler.js")
+				const { SystemPermissionHandler } = await import("@tutao/native-main")
 				this.systemPermissionHandler = new SystemPermissionHandler(this.systemFacade)
 				this.webAuthn = new WebauthnClient(new WebAuthnFacadeSendDispatcher(this.native), this.domainConfigProvider(), isApp())
 
@@ -819,7 +819,7 @@ class CalendarLocator implements CommonLocator {
 		const lazySanitizer =
 			env.mode === Mode.Test
 				? () => Promise.resolve(sanitizerStub as HtmlSanitizer)
-				: () => import("../sanitizer/HtmlSanitizer").then(({ getHtmlSanitizer }) => getHtmlSanitizer())
+				: () => import("@tutao/sanitizer").then(({ getHtmlSanitizer }) => getHtmlSanitizer())
 
 		this.themeController = new ThemeController(theme, selectedThemeFacade, lazySanitizer, AppType.Calendar, this.whitelabelThemeGenerator)
 
@@ -833,7 +833,7 @@ class CalendarLocator implements CommonLocator {
 		const files = await this.fileApp.getFilesMetaData(filesUris)
 		const areAllICSFiles = files.every((file) => file.mimeType === CALENDAR_MIME_TYPE)
 		if (areAllICSFiles) {
-			const { importCalendarFile, parseCalendarFile } = await import("../date-gui/CalendarImporter.js")
+			const { importCalendarFile, parseCalendarFile } = await import("@tutao/date-gui")
 
 			let parsedEvents: ParsedEvent[] = []
 			for (const fileRef of files) {
@@ -849,8 +849,8 @@ class CalendarLocator implements CommonLocator {
 	}
 
 	readonly calendarModel: () => Promise<CalendarModel> = lazyMemoized(async () => {
-		const { DefaultDateProvider } = await import("../date/CalendarUtils")
-		const { CalendarModel } = await import("../date-gui/calendar/model/CalendarModel")
+		const { DefaultDateProvider } = await import("@tutao/date")
+		const { CalendarModel } = await import("@tutao/date-gui")
 		const timeZone = new DefaultDateProvider().timeZone()
 		return new CalendarModel(
 			notifications,
@@ -877,15 +877,15 @@ class CalendarLocator implements CommonLocator {
 	})
 
 	readonly calendarInviteHandler: () => Promise<CalendarInviteHandler> = lazyMemoized(async () => {
-		const { CalendarInviteHandler } = await import("../calendar-view/CalendarInvites.js")
-		const { calendarNotificationSender } = await import("../calendar-view/CalendarNotificationSender.js")
+		const { CalendarInviteHandler } = await import("@tutao/calendar-view")
+		const { calendarNotificationSender } = await import("@tutao/calendar-view")
 		return new CalendarInviteHandler(this.mailboxModel, await this.calendarModel(), this.logins, calendarNotificationSender, (...arg) =>
 			this.sendMailModel(...arg),
 		)
 	})
 
 	readonly calendarEventUpdateCoordinator: () => Promise<CalendarEventUpdateCoordinator> = lazyMemoized(async () => {
-		const { CalendarEventUpdateCoordinator } = await import("../date-gui/calendar/model/CalendarEventUpdateCoordinator")
+		const { CalendarEventUpdateCoordinator } = await import("@tutao/date-gui")
 		const calendarModel = await this.calendarModel()
 		const connectivityModel: WebsocketConnectivityModel = this.connectivityModel
 		return new CalendarEventUpdateCoordinator(
@@ -899,8 +899,8 @@ class CalendarLocator implements CommonLocator {
 	})
 
 	private alarmScheduler: () => Promise<AlarmScheduler> = lazyMemoized(async () => {
-		const { AlarmScheduler } = await import("../date/AlarmScheduler")
-		const { DefaultDateProvider } = await import("../date/CalendarUtils")
+		const { AlarmScheduler } = await import("@tutao/date")
+		const { DefaultDateProvider } = await import("@tutao/date")
 		const dateProvider = new DefaultDateProvider()
 		return new AlarmScheduler(dateProvider, await this.scheduler())
 	})
@@ -915,9 +915,9 @@ class CalendarLocator implements CommonLocator {
 		calendars: ReadonlyMap<string, CalendarInfo>,
 		highlightedTokens: readonly SearchToken[],
 	): Promise<CalendarEventPreviewViewModel> {
-		const { findAttendeeInAddresses } = await import("../common/utils/CommonCalendarUtils.js")
-		const { getEventType } = await import("../date-gui/calendar/gui/CalendarGuiUtils.js")
-		const { CalendarEventPreviewViewModel } = await import("../date-gui/calendar/gui/eventpopup/CalendarEventPreviewViewModel.js")
+		const { findAttendeeInAddresses } = await import("@tutao/common")
+		const { getEventType } = await import("@tutao/date-gui")
+		const { CalendarEventPreviewViewModel } = await import("@tutao/date-gui")
 
 		const mailboxDetails = await this.mailboxModel.getUserMailboxDetails()
 
@@ -955,12 +955,12 @@ class CalendarLocator implements CommonLocator {
 		contact: tutanotaTypeRefs.Contact,
 		canEdit: boolean,
 	): Promise<CalendarContactPreviewViewModel> {
-		const { CalendarContactPreviewViewModel } = await import("../date-gui/calendar/gui/eventpopup/CalendarContactPreviewViewModel.js")
+		const { CalendarContactPreviewViewModel } = await import("@tutao/date-gui")
 		return new CalendarContactPreviewViewModel(event, contact, canEdit)
 	}
 
 	postLoginActions: () => Promise<PostLoginActions> = lazyMemoized(async () => {
-		const { PostLoginActions } = await import("../login/PostLoginActions")
+		const { PostLoginActions } = await import("@tutao/login")
 		return new PostLoginActions(
 			this.credentialsProvider,
 			this.secondFactorHandler,
@@ -980,7 +980,7 @@ class CalendarLocator implements CommonLocator {
 
 	showSetupWizard = async () => {
 		if (isApp()) {
-			const { showSetupWizard } = await import("../setup-wizard/SetupWizard.js")
+			const { showSetupWizard } = await import("@tutao/setup-wizard")
 			return showSetupWizard(
 				this.systemPermissionHandler,
 				this.webMobileFacade,
@@ -1036,7 +1036,7 @@ class CalendarLocator implements CommonLocator {
 	}
 
 	readonly groupSettingsModel: lazy<Promise<GroupSettingsModel>> = lazyMemoized(async () => {
-		const { GroupSettingsModel } = await import("../sharing/model/GroupSettingsModel.js")
+		const { GroupSettingsModel } = await import("@tutao/sharing")
 		return new GroupSettingsModel(this.entityClient, this.logins)
 	})
 }

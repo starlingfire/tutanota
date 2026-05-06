@@ -6,12 +6,12 @@ import {
 	DesktopGlobalDispatcher,
 	InterWindowEventFacadeSendDispatcher,
 } from "@tutao/native-bridge/common"
-import { Request } from "../../native-bridge/shared/MessageTypes"
+import { Request } from "@tutao/native-bridge/shared"
 import { ApplicationWindow } from "../ApplicationWindow.js"
 import { ElectronWebContentsTransport, IpcConfig } from "./ElectronWebContentsTransport.js"
-import { MessageDispatcher } from "../../native-bridge/shared/MessageDispatcher.js"
+import { MessageDispatcher } from "@tutao/native-bridge/shared"
 import { DesktopCommonSystemFacade } from "../DesktopCommonSystemFacade.js"
-import { objToError } from "../../common/utils/ErrorUtils"
+import { objToError } from "@tutao/common"
 
 export interface SendingFacades {
 	desktopFacade: DesktopFacade
