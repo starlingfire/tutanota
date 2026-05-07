@@ -14,7 +14,6 @@ import { assertNotNull, AsyncResult, downcast, neverNull, newPromise, promiseMap
 import { locator } from "../../../common/api/main/CommonLocator"
 import { promptAndDeleteMails } from "./MailGuiUtils"
 import { MailRow } from "./MailRow"
-import { makeTrackedProgressMonitor } from "../../../common/api/common/utils/ProgressMonitor"
 import { generateMailFile, getMailExportMode } from "../export/Exporter"
 import { deduplicateFilenames } from "../../../common/api/common/utils/FileUtils"
 import { downloadMailBundle } from "../export/Bundler"
@@ -32,6 +31,7 @@ import { isDraft, isMailMovable, isOfTypeOrSubfolderOf } from "../model/MailChec
 import { DropType } from "../../../common/gui/base/GuiUtils"
 import { ListElementListModel } from "../../../common/misc/ListElementListModel"
 import { generateExportFileName } from "../export/emlUtils.js"
+import { makeTrackedProgressMonitor } from "../../../common/api/common/utils/ProgressMonitor"
 
 assertMainOrNode()
 

@@ -3,12 +3,7 @@ import { identity } from "@tutao/utils"
 import { CloseEventBusOption } from "@tutao/app-env"
 import { ExposedEventBus } from "../api/worker/workerInterfaces.js"
 import { sysTypeRefs } from "@tutao/typerefs"
-import { WsConnectionState } from "@tutao/network"
-
-export interface WebsocketConnectivityListener {
-	updateWebSocketState(wsConnectionState: WsConnectionState): Promise<void>
-	onLeaderStatusMessageReceived(leaderStatus: sysTypeRefs.WebsocketLeaderStatus): Promise<void>
-}
+import { WebsocketConnectivityListener, WsConnectionState } from "@tutao/network"
 
 const TAG = "[WebsocketConnectivityModel]"
 

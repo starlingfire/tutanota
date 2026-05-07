@@ -47,8 +47,6 @@ import type { LoginController } from "../../../common/api/main/LoginController"
 import * as restError from "@tutao/rest-client/error"
 import { ParserError } from "../../../common/misc/parsing/ParserCombinator"
 import { ProgressTracker } from "../../../common/api/main/ProgressTracker"
-import type { IProgressMonitor } from "../../../common/api/common/utils/ProgressMonitor"
-import { NoopProgressMonitor } from "../../../common/api/common/utils/ProgressMonitor"
 import { EntityClient } from "../../../network/EntityClient"
 import type { MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import type { AlarmScheduler } from "../../../common/calendar/date/AlarmScheduler.js"
@@ -104,7 +102,7 @@ import { UserError } from "../../../common/api/main/UserError.js"
 import { LanguageViewModel } from "../../../common/misc/LanguageViewModel.js"
 import { NativePushServiceApp } from "../../../common/native/NativePushServiceApp.js"
 import { SyncDonePriority, SyncTracker } from "../../../common/api/main/SyncTracker.js"
-import { CacheMode } from "@tutao/network"
+import { CacheMode, ProgressMonitorInterface, NoopProgressMonitor } from "@tutao/network"
 import { getEnabledMailAddressesForGroupInfo } from "../../../network/GroupUtils"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel"
 import { formatNotificationForDisplay } from "../../../common/misc/Formatter"
@@ -177,13 +175,13 @@ export class CalendarModel {
 	private readonly userAlarmToAlarmInfo: Map<string, string> = new Map()
 	private readonly fileIdToSkippedCalendarEventUpdates: Map<Id, tutanotaTypeRefs.CalendarEventUpdate> = new Map()
 
-	private readProgressMonitor: Generator<IProgressMonitor>
+	private readProgressMonitor: Generator<ProgressMonitorInterface>
 
 	/**
 	 * Map from group id to CalendarInfo
 	 */
 	private readonly calendarInfos = new ObservableLazyLoaded<ReadonlyMap<Id, CalendarInfo>>(() => {
-		const monitor: IProgressMonitor = this.readProgressMonitor.next().value
+		const monitor: ProgressMonitorInterface = this.readProgressMonitor.next().value
 		const calendarInfoPromise = this.loadOrCreateCalendarInfo(monitor)
 		monitor.completed()
 		return calendarInfoPromise
@@ -338,7 +336,7 @@ export class CalendarModel {
 	}
 
 	/** Load map from group/groupRoot ID to the calendar info */
-	private async loadCalendarInfos(progressMonitor: IProgressMonitor): Promise<ReadonlyMap<Id, CalendarInfo>> {
+	private async loadCalendarInfos(progressMonitor: ProgressMonitorInterface): Promise<ReadonlyMap<Id, CalendarInfo>> {
 		const userController = this.logins.getUserController()
 
 		const notFoundMemberships: sysTypeRefs.GroupMembership[] = []
@@ -689,7 +687,7 @@ export class CalendarModel {
 		console.log(TAG, `${operationsLog.created} events created`)
 	}
 
-	private async loadOrCreateCalendarInfo(progressMonitor: IProgressMonitor): Promise<ReadonlyMap<Id, CalendarInfo>> {
+	private async loadOrCreateCalendarInfo(progressMonitor: ProgressMonitorInterface): Promise<ReadonlyMap<Id, CalendarInfo>> {
 		const { findFirstPrivateCalendar } = await import("../../../common/calendar/date/CalendarUtils.js")
 		const calendarInfos = await this.loadCalendarInfos(progressMonitor)
 
@@ -1511,7 +1509,7 @@ export class NoOwnerEncSessionKeyForCalendarEventError extends TutanotaError {
 /**
  * yield the given monitor one time and then switch to noOp monitors forever
  */
-function* oneShotProgressMonitorGenerator(progressTracker: ProgressTracker, userController: UserController): Generator<IProgressMonitor> {
+function* oneShotProgressMonitorGenerator(progressTracker: ProgressTracker, userController: UserController): Generator<ProgressMonitorInterface> {
 	// load all calendars. if there is no calendar yet, create one
 	// we load three instances per calendar / CalendarGroupRoot / GroupInfo / Group
 	const workPerCalendar = 3

@@ -3,9 +3,9 @@ import type { LoginController } from "./LoginController"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { assertMainOrNode } from "@tutao/app-env"
-import { ProgressMonitorId } from "../common/utils/ProgressMonitor"
 import { ProgressTracker } from "./ProgressTracker"
 import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { ProgressMonitorId } from "@tutao/network"
 
 assertMainOrNode()
 

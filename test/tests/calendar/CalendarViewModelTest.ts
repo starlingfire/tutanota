@@ -9,7 +9,6 @@ import { ProgressTracker } from "../../../src/common/api/main/ProgressTracker.js
 import { DeviceConfig } from "../../../src/common/misc/DeviceConfig.js"
 import { EntityRestClientMock } from "../api/worker/rest/EntityRestClientMock.js"
 import { ReceivedGroupInvitationsModel } from "../../../src/common/sharing/model/ReceivedGroupInvitationsModel.js"
-import { ProgressMonitor } from "../../../src/common/api/common/utils/ProgressMonitor.js"
 import { object, when } from "testdouble"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
@@ -29,6 +28,7 @@ import { ContactModel } from "../../../src/common/contactsFunctionality/ContactM
 
 import { noPatchesAndInstance } from "../api/worker/EventBusClientTest"
 import { GroupType, OperationType } from "../../../src/app-env"
+import { ProgressMonitor } from "@tutao/network"
 
 let saveAndSendMock
 let rescheduleEventMock

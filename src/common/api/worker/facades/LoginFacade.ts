@@ -75,13 +75,13 @@ import { ApplicationTypesFacade, InstancePipeline, LoggedInUserProvider, typeMod
 import { KeyRotationFacade, KeyRotationRolloutAction } from "./KeyRotationFacade.js"
 import { RolloutFacade } from "./RolloutFacade"
 import { LoginIncompleteError } from "../../../../network/error/LoginIncompleteError"
-import { ConnectMode, Credentials } from "../../../../network/Constants"
-import { EventBusClientInterface } from "../../../../network/EventBusClientInterface"
+import { ConnectMode, Credentials } from "@tutao/network"
 import { CacheStorageLateInitializer, SessionTypeProvider } from "../../../../local-store/types.js"
 import { Argon2idFacade } from "./WasmArgon2idFacade"
 import { CacheManagementInterface } from "../../../../local-store/CacheManagementInterface"
 import { User } from "../../../../typerefs/entities/sys/TypeRefs"
 import Id from "../../../../mail-app/translations/id"
+import { EventBusClient } from "../../../../network/EventBusClient"
 
 assertWorkerOrNode()
 
@@ -174,7 +174,7 @@ export interface LoginListener {
 }
 
 export class LoginFacade implements SessionTypeProvider {
-	private eventBusClient!: EventBusClientInterface
+	private eventBusClient!: EventBusClient
 	/**
 	 * Used for cancelling second factor and to not mix different attempts
 	 */
@@ -218,7 +218,7 @@ export class LoginFacade implements SessionTypeProvider {
 		private readonly applicationTypesFacade: ApplicationTypesFacade,
 	) {}
 
-	init(eventBusClient: EventBusClientInterface) {
+	init(eventBusClient: EventBusClient) {
 		this.eventBusClient = eventBusClient
 	}
 
@@ -1076,10 +1076,14 @@ export class LoginFacade implements SessionTypeProvider {
 				return false
 			}
 			getLoggedInUser(): User {
-				throw new Error("No LoggedIn User")
+				throw new Error("No LoggedIn User to return")
 			}
 			getCurrentUserGroupKey(): VersionedKey {
 				throw new Error("No loggedInUser to get userGroupKey")
+			}
+
+			setLeaderStatus(data: sysTypeRefs.WebsocketLeaderStatus): void {
+				throw new Error("No loggedInUser to update leader status")
 			}
 		})()
 		const lazyCrypto = () => this.cryptoFacade

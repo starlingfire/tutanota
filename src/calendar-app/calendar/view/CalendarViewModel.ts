@@ -30,7 +30,6 @@ import {
 } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { LoginController } from "../../../common/api/main/LoginController"
-import { IProgressMonitor } from "../../../common/api/common/utils/ProgressMonitor"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import {
@@ -76,6 +75,8 @@ import { SyncStatus } from "../../../common/calendar/gui/ImportExportUtils"
 import { CalendarSidebarRowIconData } from "../gui/CalendarSidebarRow"
 import { Time } from "../../../common/calendar/date/Time"
 import { getTimeFormatForUser } from "../../../common/api/common/utils/UserUtils"
+
+import { ProgressMonitorInterface } from "@tutao/network"
 
 export interface EventWrapperFlags {
 	/**
@@ -376,7 +377,7 @@ export class CalendarViewModel implements EventDragHandlerCallbacks {
 		const workPerCalendar = 3
 		const totalWork = this.logins.getUserController().getCalendarMemberships().length * workPerCalendar
 		const monitorHandle = this.progressTracker.registerMonitorSync(totalWork)
-		const progressMonitor: IProgressMonitor = assertNotNull(this.progressTracker.getMonitor(monitorHandle))
+		const progressMonitor: ProgressMonitorInterface = assertNotNull(this.progressTracker.getMonitor(monitorHandle))
 
 		const newSelectedDate = this.selectedDate()
 		const thisMonthStart = getMonthRange(newSelectedDate, this.timeZone).start
@@ -826,7 +827,7 @@ export class CalendarViewModel implements EventDragHandlerCallbacks {
 		return this.calendarModel.getCalendarInfosCreateIfNeeded()
 	}
 
-	loadMonthsIfNeeded(daysInMonths: Array<Date>, progressMonitor: IProgressMonitor, canceled: Stream<boolean>): Promise<void> {
+	loadMonthsIfNeeded(daysInMonths: Array<Date>, progressMonitor: ProgressMonitorInterface, canceled: Stream<boolean>): Promise<void> {
 		return this.eventsRepository.loadMonthsIfNeeded(daysInMonths, canceled, progressMonitor)
 	}
 

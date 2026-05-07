@@ -15,10 +15,6 @@ import stream from "mithril/stream"
 
 assertMainOrNode()
 
-/**
- * Handles press of the android back button. Returns true if the action has been processed by the application.
- * False if the caller must handle the button press (quit the application)
- */
 export class WebMobileFacade implements MobileFacade {
 	private disconnectTimeoutId: TimeoutID | null
 
@@ -33,6 +29,10 @@ export class WebMobileFacade implements MobileFacade {
 		return this.isAppVisible
 	}
 
+	/**
+	 * Handles press of the android back button. Returns true if the action has been processed by the application.
+	 * False if the caller must handle the button press (quit the application)
+	 */
 	async handleBackPress(): Promise<boolean> {
 		await Promise.resolve()
 		const lastModalComponent = last(modal.components)

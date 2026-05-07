@@ -43,6 +43,8 @@ export abstract class LoggedInUserProvider {
 
 	abstract getCurrentUserGroupKey(): VersionedKey
 
+	abstract setLeaderStatus(data: sysTypeRefs.WebsocketLeaderStatus): void
+
 	getUserGroupId(): Id {
 		return this.getLoggedInUser().userGroup.group
 	}

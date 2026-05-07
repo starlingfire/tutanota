@@ -1,7 +1,6 @@
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { CalendarInfo, CalendarModel } from "../../../calendar-app/calendar/model/CalendarModel.js"
-import { IProgressMonitor } from "../../api/common/utils/ProgressMonitor.js"
 import {
 	addDaysForRecurringEvent,
 	calculateContactsAge,
@@ -31,6 +30,7 @@ import { ContactModel } from "../../contactsFunctionality/ContactModel.js"
 import { LoginController } from "../../api/main/LoginController.js"
 import { isoDateToBirthday } from "../../api/common/utils/BirthdayUtils.js"
 import { EventWrapper } from "../../../calendar-app/calendar/view/CalendarViewModel.js"
+import { ProgressMonitorInterface } from "@tutao/network"
 
 const LIMIT_PAST_EVENTS_YEARS = 100
 
@@ -126,7 +126,7 @@ export class CalendarEventsRepository {
 	async loadMonthsIfNeeded(
 		daysInMonths: Array<Date>,
 		canceled: Stream<boolean>,
-		progressMonitor: IProgressMonitor | null,
+		progressMonitor: ProgressMonitorInterface | null,
 		calendarToLoad?: string,
 	): Promise<void> {
 		const promiseForThisLoadRequest = this.pendingLoadRequest.then(async () => {

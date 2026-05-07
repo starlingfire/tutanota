@@ -35,11 +35,9 @@ import { InterWindowEventFacadeSendDispatcher } from "../../../../../src/native-
 import { func, instance, matchers, object, replace, when } from "testdouble"
 import { SqlCipherFacade } from "../../../../../src/native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { clientInitializedTypeModelResolver, createTestEntity, modelMapperFromTypeModelResolver, removeOriginals } from "../../../TestUtils.js"
-import { CacheMode, EntityRestClient } from "@tutao/network"
+import { CacheMode, collapseId, EntityRestClient, LastProcessedEventBatchProvider } from "@tutao/network"
 import { CustomCacheHandler, CustomCacheHandlerMap } from "../../../../../src/local-store/CustomCacheHandler"
 import { ModelMapper, PatchMerger } from "@tutao/instance-pipeline"
-import { collapseId } from "@tutao/network"
-import { LastProcessedEventBatchStorageFacade } from "../../../../../src/common/api/worker/LastProcessedEventBatchStorageFacade"
 import { OperationType } from "@tutao/app-env"
 import { CacheStorage } from "../../../../../src/local-store/CacheStorage"
 
@@ -110,7 +108,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 		let typeModelResolver: TypeModelResolver
 		let modelMapper: ModelMapper
 		let patchMergerMock: PatchMerger
-		let lastProcessedBatchIdStorageFacadeMock: LastProcessedEventBatchStorageFacade
+		let lastProcessedBatchIdStorageFacadeMock: LastProcessedEventBatchProvider
 
 		// The entity client will assert to throwing if an unexpected method is called
 		// You can mock it's attributes if you want to assert that a given method will be called
@@ -237,7 +235,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 		o.beforeEach(async function () {
 			userId = "userId"
 			customCacheHandlerMap = object()
-			lastProcessedBatchIdStorageFacadeMock = object<LastProcessedEventBatchStorageFacade>()
+			lastProcessedBatchIdStorageFacadeMock = object<LastProcessedEventBatchProvider>()
 			storage = await getStorage(userId, customCacheHandlerMap)
 			typeModelResolver = clientInitializedTypeModelResolver()
 			modelMapper = modelMapperFromTypeModelResolver(typeModelResolver)

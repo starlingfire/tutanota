@@ -41,3 +41,7 @@ export function getGroupInfoDisplayName(groupInfo: sysTypeRefs.GroupInfo): strin
 export function compareGroupInfos(a: sysTypeRefs.GroupInfo, b: sysTypeRefs.GroupInfo): number {
 	return getGroupInfoDisplayName(a).localeCompare(getGroupInfoDisplayName(b))
 }
+
+export function filterIndexMemberships(user: sysTypeRefs.User): sysTypeRefs.GroupMembership[] {
+	return user.memberships.filter(({ groupType }) => groupType === GroupType.Mail || groupType === GroupType.Contact)
+}

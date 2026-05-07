@@ -18,25 +18,19 @@ import {
 	TypeModelResolver,
 	TypeRef,
 } from "@tutao/typerefs"
-import { delay, identity, lazyAsync, Nullable, ofClass, promiseMap, randomIntFromInterval } from "@tutao/utils"
-import { OutOfSyncError } from "../../../local-store/OutOfSyncError.js"
-import { SleepDetector } from "./utils/SleepDetector.js"
-import { UserFacade } from "./facades/UserFacade"
-import { EntityAdapter, InstancePipeline } from "@tutao/instance-pipeline"
-import { WsConnectionState } from "@tutao/network"
+import { DateProvider, delay, identity, lazyAsync, Nullable, ofClass, promiseMap, randomIntFromInterval } from "@tutao/utils"
+import { OutOfSyncError } from "../local-store/OutOfSyncError.js"
+import { EntityAdapter, InstancePipeline, LoggedInUserProvider, SessionKeyResolver } from "@tutao/instance-pipeline"
+import { ConnectMode, WsConnectionState } from "./Constants.js"
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
-import { ProgressMonitorId } from "../common/utils/ProgressMonitor"
-import { WebsocketConnectivityListener } from "../../misc/WebsocketConnectivityModel"
-import { LastProcessedEventBatchStorageFacade } from "./LastProcessedEventBatchStorageFacade"
-import { DateProvider } from "@tutao/utils"
-import { ExposedProgressTracker } from "../main/ProgressTracker"
-import { ProgressMonitorDelegate } from "./ProgressMonitorDelegate"
-import { filterIndexMemberships } from "../common/utils/IndexUtils"
-import { isExpectedErrorForSynchronization } from "../../../network/error/NetworkErrorUtils"
-import { ConnectMode } from "../../../network/Constants"
-import { EntityRestCache } from "../../../network/EntityRestCacheInterface"
-import { EventBusClientInterface } from "../../../network/EventBusClientInterface"
-import { CryptoFacade } from "./facades/CryptoFacade"
+import { ProgressMonitorInterface, ProgressMonitorId } from "./ProgressMonitorInterface.js"
+import { WebsocketConnectivityListener } from "./WebsocketConnectivityListener.js"
+import { LastProcessedEventBatchProvider } from "./LastProcessedEventBatchProvider.js"
+import { filterIndexMemberships } from "./GroupUtils.js"
+import { isExpectedErrorForSynchronization } from "./error/NetworkErrorUtils.js"
+import { EntityRestCache } from "./EntityRestCacheInterface.js"
+import { ISleepDetector } from "./SleepDetector.js"
+import { CryptoNetworkHelper } from "./CryptoNetworkHelper"
 
 assertWorkerOrNode()
 
@@ -99,7 +93,7 @@ export interface EventBusListener {
 
 const PROGRESS_SYNC_DONE_TIMEOUT_DEBOUNCE_MS = 1000
 
-export class EventBusClient implements EventBusClientInterface {
+export class EventBusClient {
 	private state: EventBusState
 	private socket: WebSocket | null
 	private immediateReconnect: boolean = false // if true tries to reconnect immediately after the websocket is closed
@@ -109,7 +103,7 @@ export class EventBusClient implements EventBusClientInterface {
 	private reconnectTimer: TimeoutID | null
 	private connectTimer: TimeoutID | null
 
-	private progressMonitor: ProgressMonitorDelegate | null = null
+	private progressMonitor: ProgressMonitorInterface | null = null
 	private isInitialSyncDone: boolean = false
 
 	/**
@@ -144,15 +138,16 @@ export class EventBusClient implements EventBusClientInterface {
 		private readonly connectivityListener: WebsocketConnectivityListener,
 		private readonly listener: EventBusListener,
 		private readonly cache: EntityRestCache,
-		private readonly userFacade: UserFacade,
+		private readonly loggedInUserProvider: LoggedInUserProvider,
 		private readonly instancePipeline: InstancePipeline,
 		private readonly socketFactory: (path: string) => WebSocket,
-		private readonly sleepDetector: SleepDetector,
+		private readonly sleepDetector: ISleepDetector,
 		private readonly typeModelResolver: TypeModelResolver,
-		private readonly cryptoFacade: CryptoFacade,
-		private readonly lastProcessedEventBatchStorageFacade: lazyAsync<LastProcessedEventBatchStorageFacade>,
+		private readonly sessionKeyResolver: SessionKeyResolver,
+		private readonly cryptoNetHelper: CryptoNetworkHelper,
+		private readonly lastProcessedEventBatchStorageFacade: lazyAsync<LastProcessedEventBatchProvider>,
 		private readonly serverDateProvider: DateProvider,
-		private readonly progressTracker: ExposedProgressTracker,
+		private readonly createProgressMonitor: (totalWork: number) => ProgressMonitorInterface,
 	) {
 		// We are not connected by default and will not try to unless connect() is called
 		this.state = EventBusState.Terminated
@@ -182,7 +177,7 @@ export class EventBusClient implements EventBusClientInterface {
 		this.state = EventBusState.Automatic
 		this.connectTimer = null
 
-		const authHeaders = this.userFacade.createAuthHeaders()
+		const authHeaders = this.loggedInUserProvider.createAuthHeaders()
 
 		// Native query building is not supported in old browser, mithril is not available in the worker
 		const authQuery =
@@ -193,7 +188,7 @@ export class EventBusClient implements EventBusClientInterface {
 			"&clientVersion=" +
 			env.versionNumber +
 			"&userId=" +
-			this.userFacade.getLoggedInUser()._id +
+			this.loggedInUserProvider.getLoggedInUser()._id +
 			"&accessToken=" +
 			authHeaders.accessToken +
 			(this.lastAntiphishingMarkersId ? "&lastPhishingMarkersId=" + this.lastAntiphishingMarkersId : "") +
@@ -328,6 +323,7 @@ export class EventBusClient implements EventBusClientInterface {
 					// such as two entity updates per mail after the ProcessInboxService call. We complete this added work in the EventController
 					await this.progressMonitor?.updateTotalWork(this.progressMonitor.totalWork + 1)
 				}
+
 				await this.processEventBatch(updates, batchId, groupId, this.isInitialSyncDone)
 				break
 			}
@@ -351,7 +347,7 @@ export class EventBusClient implements EventBusClientInterface {
 					this.typeModelResolver.setServerApplicationTypesModelHash(data.applicationTypesHash)
 				}
 
-				this.userFacade.setLeaderStatus(data)
+				this.loggedInUserProvider.setLeaderStatus(data)
 				await this.connectivityListener.onLeaderStatusMessageReceived(data)
 				break
 			}
@@ -377,10 +373,7 @@ export class EventBusClient implements EventBusClientInterface {
 
 				if (this.progressMonitor == null) {
 					// add and finish some work (25) directly, to immediately show some progress and start estimating
-					this.progressMonitor = new ProgressMonitorDelegate(
-						this.progressTracker,
-						newWorkEstimate + this.artificialWorkEstimate + this.initialWorkDone,
-					)
+					this.progressMonitor = this.createProgressMonitor(newWorkEstimate + this.artificialWorkEstimate + this.initialWorkDone)
 					await this.progressMonitor.workDone(this.initialWorkDone)
 				} else {
 					await this.progressMonitor.updateTotalWork(this.progressMonitor.totalWork + newWorkEstimate)
@@ -404,8 +397,8 @@ export class EventBusClient implements EventBusClientInterface {
 				const untypedInstanceSanitized = AttributeModel.removeNetworkDebuggingInfoIfNeeded(untypedInstance)
 				const encryptedParsedInstance = await this.instancePipeline.typeMapper.applyJsTypes(serverTypeModel, untypedInstanceSanitized)
 				const entityAdapter = await EntityAdapter.from(serverTypeModel, encryptedParsedInstance, this.instancePipeline.modelMapper)
-				const migratedEntity = await this.cryptoFacade.applyMigrations(typeRef, entityAdapter)
-				const sessionKey = await this.cryptoFacade.resolveSessionKey(migratedEntity)
+				const migratedEntity = await this.cryptoNetHelper.applyMigrations(typeRef, entityAdapter)
+				const sessionKey = await this.sessionKeyResolver.resolveSessionKey(migratedEntity)
 				const parsedInstance = await this.instancePipeline.cryptoMapper.decryptParsedInstance(
 					serverTypeModel,
 					encryptedParsedInstance,
@@ -457,7 +450,7 @@ export class EventBusClient implements EventBusClientInterface {
 		this.failedConnectionAttempts++
 		console.log("ws close event:", event, "state:", this.state)
 
-		this.userFacade.setLeaderStatus(
+		this.loggedInUserProvider.setLeaderStatus(
 			sysTypeRefs.createWebsocketLeaderStatus({
 				leaderStatus: false,
 				// a valid applicationVersionSum and applicationTypesHash can only be provided by the server
@@ -480,7 +473,7 @@ export class EventBusClient implements EventBusClientInterface {
 			// session is expired. do not try to reconnect until the user creates a new session
 			this.state = EventBusState.Suspended
 			this.connectivityListener.updateWebSocketState(WsConnectionState.connecting)
-		} else if (this.state === EventBusState.Automatic && this.userFacade.isFullyLoggedIn()) {
+		} else if (this.state === EventBusState.Automatic && this.loggedInUserProvider.isFullyLoggedIn()) {
 			this.connectivityListener.updateWebSocketState(WsConnectionState.connecting)
 
 			if (this.immediateReconnect) {
@@ -635,7 +628,7 @@ export class EventBusClient implements EventBusClientInterface {
 		} else if (
 			(this.socket == null || this.socket.readyState === WebSocket.CLOSED || this.socket.readyState === WebSocket.CLOSING) &&
 			this.state !== EventBusState.Terminated &&
-			this.userFacade.isFullyLoggedIn()
+			this.loggedInUserProvider.isFullyLoggedIn()
 		) {
 			// Don't try to connect right away because connection may not be actually there
 			// see #1165
@@ -683,7 +676,7 @@ export class EventBusClient implements EventBusClientInterface {
 	}
 
 	private eventGroups(): Id[] {
-		const user = this.userFacade.getLoggedInUser()
+		const user = this.loggedInUserProvider.getLoggedInUser()
 		if ((!isBrowser() && !isAdminClient()) || env.mode === Mode.Test) {
 			return user.memberships
 				.filter((membership) => membership.groupType !== GroupType.MailingList)

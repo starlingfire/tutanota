@@ -35,9 +35,9 @@ import {
 } from "@tutao/typerefs"
 import { assertNotNull, downcast, getFirstOrThrow, isNotEmpty, lastThrow, lazyAsync } from "@tutao/utils"
 import { assertWorkerOrNode, Mode, OperationType, ProgrammingError } from "@tutao/app-env"
-import { ENTITY_EVENT_BATCH_EXPIRE_MS } from "../EventBusClient"
+import { ENTITY_EVENT_BATCH_EXPIRE_MS } from "../../../../network/EventBusClient.js"
 import { OwnerEncSessionKeyProvider, PatchMerger } from "@tutao/instance-pipeline"
-import { LastProcessedEventBatchStorageFacade } from "../LastProcessedEventBatchStorageFacade"
+import { LastProcessedEventBatchProvider } from "../../../../network/LastProcessedEventBatchProvider.js"
 import { isExpectedErrorForSynchronization } from "../../../../network/error/NetworkErrorUtils"
 import { CacheStorage } from "../../../../local-store/CacheStorage"
 import { EntityRestCache } from "../../../../network/EntityRestCacheInterface"
@@ -106,7 +106,7 @@ export class DefaultEntityRestCache implements EntityRestCache {
 		private readonly storage: CacheStorage,
 		private readonly typeModelResolver: TypeModelResolver,
 		private readonly patchMerger: PatchMerger,
-		private readonly lastProcessedEventBatchStorageFacade: lazyAsync<LastProcessedEventBatchStorageFacade>,
+		private readonly lastProcessedEventBatchStorageFacade: lazyAsync<LastProcessedEventBatchProvider>,
 	) {}
 
 	async load<T extends SomeEntity>(typeRef: TypeRef<T>, id: PropertyType<T, "_id">, opts: EntityRestClientLoadOptions = {}): Promise<T> {

@@ -5,12 +5,12 @@ import { CUSTOM_MIN_ID } from "@tutao/typerefs"
 import { EntityClient } from "../../network/EntityClient.js"
 import { ProgressTracker } from "../api/main/ProgressTracker.js"
 import { promiseMap } from "@tutao/utils"
-import { NoopProgressMonitor } from "../api/common/utils/ProgressMonitor.js"
 import { SessionType } from "@tutao/app-env"
 import { OfflineStorageSettingsModel } from "./OfflineStorageSettingsModel"
 import { SyncDonePriority, SyncTracker } from "../api/main/SyncTracker"
 import { LoggedInEvent } from "../../native-bridge/common/PostLoginAction.js"
 import { ExposedCacheStorage } from "../../local-store/CacheStorage"
+import { NoopProgressMonitor } from "@tutao/network"
 
 export class CachePostLoginAction implements PostLoginAction {
 	constructor(

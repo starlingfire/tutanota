@@ -4,10 +4,11 @@ import type { SearchRestriction, SearchResult } from "../../../../common/api/wor
 import { arrayEquals, assertNonNull, assertNotNull, incrementMonth, isEmpty, lazyAsync, tokenize } from "@tutao/utils"
 import { isSameTypeRef, listIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
 import { assertMainOrNode } from "@tutao/app-env"
-import { IProgressMonitor } from "../../../../common/api/common/utils/ProgressMonitor.js"
 import { ProgressTracker } from "../../../../common/api/main/ProgressTracker.js"
 import { CalendarEventsRepository } from "../../../../common/calendar/date/CalendarEventsRepository.js"
 import { EventWrapper } from "../../view/CalendarViewModel.js"
+
+import { ProgressMonitorInterface } from "@tutao/network"
 
 assertMainOrNode()
 export type SearchQuery = {
@@ -92,7 +93,7 @@ export class CalendarSearchModel {
 			}
 
 			const monitorHandle = progressTracker.registerMonitorSync(daysInMonths.length)
-			const monitor: IProgressMonitor = assertNotNull(progressTracker.getMonitor(monitorHandle))
+			const monitor: ProgressMonitorInterface = assertNotNull(progressTracker.getMonitor(monitorHandle))
 
 			if (this.cancelSignal()) {
 				this.result(calendarResult)

@@ -1,5 +1,5 @@
 import { CacheInfo, LoginFacade, LoginFailReason, LoginListener } from "../../../common/api/worker/facades/LoginFacade.js"
-import { EntityRestClient, EntityRestInterface, KeyAuthenticationFacade, ServiceExecutor } from "@tutao/network"
+import { EntityRestClient, EntityRestInterface, KeyAuthenticationFacade, LastProcessedEventBatchProvider, ServiceExecutor } from "@tutao/network"
 import type { UserManagementFacade } from "../../../common/api/worker/facades/lazy/UserManagementFacade.js"
 import { DefaultEntityRestCache } from "../../../common/api/worker/rest/DefaultEntityRestCache.js"
 import type { GroupManagementFacade } from "../../../common/api/worker/facades/lazy/GroupManagementFacade.js"
@@ -7,7 +7,8 @@ import type { MailFacade } from "../../../common/api/worker/facades/lazy/MailFac
 import type { MailAddressFacade } from "../../../common/api/worker/facades/lazy/MailAddressFacade.js"
 import type { CustomerFacade } from "../../../common/api/worker/facades/lazy/CustomerFacade.js"
 import type { CounterFacade } from "../../../network/CounterFacade.js"
-import { EventBusClient } from "../../../common/api/worker/EventBusClient.js"
+import { EventBusClient } from "../../../network/EventBusClient.js"
+import { ProgressMonitorDelegate } from "../../../common/api/worker/ProgressMonitorDelegate.js"
 import {
 	assertWorkerOrNode,
 	Const,
@@ -91,7 +92,6 @@ import { IdentityKeyTrustDatabase, KeyVerificationTableDefinitions } from "../..
 import { PublicEncryptionKeyCache } from "../../../local-store/PublicEncryptionKeyCache"
 import { DriveFacade } from "../../../common/api/worker/facades/lazy/DriveFacade"
 import {
-	LastProcessedEventBatchStorageFacade,
 	NoOpLastProcessedEventBatchStorageFacade,
 	OfflineStorageLastProcessedEventBatchStorageFacade,
 } from "../../../common/api/worker/LastProcessedEventBatchStorageFacade"
@@ -175,7 +175,7 @@ export type CalendarWorkerLocatorType = {
 	// drive
 	driveFacade: lazyAsync<DriveFacade>
 
-	lastProcessedEventBatchStorageFacade: lazyAsync<LastProcessedEventBatchStorageFacade>
+	lastProcessedEventBatchStorageFacade: lazyAsync<LastProcessedEventBatchProvider>
 }
 export const locator: CalendarWorkerLocatorType = {} as any
 
@@ -644,9 +644,10 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 		new SleepDetector(scheduler, dateProvider),
 		typeModelResolver,
 		locator.crypto,
+		locator.crypto,
 		locator.lastProcessedEventBatchStorageFacade,
 		serverDateProvider,
-		mainInterface.progressTracker,
+		(totalWork) => new ProgressMonitorDelegate(mainInterface.progressTracker, totalWork),
 	)
 	locator.login.init(locator.eventBusClient)
 	locator.Const = Const

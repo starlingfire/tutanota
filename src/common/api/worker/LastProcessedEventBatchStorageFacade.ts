@@ -8,19 +8,9 @@ import { IndexingNotSupportedError } from "../common/error/IndexingNotSupportedE
 import { InvalidDatabaseStateError } from "../common/error/InvalidDatabaseStateError"
 import { MailIndexer } from "../../../mail-app/workerUtils/index/MailIndexer"
 import { OfflineDbClosedError } from "../common/error/OfflineDbClosedError"
+import { LastProcessedEventBatchProvider } from "@tutao/network"
 
-export interface LastProcessedEventBatchStorageFacade {
-	getLastEntityEventBatchForGroup(groupId: Id): Promise<Id | null>
-
-	/**
-	 * Saved the batch id of the most recently processed batch manually.`
-	 *
-	 * Is needed when the cache is new but we want to make sure that the next time we will download from this moment, even if we don't receive any events.
-	 */
-	putLastEntityEventBatchForGroup(groupId: Id, batchId: Id): Promise<void>
-}
-
-export class IndexedDbLastProcessedEventBatchStorageFacade implements LastProcessedEventBatchStorageFacade {
+export class IndexedDbLastProcessedEventBatchStorageFacade implements LastProcessedEventBatchProvider {
 	constructor(
 		private readonly core: lazyAsync<IndexerCore>,
 		private readonly ephemeralCacheStorage: lazyAsync<EphemeralCacheStorage>,
@@ -66,7 +56,7 @@ export class IndexedDbLastProcessedEventBatchStorageFacade implements LastProces
 	}
 }
 
-export class OfflineStorageLastProcessedEventBatchStorageFacade implements LastProcessedEventBatchStorageFacade {
+export class OfflineStorageLastProcessedEventBatchStorageFacade implements LastProcessedEventBatchProvider {
 	constructor(private readonly sqlCipherFacade: SqlCipherFacade) {}
 
 	async getLastEntityEventBatchForGroup(groupId: Id): Promise<Id | null> {
@@ -106,7 +96,7 @@ export class OfflineStorageLastProcessedEventBatchStorageFacade implements LastP
 	}
 }
 
-export class NoOpLastProcessedEventBatchStorageFacade implements LastProcessedEventBatchStorageFacade {
+export class NoOpLastProcessedEventBatchStorageFacade implements LastProcessedEventBatchProvider {
 	constructor() {}
 
 	async getLastEntityEventBatchForGroup(groupId: Id): Promise<Id | null> {

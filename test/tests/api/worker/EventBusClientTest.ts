@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
-import { EventBusClient, EventBusListener } from "../../../../src/common/api/worker/EventBusClient.js"
-import { entityUpdateUtils, sysTypeRefs, timestampToGeneratedId, TypeModelResolver } from "@tutao/typerefs"
+import { EventBusClient, EventBusListener } from "../../../../src/network/EventBusClient.js"
+import { entityUpdateUtils, sysTypeRefs, timestampToGeneratedId, tutanotaTypeRefs, TypeModelResolver } from "@tutao/typerefs"
 import { DefaultEntityRestCache } from "../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
 import { OutOfSyncError } from "../../../../src/local-store/OutOfSyncError.js"
 import { matchers, object, verify, when } from "testdouble"
@@ -9,13 +9,9 @@ import { UserFacade } from "../../../../src/common/api/worker/facades/UserFacade
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, removeOriginals } from "../../TestUtils.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { CryptoFacade } from "../../../../src/common/api/worker/facades/CryptoFacade"
-import { WebsocketConnectivityListener } from "../../../../src/common/misc/WebsocketConnectivityModel"
-import { LastProcessedEventBatchStorageFacade } from "../../../../src/common/api/worker/LastProcessedEventBatchStorageFacade"
-import { ProgrammingError } from "@tutao/app-env"
-import { GroupType, OperationType } from "@tutao/app-env"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { GroupType, OperationType, ProgrammingError } from "@tutao/app-env"
 import { Thunk } from "@tutao/utils"
-import { WsConnectionState } from "@tutao/network"
+import { LastProcessedEventBatchProvider, WebsocketConnectivityListener, WsConnectionState } from "@tutao/network"
 import { ConnectMode } from "../../../../src/network/Constants"
 
 export const noPatchesAndInstance: Pick<entityUpdateUtils.EntityUpdateData, "instance" | "patches" | "blobInstance"> = {
@@ -36,7 +32,7 @@ o.spec("EventBusClientTest", function () {
 	let typeModelResolver: TypeModelResolver
 	let cryptoFacadeMock: CryptoFacade
 	let connectivityListenerMock: WebsocketConnectivityListener
-	let lastProcessedEventBatchStorageFacade: LastProcessedEventBatchStorageFacade
+	let lastProcessedEventBatchStorageFacade: LastProcessedEventBatchProvider
 	let now = Date.UTC(2026, 3, 25)
 
 	function initEventBus() {
@@ -57,6 +53,7 @@ o.spec("EventBusClientTest", function () {
 			socketFactory,
 			sleepDetector,
 			typeModelResolver,
+			cryptoFacadeMock,
 			cryptoFacadeMock,
 			() => Promise.resolve(lastProcessedEventBatchStorageFacade),
 			serverDateProvider,

@@ -28,10 +28,10 @@ import { InfoMessageHandler } from "../../../../../src/common/gui/InfoMessageHan
 import { MailFacade } from "../../../../../src/common/api/worker/facades/lazy/MailFacade.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { BulkMailLoader, MAIL_INDEXER_CHUNK, MailWithMailDetails } from "../../../../../src/mail-app/workerUtils/index/BulkMailLoader.js"
-import { ProgressMonitor } from "../../../../../src/common/api/common/utils/ProgressMonitor"
 import { MailIndexerBackend, MailWithDetailsAndAttachments } from "../../../../../src/mail-app/workerUtils/index/MailIndexerBackend"
 import { SearchIndexStateInfo } from "../../../../../src/common/api/worker/search/SearchTypes"
 import * as restError from "@tutao/rest-client/error"
+import { ProgressMonitor } from "@tutao/network"
 
 class FixedDateProvider implements DateProvider {
 	now: number

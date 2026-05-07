@@ -18,7 +18,6 @@ import {
 } from "../../../src/common/api/worker/facades/lazy/CalendarFacade.js"
 import { FileController } from "../../../src/common/file/FileController.js"
 import { createTestEntity } from "../TestUtils.js"
-import { IProgressMonitor } from "../../../src/common/api/common/utils/ProgressMonitor.js"
 import { MailboxModel } from "../../../src/common/mailFunctionality/MailboxModel.js"
 import { ExternalCalendarFacade } from "../../../src/native-bridge/common/generatedipc/ExternalCalendarFacade.js"
 import { DeviceConfig } from "../../../src/common/misc/DeviceConfig.js"
@@ -30,6 +29,8 @@ import { IServiceExecutor } from "../../../src/network/ServiceRequest"
 import { DoubledObject, matchers, object, when } from "testdouble"
 import { ContactModel } from "../../../src/common/contactsFunctionality/ContactModel"
 import { IcsCalendarEvent, ParsedCalendarData, ParsedEvent } from "../../../src/common/calendar/gui/ImportExportUtils"
+
+import { ProgressMonitorInterface } from "@tutao/network"
 
 o.spec("CalendarModel", function () {
 	const { anything } = matchers
@@ -119,7 +120,7 @@ o.spec("CalendarModel", function () {
 			return [calendarGroupMembership]
 		}
 
-		const progressMonitorMock = object<IProgressMonitor>()
+		const progressMonitorMock = object<ProgressMonitorInterface>()
 		when(progressTrackerMock.getMonitor(anything())).thenReturn(progressMonitorMock)
 
 		calendarGroupMembership = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {

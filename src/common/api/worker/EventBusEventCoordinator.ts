@@ -1,4 +1,4 @@
-import { EventBusListener } from "./EventBusClient.js"
+import { EventBusListener } from "../../../network/EventBusClient.js"
 import { entityUpdateUtils, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
 import { MailFacade } from "./facades/lazy/MailFacade.js"
 import { UserFacade } from "./facades/UserFacade.js"
@@ -13,7 +13,7 @@ import { RolloutFacade } from "./facades/RolloutFacade"
 import { GroupManagementFacade } from "./facades/lazy/GroupManagementFacade"
 import { SyncTracker } from "../main/SyncTracker"
 import { IdentityKeyCreator } from "./facades/lazy/IdentityKeyCreator"
-import { ProgressMonitorId } from "../common/utils/ProgressMonitor"
+import { ProgressMonitorId } from "../../../network/ProgressMonitorInterface.js"
 import { Mode, OperationType } from "@tutao/app-env"
 
 /** A bit of glue to distribute event bus events across the app. */

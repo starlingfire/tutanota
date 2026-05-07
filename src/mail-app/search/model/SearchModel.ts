@@ -5,12 +5,13 @@ import { assertMainOrNode, NOTHING_INDEXED_TIMESTAMP, ProgrammingError } from "@
 import { DbError } from "../../../common/api/common/error/DbError"
 import type { SearchIndexStateInfo, SearchRestriction, SearchResult } from "../../../common/api/worker/search/SearchTypes"
 import { assertNonNull, assertNotNull, incrementMonth, lazyAsync, ofClass, tokenize } from "@tutao/utils"
-import { IProgressMonitor } from "../../../common/api/common/utils/ProgressMonitor.js"
 import { ProgressTracker } from "../../../common/api/main/ProgressTracker.js"
 import { CalendarEventsRepository } from "../../../common/calendar/date/CalendarEventsRepository.js"
 import { SearchFacade } from "../../workerUtils/index/SearchFacade"
 import { areResultsForTheSameQuery, hasMoreResults, isSameSearchRestriction, isSameSearchRestrictionWithRangeExtended, searchQueryEquals } from "./SearchUtils"
 import { getMailIndexTimestampForSearch } from "../../../common/api/common/utils/IndexUtils"
+
+import { ProgressMonitorInterface } from "@tutao/network"
 
 assertMainOrNode()
 export type SearchQuery = {
@@ -136,7 +137,7 @@ export class SearchModel {
 			}
 
 			const monitorHandle = progressTracker.registerMonitorSync(daysInMonths.length)
-			const monitor: IProgressMonitor = assertNotNull(progressTracker.getMonitor(monitorHandle))
+			const monitor: ProgressMonitorInterface = assertNotNull(progressTracker.getMonitor(monitorHandle))
 
 			if (this.cancelSignal()) {
 				this.result(calendarResult)
