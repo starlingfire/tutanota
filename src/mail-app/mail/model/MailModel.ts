@@ -52,8 +52,8 @@ import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade.j
 import { assertSystemFolderOfType } from "./MailUtils.js"
 import { ProcessInboxHandler } from "./ProcessInboxHandler"
 import { BulkMailLoader, MailWithMailDetails } from "../../workerUtils/index/BulkMailLoader"
-import { EntityRestClientLoadOptions } from "@tutao/network"
 import { isExpectedErrorForSynchronization } from "../../../network/error/NetworkErrorUtils"
+import { EntityRestClientLoadOptions } from "../../../network/EntityRestClient"
 
 interface MailboxSets {
 	folders: FolderSystem

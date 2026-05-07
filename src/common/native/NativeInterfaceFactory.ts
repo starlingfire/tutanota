@@ -31,14 +31,14 @@ import { SettingsFacadeSendDispatcher } from "../../native-bridge/common/generat
 import { ThemeFacade } from "../../native-bridge/common/generatedipc/ThemeFacade.js"
 import { ThemeFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/ThemeFacadeSendDispatcher.js"
 import { WebGlobalDispatcher } from "../../native-bridge/common/generatedipc/WebGlobalDispatcher.js"
-import { isAdminClient, isBrowser, isDesktop, Mode, ProgrammingError } from "@tutao/app-env"
-import { EntityClient } from "@tutao/network"
+import { isAdminClient, isBrowser, isDesktop, ProgrammingError } from "@tutao/app-env"
 import { deviceConfig } from "../misc/DeviceConfig.js"
 import { CalendarFacade } from "../api/worker/facades/lazy/CalendarFacade.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { WebMobileFacade } from "./WebMobileFacade.js"
 import { AppType } from "@tutao/app-env"
 import { CryptoFacade } from "../api/worker/facades/CryptoFacade"
+import { EntityClient } from "../../network/EntityClient"
 
 export type NativeInterfaces = {
 	native: NativeInterfaceMain

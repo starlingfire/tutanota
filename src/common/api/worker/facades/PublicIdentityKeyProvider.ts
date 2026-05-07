@@ -8,8 +8,7 @@ import { IdentityKeySourceOfTrust, PublicKeyIdentifierType, SYSTEM_GROUP_MAIL_AD
 import * as restError from "@tutao/rest-client/error"
 import { CryptoError } from "@tutao/crypto/error"
 import { EntityClient } from "../../../../network/EntityClient"
-import { KeyAuthenticationFacade } from "@tutao/network"
-import { brandKeyMac } from "../../../../network/KeyAuthenticationFacade"
+import { brandKeyMac, KeyAuthenticationFacade } from "../../../../network/KeyAuthenticationFacade"
 import { SigningPublicKey } from "../../../../crypto/encryption/Ed25519"
 import { PublicKeyIdentifier } from "../../../../crypto/CryptoTypes"
 

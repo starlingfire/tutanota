@@ -35,13 +35,13 @@ import { _encryptBytes, aesDecrypt, AesKey, asyncDecryptBytes, sha256Hash } from
 import type { FileUri, NativeFileApp } from "../../../../../native-bridge/common/FileApp.js"
 import type { AesApp } from "../../../../../native-bridge/worker/AesApp.js"
 import { splitFileIntoChunks } from "../../../common/utils/FileUtils.js"
-import { doBlobRequestWithRetry, tryServers } from "@tutao/network"
 import { BlobAccessTokenFacade, BlobLoadOptions } from "../../../../../network/BlobAccessTokenFacade.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { CryptoError } from "@tutao/crypto/error"
 import { TransferId, UploadProgressInfo } from "../../../common/drive/DriveTypes"
 import { CancelledError } from "@tutao/app-env"
 import { TransferProgressDispatcher } from "../../../main/TransferProgressDispatcher"
+import { doBlobRequestWithRetry, tryServers } from "../../../../../network/EntityRestClient"
 
 assertWorkerOrNode()
 export const BLOB_SERVICE_REST_PATH = `/rest/${storageServices.BlobService.app}/${storageServices.BlobService.name.toLowerCase()}`

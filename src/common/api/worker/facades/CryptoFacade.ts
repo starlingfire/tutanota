@@ -42,7 +42,6 @@ import {
 } from "@tutao/typerefs"
 import { RestClientInterface, restError } from "@tutao/rest-client"
 import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
-import type { EntityClient } from "@tutao/network"
 import {
 	Aes256Key,
 	aesEncrypt,
@@ -74,6 +73,7 @@ import { isOfflineError } from "../../../../network/error/NetworkErrorUtils"
 import { CacheManagementInterface } from "../../../../local-store/CacheManagementInterface.js"
 import { InstanceSessionKeysCache } from "../../../../local-store/InstanceSessionKeysCache.js"
 import { CryptoNetworkHelper } from "../../../../network/CryptoNetworkHelper"
+import { EntityClient } from "../../../../network/EntityClient"
 
 assertWorkerOrNode()
 

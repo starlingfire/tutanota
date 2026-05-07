@@ -36,7 +36,6 @@ import { RecoverCodeFacade } from "./RecoverCodeFacade.js"
 import { AsymmetricCryptoFacade } from "../AsymmetricCryptoFacade.js"
 import { PublicEncryptionKeyProvider } from "../PublicEncryptionKeyProvider"
 import { isInternalUser } from "../../../common/utils/UserUtils"
-import { CacheMode } from "@tutao/network"
 import { SubscriptionApp } from "../../../../subscription/utils/SubscriptionUtils"
 import {
 	_encryptKeyWithVersionedKey,
@@ -48,6 +47,7 @@ import {
 	VersionedEncryptedKey,
 	VersionedKey,
 } from "@tutao/crypto"
+import { CacheMode } from "../../../../../network/EntityRestClient"
 
 assertWorkerOrNode()
 

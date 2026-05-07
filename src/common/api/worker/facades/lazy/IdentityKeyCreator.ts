@@ -11,7 +11,7 @@ import { Ed25519Facade } from "../Ed25519Facade"
 import { PublicKeySignatureFacade } from "../PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "../AdminKeyLoaderFacade"
 import { CacheManagementInterface } from "../../../../../local-store/CacheManagementInterface"
-import { KeyAuthenticationFacade } from "@tutao/network"
+import { KeyAuthenticationFacade } from "../../../../../network/KeyAuthenticationFacade"
 
 assertWorkerOrNode()
 

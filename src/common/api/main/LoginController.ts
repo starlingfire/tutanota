@@ -10,9 +10,9 @@ import { ResumeSessionErrorReason } from "../worker/facades/LoginFacade"
 import { LoggedInEvent } from "../../../native-bridge/common/PostLoginAction.js"
 import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { PageContextLoginListener } from "./PageContextLoginListener.js"
-import { CacheMode } from "@tutao/network"
 import { CustomerFacade } from "../worker/facades/lazy/CustomerFacade"
 import { Credentials } from "../../../network/Constants"
+import { CacheMode } from "../../../network/EntityRestClient"
 
 assertMainOrNodeBoot()
 

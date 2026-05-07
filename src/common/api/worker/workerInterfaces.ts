@@ -19,7 +19,6 @@ import { BlobAccessTokenFacade } from "../../../network/BlobAccessTokenFacade.js
 import { BlobFacade } from "./facades/lazy/BlobFacade.js"
 import { UserManagementFacade } from "./facades/lazy/UserManagementFacade.js"
 import { RecoverCodeFacade } from "./facades/lazy/RecoverCodeFacade.js"
-import { EntityRestInterface, WebsocketConnectivityListener } from "@tutao/network"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import { CryptoFacade } from "./facades/CryptoFacade.js"
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
@@ -36,6 +35,8 @@ import { DriveFacade } from "./facades/lazy/DriveFacade"
 import { TransferProgressDispatcher } from "../main/TransferProgressDispatcher"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
 import { assertMainOrNode } from "@tutao/app-env"
+import { WebsocketConnectivityListener } from "../../../network/WebsocketConnectivityListener"
+import { EntityRestInterface } from "../../../network/EntityRestClient"
 
 assertMainOrNode()
 

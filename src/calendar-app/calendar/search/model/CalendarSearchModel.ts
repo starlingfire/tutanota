@@ -7,8 +7,7 @@ import { assertMainOrNode } from "@tutao/app-env"
 import { ProgressTracker } from "../../../../common/api/main/ProgressTracker.js"
 import { CalendarEventsRepository } from "../../../../common/calendar/date/CalendarEventsRepository.js"
 import { EventWrapper } from "../../view/CalendarViewModel.js"
-
-import { ProgressMonitorInterface } from "@tutao/network"
+import { ProgressMonitorInterface } from "../../../../network/ProgressMonitorInterface"
 
 assertMainOrNode()
 export type SearchQuery = {

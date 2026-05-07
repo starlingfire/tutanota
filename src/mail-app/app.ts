@@ -35,7 +35,6 @@ import { assertMainOrNodeBoot, bootFinished } from "@tutao/app-env"
 import { SettingsViewAttrs } from "../common/settings/Interfaces.js"
 import { disableErrorHandlingDuringLogout, handleUncaughtError } from "../common/misc/ErrorHandler.js"
 import { ContactModel } from "../common/contactsFunctionality/ContactModel.js"
-import { CacheMode } from "@tutao/network"
 import { SessionType } from "@tutao/app-env"
 import { UndoModel } from "./UndoModel"
 import { FeatureType } from "@tutao/app-env"
@@ -44,9 +43,10 @@ import { SignupView, SignupViewAttrs, SignupViewModel } from "../common/signup/S
 import { DriveView, DriveViewAttrs } from "../drive-app/drive/view/DriveView"
 import { DriveViewModel } from "../drive-app/drive/view/DriveViewModel"
 import { PartnerView, PartnerViewAttrs } from "../common/partner/PartnerView"
-import { isApp, isBrowser, isDesktop, isIOSApp, Mode } from "@tutao/app-env"
+import { isApp, isBrowser, isDesktop, isIOSApp } from "@tutao/app-env"
 import { AppType } from "@tutao/app-env"
 import type { DriveFilePicker } from "../drive-app/drive/view/DriveFilePicker"
+import { CacheMode } from "../network/EntityRestClient"
 
 assertMainOrNodeBoot()
 bootFinished()

@@ -5,6 +5,7 @@ import {
 	customIdToBase64Url,
 	ensureBase64Ext,
 	Entity,
+	expandId,
 	firstBiggerThanSecond,
 	GENERATED_MIN_ID,
 	getTypeString,
@@ -22,7 +23,6 @@ import { assertNotNull, filterNull, getFromMap, Nullable, remove } from "@tutao/
 import { CustomCacheHandlerMap } from "../../../../local-store/CustomCacheHandler.js"
 import { ProgrammingError } from "@tutao/app-env"
 import { ModelMapper } from "@tutao/instance-pipeline"
-import { expandId } from "@tutao/network"
 import type { SpamClassificationModel } from "../../../../mail-app/workerUtils/spamClassification/SpamClassifier"
 import { CacheStorage, LastUpdateTime } from "../../../../local-store/CacheStorage"
 import { EphemeralStorageInitArgs } from "../../../../local-store/types"

@@ -10,8 +10,7 @@ import { CalendarEventsRepository } from "../../../common/calendar/date/Calendar
 import { SearchFacade } from "../../workerUtils/index/SearchFacade"
 import { areResultsForTheSameQuery, hasMoreResults, isSameSearchRestriction, isSameSearchRestrictionWithRangeExtended, searchQueryEquals } from "./SearchUtils"
 import { getMailIndexTimestampForSearch } from "../../../common/api/common/utils/IndexUtils"
-
-import { ProgressMonitorInterface } from "@tutao/network"
+import { ProgressMonitorInterface } from "../../../network/ProgressMonitorInterface"
 
 assertMainOrNode()
 export type SearchQuery = {

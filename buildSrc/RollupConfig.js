@@ -385,7 +385,7 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 		return "worker-lazy"
 	} else if (isIn("src/network/crypto/facades") || isIn("src/network/facades/") || isIn("src/network/offline/migrations")) {
 		return "worker"
-	} else if (isIn("src/network/GroupUtils.ts") || isIn("src/network/EntityClient.ts")) {
+	} else if (isIn("src/network/GroupUtils.ts") || isIn("src/network/EntityClient.ts") || isIn("src/network/ProgressMonitorInterface.ts")) {
 		return "common"
 	} else if (isIn("src/network")) {
 		return "worker"

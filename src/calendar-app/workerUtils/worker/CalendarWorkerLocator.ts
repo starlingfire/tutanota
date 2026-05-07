@@ -1,5 +1,4 @@
 import { CacheInfo, LoginFacade, LoginFailReason, LoginListener } from "../../../common/api/worker/facades/LoginFacade.js"
-import { EntityRestClient, EntityRestInterface, KeyAuthenticationFacade, LastProcessedEventBatchProvider, ServiceExecutor } from "@tutao/network"
 import type { UserManagementFacade } from "../../../common/api/worker/facades/lazy/UserManagementFacade.js"
 import { DefaultEntityRestCache } from "../../../common/api/worker/rest/DefaultEntityRestCache.js"
 import type { GroupManagementFacade } from "../../../common/api/worker/facades/lazy/GroupManagementFacade.js"
@@ -100,6 +99,10 @@ import { CacheStorage } from "../../../local-store/CacheStorage"
 import { EntityRestCache } from "../../../network/EntityRestCacheInterface"
 import { Credentials } from "../../../network/Constants"
 import { Argon2idFacade, WASMArgon2idFacade } from "../../../common/api/worker/facades/WasmArgon2idFacade"
+import { EntityRestClient, EntityRestInterface } from "../../../network/EntityRestClient"
+import { KeyAuthenticationFacade } from "../../../network/KeyAuthenticationFacade"
+import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
+import { ServiceExecutor } from "../../../network/ServiceExecutor"
 
 assertWorkerOrNode()
 

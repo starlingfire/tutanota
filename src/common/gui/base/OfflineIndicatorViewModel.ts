@@ -7,8 +7,7 @@ import { WebsocketConnectivityModel } from "../../misc/WebsocketConnectivityMode
 import { ProgressTracker } from "../../api/main/ProgressTracker.js"
 import { styles } from "../styles.js"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
-
-import { WsConnectionState } from "@tutao/network"
+import { WsConnectionState } from "../../../network/Constants"
 
 /**
  * the local-store indicator must take into account information

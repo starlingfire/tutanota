@@ -30,7 +30,7 @@ import { ContactModel } from "../../contactsFunctionality/ContactModel.js"
 import { LoginController } from "../../api/main/LoginController.js"
 import { isoDateToBirthday } from "../../api/common/utils/BirthdayUtils.js"
 import { EventWrapper } from "../../../calendar-app/calendar/view/CalendarViewModel.js"
-import { ProgressMonitorInterface } from "@tutao/network"
+import { ProgressMonitorInterface } from "../../../network/ProgressMonitorInterface"
 
 const LIMIT_PAST_EVENTS_YEARS = 100
 

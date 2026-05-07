@@ -21,7 +21,6 @@ import { CryptoWrapper, random } from "@tutao/crypto"
 import { NativeInterface } from "../../../native-bridge/common/NativeInterface.js"
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { Commands, Request } from "../../../native-bridge/shared/MessageTypes"
-import type { EntityRestInterface } from "@tutao/network"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import { BlobFacade } from "../../../common/api/worker/facades/lazy/BlobFacade.js"
 import { BlobAccessTokenFacade } from "../../../network/BlobAccessTokenFacade.js"
@@ -50,6 +49,7 @@ import { DriveFacade } from "../../../common/api/worker/facades/lazy/DriveFacade
 import { errorToObj } from "@tutao/utils"
 import { objToError } from "../../../common/api/common/utils/ErrorUtils"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
+import { EntityRestInterface } from "../../../network/EntityRestClient"
 
 assertWorkerOrNode()
 

@@ -15,7 +15,6 @@ import { EventController } from "../../../common/api/main/EventController.js"
 import { MailModel, MoveMode } from "../model/MailModel.js"
 import { assertSystemFolderOfType } from "../model/MailUtils.js"
 import { getMailFilterForType, MailFilterType } from "./MailViewerUtils.js"
-import { CacheMode, WsConnectionState } from "@tutao/network"
 import { isMailDeletable, isOfTypeOrSubfolderOf, isSpamOrTrashFolder, isSubfolderOfType } from "../model/MailChecks.js"
 import { MailListModel } from "../model/MailListModel"
 import { MailSetListModel } from "../model/MailSetListModel"
@@ -30,6 +29,8 @@ import { UndoModel } from "../../UndoModel"
 import { MailSetKind, OperationType, SystemFolderType } from "@tutao/app-env"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
+import { WsConnectionState } from "../../../network/Constants"
+import { CacheMode } from "../../../network/EntityRestClient"
 
 type Mail = tutanotaTypeRefs.Mail
 type MailSet = tutanotaTypeRefs.MailSet

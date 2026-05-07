@@ -39,7 +39,6 @@ import {
 	RolloutType,
 	SessionType,
 } from "@tutao/app-env"
-import { CacheMode, EntityRestClient } from "@tutao/network"
 import { RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
 import { EntityClient } from "../../../../network/EntityClient"
@@ -75,13 +74,14 @@ import { ApplicationTypesFacade, InstancePipeline, LoggedInUserProvider, typeMod
 import { KeyRotationFacade, KeyRotationRolloutAction } from "./KeyRotationFacade.js"
 import { RolloutFacade } from "./RolloutFacade"
 import { LoginIncompleteError } from "../../../../network/error/LoginIncompleteError"
-import { ConnectMode, Credentials } from "@tutao/network"
 import { CacheStorageLateInitializer, SessionTypeProvider } from "../../../../local-store/types.js"
 import { Argon2idFacade } from "./WasmArgon2idFacade"
 import { CacheManagementInterface } from "../../../../local-store/CacheManagementInterface"
 import { User } from "../../../../typerefs/entities/sys/TypeRefs"
 import Id from "../../../../mail-app/translations/id"
 import { EventBusClient } from "../../../../network/EventBusClient"
+import { CacheMode, EntityRestClient } from "../../../../network/EntityRestClient"
+import { ConnectMode, Credentials } from "../../../../network/Constants"
 
 assertWorkerOrNode()
 

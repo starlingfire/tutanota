@@ -9,7 +9,6 @@ import { MultiPageDialog } from "../gui/dialogs/MultiPageDialog"
 import m from "mithril"
 import { SupportLandingPage } from "./pages/SupportLandingPage.js"
 import { lang, TranslationKey } from "../misc/LanguageViewModel.js"
-import { CacheMode } from "@tutao/network"
 import { ButtonType } from "../gui/base/Button.js"
 import { SupportCategoryPage } from "./pages/SupportCategoryPage.js"
 import { SupportTopicPage } from "./pages/SupportTopicPage.js"
@@ -22,6 +21,7 @@ import { Dialog } from "../gui/base/Dialog.js"
 import { Thunk } from "@tutao/utils"
 import { showProgressDialog } from "../gui/dialogs/ProgressDialog"
 import { size } from "../gui/size"
+import { CacheMode } from "../../network/EntityRestClient"
 
 assertMainOrNode()
 

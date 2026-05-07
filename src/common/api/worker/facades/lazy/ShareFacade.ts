@@ -16,10 +16,10 @@ import {
 } from "@tutao/crypto"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
 import { UserFacade } from "../UserFacade.js"
-import { EntityClient } from "@tutao/network"
 import { KeyLoaderFacade } from "../KeyLoaderFacade.js"
 import { KeyVerificationMismatchError } from "../../../../../network/error/KeyVerificationMismatchError"
 import { CryptoFacade } from "../CryptoFacade"
+import { EntityClient } from "../../../../../network/EntityClient"
 
 assertWorkerOrNode()
 

@@ -3,7 +3,8 @@ import { identity } from "@tutao/utils"
 import { CloseEventBusOption } from "@tutao/app-env"
 import { ExposedEventBus } from "../api/worker/workerInterfaces.js"
 import { sysTypeRefs } from "@tutao/typerefs"
-import { WebsocketConnectivityListener, WsConnectionState } from "@tutao/network"
+import { WsConnectionState } from "../../network/Constants"
+import { WebsocketConnectivityListener } from "../../network/WebsocketConnectivityListener"
 
 const TAG = "[WebsocketConnectivityModel]"
 

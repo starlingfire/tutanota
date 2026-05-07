@@ -75,8 +75,7 @@ import { SyncStatus } from "../../../common/calendar/gui/ImportExportUtils"
 import { CalendarSidebarRowIconData } from "../gui/CalendarSidebarRow"
 import { Time } from "../../../common/calendar/date/Time"
 import { getTimeFormatForUser } from "../../../common/api/common/utils/UserUtils"
-
-import { ProgressMonitorInterface } from "@tutao/network"
+import { ProgressMonitorInterface } from "../../../network/ProgressMonitorInterface"
 
 export interface EventWrapperFlags {
 	/**

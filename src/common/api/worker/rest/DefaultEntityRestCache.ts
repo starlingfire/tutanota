@@ -1,19 +1,12 @@
-import {
-	collapseId,
-	EntityRestClient,
-	EntityRestClientEraseOptions,
-	EntityRestClientLoadOptions,
-	EntityRestClientSetupOptions,
-	expandId,
-	getCacheModeBehavior,
-} from "@tutao/network"
 import { Range } from "../../../../local-store/OfflineStorage.js"
 import {
 	AttributeModel,
+	collapseId,
 	CUSTOM_MAX_ID,
 	CUSTOM_MIN_ID,
 	elementIdPart,
 	entityUpdateUtils,
+	expandId,
 	firstBiggerThanSecond,
 	GENERATED_MAX_ID,
 	GENERATED_MIN_ID,
@@ -41,6 +34,13 @@ import { LastProcessedEventBatchProvider } from "../../../../network/LastProcess
 import { isExpectedErrorForSynchronization } from "../../../../network/error/NetworkErrorUtils"
 import { CacheStorage } from "../../../../local-store/CacheStorage"
 import { EntityRestCache } from "../../../../network/EntityRestCacheInterface"
+import {
+	EntityRestClient,
+	EntityRestClientEraseOptions,
+	EntityRestClientLoadOptions,
+	EntityRestClientSetupOptions,
+	getCacheModeBehavior,
+} from "../../../../network/EntityRestClient"
 
 assertWorkerOrNode()
 

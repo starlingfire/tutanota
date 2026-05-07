@@ -1,6 +1,5 @@
 import { CacheInfo, LoginFacade, LoginFailReason, LoginListener } from "../../../common/api/worker/facades/LoginFacade.js"
 import type { WorkerImpl } from "./WorkerImpl.js"
-import { EntityClient, EntityRestClient, EntityRestInterface, KeyAuthenticationFacade, LastProcessedEventBatchProvider, ServiceExecutor } from "@tutao/network"
 import type { UserManagementFacade } from "../../../common/api/worker/facades/lazy/UserManagementFacade.js"
 import { DefaultEntityRestCache } from "../../../common/api/worker/rest/DefaultEntityRestCache.js"
 import type { GroupManagementFacade } from "../../../common/api/worker/facades/lazy/GroupManagementFacade.js"
@@ -112,7 +111,11 @@ import { createRsaImplementation, RsaImplementation } from "../../../native-brid
 import { CacheStorage } from "../../../local-store/CacheStorage"
 import { Credentials } from "../../../network/Constants"
 import { Argon2idFacade, WASMArgon2idFacade } from "../../../common/api/worker/facades/WasmArgon2idFacade"
-
+import { KeyAuthenticationFacade } from "../../../network/KeyAuthenticationFacade"
+import { EntityRestClient, EntityRestInterface } from "../../../network/EntityRestClient"
+import { EntityClient } from "../../../network/EntityClient"
+import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
+import { ServiceExecutor } from "../../../network/ServiceExecutor"
 assertWorkerOrNode()
 
 export type WorkerLocatorType = {

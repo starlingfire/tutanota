@@ -22,7 +22,7 @@ import { MobilePaymentSubscriptionOwnership } from "../../../native-bridge/commo
 import { client } from "../../../app-env/boot/ClientDetector"
 import { formatMonthlyPrice, PaymentInterval, PriceAndConfigProvider } from "./PriceUtils.js"
 import { ReplacementKey, UpgradePriceType } from "../FeatureListProvider.js"
-import { CacheMode } from "@tutao/network"
+import { CacheMode } from "../../../network/EntityRestClient"
 
 export const enum UpgradeType {
 	/**

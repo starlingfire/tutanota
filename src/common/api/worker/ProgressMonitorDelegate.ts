@@ -1,5 +1,5 @@
 import { ExposedProgressTracker } from "../main/ProgressTracker.js"
-import { ProgressMonitorInterface, ProgressMonitorId } from "@tutao/network"
+import { ProgressMonitorId, ProgressMonitorInterface } from "../../../network/ProgressMonitorInterface"
 
 /** A wrapper that will send completed work remotely */
 export class ProgressMonitorDelegate implements ProgressMonitorInterface {

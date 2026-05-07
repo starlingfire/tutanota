@@ -1,5 +1,5 @@
 import { assertNotNull } from "@tutao/utils"
-import { ProgressMonitorInterface, NoopProgressMonitor } from "@tutao/network"
+import { NoopProgressMonitor, ProgressMonitorInterface } from "../../../../network/ProgressMonitorInterface"
 import { ProgressTracker } from "../../main/ProgressTracker"
 
 export function makeTrackedProgressMonitor(tracker: ProgressTracker, totalWork: number): ProgressMonitorInterface {

@@ -1,20 +1,20 @@
 import o, { mapToObject, spy } from "@tutao/otest"
 import { UserFacade } from "../../../../../src/common/api/worker/facades/UserFacade.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
-import { ServiceExecutor } from "@tutao/network"
 import { matchers, object, when } from "testdouble"
 import { MailAddressFacade, TokenBucket } from "../../../../../src/common/api/worker/facades/lazy/MailAddressFacade.js"
 import { createTestEntity } from "../../../TestUtils.js"
 import { arrayEquals, freshVersioned } from "@tutao/utils"
-import { EntityRestClientLoadOptions } from "@tutao/network"
 import { AdminKeyLoaderFacade } from "../../../../../src/common/api/worker/facades/AdminKeyLoaderFacade"
 import { DateProvider } from "../../../../../src/utils/DateProvider"
 import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { IServiceExecutor } from "../../../../../src/network/ServiceRequest"
+import { EntityRestClientLoadOptions } from "../../../../../src/network/EntityRestClient"
 
 o.spec("MailAddressFacadeTest", function () {
 	let userFacade: UserFacade
 	let adminKeyLoaderFacade: AdminKeyLoaderFacade
-	let serviceExecutor: ServiceExecutor
+	let serviceExecutor: IServiceExecutor
 	let nonCachingEntityClient: EntityClient
 	let dateProvider: DateProvider
 

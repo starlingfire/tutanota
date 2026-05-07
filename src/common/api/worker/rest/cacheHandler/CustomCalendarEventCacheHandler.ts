@@ -13,9 +13,9 @@ import {
 	TypeModelResolver,
 } from "@tutao/typerefs"
 import { Range } from "../../../../../local-store/OfflineStorage.js"
-import { EntityRestClient } from "@tutao/network"
 import { ProgrammingError } from "@tutao/app-env"
 import { CacheStorage } from "../../../../../local-store/CacheStorage"
+import { EntityRestClient } from "../../../../../network/EntityRestClient"
 
 /**
  * implements range loading in JS because the custom Ids of calendar events prevent us from doing

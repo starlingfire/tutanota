@@ -5,12 +5,12 @@ import * as restError from "@tutao/rest-client/error"
 import { locator } from "./CommonLocator"
 import { getWhitelabelCustomizations } from "../../misc/WhitelabelCustomizations"
 import { EntityClient } from "../../../network/EntityClient"
-import { SessionType } from "../../../app-env/SessionType"
+import { SessionType } from "@tutao/app-env"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import { isCustomizationEnabledForCustomer } from "../common/utils/CustomerUtils.js"
 import { isGlobalAdmin, isInternalUser } from "../common/utils/UserUtils.js"
-import { CacheMode } from "@tutao/network"
 import { MediaType } from "@tutao/rest-client/types"
+import { CacheMode } from "../../../network/EntityRestClient"
 
 assertMainOrNode()
 

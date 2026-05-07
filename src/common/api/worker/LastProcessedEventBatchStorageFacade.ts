@@ -8,7 +8,7 @@ import { IndexingNotSupportedError } from "../common/error/IndexingNotSupportedE
 import { InvalidDatabaseStateError } from "../common/error/InvalidDatabaseStateError"
 import { MailIndexer } from "../../../mail-app/workerUtils/index/MailIndexer"
 import { OfflineDbClosedError } from "../common/error/OfflineDbClosedError"
-import { LastProcessedEventBatchProvider } from "@tutao/network"
+import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
 
 export class IndexedDbLastProcessedEventBatchStorageFacade implements LastProcessedEventBatchProvider {
 	constructor(
