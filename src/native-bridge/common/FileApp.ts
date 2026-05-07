@@ -5,7 +5,7 @@ import { UploadTaskResponse } from "./generatedipc/UploadTaskResponse.js"
 import { DownloadTaskResponse } from "./generatedipc/DownloadTaskResponse.js"
 import { FileFacade } from "./generatedipc/FileFacade.js"
 import { ExportFacade } from "./generatedipc/ExportFacade.js"
-import { PosRect } from "@tutao/native-bridge/shared"
+import { PosRect } from "../shared/PosRect.js"
 
 export type FileUri = string
 

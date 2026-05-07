@@ -1,4 +1,4 @@
-import { CommonSystemFacade } from "@tutao/native-bridge/common"
+import { CommonSystemFacade } from "../../native-bridge/common/generatedipc/CommonSystemFacade.js"
 import { ApplicationWindow } from "./ApplicationWindow.js"
 import { defer, DeferredObject } from "@tutao/utils"
 import { Logger } from "../api/common/Logger.js"

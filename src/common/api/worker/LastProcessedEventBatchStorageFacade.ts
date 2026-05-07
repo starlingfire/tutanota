@@ -1,5 +1,5 @@
 import { IndexerCore } from "../../../mail-app/workerUtils/index/IndexerCore"
-import { SqlCipherFacade } from "@tutao/native-bridge/common"
+import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { sql } from "../../../local-store/Sql"
 import { TaggedSqlValue } from "@tutao/typerefs"
 import { lazyAsync, noOp } from "@tutao/utils"

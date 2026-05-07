@@ -6,7 +6,7 @@ import { CryptoError } from "@tutao/crypto/error"
 import { SqlValue } from "@tutao/typerefs"
 import { CredentialEncryptionMode, CredentialType } from "@tutao/app-env"
 import { UntaggedQuery, usql } from "../../../local-store/Sql.js"
-import { PersistedCredentials } from "@tutao/native-bridge/common"
+import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/PersistedCredentials.js"
 
 const TableDefinitions = Object.freeze({
 	meta: "key TEXT NOT NULL, value",

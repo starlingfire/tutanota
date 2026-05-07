@@ -18,7 +18,7 @@ import {
 	ProgrammingError,
 } from "@tutao/app-env"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
-import { MobilePaymentSubscriptionOwnership } from "@tutao/native-bridge/common"
+import { MobilePaymentSubscriptionOwnership } from "../../../native-bridge/common/generatedipc/MobilePaymentSubscriptionOwnership.js"
 import { client } from "../../../app-env/boot/ClientDetector"
 import { formatMonthlyPrice, PaymentInterval, PriceAndConfigProvider } from "./PriceUtils.js"
 import { ReplacementKey, UpgradePriceType } from "../FeatureListProvider.js"

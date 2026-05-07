@@ -32,8 +32,8 @@ import {
 	sysTypeRefs,
 } from "@tutao/typerefs"
 import { _encryptBytes, aesDecrypt, AesKey, asyncDecryptBytes, sha256Hash } from "@tutao/crypto"
-import type { FileUri, NativeFileApp } from "@tutao/native-bridge/common"
-import type { AesApp } from "@tutao/native-bridge/worker"
+import type { FileUri, NativeFileApp } from "../../../../../native-bridge/common/FileApp.js"
+import type { AesApp } from "../../../../../native-bridge/worker/AesApp.js"
 import { splitFileIntoChunks } from "../../../common/utils/FileUtils.js"
 import { doBlobRequestWithRetry, tryServers } from "@tutao/network"
 import { BlobAccessTokenFacade, BlobLoadOptions } from "../../../../../network/BlobAccessTokenFacade.js"

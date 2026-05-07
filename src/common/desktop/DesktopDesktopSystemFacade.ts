@@ -1,4 +1,4 @@
-import { DesktopSystemFacade } from "@tutao/native-bridge/common"
+import { DesktopSystemFacade } from "../../native-bridge/common/generatedipc/DesktopSystemFacade.js"
 import { WindowManager } from "./DesktopWindowManager.js"
 import { ApplicationWindow } from "./ApplicationWindow.js"
 import { Socketeer } from "./Socketeer.js"

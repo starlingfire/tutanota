@@ -11,7 +11,7 @@ import { EntropyDataChunk } from "../worker/facades/EntropyFacade.js"
 import { objToError } from "../common/utils/ErrorUtils.js"
 import { CommonLocator } from "./CommonLocator.js"
 import { CommonWorkerInterface, MainInterface } from "../worker/workerInterfaces.js"
-import { MessageDispatcher } from "@tutao/native-bridge/shared"
+import { MessageDispatcher } from "../../../native-bridge/shared/MessageDispatcher.js"
 
 assertMainOrNode()
 

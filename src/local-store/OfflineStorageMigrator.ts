@@ -1,9 +1,17 @@
 import { OfflineDbMeta, OfflineStorage } from "./OfflineStorage.js"
 import { assertNotNull, last } from "@tutao/utils"
-import { SqlCipherFacade } from "@tutao/native-bridge/common"
+import { SqlCipherFacade } from "../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { OutOfSyncError } from "./OutOfSyncError.js"
 import { ProgrammingError } from "@tutao/app-env"
 import { ApplicationTypesFacade } from "@tutao/instance-pipeline"
+import { offline5 } from "./migrations/offline-v5.js"
+import { offline6 } from "./migrations/offline-v6.js"
+import { offline7 } from "./migrations/offline-v7.js"
+import { offline8 } from "./migrations/offline-v8.js"
+import { offline9 } from "./migrations/offline-v9.js"
+import { offline10 } from "./migrations/offline-v10.js"
+import { offline11 } from "./migrations/offline-v11.js"
+import { offline12 } from "./migrations/offline-v12.js"
 
 export interface OfflineMigration {
 	readonly version: number
@@ -110,6 +118,14 @@ export class OfflineStorageMigrator {
 		return assertNotNull(meta[`offline-version`]) > CURRENT_OFFLINE_VERSION
 	}
 }
+
+/**
+ * List of migrations that will be run when needed. Please add your migrations to the list.
+ *
+ * Normally you should only add them to the end of the list but with local-store ones it can be a bit tricky since they change the db structure itself so sometimes
+ * they should rather be in the beginning.
+ */
+export const OFFLINE_STORAGE_MIGRATIONS: ReadonlyArray<OfflineMigration> = [offline5, offline6, offline7, offline8, offline9, offline10, offline11, offline12]
 
 export function assertLastMigrationConsistentVersion(migrations: ReadonlyArray<OfflineMigration>): void {
 	const lastMigration = last(migrations)

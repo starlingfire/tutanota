@@ -2,7 +2,8 @@ import o from "@tutao/otest"
 import { DesktopCredentialsStorage } from "../../../../src/common/desktop/db/DesktopCredentialsStorage.js"
 import { object } from "testdouble"
 import { CredentialType } from "../../../../src/common/misc/credentials/CredentialType.js"
-import { CredentialEncryptionMode, PersistedCredentials } from "@tutao/native-bridge"
+import { CredentialEncryptionMode } from "../../../../src/native-bridge/common/generatedipc/CredentialEncryptionMode.js"
+import { PersistedCredentials } from "../../../../src/native-bridge/common/generatedipc/PersistedCredentials.js"
 
 const encryptedCredentials1: PersistedCredentials = {
 	credentialInfo: {

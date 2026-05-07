@@ -71,7 +71,8 @@ import { KeyRotationFacade } from "./KeyRotationFacade.js"
 import { KeyVerificationMismatchError } from "../../../../network/error/KeyVerificationMismatchError"
 import { NotFoundError } from "@tutao/rest-client/error"
 import { isOfflineError } from "../../../../network/error/NetworkErrorUtils"
-import { CacheManagementInterface, InstanceSessionKeysCache } from "@tutao/local-store"
+import { CacheManagementInterface } from "../../../../local-store/CacheManagementInterface.js"
+import { InstanceSessionKeysCache } from "../../../../local-store/InstanceSessionKeysCache.js"
 import { CryptoNetworkHelper } from "../../../../network/CryptoNetworkHelper"
 
 assertWorkerOrNode()

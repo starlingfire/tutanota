@@ -3,7 +3,7 @@ import { arrayEquals, assertNotNull, defer, DeferredObject } from "@tutao/utils"
 import { CacheInfo, LoginFailReason, LoginListener } from "../worker/facades/LoginFacade.js"
 import { SessionType } from "@tutao/app-env"
 import { CredentialsProvider } from "../../misc/credentials/CredentialsProvider.js"
-import { PersistedCredentials } from "@tutao/native-bridge/common"
+import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/PersistedCredentials.js"
 import { sysTypeRefs } from "@tutao/typerefs"
 import { Credentials } from "../../../network/Constants"
 

@@ -1,19 +1,17 @@
 import { WorkerClient } from "./WorkerClient.js"
 import { FileController } from "../../file/FileController.js"
 import { CredentialsProvider } from "../../misc/credentials/CredentialsProvider.js"
-import {
-	CommonSystemFacade,
-	DesktopSystemFacade,
-	InterWindowEventFacadeSendDispatcher,
-	MobileContactsFacade,
-	MobilePaymentsFacade,
-	MobileSystemFacade,
-	NativeCredentialsFacade,
-	NativeFileApp,
-	SearchTextInAppFacade,
-	SettingsFacade,
-	ThemeFacade,
-} from "@tutao/native-bridge/common"
+import { CommonSystemFacade } from "../../../native-bridge/common/generatedipc/CommonSystemFacade.js"
+import { DesktopSystemFacade } from "../../../native-bridge/common/generatedipc/DesktopSystemFacade.js"
+import { InterWindowEventFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
+import { MobileContactsFacade } from "../../../native-bridge/common/generatedipc/MobileContactsFacade.js"
+import { MobilePaymentsFacade } from "../../../native-bridge/common/generatedipc/MobilePaymentsFacade.js"
+import { MobileSystemFacade } from "../../../native-bridge/common/generatedipc/MobileSystemFacade.js"
+import { NativeCredentialsFacade } from "../../../native-bridge/common/generatedipc/NativeCredentialsFacade.js"
+import { NativeFileApp } from "../../../native-bridge/common/FileApp.js"
+import { SearchTextInAppFacade } from "../../../native-bridge/common/generatedipc/SearchTextInAppFacade.js"
+import { SettingsFacade } from "../../../native-bridge/common/generatedipc/SettingsFacade.js"
+import { ThemeFacade } from "../../../native-bridge/common/generatedipc/ThemeFacade.js"
 import { WebauthnClient } from "../../misc/2fa/webauthn/WebauthnClient.js"
 import { SystemPermissionHandler } from "../../native/SystemPermissionHandler.js"
 import { SecondFactorHandler } from "../../misc/2fa/SecondFactorHandler.js"

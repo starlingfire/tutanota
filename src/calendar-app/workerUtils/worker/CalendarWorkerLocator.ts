@@ -43,16 +43,16 @@ import type { BookingFacade } from "../../../common/api/worker/facades/lazy/Book
 import type { BlobFacade } from "../../../common/api/worker/facades/lazy/BlobFacade.js"
 import { UserFacade } from "../../../common/api/worker/facades/UserFacade.js"
 import { OfflineStorage } from "../../../local-store/OfflineStorage.js"
-import { InstanceSessionKeysCache, KeyCache, OFFLINE_STORAGE_MIGRATIONS, OfflineStorageMigrator } from "@tutao/local-store"
-import {
-	ExportFacadeSendDispatcher,
-	FileFacadeSendDispatcher,
-	InterWindowEventFacadeSendDispatcher,
-	NativeCryptoFacadeSendDispatcher,
-	NativePushFacadeSendDispatcher,
-	SqlCipherFacade,
-	SqlCipherFacadeSendDispatcher,
-} from "@tutao/native-bridge/common"
+import { InstanceSessionKeysCache } from "../../../local-store/InstanceSessionKeysCache.js"
+import { KeyCache } from "../../../local-store/KeyCache.js"
+import { OFFLINE_STORAGE_MIGRATIONS, OfflineStorageMigrator } from "../../../local-store/OfflineStorageMigrator.js"
+import { ExportFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/ExportFacadeSendDispatcher.js"
+import { FileFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/FileFacadeSendDispatcher.js"
+import { InterWindowEventFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
+import { NativeCryptoFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/NativeCryptoFacadeSendDispatcher.js"
+import { NativePushFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/NativePushFacadeSendDispatcher.js"
+import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { SqlCipherFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/SqlCipherFacadeSendDispatcher.js"
 import { CryptoWrapper, random, SYMMETRIC_CIPHER_FACADE } from "@tutao/crypto"
 import { lazyAsync, lazyMemoized, noOp } from "@tutao/utils"
 import { EntropyFacade } from "../../../common/api/worker/facades/EntropyFacade.js"

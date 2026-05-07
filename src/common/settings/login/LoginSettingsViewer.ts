@@ -26,7 +26,8 @@ import { DropDownSelector, DropDownSelectorAttrs } from "../../gui/base/DropDown
 import { UsageTestModel } from "../../misc/UsageTestModel.js"
 import { Dialog } from "../../gui/base/Dialog.js"
 import { MoreInfoLink } from "../../misc/news/MoreInfoLink.js"
-import { AppLockMethod, MobileSystemFacade } from "@tutao/native-bridge/common"
+import { AppLockMethod } from "../../../native-bridge/common/generatedipc/AppLockMethod.js"
+import { MobileSystemFacade } from "../../../native-bridge/common/generatedipc/MobileSystemFacade.js"
 import { UpdatableSettingsViewer } from "../Interfaces.js"
 import { UserController } from "../../api/main/UserController"
 

@@ -9,7 +9,7 @@ import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { LoginIncompleteError } from "../../network/error/LoginIncompleteError.js"
 import { findRecipientWithAddress } from "../api/common/utils/CommonCalendarUtils.js"
 import { EntityClient } from "../../network/EntityClient.js"
-import { ContactSuggestion } from "@tutao/native-bridge/common"
+import { ContactSuggestion } from "../../native-bridge/common/generatedipc/ContactSuggestion.js"
 
 const MaxNativeSuggestions = 10
 

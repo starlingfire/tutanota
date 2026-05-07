@@ -73,7 +73,7 @@ import type { SearchToken } from "../../../common/api/common/utils/QueryTokenUti
 import { CalendarEventsRepository } from "../../../common/calendar/date/CalendarEventsRepository.js"
 import { mailLocator } from "../../mailLocator.js"
 import { UndoModel } from "../../UndoModel"
-import { CommonSystemFacade } from "@tutao/native-bridge/common"
+import { CommonSystemFacade } from "../../../native-bridge/common/generatedipc/CommonSystemFacade.js"
 import { TransferProgressDispatcher } from "../../../common/api/main/TransferProgressDispatcher"
 import { locator } from "../../../common/api/main/CommonLocator"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"

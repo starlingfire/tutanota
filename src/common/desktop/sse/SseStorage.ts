@@ -2,7 +2,7 @@ import { DesktopConfig } from "../config/DesktopConfig.js"
 import { DesktopConfigEncKey, DesktopConfigKey } from "../../../app-env/ConfigKeys.js"
 import { remove } from "@tutao/utils"
 import { SseInfo } from "./SseInfo.js"
-import { ExtendedNotificationMode } from "@tutao/native-bridge/common"
+import { ExtendedNotificationMode } from "../../../native-bridge/common/generatedipc/ExtendedNotificationMode.js"
 
 const DEFAULT_EXTENDED_NOTIFICATION_MODE = ExtendedNotificationMode.NoSenderOrSubject
 

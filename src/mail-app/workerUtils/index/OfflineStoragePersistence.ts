@@ -1,4 +1,4 @@
-import { SqlCipherFacade } from "@tutao/native-bridge/common"
+import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { sql } from "../../../local-store/Sql"
 import { SqlValue, untagSqlObject, untagSqlValue } from "../../../typerefs/SqlValue"
 import { NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"

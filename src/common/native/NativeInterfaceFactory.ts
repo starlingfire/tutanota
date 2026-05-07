@@ -1,38 +1,36 @@
 import { NativeInterfaceMain } from "./NativeInterfaceMain.js"
 import { NativePushServiceApp } from "./NativePushServiceApp.js"
-import {
-	CommonNativeFacade,
-	CommonSystemFacade,
-	CommonSystemFacadeSendDispatcher,
-	DesktopFacade,
-	DesktopSystemFacade,
-	DesktopSystemFacadeSendDispatcher,
-	ExportFacade,
-	ExportFacadeSendDispatcher,
-	ExternalCalendarFacade,
-	ExternalCalendarFacadeSendDispatcher,
-	FileFacadeSendDispatcher,
-	InterWindowEventFacade,
-	InterWindowEventFacadeSendDispatcher,
-	MobileContactsFacade,
-	MobileContactsFacadeSendDispatcher,
-	MobilePaymentsFacade,
-	MobilePaymentsFacadeSendDispatcher,
-	MobileSystemFacade,
-	MobileSystemFacadeSendDispatcher,
-	NativeCredentialsFacade,
-	NativeCredentialsFacadeSendDispatcher,
-	NativeFileApp,
-	NativeMailImportFacade,
-	NativeMailImportFacadeSendDispatcher,
-	NativePushFacadeSendDispatcher,
-	SearchTextInAppFacade,
-	SearchTextInAppFacadeSendDispatcher,
-	SettingsFacadeSendDispatcher,
-	ThemeFacade,
-	ThemeFacadeSendDispatcher,
-	WebGlobalDispatcher,
-} from "@tutao/native-bridge/common"
+import { CommonNativeFacade } from "../../native-bridge/common/generatedipc/CommonNativeFacade.js"
+import { CommonSystemFacade } from "../../native-bridge/common/generatedipc/CommonSystemFacade.js"
+import { CommonSystemFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/CommonSystemFacadeSendDispatcher.js"
+import { DesktopFacade } from "../../native-bridge/common/generatedipc/DesktopFacade.js"
+import { DesktopSystemFacade } from "../../native-bridge/common/generatedipc/DesktopSystemFacade.js"
+import { DesktopSystemFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/DesktopSystemFacadeSendDispatcher.js"
+import { ExportFacade } from "../../native-bridge/common/generatedipc/ExportFacade.js"
+import { ExportFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/ExportFacadeSendDispatcher.js"
+import { ExternalCalendarFacade } from "../../native-bridge/common/generatedipc/ExternalCalendarFacade.js"
+import { ExternalCalendarFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/ExternalCalendarFacadeSendDispatcher.js"
+import { FileFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/FileFacadeSendDispatcher.js"
+import { InterWindowEventFacade } from "../../native-bridge/common/generatedipc/InterWindowEventFacade.js"
+import { InterWindowEventFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
+import { MobileContactsFacade } from "../../native-bridge/common/generatedipc/MobileContactsFacade.js"
+import { MobileContactsFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/MobileContactsFacadeSendDispatcher.js"
+import { MobilePaymentsFacade } from "../../native-bridge/common/generatedipc/MobilePaymentsFacade.js"
+import { MobilePaymentsFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/MobilePaymentsFacadeSendDispatcher.js"
+import { MobileSystemFacade } from "../../native-bridge/common/generatedipc/MobileSystemFacade.js"
+import { MobileSystemFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/MobileSystemFacadeSendDispatcher.js"
+import { NativeCredentialsFacade } from "../../native-bridge/common/generatedipc/NativeCredentialsFacade.js"
+import { NativeCredentialsFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/NativeCredentialsFacadeSendDispatcher.js"
+import { NativeFileApp } from "../../native-bridge/common/FileApp.js"
+import { NativeMailImportFacade } from "../../native-bridge/common/generatedipc/NativeMailImportFacade.js"
+import { NativeMailImportFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/NativeMailImportFacadeSendDispatcher.js"
+import { NativePushFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/NativePushFacadeSendDispatcher.js"
+import { SearchTextInAppFacade } from "../../native-bridge/common/generatedipc/SearchTextInAppFacade.js"
+import { SearchTextInAppFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/SearchTextInAppFacadeSendDispatcher.js"
+import { SettingsFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/SettingsFacadeSendDispatcher.js"
+import { ThemeFacade } from "../../native-bridge/common/generatedipc/ThemeFacade.js"
+import { ThemeFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/ThemeFacadeSendDispatcher.js"
+import { WebGlobalDispatcher } from "../../native-bridge/common/generatedipc/WebGlobalDispatcher.js"
 import { isAdminClient, isBrowser, isDesktop, Mode, ProgrammingError } from "@tutao/app-env"
 import { EntityClient } from "@tutao/network"
 import { deviceConfig } from "../misc/DeviceConfig.js"

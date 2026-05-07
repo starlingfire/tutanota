@@ -14,7 +14,7 @@ import {
 	WHITELABEL_CUSTOMIZATION_VERSION,
 } from "../misc/WhitelabelCustomizations"
 import { getCalendarLogoSvg, getMailLogoSvg } from "./base/Logo"
-import { ThemeFacade } from "@tutao/native-bridge/common"
+import { ThemeFacade } from "../../native-bridge/common/generatedipc/ThemeFacade.js"
 import type { WhitelabelThemeGenerator } from "./WhitelabelThemeGenerator"
 import { isApp, isDesktop } from "@tutao/app-env"
 import { AppType } from "@tutao/app-env"

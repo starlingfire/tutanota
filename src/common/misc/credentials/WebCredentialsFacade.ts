@@ -1,4 +1,7 @@
-import { CredentialEncryptionMode, NativeCredentialsFacade, PersistedCredentials, UnencryptedCredentials } from "@tutao/native-bridge/common"
+import { CredentialEncryptionMode } from "../../../native-bridge/common/generatedipc/CredentialEncryptionMode.js"
+import { NativeCredentialsFacade } from "../../../native-bridge/common/generatedipc/NativeCredentialsFacade.js"
+import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/PersistedCredentials.js"
+import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { DeviceConfig, DeviceConfigCredentials } from "../DeviceConfig.js"
 import { base64ToUint8Array, mapNullable, stringToUtf8Uint8Array, uint8ArrayToBase64, utf8Uint8ArrayToString } from "@tutao/utils"
 

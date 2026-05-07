@@ -1,4 +1,5 @@
-import { Result, SearchTextInAppFacade } from "@tutao/native-bridge/common"
+import { Result } from "../../native-bridge/common/generatedipc/Result.js"
+import { SearchTextInAppFacade } from "../../native-bridge/common/generatedipc/SearchTextInAppFacade.js"
 import { ApplicationWindow } from "./ApplicationWindow.js"
 
 export class DesktopSearchTextInAppFacade implements SearchTextInAppFacade {

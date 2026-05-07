@@ -1,5 +1,5 @@
 import { AutosaveFacade, decodeLocalAutosavedDraftData, encodeLocalAutosavedDraftData, LOCAL_DRAFT_KEY, LocalAutosavedDraftData } from "./AutosaveFacade"
-import { SqlCipherFacade } from "@tutao/native-bridge/common"
+import { SqlCipherFacade } from "../../../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { sql } from "../../../../../local-store/Sql"
 import { untagSqlObject } from "@tutao/typerefs"
 import type { OfflineStorageTable } from "../../../../../local-store/OfflineStorage"

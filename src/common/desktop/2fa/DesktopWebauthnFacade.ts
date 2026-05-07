@@ -1,10 +1,8 @@
-import {
-	WebAuthnFacade,
-	WebAuthnRegistrationChallenge,
-	WebAuthnRegistrationResult,
-	WebAuthnSignChallenge,
-	WebAuthnSignResult,
-} from "@tutao/native-bridge/common"
+import { WebAuthnFacade } from "../../../native-bridge/common/generatedipc/WebAuthnFacade.js"
+import { WebAuthnRegistrationChallenge } from "../../../native-bridge/common/generatedipc/WebAuthnRegistrationChallenge.js"
+import { WebAuthnRegistrationResult } from "../../../native-bridge/common/generatedipc/WebAuthnRegistrationResult.js"
+import { WebAuthnSignChallenge } from "../../../native-bridge/common/generatedipc/WebAuthnSignChallenge.js"
+import { WebAuthnSignResult } from "../../../native-bridge/common/generatedipc/WebAuthnSignResult.js"
 import type { WebDialogController } from "../WebDialog.js"
 import { WebDialog } from "../WebDialog.js"
 import { ApplicationWindow } from "../ApplicationWindow.js"

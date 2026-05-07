@@ -3,10 +3,10 @@ import { TaggedSqlValue } from "@tutao/typerefs"
 import { bytesToEd25519PublicKey, cryptoUtils, ed25519PublicKeyToBytes, SigningKeyPairType } from "@tutao/crypto"
 import { lazy, Versioned } from "@tutao/utils"
 import { sql } from "./Sql"
-import { SqlCipherFacade } from "@tutao/native-bridge/common"
+import { SqlCipherFacade } from "../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import type { OfflineStorageTable } from "./OfflineStorage"
 import { SigningPublicKey } from "../crypto/encryption/Ed25519"
-import { SessionTypeProvider } from "@tutao/local-store/types"
+import { SessionTypeProvider } from "./types.js"
 
 /**
  * Defines tables created for this interface

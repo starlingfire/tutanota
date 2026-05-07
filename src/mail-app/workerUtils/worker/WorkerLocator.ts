@@ -30,17 +30,15 @@ import { RestClient, restError, restSuspension as susHandler } from "@tutao/rest
 import type { GiftCardFacade } from "../../../common/api/worker/facades/lazy/GiftCardFacade.js"
 import type { ConfigurationDatabase } from "../../../common/api/worker/facades/lazy/ConfigurationDatabase.js"
 import { DeviceEncryptionFacade } from "../../../common/api/worker/facades/DeviceEncryptionFacade.js"
-import type { NativeInterface } from "@tutao/native-bridge/common"
-import {
-	ExportFacadeSendDispatcher,
-	FileFacadeSendDispatcher,
-	InterWindowEventFacadeSendDispatcher,
-	NativeCryptoFacadeSendDispatcher,
-	NativeFileApp,
-	NativePushFacadeSendDispatcher,
-	SqlCipherFacade,
-	SqlCipherFacadeSendDispatcher,
-} from "@tutao/native-bridge/common"
+import type { NativeInterface } from "../../../native-bridge/common/NativeInterface.js"
+import { ExportFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/ExportFacadeSendDispatcher.js"
+import { FileFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/FileFacadeSendDispatcher.js"
+import { InterWindowEventFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
+import { NativeCryptoFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/NativeCryptoFacadeSendDispatcher.js"
+import { NativeFileApp } from "../../../native-bridge/common/FileApp.js"
+import { NativePushFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/NativePushFacadeSendDispatcher.js"
+import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { SqlCipherFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/SqlCipherFacadeSendDispatcher.js"
 import { CryptoFacade } from "../../../common/api/worker/facades/CryptoFacade.js"
 import { AdminClientDummyEntityRestCache } from "../../../common/api/worker/rest/AdminClientDummyEntityRestCache.js"
 import { SleepDetector } from "../../../common/api/worker/utils/SleepDetector.js"
@@ -51,7 +49,9 @@ import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import type { BookingFacade } from "../../../common/api/worker/facades/lazy/BookingFacade.js"
 import type { BlobFacade } from "../../../common/api/worker/facades/lazy/BlobFacade.js"
 import { UserFacade } from "../../../common/api/worker/facades/UserFacade.js"
-import { InstanceSessionKeysCache, KeyCache, OFFLINE_STORAGE_MIGRATIONS, OfflineStorageMigrator } from "@tutao/local-store"
+import { InstanceSessionKeysCache } from "../../../local-store/InstanceSessionKeysCache.js"
+import { KeyCache } from "../../../local-store/KeyCache.js"
+import { OFFLINE_STORAGE_MIGRATIONS, OfflineStorageMigrator } from "../../../local-store/OfflineStorageMigrator.js"
 import { CryptoWrapper, random, SYMMETRIC_CIPHER_FACADE } from "@tutao/crypto"
 import { assertNotNull, delay, lazyAsync, lazyMemoized } from "@tutao/utils"
 import { EntropyFacade } from "../../../common/api/worker/facades/EntropyFacade.js"
@@ -108,7 +108,8 @@ import {
 	OfflineStorageLastProcessedEventBatchStorageFacade,
 } from "../../../common/api/worker/LastProcessedEventBatchStorageFacade"
 import { OfflineStorage } from "../../../local-store/OfflineStorage"
-import { AesApp, createRsaImplementation, RsaImplementation } from "@tutao/native-bridge/worker"
+import { AesApp } from "../../../native-bridge/worker/AesApp.js"
+import { createRsaImplementation, RsaImplementation } from "../../../native-bridge/worker/RsaImplementation.js"
 import { CacheStorage } from "../../../local-store/CacheStorage"
 import { Credentials } from "../../../network/Constants"
 import { Argon2idFacade, WASMArgon2idFacade } from "../../../common/api/worker/facades/WasmArgon2idFacade"

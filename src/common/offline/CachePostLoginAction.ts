@@ -9,7 +9,7 @@ import { NoopProgressMonitor } from "../api/common/utils/ProgressMonitor.js"
 import { SessionType } from "@tutao/app-env"
 import { OfflineStorageSettingsModel } from "./OfflineStorageSettingsModel"
 import { SyncDonePriority, SyncTracker } from "../api/main/SyncTracker"
-import { LoggedInEvent } from "@tutao/native-bridge/common"
+import { LoggedInEvent } from "../../native-bridge/common/PostLoginAction.js"
 import { ExposedCacheStorage } from "../../local-store/CacheStorage"
 
 export class CachePostLoginAction implements PostLoginAction {

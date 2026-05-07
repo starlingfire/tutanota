@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { WizardPageAttrs } from "../../../gui/base/WizardDialog.js"
-import { PermissionType } from "@tutao/native-bridge/common"
+import { PermissionType } from "../../../../native-bridge/common/generatedipc/PermissionType.js"
 import { type TranslationKey } from "../../../misc/LanguageViewModel.js"
 import Stream from "mithril/stream"
 import { SetupPageLayout } from "./SetupPageLayout.js"

@@ -1,5 +1,7 @@
 import type { WindowManager } from "../DesktopWindowManager"
-import { ExtendedNotificationMode, NativeCredentialsFacade, UnencryptedCredentials } from "@tutao/native-bridge/common"
+import { ExtendedNotificationMode } from "../../../native-bridge/common/generatedipc/ExtendedNotificationMode.js"
+import { NativeCredentialsFacade } from "../../../native-bridge/common/generatedipc/NativeCredentialsFacade.js"
+import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { DesktopNotifier } from "../notifications/DesktopNotifier"
 import { LanguageViewModel } from "../../misc/LanguageViewModel"
 import {

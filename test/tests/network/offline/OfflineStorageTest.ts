@@ -38,7 +38,8 @@ import { ModelMapper } from "@tutao/instance-pipeline"
 import { expandId } from "@tutao/network"
 import { ApplicationTypesFacade } from "../../../../src/instance-pipeline/ApplicationTypesFacade"
 import { OfflineStorageLastProcessedEventBatchStorageFacade } from "../../../../src/common/api/worker/LastProcessedEventBatchStorageFacade"
-import { InterWindowEventFacadeSendDispatcher, SqlCipherFacade } from "@tutao/native-bridge/common"
+import { InterWindowEventFacadeSendDispatcher } from "../../../../src/native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
+import { SqlCipherFacade } from "../../../../src/native-bridge/common/generatedipc/SqlCipherFacade.js"
 
 function incrementMailSetEntryId(mailSetEntryId, mailId, ms: number) {
 	const { receiveDate } = deconstructMailSetEntryId(mailSetEntryId)

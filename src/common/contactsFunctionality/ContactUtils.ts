@@ -12,16 +12,14 @@ import { tutanotaTypeRefs } from "@tutao/typerefs"
 import { formatDate } from "../misc/Formatter.js"
 import { lang } from "../misc/LanguageViewModel.js"
 import { isoDateToBirthday } from "../api/common/utils/BirthdayUtils.js"
-import {
-	StructuredAddress,
-	StructuredContact,
-	StructuredCustomDate,
-	StructuredMailAddress,
-	StructuredMessengerHandle,
-	StructuredPhoneNumber,
-	StructuredRelationship,
-	StructuredWebsite,
-} from "@tutao/native-bridge/common"
+import { StructuredAddress } from "../../native-bridge/common/generatedipc/StructuredAddress.js"
+import { StructuredContact } from "../../native-bridge/common/generatedipc/StructuredContact.js"
+import { StructuredCustomDate } from "../../native-bridge/common/generatedipc/StructuredCustomDate.js"
+import { StructuredMailAddress } from "../../native-bridge/common/generatedipc/StructuredMailAddress.js"
+import { StructuredMessengerHandle } from "../../native-bridge/common/generatedipc/StructuredMessengerHandle.js"
+import { StructuredPhoneNumber } from "../../native-bridge/common/generatedipc/StructuredPhoneNumber.js"
+import { StructuredRelationship } from "../../native-bridge/common/generatedipc/StructuredRelationship.js"
+import { StructuredWebsite } from "../../native-bridge/common/generatedipc/StructuredWebsite.js"
 import { parseUrl } from "@tutao/utils"
 
 assertMainOrNode()

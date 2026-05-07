@@ -83,7 +83,7 @@ import {
 	isBirthdayCalendar,
 } from "../../../common/calendar/date/CalendarUtils.js"
 import { getSharedGroupName, isSharedGroupOwner, loadGroupMembers } from "../../../common/sharing/GroupUtils.js"
-import { ExternalCalendarFacade } from "@tutao/native-bridge/common"
+import { ExternalCalendarFacade } from "../../../native-bridge/common/generatedipc/ExternalCalendarFacade.js"
 import { DeviceConfig } from "../../../common/misc/DeviceConfig.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import {

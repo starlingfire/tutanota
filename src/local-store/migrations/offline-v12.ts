@@ -1,6 +1,6 @@
 import { OfflineMigration } from "../OfflineStorageMigrator.js"
 import { OfflineStorage } from "../OfflineStorage.js"
-import { SqlCipherFacade } from "@tutao/native-bridge/common"
+import { SqlCipherFacade } from "../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { assertNotNull, isEmpty } from "@tutao/utils"
 import { sql } from "../Sql"
 import { CUSTOM_MIN_ID, getTypeString, tutanotaTypeRefs, untagSqlObject } from "@tutao/typerefs"

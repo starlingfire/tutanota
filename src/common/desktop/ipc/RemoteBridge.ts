@@ -1,11 +1,9 @@
-import {
-	CommonNativeFacade,
-	CommonNativeFacadeSendDispatcher,
-	DesktopFacade,
-	DesktopFacadeSendDispatcher,
-	DesktopGlobalDispatcher,
-	InterWindowEventFacadeSendDispatcher,
-} from "@tutao/native-bridge/common"
+import { CommonNativeFacade } from "../../../native-bridge/common/generatedipc/CommonNativeFacade.js"
+import { CommonNativeFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/CommonNativeFacadeSendDispatcher.js"
+import { DesktopFacade } from "../../../native-bridge/common/generatedipc/DesktopFacade.js"
+import { DesktopFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/DesktopFacadeSendDispatcher.js"
+import { DesktopGlobalDispatcher } from "../../../native-bridge/common/generatedipc/DesktopGlobalDispatcher.js"
+import { InterWindowEventFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
 import { Request } from "../../../native-bridge/shared/MessageTypes"
 import { ApplicationWindow } from "../ApplicationWindow.js"
 import { ElectronWebContentsTransport, IpcConfig } from "./ElectronWebContentsTransport.js"

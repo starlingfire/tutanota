@@ -2,21 +2,19 @@ import { base64ToBase64Url, base64ToUint8Array, stringToUtf8Uint8Array, uint8Arr
 import type { CryptoFunctions } from "./CryptoFns.js"
 import type * as FsModule from "node:fs"
 import { Aes256Key, AesKey, Argon2IDExports, generateKeyFromPassphraseArgon2id, keyToUint8Array } from "@tutao/crypto"
-import {
-	EncryptedFileInfo,
-	FileUri,
-	IPCEd25519KeyPair,
-	IPCEd25519PrivateKey,
-	IPCEd25519PublicKey,
-	IPCEd25519Signature,
-	KyberEncapsulation,
-	KyberKeyPair,
-	KyberPrivateKey,
-	KyberPublicKey,
-	NativeCryptoFacade,
-	RsaPrivateKey,
-	RsaPublicKey,
-} from "@tutao/native-bridge/common"
+import { EncryptedFileInfo } from "../../native-bridge/common/generatedipc/EncryptedFileInfo.js"
+import { FileUri } from "../../native-bridge/common/FileApp.js"
+import { IPCEd25519KeyPair } from "../../native-bridge/common/generatedipc/IPCEd25519KeyPair.js"
+import { IPCEd25519PrivateKey } from "../../native-bridge/common/generatedipc/IPCEd25519PrivateKey.js"
+import { IPCEd25519PublicKey } from "../../native-bridge/common/generatedipc/IPCEd25519PublicKey.js"
+import { IPCEd25519Signature } from "../../native-bridge/common/generatedipc/IPCEd25519Signature.js"
+import { KyberEncapsulation } from "../../native-bridge/common/generatedipc/KyberEncapsulation.js"
+import { KyberKeyPair } from "../../native-bridge/common/generatedipc/KyberKeyPair.js"
+import { KyberPrivateKey } from "../../native-bridge/common/generatedipc/KyberPrivateKey.js"
+import { KyberPublicKey } from "../../native-bridge/common/generatedipc/KyberPublicKey.js"
+import { NativeCryptoFacade } from "../../native-bridge/common/generatedipc/NativeCryptoFacade.js"
+import { RsaPrivateKey } from "../../native-bridge/common/generatedipc/RsaPrivateKey.js"
+import { RsaPublicKey } from "../../native-bridge/common/generatedipc/RsaPublicKey.js"
 import path from "node:path"
 import { nonClobberingFilename } from "./PathUtils.js"
 import { TempFs } from "./files/TempFs.js"

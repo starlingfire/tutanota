@@ -1,4 +1,4 @@
-import { InterWindowEventFacade } from "@tutao/native-bridge/common"
+import { InterWindowEventFacade } from "../../../native-bridge/common/generatedipc/InterWindowEventFacade.js"
 import { ApplicationWindow } from "../ApplicationWindow.js"
 import { WindowManager } from "../DesktopWindowManager.js"
 

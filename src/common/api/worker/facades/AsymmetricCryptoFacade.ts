@@ -25,7 +25,7 @@ import {
 	X25519KeyPair,
 	X25519PublicKey,
 } from "@tutao/crypto"
-import type { RsaImplementation } from "@tutao/native-bridge/worker"
+import type { RsaImplementation } from "../../../../native-bridge/worker/RsaImplementation.js"
 import { PQFacade } from "./PQFacade.js"
 import { CryptoError } from "@tutao/crypto/error"
 import { arrayEquals, assertNotNull, KeyVersion, lazy, Versioned } from "@tutao/utils"

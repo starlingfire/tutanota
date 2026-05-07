@@ -1,5 +1,5 @@
 import { LazyLoaded } from "@tutao/utils"
-import { NativeCryptoFacade } from "@tutao/native-bridge/common"
+import { NativeCryptoFacade } from "../../../../native-bridge/common/generatedipc/NativeCryptoFacade.js"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import {
 	decapsulateKyber,

@@ -8,7 +8,7 @@ import { tutanotaTypeRefs } from "@tutao/typerefs"
 import type { CreateMailViewerOptions } from "../view/MailViewer"
 import m from "mithril"
 import { SessionType } from "@tutao/app-env"
-import { LoggedInEvent } from "@tutao/native-bridge/common"
+import { LoggedInEvent } from "../../../native-bridge/common/PostLoginAction.js"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 
 export interface OpenDraftFunctions {

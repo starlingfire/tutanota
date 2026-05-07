@@ -1,5 +1,5 @@
-import { MobileSystemFacade } from "@tutao/native-bridge/common"
-import { PermissionType } from "@tutao/native-bridge/common"
+import { MobileSystemFacade } from "../../native-bridge/common/generatedipc/MobileSystemFacade.js"
+import { PermissionType } from "../../native-bridge/common/generatedipc/PermissionType.js"
 import { TranslationKey } from "../misc/LanguageViewModel.js"
 import { PermissionError } from "../api/common/error/PermissionError.js"
 import { Dialog } from "../gui/base/Dialog.js"

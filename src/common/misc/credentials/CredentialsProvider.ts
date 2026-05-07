@@ -1,12 +1,10 @@
-import {
-	CredentialEncryptionMode,
-	CredentialsInfo,
-	InterWindowEventFacadeSendDispatcher,
-	NativeCredentialsFacade,
-	PersistedCredentials,
-	SqlCipherFacade,
-	UnencryptedCredentials,
-} from "@tutao/native-bridge/common"
+import { CredentialEncryptionMode } from "../../../native-bridge/common/generatedipc/CredentialEncryptionMode.js"
+import { CredentialsInfo } from "../../../native-bridge/common/generatedipc/CredentialsInfo.js"
+import { InterWindowEventFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
+import { NativeCredentialsFacade } from "../../../native-bridge/common/generatedipc/NativeCredentialsFacade.js"
+import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/PersistedCredentials.js"
+import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { CredentialType, isAdminClient, isBrowser, Mode } from "@tutao/app-env"
 
 /**

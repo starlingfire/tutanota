@@ -2,15 +2,13 @@ import o, { verify } from "@tutao/otest"
 import { CredentialsProvider } from "../../../../src/common/misc/credentials/CredentialsProvider.js"
 import { assertNotNull, stringToUtf8Uint8Array } from "@tutao/utils"
 import { object, when } from "testdouble"
-import {
-	CredentialEncryptionMode,
-	CredentialsInfo,
-	InterWindowEventFacadeSendDispatcher,
-	NativeCredentialsFacade,
-	PersistedCredentials,
-	SqlCipherFacade,
-	UnencryptedCredentials,
-} from "@tutao/native-bridge"
+import { CredentialEncryptionMode } from "../../../../src/native-bridge/common/generatedipc/CredentialEncryptionMode.js"
+import { CredentialsInfo } from "../../../../src/native-bridge/common/generatedipc/CredentialsInfo.js"
+import { InterWindowEventFacadeSendDispatcher } from "../../../../src/native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
+import { NativeCredentialsFacade } from "../../../../src/native-bridge/common/generatedipc/NativeCredentialsFacade.js"
+import { PersistedCredentials } from "../../../../src/native-bridge/common/generatedipc/PersistedCredentials.js"
+import { SqlCipherFacade } from "../../../../src/native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { UnencryptedCredentials } from "../../../../src/native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { CredentialType } from "../../../../src/common/misc/credentials/CredentialType.js"
 
 o.spec("CredentialsProvider", function () {

@@ -1,5 +1,6 @@
 import { PermissionError } from "../api/common/error/PermissionError"
-import { ContactSuggestion, MobileContactsFacade } from "@tutao/native-bridge/common"
+import { ContactSuggestion } from "../../native-bridge/common/generatedipc/ContactSuggestion.js"
+import { MobileContactsFacade } from "../../native-bridge/common/generatedipc/MobileContactsFacade.js"
 import { ContactSuggestionProvider } from "../misc/RecipientsSearchModel"
 
 export class MobileContactSuggestionProvider implements ContactSuggestionProvider {

@@ -10,7 +10,7 @@ import { withOverriddenEnv } from "../../TestUtils"
 import { IdentityKeySourceOfTrust, Mode, ProgrammingError } from "@tutao/app-env"
 import { LoginFacade } from "../../../../src/common/api/worker/facades/LoginFacade"
 import { SessionType } from "../../../../src/app-env/SessionType"
-import { SqlCipherFacade } from "@tutao/native-bridge/common"
+import { SqlCipherFacade } from "../../../../src/native-bridge/common/generatedipc/SqlCipherFacade.js"
 
 const { anything } = matchers
 o.spec("IdentityKeyTrustDatabaseTest", function () {

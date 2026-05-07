@@ -46,23 +46,21 @@ import { EphemeralUsageTestStorage, StorageBehavior, UsageTestModel } from "../c
 import { NewsModel } from "../common/misc/news/NewsModel.js"
 import { IServiceExecutor } from "../network/ServiceRequest.js"
 import { CryptoFacade } from "../common/api/worker/facades/CryptoFacade.js"
-import {
-	CommonSystemFacade,
-	ContactSuggestion,
-	DesktopSystemFacade,
-	ExportFacade,
-	ExternalCalendarFacade,
-	InterWindowEventFacadeSendDispatcher,
-	MobileContactsFacade,
-	MobilePaymentsFacade,
-	MobileSystemFacade,
-	NativeCredentialsFacade,
-	NativeFileApp,
-	SearchTextInAppFacade,
-	SettingsFacade,
-	SqlCipherFacade,
-	ThemeFacade,
-} from "@tutao/native-bridge/common"
+import { CommonSystemFacade } from "../native-bridge/common/generatedipc/CommonSystemFacade.js"
+import { ContactSuggestion } from "../native-bridge/common/generatedipc/ContactSuggestion.js"
+import { DesktopSystemFacade } from "../native-bridge/common/generatedipc/DesktopSystemFacade.js"
+import { ExportFacade } from "../native-bridge/common/generatedipc/ExportFacade.js"
+import { ExternalCalendarFacade } from "../native-bridge/common/generatedipc/ExternalCalendarFacade.js"
+import { InterWindowEventFacadeSendDispatcher } from "../native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
+import { MobileContactsFacade } from "../native-bridge/common/generatedipc/MobileContactsFacade.js"
+import { MobilePaymentsFacade } from "../native-bridge/common/generatedipc/MobilePaymentsFacade.js"
+import { MobileSystemFacade } from "../native-bridge/common/generatedipc/MobileSystemFacade.js"
+import { NativeCredentialsFacade } from "../native-bridge/common/generatedipc/NativeCredentialsFacade.js"
+import { NativeFileApp } from "../native-bridge/common/FileApp.js"
+import { SearchTextInAppFacade } from "../native-bridge/common/generatedipc/SearchTextInAppFacade.js"
+import { SettingsFacade } from "../native-bridge/common/generatedipc/SettingsFacade.js"
+import { SqlCipherFacade } from "../native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { ThemeFacade } from "../native-bridge/common/generatedipc/ThemeFacade.js"
 import { WorkerFacade } from "../common/api/worker/facades/WorkerFacade.js"
 import { PageContextLoginListener } from "../common/api/main/PageContextLoginListener.js"
 import { WebsocketConnectivityModel } from "../common/misc/WebsocketConnectivityModel.js"
@@ -909,7 +907,7 @@ class MailLocator implements CommonLocator {
 			const { WebMobileFacade } = await import("../common/native/WebMobileFacade.js")
 			const { WebCommonNativeFacade } = await import("../common/native/WebCommonNativeFacade.js")
 			const { WebInterWindowEventFacade } = await import("../common/native/WebInterWindowEventFacade.js")
-			const { WebAuthnFacadeSendDispatcher } = await import("@tutao/native-bridge/common")
+			const { WebAuthnFacadeSendDispatcher } = await import("../native-bridge/common/generatedipc/WebAuthnFacadeSendDispatcher.js")
 			const { OpenMailboxHandler } = await import("./native/main/OpenMailboxHandler.js")
 			const { createNativeInterfaces, createDesktopInterfaces } = await import("../common/native/NativeInterfaceFactory.js")
 			const openMailboxHandler = new OpenMailboxHandler(this.logins, this.mailModel, this.mailboxModel)

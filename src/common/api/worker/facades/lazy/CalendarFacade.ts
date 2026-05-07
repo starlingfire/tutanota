@@ -36,7 +36,7 @@ import { ImportError } from "../../../common/error/ImportError.js"
 import { aes256RandomKey, AesKey, encryptKey, keyToBase64, sha256Hash } from "@tutao/crypto"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
 import { UserFacade } from "../UserFacade.js"
-import { NativePushFacade } from "@tutao/native-bridge/common"
+import { NativePushFacade } from "../../../../../native-bridge/common/generatedipc/NativePushFacade.js"
 import { ExposedOperationProgressTracker, OperationId } from "../../../main/OperationProgressTracker.js"
 import { InfoMessageHandler } from "../../../../gui/InfoMessageHandler.js"
 import {

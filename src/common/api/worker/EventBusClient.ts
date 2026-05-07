@@ -19,7 +19,7 @@ import {
 	TypeRef,
 } from "@tutao/typerefs"
 import { delay, identity, lazyAsync, Nullable, ofClass, promiseMap, randomIntFromInterval } from "@tutao/utils"
-import { OutOfSyncError } from "@tutao/local-store"
+import { OutOfSyncError } from "../../../local-store/OutOfSyncError.js"
 import { SleepDetector } from "./utils/SleepDetector.js"
 import { UserFacade } from "./facades/UserFacade"
 import { EntityAdapter, InstancePipeline } from "@tutao/instance-pipeline"

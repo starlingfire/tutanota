@@ -4,7 +4,7 @@ import { ArchiveDataType, assertMainOrNode, isAdminClient, isAndroidApp, isApp, 
 import { assert, assertNotNull, promiseMap, sortableTimestamp } from "@tutao/utils"
 import { assertOnlyFileReferences } from "../api/common/utils/FileUtils"
 import { CancelledError } from "@tutao/app-env"
-import type { NativeFileApp } from "@tutao/native-bridge/common"
+import type { NativeFileApp } from "../../native-bridge/common/FileApp.js"
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade.js"
 import { FileController, zipDataFiles } from "./FileController.js"
 import { TransferId } from "../api/common/drive/DriveTypes"

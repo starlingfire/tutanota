@@ -1,4 +1,4 @@
-import { SqlCipherFacade } from "@tutao/native-bridge/common"
+import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { TaggedSqlValue } from "@tutao/typerefs"
 import { ProgrammingError } from "@tutao/app-env"
 import { log } from "../DesktopLog.js"
