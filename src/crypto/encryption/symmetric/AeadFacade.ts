@@ -73,7 +73,12 @@ export class AeadFacade {
 		const unauthenticatedCiphertextLength = bitArrayToUint8Array([unauthenticatedCiphertext.length])
 
 		const authenticationKey = bitArrayToUint8Array(subKeys.authenticationKey)
-		const tag = blake3Mac(authenticationKey, concat(unauthenticatedCiphertextLength, unauthenticatedCiphertext, associatedData))
+		const tag = blake3Mac(
+			authenticationKey,
+			concat(unauthenticatedCiphertextLength, unauthenticatedCiphertext, associatedData),
+			subKeys,
+			unauthenticatedCiphertext,
+		)
 
 		return concat(unauthenticatedCiphertext, tag)
 	}
@@ -88,7 +93,7 @@ export class AeadFacade {
 		const ivAndCiphertextLength = bitArrayToUint8Array([ivAndCiphertext.length])
 		const authenticatedData = concat(ivAndCiphertextLength, ivAndCiphertext, associatedData)
 		const authenticationKey = bitArrayToUint8Array(subKeys.authenticationKey)
-		blake3MacVerify(authenticationKey, authenticatedData, parsedCiphertext.macTag)
+		blake3MacVerify(authenticationKey, authenticatedData, parsedCiphertext.macTag, subKeys, ivAndCiphertext)
 
 		const paddedPlaintext = bitArrayToUint8Array(
 			sjcl.mode.ctr.decrypt(

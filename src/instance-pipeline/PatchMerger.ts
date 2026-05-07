@@ -28,7 +28,7 @@ import { assertNotNull, Base64, deepEqual, isEmpty, isSameTypeRef, Nullable, pro
 import { convertDbToJsType, InstancePipeline, PatchOperationError } from "@tutao/instance-pipeline"
 import { AesKey, InstanceDecryptor, SymmetricCipherFacade } from "@tutao/crypto"
 import { CryptoError } from "@tutao/crypto/error"
-import { KdfNonce, validateKdfNonceLength } from "../crypto/encryption/symmetric/SymmetricCipherUtils"
+import { validateKdfNonceLength } from "../crypto/encryption/symmetric/SymmetricCipherUtils"
 
 import { InstanceTypeId } from "../crypto/encryption/symmetric/SymmetricKeyDeriver"
 
@@ -78,7 +78,7 @@ export class PatchMerger {
 			const instanceDecryptor = this.symmetricCipherFacade.getInstanceDecryptor(sk, kdfNonce, instanceTypeId)
 			// We need to preserve the order of patches, so no promiseMap here
 			for (const patch of patches) {
-				const appliedSuccessfully = await this.applySinglePatch(parsedInstance, typeModel, patch, sk, kdfNonce, ownerGroup, instanceDecryptor)
+				const appliedSuccessfully = await this.applySinglePatch(parsedInstance, typeModel, patch, sk, ownerGroup, instanceDecryptor)
 				if (!appliedSuccessfully) {
 					return null
 				}
@@ -109,7 +109,6 @@ export class PatchMerger {
 		typeModel: ServerTypeModel,
 		patch: sysTypeRefs.Patch,
 		sk: Nullable<AesKey>,
-		kdfNonce: Nullable<KdfNonce>,
 		ownerGroup: Nullable<Id>,
 		instanceDecryptor: InstanceDecryptor,
 	): Promise<boolean> {
@@ -128,9 +127,20 @@ export class PatchMerger {
 
 				const isAggregation = pathResultTypeModel.associations[attributeId]?.type === AssociationType.Aggregation
 				const isEncryptedValue = pathResultTypeModel.values[attributeId]?.encrypted
-				const needsDecryption = ((isAggregation && typeModel.encrypted) || isEncryptedValue) && sk != null
+
+				let fieldPath: string
+				if (env.networkDebugging) {
+					fieldPath = patch.attributePath
+						.split("/")
+						.map((pathItem) => pathItem.split(":")[0])
+						.join("/")
+				} else {
+					fieldPath = patch.attributePath
+				}
+
+				const needsDecryption = ((isAggregation && typeModel.encrypted) || isEncryptedValue) && sk != null // FIXME Use session key and KDF nonce from instance decryptor for this
 				const value = needsDecryption
-					? await this.decryptValueOnPatch(pathResult, encryptedParsedValue, sk, kdfNonce, ownerGroup, instanceDecryptor)
+					? await this.decryptValueOnPatch(pathResult, encryptedParsedValue, ownerGroup, instanceDecryptor, fieldPath)
 					: encryptedParsedValue
 				await this.applyPatchOperation(patch.patchOperation, pathResult, value)
 			} else {
@@ -275,35 +285,37 @@ export class PatchMerger {
 	private async decryptValueOnPatch(
 		pathResult: PathResult,
 		value: Nullable<EncryptedParsedValue | EncryptedParsedAssociation>,
-		sk: AesKey,
-		kdfNonce: Nullable<KdfNonce>,
 		ownerGroup: Nullable<Id>,
 		instanceDecryptor: InstanceDecryptor,
+		fieldPath: string,
 	): Promise<Nullable<ParsedValue> | Nullable<ParsedAssociation>> {
 		const { typeModel, attributeId } = pathResult
 		const isValue = typeModel.values[attributeId] !== undefined
 		const isAggregation = typeModel.associations[attributeId] !== undefined && typeModel.associations[attributeId].type === AssociationType.Aggregation
 		if (isValue) {
 			const encryptedValueInfo = typeModel.values[attributeId] as EncryptedModelValue
-			return this.instancePipeline.cryptoMapper.decryptValue(
-				encryptedValueInfo,
-				value as Base64,
-				instanceDecryptor,
-				ownerGroup,
-				String(encryptedValueInfo.id),
-			)
+			return this.instancePipeline.cryptoMapper.decryptValue(encryptedValueInfo, value as Base64, instanceDecryptor, ownerGroup, fieldPath)
 		} else if (isAggregation) {
 			const encryptedAggregatedEntities = value as Array<ServerModelEncryptedParsedInstance>
 			const modelAssociation = typeModel.associations[attributeId]
 			const appName = modelAssociation.dependency ?? typeModel.app
 			const aggregationTypeModel = await this.typeModelResolver.resolveServerTypeReference(new TypeRef(appName, modelAssociation.refTypeId))
+
+			// let i = fieldPath.length - 1
+			// while (i >= 0) {
+			// 	if (fieldPath.at(i) === "/") {
+			// 		break
+			// 	}
+			// 	i = i - 1
+			// }
+			// const fieldPathPrefix = fieldPath.substring(0, i + 1)
+
 			const decryptedAggregates = await this.instancePipeline.cryptoMapper.decryptAggregateAssociation(
 				aggregationTypeModel,
 				encryptedAggregatedEntities,
-				sk,
-				kdfNonce,
+				instanceDecryptor,
 				ownerGroup,
-				`${attributeId}/`,
+				`${fieldPath}/`,
 			)
 			if (this.instancePipeline.cryptoMapper.containErrors(decryptedAggregates)) {
 				// we do not want to apply a patch that failed decryption

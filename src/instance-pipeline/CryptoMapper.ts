@@ -20,6 +20,7 @@ import {
 	Base64,
 	base64ToUint8Array,
 	concat,
+	filterInt,
 	KeyVersion,
 	lazy,
 	Nullable,
@@ -84,13 +85,33 @@ export class CryptoMapper {
 		ownerGroupId: Nullable<Id>,
 		fieldPathPrefix: string = "",
 	): Promise<ServerModelParsedInstance> {
-		const decrypted: ServerModelParsedInstance = {} as ServerModelParsedInstance
+		let lastB = true
+		for (const b of fieldPathPrefix
+			.split("/")
+			.filter((s) => s.length > 0)
+			.map((s) => Number.isNaN(filterInt(s)))) {
+			if (b === lastB) {
+				console.log("not good") // FIXME remove this
+			}
+			lastB = b
+		}
 		const instanceTypeId: InstanceTypeId = {
 			applicationName: serverTypeModel.app,
 			typeId: serverTypeModel.id,
 		}
 		const instanceDecryptor = this.symmetricCipherFacade.getInstanceDecryptor(sessionKey, kdfNonce, instanceTypeId)
 
+		return this.decryptParsedInstanceInternal(serverTypeModel, encryptedInstance, instanceDecryptor, ownerGroupId, fieldPathPrefix)
+	}
+
+	async decryptParsedInstanceInternal(
+		serverTypeModel: ServerTypeModel | ClientTypeModel,
+		encryptedInstance: ServerModelEncryptedParsedInstance,
+		instanceDecryptor: InstanceDecryptor,
+		ownerGroupId: Nullable<Id>,
+		fieldPathPrefix: string = "",
+	): Promise<ServerModelParsedInstance> {
+		const decrypted: ServerModelParsedInstance = {} as ServerModelParsedInstance
 		for (const [valueIdStr, valueInfo] of Object.entries(serverTypeModel.values)) {
 			const valueId = parseInt(valueIdStr)
 			const valueName = valueInfo.name
@@ -132,8 +153,7 @@ export class CryptoMapper {
 				const decryptedAggregates = await this.decryptAggregateAssociation(
 					associationTypeModel,
 					encryptedInstanceValue as Array<ServerModelEncryptedParsedInstance>,
-					sessionKey,
-					kdfNonce,
+					instanceDecryptor,
 					ownerGroupId,
 					fieldPathPrefixForThisAssociation,
 				)
@@ -171,22 +191,20 @@ export class CryptoMapper {
 	public async decryptAggregateAssociation(
 		associationServerTypeModel: ServerTypeModel | ClientTypeModel,
 		encryptedInstanceValues: Array<ServerModelEncryptedParsedInstance>,
-		sessionKey: Nullable<AesKey>,
-		kdfNonce: Nullable<KdfNonce>,
+		instanceDecryptor: InstanceDecryptor,
 		ownerGroupId: Nullable<Id>,
 		fieldPathPrefix: string,
 	): Promise<Array<ServerModelParsedInstance>> {
 		const decryptedAggregates: Array<ServerModelParsedInstance> = []
 		for (const encryptedAggregate of encryptedInstanceValues) {
 			const entityAdapter = await EntityAdapter.from(associationServerTypeModel, encryptedAggregate, this.modelMapper)
-			fieldPathPrefix = `${fieldPathPrefix}${entityAdapter._id as Id}/`
-			const decryptedAggregate = await this.decryptParsedInstance(
+			const fieldPathPrefixForThisAssociation = `${fieldPathPrefix}${entityAdapter._id as Id}/`
+			const decryptedAggregate = await this.decryptParsedInstanceInternal(
 				associationServerTypeModel,
 				encryptedAggregate,
-				sessionKey,
-				kdfNonce,
+				instanceDecryptor,
 				ownerGroupId,
-				fieldPathPrefix,
+				fieldPathPrefixForThisAssociation,
 			)
 			decryptedAggregates.push(decryptedAggregate)
 		}
