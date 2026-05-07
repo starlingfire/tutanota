@@ -40,13 +40,7 @@
 			"@tutao/rest-client/error": ["./src/rest-client/error.ts"],
 			"@tutao/app-env": ["./src/app-env"],
 			"@tutao/typerefs": ["./src/typerefs"],
-			"@tutao/instance-pipeline": ["./src/instance-pipeline"],
-			"@tutao/native-bridge/common": ["./src/native-bridge/common"],
-			"@tutao/native-bridge/worker": ["./src/native-bridge/worker"],
-			"@tutao/native-bridge/main": ["./src/native-bridge/main"],
-			"@tutao/native-bridge/shared": ["./src/native-bridge/shared"],
-			"@tutao/local-store": ["./src/local-store"],
-			"@tutao/local-store/types": ["./src/local-store/types.d.ts"]
+			"@tutao/instance-pipeline": ["./src/instance-pipeline"]
 		}
 	}
 }
