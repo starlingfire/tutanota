@@ -69,13 +69,13 @@ export class AeadFacade {
 			sjcl.mode.ctr.encrypt(new sjcl.cipher.aes(subKeys.encryptionKey), uint8ArrayToBitArray(plaintext), uint8ArrayToBitArray(initializationVector), []),
 		)
 
-		const unauthenticatedCiphertext = concat(initializationVector, aesCtrCiphertext)
-		const unauthenticatedCiphertextLength = bitArrayToUint8Array([unauthenticatedCiphertext.length])
+		const ivAndCiphertext = concat(initializationVector, aesCtrCiphertext)
+		const ivAndCiphertextLength = this.getSigned32BitIntegerFromNumberAsUint8Array(ivAndCiphertext.length)
 
 		const authenticationKey = bitArrayToUint8Array(subKeys.authenticationKey)
-		const tag = blake3Mac(authenticationKey, concat(unauthenticatedCiphertextLength, unauthenticatedCiphertext, associatedData))
+		const tag = blake3Mac(authenticationKey, concat(ivAndCiphertextLength, ivAndCiphertext, associatedData))
 
-		return concat(unauthenticatedCiphertext, tag)
+		return concat(ivAndCiphertext, tag)
 	}
 
 	/**
@@ -85,7 +85,7 @@ export class AeadFacade {
 		this.validateKeyLength(subKeys)
 
 		const ivAndCiphertext = concat(parsedCiphertext.initializationVector, parsedCiphertext.ciphertext)
-		const ivAndCiphertextLength = bitArrayToUint8Array([ivAndCiphertext.length])
+		const ivAndCiphertextLength = this.getSigned32BitIntegerFromNumberAsUint8Array(ivAndCiphertext.length)
 		const authenticatedData = concat(ivAndCiphertextLength, ivAndCiphertext, associatedData)
 		const authenticationKey = bitArrayToUint8Array(subKeys.authenticationKey)
 		blake3MacVerify(authenticationKey, authenticatedData, parsedCiphertext.macTag)
@@ -104,6 +104,10 @@ export class AeadFacade {
 	private validateKeyLength(key: AeadSubKeys) {
 		getAndVerifyAesKeyLength(key.encryptionKey, [AesKeyLength.Aes256])
 		getAndVerifyAesKeyLength(key.authenticationKey, [AesKeyLength.Aes256])
+	}
+
+	private getSigned32BitIntegerFromNumberAsUint8Array(integer: number): Uint8Array {
+		return bitArrayToUint8Array([integer])
 	}
 }
 

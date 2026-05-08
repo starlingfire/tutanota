@@ -123,20 +123,9 @@ export class PatchMerger {
 			// We need to map and decrypt for REPLACE and ADDITEM as the payloads are encrypted, REMOVEITEM only has either aggregate ids, generated ids, or id tuples
 			if (patch.patchOperation !== PatchOperationType.REMOVE_ITEM) {
 				const encryptedParsedValue: Nullable<EncryptedParsedValue | EncryptedParsedAssociation> = await this.parseValueOnPatch(pathResult, patch.value)
-
 				const isAggregation = pathResultTypeModel.associations[attributeId]?.type === AssociationType.Aggregation
 				const isEncryptedValue = pathResultTypeModel.values[attributeId]?.encrypted
-
-				let fieldPath: string // TODO extract this
-				if (env.networkDebugging) {
-					fieldPath = patch.attributePath
-						.split("/")
-						.map((pathItem) => pathItem.split(":")[0])
-						.join("/")
-				} else {
-					fieldPath = patch.attributePath
-				}
-
+				const fieldPath: string = this.removeNetworkDebuggingSymbolsIfNeeded(patch.attributePath)
 				const needsDecryption = ((isAggregation && typeModel.encrypted) || isEncryptedValue) && instanceDecryptor.isDecryptionPossible()
 				const value = needsDecryption
 					? await this.decryptValueOnPatch(pathResult, encryptedParsedValue, ownerGroup, instanceDecryptor, fieldPath)
@@ -150,6 +139,16 @@ export class PatchMerger {
 		} catch (e) {
 			throw new PatchOperationError(e)
 		}
+	}
+
+	private removeNetworkDebuggingSymbolsIfNeeded(fieldPath: string) {
+		if (!env.networkDebugging) {
+			return fieldPath
+		}
+		return fieldPath
+			.split("/")
+			.map((pathItem) => pathItem.split(":")[0])
+			.join("/")
 	}
 
 	private async applyPatchOperation(
