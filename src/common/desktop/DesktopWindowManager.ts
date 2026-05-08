@@ -16,7 +16,7 @@ import { ASSET_PROTOCOL } from "./net/ProtocolProxy.js"
 
 import { SseInfo } from "./sse/SseInfo.js"
 import { debounce, LazyLoaded } from "@tutao/utils"
-import { lang } from "../misc/LanguageViewModel"
+import { lang } from "../../ui/utils/LanguageViewModel"
 
 const TAG = "[DesktopWindowManager]"
 

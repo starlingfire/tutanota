@@ -1,4 +1,4 @@
-import type { TranslationKey } from "../../misc/LanguageViewModel"
+import type { TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import { downcast, isEmpty, LazyLoaded } from "@tutao/utils"
 import { locator } from "../../api/main/CommonLocator"
 import { entityUpdateUtils, getClientType, getPaymentMethodType, PlanTypeToName, sysServices, sysTypeRefs } from "../../../meta"

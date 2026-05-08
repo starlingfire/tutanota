@@ -1,7 +1,7 @@
 import o, { assertThrows } from "@tutao/otest"
 import { AppPassHandler, resolveChecked } from "../../../../src/common/desktop/credentials/AppPassHandler.js"
 import { DesktopNativeCryptoFacade } from "../../../../src/common/desktop/DesktopNativeCryptoFacade.js"
-import { LanguageViewModel } from "../../../../src/common/misc/LanguageViewModel.js"
+import { LanguageViewModel } from "../../../../src/ui/utils/LanguageViewModel.js"
 import { DesktopConfig } from "../../../../src/common/desktop/config/DesktopConfig.js"
 import { function as fn, matchers, object, verify, when } from "testdouble"
 import { CommonNativeFacade } from "../../../../src/native-bridge/common/generatedipc/CommonNativeFacade.js"

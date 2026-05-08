@@ -1,12 +1,12 @@
 import { tutanotaTypeRefs } from "../../../meta"
 import m, { Children, VnodeDOM } from "mithril"
 
-import { SelectableRowContainer, SelectableRowContainerAttrs, SelectableRowSelectedSetter } from "../../../common/gui/SelectableRowContainer.js"
-import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../../common/gui/base/ListUtils.js"
+import { SelectableRowContainer, SelectableRowContainerAttrs, SelectableRowSelectedSetter } from "../../../ui/SelectableRowContainer.js"
+import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../../ui/base/ListUtils.js"
 import { getTimeZone } from "../../../common/calendar/date/CalendarUtils.js"
-import { ViewHolder } from "../../../common/gui/base/List.js"
-import { styles } from "../../../common/gui/styles.js"
-import { DefaultAnimationTime } from "../../../common/gui/animation/Animations.js"
+import { ViewHolder } from "../../../ui/base/List.js"
+import { styles } from "../../../ui/styles.js"
+import { DefaultAnimationTime } from "../../../ui/animation/Animations.js"
 
 import { formatEventDuration, getEventColor } from "./CalendarGuiUtils.js"
 import { GroupColors } from "../view/CalendarView.js"

@@ -1,13 +1,13 @@
 import { client } from "../app-env/boot/ClientDetector.js"
 import m from "mithril"
 import Mithril, { Children, ClassComponent, Component, RouteDefs, RouteResolver, Vnode, VnodeDOM } from "mithril"
-import { lang, languageCodeToTag, languages } from "../common/misc/LanguageViewModel.js"
+import { lang, languageCodeToTag, languages } from "../ui/utils/LanguageViewModel.js"
 import { root } from "../RootView.js"
 import { disableErrorHandlingDuringLogout, handleUncaughtError } from "../common/misc/ErrorHandler.js"
 import { assertMainOrNodeBoot, bootFinished, isAdminClient } from "@tutao/app-env"
 import { assertNotNull, neverNull } from "@tutao/utils"
 import { windowFacade } from "../common/misc/WindowFacade.js"
-import { styles } from "../common/gui/styles.js"
+import { styles } from "../ui/styles.js"
 import { deviceConfig } from "../common/misc/DeviceConfig.js"
 import { Logger, replaceNativeLogger } from "../common/api/common/Logger.js"
 import { applicationPaths } from "./calendar-applicationPaths.js"
@@ -19,9 +19,9 @@ import { TerminationViewModel } from "../common/termination/TerminationViewModel
 import { MobileWebauthnAttrs, MobileWebauthnView } from "../common/login/MobileWebauthnView.js"
 import { BrowserWebauthn } from "../common/misc/2fa/webauthn/BrowserWebauthn.js"
 import { CalendarView, CalendarViewAttrs } from "./calendar/view/CalendarView.js"
-import { DrawerMenuAttrs } from "../common/gui/nav/DrawerMenu.js"
+import { DrawerMenuAttrs } from "../ui/nav/DrawerMenu.js"
 import { TopLevelAttrs, TopLevelView } from "../TopLevelView.js"
-import { AppHeaderAttrs } from "../common/gui/Header.js"
+import { AppHeaderAttrs } from "../ui/Header.js"
 import { CalendarViewModel } from "./calendar/view/CalendarViewModel.js"
 import { LoginController } from "../common/api/main/LoginController.js"
 import { CalendarSettingsViewAttrs } from "../common/settings/Interfaces.js"
@@ -72,7 +72,7 @@ history.replaceState(null, "", urlPrefixes.prefix + startRoute)
 import("../mail-app/translations/en.js")
 	.then((en) => lang.init(en.default))
 	.then(async () => {
-		await import("../common/gui/main-styles.js")
+		await import("../ui/main-styles.js")
 
 		// do this after lang initialized
 		const { initCommonLocator } = await import("../common/api/main/CommonLocator.js")
@@ -376,7 +376,7 @@ import("../mail-app/translations/en.js")
 		// append catch all at the end because mithril will stop at the first match
 		resolvers["/:path..."] = {
 			onmatch: async () => {
-				const { NotFoundPage } = await import("../common/gui/base/NotFoundPage.js")
+				const { NotFoundPage } = await import("../ui/base/NotFoundPage.js")
 				return {
 					view: () => m(root, m(NotFoundPage)),
 				}

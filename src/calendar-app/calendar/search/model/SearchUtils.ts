@@ -1,6 +1,6 @@
 import m from "mithril"
 import { base64ToBase64Url, base64UrlToBase64, decodeBase64, filterInt, getEndOfDay, getStartOfDay, incrementMonth, stringToBase64 } from "@tutao/utils"
-import { RouteSetFn, throttleRoute } from "../../../../common/misc/RouteChange"
+import { RouteSetFn, throttleRoute } from "../../../../ui/utils/RouteChange"
 import type { SearchRestriction } from "../../../../common/api/worker/search/SearchTypes"
 import { assertMainOrNode } from "@tutao/app-env"
 import { tutanotaTypeRefs } from "../../../../meta"

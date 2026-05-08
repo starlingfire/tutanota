@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "../../common/gui/base/Dialog"
-import type { Translation, TranslationKey } from "../../common/misc/LanguageViewModel"
-import { lang } from "../../common/misc/LanguageViewModel"
-import { isMailAddress } from "../../common/misc/FormatValidator"
+import { Dialog } from "../../ui/base/Dialog"
+import type { Translation, TranslationKey } from "../../ui/utils/LanguageViewModel"
+import { lang } from "../../ui/utils/LanguageViewModel"
+import { isMailAddress } from "../../utils/FormatUtils"
 import { formatBirthdayNumeric, formatContactDate } from "../../common/contactsFunctionality/ContactUtils.js"
 import {
 	assertMainOrNode,
@@ -21,8 +21,8 @@ import { clone, timestampToGeneratedId, tutanotaTypeRefs } from "../../meta"
 import { assertNotNull, downcast, findAndRemove, lastIndex, lastThrow, noOp, typedEntries } from "@tutao/utils"
 import { windowFacade } from "../../common/misc/WindowFacade"
 import * as restError from "@tutao/rest-client/error"
-import type { ButtonAttrs } from "../../common/gui/base/Button.js"
-import { ButtonType } from "../../common/gui/base/Button.js"
+import type { ButtonAttrs } from "../../ui/base/Button.js"
+import { ButtonType } from "../../ui/base/Button.js"
 import { birthdayToIsoDate } from "../../common/api/common/utils/BirthdayUtils"
 import {
 	ContactCustomDateTypeToLabel,
@@ -41,14 +41,14 @@ import {
 	getContactSocialTypeLabel,
 } from "./view/ContactGuiUtils"
 import { parseBirthday } from "../../common/misc/DateParser"
-import type { LegacyTextFieldAttrs } from "../../common/gui/base/LegacyTextField.js"
-import { Autocapitalize, Autocomplete, LegacyTextField, LegacyTextFieldType } from "../../common/gui/base/LegacyTextField.js"
+import type { LegacyTextFieldAttrs } from "../../ui/base/LegacyTextField.js"
+import { Autocapitalize, Autocomplete, LegacyTextField, LegacyTextFieldType } from "../../ui/base/LegacyTextField.js"
 import { EntityClient } from "../../network/EntityClient"
 import { AggregateEditorAttrs, ContactAggregateEditor } from "./ContactAggregateEditor"
-import { DefaultAnimationTime } from "../../common/gui/animation/Animations"
-import { DialogHeaderBarAttrs } from "../../common/gui/base/DialogHeaderBar"
+import { DefaultAnimationTime } from "../../ui/animation/Animations"
+import { DialogHeaderBarAttrs } from "../../ui/base/DialogHeaderBar"
 import { locator } from "../../common/api/main/CommonLocator.js"
-import { formatDate } from "../../common/misc/Formatter.js"
+import { formatDate } from "../../ui/utils/Formatter.js"
 import { PasswordField } from "../../common/misc/passwords/PasswordField.js"
 
 assertMainOrNode()

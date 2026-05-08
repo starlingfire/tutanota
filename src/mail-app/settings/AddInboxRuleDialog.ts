@@ -1,14 +1,14 @@
 import m from "mithril"
-import { Dialog } from "../../common/gui/base/Dialog"
-import { lang, TranslationKey } from "../../common/misc/LanguageViewModel"
+import { Dialog } from "../../ui/base/Dialog"
+import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { assertMainOrNode, InboxRuleType, MailSetKind, UpgradePromptType } from "@tutao/app-env"
-import { isDomainName, isMailAddress, isRegularExpression } from "../../common/misc/FormatValidator"
+import { isDomainName, isMailAddress, isRegularExpression } from "../../utils/FormatUtils"
 import { getInboxRuleTypeNameMapping } from "../mail/model/InboxRuleHandler"
 import { elementIdPart, isSameId, tutanotaTypeRefs } from "../../meta"
 import type { MailboxDetail } from "../../common/mailFunctionality/MailboxModel.js"
 import stream from "mithril/stream"
-import { DropDownSelector } from "../../common/gui/base/DropDownSelector.js"
-import { Autocapitalize, LegacyTextField } from "../../common/gui/base/LegacyTextField.js"
+import { DropDownSelector } from "../../ui/base/DropDownSelector.js"
+import { Autocapitalize, LegacyTextField } from "../../ui/base/LegacyTextField.js"
 import { neverNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { showNotAvailableForFreeDialog } from "../../common/misc/SubscriptionDialogs"
@@ -22,7 +22,7 @@ import {
 	getPathToFolderString,
 } from "../mail/model/MailUtils.js"
 import type { IndentedFolder } from "../../common/api/common/mail/FolderSystem.js"
-import { Checkbox } from "../../common/gui/base/Checkbox"
+import { Checkbox } from "../../ui/base/Checkbox"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 
 assertMainOrNode()

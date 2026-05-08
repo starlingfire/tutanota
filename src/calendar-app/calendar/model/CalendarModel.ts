@@ -50,7 +50,7 @@ import { ProgressTracker } from "../../../common/api/main/ProgressTracker"
 import { EntityClient } from "../../../network/EntityClient"
 import type { MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import type { AlarmScheduler } from "../../../common/calendar/date/AlarmScheduler.js"
-import { Notifications, NotificationType } from "../../../common/gui/Notifications"
+import { Notifications, NotificationType } from "../../../ui/Notifications"
 import m from "mithril"
 import {
 	AlarmInfoTemplate,
@@ -99,14 +99,14 @@ import {
 	SyncStatus,
 } from "../../../common/calendar/gui/ImportExportUtils.js"
 import { UserError } from "../../../common/api/main/UserError.js"
-import { LanguageViewModel } from "../../../common/misc/LanguageViewModel.js"
+import { LanguageViewModel } from "../../../ui/utils/LanguageViewModel.js"
 import { NativePushServiceApp } from "../../../common/native/NativePushServiceApp.js"
 import { SyncDonePriority, SyncTracker } from "../../../common/api/main/SyncTracker.js"
 import { CacheMode } from "../../../network/EntityRestClient"
 import { NoopProgressMonitor, ProgressMonitorInterface } from "../../../network/ProgressMonitorInterface"
 import { getEnabledMailAddressesForGroupInfo } from "../../../network/GroupUtils"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel"
-import { formatNotificationForDisplay } from "../../../common/misc/Formatter"
+import { formatNotificationForDisplay } from "../../../ui/utils/Formatter"
 
 type CalendarEvent = tutanotaTypeRefs.CalendarEvent
 type CalendarGroupRoot = tutanotaTypeRefs.CalendarGroupRoot

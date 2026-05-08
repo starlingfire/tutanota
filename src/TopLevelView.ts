@@ -1,5 +1,5 @@
 import { Component } from "mithril"
-import { ViewSlider } from "./common/gui/nav/ViewSlider.js"
+import { ViewSlider } from "./ui/nav/ViewSlider.js"
 
 export interface TopLevelAttrs {
 	requestedPath: string

@@ -9,7 +9,7 @@ import { ArchiveDataType, SECOND_IN_MILLIS } from "@tutao/app-env"
 import { FileController } from "../../../common/file/FileController"
 import { Scheduler } from "../../../common/api/common/utils/Scheduler"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
-import { FileReference, WebFile } from "../../../common/api/common/utils/FileUtils"
+import { FileReference, WebFile } from "../../../ui/utils/FileUtils"
 
 type DriveTransferType = "upload" | "download"
 

@@ -16,7 +16,7 @@ import { EncryptedAlarmNotification } from "../../../../src/native-bridge/common
 import { ClientModelInfo } from "../../../../src/meta"
 import { sysTypeRefs } from "../../../../src/meta"
 
-import { formatNotificationForDisplay } from "../../../../src/common/misc/Formatter"
+import { formatNotificationForDisplay } from "../../../../src/ui/utils/Formatter"
 
 const oldTimezone = process.env.TZ
 const userId = "userId1"

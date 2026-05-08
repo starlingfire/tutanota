@@ -16,7 +16,7 @@ import * as restError from "@tutao/rest-client/error"
 import { MoveCycleError } from "../../../common/error/MoveCycleError"
 import { MoveToTrashError } from "../../../common/error/MoveToTrashError"
 import { MoveDestinationIsSourceError } from "../../../common/error/MoveDestinationIsSourceError"
-import { FileReference, isWebFile, WebFile } from "../../../common/utils/FileUtils"
+import { FileReference, isWebFile, WebFile } from "../../../../../ui/utils/FileUtils"
 
 export interface BreadcrumbEntry {
 	folderName: string

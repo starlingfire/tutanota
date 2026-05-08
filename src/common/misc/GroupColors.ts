@@ -1,6 +1,6 @@
 import { memoized } from "@tutao/utils"
 import { tutanotaTypeRefs } from "../../meta"
-import { isValidSolidColorCode } from "../gui/base/Color"
+import { isValidSolidColorCode } from "../../ui/base/Color"
 import { BIRTHDAY_CALENDAR_BASE_ID, DEFAULT_BIRTHDAY_CALENDAR_COLOR, DEFAULT_CALENDAR_COLOR } from "@tutao/app-env"
 
 export const getGroupColors = memoized((userId: Id, userSettingsGroupRoot: tutanotaTypeRefs.UserSettingsGroupRoot) => {

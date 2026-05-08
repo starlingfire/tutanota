@@ -4,7 +4,7 @@ import { assignEventId, CalendarEventValidity, checkEventValidity, getTimeZone }
 import { assertValidURL, deepEqual, getFromMap, groupBy, insertIntoSortedArray } from "@tutao/utils"
 import { generateEventElementId } from "../../api/common/utils/CommonCalendarUtils.js"
 import { parseCalendarEvents, parseICalendar } from "../../../calendar-app/calendar/export/CalendarParser.js"
-import { lang, type TranslationKey } from "../../misc/LanguageViewModel.js"
+import { lang, type TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
 
 export enum EventImportRejectionReason {
 	Pre1970,

@@ -1,11 +1,11 @@
 import { NewsListItem } from "../NewsListItem.js"
 import m, { Children } from "mithril"
 import { tutanotaTypeRefs } from "../../../../meta"
-import { lang } from "../../LanguageViewModel.js"
-import { Button, ButtonType } from "../../../gui/base/Button.js"
+import { lang } from "../../../../ui/utils/LanguageViewModel.js"
+import { Button, ButtonType } from "../../../../ui/base/Button.js"
 import { NewsModel } from "../NewsModel.js"
 import { UserController } from "../../../api/main/UserController.js"
-import { Dialog } from "../../../gui/base/Dialog.js"
+import { Dialog } from "../../../../ui/base/Dialog.js"
 
 /**
  * This news item informs admin users that color customization may need updating.

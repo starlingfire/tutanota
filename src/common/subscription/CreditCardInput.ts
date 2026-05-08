@@ -1,11 +1,11 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Autocomplete } from "../gui/base/LegacyTextField.js"
+import { Autocomplete } from "../../ui/base/LegacyTextField.js"
 import { SimplifiedCreditCardViewModel } from "./SimplifiedCreditCardInputModel.js"
-import { lang, TranslationKey } from "../misc/LanguageViewModel.js"
-import { TextField, TextFieldAttrs } from "../gui/base/TextField"
-import { Icons } from "../gui/base/icons/Icons"
-import { theme } from "../gui/theme"
-import { styles } from "../gui/styles"
+import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
+import { TextField, TextFieldAttrs } from "../../ui/base/TextField"
+import { Icons } from "../../ui/base/icons/Icons"
+import { theme } from "../../ui/theme"
+import { styles } from "../../ui/styles"
 import { sysTypeRefs } from "../../meta"
 
 export type SimplifiedCreditCardAttrs = {

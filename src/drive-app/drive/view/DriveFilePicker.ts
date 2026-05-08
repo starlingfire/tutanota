@@ -1,4 +1,4 @@
-import { FileReference, WebFile } from "../../../common/api/common/utils/FileUtils"
+import { FileReference, WebFile } from "../../../ui/utils/FileUtils"
 import { showStandardsFileChooser } from "../../../common/file/FileController"
 import { NativeFileApp } from "../../../native-bridge/common/FileApp.js"
 import { isApp, isDesktop, ProgrammingError } from "@tutao/app-env"

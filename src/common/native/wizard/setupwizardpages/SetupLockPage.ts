@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { WizardPageAttrs } from "../../../gui/base/WizardDialog.js"
-import { lang, type TranslationKey } from "../../../misc/LanguageViewModel.js"
+import { WizardPageAttrs } from "../../../../ui/base/WizardDialog.js"
+import { lang, type TranslationKey } from "../../../../ui/utils/LanguageViewModel.js"
 import { SetupPageLayout } from "./SetupPageLayout.js"
 import { SelectAppLockMethodView } from "../../SelectAppLockMethodDialog.js"
 import { AppLockMethod } from "../../../../native-bridge/common/generatedipc/AppLockMethod.js"

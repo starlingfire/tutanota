@@ -1,6 +1,6 @@
 import { getEtId, GroupTypeNameByCode, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
 import { GroupType, ShareCapability } from "@tutao/app-env"
-import { lang } from "../misc/LanguageViewModel"
+import { lang } from "../../ui/utils/LanguageViewModel"
 import { downcast, ofClass, promiseMap } from "@tutao/utils"
 import type { EntityClient } from "../../network/EntityClient"
 import * as restError from "@tutao/rest-client/error"

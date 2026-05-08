@@ -4,7 +4,6 @@ import { LoginController } from "../../../src/common/api/main/LoginController.js
 import { MailFacade } from "../../../src/common/api/worker/facades/lazy/MailFacade.js"
 import { EntityClient } from "../../../src/network/EntityClient.js"
 import { func, instance, object, when } from "testdouble"
-import { Recipient, RecipientType } from "../../../src/common/api/common/recipients/Recipient.js"
 import { UserController } from "../../../src/common/api/main/UserController.js"
 import { EncryptionKeyVerificationState, PresentableKeyVerificationState } from "../../../src/app-env"
 import { defer, delay } from "@tutao/utils"
@@ -13,7 +12,7 @@ import { ContactModel } from "../../../src/common/contactsFunctionality/ContactM
 import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../../../src/base/facades/lazy/KeyVerificationFacade"
 import { ProgrammingError } from "@tutao/app-env"
 import { KeyVerificationMismatchError } from "../../../src/network/error/KeyVerificationMismatchError"
-import { sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
+import { Recipient, RecipientType, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
 import { GroupType } from "../../../src/app-env"
 
 o.spec("RecipientsModelTest", function () {

@@ -1,8 +1,8 @@
-import { FontIcons } from "../../../common/gui/base/icons/FontIcons"
+import { FontIcons } from "../../../ui/base/icons/FontIcons"
 import { getMailFolderType, tutanotaTypeRefs } from "../../../meta"
-import { formatTimeOrDateOrYesterday } from "../../../common/misc/Formatter.js"
+import { formatTimeOrDateOrYesterday } from "../../../ui/utils/Formatter.js"
 import m, { Children } from "mithril"
-import Badge from "../../../common/gui/base/Badge"
+import Badge from "../../../ui/base/Badge"
 import {
 	checkboxOpacity,
 	scaleXHide,
@@ -12,19 +12,19 @@ import {
 	SelectableRowSelectedSetter,
 	setVisibility,
 	shouldAlwaysShowMultiselectCheckbox,
-} from "../../../common/gui/SelectableRowContainer.js"
-import { component_size, px, size } from "../../../common/gui/size.js"
+} from "../../../ui/SelectableRowContainer.js"
+import { component_size, px, size } from "../../../ui/size.js"
 import { noOp } from "@tutao/utils"
-import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../../common/gui/base/ListUtils.js"
+import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../../ui/base/ListUtils.js"
 import { companyTeamLabel } from "../../../app-env/boot/ClientConstants.js"
 import { getConfidentialFontIcon } from "./MailGuiUtils.js"
 import { mailLocator } from "../../mailLocator.js"
 import { getSenderOrRecipientHeading } from "./MailViewerUtils.js"
-import { getLabelColor } from "../../../common/gui/base/Label"
-import { colorForBg } from "../../../common/gui/base/GuiUtils"
-import { theme } from "../../../common/gui/theme"
+import { getLabelColor } from "../../../ui/base/Label"
+import { colorForBg } from "../../../ui/base/GuiUtils"
+import { theme } from "../../../ui/theme"
 import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
-import { lang } from "../../../common/misc/LanguageViewModel"
+import { lang } from "../../../ui/utils/LanguageViewModel"
 import { getFolderName } from "../model/MailUtils"
 import { client } from "../../../app-env/boot/ClientDetector"
 import { isTutaTeamMail } from "../../../common/mailFunctionality/SharedMailUtils"

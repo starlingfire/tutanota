@@ -31,11 +31,11 @@ import { CalendarEventUidIndexEntry } from "../../api/worker/facades/lazy/Calend
 import { ParserError } from "../../misc/parsing/ParserCombinator.js"
 import { LoginController } from "../../api/main/LoginController.js"
 import { BirthdayEventRegistry } from "./CalendarEventsRepository.js"
-import type { TranslationKey } from "../../misc/LanguageViewModel.js"
+import type { TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
 import { isoDateToBirthday } from "../../api/common/utils/BirthdayUtils"
 import { EventWrapper, type EventWrapperFlags } from "../../../calendar-app/calendar/view/CalendarViewModel.js"
-import { AllIcons } from "../../gui/base/Icon"
-import { Icons } from "../../gui/base/icons/Icons"
+import { AllIcons } from "../../../ui/base/Icon"
+import { Icons } from "../../../ui/base/icons/Icons"
 
 export type CalendarTimeRange = {
 	start: number

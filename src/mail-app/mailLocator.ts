@@ -21,12 +21,12 @@ import { EntityClient } from "../network/EntityClient.js"
 import { ProgressTracker } from "../common/api/main/ProgressTracker.js"
 import { CredentialsProvider } from "../common/misc/credentials/CredentialsProvider.js"
 import { bootstrapWorker, WorkerClient } from "../common/api/main/WorkerClient.js"
-import { CALENDAR_MIME_TYPE, FileController, MAIL_MIME_TYPES, VCARD_MIME_TYPES } from "../common/file/FileController.js"
+import { FileController } from "../common/file/FileController.js"
 import { SecondFactorHandler } from "../common/misc/2fa/SecondFactorHandler.js"
 import { WebauthnClient } from "../common/misc/2fa/webauthn/WebauthnClient.js"
 import { LoginFacade } from "../base/facades/LoginFacade.js"
 import { LoginController } from "../common/api/main/LoginController.js"
-import { AppHeaderAttrs, Header } from "../common/gui/Header.js"
+import { AppHeaderAttrs, Header } from "../ui/Header.js"
 import { CustomerFacade } from "../common/api/worker/facades/lazy/CustomerFacade.js"
 import { GiftCardFacade } from "../common/api/worker/facades/lazy/GiftCardFacade.js"
 import { GroupManagementFacade } from "../base/facades/lazy/GroupManagementFacade.js"
@@ -72,8 +72,8 @@ import { RecipientsModel } from "../common/api/main/RecipientsModel.js"
 import { NoZoneDateProvider } from "../common/api/common/utils/NoZoneDateProvider.js"
 import { ClientModelInfo, ClientTypeModelResolver, tutanotaTypeRefs } from "../meta"
 import { SendMailModel } from "../common/mailFunctionality/SendMailModel.js"
-import { OfflineIndicatorViewModel } from "../common/gui/base/OfflineIndicatorViewModel.js"
-import { Router, ScopedRouter, ThrottledRouter } from "../common/gui/ScopedRouter.js"
+import { OfflineIndicatorViewModel } from "../ui/base/OfflineIndicatorViewModel.js"
+import { Router, ScopedRouter, ThrottledRouter } from "../ui/ScopedRouter.js"
 import { DeviceConfig, deviceConfig } from "../common/misc/DeviceConfig.js"
 import { InboxRuleHandler } from "./mail/model/InboxRuleHandler.js"
 import { SearchViewModel } from "./search/view/SearchViewModel.js"
@@ -85,19 +85,19 @@ import { ReceivedGroupInvitationsModel } from "../common/sharing/model/ReceivedG
 import { CalendarViewModel } from "../calendar-app/calendar/view/CalendarViewModel.js"
 import { CalendarEventModel, CalendarOperation } from "../calendar-app/calendar/gui/eventeditor-model/CalendarEventModel.js"
 import { CalendarEventsRepository } from "../common/calendar/date/CalendarEventsRepository.js"
-import { showProgressDialog } from "../common/gui/dialogs/ProgressDialog.js"
+import { showProgressDialog } from "../ui/dialogs/ProgressDialog.js"
 import { ContactSuggestionProvider, RecipientsSearchModel } from "../common/misc/RecipientsSearchModel.js"
 import { ConversationViewModel, ConversationViewModelFactory } from "./mail/view/ConversationViewModel.js"
 import { CreateMailViewerOptions } from "./mail/view/MailViewer.js"
 import { MailViewerViewModel } from "./mail/view/MailViewerViewModel.js"
 import { ExternalLoginViewModel } from "./mail/view/ExternalLoginView.js"
 import { MailAddressNameChanger, MailAddressTableModel, UserInfo } from "../common/settings/mailaddress/MailAddressTableModel.js"
-import { DrawerMenuAttrs } from "../common/gui/nav/DrawerMenu.js"
+import { DrawerMenuAttrs } from "../ui/nav/DrawerMenu.js"
 import { DomainConfigProvider } from "../common/api/common/DomainConfigProvider.js"
 import { CredentialRemovalHandler } from "../common/login/CredentialRemovalHandler.js"
 import { LoginViewModel } from "../common/login/LoginViewModel.js"
 import { EntropyCollector } from "../common/api/main/EntropyCollector.js"
-import { notifications } from "../common/gui/Notifications.js"
+import { notifications } from "../ui/Notifications.js"
 import { windowFacade } from "../common/misc/WindowFacade.js"
 import { BrowserWebauthn } from "../common/misc/2fa/webauthn/BrowserWebauthn.js"
 import { FileControllerBrowser } from "../common/file/FileControllerBrowser.js"
@@ -112,11 +112,11 @@ import { NativeContactsSyncManager } from "./contacts/model/NativeContactsSyncMa
 import { PostLoginActions } from "../common/login/PostLoginActions.js"
 import { CredentialFormatMigrator } from "../common/misc/credentials/CredentialFormatMigrator.js"
 import { AddNotificationEmailDialog } from "./settings/AddNotificationEmailDialog.js"
-import { NativeThemeFacade, ThemeController, WebThemeFacade } from "../common/gui/ThemeController.js"
-import { HtmlSanitizer } from "../common/misc/HtmlSanitizer.js"
-import { theme } from "../common/gui/theme.js"
+import { NativeThemeFacade, ThemeController, WebThemeFacade } from "../ui/ThemeController.js"
+import { HtmlSanitizer } from "../ui/utils/HtmlSanitizer.js"
+import { theme } from "../ui/theme.js"
 import { SearchIndexStateInfo } from "../common/api/worker/search/SearchTypes.js"
-import { MAIL_PREFIX } from "../common/misc/RouteChange.js"
+import { MAIL_PREFIX } from "../ui/utils/RouteChange.js"
 import { getDisplayedSender } from "../common/api/common/CommonMailUtils.js"
 import { MailModel } from "./mail/model/MailModel.js"
 import type { CommonLocator } from "../common/api/main/CommonLocator.js"
@@ -141,11 +141,11 @@ import type { ContactSearchFacade } from "./workerUtils/index/ContactSearchFacad
 import { PublicEncryptionKeyProvider } from "../base/crypto/PublicEncryptionKeyProvider"
 import { IdentityKeyCreator } from "../base/crypto/IdentityKeyCreator"
 import { PublicIdentityKeyProvider } from "../base/crypto/PublicIdentityKeyProvider"
-import { WhitelabelThemeGenerator } from "../common/gui/WhitelabelThemeGenerator"
+import { WhitelabelThemeGenerator } from "../ui/WhitelabelThemeGenerator"
 import { UndoModel } from "./UndoModel"
 import { GroupSettingsModel } from "../common/sharing/model/GroupSettingsModel"
 import { AutosaveFacade } from "../common/api/worker/facades/lazy/AutosaveFacade"
-import { lang } from "../common/misc/LanguageViewModel.js"
+import { lang } from "../ui/utils/LanguageViewModel.js"
 import { SpamClassificationHandler } from "./mail/model/SpamClassificationHandler"
 import { SpamClassifier } from "./workerUtils/spamClassification/SpamClassifier"
 import { ProcessInboxHandler } from "./mail/model/ProcessInboxHandler"
@@ -165,6 +165,7 @@ import { NativePushServiceApp } from "../common/native/NativePushServiceApp"
 import { DriveFilePicker } from "../drive-app/drive/view/DriveFilePicker"
 import { ExposedCacheStorage } from "../local-store/CacheStorage"
 import { AppType } from "@tutao/app-env"
+import { CALENDAR_MIME_TYPE, MAIL_MIME_TYPES, VCARD_MIME_TYPES } from "../app-env/FileConstants"
 
 assertMainOrNode()
 
@@ -1059,7 +1060,7 @@ class MailLocator implements CommonLocator {
 		const lazySanitizer =
 			env.mode === Mode.Test
 				? () => Promise.resolve(sanitizerStub as HtmlSanitizer)
-				: () => import("../common/misc/HtmlSanitizer").then(({ getHtmlSanitizer }) => getHtmlSanitizer())
+				: () => import("../ui/utils/HtmlSanitizer").then(({ getHtmlSanitizer }) => getHtmlSanitizer())
 
 		this.themeController = new ThemeController(theme, selectedThemeFacade, lazySanitizer, AppType.Mail, this.whitelabelThemeGenerator)
 
@@ -1299,7 +1300,7 @@ class MailLocator implements CommonLocator {
 	}
 
 	readonly mailExportController: () => Promise<MailExportController> = lazyMemoized(async () => {
-		const { getHtmlSanitizer } = await import("../common/misc/HtmlSanitizer")
+		const { getHtmlSanitizer } = await import("../ui/utils/HtmlSanitizer")
 		const { MailExportController } = await import("./native/main/MailExportController.js")
 		return new MailExportController(
 			this.mailExportFacade,

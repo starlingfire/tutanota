@@ -11,7 +11,7 @@ import { driveTypeRefs } from "../../../src/meta"
 import { ArchiveDataType } from "@tutao/app-env"
 import { CancelledError } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
-import { WebFile } from "../../../src/common/api/common/utils/FileUtils"
+import { WebFile } from "../../../src/ui/utils/FileUtils"
 
 o.spec("DriveTransferController", function () {
 	let transferController: DriveTransferController

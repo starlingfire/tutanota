@@ -1,5 +1,5 @@
-import { formatDate } from "./Formatter"
-import { lang } from "./LanguageViewModel"
+import { formatDate } from "../../ui/utils/Formatter"
+import { lang } from "../../ui/utils/LanguageViewModel"
 import { locator } from "../api/main/CommonLocator"
 import { tutanotaTypeRefs } from "../../meta"
 import { getDayShifted } from "@tutao/utils"

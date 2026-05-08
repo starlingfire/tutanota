@@ -1,9 +1,9 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { lang } from "../../../misc/LanguageViewModel"
+import { lang } from "../../../../ui/utils/LanguageViewModel"
 import { KeyVerificationModel } from "../KeyVerificationModel"
 import type { QRCode } from "jsqr"
-import { TitleSection } from "../../../gui/TitleSection"
-import { QrCodeScanner, QrCodeScannerErrorType } from "../../../gui/QrCodeScanner"
+import { TitleSection } from "../../../../ui/TitleSection"
+import { QrCodeScanner, QrCodeScannerErrorType } from "../../../../ui/QrCodeScanner"
 import { IdentityKeyQrVerificationResult, IdentityKeyVerificationMethod } from "@tutao/app-env"
 
 export type QrCodePageErrorType = "camera_permission_denied" | "malformed_qr" | "email_not_found" | "camera_not_found" | "video_source_error" | "unknown"

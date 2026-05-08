@@ -1,5 +1,5 @@
-import type { LanguageCode } from "../../../common/misc/LanguageViewModel"
-import { lang } from "../../../common/misc/LanguageViewModel"
+import type { LanguageCode } from "../../../ui/utils/LanguageViewModel"
+import { lang } from "../../../ui/utils/LanguageViewModel"
 import { entityUpdateUtils, getElementId, getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"

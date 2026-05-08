@@ -1,6 +1,6 @@
 import { getElementId, sysModelInfo, sysTypeRefs } from "../../meta"
 import { assertNotNull } from "@tutao/utils"
-import { lang } from "../misc/LanguageViewModel"
+import { lang } from "../../ui/utils/LanguageViewModel"
 import { LoginController } from "../api/main/LoginController"
 import { client } from "../../app-env/boot/ClientDetector"
 import { DeviceConfig } from "../misc/DeviceConfig"

@@ -1,6 +1,6 @@
-import { isMailAddress } from "../FormatValidator"
-import { PartialRecipient } from "../../api/common/recipients/Recipient"
-import { convertTextToHtml } from "../Formatter.js"
+import { isMailAddress } from "../../../utils/FormatUtils"
+import { convertTextToHtml } from "../../../ui/utils/Formatter.js"
+import { PartialRecipient } from "../../../meta"
 
 export type ParsedMailto = {
 	recipients: {

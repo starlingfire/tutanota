@@ -8,7 +8,7 @@ import { LanguageViewModel } from "./misc/LanguageViewModel"
 import { ClientDetector } from "./misc/ClientDetector"
 import { RootView } from "./RootView"
 import { ICommonLocator } from "./api/main/CommonLocator"
-import { WhitelabelCustomizations } from "./misc/WhitelabelCustomizations"
+import { WhitelabelCustomizations } from "./misc/WhitelabelUtils"
 import { WorkerLocatorType } from "./api/worker/WorkerLocator"
 import { TopLevelView } from "./TopLevelView.js"
 

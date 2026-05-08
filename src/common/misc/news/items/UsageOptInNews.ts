@@ -1,13 +1,13 @@
 import { NewsListItem } from "../NewsListItem.js"
 import m, { Children } from "mithril"
 import { tutanotaTypeRefs } from "../../../../meta"
-import { InfoLink, lang } from "../../LanguageViewModel.js"
-import { Dialog } from "../../../gui/base/Dialog.js"
-import { Button, ButtonAttrs, ButtonType } from "../../../gui/base/Button.js"
+import { InfoLink, lang } from "../../../../ui/utils/LanguageViewModel.js"
+import { Dialog } from "../../../../ui/base/Dialog.js"
+import { Button, ButtonAttrs, ButtonType } from "../../../../ui/base/Button.js"
 import { NewsModel } from "../NewsModel.js"
 import { UsageTestModel } from "../../UsageTestModel.js"
 import { MoreInfoLink } from "../MoreInfoLink.js"
-import { Checkbox, CheckboxAttrs } from "../../../gui/base/Checkbox"
+import { Checkbox, CheckboxAttrs } from "../../../../ui/base/Checkbox"
 import { locator } from "../../../api/main/CommonLocator"
 
 /**

@@ -1,4 +1,3 @@
-import { escapeRegExp } from "./PlainTextSearch"
 import { assertNotNull, isEmpty } from "@tutao/utils"
 
 /**
@@ -56,6 +55,11 @@ export function splitQuery(query: string): SearchToken[] {
 export interface HighlightSubstring {
 	text: string
 	highlighted: boolean
+}
+
+// see https://stackoverflow.com/a/6969486
+export function escapeRegExp(string: string): string {
+	return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") // $& means the whole matched string
 }
 
 /**

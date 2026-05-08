@@ -12,11 +12,11 @@ import {
 } from "./CalendarEventBubble"
 import { eventEndsAfterDay, eventStartsBeforeDay, getEventEnd, getEventStart, getStartOfDayWithZone, getTimeZone } from "../date/CalendarUtils"
 import { getRowDateFromMousePos, getTimeFromMousePos } from "../../../calendar-app/calendar/gui/CalendarGuiUtils"
-import { getPosAndBoundsFromMouseEvent } from "../../gui/base/GuiUtils"
+import { getPosAndBoundsFromMouseEvent } from "../../../ui/base/GuiUtils"
 import { isAllDayEvent } from "../../api/common/utils/CommonCalendarUtils"
 import { Time } from "../date/Time"
-import { DefaultAnimationTime } from "../../gui/animation/Animations"
-import { layout_size, px, size } from "../../gui/size"
+import { DefaultAnimationTime } from "../../../ui/animation/Animations"
+import { layout_size, px, size } from "../../../ui/size"
 
 /**
  * Internal data structure tracking events within a single row.

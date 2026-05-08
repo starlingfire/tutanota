@@ -3,7 +3,7 @@ import { tutanotaTypeRefs } from "../../../src/meta"
 import { TemplateEditorModel } from "../../../src/mail-app/settings/TemplateEditorModel.js"
 import { EntityClient } from "../../../src/network/EntityClient.js"
 import { downcast } from "@tutao/utils"
-import { LanguageNames, languages } from "../../../src/common/misc/LanguageViewModel.js"
+import { LanguageNames, languages } from "../../../src/ui/utils/LanguageViewModel.js"
 import { createTestEntity } from "../TestUtils.js"
 
 o.spec("TemplateEditorModel", function () {

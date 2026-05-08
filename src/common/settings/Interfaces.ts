@@ -1,7 +1,7 @@
 import { Children, Component } from "mithril"
 import { TopLevelAttrs } from "../../TopLevelView.js"
-import { DrawerMenuAttrs } from "../gui/nav/DrawerMenu.js"
-import { AppHeaderAttrs } from "../gui/Header.js"
+import { DrawerMenuAttrs } from "../../ui/nav/DrawerMenu.js"
+import { AppHeaderAttrs } from "../../ui/Header.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { entityUpdateUtils } from "../../meta"
 

@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { EntityClient } from "../../../src/network/EntityClient"
 import { DriveFacade, DriveFolderType, DriveRootFolders } from "../../../src/common/api/worker/facades/lazy/DriveFacade"
-import { Router } from "../../../src/common/gui/ScopedRouter"
+import { Router } from "../../../src/ui/ScopedRouter"
 import { TransferProgressDispatcher } from "../../../src/common/api/main/TransferProgressDispatcher"
 import { EventController } from "../../../src/common/api/main/EventController"
 import { LoginController } from "../../../src/common/api/main/LoginController"
@@ -18,7 +18,7 @@ import { sysTypeRefs } from "../../../src/meta"
 import { elementIdPart, getElementId } from "../../../src/meta"
 import { FolderItemId } from "../../../src/drive-app/drive/view/DriveUtils"
 import { DriveTransferController } from "../../../src/drive-app/drive/view/DriveTransferController"
-import { WebFile } from "../../../src/common/api/common/utils/FileUtils"
+import { WebFile } from "../../../src/ui/utils/FileUtils"
 
 o.spec("DriveViewModel", function () {
 	let driveViewModel: DriveViewModel

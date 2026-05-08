@@ -3,7 +3,7 @@ import { assertNotNull, downcast, first, mapAndFilterNull, newPromise, ofClass }
 import { elementIdPart, entityUpdateUtils, isSameId, listIdPart, sysServices, sysTypeModels, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import * as restError from "@tutao/rest-client/error"
 import { locator } from "./CommonLocator"
-import { getWhitelabelCustomizations } from "../../misc/WhitelabelCustomizations"
+import { getWhitelabelCustomizations } from "../../misc/WhitelabelUtils"
 import { EntityClient } from "../../../network/EntityClient"
 import { SessionType } from "@tutao/app-env"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"

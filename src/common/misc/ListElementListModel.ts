@@ -1,7 +1,7 @@
 import { ListFilter, ListModel, ListModelConfig } from "./ListModel"
 import { getElementId, isSameId, ListElement } from "../../meta"
 import Stream from "mithril/stream"
-import { ListLoadingState, ListState } from "../gui/base/List"
+import { ListLoadingState, ListState } from "../../ui/base/List"
 import { OperationType } from "@tutao/app-env"
 
 /**

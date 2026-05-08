@@ -106,13 +106,6 @@ export function getEventElementMinId(timestamp: number): string {
 }
 
 /**
- * return a cleaned and comparable version of a mail address without leading/trailing whitespace or uppercase characters.
- */
-export function cleanMailAddress(address: string): string {
-	return address.trim().toLowerCase()
-}
-
-/**
  * get the first attendee from the list of attendees/guests that corresponds to one of the given recipient addresses, if there is one
  */
 export function findAttendeeInAddresses<T extends StrippedCalendarEventAttendee>(attendees: ReadonlyArray<T>, addresses: ReadonlyArray<string>): T | null {

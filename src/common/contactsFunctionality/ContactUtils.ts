@@ -9,8 +9,8 @@ import {
 	ContactWebsiteType,
 } from "@tutao/app-env"
 import { tutanotaTypeRefs } from "../../meta"
-import { formatDate } from "../misc/Formatter.js"
-import { lang } from "../misc/LanguageViewModel.js"
+import { formatDate } from "../../ui/utils/Formatter.js"
+import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { isoDateToBirthday } from "../api/common/utils/BirthdayUtils.js"
 import { StructuredAddress } from "../../native-bridge/common/generatedipc/StructuredAddress.js"
 import { StructuredContact } from "../../native-bridge/common/generatedipc/StructuredContact.js"

@@ -6,7 +6,7 @@ import { assertNotNull, clear, defer, DeferredObject } from "@tutao/utils"
 import { ElectronExports } from "../ElectronExportTypes.js"
 import { ImportErrorCategories, MailImportError } from "../../api/common/error/MailImportError.js"
 import { DesktopNotifier } from "../notifications/DesktopNotifier.js"
-import { LanguageViewModel } from "../../misc/LanguageViewModel.js"
+import { LanguageViewModel } from "../../../ui/utils/LanguageViewModel.js"
 import path from "node:path"
 
 const TAG = "[DesktopMailImportFacade]"

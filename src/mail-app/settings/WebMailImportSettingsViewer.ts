@@ -1,6 +1,6 @@
 import m, { Children } from "mithril"
-import { lang } from "../../common/misc/LanguageViewModel"
-import { PrimaryButton } from "../../common/gui/base/buttons/VariantButtons.js"
+import { lang } from "../../ui/utils/LanguageViewModel"
+import { PrimaryButton } from "../../ui/base/buttons/VariantButtons.js"
 import { UpdatableSettingsViewer } from "../../common/settings/Interfaces.js"
 import { mailLocator } from "../mailLocator.js"
 import { Mode } from "@tutao/app-env"

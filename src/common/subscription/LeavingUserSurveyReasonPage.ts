@@ -1,12 +1,12 @@
-import { emitWizardEvent, WizardEventType, WizardPageAttrs, WizardPageN } from "../gui/base/WizardDialog.js"
+import { emitWizardEvent, WizardEventType, WizardPageAttrs, WizardPageN } from "../../ui/base/WizardDialog.js"
 import { LeavingUserSurveyData } from "./LeavingUserSurveyWizard.js"
 import m, { Vnode, VnodeDOM } from "mithril"
-import { DropDownSelector, type DropDownSelectorAttrs, SelectorItem, SelectorItemList } from "../gui/base/DropDownSelector.js"
-import { HtmlEditor, HtmlEditorMode } from "../gui/editor/HtmlEditor.js"
-import { theme } from "../gui/theme.js"
+import { DropDownSelector, type DropDownSelectorAttrs, SelectorItem, SelectorItemList } from "../../ui/base/DropDownSelector.js"
+import { HtmlEditor, HtmlEditorMode } from "../../ui/editor/HtmlEditor.js"
+import { theme } from "../../ui/theme.js"
 import { CATEGORY_TO_IMAGE, CATEGORY_TO_REASON, getCategoryType } from "./LeavingUserSurveyConstants.js"
-import { lang } from "../misc/LanguageViewModel.js"
-import { styles } from "../gui/styles.js"
+import { lang } from "../../ui/utils/LanguageViewModel.js"
+import { styles } from "../../ui/styles.js"
 import { SetupLeavingUserSurveyPage } from "./SetupLeavingUserSurveyPage.js"
 
 export class LeavingUserSurveyReasonPage implements WizardPageN<LeavingUserSurveyData> {

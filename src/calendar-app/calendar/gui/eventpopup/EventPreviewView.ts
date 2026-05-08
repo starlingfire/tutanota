@@ -1,8 +1,8 @@
 import { getAttendeeStatus, hasError, tutanotaTypeRefs } from "../../../../meta"
 import m, { Children, Component, Vnode } from "mithril"
-import { AllIcons, Icon, IconSize } from "../../../../common/gui/base/Icon.js"
-import { theme } from "../../../../common/gui/theme.js"
-import { Icons } from "../../../../common/gui/base/icons/Icons.js"
+import { AllIcons, Icon, IconSize } from "../../../../ui/base/Icon.js"
+import { theme } from "../../../../ui/theme.js"
+import { Icons } from "../../../../ui/base/icons/Icons.js"
 import {
 	areAllAdvancedRepeatRulesValid,
 	ByRule,
@@ -11,21 +11,21 @@ import {
 	getTimeZone,
 } from "../../../../common/calendar/date/CalendarUtils.js"
 import { CalendarAttendeeStatus, EndType, RepeatPeriod, UpgradePromptType } from "@tutao/app-env"
-import { downcast, memoized } from "@tutao/utils"
-import { lang, TranslationKey } from "../../../../common/misc/LanguageViewModel.js"
-import { cleanMailAddress, findAttendeeInAddresses, isAllDayEvent } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
-import { formatDateWithMonth } from "../../../../common/misc/Formatter.js"
-import { BannerButton, BannerButtonAttrs } from "../../../../common/gui/base/buttons/BannerButton.js"
-import { pureComponent } from "../../../../common/gui/base/PureComponent.js"
+import { cleanMailAddress, downcast, memoized } from "@tutao/utils"
+import { lang, TranslationKey } from "../../../../ui/utils/LanguageViewModel.js"
+import { findAttendeeInAddresses, isAllDayEvent } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
+import { formatDateWithMonth } from "../../../../ui/utils/Formatter.js"
+import { BannerButton, BannerButtonAttrs } from "../../../../ui/base/buttons/BannerButton.js"
+import { pureComponent } from "../../../../ui/base/PureComponent.js"
 import { CalendarEventPreviewViewModel } from "./CalendarEventPreviewViewModel.js"
 import { UpgradeRequiredError } from "../../../../common/api/main/UpgradeRequiredError.js"
 import { showPlanUpgradeRequiredDialog } from "../../../../common/misc/SubscriptionDialogs.js"
-import { ExternalLink } from "../../../../common/gui/base/ExternalLink.js"
+import { ExternalLink } from "../../../../ui/base/ExternalLink.js"
 import { calendarAttendeeStatusSymbol, formatEventDuration, getDisplayEventTitle, repeatRuleOptions } from "../CalendarGuiUtils.js"
-import { font_size, px, size } from "../../../../common/gui/size.js"
+import { font_size, px, size } from "../../../../ui/size.js"
 import { SearchToken } from "../../../../common/api/common/utils/QueryTokenUtils"
-import { highlightTextInQueryAsChildren } from "../../../../common/gui/TextHighlightViewUtils"
-import { ExpandableTextArea, ExpandableTextAreaAttrs } from "../../../../common/gui/base/ExpandableTextArea.js"
+import { highlightTextInQueryAsChildren } from "../../../../ui/TextHighlightViewUtils"
+import { ExpandableTextArea, ExpandableTextAreaAttrs } from "../../../../ui/base/ExpandableTextArea.js"
 import { sysTypeRefs } from "../../../../meta"
 
 export type EventPreviewViewAttrs = {

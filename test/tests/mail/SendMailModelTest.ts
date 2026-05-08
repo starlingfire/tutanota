@@ -6,7 +6,7 @@ import type { LoginController } from "../../../src/common/api/main/LoginControll
 import { isSameId, isSameTypeRef, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
 import { downcast } from "@tutao/utils"
 import { MailMethod } from "@tutao/app-env"
-import { lang, TranslationKey } from "../../../src/common/misc/LanguageViewModel.js"
+import { lang, TranslationKey } from "../../../src/ui/utils/LanguageViewModel.js"
 import { EventController } from "../../../src/common/api/main/EventController.js"
 import { UserError } from "../../../src/common/api/main/UserError.js"
 import { EntityClient } from "../../../src/network/EntityClient.js"

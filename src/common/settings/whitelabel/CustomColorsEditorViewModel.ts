@@ -1,15 +1,15 @@
 import { assertMainOrNode } from "@tutao/app-env"
-import { BaseThemeId, MATERIAL_COLORS, Theme } from "../../gui/theme"
+import { BaseThemeId, MATERIAL_COLORS, Theme } from "../../../ui/theme"
 import { downcast } from "@tutao/utils"
-import { hexToRgba, isValidSolidColorCode, rgbaToHex } from "../../gui/base/Color"
+import { hexToRgba, isValidSolidColorCode, rgbaToHex } from "../../../ui/base/Color"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
-import { CustomizationKey, ThemeCustomizations, ThemeKey, WHITELABEL_CUSTOMIZATION_VERSION } from "../../misc/WhitelabelCustomizations"
-import { ThemeController } from "../../gui/ThemeController"
+import { ThemeController } from "../../../ui/ThemeController"
 import { EntityClient } from "../../../network/EntityClient"
 import type { LoginController } from "../../api/main/LoginController"
-import type { WhitelabelThemeGenerator } from "../../gui/WhitelabelThemeGenerator"
+import type { WhitelabelThemeGenerator } from "../../../ui/WhitelabelThemeGenerator"
 import { clone, sysTypeRefs } from "../../../meta"
+import { CustomizationKey, ThemeCustomizations, ThemeKey, WHITELABEL_CUSTOMIZATION_VERSION } from "../../../ui/WhitelabelCustomizations"
 
 assertMainOrNode()
 export type CustomColor = {

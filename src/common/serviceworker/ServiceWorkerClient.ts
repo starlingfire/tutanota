@@ -1,4 +1,4 @@
-import { lang } from "../misc/LanguageViewModel"
+import { lang } from "../../ui/utils/LanguageViewModel"
 import { windowFacade } from "../misc/WindowFacade"
 import m, { Component } from "mithril"
 import { handleUncaughtError } from "../misc/ErrorHandler"
@@ -24,7 +24,7 @@ function showUpdateOverlay({ showChangelogLink, onUpdate }: { showChangelogLink:
 			])
 		},
 	}
-	Promise.all([import("../gui/base/NotificationOverlay"), import("../gui/base/Button.js")]).then(([notificationOverlay, { ButtonType }]) => {
+	Promise.all([import("../../ui/base/NotificationOverlay"), import("../../ui/base/Button.js")]).then(([notificationOverlay, { ButtonType }]) => {
 		notificationOverlay.show(
 			notificationMessage,
 			{

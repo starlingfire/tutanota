@@ -1,11 +1,11 @@
 import m, { Component, Vnode } from "mithril"
-import ColumnEmptyMessageBox from "../../../common/gui/base/ColumnEmptyMessageBox"
-import { lang, Translation } from "../../../common/misc/LanguageViewModel"
-import { theme } from "../../../common/gui/theme"
+import ColumnEmptyMessageBox from "../../../ui/base/ColumnEmptyMessageBox"
+import { lang, Translation } from "../../../ui/utils/LanguageViewModel"
+import { theme } from "../../../ui/theme"
 import { assertMainOrNode } from "@tutao/app-env"
 import { tutanotaTypeRefs } from "../../../meta"
-import { Button, ButtonType } from "../../../common/gui/base/Button.js"
-import { Icons } from "../../../common/gui/base/icons/Icons"
+import { Button, ButtonType } from "../../../ui/base/Button.js"
+import { Icons } from "../../../ui/base/icons/Icons"
 
 assertMainOrNode()
 

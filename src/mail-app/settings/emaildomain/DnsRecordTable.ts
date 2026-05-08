@@ -1,6 +1,6 @@
 import { DnsRecordType } from "@tutao/app-env"
 import m, { Children } from "mithril"
-import { ColumnWidth, Table } from "../../../common/gui/base/Table.js"
+import { ColumnWidth, Table } from "../../../ui/base/Table.js"
 import { sysTypeRefs } from "../../../meta"
 
 const enum ActualDnsRecordType {

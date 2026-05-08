@@ -11,10 +11,24 @@ import {
 	ProgrammingError,
 	ReplyType,
 } from "@tutao/app-env"
-import { Attachment, elementIdPart, entityUpdateUtils, getElementId, isSameId, monitorTypeRefs, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
-import { PartialRecipient, Recipient, RecipientList, Recipients, RecipientType } from "../api/common/recipients/Recipient.js"
+import {
+	Attachment,
+	elementIdPart,
+	entityUpdateUtils,
+	getElementId,
+	isSameId,
+	monitorTypeRefs,
+	PartialRecipient,
+	Recipient,
+	RecipientList,
+	Recipients,
+	RecipientType,
+	sysTypeRefs,
+	tutanotaTypeRefs,
+} from "../../meta"
 import {
 	assertNotNull,
+	cleanMailAddress,
 	cleanMatch,
 	contains,
 	deduplicate,
@@ -37,7 +51,15 @@ import stream from "mithril/stream"
 import { checkAttachmentSize, getDefaultSender, getTemplateLanguages, isAliasEnabledWithUser, isUserEmail, RecipientField } from "./SharedMailUtils.js"
 import { cloneInlineImages, InlineImages, revokeInlineImages } from "./inlineImagesUtils.js"
 import { RecipientsModel, ResolvableRecipient } from "../api/main/RecipientsModel.js"
-import { getAvailableLanguageCode, getSubstitutedLanguageCode, lang, Language, languages, MaybeTranslation, TranslationKey } from "../misc/LanguageViewModel.js"
+import {
+	getAvailableLanguageCode,
+	getSubstitutedLanguageCode,
+	lang,
+	Language,
+	languages,
+	MaybeTranslation,
+	TranslationKey,
+} from "../../ui/utils/LanguageViewModel.js"
 import { MailFacade } from "../api/worker/facades/lazy/MailFacade.js"
 import { EntityClient } from "../../network/EntityClient.js"
 import { LoginController } from "../api/main/LoginController.js"
@@ -45,7 +67,7 @@ import { EventController } from "../api/main/EventController.js"
 import { DateProvider } from "../../utils/DateProvider.js"
 
 import { UserController } from "../api/main/UserController.js"
-import { cleanMailAddress, findRecipientWithAddress } from "../api/common/utils/CommonCalendarUtils.js"
+import { findRecipientWithAddress } from "../api/common/utils/CommonCalendarUtils.js"
 import { getPasswordStrengthForUser, isSecurePassword, PASSWORD_MIN_SECURE_VALUE } from "../misc/passwords/PasswordUtils.js"
 import * as restError from "@tutao/rest-client/error"
 import { UserError } from "../api/main/UserError.js"
@@ -55,7 +77,7 @@ import { RecipientsNotFoundError } from "../../network/error/RecipientsNotFoundE
 import { checkApprovalStatus } from "../misc/LoginUtils.js"
 import { FileNotFoundError } from "../api/common/error/FileNotFoundError.js"
 import { MailBodyTooLargeError } from "../api/common/error/MailBodyTooLargeError.js"
-import { isMailAddress } from "../misc/FormatValidator.js"
+import { isMailAddress } from "../../utils/FormatUtils.js"
 import { MailboxDetail, MailboxModel } from "./MailboxModel.js"
 import { ContactModel } from "../contactsFunctionality/ContactModel.js"
 import { getContactDisplayName } from "../contactsFunctionality/ContactUtils.js"
@@ -1216,7 +1238,7 @@ export class SendMailModel {
 	private async getSanitizedBody(): Promise<string> {
 		const unsanitized_body = this.getBody()
 
-		const { getHtmlSanitizer } = await import("../misc/HtmlSanitizer.js")
+		const { getHtmlSanitizer } = await import("../../ui/utils/HtmlSanitizer.js")
 		return getHtmlSanitizer().sanitizeHTML(unsanitized_body, {
 			// store the draft always with external links preserved. this reverts
 			// the draft-src and draft-srcset attribute stow.

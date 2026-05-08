@@ -8,7 +8,7 @@ import { UnencryptedCredentials } from "../../../../src/native-bridge/common/gen
 import { DesktopNotifier } from "../../../../src/common/desktop/notifications/DesktopNotifier.js"
 import { DesktopAlarmScheduler } from "../../../../src/common/desktop/sse/DesktopAlarmScheduler.js"
 import { DesktopAlarmStorage } from "../../../../src/common/desktop/sse/DesktopAlarmStorage.js"
-import { LanguageViewModel } from "../../../../src/common/misc/LanguageViewModel.js"
+import { LanguageViewModel } from "../../../../src/ui/utils/LanguageViewModel.js"
 import { fetch as undiciFetch } from "undici"
 import { func, matchers, object, verify, when } from "testdouble"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, mockFetchRequest } from "../../TestUtils.js"

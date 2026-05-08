@@ -20,7 +20,7 @@ import { CredentialType } from "../../../src/common/misc/credentials/CredentialT
 import { UnencryptedCredentials } from "../../../src/native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
 import { AppLock } from "../../../src/common/login/AppLock.js"
-import { lang } from "../../../src/common/misc/LanguageViewModel.js"
+import { lang } from "../../../src/ui/utils/LanguageViewModel.js"
 import { sysTypeRefs } from "../../../src/meta"
 import { Credentials } from "../../../src/network/Constants"
 

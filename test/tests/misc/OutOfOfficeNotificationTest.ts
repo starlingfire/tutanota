@@ -2,7 +2,7 @@ import o from "@tutao/otest"
 import { tutanotaTypeRefs } from "../../../src/meta"
 import { mockAttribute, unmockAttribute } from "@tutao/otest"
 import { getDayShifted, getStartOfDay, getStartOfNextDay } from "@tutao/utils"
-import { lang } from "../../../src/common/misc/LanguageViewModel.js"
+import { lang } from "../../../src/ui/utils/LanguageViewModel.js"
 import { formatActivateState, isNotificationCurrentlyActive } from "../../../src/common/misc/OutOfOfficeNotificationUtils.js"
 import { createTestEntity } from "../TestUtils.js"
 

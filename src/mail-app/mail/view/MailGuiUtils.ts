@@ -1,10 +1,24 @@
 import type { MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { DataFile, elementIdPart, getIdOfInstance, getIds, getMailFolderType, isSameId, SimpleMoveMailTarget, tutanotaTypeRefs } from "../../../meta"
 import * as restError from "@tutao/rest-client/error"
-import { Dialog } from "../../../common/gui/base/Dialog"
-import { AllIcons } from "../../../common/gui/base/Icon"
-import { Icons } from "../../../common/gui/base/icons/Icons"
-import { $Promisable, assertNotNull, clamp, delay, filterInt, first, isEmpty, isNotEmpty, lazyMemoized, neverNull, noOp, promiseMap } from "@tutao/utils"
+import { Dialog } from "../../../ui/base/Dialog"
+import { AllIcons } from "../../../ui/base/Icon"
+import { Icons } from "../../../ui/base/icons/Icons"
+import {
+	$Promisable,
+	assertNotNull,
+	clamp,
+	cleanMailAddress,
+	delay,
+	filterInt,
+	first,
+	isEmpty,
+	isNotEmpty,
+	lazyMemoized,
+	neverNull,
+	noOp,
+	promiseMap,
+} from "@tutao/utils"
 import {
 	EncryptionAuthStatus,
 	isApp,
@@ -17,12 +31,12 @@ import {
 	SystemFolderType,
 } from "@tutao/app-env"
 import { getReportConfirmation } from "./MailReportDialog"
-import { lang, Translation } from "../../../common/misc/LanguageViewModel"
+import { lang, Translation } from "../../../ui/utils/LanguageViewModel"
 import { DownloadReturn, FileController, handleDownloadErrors } from "../../../common/file/FileController"
-import { DomRectReadOnlyPolyfilled, Dropdown, DropdownChildAttrs } from "../../../common/gui/base/Dropdown.js"
-import { modal } from "../../../common/gui/base/Modal.js"
+import { DomRectReadOnlyPolyfilled, Dropdown, DropdownChildAttrs } from "../../../ui/base/Dropdown.js"
+import { modal } from "../../../ui/base/Modal.js"
 import { ConversationViewModel } from "./ConversationViewModel.js"
-import { PinchZoom } from "../../../common/gui/PinchZoom.js"
+import { PinchZoom } from "../../../ui/PinchZoom.js"
 import { InlineImageReference, InlineImages } from "../../../common/mailFunctionality/inlineImagesUtils.js"
 import { MailModel, MoveMode } from "../model/MailModel.js"
 import { isTutaTeamMail } from "../../../common/mailFunctionality/SharedMailUtils.js"
@@ -37,23 +51,22 @@ import {
 	RegularMoveTargets,
 	SimpleMoveTargets,
 } from "../model/MailUtils.js"
-import { FontIcons } from "../../../common/gui/base/icons/FontIcons.js"
+import { FontIcons } from "../../../ui/base/icons/FontIcons.js"
 import { isOfTypeOrSubfolderOf } from "../model/MailChecks.js"
 import { LabelsPopup } from "./LabelsPopup"
-import { styles } from "../../../common/gui/styles"
-import { showSnackBar } from "../../../common/gui/base/SnackBar"
+import { styles } from "../../../ui/styles"
+import { showSnackBar } from "../../../ui/base/SnackBar"
 import { UndoModel } from "../../UndoModel"
 import { IndentedFolder } from "../../../common/api/common/mail/FolderSystem"
-import { computeColor, rgbToHSL } from "../../../common/gui/base/Color"
-import { getDetachedDropdownBounds } from "../../../common/gui/base/GuiUtils"
+import { computeColor, rgbToHSL } from "../../../ui/base/Color"
+import { getDetachedDropdownBounds } from "../../../ui/base/GuiUtils"
 import { DownloadListener, TransferProgressDispatcher } from "../../../common/api/main/TransferProgressDispatcher"
 import stream from "mithril/stream"
-import { showProgressDialog } from "../../../common/gui/dialogs/ProgressDialog"
+import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
 import { CancelledError } from "@tutao/app-env"
 import { LabelsPopupViewModel } from "./LabelsPopupViewModel"
 import m from "mithril"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel"
-import { cleanMailAddress } from "../../../common/api/common/utils/CommonCalendarUtils"
 import { ContactSelectionDialogAttrs } from "../../contacts/view/ContactSelectionDialog"
 import { TransferId } from "../../../common/api/common/drive/DriveTypes"
 
@@ -558,7 +571,7 @@ export async function loadInlineImages(
 	const inlineImages = new Map()
 	return promiseMap(filesToLoad, async (file) => {
 		let dataFile = await fileController.getAsDataFile(file)
-		const { getHtmlSanitizer } = await import("../../../common/misc/HtmlSanitizer")
+		const { getHtmlSanitizer } = await import("../../../ui/utils/HtmlSanitizer")
 		dataFile = getHtmlSanitizer().sanitizeInlineAttachment(dataFile)
 		const inlineImageReference = createInlineImageReference(dataFile, neverNull(file.cid))
 		inlineImages.set(inlineImageReference.cid, inlineImageReference)

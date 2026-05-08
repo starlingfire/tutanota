@@ -29,10 +29,10 @@ import {
 	parseAlarmInterval,
 	StandardAlarmInterval,
 } from "../../../src/common/calendar/date/CalendarUtils.js"
-import { lang } from "../../../src/common/misc/LanguageViewModel.js"
+import { lang } from "../../../src/ui/utils/LanguageViewModel.js"
 import { clone, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
 import { AccountType, EndType, GroupType, RepeatPeriod, ShareCapability } from "../../../src/app-env"
-import { timeStringFromParts } from "../../../src/common/misc/Formatter.js"
+import { timeStringFromParts } from "../../../src/ui/utils/Formatter.js"
 import { DateTime } from "luxon"
 import {
 	generateEventElementId,

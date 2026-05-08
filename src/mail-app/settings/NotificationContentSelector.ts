@@ -1,6 +1,6 @@
 import m, { Component, Vnode } from "mithril"
-import { DropDownSelector, DropDownSelectorAttrs } from "../../common/gui/base/DropDownSelector.js"
-import { lang } from "../../common/misc/LanguageViewModel.js"
+import { DropDownSelector, DropDownSelectorAttrs } from "../../ui/base/DropDownSelector.js"
+import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { ExtendedNotificationMode } from "../../native-bridge/common/generatedipc/ExtendedNotificationMode.js"
 import { PermissionType } from "../../native-bridge/common/generatedipc/PermissionType.js"
 import { locator } from "../../common/api/main/CommonLocator.js"

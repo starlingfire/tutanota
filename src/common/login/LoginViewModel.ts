@@ -1,5 +1,5 @@
 import * as restError from "@tutao/rest-client/error"
-import { lang, MaybeTranslation } from "../misc/LanguageViewModel.js"
+import { lang, MaybeTranslation } from "../../ui/utils/LanguageViewModel.js"
 import { SecondFactorHandler } from "../misc/2fa/SecondFactorHandler.js"
 import { getLoginErrorMessage, handleExpectedLoginError } from "../misc/LoginUtils.js"
 import type { LoginController } from "../api/main/LoginController"
@@ -22,7 +22,7 @@ import { credentialsToUnencrypted } from "../misc/credentials/Credentials.js"
 import { UnencryptedCredentials } from "../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { AppLock } from "./AppLock.js"
 import { AppLockAuthenticationError } from "../api/common/error/AppLockAuthenticationError"
-import { getWhitelabelRegistrationDomains } from "../misc/WhitelabelCustomizations"
+import { getWhitelabelRegistrationDomains } from "../misc/WhitelabelUtils"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 
 assertMainOrNode()

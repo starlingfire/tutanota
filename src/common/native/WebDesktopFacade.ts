@@ -1,9 +1,9 @@
 import { DesktopFacade } from "../../native-bridge/common/generatedipc/DesktopFacade.js"
-import { showSpellcheckLanguageDialog } from "../gui/dialogs/SpellcheckLanguageDialog"
+import { showSpellcheckLanguageDialog } from "../../ui/dialogs/SpellcheckLanguageDialog"
 import { ElectronResult } from "../../native-bridge/common/generatedipc/ElectronResult.js"
 import { ErrorInfo } from "../../native-bridge/common/generatedipc/ErrorInfo.js"
 import { NativeShortcut } from "../../native-bridge/common/generatedipc/NativeShortcut.js"
-import { Shortcut } from "../misc/KeyManager.js"
+import { Shortcut } from "../../ui/utils/KeyManager.js"
 import { Keys } from "@tutao/app-env"
 import { LoginController } from "../api/main/LoginController.js"
 import { lazyAsync } from "@tutao/utils"
@@ -25,13 +25,13 @@ export class WebDesktopFacade implements DesktopFacade {
 	}
 
 	async applySearchResultToOverlay(result: ElectronResult | null): Promise<void> {
-		const { searchInPageOverlay } = await import("../gui/SearchInPageOverlay.js")
+		const { searchInPageOverlay } = await import("../../ui/SearchInPageOverlay.js")
 		searchInPageOverlay.applyNextResult(result)
 		return Promise.resolve()
 	}
 
 	async openFindInPage(): Promise<void> {
-		const { searchInPageOverlay } = await import("../gui/SearchInPageOverlay.js")
+		const { searchInPageOverlay } = await import("../../ui/SearchInPageOverlay.js")
 		searchInPageOverlay.open()
 		return Promise.resolve()
 	}
@@ -87,7 +87,7 @@ export class WebDesktopFacade implements DesktopFacade {
 			key: Keys.F,
 		}
 		const fixedShortcuts: Array<Shortcut> = shortcuts.map((nsc) => Object.assign({}, baseShortcut, nsc))
-		const { keyManager } = await import("../misc/KeyManager.js")
+		const { keyManager } = await import("../../ui/utils/KeyManager.js")
 		keyManager.registerDesktopShortcuts(fixedShortcuts)
 	}
 

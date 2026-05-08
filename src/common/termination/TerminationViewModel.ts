@@ -1,6 +1,6 @@
 import { SessionType } from "../../app-env/SessionType.js"
 import { LoginState } from "../login/LoginViewModel.js"
-import { InfoLink, lang, MaybeTranslation } from "../misc/LanguageViewModel.js"
+import { InfoLink, lang, MaybeTranslation } from "../../ui/utils/LanguageViewModel.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { getLoginErrorStateAndMessage } from "../misc/LoginUtils.js"
 import { SecondFactorHandler } from "../misc/2fa/SecondFactorHandler.js"

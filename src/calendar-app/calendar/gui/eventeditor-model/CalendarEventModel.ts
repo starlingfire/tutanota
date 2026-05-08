@@ -54,7 +54,7 @@
  *     * etc.
  */
 
-import { getStrippedClone, Stripped, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "../../../../meta"
+import { getStrippedClone, PartialRecipient, Stripped, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "../../../../meta"
 import type { MailboxDetail } from "../../../../common/mailFunctionality/MailboxModel.js"
 import {
 	AlarmInterval,
@@ -65,8 +65,8 @@ import {
 	incrementSequence,
 	parseAlarmInterval,
 } from "../../../../common/calendar/date/CalendarUtils.js"
-import { arrayEqualsWithPredicate, assertNonNull, assertNotNull, identity, lazy, Require } from "@tutao/utils"
-import { cleanMailAddress, makeEmptyCalendarEvent } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
+import { arrayEqualsWithPredicate, assertNonNull, assertNotNull, cleanMailAddress, identity, lazy, Require } from "@tutao/utils"
+import { makeEmptyCalendarEvent } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
 import { assertEventValidity, CalendarInfo, CalendarModel } from "../../model/CalendarModel.js"
 import * as restError from "@tutao/rest-client/error"
 import { CalendarNotificationSender } from "../../view/CalendarNotificationSender.js"
@@ -76,7 +76,6 @@ import { EntityClient } from "../../../../network/EntityClient.js"
 import { RecipientsModel } from "../../../../common/api/main/RecipientsModel.js"
 import { LoginController } from "../../../../common/api/main/LoginController.js"
 import m from "mithril"
-import { PartialRecipient } from "../../../../common/api/common/recipients/Recipient.js"
 import { getPasswordStrengthForUser } from "../../../../common/misc/passwords/PasswordUtils.js"
 import { CalendarEventWhenModel } from "./CalendarEventWhenModel.js"
 import { CalendarEventWhoModel } from "./CalendarEventWhoModel.js"
@@ -174,7 +173,7 @@ export async function makeCalendarEventModel(
 	showProgress: ShowProgressCallback = identity,
 	uiUpdateCallback: () => void = m.redraw,
 ): Promise<CalendarEventModel | null> {
-	const { getHtmlSanitizer } = await import("../../../../common/misc/HtmlSanitizer.js")
+	const { getHtmlSanitizer } = await import("../../../../ui/utils/HtmlSanitizer.js")
 	const ownMailAddresses = getOwnMailAddressesWithDefaultSenderInFront(logins, mailboxDetail, mailboxProperties)
 	if (operation === CalendarOperation.DeleteAll || operation === CalendarOperation.EditAll) {
 		assertNonNull(initialValues.uid, "tried to edit/delete all with nonexistent uid")

@@ -7,7 +7,7 @@ import { arrayEquals, debounce, lazy, lazyMemoized, memoized } from "@tutao/util
 import { EventController } from "../../../common/api/main/EventController.js"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
-import { Router } from "../../../common/gui/ScopedRouter.js"
+import { Router } from "../../../ui/ScopedRouter.js"
 import { ContactListInfo, ContactModel } from "../../../common/contactsFunctionality/ContactModel.js"
 import { ReceivedGroupInvitationsModel } from "../../../common/sharing/model/ReceivedGroupInvitationsModel.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"

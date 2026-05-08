@@ -1,5 +1,5 @@
 import { applyInboxRulesAndSpamPrediction, LoadedMail, MailSetListModel, resolveMailSetEntries } from "./MailSetListModel"
-import { ListLoadingState, ListState } from "../../../common/gui/base/List"
+import { ListLoadingState, ListState } from "../../../ui/base/List"
 import {
 	CUSTOM_MAX_ID,
 	customIdToUint8array,
@@ -29,7 +29,7 @@ import {
 	mapWithout,
 	memoizedWithHiddenArgument,
 } from "@tutao/utils"
-import { ListFetchResult } from "../../../common/gui/base/ListUtils"
+import { ListFetchResult } from "../../../ui/base/ListUtils"
 import { ProcessInboxHandler } from "./ProcessInboxHandler"
 import { WebsocketConnectivityModel } from "../../../common/misc/WebsocketConnectivityModel"
 import { OperationType } from "@tutao/app-env"

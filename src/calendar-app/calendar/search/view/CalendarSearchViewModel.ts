@@ -13,7 +13,7 @@ import {
 	tutanotaTypeRefs,
 	TypeRef,
 } from "../../../../meta"
-import { ListLoadingState, ListState } from "../../../../common/gui/base/List.js"
+import { ListLoadingState, ListState } from "../../../../ui/base/List.js"
 import {
 	deepEqual,
 	downcast,

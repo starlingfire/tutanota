@@ -1,11 +1,11 @@
 import { CommonNativeFacade } from "../../native-bridge/common/generatedipc/CommonNativeFacade.js"
-import { lang, MaybeTranslation, TranslationKey } from "../misc/LanguageViewModel.js"
+import { lang, MaybeTranslation, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import { decodeBase64, lazyAsync, newPromise, noOp, ofClass } from "@tutao/utils"
 import { CancelledError } from "@tutao/app-env"
 import { UserError } from "../api/main/UserError.js"
 import m from "mithril"
-import { Dialog } from "../gui/base/Dialog.js"
-import { AttachmentType, getAttachmentType } from "../gui/AttachmentBubble.js"
+import { Dialog } from "../../ui/base/Dialog.js"
+import { AttachmentType, getAttachmentType } from "../../ui/AttachmentBubble.js"
 import { showRequestPasswordDialog } from "../misc/passwords/PasswordRequestDialog.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { MailboxModel } from "../mailFunctionality/MailboxModel.js"
@@ -177,7 +177,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 	}
 
 	async showAlertDialog(translationKey: string): Promise<void> {
-		const { Dialog } = await import("../gui/base/Dialog.js")
+		const { Dialog } = await import("../../ui/base/Dialog.js")
 		return Dialog.message(translationKey as TranslationKey)
 	}
 
@@ -190,7 +190,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 	 * don't support bcrypt for this one.
 	 */
 	async promptForNewPassword(title: string, oldPassword: string | null): Promise<string> {
-		const [{ Dialog }, { PasswordForm, PasswordModel }] = await Promise.all([import("../gui/base/Dialog.js"), import("../settings/PasswordForm.js")])
+		const [{ Dialog }, { PasswordForm, PasswordModel }] = await Promise.all([import("../../ui/base/Dialog.js"), import("../settings/PasswordForm.js")])
 		const model = new PasswordModel(this.usageTestController, this.logins, {
 			checkOldPassword: false,
 			enforceStrength: false,
@@ -220,7 +220,7 @@ export class WebCommonNativeFacade implements CommonNativeFacade {
 	}
 
 	async promptForPassword(title: string): Promise<string> {
-		const { Dialog } = await import("../gui/base/Dialog.js")
+		const { Dialog } = await import("../../ui/base/Dialog.js")
 
 		return newPromise((resolve, reject) => {
 			const dialog = showRequestPasswordDialog({

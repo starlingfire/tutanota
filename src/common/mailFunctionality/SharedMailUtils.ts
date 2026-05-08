@@ -16,12 +16,13 @@ import { fullNameToFirstAndLastName, mailAddressToFirstAndLastName } from "../mi
 import { assertNotNull, endsWith, neverNull, uint8ArrayToBase64 } from "@tutao/utils"
 import { UserController } from "../api/main/UserController.js"
 import { getEnabledMailAddressesForGroupInfo, getGroupInfoDisplayName, isAliasEnabledForGroupInfo } from "../../network/GroupUtils.js"
-import { lang, Language, TranslationKey } from "../misc/LanguageViewModel.js"
+import { lang, Language, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import { MailboxDetail } from "./MailboxModel.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { EntityClient } from "../../network/EntityClient.js"
 import { showFileChooser } from "../file/FileController.js"
-import { Dialog } from "../gui/base/Dialog.js"
+import { Dialog } from "../../ui/base/Dialog.js"
+import { ImageHandler } from "../../ui/editor/Editor"
 
 assertMainOrNode()
 export const LINE_BREAK = "<br>"
@@ -151,10 +152,6 @@ export function getMailboxName(logins: LoginController, mailboxDetails: MailboxD
 	} else {
 		return getGroupInfoDisplayName(assertNotNull(mailboxDetails.mailGroupInfo, "mailboxDetails without mailGroupInfo?"))
 	}
-}
-
-export interface ImageHandler {
-	insertImage(srcAttr: string, attrs?: Record<string, string>): HTMLElement
 }
 
 export function getTemplateLanguages(sortedLanguages: Array<Language>, entityClient: EntityClient, loginController: LoginController): Promise<Array<Language>> {

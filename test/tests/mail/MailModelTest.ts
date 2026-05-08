@@ -1,5 +1,5 @@
 import o, { mock, Spy, spy, verify } from "@tutao/otest"
-import { Notifications } from "../../../src/common/gui/Notifications.js"
+import { Notifications } from "../../../src/ui/Notifications.js"
 import { MailSetKind, OperationType, ProcessingState } from "../../../src/app-env"
 import { ClientModelInfo, entityUpdateUtils, tutanotaTypeRefs } from "../../../src/meta"
 import { EntityClient } from "../../../src/network/EntityClient.js"

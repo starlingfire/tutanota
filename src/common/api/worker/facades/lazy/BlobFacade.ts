@@ -34,7 +34,7 @@ import {
 import { _encryptBytes, aesDecrypt, AesKey, asyncDecryptBytes, sha256Hash } from "@tutao/crypto"
 import type { FileUri, NativeFileApp } from "../../../../../native-bridge/common/FileApp.js"
 import type { AesApp } from "../../../../../native-bridge/worker/AesApp.js"
-import { splitFileIntoChunks } from "../../../common/utils/FileUtils.js"
+import { splitFileIntoChunks } from "../../../../../ui/utils/FileUtils.js"
 import { BlobAccessTokenFacade, BlobLoadOptions } from "../../../../../network/BlobAccessTokenFacade.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { CryptoError } from "@tutao/crypto/error"

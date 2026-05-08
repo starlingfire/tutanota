@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { tutanotaTypeRefs } from "../../../meta"
-import { px } from "../../../common/gui/size.js"
+import { px } from "../../../ui/size.js"
 
 export type KnowledgebaseListEntryAttrs = {
 	entry: tutanotaTypeRefs.KnowledgeBaseEntry

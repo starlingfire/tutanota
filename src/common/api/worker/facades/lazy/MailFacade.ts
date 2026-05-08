@@ -14,6 +14,10 @@ import {
 	listIdPart,
 	monitorServices,
 	monitorTypeRefs,
+	PartialRecipient,
+	Recipient,
+	RecipientList,
+	RecipientType,
 	SimpleMoveMailTarget,
 	StrippedEntity,
 	sysTypeRefs,
@@ -89,10 +93,9 @@ import { getEnabledMailAddressesForGroupInfo, getUserGroupMemberships, isAliasEn
 import { htmlToText } from "../../../common/utils/IndexUtils.js"
 import { MailBodyTooLargeError } from "../../../common/error/MailBodyTooLargeError.js"
 import { OwnerEncSessionKeyProvider, UNCOMPRESSED_MAX_SIZE } from "@tutao/instance-pipeline"
-import { isDataFile, isFileReference } from "../../../common/utils/FileUtils.js"
+import { isDataFile, isFileReference } from "../../../../../ui/utils/FileUtils.js"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
 import { UserFacade } from "../../../../../base/facades/UserFacade.js"
-import { PartialRecipient, Recipient, RecipientList, RecipientType } from "../../../common/recipients/Recipient.js"
 import { NativeFileApp } from "../../../../../native-bridge/common/FileApp.js"
 import { LoginFacade } from "../../../../../base/facades/LoginFacade.js"
 import { KeyLoaderFacade } from "../../../../../base/crypto/KeyLoaderFacade.js"

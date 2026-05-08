@@ -1,11 +1,11 @@
-import { Dialog } from "../gui/base/Dialog.js"
+import { Dialog } from "../../ui/base/Dialog.js"
 import { convertToDataFile, createDataFile, createReferencingInstance, DataFile, DownloadableFileEntity, FileReference } from "../../meta"
 import { ArchiveDataType, assertMainOrNode, isApp } from "@tutao/app-env"
 import { assertNotNull, filterInt, neverNull, newPromise, promiseMap } from "@tutao/utils"
-import { lang, TranslationKey } from "../misc/LanguageViewModel.js"
+import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import { BrowserType } from "../../app-env/boot/ClientConstants.js"
 import { client } from "../../app-env/boot/ClientDetector.js"
-import { deduplicateFilenames, sanitizeFilename, WebFile } from "../api/common/utils/FileUtils"
+import { deduplicateFilenames, sanitizeFilename, WebFile } from "../../ui/utils/FileUtils"
 
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade.js"
 import * as restError from "@tutao/rest-client/error"
@@ -17,18 +17,6 @@ import { TransferId } from "../api/common/drive/DriveTypes"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 
 assertMainOrNode()
-export const CALENDAR_MIME_TYPE = "text/calendar"
-
-// We want to handle both types of vCards
-export enum VCARD_MIME_TYPES {
-	X_VCARD = "text/x-vcard",
-	VCARD = "text/vcard",
-}
-
-export enum MAIL_MIME_TYPES {
-	EML = "message/rfc822",
-	MBOX = "application/mbox",
-}
 
 const enum DownloadPostProcessing {
 	Open,

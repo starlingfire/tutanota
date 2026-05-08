@@ -5,7 +5,8 @@ import { getAllDayDateLocal, isAllDayEvent } from "../../../common/api/common/ut
 import { AlarmIntervalUnit, ByRule, generateUid, getTimeZone, parseAlarmInterval } from "../../../common/calendar/date/CalendarUtils"
 import { assertEnumValue, convertToDataFile, DataFile, getLetId, reverse, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { DateTime } from "luxon"
-import { CALENDAR_MIME_TYPE } from "../../../common/file/FileController.js"
+
+import { CALENDAR_MIME_TYPE } from "../../../app-env/FileConstants"
 
 /** create an ical data file that can be attached to an invitation/update/cancellation/response mail */
 export function makeInvitationCalendarFile(event: tutanotaTypeRefs.CalendarEvent, method: CalendarMethod, now: Date, zone: string): DataFile {

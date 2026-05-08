@@ -3,7 +3,7 @@ import { ArchiveDataType, assertMainOrNode } from "@tutao/app-env"
 import { downloadAndDecryptFromArchive, FileController, openDataFileInBrowser, zipDataFiles } from "./FileController.js"
 import { sortableTimestamp } from "@tutao/utils"
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade.js"
-import { assertOnlyDataFiles } from "../api/common/utils/FileUtils.js"
+import { assertOnlyDataFiles } from "../../ui/utils/FileUtils.js"
 import { TransferId } from "../api/common/drive/DriveTypes"
 
 assertMainOrNode()

@@ -46,6 +46,9 @@
 		},
 		{
 			"path": "tsconfig.local-store.json"
+		},
+		{
+			"path": "tsconfig.ui.json"
 		}
 	]
 }

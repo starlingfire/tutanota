@@ -1,7 +1,7 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { lang, TranslationKey } from "../../../common/misc/LanguageViewModel"
-import { LegacyTextField, LegacyTextFieldType } from "../../../common/gui/base/LegacyTextField.js"
-import { Icons } from "../../../common/gui/base/icons/Icons"
+import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel"
+import { LegacyTextField, LegacyTextFieldType } from "../../../ui/base/LegacyTextField.js"
+import { Icons } from "../../../ui/base/icons/Icons"
 import { assertNotNull, downcast, memoized, NBSP, noOp } from "@tutao/utils"
 import {
 	getContactAddressTypeLabel,
@@ -14,16 +14,15 @@ import {
 } from "./ContactGuiUtils"
 import { formatContactDate, getMessengerHandleUrl, getSocialUrl, getWebsiteUrl } from "../../../common/contactsFunctionality/ContactUtils.js"
 import { assertMainOrNode, ContactAddressType, ContactPhoneNumberType } from "@tutao/app-env"
-import { IconButton } from "../../../common/gui/base/IconButton.js"
-import { ButtonSize } from "../../../common/gui/base/ButtonSize.js"
-import { PartialRecipient } from "../../../common/api/common/recipients/Recipient.js"
-import { attachDropdown } from "../../../common/gui/base/Dropdown.js"
-import type { AllIcons } from "../../../common/gui/base/Icon.js"
+import { IconButton } from "../../../ui/base/IconButton.js"
+import { ButtonSize } from "../../../ui/base/ButtonSize.js"
+import { attachDropdown } from "../../../ui/base/Dropdown.js"
+import type { AllIcons } from "../../../ui/base/Icon.js"
 
-import { getContactTitle } from "../../../common/gui/base/GuiUtils.js"
+import { getContactTitle } from "../../../ui/base/GuiUtils.js"
 import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
-import { highlightTextInQueryAsChildren } from "../../../common/gui/TextHighlightViewUtils"
-import { getContactSocialType, getCustomDateType, getRelationshipType, tutanotaTypeRefs } from "../../../meta"
+import { highlightTextInQueryAsChildren } from "../../../ui/TextHighlightViewUtils"
+import { getContactSocialType, getCustomDateType, getRelationshipType, PartialRecipient, tutanotaTypeRefs } from "../../../meta"
 
 assertMainOrNode()
 

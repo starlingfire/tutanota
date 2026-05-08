@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
-import { createWizardDialog, WizardPageWrapper } from "../../../../src/common/gui/base/WizardDialog.js"
-import { Dialog, DialogType } from "../../../../src/common/gui/base/Dialog.js"
+import { createWizardDialog, WizardPageWrapper } from "../../../../src/ui/base/WizardDialog.js"
+import { Dialog, DialogType } from "../../../../src/ui/base/Dialog.js"
 import { EnterDomainPageAttrs } from "../../../../src/mail-app/settings/emaildomain/EnterDomainPage.js"
 import stream from "mithril/stream"
 import { DomainDnsStatus } from "../../../../src/mail-app/settings/DomainDnsStatus.js"

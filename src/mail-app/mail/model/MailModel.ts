@@ -39,8 +39,8 @@ import {
 } from "@tutao/app-env"
 
 import m from "mithril"
-import { Notifications, NotificationType } from "../../../common/gui/Notifications.js"
-import { lang } from "../../../common/misc/LanguageViewModel.js"
+import { Notifications, NotificationType } from "../../../ui/Notifications.js"
+import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { ProgrammingError } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { UserError } from "../../../common/api/main/UserError.js"

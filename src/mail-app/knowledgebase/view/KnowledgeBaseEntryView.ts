@@ -1,12 +1,12 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { tutanotaTypeRefs } from "../../../meta"
 import { memoized, neverNull, noOp, ofClass, startsWith } from "@tutao/utils"
-import { getHtmlSanitizer, HtmlSanitizer } from "../../../common/misc/HtmlSanitizer.js"
-import { Icons } from "../../../common/gui/base/icons/Icons.js"
+import { getHtmlSanitizer, HtmlSanitizer } from "../../../ui/utils/HtmlSanitizer.js"
+import { Icons } from "../../../ui/base/icons/Icons.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
-import { getConfirmation } from "../../../common/gui/base/GuiUtils.js"
+import { getConfirmation } from "../../../ui/base/GuiUtils.js"
 import * as restError from "@tutao/rest-client/error"
-import { IconButton } from "../../../common/gui/base/IconButton.js"
+import { IconButton } from "../../../ui/base/IconButton.js"
 
 type KnowledgeBaseEntryViewAttrs = {
 	entry: tutanotaTypeRefs.KnowledgeBaseEntry

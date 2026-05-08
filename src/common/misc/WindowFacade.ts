@@ -1,15 +1,13 @@
 import m, { Params } from "mithril"
-import { assertMainOrNodeBoot, isAdminClient } from "@tutao/app-env"
-import { lang } from "./LanguageViewModel"
+import { assertMainOrNodeBoot, isAdminClient, isApp, isDesktop, isIOSApp } from "@tutao/app-env"
+import { lang } from "../../ui/utils/LanguageViewModel"
 import { client } from "../../app-env/boot/ClientDetector"
 import { isSessionStorageAvailable, remove } from "@tutao/utils"
 import { WebsocketConnectivityModel } from "./WebsocketConnectivityModel.js"
 import { LoginController } from "../api/main/LoginController.js"
-import { isApp, isDesktop, isIOSApp, Mode } from "@tutao/app-env"
+import { KeyboardSizeListener, windowSizeListener } from "../../ui/utils/WindowUtils"
 
 assertMainOrNodeBoot()
-export type KeyboardSizeListener = (keyboardSize: number) => unknown
-export type windowSizeListener = (width: number, height: number) => unknown
 
 export class WindowFacade {
 	private _windowSizeListeners: windowSizeListener[]

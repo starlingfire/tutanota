@@ -1,5 +1,5 @@
 import { assertMainOrNode, AvailablePlanType, TutanotaError } from "@tutao/app-env"
-import type { TranslationKeyType } from "../../misc/TranslationKey"
+import type { TranslationKeyType } from "../../../ui/utils/TranslationKey"
 
 assertMainOrNode()
 

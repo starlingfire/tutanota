@@ -1,4 +1,4 @@
-import { InfoLink, lang, TranslationKey } from "../../../common/misc/LanguageViewModel.js"
+import { InfoLink, lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
 import { makeInvitationCalendarFile } from "../export/CalendarExporter.js"
 import { CalendarAttendeeStatus, MailMethod, mailMethodToCalendarMethod } from "@tutao/app-env"
 import { getTimeZone } from "../../../common/calendar/date/CalendarUtils.js"

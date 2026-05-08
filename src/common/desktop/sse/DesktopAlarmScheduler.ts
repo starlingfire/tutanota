@@ -7,7 +7,7 @@ import type { AlarmScheduler } from "../../calendar/date/AlarmScheduler.js"
 
 import { sysTypeRefs } from "../../../meta"
 
-import { formatNotificationForDisplay } from "../../misc/Formatter"
+import { formatNotificationForDisplay } from "../../../ui/utils/Formatter"
 import { isAllDayEvent } from "../../api/common/utils/CommonCalendarUtils"
 
 export class DesktopAlarmScheduler {

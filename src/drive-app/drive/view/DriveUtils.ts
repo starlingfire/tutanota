@@ -1,6 +1,6 @@
 import { EntityClient, loadMultipleFromLists } from "../../../network/EntityClient"
 import { DriveFacade, FolderContents } from "../../../common/api/worker/facades/lazy/DriveFacade"
-import { getFileBaseNameAndExtensions } from "../../../common/api/common/utils/FileUtils"
+import { getFileBaseNameAndExtensions } from "../../../ui/utils/FileUtils"
 import { driveTypeRefs, getElementId } from "../../../meta"
 import { partition } from "@tutao/utils"
 

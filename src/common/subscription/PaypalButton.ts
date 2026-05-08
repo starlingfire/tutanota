@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { BaseButton } from "../gui/base/buttons/BaseButton"
-import { lang } from "../misc/LanguageViewModel"
-import { PayPalLogo } from "../gui/base/icons/Icons"
-import { ClickHandler } from "../gui/base/GuiUtils"
+import { BaseButton } from "../../ui/base/buttons/BaseButton"
+import { lang } from "../../ui/utils/LanguageViewModel"
+import { PayPalLogo } from "../../ui/base/icons/Icons"
+import { ClickHandler } from "../../ui/base/GuiUtils"
 import { noOp, promiseMap } from "@tutao/utils"
 
 import { locator } from "../api/main/CommonLocator"

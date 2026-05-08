@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { asPaymentInterval, formatMonthlyPrice, PaymentInterval, PriceAndConfigProvider } from "../../../src/common/subscription/utils/PriceUtils.js"
 import { UpgradePriceType } from "../../../src/common/subscription/FeatureListProvider"
-import { lang } from "../../../src/common/misc/LanguageViewModel"
+import { lang } from "../../../src/ui/utils/LanguageViewModel"
 import en from "../../../src/mail-app/translations/en"
 import { ProgrammingError } from "@tutao/app-env"
 import { createUpgradePriceServiceMock, PLAN_PRICES } from "./priceTestUtils.js"

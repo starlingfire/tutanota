@@ -1,5 +1,5 @@
 import { Const } from "@tutao/app-env"
-import { assertTranslation, lang, TranslationKey } from "../../misc/LanguageViewModel"
+import { assertTranslation, lang, TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import { assertNotNull, downcast, neverNull } from "@tutao/utils"
 import { UpgradePriceType, WebsitePlanPrices } from "../FeatureListProvider"
 import { PlanTypeToName, reverse, sysServices, sysTypeRefs } from "../../../meta"

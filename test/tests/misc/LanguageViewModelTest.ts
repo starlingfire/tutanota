@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { getAvailableLanguageCode, getSubstitutedLanguageCode, lang } from "../../../src/common/misc/LanguageViewModel.js"
+import { getAvailableLanguageCode, getSubstitutedLanguageCode, lang } from "../../../src/ui/utils/LanguageViewModel.js"
 // @ts-ignore[untyped-import]
 import en from "../../../src/mail-app/translations/en.js"
 

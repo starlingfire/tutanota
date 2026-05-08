@@ -1,6 +1,6 @@
 import m from "mithril"
-import { LegacyTextField } from "../../common/gui/base/LegacyTextField.js"
-import { Dialog } from "../../common/gui/base/Dialog"
+import { LegacyTextField } from "../../ui/base/LegacyTextField.js"
+import { Dialog } from "../../ui/base/Dialog"
 import { sysTypeRefs } from "../../meta"
 
 /*

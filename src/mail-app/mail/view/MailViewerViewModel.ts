@@ -36,19 +36,18 @@ import {
 	startsWith,
 	utf8Uint8ArrayToString,
 } from "@tutao/utils"
-import { lang } from "../../../common/misc/LanguageViewModel"
+import { lang } from "../../../ui/utils/LanguageViewModel"
 import { LoginController } from "../../../common/api/main/LoginController"
 import m from "mithril"
 import * as restError from "@tutao/rest-client/error"
 import { getReferencedAttachments, loadInlineImages, moveMails, moveMailsToSystemFolder, showDownloadProgressDialog } from "./MailGuiUtils"
-import { SanitizedFragment } from "../../../common/misc/HtmlSanitizer"
-import { CALENDAR_MIME_TYPE, FileController } from "../../../common/file/FileController"
+import { FileController } from "../../../common/file/FileController"
 import { exportMails } from "../export/Exporter.js"
 import { IndexingNotSupportedError } from "../../../common/api/common/error/IndexingNotSupportedError"
 import { FileOpenError } from "../../../common/api/common/error/FileOpenError"
-import { Dialog } from "../../../common/gui/base/Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { checkApprovalStatus } from "../../../common/misc/LoginUtils"
-import { formatDateTime, urlEncodeHtmlTags } from "../../../common/misc/Formatter"
+import { formatDateTime, urlEncodeHtmlTags } from "../../../ui/utils/Formatter"
 import { UserError } from "../../../common/api/main/UserError"
 import { showUserError } from "../../../common/misc/ErrorHandlerImpl"
 import { LoadingStateTracker } from "../../../common/offline/LoadingState"
@@ -60,7 +59,7 @@ import { SearchModel } from "../../search/model/SearchModel.js"
 import { ParsedIcalFileContent } from "../../../calendar-app/calendar/view/CalendarInvites.js"
 import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade.js"
 import { CryptoFacade } from "../../../base/crypto/CryptoFacade.js"
-import { AttachmentType, getAttachmentType } from "../../../common/gui/AttachmentBubble.js"
+import { AttachmentType, getAttachmentType } from "../../../ui/AttachmentBubble.js"
 import type { ContactImporter } from "../../contacts/ContactImporter.js"
 import { InlineImages, revokeInlineImages } from "../../../common/mailFunctionality/inlineImagesUtils.js"
 import { getDefaultSender, getEnabledMailAddressesWithUser, getMailboxName, isTutaTeamMail } from "../../../common/mailFunctionality/SharedMailUtils.js"
@@ -77,6 +76,8 @@ import { CommonSystemFacade } from "../../../native-bridge/common/generatedipc/C
 import { TransferProgressDispatcher } from "../../../common/api/main/TransferProgressDispatcher"
 import { locator } from "../../../common/api/main/CommonLocator"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
+import { CALENDAR_MIME_TYPE } from "../../../app-env/FileConstants"
+import { SanitizedFragment } from "../../../ui/editor/HtmlSanitizerInterface"
 
 export const enum ContentBlockingStatus {
 	Block = "0",
@@ -1215,7 +1216,7 @@ export class MailViewerViewModel {
 	}
 
 	private async sanitizeMailBody(mail: tutanotaTypeRefs.Mail, blockExternalContent: boolean): Promise<SanitizedFragment> {
-		const { getHtmlSanitizer } = await import("../../../common/misc/HtmlSanitizer")
+		const { getHtmlSanitizer } = await import("../../../ui/utils/HtmlSanitizer")
 		const rawBody = this.getMailBody()
 		const urlified = await this.workerFacade.urlify(rawBody).catch((e) => {
 			console.warn("Failed to urlify mail body!", e)

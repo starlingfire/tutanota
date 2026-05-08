@@ -5,8 +5,8 @@ import type { EventTextTimeOption } from "@tutao/app-env"
 import type { CalendarEventBubbleClickHandler, CalendarEventBubbleKeyDownHandler, EventWrapper } from "./CalendarViewModel"
 import { formatEventTime, getDisplayEventTitle } from "../gui/CalendarGuiUtils.js"
 import { LegacyCalendarEventBubble } from "./LegacyCalendarEventBubble"
-import { px } from "../../../common/gui/size"
-import { normalizeColorHex } from "../../../common/gui/base/GuiUtils"
+import { px } from "../../../ui/size"
+import { normalizeColorHex } from "../../../ui/base/GuiUtils"
 import { sysTypeRefs } from "../../../meta"
 
 export type LegacyContinuingCalendarEventBubbleAttrs = {

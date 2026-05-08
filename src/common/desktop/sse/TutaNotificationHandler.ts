@@ -3,7 +3,7 @@ import { ExtendedNotificationMode } from "../../../native-bridge/common/generate
 import { NativeCredentialsFacade } from "../../../native-bridge/common/generatedipc/NativeCredentialsFacade.js"
 import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { DesktopNotifier } from "../notifications/DesktopNotifier"
-import { LanguageViewModel } from "../../misc/LanguageViewModel"
+import { LanguageViewModel } from "../../../ui/utils/LanguageViewModel"
 import {
 	AttributeModel,
 	ClientTypeModelResolver,

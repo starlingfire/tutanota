@@ -1,6 +1,6 @@
 import { CustomDomainCheckResult, DnsRecordType, DnsRecordValidation } from "@tutao/app-env"
 import { LazyLoaded, noOp } from "@tutao/utils"
-import { lang } from "../../common/misc/LanguageViewModel"
+import { lang } from "../../ui/utils/LanguageViewModel"
 import { assertMainOrNode } from "@tutao/app-env"
 import { locator } from "../../common/api/main/CommonLocator"
 import { sysServices, sysTypeRefs } from "../../meta"

@@ -1,7 +1,7 @@
 import type { PostLoginAction } from "../../../common/api/main/LoginController"
 import type { AutosaveFacade, LocalAutosavedDraftData } from "../../../common/api/worker/facades/lazy/AutosaveFacade"
 import type { MailboxModel } from "../../../common/mailFunctionality/MailboxModel"
-import type { Dialog } from "../../../common/gui/base/Dialog"
+import type { Dialog } from "../../../ui/base/Dialog"
 import type { MailViewerViewModel } from "../view/MailViewerViewModel"
 import type { EntityClient } from "../../../network/EntityClient"
 import { tutanotaTypeRefs } from "../../../meta"
