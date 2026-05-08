@@ -1,18 +1,7 @@
 import o, { assertThrows } from "@tutao/otest"
-import {
-	aes256RandomKey,
-	AesKey,
-	CryptoWrapper,
-	InstanceDecryptor,
-	SYMMETRIC_CIPHER_FACADE,
-	SymmetricCipherFacade,
-	SymmetricCipherVersion,
-	ValueDecryptor,
-	VersionedEncryptedKey,
-	VersionedKey,
-} from "@tutao/crypto"
+import { aes256RandomKey, AesKey, CryptoWrapper, SYMMETRIC_CIPHER_FACADE, SymmetricCipherVersion, VersionedEncryptedKey, VersionedKey } from "@tutao/crypto"
 import { convertJsToDbType, PatchMerger, PatchOperationError, SessionKeyResolver } from "@tutao/instance-pipeline"
-import { instance, matchers, object, when } from "testdouble"
+import { instance, object, when } from "testdouble"
 import { KeyLoaderFacade } from "../../../src/common/api/worker/facades/KeyLoaderFacade"
 import { CryptoFacade } from "../../../src/common/api/worker/crypto/CryptoFacade"
 import { UserFacade } from "../../../src/common/api/worker/facades/UserFacade"
@@ -22,7 +11,7 @@ import { CacheStorage, DefaultEntityRestCache } from "../../../src/common/api/wo
 import { AsymmetricCryptoFacade } from "../../../src/common/api/worker/crypto/AsymmetricCryptoFacade"
 import { KeyRotationFacade } from "../../../src/common/api/worker/facades/KeyRotationFacade"
 import { AttributeModel, EncryptedModelValue, Entity, PatchOperationType, ServerModelParsedInstance, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import { assertNotNull, base64ToUint8Array, downcast, noOp, Nullable, stringToBase64, stringToUtf8Uint8Array } from "@tutao/utils"
+import { assertNotNull, downcast, noOp, Nullable, stringToBase64 } from "@tutao/utils"
 import { RestClient } from "@tutao/rest-client"
 import {
 	clientInitializedTypeModelResolver,
@@ -51,8 +40,6 @@ o.spec("PatchMergerTest", () => {
 	let storage: CacheStorage
 	let customCacheHandlerMap: CustomCacheHandlerMap
 	let cryptoWrapper: CryptoWrapper
-	let valueDecryptor: ValueDecryptor
-	let instanceDecryptor: InstanceDecryptor
 
 	o.beforeEach(async () => {
 		cryptoWrapper = new CryptoWrapper()
@@ -87,11 +74,7 @@ o.spec("PatchMergerTest", () => {
 		ownerGroupKey = { object: aes256RandomKey(), version: 0 }
 		encryptedSessionKey = cryptoWrapper.encryptKeyWithVersionedKey(ownerGroupKey, sk)
 		when(keyLoaderFacadeMock.loadSymGroupKey(ownerGroupId, ownerGroupKey.version)).thenResolve(ownerGroupKey.object)
-		const symmetricCipherFacade: SymmetricCipherFacade = object()
-		patchMerger = new PatchMerger(storage, instancePipeline, typeModelResolver, fixedSessionKeyResolver, symmetricCipherFacade)
-		valueDecryptor = object()
-		instanceDecryptor = object()
-		when(symmetricCipherFacade.getInstanceDecryptor(sk, null, matchers.anything())).thenReturn(instanceDecryptor)
+		patchMerger = new PatchMerger(storage, instancePipeline, typeModelResolver, fixedSessionKeyResolver, SYMMETRIC_CIPHER_FACADE)
 	})
 
 	async function toStorableInstance(entity: Entity): Promise<ServerModelParsedInstance> {
@@ -203,8 +186,6 @@ o.spec("PatchMergerTest", () => {
 					patchOperation: PatchOperationType.REPLACE,
 				}),
 			]
-			when(instanceDecryptor.getValueDecryptor(base64ToUint8Array(ciphertext!), matchers.anything())).thenReturn(valueDecryptor)
-			when(valueDecryptor.getValue(matchers.anything())).thenReturn(stringToUtf8Uint8Array(plaintext))
 			const testMailPatchedParsed = assertNotNull(
 				await patchMerger.getPatchedInstanceParsed(tutanotaTypeRefs.MailTypeRef, "listId", "elementId", patches),
 			)
@@ -238,8 +219,6 @@ o.spec("PatchMergerTest", () => {
 					patchOperation: PatchOperationType.REPLACE,
 				}),
 			]
-			when(instanceDecryptor.getValueDecryptor(base64ToUint8Array(ciphertext!), matchers.anything())).thenReturn(valueDecryptor)
-			when(valueDecryptor.getValue(matchers.anything())).thenReturn(stringToUtf8Uint8Array(plaintext))
 			const testMailPatchedParsed = assertNotNull(
 				await patchMerger.getPatchedInstanceParsed(tutanotaTypeRefs.MailTypeRef, "listId", "elementId", patches),
 			)
@@ -381,8 +360,6 @@ o.spec("PatchMergerTest", () => {
 					patchOperation: PatchOperationType.REPLACE,
 				}),
 			]
-			when(instanceDecryptor.getValueDecryptor(base64ToUint8Array(ciphertext!), matchers.anything())).thenReturn(valueDecryptor)
-			when(valueDecryptor.getValue(matchers.anything())).thenReturn(stringToUtf8Uint8Array(plaintext))
 			const testMailPatchedParsed = assertNotNull(
 				await patchMerger.getPatchedInstanceParsed(tutanotaTypeRefs.MailTypeRef, "listId", "elementId", patches),
 			)

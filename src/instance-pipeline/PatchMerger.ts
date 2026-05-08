@@ -78,7 +78,7 @@ export class PatchMerger {
 			const instanceDecryptor = this.symmetricCipherFacade.getInstanceDecryptor(sk, kdfNonce, instanceTypeId)
 			// We need to preserve the order of patches, so no promiseMap here
 			for (const patch of patches) {
-				const appliedSuccessfully = await this.applySinglePatch(parsedInstance, typeModel, patch, sk, ownerGroup, instanceDecryptor)
+				const appliedSuccessfully = await this.applySinglePatch(parsedInstance, typeModel, patch, ownerGroup, instanceDecryptor)
 				if (!appliedSuccessfully) {
 					return null
 				}
@@ -108,7 +108,6 @@ export class PatchMerger {
 		parsedInstance: ServerModelParsedInstance,
 		typeModel: ServerTypeModel,
 		patch: sysTypeRefs.Patch,
-		sk: Nullable<AesKey>,
 		ownerGroup: Nullable<Id>,
 		instanceDecryptor: InstanceDecryptor,
 	): Promise<boolean> {
@@ -138,7 +137,7 @@ export class PatchMerger {
 					fieldPath = patch.attributePath
 				}
 
-				const needsDecryption = ((isAggregation && typeModel.encrypted) || isEncryptedValue) && sk != null // FIXME Use session key and KDF nonce from instance decryptor for this
+				const needsDecryption = ((isAggregation && typeModel.encrypted) || isEncryptedValue) && instanceDecryptor.isDecryptionPossible()
 				const value = needsDecryption
 					? await this.decryptValueOnPatch(pathResult, encryptedParsedValue, ownerGroup, instanceDecryptor, fieldPath)
 					: encryptedParsedValue

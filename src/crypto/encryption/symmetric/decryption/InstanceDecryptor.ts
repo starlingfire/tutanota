@@ -22,7 +22,7 @@ export class InstanceDecryptor {
 
 	constructor(
 		private readonly sessionKey: Nullable<AesKey>,
-		private readonly nullableKdfNonce: Nullable<KdfNonce>,
+		private readonly kdfNonce: Nullable<KdfNonce>,
 		private readonly instanceTypeId: InstanceTypeId,
 		private readonly aesCbcFacade: AesCbcFacade,
 		private readonly aeadFacade: AeadFacade,
@@ -40,14 +40,14 @@ export class InstanceDecryptor {
 				return new AesCbcDecryptor(parsedCiphertext, this.aesCbcFacade, this.sessionKey, this.instanceAesSubKeyCache, this.symmetricKeyDeriver)
 			}
 			case SymmetricCipherVersion.AeadWithGroupKey: {
-				if (this.nullableKdfNonce == null) {
+				if (this.kdfNonce == null) {
 					throw new CryptoError("no kdf nonce for group key encrypted value")
 				}
 				const associatedData = stringToUtf8Uint8Array(AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_GROUP_KEY_DOMAIN + fieldPath)
 				return new AeadWithGroupKeyDecryptor(
 					parsedCiphertext,
 					this.aeadFacade,
-					this.nullableKdfNonce,
+					this.kdfNonce,
 					this.instanceTypeId,
 					this.symmetricKeyDeriver,
 					associatedData,
@@ -70,5 +70,9 @@ export class InstanceDecryptor {
 				)
 			}
 		}
+	}
+
+	isDecryptionPossible(): boolean {
+		return this.sessionKey != null || this.kdfNonce != null
 	}
 }
