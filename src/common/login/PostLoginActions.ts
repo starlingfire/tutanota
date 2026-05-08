@@ -5,9 +5,8 @@ import { assertNotNull, isEmpty, LazyLoaded, neverNull, newPromise, noOp, ofClas
 import { windowFacade } from "../misc/WindowFacade.js"
 import { checkApprovalStatus } from "../misc/LoginUtils.js"
 import { locator } from "../api/main/CommonLocator"
-import { GENERATED_MIN_ID, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../meta"
+import { GENERATED_MIN_ID, tutanotaTypeRefs } from "../../meta"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
-import { getHourCycle } from "../../ui/utils/Formatter.js"
 import { isNotificationCurrentlyActive, loadOutOfOfficeNotification } from "../misc/OutOfOfficeNotificationUtils.js"
 import * as notificationOverlay from "../../ui/base/NotificationOverlay"
 import { ButtonType } from "../../ui/base/Button.js"
@@ -21,17 +20,16 @@ import {
 	isApp,
 	isDesktop,
 	LOGIN_TITLE,
-	Mode,
 	SecondFactorType,
+	SessionType,
 	UpgradePromptType,
 } from "@tutao/app-env"
 import { showMoreStorageNeededOrderDialog } from "../misc/SubscriptionDialogs.js"
 import { notifications } from "../../ui/Notifications"
 import * as restError from "@tutao/rest-client/error"
 import { CredentialsProvider, usingKeychainAuthenticationWithOptions } from "../misc/credentials/CredentialsProvider.js"
-import { getThemeCustomizations } from "../misc/WhitelabelUtils.js"
+import { getThemeCustomizations } from "../../ui/utils/WhitelabelUtils.js"
 import { SecondFactorHandler } from "../misc/2fa/SecondFactorHandler.js"
-import { SessionType } from "@tutao/app-env"
 import { StorageBehavior } from "../misc/UsageTestModel.js"
 import type { WebsocketConnectivityModel } from "../misc/WebsocketConnectivityModel.js"
 import { DateProvider } from "../../utils/DateProvider.js"
@@ -46,6 +44,7 @@ import { SyncDonePriority, SyncTracker } from "../api/main/SyncTracker"
 import { showRequestPasswordDialog } from "../misc/passwords/PasswordRequestDialog"
 import { LoginFacade } from "../../base/facades/LoginFacade"
 import { LoggedInEvent } from "../../native-bridge/common/PostLoginAction.js"
+import { getHourCycle } from "../settings/AppearanceSettingsViewer"
 
 /**
  * This is a collection of all things that need to be initialized/global state to be set after a user has logged in successfully.

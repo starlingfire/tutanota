@@ -152,7 +152,7 @@ if (opts.registerAsMailHandler && opts.unregisterAsMailHandler) {
 const err: DesktopErrorHandler = new DesktopErrorHandler(desktopUtils)
 
 async function createComponents(): Promise<Components> {
-	const en = (await import("../../mail-app/translations/en.js")).default
+	const en = (await import("../../ui/translations/en.js")).default
 	lang.init(en)
 	preselectGnomeLibsecret(electron)
 	const secretStorage = new SafeStorageSecretStorage(electron, fs, path)

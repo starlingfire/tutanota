@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { CalendarEventAlarmModel } from "../../../../src/calendar-app/calendar/gui/eventeditor-model/CalendarEventAlarmModel.js"
 import { lang } from "../../../../src/ui/utils/LanguageViewModel.js"
-import en from "../../../../src/mail-app/translations/en.js"
+import en from "../../../../src/ui/translations/en.js"
 import { EventType } from "../../../../src/calendar-app/calendar/gui/eventeditor-model/CalendarEventModel.js"
 import { object, when } from "testdouble"
 import { DateProvider } from "../../../../src/utils/DateProvider.js"

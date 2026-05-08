@@ -22,7 +22,7 @@ import { SelectMailAddressFormAttrs, SelectMailAddressFormNew } from "./SelectMa
 import { PasswordFormNew, PasswordModel } from "./PasswordFormNew.js"
 import { styles } from "../../../ui/styles"
 import { SignupViewModel } from "../SignupView"
-import { getWhitelabelRegistrationDomains } from "../../misc/WhitelabelUtils"
+import { getWhitelabelRegistrationDomains } from "../../../ui/utils/WhitelabelUtils"
 import { PlanType } from "@tutao/app-env"
 
 export type SignupFormAttrs = {

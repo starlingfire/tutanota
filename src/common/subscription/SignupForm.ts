@@ -22,7 +22,7 @@ import { deviceConfig } from "../misc/DeviceConfig"
 import { PowSolution } from "../api/common/pow-worker"
 import { NewAccountData } from "./UpgradeSubscriptionWizard"
 import { emitWizardEvent, WizardEventType } from "../../ui/base/WizardDialog"
-import { getWhitelabelRegistrationDomains } from "../misc/WhitelabelUtils"
+import { getWhitelabelRegistrationDomains } from "../../ui/utils/WhitelabelUtils"
 
 export type SignupFormAttrs = {
 	onComplete: (

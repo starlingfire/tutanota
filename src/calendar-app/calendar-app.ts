@@ -69,7 +69,7 @@ window.tutao.appState = urlPrefixes
 const startRoute = getStartUrl(urlQueryParams)
 history.replaceState(null, "", urlPrefixes.prefix + startRoute)
 
-import("../mail-app/translations/en.js")
+import("../ui/translations/en.js")
 	.then((en) => lang.init(en.default))
 	.then(async () => {
 		await import("../ui/main-styles.js")

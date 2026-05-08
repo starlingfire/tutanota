@@ -18,7 +18,7 @@
 			"path": "tsconfig.entities.accounting.json"
 		},
 		{
-			"path": "tsconfig.entities.base.jsona"
+			"path": "tsconfig.entities.base.json"
 		},
 		{
 			"path": "tsconfig.entities.drive.json"

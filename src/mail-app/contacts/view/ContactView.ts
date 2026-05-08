@@ -4,7 +4,7 @@ import { ColumnType, ViewColumn } from "../../../ui/base/ViewColumn"
 import { AppHeaderAttrs, Header } from "../../../ui/Header.js"
 import { Button, ButtonColor, ButtonType } from "../../../ui/base/Button.js"
 import { ContactEditor } from "../ContactEditor"
-import { PartialRecipient, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
+import { PartialRecipient } from "../../../meta"
 import { ContactListView } from "./ContactListView"
 import { lang, Translation, TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import { assertNotNull, clear, getFirstOrThrow, isEmpty, isNotEmpty, noOp, ofClass } from "@tutao/utils"
@@ -63,10 +63,11 @@ import { BottomNav } from "../../gui/BottomNav.js"
 import { SidebarSectionRow, SidebarSectionRowAttrs } from "../../../ui/base/SidebarSectionRow"
 import { client } from "../../../app-env/boot/ClientDetector"
 import { GroupNameData } from "../../../common/sharing/model/GroupSettingsModel"
+import { ReceivedGroupInvitation } from "../../../entities/sys/TypeRefs"
+import { Contact, ContactTypeRef } from "../../../entities/tutanota/TypeRefs"
 
 assertMainOrNode()
 
-type Contact = tutanotaTypeRefs.Contact
 export interface ContactViewAttrs extends TopLevelAttrs {
 	drawerAttrs: DrawerMenuAttrs
 	header: AppHeaderAttrs
@@ -536,7 +537,7 @@ export class ContactView extends BaseTopLevelView implements TopLevelView<Contac
 		]
 	}
 
-	updateContactListInvitationsSection(receivedInvitations: sysTypeRefs.ReceivedGroupInvitation[]) {
+	updateContactListInvitationsSection(receivedInvitations: ReceivedGroupInvitation[]) {
 		if (isEmpty(receivedInvitations)) {
 			this.contactListInvitationSection = null
 		} else {
@@ -685,7 +686,7 @@ export class ContactView extends BaseTopLevelView implements TopLevelView<Contac
 		return showProgressDialog(
 			"pleaseWait_msg",
 			locator.contactModel.getContactListId().then((contactListId) => {
-				return contactListId ? locator.entityClient.loadAll(tutanotaTypeRefs.ContactTypeRef, contactListId) : []
+				return contactListId ? locator.entityClient.loadAll(ContactTypeRef, contactListId) : []
 			}),
 		).then((allContacts) => {
 			if (allContacts.length === 0) {

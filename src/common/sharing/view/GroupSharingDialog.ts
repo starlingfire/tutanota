@@ -278,8 +278,8 @@ async function showAddParticipantDialog(model: GroupSharingModel, texts: GroupSh
 							}
 						}
 
-						await import("../../settings/keymanagement/KeyVerificationRecoveryDialog.js").then(
-							({ showMultiRecipientsKeyVerificationRecoveryDialog }) => showMultiRecipientsKeyVerificationRecoveryDialog(failedRecipients),
+						await import("../../../ui/settings/KeyVerificationRecoveryDialog.js").then(({ showMultiRecipientsKeyVerificationRecoveryDialog }) =>
+							showMultiRecipientsKeyVerificationRecoveryDialog(failedRecipients),
 						)
 					} else if (e instanceof restError.PreconditionFailedError && e.data !== "keys.absent") {
 						if (locator.logins.getUserController().isGlobalAdmin()) {

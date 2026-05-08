@@ -19,7 +19,7 @@ import { WhitelabelNotificationEmailSettings } from "./WhitelabelNotificationEma
 import type { GermanLanguageCode } from "./WhitelabelGermanLanguageFileSettings"
 import { WhitelabelGermanLanguageFileSettings } from "./WhitelabelGermanLanguageFileSettings"
 import type { UpdatableSettingsViewer } from "../Interfaces.js"
-import { getThemeCustomizations } from "../../misc/WhitelabelUtils.js"
+import { getThemeCustomizations } from "../../../ui/utils/WhitelabelUtils.js"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { SelectorItem, SelectorItemList } from "../../../ui/base/DropDownSelector.js"
 import { LoginController } from "../../api/main/LoginController.js"

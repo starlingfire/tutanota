@@ -1,7 +1,6 @@
 import { lang } from "./LanguageViewModel"
 import { cleanMailAddress, isSameDay, isSameDayOfDate, pad } from "@tutao/utils"
-import { tutanotaTypeRefs } from "../../meta"
-import { assertMainOrNode, TimeFormat } from "@tutao/app-env"
+import { assertMainOrNode } from "@tutao/app-env"
 
 assertMainOrNode()
 
@@ -150,10 +149,6 @@ export function urlEncodeHtmlTags(text: string): string {
 
 export function convertTextToHtml(text: string) {
 	return text.replace(/(\r)?\n/g, "<br>")
-}
-
-export function getHourCycle(userSettings: tutanotaTypeRefs.UserSettingsGroupRoot): "h12" | "h23" {
-	return userSettings.timeFormat === TimeFormat.TWELVE_HOURS ? "h12" : "h23"
 }
 
 export function stripControlCharacters(text: string): string {

@@ -115,7 +115,7 @@ history.replaceState(null, "", urlPrefixes.prefix + startRoute)
 
 registerForMailto()
 
-import("./translations/en.js")
+import("../ui/translations/en.js")
 	.then((en) => lang.init(en.default))
 	.then(async () => {
 		await import("../ui/main-styles.js")

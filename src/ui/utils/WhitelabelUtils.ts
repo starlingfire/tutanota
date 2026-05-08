@@ -1,7 +1,7 @@
 import { assertMainOrNodeBoot } from "@tutao/app-env"
 import { mapNullable } from "@tutao/utils"
-import { sysTypeRefs } from "../../meta"
-import { UnknownThemeCustomizations, WhitelabelCustomizations } from "../../ui/WhitelabelCustomizations"
+import { sysTypeRefs } from "@tutao/meta"
+import { UnknownThemeCustomizations, WhitelabelCustomizations } from "../WhitelabelCustomizations"
 
 assertMainOrNodeBoot()
 

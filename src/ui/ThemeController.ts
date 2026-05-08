@@ -7,7 +7,7 @@ import { downcast, findAndRemove, LazyLoaded, mapAndFilterNull, typedValues } fr
 import m from "mithril"
 import { BaseThemeId, theme, Theme, ThemeId, ThemePreference } from "./theme"
 import { themes } from "./builtinThemes"
-import { getWhitelabelCustomizations } from "../common/misc/WhitelabelUtils"
+import { getWhitelabelCustomizations } from "./utils/WhitelabelUtils"
 import { getCalendarLogoSvg, getMailLogoSvg } from "./base/Logo"
 import { ThemeFacade } from "../native-bridge/common/generatedipc/ThemeFacade.js"
 import type { WhitelabelThemeGenerator } from "./WhitelabelThemeGenerator"

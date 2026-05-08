@@ -11,7 +11,7 @@ import {
 	SYSTEM_GROUP_MAIL_ADDRESS,
 	TUTA_MAIL_ADDRESS_DOMAINS,
 } from "@tutao/app-env"
-import { Attachment, DataFile, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
+import { Attachment, DataFile, tutanotaTypeRefs, sysTypeRefs } from "../../meta"
 import { fullNameToFirstAndLastName, mailAddressToFirstAndLastName } from "../misc/parsing/MailAddressParser.js"
 import { assertNotNull, endsWith, neverNull, uint8ArrayToBase64 } from "@tutao/utils"
 import { UserController } from "../api/main/UserController.js"
@@ -23,6 +23,8 @@ import { EntityClient } from "../../network/EntityClient.js"
 import { showFileChooser } from "../file/FileController.js"
 import { Dialog } from "../../ui/base/Dialog.js"
 import { ImageHandler } from "../../ui/editor/Editor"
+import { User } from "../../entities/sys/TypeRefs"
+import { Contact, createContact, createContactMailAddress } from "../../entities/tutanota/TypeRefs"
 
 assertMainOrNode()
 export const LINE_BREAK = "<br>"
@@ -33,11 +35,11 @@ export const LINE_BREAK = "<br>"
  * @param name The name of the contact. If an empty string is provided, the name is parsed from the mail address.
  * @return The contact.
  */
-export function createNewContact(user: sysTypeRefs.User, mailAddress: string, name: string): tutanotaTypeRefs.Contact {
+export function createNewContact(user: User, mailAddress: string, name: string): Contact {
 	// prepare some contact information. it is only saved if the mail is sent securely
 	// use the name or mail address to extract first and last name. first part is used as first name, all other parts as last name
 	let firstAndLastName = name.trim() !== "" ? fullNameToFirstAndLastName(name) : mailAddressToFirstAndLastName(mailAddress)
-	let contact = tutanotaTypeRefs.createContact({
+	let contact = createContact({
 		_ownerGroup: assertNotNull(
 			user.memberships.find((m) => m.groupType === GroupType.Contact),
 			"called createNewContact as user without contact group mship",
@@ -45,7 +47,7 @@ export function createNewContact(user: sysTypeRefs.User, mailAddress: string, na
 		firstName: firstAndLastName.firstName,
 		lastName: firstAndLastName.lastName,
 		mailAddresses: [
-			tutanotaTypeRefs.createContactMailAddress({
+			createContactMailAddress({
 				address: mailAddress,
 				type: ContactAddressType.OTHER,
 				customTypeName: "",

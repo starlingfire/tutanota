@@ -9,7 +9,7 @@ import { formatContactDate } from "../../../common/contactsFunctionality/Contact
 import { defer, DeferredObject, delay, downcast, Thunk } from "@tutao/utils"
 import { HtmlEditor, HtmlEditorMode } from "../../../ui/editor/HtmlEditor"
 import { ButtonType } from "../../../ui/base/Button.js"
-import { getContactSocialType, tutanotaTypeRefs } from "../../../meta"
+import { getContactSocialType } from "../../../meta"
 import { getContactAddressTypeLabel, getContactPhoneNumberTypeLabel, getContactSocialTypeLabel } from "./ContactGuiUtils"
 import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
 import { TextDisplayArea } from "../../../ui/base/TextDisplayArea"
@@ -17,16 +17,17 @@ import { DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { ContactAddressType } from "@tutao/app-env"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
+import { Contact } from "../../../entities/tutanota/TypeRefs"
 
 export class ContactMergeView {
 	dialog: Dialog
-	contact1: tutanotaTypeRefs.Contact
-	contact2: tutanotaTypeRefs.Contact
+	contact1: Contact
+	contact2: Contact
 	resolveFunction: DeferredObject<ContactMergeAction>["resolve"] | null = null // must be called after the user action
 
 	windowCloseUnsubscribe: Thunk | null = null
 
-	constructor(contact1: tutanotaTypeRefs.Contact, contact2: tutanotaTypeRefs.Contact) {
+	constructor(contact1: Contact, contact2: Contact) {
 		this.contact1 = contact1
 		this.contact2 = contact2
 
@@ -213,7 +214,7 @@ export class ContactMergeView {
 		)
 	}
 
-	_createContactFields(contact: tutanotaTypeRefs.Contact): {
+	_createContactFields(contact: Contact): {
 		mailAddresses: ChildArray
 		phones: ChildArray
 		addresses: ChildArray

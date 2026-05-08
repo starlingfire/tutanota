@@ -22,7 +22,7 @@ import { credentialsToUnencrypted } from "../misc/credentials/Credentials.js"
 import { UnencryptedCredentials } from "../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { AppLock } from "./AppLock.js"
 import { AppLockAuthenticationError } from "../api/common/error/AppLockAuthenticationError"
-import { getWhitelabelRegistrationDomains } from "../misc/WhitelabelUtils"
+import { getWhitelabelRegistrationDomains } from "../../ui/utils/WhitelabelUtils"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 
 assertMainOrNode()

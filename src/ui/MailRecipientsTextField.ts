@@ -5,7 +5,7 @@ import { Icon, IconSize, progressIcon } from "./base/Icon.js"
 import { lang, TranslationKey } from "./utils/LanguageViewModel.js"
 import { stringToNameAndMailAddress } from "../common/misc/parsing/MailAddressParser.js"
 import { DropdownChildAttrs } from "./base/Dropdown.js"
-import { Recipient, tutanotaTypeRefs } from "../meta"
+import { Recipient } from "../meta"
 import { RecipientsSearchModel } from "../common/misc/RecipientsSearchModel.js"
 import { getFirstOrThrow, lazy } from "@tutao/utils"
 import { Dialog } from "./base/Dialog.js"
@@ -15,13 +15,14 @@ import { theme } from "./theme.js"
 import { getMailAddressDisplayText } from "../common/mailFunctionality/SharedMailUtils.js"
 import { ResolvableRecipient } from "../common/api/main/RecipientsModel"
 import { PresentableKeyVerificationState } from "@tutao/app-env"
+import { Contact } from "../entities/tutanota/TypeRefs"
 
 export interface MailRecipientsTextFieldAttrs {
 	label: TranslationKey
 	text: string
 	onTextChanged: (text: string) => void
 	recipients: ReadonlyArray<ResolvableRecipient>
-	onRecipientAdded: (address: string, name: string | null, contact: tutanotaTypeRefs.Contact | null) => void
+	onRecipientAdded: (address: string, name: string | null, contact: Contact | null) => void
 	onRecipientRemoved: (address: string) => void
 	onRecipientClicked?: (address: string) => void
 	getRecipientClickedDropdownAttrs?: (address: string) => Promise<DropdownChildAttrs[]>
@@ -110,7 +111,7 @@ export class MailRecipientsTextField implements ClassComponent<MailRecipientsTex
 			},
 			onClick: (recipient: ResolvableRecipient) => {
 				if (recipient.verificationState === PresentableKeyVerificationState.ALERT) {
-					import("../common/settings/keymanagement/KeyVerificationRecoveryDialog.js").then(
+					import("./settings/KeyVerificationRecoveryDialog.js").then(
 						async ({ SenderKeyVerificationRecoveryDialogPages, showSenderKeyVerificationRecoveryDialog }) =>
 							showSenderKeyVerificationRecoveryDialog(await recipient.resolve(), SenderKeyVerificationRecoveryDialogPages.INFO),
 					)

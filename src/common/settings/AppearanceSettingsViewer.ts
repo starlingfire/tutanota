@@ -5,8 +5,7 @@ import { DropDownSelector, SelectorItemList } from "../../ui/base/DropDownSelect
 import { deviceConfig } from "../misc/DeviceConfig.js"
 import { TimeFormat, WeekStart } from "@tutao/app-env"
 import { downcast, incrementDate, noOp, ofClass, promiseMap } from "@tutao/utils"
-import { entityUpdateUtils, tutanotaTypeRefs } from "../../meta"
-import { getHourCycle } from "../../ui/utils/Formatter"
+import { entityUpdateUtils } from "../../meta"
 import { ThemeId, themeOptions, ThemePreference } from "../../ui/theme"
 import type { UpdatableSettingsViewer } from "./Interfaces.js"
 import { locator } from "../../common/api/main/CommonLocator"
@@ -14,6 +13,11 @@ import { client } from "../../app-env/boot/ClientDetector.js"
 import { DateTime } from "luxon"
 import * as restError from "@tutao/rest-client/error"
 import { LanguageDropdown } from "../../ui/LanguageDropdown"
+import { UserSettingsGroupRoot } from "../../entities/tutanota/TypeRefs"
+
+export function getHourCycle(userSettings: UserSettingsGroupRoot): "h12" | "h23" {
+	return userSettings.timeFormat === TimeFormat.TWELVE_HOURS ? "h12" : "h23"
+}
 
 export class AppearanceSettingsViewer implements UpdatableSettingsViewer {
 	private _customThemes: Array<ThemeId> | null = null

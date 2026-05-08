@@ -1,15 +1,15 @@
-import { tutanotaTypeRefs } from "../../../meta"
+import { Mail, Body } from "../../../entities/tutanota/TypeRefs"
 
 export interface MailAddressAndName {
 	name: string
 	address: string
 }
 
-export function getDisplayedSender(mail: tutanotaTypeRefs.Mail): MailAddressAndName {
+export function getDisplayedSender(mail: Mail): MailAddressAndName {
 	const realSender = mail.sender
 	return { address: realSender.address, name: realSender.name }
 }
 
-export function getMailBodyText(body: tutanotaTypeRefs.Body): string {
+export function getMailBodyText(body: Body): string {
 	return body.compressedText ?? body.text ?? ""
 }
