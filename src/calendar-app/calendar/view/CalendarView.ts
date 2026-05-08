@@ -6,7 +6,7 @@ import { ViewSlider } from "../../../ui/nav/ViewSlider.js"
 import { isKeyPressed, Key, keyboardEventToKeyPress, keyManager, Shortcut } from "../../../ui/utils/KeyManager"
 import { Icons } from "../../../ui/base/icons/Icons"
 import { base64ToBase64Url, base64UrlToBase64, decodeBase64, downcast, getStartOfDay, last, noOp, ofClass, stringToBase64 } from "@tutao/utils"
-import { elementIdPart, PartialRecipient, reverse, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
+import { elementIdPart, PartialRecipient, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import {
 	DEFAULT_CALENDAR_COLOR,
 	GroupType,
@@ -14,6 +14,7 @@ import {
 	isDesktop,
 	Keys,
 	NewPaidPlans,
+	reverse,
 	ShareCapability,
 	TimeFormat,
 	UpgradePromptType,

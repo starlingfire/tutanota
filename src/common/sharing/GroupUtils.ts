@@ -1,10 +1,11 @@
-import { getEtId, GroupTypeNameByCode, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
-import { GroupType, ShareCapability } from "@tutao/app-env"
+import { getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
+import { GroupType, reverse, ShareCapability } from "@tutao/app-env"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { downcast, ofClass, promiseMap } from "@tutao/utils"
 import type { EntityClient } from "../../network/EntityClient"
 import * as restError from "@tutao/rest-client/error"
 import { UserController } from "../api/main/UserController"
+import * as sysTypeRefs from "../../meta/sys/TypeRefs"
 
 /**
  * Whether or not a user has a given capability for a shared group. If the group type is not shareable, this will always return false
@@ -78,6 +79,8 @@ export function loadGroupInfoForMember(groupMember: sysTypeRefs.GroupMember, ent
 		}
 	})
 }
+
+export const GroupTypeNameByCode = reverse(GroupType)
 
 export function getDefaultGroupName(groupType: GroupType): string {
 	switch (groupType) {
@@ -153,3 +156,4 @@ export function getNullableSharedGroupName(
 export function getCustomSharedGroupName(groupInfo: sysTypeRefs.GroupInfo, userSettingsGroupRoot: tutanotaTypeRefs.UserSettingsGroupRoot): string | null {
 	return userSettingsGroupRoot.groupSettings.find((gc) => gc.group === groupInfo.group)?.name ?? null
 }
+export const getMembershipGroupType = (membership: sysTypeRefs.GroupMembership): GroupType => downcast(membership.groupType)

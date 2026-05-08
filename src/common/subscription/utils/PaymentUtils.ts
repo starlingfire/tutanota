@@ -1,5 +1,5 @@
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel"
-import { countryList, type InvoiceData, Keys, PaymentDataResultType, PaymentMethodType, PlanType } from "@tutao/app-env"
+import { countryList, getClientType, type InvoiceData, Keys, PaymentDataResultType, PaymentMethodType, PlanType } from "@tutao/app-env"
 import { PowSolution } from "../../api/common/pow-worker"
 import { NewAccountData, type UpgradeSubscriptionData } from "../UpgradeSubscriptionWizard"
 import { locator } from "../../api/main/CommonLocator"
@@ -17,7 +17,7 @@ import { DefaultAnimationTime } from "../../../ui/animation/Animations"
 import m from "mithril"
 import { Button, ButtonType } from "../../../ui/base/Button"
 
-import { entityUpdateUtils, getClientType, PaymentData, sysTypeRefs } from "../../../meta"
+import { entityUpdateUtils, PaymentData, sysTypeRefs } from "../../../meta"
 
 export function isOnAccountAllowed(country: countryList.Country | null, accountingInfo: sysTypeRefs.AccountingInfo, isBusiness: boolean): boolean {
 	if (!country) {

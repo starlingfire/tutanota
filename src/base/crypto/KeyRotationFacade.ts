@@ -4,20 +4,10 @@ import { RecipientsNotFoundError } from "../../network/error/RecipientsNotFoundE
 
 import { EntityClient } from "../../network/EntityClient.js"
 import { getUserGroupMemberships } from "../../network/GroupUtils.js"
-import {
-	asPublicKeyIdentifier,
-	assertEnumValue,
-	elementIdPart,
-	getElementId,
-	isSameId,
-	isSameTypeRef,
-	listIdPart,
-	sysServices,
-	sysTypeRefs,
-	tutanotaTypeRefs,
-} from "../../meta"
+import { assertEnumValue, elementIdPart, getElementId, isSameId, isSameTypeRef, listIdPart, sysServices, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
 import {
 	AccountType,
+	asPublicKeyIdentifier,
 	assertWorkerOrNode,
 	CryptoProtocolVersion,
 	GroupKeyRotationType,

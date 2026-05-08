@@ -169,8 +169,8 @@ function mapTypeName(name, modelName) {
 
 /**
  * @param valueName {string}
- * @param typeModel {import("../src/meta/EntityTypes.js").TypeModel}
- * @param value {import("../src/meta/EntityTypes.js").ModelValue}
+ * @param typeModel {import("../src/meta/EntityTypes.ts").TypeModel}
+ * @param value {import("../src/meta/EntityTypes.ts").ModelValue}
  * @return {string}
  */
 function rustValueType(valueName, typeModel, value) {
@@ -205,7 +205,7 @@ function rustValueType(valueName, typeModel, value) {
 }
 
 /**
- * @param association {import("../src/meta/EntityTypes.js").ModelAssociation}
+ * @param association {import("../src/meta/EntityTypes.ts").ModelAssociation}
  * @return {string}
  */
 function rustAssociationType(association, modelName, models) {

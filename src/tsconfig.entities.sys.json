@@ -1,6 +1,6 @@
 {
 	"extends": "../tsconfig_common.json",
-	"include": ["entities/sys", "../types/"],
+	"include": ["meta/sys", "../types/"],
 	"compilerOptions": {
 		"rootDir": "entities/sys",
 		"outDir": "../build/entities/sys",
@@ -9,7 +9,7 @@
 	},
 	"references": [
 		{
-			"path": "tsconfig.utils.json"
+			"path": "tsconfig.meta.json"
 		}
 	]
 }

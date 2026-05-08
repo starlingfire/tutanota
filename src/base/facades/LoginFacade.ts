@@ -15,7 +15,6 @@ import {
 	utf8Uint8ArrayToString,
 } from "@tutao/utils"
 import {
-	asKdfType,
 	AttributeModel,
 	GENERATED_ID_BYTES_LENGTH,
 	isSameId,
@@ -26,6 +25,7 @@ import {
 	TypeModelResolver,
 } from "../../meta"
 import {
+	asKdfType,
 	assertWorkerOrNode,
 	CancelledError,
 	CloseEventBusOption,
@@ -77,7 +77,7 @@ import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
 import { CacheStorageLateInitializer, SessionTypeProvider } from "../../local-store/types.js"
 import { Argon2idFacade } from "../crypto/WasmArgon2idFacade"
 import { CacheManagementInterface } from "../../local-store/CacheManagementInterface"
-import { User } from "../../entities/sys/TypeRefs"
+import { User } from "../../meta/sys/TypeRefs"
 import { EventBusClient } from "../../network/EventBusClient"
 import { CacheMode, EntityRestClient } from "../../network/EntityRestClient"
 import { ConnectMode, Credentials } from "../../network/Constants"

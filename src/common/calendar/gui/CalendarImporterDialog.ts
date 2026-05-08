@@ -14,7 +14,7 @@ import { TranslationKeyType } from "../../../ui/utils/TranslationKey.js"
 import { EventAlarmsTuple, EventImportRejectionReason, ParsedEvent, sortOutParsedEvents } from "./ImportExportUtils.js"
 import { CalendarInfoBase } from "../../../calendar-app/calendar/model/CalendarModel"
 import { isApp } from "@tutao/app-env"
-import { CALENDAR_MIME_TYPE } from "../../../app-env/FileConstants"
+import { CALENDAR_MIME_TYPE } from "../../../base/utils_todo_move_elsewhere/FileConstants"
 
 /**
  * show an error dialog detailing the reason and amount for events that failed to import

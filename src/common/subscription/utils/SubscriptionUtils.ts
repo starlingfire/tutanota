@@ -1,21 +1,27 @@
 import type { TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import { downcast, isEmpty, LazyLoaded } from "@tutao/utils"
 import { locator } from "../../api/main/CommonLocator"
-import { entityUpdateUtils, getClientType, getPaymentMethodType, PlanTypeToName, sysServices, sysTypeRefs } from "../../../meta"
+import { entityUpdateUtils, sysServices, sysTypeRefs } from "../../../meta"
 import {
 	AccountType,
+	ApprovalStatus,
 	AvailablePlans,
 	AvailablePlanType,
 	BookingItemFeatureType,
+	CertificateType,
 	CustomDomainType,
 	CustomDomainTypeCount,
+	getClientType,
 	isIOSApp,
 	LegacyPrivatePlans,
 	NewBusinessPlans,
 	NewPaidPlans,
 	PaymentMethodType,
+	PlanName,
 	PlanType,
 	ProgrammingError,
+	reverse,
+	UpgradePromptType,
 } from "@tutao/app-env"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import { MobilePaymentSubscriptionOwnership } from "../../../native-bridge/common/generatedipc/MobilePaymentSubscriptionOwnership.js"
@@ -23,6 +29,7 @@ import { client } from "../../../app-env/boot/ClientDetector"
 import { formatMonthlyPrice, PaymentInterval, PriceAndConfigProvider } from "./PriceUtils.js"
 import { ReplacementKey, UpgradePriceType } from "../FeatureListProvider.js"
 import { CacheMode } from "../../../network/EntityRestClient"
+import * as sysTypeRefs from "../../../meta/sys/TypeRefs"
 
 export const enum UpgradeType {
 	/**
@@ -288,10 +295,14 @@ export async function getAvailablePlansWithCalendarInvites(): Promise<Array<Avai
 	return getAtLeastOneAvailableMatchingPlan((config) => config.eventInvites, "no available plan with the Calendar Invite feature")
 }
 
+export const PlanTypeToName: Record<PlanType, PlanName> = Object.freeze(reverse(PlanType))
+
 /** name of the plan/product how it is expected by iOS AppStore */
 export function appStorePlanName(planType: PlanType): string {
 	return PlanTypeToName[planType].toLowerCase()
 }
+
+export const getPaymentMethodType = (accountingInfo: sysTypeRefs.AccountingInfo): PaymentMethodType => downcast<PaymentMethodType>(accountingInfo.paymentMethod)
 
 /** does current user has an active (non-expired) AppStore subscription? */
 export function hasRunningAppStoreSubscription(accountingInfo: sysTypeRefs.AccountingInfo): boolean {
@@ -542,4 +553,28 @@ export function canSubscribeToPlan(plan: AvailablePlanType): boolean {
 
 export function getCurrentPaymentInterval(accountingInfo: sysTypeRefs.AccountingInfo | null): PaymentInterval | undefined {
 	return accountingInfo ? (parseInt(accountingInfo.paymentInterval) as PaymentInterval) : undefined
+}
+export const BookingItemFeatureByCode = reverse(BookingItemFeatureType)
+
+export function getDefaultPaymentMethod(): PaymentMethodType {
+	if (isIOSApp()) {
+		return PaymentMethodType.AppStore
+	}
+
+	return PaymentMethodType.CreditCard
+}
+
+export function getCustomerApprovalStatus(customer: sysTypeRefs.Customer): ApprovalStatus {
+	return downcast(customer.approvalStatus)
+}
+
+export const UpgradePromptTypeByName = Object.freeze(reverse(UpgradePromptType))
+
+export function getCertificateType(certificateInfo: sysTypeRefs.CertificateInfo): CertificateType {
+	return downcast(certificateInfo.type)
+}
+
+export type PaymentData = {
+	paymentMethod: PaymentMethodType
+	creditCardData: sysTypeRefs.CreditCard | null
 }

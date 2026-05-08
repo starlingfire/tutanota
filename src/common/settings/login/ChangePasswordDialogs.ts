@@ -5,8 +5,8 @@ import m from "mithril"
 import * as restError from "@tutao/rest-client/error"
 import { PasswordForm, PasswordModel } from "../PasswordForm.js"
 import { assertNonNull, assertNotNull, newPromise, ofClass } from "@tutao/utils"
-import { asKdfType, sysTypeRefs } from "../../../meta"
-import { DEFAULT_KDF_TYPE } from "@tutao/app-env"
+import { sysTypeRefs } from "../../../meta"
+import { asKdfType, DEFAULT_KDF_TYPE } from "@tutao/app-env"
 
 /**
  *The admin does not have to enter the old password in addition to the new password (twice). The password strength is not enforced.

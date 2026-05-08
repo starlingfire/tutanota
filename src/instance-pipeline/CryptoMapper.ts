@@ -1,28 +1,22 @@
-import {
-	AssociationType,
-	AttributeModel,
-	Cardinality,
-	ClientModelEncryptedParsedInstance,
-	ClientModelParsedInstance,
-	ClientTypeModel,
-	ClientTypeReferenceResolver,
-	hasError,
-	ModelValue,
-	ParsedValue,
-	ServerModelEncryptedParsedInstance,
-	ServerModelParsedInstance,
-	ServerTypeModel,
-	ServerTypeReferenceResolver,
-	sysTypeRefs,
-	TypeRef,
-	ValueType,
-} from "../meta"
+import { AssociationType, AttributeModel, Cardinality, hasError, TypeRef, ValueType } from "../meta"
 import { base64ToUint8Array, KeyVersion, lazy, Nullable, stringToUtf8Uint8Array, uint8ArrayToBase64, utf8Uint8ArrayToString, Versioned } from "@tutao/utils"
 import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { aesEncrypt, AesKey, AsymmetricKeyPair, InstanceDecryptor, MissingSessionKey, SymmetricCipherFacade, VersionedKey } from "@tutao/crypto"
 import { convertDbToJsType, convertJsToDbType, decompressString, ModelMapper, valueToDefault } from "./ModelMapper.js"
 import { isWebClient, ProgrammingError } from "@tutao/app-env"
 import { EntityAdapter } from "./EntityAdapter.js"
+import { User, WebsocketLeaderStatus } from "../meta/sys/TypeRefs"
+import {
+	ClientModelEncryptedParsedInstance,
+	ClientModelParsedInstance,
+	ClientTypeModel,
+	ModelValue,
+	ParsedValue,
+	ServerModelEncryptedParsedInstance,
+	ServerModelParsedInstance,
+	ServerTypeModel,
+} from "../meta/EntityTypes"
+import { ClientTypeReferenceResolver, ServerTypeReferenceResolver } from "./EntityFunctions"
 
 export interface SymmetricGroupKeyLoader {
 	loadSymGroupKey(groupId: Id, requestedVersion: KeyVersion, currentGroupKey?: VersionedKey): Promise<AesKey>
@@ -39,11 +33,11 @@ export abstract class LoggedInUserProvider {
 
 	abstract isFullyLoggedIn(): boolean
 
-	abstract getLoggedInUser(): sysTypeRefs.User
+	abstract getLoggedInUser(): User
 
 	abstract getCurrentUserGroupKey(): VersionedKey
 
-	abstract setLeaderStatus(data: sysTypeRefs.WebsocketLeaderStatus): void
+	abstract setLeaderStatus(data: WebsocketLeaderStatus): void
 
 	getUserGroupId(): Id {
 		return this.getLoggedInUser().userGroup.group

@@ -9,23 +9,11 @@ import {
 	uint8ArrayToBase64,
 	utf8Uint8ArrayToString,
 } from "@tutao/utils"
-import {
-	AssociationType,
-	Cardinality,
-	ClientModelParsedInstance,
-	ClientTypeReferenceResolver,
-	Entity,
-	ModelAssociation,
-	ParsedAssociation,
-	ParsedValue,
-	ServerModelParsedInstance,
-	ServerTypeReferenceResolver,
-	Type,
-	TypeRef,
-	ValueType,
-} from "../meta"
+import { AssociationType, Cardinality, Type, TypeRef, ValueType } from "../meta"
 import { compress, uncompress } from "./Compression"
 import { random } from "@tutao/crypto"
+import { ClientModelParsedInstance, Entity, ModelAssociation, ParsedAssociation, ParsedValue, ServerModelParsedInstance } from "../meta/EntityTypes"
+import { ClientTypeReferenceResolver, ServerTypeReferenceResolver } from "./EntityFunctions"
 
 assertWorkerOrNode()
 

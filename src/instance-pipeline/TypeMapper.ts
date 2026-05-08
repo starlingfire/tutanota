@@ -1,24 +1,22 @@
+import { AssociationType, TypeRef } from "../meta"
+import { uint8ArrayToBase64 } from "@tutao/utils"
+import { isWebClient, ProgrammingError } from "@tutao/app-env"
+import { convertDbToJsType, convertJsToDbType } from "./ModelMapper"
+import { ClientTypeReferenceResolver, ServerTypeReferenceResolver } from "./EntityFunctions"
 import {
-	AssociationType,
 	ClientModelEncryptedParsedInstance,
 	ClientModelUntypedInstance,
 	ClientTypeModel,
-	ClientTypeReferenceResolver,
 	EncryptedParsedAssociation,
 	EncryptedParsedValue,
 	ServerModelEncryptedParsedInstance,
 	ServerModelUntypedInstance,
 	ServerTypeModel,
-	ServerTypeReferenceResolver,
 	TypeModel,
-	TypeRef,
 	UntypedAssociation,
 	UntypedInstance,
 	UntypedValue,
-} from "../meta"
-import { uint8ArrayToBase64 } from "@tutao/utils"
-import { isWebClient, ProgrammingError } from "@tutao/app-env"
-import { convertDbToJsType, convertJsToDbType } from "./ModelMapper"
+} from "../meta/EntityTypes"
 
 /**
  * takes a raw parsed JSON value as received from the server and converts its attribute values from the

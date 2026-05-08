@@ -1,4 +1,4 @@
-export type AppName = Values<typeof AppNameEnum>
+export type AppName = string
 
 // Important: Keep ASC order for application names
 export const AppNameEnum = Object.freeze({

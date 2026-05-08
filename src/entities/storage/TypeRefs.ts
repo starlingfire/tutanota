@@ -1,7 +1,7 @@
 import { TypeRef } from "../../meta/TypeRef.js"
 import { create, StrippedEntity } from "../../meta/EntityUtils.js"
 import { default as typeModels } from "./TypeModels.js"
-import * as sysTypeRefs from "../sys/TypeRefs.js"
+import * as sysTypeRefs from "../../meta/sys/TypeRefs.js"
 
 type BlobReferenceTokenWrapper = sysTypeRefs.BlobReferenceTokenWrapper
 type Blob = sysTypeRefs.Blob

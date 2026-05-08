@@ -2,6 +2,7 @@ import o, { spy } from "@tutao/otest"
 import { arrayEquals, assertNotNull, hexToUint8Array, KeyVersion, neverNull, noOp, utf8Uint8ArrayToString, Versioned } from "@tutao/utils"
 import { CryptoFacade } from "../../../../src/base/crypto/CryptoFacade.js"
 import {
+	asCryptoProtoocolVersion,
 	BucketPermissionType,
 	CryptoProtocolVersion,
 	EncryptionAuthStatus,
@@ -13,7 +14,6 @@ import {
 	PublicKeyIdentifierType,
 } from "@tutao/app-env"
 import {
-	asCryptoProtoocolVersion,
 	AttributeModel,
 	elementIdPart,
 	getListId,

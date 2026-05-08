@@ -9,7 +9,7 @@
 	},
 	"references": [
 		{
-			"path": "tsconfig.utils.json"
+			"path": "tsconfig.meta.json"
 		}
 	]
 }

@@ -76,7 +76,7 @@ import { CommonSystemFacade } from "../../../native-bridge/common/generatedipc/C
 import { TransferProgressDispatcher } from "../../../common/api/main/TransferProgressDispatcher"
 import { locator } from "../../../common/api/main/CommonLocator"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
-import { CALENDAR_MIME_TYPE } from "../../../app-env/FileConstants"
+import { CALENDAR_MIME_TYPE } from "../../../base/utils_todo_move_elsewhere/FileConstants"
 import { SanitizedFragment } from "../../../ui/editor/HtmlSanitizerInterface"
 
 export const enum ContentBlockingStatus {

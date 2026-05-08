@@ -1,9 +1,8 @@
-import { OperationType } from "@tutao/app-env"
-import { BlobElementEntity, ListElementEntity, ServerModelParsedInstance, SomeEntity } from "./EntityTypes.js"
-import * as sysTypeRefs from "../entities/sys/TypeRefs.js"
+import { BlobElementEntity, ListElementEntity, OperationType, ServerModelParsedInstance, SomeEntity } from "../meta/EntityTypes.js"
 import { Nullable } from "@tutao/utils"
-import { isSameId } from "./EntityUtils.js"
-import { AppName, getTypeString, isSameTypeRef, TypeRef } from "./TypeRef.js"
+import { isSameId } from "../meta/EntityUtils.js"
+import { AppName, getTypeString, isSameTypeRef, TypeRef } from "../meta/TypeRef.js"
+import { EntityUpdate, Patch } from "../meta/sys/TypeRefs"
 
 /**
  * A type similar to {@link EntityUpdate} but mapped to make it easier to work with.
@@ -18,11 +17,11 @@ export type EntityUpdateData<T extends SomeEntity = SomeEntity> = {
 
 	// emptyList: when server did not send patchList, or empty re-write to the server database.
 	// length > 0: normal case for patch
-	patches: Nullable<Array<sysTypeRefs.Patch>>
+	patches: Nullable<Array<Patch>>
 }
 
 export async function entityUpdateToUpdateData<T extends SomeEntity>(
-	update: sysTypeRefs.EntityUpdate,
+	update: EntityUpdate,
 	instance: Nullable<ServerModelParsedInstance> = null,
 	blobInstance: Nullable<ServerModelParsedInstance> = null,
 ): Promise<EntityUpdateData<T>> {
@@ -55,7 +54,7 @@ export function getLogStringForEntityEvent(event: EntityUpdateData): string {
 	return `event: ${getTypeString(event.typeRef)}, listId: ${event.instanceListId}, elementId: ${event.instanceId}, operation: ${event.operation}, patches: ${getLogStringForPatches(event.patches ?? [])} ;`
 }
 
-export function getLogStringForPatches(patches: Array<sysTypeRefs.Patch>) {
+export function getLogStringForPatches(patches: Array<Patch>) {
 	let message = ""
 	for (const patch of patches) {
 		message += "Patch Operation: " + patch.patchOperation + " Patched Attribute: " + patch.attributePath + " ;"

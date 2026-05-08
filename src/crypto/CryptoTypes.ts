@@ -1,5 +1,8 @@
-import { PublicKeyIdentifierType } from "@tutao/app-env"
-
+export enum PublicKeyIdentifierType {
+	MAIL_ADDRESS = "0",
+	GROUP_ID = "1",
+	KEY_ROTATION_ID = "2",
+}
 export type PublicKeyIdentifier = {
 	identifier: string
 	identifierType: PublicKeyIdentifierType

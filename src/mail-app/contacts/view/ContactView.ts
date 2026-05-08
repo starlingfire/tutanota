@@ -63,7 +63,7 @@ import { BottomNav } from "../../gui/BottomNav.js"
 import { SidebarSectionRow, SidebarSectionRowAttrs } from "../../../ui/base/SidebarSectionRow"
 import { client } from "../../../app-env/boot/ClientDetector"
 import { GroupNameData } from "../../../common/sharing/model/GroupSettingsModel"
-import { ReceivedGroupInvitation } from "../../../entities/sys/TypeRefs"
+import { ReceivedGroupInvitation } from "../../../meta/sys/TypeRefs"
 import { Contact, ContactTypeRef } from "../../../entities/tutanota/TypeRefs"
 
 assertMainOrNode()

@@ -133,7 +133,7 @@ import { WebMobileFacade } from "../common/native/WebMobileFacade"
 import { SystemPermissionHandler } from "../common/native/SystemPermissionHandler"
 import { ExposedCacheStorage } from "../local-store/CacheStorage"
 import { AppType } from "@tutao/app-env"
-import { CALENDAR_MIME_TYPE } from "../app-env/FileConstants"
+import { CALENDAR_MIME_TYPE } from "../base/utils_todo_move_elsewhere/FileConstants"
 
 assertMainOrNode()
 

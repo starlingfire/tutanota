@@ -1,18 +1,6 @@
-import { ApplicationTypesHash } from "../../meta/EntityFunctions.js"
-import { DownloadableFileEntity } from "./BlobUtils.js"
-import * as tutanotaTypeRefs from "./entities/tutanota/TypeRefs.js"
+import { DownloadableFileEntity } from "../../../../base/utils/BlobUtils.js"
 import { PresentableKeyVerificationState } from "@tutao/app-env"
-
-/**
- * Do **NOT** change the names of these attributes, they need to match the record found on the
- * server at ApplicationTypesService#ApplicationTypesGetOut. This is to make sure we can update the
- * format of the service output in the future. With general schema definitions this would not be
- * possible as schemas returned by this service are required to read the schemas themselves.
- */
-export type ApplicationTypesGetOut = {
-	applicationTypesHash: ApplicationTypesHash
-	applicationTypesJson: string
-}
+import { File, Contact } from "../../../../entities/tutanota/TypeRefs"
 
 // .msg export is handled in DesktopFileExport because it uses APIs that can't be loaded web side
 export type MailExportMode = "msg" | "eml"
@@ -113,7 +101,7 @@ export interface FileReference {
 	size: number
 	cid?: string
 }
-export type Attachment = tutanotaTypeRefs.File | DataFile | FileReference
+export type Attachment = File | DataFile | FileReference
 export const enum RecipientType {
 	UNKNOWN = "unknown",
 	INTERNAL = "internal",
@@ -124,7 +112,7 @@ export interface Recipient {
 	readonly address: string
 	readonly name: string
 	readonly type: RecipientType
-	readonly contact: tutanotaTypeRefs.Contact | null
+	readonly contact: Contact | null
 	readonly verificationState: PresentableKeyVerificationState
 }
 
@@ -137,7 +125,7 @@ export interface PartialRecipient {
 	address: string
 	name?: string | None
 	type?: RecipientType | None
-	contact?: tutanotaTypeRefs.Contact | IdTuple | None
+	contact?: Contact | IdTuple | None
 }
 
 export type RecipientList = Array<PartialRecipient>

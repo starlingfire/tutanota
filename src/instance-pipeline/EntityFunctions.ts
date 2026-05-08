@@ -1,29 +1,11 @@
 import { assertNotNull, lazyAsync } from "@tutao/utils"
-import { type AppName, AppNameEnum, TypeRef } from "./TypeRef.js"
-import type { AttributeId, ClientTypeModel, ModelAssociation, ModelValue, ServerTypeModel } from "./EntityTypes"
+import { type AppName, AppNameEnum, TypeRef } from "../meta/TypeRef.js"
+import type { AttributeId, ClientTypeModel, ModelAssociation, ModelValue, ServerTypeModel } from "../meta/EntityTypes"
 
-import { AssociationType, Cardinality, Type, ValueType } from "./EntityConstants.js"
-import { default as accountingModelInfo } from "../entities/accounting/ModelInfo.js"
-import { default as accountingTypeModels } from "../entities/accounting/TypeModels.js"
-import { default as storageModelInfo } from "../entities/storage/ModelInfo.js"
-import { default as storageTypeModels } from "../entities/storage/TypeModels.js"
-import { default as tutanotaModelInfo } from "../entities/tutanota/ModelInfo.js"
-import { default as tutanotaTypeModels } from "../entities/tutanota/TypeModels.js"
-import { default as usageModelInfo } from "../entities/usage/ModelInfo.js"
-import { default as usageTypeModels } from "../entities/usage/TypeModels.js"
-import { default as driveModelInfo } from "../entities/drive/ModelInfo.js"
-import { default as driveTypeModels } from "../entities/drive/TypeModels.js"
-import { default as baseModelInfo } from "../entities/base/ModelInfo.js"
-import { default as baseTypeModels } from "../entities/base/TypeModels.js"
-import { default as gossipModelInfo } from "../entities/gossip/ModelInfo.js"
-import { default as gossipTypeModels } from "../entities/gossip/TypeModels.js"
-import { default as monitorModelInfo } from "../entities/monitor/ModelInfo.js"
-import { default as monitorTypeModels } from "../entities/monitor/TypeModels.js"
-import { default as sysModelInfo } from "../entities/sys/ModelInfo.js"
-import { default as sysTypeModels } from "../entities/sys/TypeModels.js"
+import { AssociationType, Cardinality, Type, ValueType } from "../meta/EntityConstants.js"
 
 import { isTest, ProgrammingError } from "@tutao/app-env"
-import { ApplicationTypesGetOut } from "../base/utils/CustomTypes"
+import { ApplicationTypesGetOut } from "./index"
 
 export type ApplicationTypesHash = string
 export type ApplicationVersionSum = number
@@ -35,12 +17,15 @@ export type ServerTypeFetcher = (expectedHash: string | null) => Promise<Applica
 export type ModelInfos = {
 	[knownApps in AppName]: { version: ApplicationVersion }
 }
-export type ServerModels = {
-	[knownApps in AppName]: { name: AppName; version: ApplicationVersion; types: Record<string, ServerTypeModel> }
-}
-export type ClientModels = {
-	[knownApps in AppName]: Record<string, ClientTypeModel>
-}
+export type ServerModels = Record<
+	AppName,
+	{
+		name: AppName
+		version: ApplicationVersion
+		types: Record<string, ServerTypeModel>
+	}
+>
+export type ClientModels = Record<AppName, Record<string, ClientTypeModel>>
 
 export class ClientModelInfo {
 	private static instance: ClientModelInfo = new ClientModelInfo()
@@ -49,28 +34,9 @@ export class ClientModelInfo {
 	 * We access most types through the TypeRef but also sometimes we include them completely dynamically (e.g. encryption of aggregates).
 	 * This means that we need to tell our bundler which ones do exist so that they are included.
 	 */
-	public typeModels: ClientModels = Object.freeze({
-		base: baseTypeModels,
-		sys: sysTypeModels,
-		tutanota: tutanotaTypeModels,
-		monitor: monitorTypeModels,
-		accounting: accountingTypeModels,
-		gossip: gossipTypeModels,
-		storage: storageTypeModels,
-		usage: usageTypeModels,
-		drive: driveTypeModels,
-	} as const)
-	public readonly modelInfos: ModelInfos = Object.freeze({
-		base: baseModelInfo,
-		sys: sysModelInfo,
-		tutanota: tutanotaModelInfo,
-		monitor: monitorModelInfo,
-		accounting: accountingModelInfo,
-		gossip: gossipModelInfo,
-		storage: storageModelInfo,
-		usage: usageModelInfo,
-		drive: driveModelInfo,
-	} as const)
+	public readonly typeModels: ClientModels = {}
+
+	public readonly modelInfos: ModelInfos = {}
 
 	private constructor() {}
 
@@ -200,7 +166,7 @@ export class ServerModelInfo {
 	private init({ applicationTypesHash, applicationTypesJson }: ApplicationTypesGetOut) {
 		const parsedApplicationTypesJson = JSON.parse(applicationTypesJson)
 		let newTypeModels = {} as ServerModels
-		for (const appName of Object.values(AppNameEnum)) {
+		for (const appName of this.getAppNames()) {
 			let { version, types } = this.parseAllTypesForModel(assertNotNull(parsedApplicationTypesJson[appName]))
 			newTypeModels[appName] = { version, types, name: appName }
 		}
@@ -213,7 +179,7 @@ export class ServerModelInfo {
 		types: Record<string, ServerTypeModel>
 		version: number
 	} {
-		const appName = this.ensureVariantOf(AppNameEnum, String(modelInfo.name))
+		const appName = this.ensureVariantOfList(this.getAppNames(), String(modelInfo.name))
 		const version: ApplicationVersion = this.asNumber(modelInfo.version)
 		const modelTypeInfoRecord = assertNotNull(modelInfo.types) as Record<string, unknown>
 
@@ -312,6 +278,17 @@ export class ServerModelInfo {
 			knownVariants.find((a) => a === inputStr),
 			`Unknown value ${inputStr}. Could be one of: ${knownVariants}`,
 		)
+	}
+
+	private ensureVariantOfList<T extends string>(knownVariants: string[], inputStr: string): string {
+		return assertNotNull(
+			knownVariants.find((a) => a === inputStr),
+			`Unknown value ${inputStr}. Could be one of: ${knownVariants}`,
+		)
+	}
+
+	private getAppNames(): string[] {
+		return Object.keys(this.clientModelInfo.typeModels)
 	}
 
 	private asString(value: any): string {

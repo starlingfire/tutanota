@@ -1,4 +1,5 @@
 import {
+	asCryptoProtoocolVersion,
 	assertWorkerOrNode,
 	CryptoProtocolVersion,
 	EncryptionAuthStatus,
@@ -30,7 +31,7 @@ import { PQFacade } from "./PQFacade.js"
 import { CryptoError } from "@tutao/crypto/error"
 import { arrayEquals, assertNotNull, KeyVersion, lazy, Versioned } from "@tutao/utils"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
-import { asCryptoProtoocolVersion, sysServices, sysTypeRefs, TypeId } from "../../meta"
+import { sysServices, sysTypeRefs, TypeId } from "../../meta"
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
 import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
 import { Category, syncMetrics } from "../../utils/SyncMetrics"

@@ -1,6 +1,20 @@
-import { DAY_IN_MILLIS } from "./TimeConstants.js"
+import { DAY_IN_MILLIS } from "../../app-env/TimeConstants.js"
 import type { Country } from "./CountryList.js"
-import { ProgrammingError } from "./ProgrammingError.js"
+import { ProgrammingError } from "../../app-env/ProgrammingError.js"
+import { downcast } from "@tutao/utils"
+import { isAdminClient, isApp, isDesktop } from "../../app-env"
+import { PublicKeyIdentifierType } from "@tutao/crypto"
+
+type ObjectPropertyKey = string | number | symbol
+export const reverse = <K extends ObjectPropertyKey, V extends ObjectPropertyKey>(objectMap: Record<K, V>): Record<V, K> =>
+	Object.keys(objectMap).reduce(
+		(r, k) => {
+			// @ts-ignore
+			const v = objectMap[downcast(k)]
+			return Object.assign(r, { [v]: k })
+		},
+		{} as Record<V, K>,
+	)
 
 export const MAX_NBR_OF_MAILS_SYNC_OPERATION = 50
 export const MAX_NBR_OF_CONVERSATIONS = 50
@@ -151,12 +165,6 @@ export const enum ContactCustomDateType {
 	CUSTOM = "2",
 }
 
-export const enum OperationType {
-	CREATE = "0",
-	UPDATE = "1",
-	DELETE = "2",
-}
-
 export enum KdfType {
 	Bcrypt = "0",
 	Argon2id = "1",
@@ -281,6 +289,7 @@ export enum PaymentMethodType {
 	AccountBalance = "4",
 	AppStore = "5",
 }
+export const PaymentMethodTypeToName = reverse(PaymentMethodType)
 
 type ConstType = {
 	INITIAL_UPGRADE_REMINDER_INTERVAL_MS: number
@@ -663,6 +672,7 @@ export enum CounterType {
 	UserStorage = "5",
 	GroupStorage = "6",
 }
+export const CounterTypeToName = reverse(CounterType)
 
 export const enum UnsubscribeFailureReason {
 	TOO_MANY_ENABLED_USERS = "unsubscribe.too_many_users",
@@ -1183,12 +1193,6 @@ export const EXTERNAL_CALENDAR_SYNC_INTERVAL = 60 * 30 * 1000 // 30 minutes
 
 export const DEFAULT_ERROR = "defaultError"
 
-export enum PublicKeyIdentifierType {
-	MAIL_ADDRESS = "0",
-	GROUP_ID = "1",
-	KEY_ROTATION_ID = "2",
-}
-
 export enum BlobAccessTokenKind {
 	Archive = "0",
 	Instances = "1",
@@ -1320,8 +1324,6 @@ export enum UpgradePromptType {
 	DRIVE,
 }
 
-export const APPLICATION_TYPES_HASH_HEADER = "app-types-hash"
-
 /**
  * Enum that describes the different methods for encrypting the intermediate key used for credentials encryption.
  */
@@ -1359,4 +1361,44 @@ export const enum CredentialType {
 export type ExternalUserKeyDeriver = {
 	kdfType: KdfType
 	salt: Uint8Array
+}
+export const GroupKeyRotationTypeNameByCode = reverse(GroupKeyRotationType)
+
+export function asCryptoProtoocolVersion(maybe: NumberString): CryptoProtocolVersion {
+	if (Object.values(CryptoProtocolVersion).includes(maybe as CryptoProtocolVersion)) {
+		return maybe as CryptoProtocolVersion
+	}
+	throw new Error("bad protocol version")
+}
+
+export function asPublicKeyIdentifier(maybe: NumberString): PublicKeyIdentifierType {
+	if (Object.values(PublicKeyIdentifierType).includes(maybe as PublicKeyIdentifierType)) {
+		return maybe as PublicKeyIdentifierType
+	}
+	throw new Error("bad key identifier type")
+}
+
+/**
+ * Convert the input to KdfType.
+ *
+ * This actually returns the input without modifying it, as it wraps around TypeScript's 'as' operator, but
+ * it also does a runtime check, guaranteeing that the input is truly a KdfType.
+ *
+ * @param maybe kdf type
+ * @return `maybe` as KdfType
+ * @throws Error if the input doesn't correspond to a KdfType
+ */
+export function asKdfType(maybe: string): KdfType {
+	if (Object.values(KdfType).includes(maybe as KdfType)) {
+		return maybe as KdfType
+	}
+	throw new Error("bad kdf type")
+}
+
+export const UsageTestParticipationModeToName = reverse(UsageTestParticipationMode)
+export const UsageTestMetricTypeToName = reverse(UsageTestMetricType)
+export const UsageTestStateToName = reverse(UsageTestState)
+
+export function getClientType(): ClientType {
+	return isApp() ? ClientType.App : isDesktop() || isAdminClient() ? ClientType.Desktop : ClientType.Browser
 }

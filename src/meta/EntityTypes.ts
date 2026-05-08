@@ -2,7 +2,7 @@ import { AssociationType, Cardinality, Type, ValueType } from "./EntityConstants
 import { AppName, TypeRef } from "./TypeRef.js"
 import { Nullable } from "@tutao/utils"
 import type { BlobElement, Element, ListElement } from "./EntityUtils.js"
-import * as sysTypeRefs from "../entities/sys/TypeRefs.js"
+import { BucketKey } from "./sys/TypeRefs"
 
 /**
  * Tuta Metamodel Entity Types
@@ -232,7 +232,7 @@ export interface Entity {
 	_type: TypeRef<this>
 	_id?: Id | IdTuple
 	_original?: this
-	bucketKey?: null | sysTypeRefs.BucketKey
+	bucketKey?: null | BucketKey
 	_ownerGroup?: null | Id
 	_ownerEncSessionKey?: null | Uint8Array
 	_ownerKeyVersion?: null | NumberString
@@ -259,3 +259,8 @@ export type ListElementEntity = Entity & ListElement
 export type BlobElementEntity = Entity & BlobElement
 
 export type SomeEntity = ElementEntity | ListElementEntity | BlobElementEntity
+export const enum OperationType {
+	CREATE = "0",
+	UPDATE = "1",
+	DELETE = "2",
+}
