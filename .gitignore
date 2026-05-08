@@ -36,3 +36,4 @@ src/crypto-primitives
 **/fastlane/screenshots
 **/fastlane/test_output
 src/mimimi/napi-out
+fdroid-metadata-workaround

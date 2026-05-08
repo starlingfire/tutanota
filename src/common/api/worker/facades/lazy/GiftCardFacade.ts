@@ -12,11 +12,11 @@ import {
 import { elementIdPart, GENERATED_MAX_ID, sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { _encryptKeyWithVersionedKey, aes256RandomKey, base64ToKey, keyToUint8Array, sha256Hash } from "@tutao/crypto"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
-import { CryptoFacade } from "../CryptoFacade.js"
-import { UserFacade } from "../UserFacade.js"
+import { CryptoFacade } from "../../../../../base/crypto/CryptoFacade.js"
+import { UserFacade } from "../../../../../base/facades/UserFacade.js"
 import { GroupType, ProgrammingError } from "@tutao/app-env"
 import { CustomerFacade } from "./CustomerFacade.js"
-import { KeyLoaderFacade } from "../KeyLoaderFacade.js"
+import { KeyLoaderFacade } from "../../../../../base/crypto/KeyLoaderFacade.js"
 
 const ID_LENGTH = GENERATED_MAX_ID.length
 const KEY_LENGTH_128_BIT_B64 = 24

@@ -3,8 +3,8 @@ import { UserFacade } from "./UserFacade.js"
 import { tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
 import { lazy, noOp, ofClass } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
-import { IServiceExecutor } from "../../../../network/ServiceRequest.js"
-import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
+import { IServiceExecutor } from "../../network/ServiceRequest.js"
+import { KeyLoaderFacade } from "../crypto/KeyLoaderFacade.js"
 
 export interface EntropyDataChunk {
 	source: EntropySource

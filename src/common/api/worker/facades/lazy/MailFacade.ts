@@ -1,4 +1,4 @@
-import type { CryptoFacade } from "../CryptoFacade.js"
+import type { CryptoFacade } from "../../../../../base/crypto/CryptoFacade.js"
 import {
 	containsId,
 	DataFile,
@@ -91,14 +91,14 @@ import { MailBodyTooLargeError } from "../../../common/error/MailBodyTooLargeErr
 import { OwnerEncSessionKeyProvider, UNCOMPRESSED_MAX_SIZE } from "@tutao/instance-pipeline"
 import { isDataFile, isFileReference } from "../../../common/utils/FileUtils.js"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
-import { UserFacade } from "../UserFacade.js"
+import { UserFacade } from "../../../../../base/facades/UserFacade.js"
 import { PartialRecipient, Recipient, RecipientList, RecipientType } from "../../../common/recipients/Recipient.js"
 import { NativeFileApp } from "../../../../../native-bridge/common/FileApp.js"
-import { LoginFacade } from "../LoginFacade.js"
-import { KeyLoaderFacade } from "../KeyLoaderFacade.js"
-import { PublicEncryptionKeyProvider } from "../PublicEncryptionKeyProvider.js"
+import { LoginFacade } from "../../../../../base/facades/LoginFacade.js"
+import { KeyLoaderFacade } from "../../../../../base/crypto/KeyLoaderFacade.js"
+import { PublicEncryptionKeyProvider } from "../../../../../base/crypto/PublicEncryptionKeyProvider.js"
 import { KeyVerificationMismatchError } from "../../../../../network/error/KeyVerificationMismatchError"
-import { VerifiedPublicEncryptionKey } from "./KeyVerificationFacade"
+import { VerifiedPublicEncryptionKey } from "../../../../../base/facades/lazy/KeyVerificationFacade"
 import { UnencryptedProcessInboxDatum } from "../../../../../mail-app/mail/model/ProcessInboxHandler"
 import { UnencryptedPopulateClientSpamTrainingDatum } from "../../../../../mail-app/workerUtils/spamClassification/SpamClassifierDataDealer"
 import { createSpamMailDatum, SpamMailProcessor } from "../../../common/utils/spamClassificationUtils/SpamMailProcessor"

@@ -44,7 +44,7 @@ import { ThemeController } from "../gui/ThemeController.js"
 import { showSnackBar } from "../gui/base/SnackBar"
 import { SyncDonePriority, SyncTracker } from "../api/main/SyncTracker"
 import { showRequestPasswordDialog } from "../misc/passwords/PasswordRequestDialog"
-import { LoginFacade } from "../api/worker/facades/LoginFacade"
+import { LoginFacade } from "../../base/facades/LoginFacade"
 import { LoggedInEvent } from "../../native-bridge/common/PostLoginAction.js"
 
 /**

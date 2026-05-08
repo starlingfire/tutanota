@@ -2,7 +2,7 @@ import { isSameTypeRef, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "
 import type { ShareCapability } from "@tutao/app-env"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { neverNull } from "@tutao/utils"
-import { RecipientsNotFoundError } from "../../../../../network/error/RecipientsNotFoundError.js"
+import { RecipientsNotFoundError } from "../../../network/error/RecipientsNotFoundError.js"
 import {
 	_encryptBytes,
 	_encryptKeyWithVersionedKey,
@@ -14,12 +14,12 @@ import {
 	uint8ArrayToKey,
 	VersionedKey,
 } from "@tutao/crypto"
-import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
+import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import { UserFacade } from "../UserFacade.js"
-import { KeyLoaderFacade } from "../KeyLoaderFacade.js"
-import { KeyVerificationMismatchError } from "../../../../../network/error/KeyVerificationMismatchError"
-import { CryptoFacade } from "../CryptoFacade"
-import { EntityClient } from "../../../../../network/EntityClient"
+import { KeyLoaderFacade } from "../../crypto/KeyLoaderFacade.js"
+import { KeyVerificationMismatchError } from "../../../network/error/KeyVerificationMismatchError"
+import { CryptoFacade } from "../../crypto/CryptoFacade"
+import { EntityClient } from "../../../network/EntityClient"
 
 assertWorkerOrNode()
 

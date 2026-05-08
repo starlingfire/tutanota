@@ -2,9 +2,9 @@ import { Aes256Key, AesKey, cryptoUtils, CryptoWrapper, decryptKey, VersionedKey
 import { assertNotNull, KeyVersion } from "@tutao/utils"
 import { GroupType, ProgrammingError } from "@tutao/app-env"
 import { isSameId, sysTypeRefs } from "@tutao/typerefs"
-import { LoginIncompleteError } from "../../../../network/error/LoginIncompleteError"
+import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
 import { CryptoError } from "@tutao/crypto/error"
-import { KeyCache } from "../../../../local-store/KeyCache"
+import { KeyCache } from "../../local-store/KeyCache"
 import { LoggedInUserProvider } from "@tutao/instance-pipeline"
 
 /** Holder for the user and session-related data on the worker side. */

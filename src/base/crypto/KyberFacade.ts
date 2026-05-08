@@ -1,5 +1,5 @@
 import { LazyLoaded } from "@tutao/utils"
-import { NativeCryptoFacade } from "../../../../native-bridge/common/generatedipc/NativeCryptoFacade.js"
+import { NativeCryptoFacade } from "../../native-bridge/common/generatedipc/NativeCryptoFacade.js"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import {
 	decapsulateKyber,
@@ -13,7 +13,7 @@ import {
 	ML_KEM_RAND_AMOUNT_OF_ENTROPY,
 	random,
 } from "@tutao/crypto"
-import { loadWasmFromFileOrNetwork } from "../../../../utils/WebAssembly"
+import { loadWasmFromFileOrNetwork } from "../../utils/WebAssembly"
 
 assertWorkerOrNode()
 

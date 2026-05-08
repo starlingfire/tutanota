@@ -33,7 +33,7 @@
 			"path": "tsconfig.rest-client.json"
 		},
 		{
-			"path": "tsconfig.network.json"
+			"path": "tsconfig.base.json"
 		},
 		{
 			"path": "tsconfig.typerefs.json"

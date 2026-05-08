@@ -1,7 +1,7 @@
-import { CacheInfo, LoginFacade, LoginFailReason, LoginListener } from "../../../common/api/worker/facades/LoginFacade.js"
+import { CacheInfo, LoginFacade, LoginFailReason, LoginListener } from "../../../base/facades/LoginFacade.js"
 import type { UserManagementFacade } from "../../../common/api/worker/facades/lazy/UserManagementFacade.js"
 import { DefaultEntityRestCache } from "../../../common/api/worker/rest/DefaultEntityRestCache.js"
-import type { GroupManagementFacade } from "../../../common/api/worker/facades/lazy/GroupManagementFacade.js"
+import type { GroupManagementFacade } from "../../../base/facades/lazy/GroupManagementFacade.js"
 import type { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade.js"
 import type { MailAddressFacade } from "../../../common/api/worker/facades/lazy/MailAddressFacade.js"
 import type { CustomerFacade } from "../../../common/api/worker/facades/lazy/CustomerFacade.js"
@@ -22,18 +22,18 @@ import {
 } from "@tutao/app-env"
 import type { BrowserData } from "../../../app-env/boot/ClientConstants.js"
 import type { CalendarFacade } from "../../../common/api/worker/facades/lazy/CalendarFacade.js"
-import type { ShareFacade } from "../../../common/api/worker/facades/lazy/ShareFacade.js"
+import type { ShareFacade } from "../../../base/facades/lazy/ShareFacade.js"
 import { RestClient, restSuspension } from "@tutao/rest-client"
 import { EntityClient } from "../../../network/EntityClient.js"
 import type { GiftCardFacade } from "../../../common/api/worker/facades/lazy/GiftCardFacade.js"
 import type { ConfigurationDatabase } from "../../../common/api/worker/facades/lazy/ConfigurationDatabase.js"
-import { DeviceEncryptionFacade } from "../../../common/api/worker/facades/DeviceEncryptionFacade.js"
+import { DeviceEncryptionFacade } from "../../../base/crypto/DeviceEncryptionFacade.js"
 import type { NativeInterface } from "../../../native-bridge/common/NativeInterface.js"
 import { NativeFileApp } from "../../../native-bridge/common/FileApp.js"
 import { AesApp } from "../../../native-bridge/worker/AesApp.js"
 import type { RsaImplementation } from "../../../native-bridge/worker/RsaImplementation.js"
 import { createRsaImplementation } from "../../../native-bridge/worker/RsaImplementation.js"
-import { CryptoFacade } from "../../../common/api/worker/facades/CryptoFacade.js"
+import { CryptoFacade } from "../../../base/crypto/CryptoFacade.js"
 import { SleepDetector } from "../../../common/api/worker/utils/SleepDetector.js"
 import { SchedulerImpl } from "../../../common/api/common/utils/Scheduler.js"
 import { NoZoneDateProvider } from "../../../common/api/common/utils/NoZoneDateProvider.js"
@@ -41,7 +41,7 @@ import { LateInitializedCacheStorageImpl } from "../../../common/api/worker/rest
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import type { BookingFacade } from "../../../common/api/worker/facades/lazy/BookingFacade.js"
 import type { BlobFacade } from "../../../common/api/worker/facades/lazy/BlobFacade.js"
-import { UserFacade } from "../../../common/api/worker/facades/UserFacade.js"
+import { UserFacade } from "../../../base/facades/UserFacade.js"
 import { OfflineStorage } from "../../../local-store/OfflineStorage.js"
 import { InstanceSessionKeysCache } from "../../../local-store/InstanceSessionKeysCache.js"
 import { KeyCache } from "../../../local-store/KeyCache.js"
@@ -55,38 +55,38 @@ import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlC
 import { SqlCipherFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/SqlCipherFacadeSendDispatcher.js"
 import { CryptoWrapper, random, SYMMETRIC_CIPHER_FACADE } from "@tutao/crypto"
 import { lazyAsync, lazyMemoized, noOp } from "@tutao/utils"
-import { EntropyFacade } from "../../../common/api/worker/facades/EntropyFacade.js"
+import { EntropyFacade } from "../../../base/facades/EntropyFacade.js"
 import { BlobAccessTokenFacade } from "../../../network/BlobAccessTokenFacade.js"
 import { EventBusEventCoordinator } from "../../../common/api/worker/EventBusEventCoordinator.js"
 import { WorkerFacade } from "../../../common/api/worker/facades/WorkerFacade.js"
 import { ClientModelInfo, ServerModelInfo, sysTypeRefs, tutanotaTypeRefs, TypeModelResolver } from "@tutao/typerefs"
-import { NativeArgon2idFacade } from "../../../common/api/worker/facades/NativeArgon2idFacade.js"
+import { NativeArgon2idFacade } from "../../../base/crypto/NativeArgon2idFacade.js"
 import { DomainConfigProvider } from "../../../common/api/common/DomainConfigProvider.js"
-import { KyberFacade, NativeKyberFacade, WASMKyberFacade } from "../../../common/api/worker/facades/KyberFacade.js"
-import { PQFacade } from "../../../common/api/worker/facades/PQFacade.js"
+import { KyberFacade, NativeKyberFacade, WASMKyberFacade } from "../../../base/crypto/KyberFacade.js"
+import { PQFacade } from "../../../base/crypto/PQFacade.js"
 import { PdfWriter } from "../../../common/api/worker/pdf/PdfWriter.js"
 import { ContactFacade } from "../../../common/api/worker/facades/lazy/ContactFacade.js"
-import { KeyLoaderFacade } from "../../../common/api/worker/facades/KeyLoaderFacade.js"
-import { KeyRotationFacade } from "../../../common/api/worker/facades/KeyRotationFacade.js"
-import { RecoverCodeFacade } from "../../../common/api/worker/facades/lazy/RecoverCodeFacade.js"
+import { KeyLoaderFacade } from "../../../base/crypto/KeyLoaderFacade.js"
+import { KeyRotationFacade } from "../../../base/crypto/KeyRotationFacade.js"
+import { RecoverCodeFacade } from "../../../base/facades/lazy/RecoverCodeFacade.js"
 import { CacheManagementFacade } from "../../../common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { CalendarWorkerImpl } from "./CalendarWorkerImpl.js"
 import { CalendarOfflineCleaner } from "../offline/CalendarOfflineCleaner.js"
-import { AsymmetricCryptoFacade } from "../../../common/api/worker/facades/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade } from "../../../base/crypto/AsymmetricCryptoFacade.js"
 import { InstancePipeline, PatchMerger, UpdateAppTypesHashMiddleware } from "@tutao/instance-pipeline"
-import { KeyVerificationFacade } from "../../../common/api/worker/facades/lazy/KeyVerificationFacade"
-import { PublicEncryptionKeyProvider } from "../../../common/api/worker/facades/PublicEncryptionKeyProvider.js"
+import { KeyVerificationFacade } from "../../../base/facades/lazy/KeyVerificationFacade"
+import { PublicEncryptionKeyProvider } from "../../../base/crypto/PublicEncryptionKeyProvider.js"
 import { ApplicationTypesFacade } from "../../../instance-pipeline/ApplicationTypesFacade"
-import { Ed25519Facade, NativeEd25519Facade, WASMEd25519Facade } from "../../../common/api/worker/facades/Ed25519Facade"
+import { Ed25519Facade, NativeEd25519Facade, WASMEd25519Facade } from "../../../base/crypto/Ed25519Facade"
 import { CustomCacheHandlerMap } from "../../../local-store/CustomCacheHandler"
 import { CustomUserCacheHandler } from "../../../common/api/worker/rest/cacheHandler/CustomUserCacheHandler"
 import { EphemeralCacheStorage } from "../../../common/api/worker/rest/EphemeralCacheStorage"
 import { CustomCalendarEventCacheHandler } from "../../../common/api/worker/rest/cacheHandler/CustomCalendarEventCacheHandler"
-import { RolloutFacade } from "../../../common/api/worker/facades/RolloutFacade"
-import { PublicKeySignatureFacade } from "../../../common/api/worker/facades/PublicKeySignatureFacade"
-import { AdminKeyLoaderFacade } from "../../../common/api/worker/facades/AdminKeyLoaderFacade"
-import { IdentityKeyCreator } from "../../../common/api/worker/facades/lazy/IdentityKeyCreator"
-import { PublicIdentityKeyProvider } from "../../../common/api/worker/facades/PublicIdentityKeyProvider"
+import { RolloutFacade } from "../../../base/facades/RolloutFacade"
+import { PublicKeySignatureFacade } from "../../../base/crypto/PublicKeySignatureFacade"
+import { AdminKeyLoaderFacade } from "../../../base/crypto/AdminKeyLoaderFacade"
+import { IdentityKeyCreator } from "../../../base/crypto/IdentityKeyCreator"
+import { PublicIdentityKeyProvider } from "../../../base/crypto/PublicIdentityKeyProvider"
 import { IdentityKeyTrustDatabase, KeyVerificationTableDefinitions } from "../../../local-store/IdentityKeyTrustDatabase"
 import { PublicEncryptionKeyCache } from "../../../local-store/PublicEncryptionKeyCache"
 import { DriveFacade } from "../../../common/api/worker/facades/lazy/DriveFacade"
@@ -98,7 +98,7 @@ import { DateProvider } from "../../../utils/DateProvider"
 import { CacheStorage } from "../../../local-store/CacheStorage"
 import { EntityRestCache } from "../../../network/EntityRestCacheInterface"
 import { Credentials } from "../../../network/Constants"
-import { Argon2idFacade, WASMArgon2idFacade } from "../../../common/api/worker/facades/WasmArgon2idFacade"
+import { Argon2idFacade, WASMArgon2idFacade } from "../../../base/crypto/WasmArgon2idFacade"
 import { EntityRestClient, EntityRestInterface } from "../../../network/EntityRestClient"
 import { KeyAuthenticationFacade } from "../../../network/KeyAuthenticationFacade"
 import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
@@ -341,7 +341,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 		locator.identityKeyTrustDatabase,
 	)
 	locator.keyVerification = lazyMemoized(async () => {
-		const { KeyVerificationFacade } = await import("../../../common/api/worker/facades/lazy/KeyVerificationFacade.js")
+		const { KeyVerificationFacade } = await import("../../../base/facades/lazy/KeyVerificationFacade.js")
 		return new KeyVerificationFacade(locator.publicKeySignatureFacade, locator.publicIdentityKeyProvider, locator.identityKeyTrustDatabase)
 	})
 
@@ -389,11 +389,11 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	)
 
 	locator.recoverCode = lazyMemoized(async () => {
-		const { RecoverCodeFacade } = await import("../../../common/api/worker/facades/lazy/RecoverCodeFacade.js")
+		const { RecoverCodeFacade } = await import("../../../base/facades/lazy/RecoverCodeFacade.js")
 		return new RecoverCodeFacade(locator.user, locator.cachingEntityClient, locator.login, locator.keyLoader)
 	})
 	locator.share = lazyMemoized(async () => {
-		const { ShareFacade } = await import("../../../common/api/worker/facades/lazy/ShareFacade.js")
+		const { ShareFacade } = await import("../../../base/facades/lazy/ShareFacade.js")
 		return new ShareFacade(locator.user, locator.crypto, locator.serviceExecutor, locator.cachingEntityClient, locator.keyLoader)
 	})
 	locator.counters = lazyMemoized(async () => {
@@ -402,7 +402,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	})
 
 	locator.identityKeyCreator = lazyMemoized(async () => {
-		const { IdentityKeyCreator } = await import("../../../common/api/worker/facades/lazy/IdentityKeyCreator.js")
+		const { IdentityKeyCreator } = await import("../../../base/crypto/IdentityKeyCreator.js")
 		return new IdentityKeyCreator(
 			locator.user,
 			locator.cachingEntityClient,
@@ -419,7 +419,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	})
 
 	locator.groupManagement = lazyMemoized(async () => {
-		const { GroupManagementFacade } = await import("../../../common/api/worker/facades/lazy/GroupManagementFacade.js")
+		const { GroupManagementFacade } = await import("../../../base/facades/lazy/GroupManagementFacade.js")
 		return new GroupManagementFacade(
 			locator.user,
 			await locator.counters(),
@@ -479,7 +479,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 	}
 
 	locator.deviceEncryptionFacade = new DeviceEncryptionFacade()
-	const { DatabaseKeyFactory } = await import("../../../common/misc/credentials/DatabaseKeyFactory.js")
+	const { DatabaseKeyFactory } = await import("../../../base/crypto/DatabaseKeyFactory.js")
 
 	locator.login = new LoginFacade(
 		locator.restClient,

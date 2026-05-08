@@ -37,7 +37,7 @@ import { CalendarFacade } from "../api/worker/facades/lazy/CalendarFacade.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { WebMobileFacade } from "./WebMobileFacade.js"
 import { AppType } from "@tutao/app-env"
-import { CryptoFacade } from "../api/worker/facades/CryptoFacade"
+import { CryptoFacade } from "../../base/crypto/CryptoFacade"
 import { EntityClient } from "../../network/EntityClient"
 
 export type NativeInterfaces = {

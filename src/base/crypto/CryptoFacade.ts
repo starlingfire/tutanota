@@ -59,21 +59,21 @@ import {
 	VersionedKey,
 	X25519PublicKey,
 } from "@tutao/crypto"
-import { RecipientNotResolvedError } from "../../../../network/error/RecipientNotResolvedError"
-import { IServiceExecutor } from "../../../../network/ServiceRequest"
-import { UserFacade } from "./UserFacade"
+import { RecipientNotResolvedError } from "../../network/error/RecipientNotResolvedError"
+import { IServiceExecutor } from "../../network/ServiceRequest"
+import { UserFacade } from "../facades/UserFacade"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { EntityAdapter, InstancePipeline, OwnerKeyProvider, SessionKeyResolver } from "@tutao/instance-pipeline"
 import { AsymmetricCryptoFacade, AuthenticateSenderReturnType } from "./AsymmetricCryptoFacade.js"
 import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
 import { KeyRotationFacade } from "./KeyRotationFacade.js"
-import { KeyVerificationMismatchError } from "../../../../network/error/KeyVerificationMismatchError"
+import { KeyVerificationMismatchError } from "../../network/error/KeyVerificationMismatchError"
 import { NotFoundError } from "@tutao/rest-client/error"
-import { isOfflineError } from "../../../../network/error/NetworkErrorUtils"
-import { CacheManagementInterface } from "../../../../local-store/CacheManagementInterface.js"
-import { InstanceSessionKeysCache } from "../../../../local-store/InstanceSessionKeysCache.js"
-import { CryptoNetworkHelper } from "../../../../network/CryptoNetworkHelper"
-import { EntityClient } from "../../../../network/EntityClient"
+import { isOfflineError } from "../../network/error/NetworkErrorUtils"
+import { CacheManagementInterface } from "../../local-store/CacheManagementInterface.js"
+import { InstanceSessionKeysCache } from "../../local-store/InstanceSessionKeysCache.js"
+import { CryptoNetworkHelper } from "../../network/CryptoNetworkHelper"
+import { EntityClient } from "../../network/EntityClient"
 
 assertWorkerOrNode()
 

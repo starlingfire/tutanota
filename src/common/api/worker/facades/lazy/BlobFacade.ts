@@ -1,7 +1,7 @@
 import { addParamsToUrl, MAX_BLOB_SIZE_BYTES, RestClient, restSuspension } from "@tutao/rest-client"
 import * as restError from "@tutao/rest-client/error"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
-import { CryptoFacade } from "../CryptoFacade.js"
+import { CryptoFacade } from "../../../../../base/crypto/CryptoFacade.js"
 import {
 	assertNonNull,
 	assertNotNull,

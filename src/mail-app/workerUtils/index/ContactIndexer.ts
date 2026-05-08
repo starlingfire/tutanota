@@ -2,7 +2,7 @@ import { collapseId, entityUpdateUtils, tutanotaTypeRefs } from "@tutao/typerefs
 import { lazyMemoized } from "@tutao/utils"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { ContactIndexerBackend } from "./ContactIndexerBackend"
-import { UserFacade } from "../../../common/api/worker/facades/UserFacade"
+import { UserFacade } from "../../../base/facades/UserFacade"
 import { OperationType } from "@tutao/app-env"
 
 export class ContactIndexer {

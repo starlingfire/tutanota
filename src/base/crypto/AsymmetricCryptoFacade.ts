@@ -25,18 +25,18 @@ import {
 	X25519KeyPair,
 	X25519PublicKey,
 } from "@tutao/crypto"
-import type { RsaImplementation } from "../../../../native-bridge/worker/RsaImplementation.js"
+import type { RsaImplementation } from "../../native-bridge/worker/RsaImplementation.js"
 import { PQFacade } from "./PQFacade.js"
 import { CryptoError } from "@tutao/crypto/error"
 import { arrayEquals, assertNotNull, KeyVersion, lazy, Versioned } from "@tutao/utils"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { asCryptoProtoocolVersion, sysServices, sysTypeRefs, TypeId } from "@tutao/typerefs"
-import { IServiceExecutor } from "../../../../network/ServiceRequest.js"
+import { IServiceExecutor } from "../../network/ServiceRequest.js"
 import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
-import { Category, syncMetrics } from "../../../../utils/SyncMetrics"
-import { KeyVerificationMismatchError } from "../../../../network/error/KeyVerificationMismatchError"
+import { Category, syncMetrics } from "../../utils/SyncMetrics"
 import { AdminKeyLoaderFacade } from "./AdminKeyLoaderFacade"
-import { PublicKeyIdentifier } from "../../../../crypto/CryptoTypes"
+import { PublicKeyIdentifier } from "../../crypto/CryptoTypes"
+import { KeyVerificationMismatchError } from "../../network/error/KeyVerificationMismatchError.js"
 
 assertWorkerOrNode()
 

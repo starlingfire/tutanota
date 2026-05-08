@@ -41,7 +41,7 @@ import {
 } from "@tutao/app-env"
 import { RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
-import { EntityClient } from "../../../../network/EntityClient"
+import { EntityClient } from "../../network/EntityClient"
 import {
 	_encryptString,
 	Aes128Key,
@@ -64,24 +64,23 @@ import {
 	uint8ArrayToKey,
 	VersionedKey,
 } from "@tutao/crypto"
-import { CryptoFacade } from "./CryptoFacade"
-import { IServiceExecutor } from "../../../../network/ServiceRequest"
+import { CryptoFacade } from "../crypto/CryptoFacade"
+import { IServiceExecutor } from "../../network/ServiceRequest"
 import { UserFacade } from "./UserFacade"
 import { EntropyFacade } from "./EntropyFacade.js"
-import { BlobAccessTokenFacade } from "../../../../network/BlobAccessTokenFacade.js"
-import { DatabaseKeyFactory } from "../../../misc/credentials/DatabaseKeyFactory.js"
+import { BlobAccessTokenFacade } from "../../network/BlobAccessTokenFacade.js"
+import { DatabaseKeyFactory } from "../crypto/DatabaseKeyFactory.js"
 import { ApplicationTypesFacade, InstancePipeline, LoggedInUserProvider, typeModelToRestPath } from "@tutao/instance-pipeline"
-import { KeyRotationFacade, KeyRotationRolloutAction } from "./KeyRotationFacade.js"
+import { KeyRotationFacade, KeyRotationRolloutAction } from "../crypto/KeyRotationFacade.js"
 import { RolloutFacade } from "./RolloutFacade"
-import { LoginIncompleteError } from "../../../../network/error/LoginIncompleteError"
-import { CacheStorageLateInitializer, SessionTypeProvider } from "../../../../local-store/types.js"
-import { Argon2idFacade } from "./WasmArgon2idFacade"
-import { CacheManagementInterface } from "../../../../local-store/CacheManagementInterface"
-import { User } from "../../../../typerefs/entities/sys/TypeRefs"
-import Id from "../../../../mail-app/translations/id"
-import { EventBusClient } from "../../../../network/EventBusClient"
-import { CacheMode, EntityRestClient } from "../../../../network/EntityRestClient"
-import { ConnectMode, Credentials } from "../../../../network/Constants"
+import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
+import { CacheStorageLateInitializer, SessionTypeProvider } from "../../local-store/types.js"
+import { Argon2idFacade } from "../crypto/WasmArgon2idFacade"
+import { CacheManagementInterface } from "../../local-store/CacheManagementInterface"
+import { User } from "../../typerefs/entities/sys/TypeRefs"
+import { EventBusClient } from "../../network/EventBusClient"
+import { CacheMode, EntityRestClient } from "../../network/EntityRestClient"
+import { ConnectMode, Credentials } from "../../network/Constants"
 
 assertWorkerOrNode()
 

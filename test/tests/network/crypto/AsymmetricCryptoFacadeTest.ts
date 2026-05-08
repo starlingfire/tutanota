@@ -1,7 +1,7 @@
 import o, { assertThrows } from "@tutao/otest"
-import { AsymmetricCryptoFacade } from "../../../../src/common/api/worker/facades/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade } from "../../../../src/base/crypto/AsymmetricCryptoFacade.js"
 import { RsaImplementation } from "../../../../src/native-bridge/worker/RsaImplementation.js"
-import { PQFacade } from "../../../../src/common/api/worker/facades/PQFacade.js"
+import { PQFacade } from "../../../../src/base/crypto/PQFacade.js"
 import { matchers, object, verify, when } from "testdouble"
 import {
 	CryptoProtocolVersion,
@@ -29,14 +29,14 @@ import {
 	uint8ArrayToBitArray,
 	X25519KeyPair,
 } from "@tutao/crypto"
-import { KeyLoaderFacade } from "../../../../src/common/api/worker/facades/KeyLoaderFacade.js"
+import { KeyLoaderFacade } from "../../../../src/base/crypto/KeyLoaderFacade.js"
 import { IServiceExecutor } from "../../../../src/network/ServiceRequest.js"
 import { KeyVersion, Versioned } from "@tutao/utils"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { createTestEntity } from "../../TestUtils.js"
-import { VerifiedPublicEncryptionKey } from "../../../../src/common/api/worker/facades/lazy/KeyVerificationFacade"
-import { PublicEncryptionKeyProvider } from "../../../../src/common/api/worker/facades/PublicEncryptionKeyProvider.js"
-import { AdminKeyLoaderFacade } from "../../../../src/common/api/worker/facades/AdminKeyLoaderFacade"
+import { VerifiedPublicEncryptionKey } from "../../../../src/base/facades/lazy/KeyVerificationFacade"
+import { PublicEncryptionKeyProvider } from "../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
+import { AdminKeyLoaderFacade } from "../../../../src/base/crypto/AdminKeyLoaderFacade"
 import { PublicKeyIdentifier } from "../../../../src/crypto/CryptoTypes"
 
 o.spec("AsymmetricCryptoFacadeTest", function () {

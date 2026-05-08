@@ -7,7 +7,7 @@ import { FileController } from "../../../../src/common/file/FileController.js"
 import { matchers, object, verify, when } from "testdouble"
 import { MailFacade } from "../../../../src/common/api/worker/facades/lazy/MailFacade.js"
 import { createTestEntity } from "../../TestUtils.js"
-import { CryptoFacade } from "../../../../src/common/api/worker/facades/CryptoFacade.js"
+import { CryptoFacade } from "../../../../src/base/crypto/CryptoFacade.js"
 import { MailState } from "@tutao/app-env"
 
 o.spec("Bundler", function () {

@@ -4,7 +4,7 @@ import {
 	KeyRotationRolloutAction,
 	MultiAdminGroupKeyAdminActionPath,
 	PendingKeyRotation,
-} from "../../../../../src/common/api/worker/facades/KeyRotationFacade.js"
+} from "../../../../../src/base/crypto/KeyRotationFacade.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
 import { instance, matchers, object, verify, when } from "testdouble"
 import { createTestEntity } from "../../../TestUtils.js"
@@ -33,8 +33,8 @@ import {
 	VersionedEncryptedKey,
 	VersionedKey,
 } from "@tutao/crypto"
-import { KeyLoaderFacade } from "../../../../../src/common/api/worker/facades/KeyLoaderFacade.js"
-import type { PQFacade } from "../../../../../src/common/api/worker/facades/PQFacade.js"
+import { KeyLoaderFacade } from "../../../../../src/base/crypto/KeyLoaderFacade.js"
+import type { PQFacade } from "../../../../../src/base/crypto/PQFacade.js"
 import { IServiceExecutor } from "../../../../../src/network/ServiceRequest.js"
 import { ServiceExecutor } from "@tutao/network"
 import {
@@ -50,20 +50,20 @@ import {
 	TutanotaError,
 } from "@tutao/app-env"
 import { sysServices, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
-import { CryptoFacade } from "../../../../../src/common/api/worker/facades/CryptoFacade.js"
+import { CryptoFacade } from "../../../../../src/base/crypto/CryptoFacade.js"
 import { assertNotNull, concat, findAllAndRemove, lazyAsync, lazyMemoized, Versioned } from "@tutao/utils"
-import { RecoverCodeFacade } from "../../../../../src/common/api/worker/facades/lazy/RecoverCodeFacade.js"
-import { UserFacade } from "../../../../../src/common/api/worker/facades/UserFacade.js"
-import { ShareFacade } from "../../../../../src/common/api/worker/facades/lazy/ShareFacade.js"
-import { GroupManagementFacade } from "../../../../../src/common/api/worker/facades/lazy/GroupManagementFacade.js"
+import { RecoverCodeFacade } from "../../../../../src/base/facades/lazy/RecoverCodeFacade.js"
+import { UserFacade } from "../../../../../src/base/facades/UserFacade.js"
+import { ShareFacade } from "../../../../../src/base/facades/lazy/ShareFacade.js"
+import { GroupManagementFacade } from "../../../../../src/base/facades/lazy/GroupManagementFacade.js"
 import { RecipientsNotFoundError } from "../../../../../src/network/error/RecipientsNotFoundError.js"
 import * as restError from "@tutao/rest-client/error"
-import { AsymmetricCryptoFacade, PubEncSymKey } from "../../../../../src/common/api/worker/facades/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade, PubEncSymKey } from "../../../../../src/base/crypto/AsymmetricCryptoFacade.js"
 import { CryptoError } from "@tutao/crypto/error"
-import { PublicEncryptionKeyProvider } from "../../../../../src/common/api/worker/facades/PublicEncryptionKeyProvider.js"
-import { PublicKeySignatureFacade } from "../../../../../src/common/api/worker/facades/PublicKeySignatureFacade"
-import { AdminKeyLoaderFacade } from "../../../../../src/common/api/worker/facades/AdminKeyLoaderFacade"
-import { VerifiedPublicEncryptionKey } from "../../../../../src/common/api/worker/facades/lazy/KeyVerificationFacade"
+import { PublicEncryptionKeyProvider } from "../../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
+import { PublicKeySignatureFacade } from "../../../../../src/base/crypto/PublicKeySignatureFacade"
+import { AdminKeyLoaderFacade } from "../../../../../src/base/crypto/AdminKeyLoaderFacade"
+import { VerifiedPublicEncryptionKey } from "../../../../../src/base/facades/lazy/KeyVerificationFacade"
 import { KeyVerificationMismatchError } from "../../../../../src/network/error/KeyVerificationMismatchError"
 import { SessionType } from "../../../../../src/app-env/SessionType"
 

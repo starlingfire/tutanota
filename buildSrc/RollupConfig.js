@@ -369,6 +369,8 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 		return "common"
 	} else if (isIn("src/rest-client") || isIn("src/crypto") || isIn("src/instance-pipeline")) {
 		return "worker"
+	} else if (isIn("src/base")) {
+		return "worker"
 	} else if (isIn("src/native-bridge/main")) {
 		return "native-main"
 	} else if (isIn("src/native-bridge/worker")) {

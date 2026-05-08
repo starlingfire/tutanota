@@ -17,7 +17,7 @@ import {
 	random,
 	VersionedKey,
 } from "@tutao/crypto"
-import { UserFacade } from "../UserFacade.js"
+import { UserFacade } from "../../../../../base/facades/UserFacade.js"
 import {
 	EncryptedDbKeyBaseMetaData,
 	EncryptedIndexerMetaData,
@@ -27,7 +27,7 @@ import {
 	SpamClassificationModelOS,
 } from "../../search/IndexTables.js"
 import { DbError } from "../../../common/error/DbError.js"
-import { KeyLoaderFacade } from "../KeyLoaderFacade.js"
+import { KeyLoaderFacade } from "../../../../../base/crypto/KeyLoaderFacade.js"
 import { AutosaveFacade, decodeLocalAutosavedDraftData, encodeLocalAutosavedDraftData, LOCAL_DRAFT_KEY, LocalAutosavedDraftData } from "./AutosaveFacade"
 import { decodeSpamClassificationModel, encodeSpamClassificationModel, SpamClassifierStorageFacade } from "./SpamClassifierStorageFacade"
 import { SpamClassificationModel } from "../../../../../mail-app/workerUtils/spamClassification/SpamClassifier.js"

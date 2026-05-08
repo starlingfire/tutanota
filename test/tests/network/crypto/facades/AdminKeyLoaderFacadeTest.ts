@@ -1,9 +1,9 @@
 import o, { assertThrows } from "@tutao/otest"
-import { UserFacade } from "../../../../../src/common/api/worker/facades/UserFacade.js"
+import { UserFacade } from "../../../../../src/base/facades/UserFacade.js"
 import { EntityClient } from "../../../../../src/network/EntityClient.js"
-import { KeyLoaderFacade } from "../../../../../src/common/api/worker/facades/KeyLoaderFacade.js"
+import { KeyLoaderFacade } from "../../../../../src/base/crypto/KeyLoaderFacade.js"
 import { CacheManagementFacade } from "../../../../../src/common/api/worker/facades/lazy/CacheManagementFacade.js"
-import { AsymmetricCryptoFacade } from "../../../../../src/common/api/worker/facades/AsymmetricCryptoFacade.js"
+import { AsymmetricCryptoFacade } from "../../../../../src/base/crypto/AsymmetricCryptoFacade.js"
 import { matchers, object, verify, when } from "testdouble"
 import {
 	AesKey,
@@ -20,7 +20,7 @@ import {
 import { createTestEntity } from "../../../TestUtils.js"
 import { CryptoProtocolVersion, GroupType, ProgrammingError, PublicKeyIdentifierType, TutanotaError } from "@tutao/app-env"
 import { CryptoError } from "@tutao/crypto/error"
-import { AdminKeyLoaderFacade } from "../../../../../src/common/api/worker/facades/AdminKeyLoaderFacade"
+import { AdminKeyLoaderFacade } from "../../../../../src/base/crypto/AdminKeyLoaderFacade"
 import { sysTypeRefs } from "@tutao/typerefs"
 
 const { anything, argThat, captor } = matchers

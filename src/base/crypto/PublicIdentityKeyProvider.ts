@@ -1,5 +1,5 @@
-import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../../../local-store/IdentityKeyTrustDatabase"
-import { IServiceExecutor } from "../../../../network/ServiceRequest.js"
+import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../local-store/IdentityKeyTrustDatabase"
+import { IServiceExecutor } from "../../network/ServiceRequest.js"
 import { sysServices, sysTypeRefs } from "@tutao/typerefs"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { bytesToEd25519PublicKey, cryptoUtils, SigningKeyPairType } from "@tutao/crypto"
@@ -7,10 +7,10 @@ import { Versioned } from "@tutao/utils"
 import { IdentityKeySourceOfTrust, PublicKeyIdentifierType, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { CryptoError } from "@tutao/crypto/error"
-import { EntityClient } from "../../../../network/EntityClient"
-import { brandKeyMac, KeyAuthenticationFacade } from "../../../../network/KeyAuthenticationFacade"
-import { SigningPublicKey } from "../../../../crypto/encryption/Ed25519"
-import { PublicKeyIdentifier } from "../../../../crypto/CryptoTypes"
+import { EntityClient } from "../../network/EntityClient"
+import { brandKeyMac, KeyAuthenticationFacade } from "../../network/KeyAuthenticationFacade"
+import { SigningPublicKey } from "../../crypto/encryption/Ed25519"
+import { PublicKeyIdentifier } from "../../crypto/CryptoTypes"
 
 type IdentityKeyRawData = {
 	identityKeyVersion: NumberString
