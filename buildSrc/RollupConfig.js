@@ -34,7 +34,7 @@ export let tsImportAliases = {
 	"@tutao/rest-client": path.normalize("build/rest-client/index.js"),
 	"@tutao/rest-client/error": path.normalize("build/rest-client/error.js"),
 	"@tutao/app-env": path.normalize("build/app-env/index.js"),
-	"@tutao/typerefs": path.normalize("build/typerefs/index.js"),
+	"@tutao/typerefs": path.normalize("build/meta/index.js"),
 	"@tutao/instance-pipeline": path.normalize("build/instance-pipeline/index.js"),
 	"@tutao/native-bridge/common": path.normalize("build/native-bridge/common/index.js"),
 	"@tutao/native-bridge/worker": path.normalize("build/native-bridge/worker/index.js"),
@@ -365,7 +365,7 @@ export function getChunkName(moduleId, { getModuleInfo }) {
 		return "drive"
 	} else if (isIn("src/utils")) {
 		return "common-min"
-	} else if (isIn("src/typerefs") || isIn("src/rest-client/error.ts")) {
+	} else if (isIn("src/meta") || isIn("src/rest-client/error.ts")) {
 		return "common"
 	} else if (isIn("src/rest-client") || isIn("src/crypto") || isIn("src/instance-pipeline")) {
 		return "worker"

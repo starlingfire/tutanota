@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { IconButton } from "../../../common/gui/base/IconButton.js"
 import { Icons } from "../../../common/gui/base/icons/Icons.js"
 import { keyManager, Shortcut } from "../../../common/misc/KeyManager.js"

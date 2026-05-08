@@ -8,7 +8,7 @@ import { ContactIndexer } from "../../../../../src/mail-app/workerUtils/index/Co
 import { matchers, object, verify, when } from "testdouble"
 import { createTestEntity } from "../../../TestUtils"
 import { GroupType, NOTHING_INDEXED_TIMESTAMP } from "../../../../../src/app-env"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../../src/meta"
 
 o.spec("OfflineStorageIndexer", () => {
 	let userFacade: UserFacade

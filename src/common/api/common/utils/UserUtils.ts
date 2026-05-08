@@ -1,5 +1,5 @@
 import { TimeFormat } from "@tutao/app-env"
-import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs, tutanotaTypeRefs } from "../../../../meta"
 import { AccountType, GroupType } from "@tutao/app-env"
 
 /**

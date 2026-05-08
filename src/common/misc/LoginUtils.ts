@@ -1,6 +1,6 @@
 import type { LoginController } from "../api/main/LoginController"
 import { Dialog } from "../gui/base/Dialog"
-import { generatedIdToTimestamp, getCustomerApprovalStatus, sysTypeRefs } from "@tutao/typerefs"
+import { generatedIdToTimestamp, getCustomerApprovalStatus, sysTypeRefs } from "../../meta"
 import { lang, LanguageCode, languageCodeToTag, LanguageNames, MaybeTranslation } from "./LanguageViewModel"
 import * as restError from "@tutao/rest-client/error"
 import { CancelledError } from "@tutao/app-env"

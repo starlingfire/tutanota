@@ -6,7 +6,7 @@ import { LegacyTextField } from "../gui/base/LegacyTextField.js"
 import { UpdatableSettingsDetailsViewer } from "../settings/Interfaces.js"
 import { getDisplayNameOfPlanType } from "../subscription/FeatureListProvider"
 import { Button, ButtonType } from "../gui/base/Button"
-import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, sysTypeRefs } from "../../meta"
 
 assertMainOrNode()
 

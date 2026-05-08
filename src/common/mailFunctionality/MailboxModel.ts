@@ -1,4 +1,4 @@
-import { entityUpdateUtils, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { EventController } from "../api/main/EventController.js"

@@ -21,7 +21,7 @@ import { ButtonSize } from "../../../gui/base/ButtonSize.js"
 import { NameValidationStatus, SecondFactorEditModel, SecondFactorTypeToNameTextId, VerificationStatus } from "./SecondFactorEditModel.js"
 import { UserError } from "../../../api/main/UserError.js"
 import * as restError from "@tutao/rest-client/error"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../meta"
 import { PrimaryButton } from "../../../gui/base/buttons/VariantButtons.js"
 
 export interface SecondFactorEditDialogAttrs {

@@ -1,5 +1,5 @@
 import { Children } from "mithril"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { Dialog } from "../../gui/base/Dialog.js"
 
 /**

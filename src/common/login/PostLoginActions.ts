@@ -5,7 +5,7 @@ import { assertNotNull, isEmpty, LazyLoaded, neverNull, newPromise, noOp, ofClas
 import { windowFacade } from "../misc/WindowFacade.js"
 import { checkApprovalStatus } from "../misc/LoginUtils.js"
 import { locator } from "../api/main/CommonLocator"
-import { GENERATED_MIN_ID, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
+import { GENERATED_MIN_ID, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../meta"
 import { lang } from "../misc/LanguageViewModel.js"
 import { getHourCycle } from "../misc/Formatter.js"
 import { isNotificationCurrentlyActive, loadOutOfOfficeNotification } from "../misc/OutOfOfficeNotificationUtils.js"

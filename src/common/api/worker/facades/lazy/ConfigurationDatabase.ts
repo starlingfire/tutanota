@@ -31,7 +31,7 @@ import { KeyLoaderFacade } from "../../../../../base/crypto/KeyLoaderFacade.js"
 import { AutosaveFacade, decodeLocalAutosavedDraftData, encodeLocalAutosavedDraftData, LOCAL_DRAFT_KEY, LocalAutosavedDraftData } from "./AutosaveFacade"
 import { decodeSpamClassificationModel, encodeSpamClassificationModel, SpamClassifierStorageFacade } from "./SpamClassifierStorageFacade"
 import { SpamClassificationModel } from "../../../../../mail-app/workerUtils/spamClassification/SpamClassifier.js"
-import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, sysTypeRefs } from "../../../../../meta"
 import { b64UserIdHash } from "../../utils/DbUtils"
 
 const VERSION: number = 5

@@ -9,7 +9,7 @@ import {
 } from "../../../../../src/common/api/common/utils/IndexUtils.js"
 import { base64ToUint8Array, byteLength, concat, utf8Uint8ArrayToString } from "@tutao/utils"
 import type { SearchIndexEntry, SearchIndexMetaDataRow } from "../../../../../src/common/api/worker/search/SearchTypes.js"
-import { ClientModelInfo, tutanotaTypeRefs, sysTypeRefs } from "@tutao/typerefs"
+import { ClientModelInfo, tutanotaTypeRefs, sysTypeRefs } from "../../../../../src/meta"
 import { aes256RandomKey, aesDecryptUnauthenticated, FIXED_IV } from "@tutao/crypto"
 import { createTestEntity } from "../../../TestUtils.js"
 import {

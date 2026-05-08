@@ -9,7 +9,7 @@ import {
 	listIdPart,
 	tutanotaTypeRefs,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import { MailViewerViewModel } from "./MailViewerViewModel.js"
 import { CreateMailViewerOptions } from "./MailViewer.js"
 import { assertNotNull, findLast, findLastIndex, groupBy, makeSingleUse, memoizedWithHiddenArgument, ofClass, settledThen } from "@tutao/utils"

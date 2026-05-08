@@ -54,7 +54,7 @@
  *     * etc.
  */
 
-import { getStrippedClone, Stripped, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { getStrippedClone, Stripped, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "../../../../meta"
 import type { MailboxDetail } from "../../../../common/mailFunctionality/MailboxModel.js"
 import {
 	AlarmInterval,

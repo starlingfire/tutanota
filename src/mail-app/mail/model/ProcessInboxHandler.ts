@@ -1,6 +1,6 @@
 import { SpamClassificationHandler } from "./SpamClassificationHandler"
 import { InboxRuleHandler, InboxRulesApplicationType } from "./InboxRuleHandler"
-import { isSameId, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { isSameId, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { assertMainOrNode, FeatureType, MailSetKind } from "@tutao/app-env"
 import { assertNotNull, isEmpty, Nullable, throttle } from "@tutao/utils"
 import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade"

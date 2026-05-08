@@ -1,4 +1,4 @@
-import { entityUpdateUtils, haveSameId, isPermanentDeleteAllowedMailSetKind, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, haveSameId, isPermanentDeleteAllowedMailSetKind, isSameId, tutanotaTypeRefs } from "../../../meta"
 import {
 	ArchiveDataType,
 	ConversationType,

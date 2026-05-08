@@ -9,7 +9,7 @@ import {
 import { EntityRestClientMock } from "../rest/EntityRestClientMock.js"
 import { DefaultEntityRestCache } from "../../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
 import { assertNotNull, downcast, neverNull } from "@tutao/utils"
-import { clone, getElementId, getLetId, getListId, isSameTypeRef, sysTypeRefs, tutanotaTypeRefs, TypeModelResolver } from "@tutao/typerefs"
+import { clone, getElementId, getLetId, getListId, isSameTypeRef, sysTypeRefs, tutanotaTypeRefs, TypeModelResolver } from "../../../../../src/meta"
 import { ImportError } from "../../../../../src/common/api/common/error/ImportError.js"
 import { SetupMultipleError } from "../../../../../src/network/error/SetupMultipleError.js"
 import { GroupManagementFacade } from "../../../../../src/base/facades/lazy/GroupManagementFacade.js"

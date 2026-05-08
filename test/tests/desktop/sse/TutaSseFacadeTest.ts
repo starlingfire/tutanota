@@ -5,7 +5,7 @@ import { SseStorage } from "../../../../src/common/desktop/sse/SseStorage.js"
 import { TutaNotificationHandler } from "../../../../src/common/desktop/sse/TutaNotificationHandler.js"
 import { SseClient, SseConnectOptions } from "../../../../src/common/desktop/sse/SseClient.js"
 import { fetch as undiciFetch } from "undici"
-import { AttributeModel, ServerModelUntypedInstance, sysTypeModels, sysTypeRefs, TypeModelResolver, UntypedInstance } from "@tutao/typerefs"
+import { AttributeModel, ServerModelUntypedInstance, sysTypeModels, sysTypeRefs, TypeModelResolver, UntypedInstance } from "../../../../src/meta"
 import { assertNotNull, deepEqual, downcast, stringToBase64, stringToUtf8Uint8Array } from "@tutao/utils"
 import { DateProvider } from "../../../../src/utils/DateProvider.js"
 import {

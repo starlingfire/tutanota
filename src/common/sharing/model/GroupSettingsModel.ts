@@ -15,7 +15,7 @@
  */
 import { LoginController } from "../../api/main/LoginController"
 import { EntityClient } from "../../../network/EntityClient"
-import { getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { getCustomSharedGroupName, getSharedGroupName, isSharedGroupOwner, loadGroupMembers } from "../GroupUtils"
 import { noOp, ofClass } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"

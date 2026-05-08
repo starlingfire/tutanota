@@ -53,7 +53,7 @@ import {
 	tokenize,
 	uint8ArrayToBase64,
 } from "@tutao/utils"
-import { elementIdPart, generatedIdToTimestamp, listIdPart, tutanotaTypeRefs, TypeRef } from "@tutao/typerefs"
+import { elementIdPart, generatedIdToTimestamp, listIdPart, tutanotaTypeRefs, TypeRef } from "../../../meta"
 import { compareMetaEntriesOldest, getIdFromEncSearchIndexEntry, typeRefToTypeInfo } from "../../../common/api/common/utils/IndexUtils.js"
 import type {
 	AttributeHandler,

@@ -16,7 +16,7 @@ import {
 	sysTypeRefs,
 	TypeRef,
 	ValueType,
-} from "@tutao/typerefs"
+} from "../meta"
 import { base64ToUint8Array, KeyVersion, lazy, Nullable, stringToUtf8Uint8Array, uint8ArrayToBase64, utf8Uint8ArrayToString, Versioned } from "@tutao/utils"
 import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { aesEncrypt, AesKey, AsymmetricKeyPair, InstanceDecryptor, MissingSessionKey, SymmetricCipherFacade, VersionedKey } from "@tutao/crypto"

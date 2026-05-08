@@ -1,10 +1,10 @@
 import o from "@tutao/otest"
-import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver } from "../TestUtils"
 import { stringToUtf8Uint8Array } from "@tutao/utils"
 import { EntityAdapter, InstancePipeline } from "@tutao/instance-pipeline"
 import { assertThrows } from "@tutao/otest"
-import { TypeModelResolver } from "@tutao/typerefs"
+import { TypeModelResolver } from "../../../src/meta"
 
 o.spec("EntityAdapter", () => {
 	let typeModelResolver: TypeModelResolver

@@ -1,7 +1,7 @@
 import { SseClient, SseEventHandler } from "./SseClient.js"
 import { TutaNotificationHandler } from "./TutaNotificationHandler.js"
 import { makeTaggedLogger } from "../DesktopLog.js"
-import { AttributeModel, ClientTypeModelResolver, elementIdPart, hasError, ServerModelUntypedInstance, sysTypeModels, sysTypeRefs } from "@tutao/typerefs"
+import { AttributeModel, ClientTypeModelResolver, elementIdPart, hasError, ServerModelUntypedInstance, sysTypeModels, sysTypeRefs } from "../../../meta"
 import { assertNotNull, base64ToBase64Url, downcast, filterInt, neverNull, stringToUtf8Uint8Array, throttleStart, uint8ArrayToBase64 } from "@tutao/utils"
 import { SseStorage } from "./SseStorage.js"
 import { DateProvider } from "../../../utils/DateProvider.js"

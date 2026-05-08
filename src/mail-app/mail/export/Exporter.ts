@@ -1,5 +1,5 @@
 import { noOp, promiseMap, sortableTimestamp, splitInChunks } from "@tutao/utils"
-import { DataFile, elementIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
+import { DataFile, elementIdPart, tutanotaTypeRefs } from "../../../meta"
 import { downloadMailBundle } from "./Bundler"
 import type { EntityClient } from "../../../network/EntityClient"
 import { locator } from "../../../common/api/main/CommonLocator"

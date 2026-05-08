@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
 import { ConversationItem, ConversationPrefProvider, ConversationViewModel } from "../../../../src/mail-app/mail/view/ConversationViewModel.js"
-import { ClientModelInfo, entityUpdateUtils, isSameId, isSameTypeRef, tutanotaTypeRefs } from "@tutao/typerefs"
+import { ClientModelInfo, entityUpdateUtils, isSameId, isSameTypeRef, tutanotaTypeRefs } from "../../../../src/meta"
 import { CreateMailViewerOptions } from "../../../../src/mail-app/mail/view/MailViewer.js"
 import { MailViewerViewModel } from "../../../../src/mail-app/mail/view/MailViewerViewModel.js"
 import { EntityClient } from "../../../../src/network/EntityClient.js"

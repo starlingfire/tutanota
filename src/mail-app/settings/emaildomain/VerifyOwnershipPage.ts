@@ -13,7 +13,7 @@ import { locator } from "../../../common/api/main/CommonLocator"
 import { createDnsRecordTable } from "./DnsRecordTable.js"
 import { getAvailableMatchingPlans } from "../../../common/subscription/utils/SubscriptionUtils.js"
 import { getCustomMailDomains } from "../../../common/api/common/utils/CustomerUtils.js"
-import { assertEnumValue } from "@tutao/typerefs"
+import { assertEnumValue } from "../../../meta"
 import { PrimaryButton } from "../../../common/gui/base/buttons/VariantButtons.js"
 
 assertMainOrNode()

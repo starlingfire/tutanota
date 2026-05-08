@@ -1,7 +1,7 @@
 import { SendMailModel } from "../../../../common/mailFunctionality/SendMailModel.js"
 import { CalendarNotificationSender } from "../../view/CalendarNotificationSender.js"
 import { LoginController } from "../../../../common/api/main/LoginController.js"
-import { clone, tutanotaTypeRefs } from "@tutao/typerefs"
+import { clone, tutanotaTypeRefs } from "../../../../meta"
 import { AccountType, CalendarAttendeeStatus, ProgrammingError } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { UserError } from "../../../../common/api/main/UserError.js"

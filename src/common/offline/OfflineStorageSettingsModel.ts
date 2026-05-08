@@ -3,7 +3,7 @@ import { UserController } from "../api/main/UserController"
 import { DeviceConfig } from "../misc/DeviceConfig"
 import { getStartOfTheWeekOffsetForUser } from "../misc/weekOffset"
 import { DAY_IN_MILLIS, isAdminClient, isBrowser, Mode } from "@tutao/app-env"
-import { getOfflineStorageDefaultTimeRangeDays } from "@tutao/typerefs"
+import { getOfflineStorageDefaultTimeRangeDays } from "../../meta"
 
 /**
  * A model for handling local-store storage configuration

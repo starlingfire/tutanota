@@ -8,9 +8,9 @@ import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineF
 import { DesktopConfigKey } from "../../../../src/app-env/ConfigKeys.js"
 import { assertNotNull, uint8ArrayToBase64 } from "@tutao/utils"
 import { InstancePipeline } from "@tutao/instance-pipeline"
-import { TypeModelResolver } from "@tutao/typerefs"
+import { TypeModelResolver } from "../../../../src/meta"
 import { aes256RandomKey, encryptKey, keyToUint8Array, uint8ArrayToKey } from "@tutao/crypto"
-import { sysTypeRefs, hasError } from "@tutao/typerefs"
+import { sysTypeRefs, hasError } from "../../../../src/meta"
 
 o.spec("DesktopAlarmStorageTest", function () {
 	let cryptoMock: DesktopNativeCryptoFacade

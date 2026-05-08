@@ -1,7 +1,7 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { lang } from "../misc/LanguageViewModel.js"
 import { DropDownSelector } from "../gui/base/DropDownSelector.js"
-import { entityUpdateUtils, GENERATED_MAX_ID, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, GENERATED_MAX_ID, sysTypeRefs } from "../../meta"
 import { ExpandableTable } from "./ExpandableTable.js"
 import { showProgressDialog } from "../gui/dialogs/ProgressDialog.js"
 import { SettingsExpander } from "./SettingsExpander.js"

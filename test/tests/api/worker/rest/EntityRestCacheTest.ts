@@ -23,7 +23,7 @@ import {
 	tutanotaTypeRefs,
 	TypeModelResolver,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../../../../../src/meta"
 import { arrayOf, assertNotNull, deepEqual, downcast, last, Nullable, promiseMap, stringToCustomId } from "@tutao/utils"
 import { DefaultEntityRestCache, EXTEND_RANGE_MIN_CHUNK_SIZE } from "../../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
 import { OfflineStorage, OfflineStorageCleaner } from "../../../../../src/local-store/OfflineStorage.js"

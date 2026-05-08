@@ -2,7 +2,7 @@ import { WebsocketConnectivityModel } from "../../../common/misc/WebsocketConnec
 import { CalendarModel, NoOwnerEncSessionKeyForCalendarEventError } from "./CalendarModel"
 import { EventController } from "../../../common/api/main/EventController"
 
-import { elementIdPart, entityUpdateUtils, tutanotaTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, entityUpdateUtils, tutanotaTypeRefs } from "../../../meta"
 import * as restError from "@tutao/rest-client/error"
 import { EntityClient } from "../../../network/EntityClient"
 import { MailboxModel } from "../../../common/mailFunctionality/MailboxModel"

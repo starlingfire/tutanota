@@ -9,12 +9,12 @@ import { DesktopAlarmStorage } from "../../../../src/common/desktop/sse/DesktopA
 import { DesktopNativeCryptoFacade } from "../../../../src/common/desktop/DesktopNativeCryptoFacade.js"
 import { makeAlarmScheduler } from "../../calendar/CalendarTestUtils.js"
 import { matchers, object, verify, when } from "testdouble"
-import { ServerModelUntypedInstance } from "@tutao/typerefs"
+import { ServerModelUntypedInstance } from "../../../../src/meta"
 import { AlarmScheduler } from "../../../../src/common/calendar/date/AlarmScheduler.js"
 import { createTestEntity } from "../../TestUtils"
 import { EncryptedAlarmNotification } from "../../../../src/native-bridge/common/EncryptedAlarmNotification"
-import { ClientModelInfo } from "@tutao/typerefs"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { ClientModelInfo } from "../../../../src/meta"
+import { sysTypeRefs } from "../../../../src/meta"
 
 import { formatNotificationForDisplay } from "../../../../src/common/misc/Formatter"
 

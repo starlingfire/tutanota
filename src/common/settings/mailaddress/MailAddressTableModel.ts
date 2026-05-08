@@ -1,5 +1,5 @@
 import { EntityClient } from "../../../network/EntityClient.js"
-import { entityUpdateUtils, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { MailAddressFacade } from "../../api/worker/facades/lazy/MailAddressFacade.js"
 import { LoginController } from "../../api/main/LoginController.js"
 import { EventController } from "../../api/main/EventController.js"

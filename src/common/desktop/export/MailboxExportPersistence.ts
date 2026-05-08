@@ -1,6 +1,6 @@
 import { DesktopConfig } from "../config/DesktopConfig.js"
 import { DesktopConfigKey } from "@tutao/app-env"
-import { MailboxExportState } from "@tutao/typerefs"
+import { MailboxExportState } from "../../../meta"
 
 export class MailboxExportPersistence {
 	constructor(private readonly conf: DesktopConfig) {}

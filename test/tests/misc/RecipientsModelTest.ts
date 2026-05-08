@@ -13,7 +13,7 @@ import { ContactModel } from "../../../src/common/contactsFunctionality/ContactM
 import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../../../src/base/facades/lazy/KeyVerificationFacade"
 import { ProgrammingError } from "@tutao/app-env"
 import { KeyVerificationMismatchError } from "../../../src/network/error/KeyVerificationMismatchError"
-import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
 import { GroupType } from "../../../src/app-env"
 
 o.spec("RecipientsModelTest", function () {

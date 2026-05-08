@@ -1,6 +1,6 @@
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
-import { entityUpdateUtils, getLetId, isSameId, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, getLetId, isSameId, sysTypeRefs } from "../../../meta"
 import { EntityClient } from "../../../network/EntityClient"
 import { EventController } from "../../api/main/EventController"
 import { getInvitationGroupType, loadReceivedGroupInvitations, ShareableGroupType } from "../GroupUtils"

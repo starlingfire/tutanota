@@ -2,7 +2,7 @@ import o from "@tutao/otest"
 import { IServiceExecutor } from "../../../../../src/network/ServiceRequest"
 import { RolloutAction, RolloutFacade } from "../../../../../src/base/facades/RolloutFacade"
 import { func, matchers, object, verify, when } from "testdouble"
-import { sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { sysServices, sysTypeRefs } from "../../../../../src/meta"
 import { createTestEntity } from "../../../TestUtils"
 import { ProgrammingError, RolloutType } from "@tutao/app-env"
 

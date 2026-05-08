@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { createTestEntity } from "../../../TestUtils"
 import { InstanceSessionKeysCache } from "../../../../../src/local-store/InstanceSessionKeysCache"
-import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs, tutanotaTypeRefs } from "../../../../../src/meta"
 
 o.spec("InstanceSessionKeysCacheTest", function () {
 	let instanceSessionKeysCache: InstanceSessionKeysCache

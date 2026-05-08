@@ -1,4 +1,4 @@
-import { entityUpdateUtils, GENERATED_MIN_ID, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, GENERATED_MIN_ID, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { assertNotNull, getFirstOrThrow, LazyLoaded, neverNull, promiseMap } from "@tutao/utils"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { lang, TranslationKey } from "../../../common/misc/LanguageViewModel.js"
@@ -10,7 +10,7 @@ import { UserError } from "../../../common/api/main/UserError.js"
 import { BookingParams } from "../../../common/subscription/BuyDialog.js"
 import { toFeatureType } from "../../../common/subscription/utils/SubscriptionUtils.js"
 import { BookingItemFeatureType, GroupType, OperationType } from "@tutao/app-env"
-import { TypeRef, isSameTypeRefByAttr, isSameTypeRef, getTypeString, parseTypeString, isSameTypeRefNullable, AppNameEnum, type AppName } from "@tutao/typerefs"
+import { TypeRef, isSameTypeRefByAttr, isSameTypeRef, getTypeString, parseTypeString, isSameTypeRefNullable, AppNameEnum, type AppName } from "../../../meta"
 
 export class GroupDetailsModel {
 	groupInfo: sysTypeRefs.GroupInfo

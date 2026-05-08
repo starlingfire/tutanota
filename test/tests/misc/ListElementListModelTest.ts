@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { getElementId, getListId, sortCompareById, tutanotaTypeRefs } from "@tutao/typerefs"
+import { getElementId, getListId, sortCompareById, tutanotaTypeRefs } from "../../../src/meta"
 import { defer, DeferredObject } from "@tutao/utils"
 import { ListFetchResult } from "../../../src/common/gui/base/ListUtils.js"
 import { createTestEntity } from "../TestUtils.js"

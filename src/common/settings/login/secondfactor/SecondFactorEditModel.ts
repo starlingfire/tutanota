@@ -9,7 +9,7 @@ import { LoginFacade } from "../../../../base/facades/LoginFacade.js"
 import { UserError } from "../../../api/main/UserError.js"
 import { getHtmlSanitizer } from "../../../misc/HtmlSanitizer.js"
 import QRCode from "qrcode-svg"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../meta"
 import { isApp } from "@tutao/app-env"
 
 export const enum VerificationStatus {

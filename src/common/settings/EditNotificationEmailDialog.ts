@@ -1,4 +1,4 @@
-import { GENERATED_MAX_ID, sysTypeRefs } from "@tutao/typerefs"
+import { GENERATED_MAX_ID, sysTypeRefs } from "../../meta"
 import { HtmlEditor } from "../gui/editor/HtmlEditor.js"
 import { InfoLink, lang, languages } from "../misc/LanguageViewModel.js"
 import stream from "mithril/stream"

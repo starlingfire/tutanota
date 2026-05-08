@@ -1,4 +1,4 @@
-import { convertToDataFile, elementIdPart, isSameId, listIdPart, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { convertToDataFile, elementIdPart, isSameId, listIdPart, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { CALENDAR_MIME_TYPE, showFileChooser, showNativeFilePicker } from "../../file/FileController.js"
 import { showProgressDialog } from "../../gui/dialogs/ProgressDialog.js"
 import { ParserError } from "../../misc/parsing/ParserCombinator.js"

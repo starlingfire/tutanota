@@ -6,7 +6,17 @@ import { BlobFacade } from "./BlobFacade"
 import { UserFacade } from "../../../../../base/facades/UserFacade"
 import { aes256RandomKey, CryptoWrapper, VersionedKey } from "@tutao/crypto"
 import { assertNotNull, first, groupBy, isEmpty, partition, promiseMap, Require } from "@tutao/utils"
-import { driveServices, driveTypeRefs, getCleanedMimeType, getElementId, getListId, isSameId, isSameTypeRef, listIdPart, sysTypeRefs } from "@tutao/typerefs"
+import {
+	driveServices,
+	driveTypeRefs,
+	getCleanedMimeType,
+	getElementId,
+	getListId,
+	isSameId,
+	isSameTypeRef,
+	listIdPart,
+	sysTypeRefs,
+} from "../../../../../meta"
 import { CryptoFacade } from "../../../../../base/crypto/CryptoFacade"
 import { TransferId } from "../../../common/drive/DriveTypes"
 import * as restError from "@tutao/rest-client/error"

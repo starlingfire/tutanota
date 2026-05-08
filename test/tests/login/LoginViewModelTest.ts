@@ -21,7 +21,7 @@ import { UnencryptedCredentials } from "../../../src/native-bridge/common/genera
 import { stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
 import { AppLock } from "../../../src/common/login/AppLock.js"
 import { lang } from "../../../src/common/misc/LanguageViewModel.js"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../src/meta"
 import { Credentials } from "../../../src/network/Constants"
 
 const { anything } = matchers

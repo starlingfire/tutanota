@@ -8,7 +8,7 @@ import { AffiliateViewModel } from "./AffiliateViewModel.js"
 import { formatPrice } from "../subscription/utils/PriceUtils.js"
 import { LazyLoaded } from "@tutao/utils"
 import { DateTime } from "luxon"
-import { entityUpdateUtils } from "@tutao/typerefs"
+import { entityUpdateUtils } from "../../meta"
 
 export class AffiliateKpisViewer implements UpdatableSettingsDetailsViewer {
 	private readonly affiliateViewModel: LazyLoaded<AffiliateViewModel> = new LazyLoaded<AffiliateViewModel>(async () => await mailLocator.affiliateViewModel())

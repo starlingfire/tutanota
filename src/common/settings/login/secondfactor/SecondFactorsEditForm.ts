@@ -19,7 +19,7 @@ import { showRequestPasswordDialog } from "../../../misc/passwords/PasswordReque
 import { LoginFacade } from "../../../../base/facades/LoginFacade"
 import { showProgressDialog } from "../../../gui/dialogs/ProgressDialog"
 import { Dialog } from "../../../gui/base/Dialog"
-import { assertEnumValue, entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { assertEnumValue, entityUpdateUtils, sysTypeRefs } from "../../../../meta"
 
 assertMainOrNode()
 

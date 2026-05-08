@@ -1,4 +1,4 @@
-import { DataFile, getLetId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { DataFile, getLetId, tutanotaTypeRefs } from "../../../meta"
 import type { EntityClient } from "../../../network/EntityClient"
 import type { HtmlSanitizer } from "../../../common/misc/HtmlSanitizer"
 import { promiseMap } from "@tutao/utils"

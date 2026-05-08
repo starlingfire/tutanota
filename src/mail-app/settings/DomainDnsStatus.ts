@@ -3,7 +3,7 @@ import { LazyLoaded, noOp } from "@tutao/utils"
 import { lang } from "../../common/misc/LanguageViewModel"
 import { assertMainOrNode } from "@tutao/app-env"
 import { locator } from "../../common/api/main/CommonLocator"
-import { sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { sysServices, sysTypeRefs } from "../../meta"
 
 assertMainOrNode()
 

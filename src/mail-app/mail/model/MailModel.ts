@@ -25,7 +25,7 @@ import {
 	SimpleMoveMailTarget,
 	sysTypeRefs,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import {
 	FeatureType,
 	MailReportType,

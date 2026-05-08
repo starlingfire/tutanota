@@ -2,7 +2,7 @@ import { Const } from "@tutao/app-env"
 import { neverNull } from "@tutao/utils"
 import { assertWorkerOrNode, BookingItemFeatureType } from "@tutao/app-env"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
-import { sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { sysServices, sysTypeRefs } from "../../../../../meta"
 
 assertWorkerOrNode()
 

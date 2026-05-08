@@ -1,6 +1,6 @@
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../meta"
 import { stringToCustomId } from "@tutao/utils"
-import { StrippedEntity } from "@tutao/typerefs"
+import { StrippedEntity } from "../../../../meta"
 import type { AlarmInterval } from "../../../calendar/date/CalendarUtils.js"
 import { IcsCalendarEvent, StrippedCalendarEventAttendee } from "../../../calendar/gui/ImportExportUtils"
 import { DAY_IN_MILLIS } from "@tutao/app-env"

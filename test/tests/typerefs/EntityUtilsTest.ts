@@ -14,7 +14,7 @@ import {
 	tutanotaTypeModels,
 	tutanotaTypeRefs,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../../../src/meta"
 
 o.spec("EntityUtils", function () {
 	o("TimestampToHexGeneratedId ", function () {

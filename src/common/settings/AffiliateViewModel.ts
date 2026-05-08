@@ -1,7 +1,7 @@
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
 import { locator } from "../api/main/CommonLocator.js"
-import { sysServices } from "@tutao/typerefs"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysServices } from "../../meta"
+import { sysTypeRefs } from "../../meta"
 
 /**
  * Class containing state of the affiliate model.

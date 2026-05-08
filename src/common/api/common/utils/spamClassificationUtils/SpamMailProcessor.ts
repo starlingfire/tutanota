@@ -20,7 +20,7 @@ import {
 } from "./PreprocessPatterns"
 import { SparseVectorCompressor } from "./SparseVectorCompressor"
 import { assertNotNull, lazyAsync, lazyMemoized, splitUint8Array, tokenize } from "@tutao/utils"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../../meta"
 import { getMailBodyText } from "../../CommonMailUtils"
 import { DEFAULT_VECTOR_MAX_LENGTH, MailAuthenticationStatus } from "@tutao/app-env"
 

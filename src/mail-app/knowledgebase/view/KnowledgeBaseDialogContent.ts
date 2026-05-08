@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { KnowledgeBaseModel } from "../model/KnowledgeBaseModel.js"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { KNOWLEDGEBASE_LIST_ENTRY_HEIGHT, KnowledgeBaseListEntry } from "./KnowledgeBaseListEntry.js"
 import { lang } from "../../../common/misc/LanguageViewModel.js"
 import stream from "mithril/stream"

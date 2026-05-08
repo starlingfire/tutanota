@@ -1,5 +1,5 @@
 import { parseCalendarFile } from "../../../common/calendar/gui/CalendarImporter.js"
-import { clone, DataFile, getAsEnumValue, tutanotaTypeRefs } from "@tutao/typerefs"
+import { clone, DataFile, getAsEnumValue, tutanotaTypeRefs } from "../../../meta"
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import { CalendarAttendeeStatus, CalendarMethod, ConversationType } from "@tutao/app-env"
 import { assert, assertNotNull, filterInt, Require } from "@tutao/utils"

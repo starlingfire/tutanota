@@ -38,7 +38,7 @@ import { windowFacade } from "../misc/WindowFacade"
 import SignupWizardLayout from "./SignupWizardLayout"
 import { noOp } from "@tutao/utils"
 import { Icons } from "../gui/base/icons/Icons"
-import { getDefaultPaymentMethod, PaymentData, sysTypeRefs } from "@tutao/typerefs"
+import { getDefaultPaymentMethod, PaymentData, sysTypeRefs } from "../../meta"
 import { mailLocator } from "../../mail-app/mailLocator"
 
 assertMainOrNode()

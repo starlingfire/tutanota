@@ -1,14 +1,6 @@
 import { assertWorkerOrNode, isApp, isDesktop } from "@tutao/app-env"
 import { defer, DeferredObject, stringToUtf8Uint8Array, uint8ArrayToBase64, uint8ArrayToString } from "@tutao/utils"
-import {
-	ApplicationTypesGetOut,
-	ApplicationTypesHash,
-	baseModelInfo,
-	baseServices,
-	getServiceRestPath,
-	ServerModelInfo,
-	ServiceDefinition,
-} from "@tutao/typerefs"
+import { ApplicationTypesGetOut, ApplicationTypesHash, baseModelInfo, baseServices, getServiceRestPath, ServerModelInfo, ServiceDefinition } from "../meta"
 import { HttpMethod, MediaType, RestClientInterface } from "@tutao/rest-client/types"
 import { sha256Hash } from "@tutao/crypto"
 import { ServerModelsUnavailableError } from "./ServerModelsUnavailableError.js"

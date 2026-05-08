@@ -1,4 +1,4 @@
-import { clone, GENERATED_MIN_ID, tutanotaTypeRefs } from "@tutao/typerefs"
+import { clone, GENERATED_MIN_ID, tutanotaTypeRefs } from "../../../meta"
 import { DateTime } from "luxon"
 import { findAttendeeInAddresses, formatJSDate, isAllDayEvent, isSameExternalEvent } from "../../../common/api/common/utils/CommonCalendarUtils"
 import { ParsedIcalFileContentData } from "../../../calendar-app/calendar/view/CalendarInvites"

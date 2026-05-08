@@ -23,7 +23,7 @@ import type { AllIcons } from "../../../common/gui/base/Icon.js"
 import { getContactTitle } from "../../../common/gui/base/GuiUtils.js"
 import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
 import { highlightTextInQueryAsChildren } from "../../../common/gui/TextHighlightViewUtils"
-import { getContactSocialType, getCustomDateType, getRelationshipType, tutanotaTypeRefs } from "@tutao/typerefs"
+import { getContactSocialType, getCustomDateType, getRelationshipType, tutanotaTypeRefs } from "../../../meta"
 
 assertMainOrNode()
 

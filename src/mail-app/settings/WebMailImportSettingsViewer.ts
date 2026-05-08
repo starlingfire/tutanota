@@ -4,7 +4,7 @@ import { PrimaryButton } from "../../common/gui/base/buttons/VariantButtons.js"
 import { UpdatableSettingsViewer } from "../../common/settings/Interfaces.js"
 import { mailLocator } from "../mailLocator.js"
 import { Mode } from "@tutao/app-env"
-import { entityUpdateUtils } from "@tutao/typerefs"
+import { entityUpdateUtils } from "../../meta"
 
 /**
  * Settings viewer for mail import rendered only in the WebApp, Android and iOS.

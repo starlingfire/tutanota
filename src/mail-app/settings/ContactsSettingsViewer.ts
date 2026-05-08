@@ -5,7 +5,7 @@ import type { DropDownSelectorAttrs } from "../../common/gui/base/DropDownSelect
 import { DropDownSelector } from "../../common/gui/base/DropDownSelector.js"
 import { locator } from "../../common/api/main/CommonLocator.js"
 import { FeatureType } from "@tutao/app-env"
-import { entityUpdateUtils, tutanotaTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, tutanotaTypeRefs } from "../../meta"
 import { Button, ButtonType } from "../../common/gui/base/Button.js"
 import { Dialog } from "../../common/gui/base/Dialog.js"
 import { mailLocator } from "../mailLocator.js"

@@ -1,4 +1,4 @@
-import { FormattedQuery, SqlValue, TaggedSqlValue, tagSqlValue } from "@tutao/typerefs"
+import { FormattedQuery, SqlValue, TaggedSqlValue, tagSqlValue } from "../meta"
 
 /**
  * this tagged template function exists because android doesn't allow us to define SQL functions, so we have made a way to inline

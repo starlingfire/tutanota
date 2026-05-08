@@ -11,7 +11,7 @@ import {
 	getPaymentMethodType,
 	sysServices,
 	sysTypeRefs,
-} from "@tutao/typerefs"
+} from "../../meta"
 import { HtmlEditor, HtmlEditorMode } from "../gui/editor/HtmlEditor"
 import { formatPrice, getPaymentMethodInfoText, getPaymentMethodName } from "./utils/PriceUtils"
 import * as InvoiceDataDialog from "./InvoiceDataDialog"

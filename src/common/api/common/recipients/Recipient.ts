@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../meta"
 import { PresentableKeyVerificationState } from "@tutao/app-env"
 
 export const enum RecipientType {

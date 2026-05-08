@@ -1,4 +1,4 @@
-import { tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaServices, tutanotaTypeRefs } from "../../../meta"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import * as restError from "@tutao/rest-client/error"
 import { NewsListItem } from "./NewsListItem.js"

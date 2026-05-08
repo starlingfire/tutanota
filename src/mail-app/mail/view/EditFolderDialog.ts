@@ -1,4 +1,4 @@
-import { elementIdPart, isFolderReadOnly, isSameId, listIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, isFolderReadOnly, isSameId, listIdPart, tutanotaTypeRefs } from "../../../meta"
 import { DropDownSelector, SelectorItemList } from "../../../common/gui/base/DropDownSelector.js"
 import m from "mithril"
 import { LegacyTextField } from "../../../common/gui/base/LegacyTextField.js"

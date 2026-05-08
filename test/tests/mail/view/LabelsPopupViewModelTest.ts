@@ -3,7 +3,7 @@ import { createTestEntity } from "../../TestUtils"
 import { LabelsPopupViewModel } from "../../../../src/mail-app/mail/view/LabelsPopupViewModel"
 import { LabelState } from "../../../../src/mail-app/mail/model/MailModel"
 import { MailSetKind } from "../../../../src/app-env"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../src/meta"
 
 o.spec("LabelsPopupViewModelTest", () => {
 	const originalLabels: tutanotaTypeRefs.MailSet[] = [

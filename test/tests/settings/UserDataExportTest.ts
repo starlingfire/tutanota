@@ -7,7 +7,7 @@ import { formatDateTimeUTC } from "../../../src/calendar-app/calendar/export/Cal
 import { CounterFacade } from "../../../src/network/CounterFacade.js"
 import { CounterType } from "../../../src/app-env"
 import { createTestEntity } from "../TestUtils.js"
-import { monitorTypeRefs, sysTypeRefs, TypeRef } from "@tutao/typerefs"
+import { monitorTypeRefs, sysTypeRefs, TypeRef } from "../../../src/meta"
 
 o.spec("user data export", function () {
 	const customerId = "customerId"

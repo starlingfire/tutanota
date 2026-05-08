@@ -14,7 +14,7 @@ import { locator } from "../../../common/api/main/CommonLocator"
 import { IconButton } from "../../../common/gui/base/IconButton.js"
 import { ButtonSize } from "../../../common/gui/base/ButtonSize.js"
 import { getAvailablePlansWithWhitelabel } from "../../subscription/utils/SubscriptionUtils.js"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../meta"
 
 export type WhitelabelBrandingDomainSettingsAttrs = {
 	customerInfo: sysTypeRefs.CustomerInfo

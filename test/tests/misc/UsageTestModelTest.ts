@@ -7,7 +7,7 @@ import {
 	UsageTestModel,
 	UsageTestStorage,
 } from "../../../src/common/misc/UsageTestModel.js"
-import { ClientModelInfo, clone, sysTypeRefs, tutanotaTypeRefs, usageModelInfo, usageServices, usageTypeRefs } from "@tutao/typerefs"
+import { ClientModelInfo, clone, sysTypeRefs, tutanotaTypeRefs, usageModelInfo, usageServices, usageTypeRefs } from "../../../src/meta"
 import { matchers, object, replace, verify, when } from "testdouble"
 import { Stage, UsageTest, UsageTestController } from "@tutao/usagetests"
 import { IServiceExecutor } from "../../../src/network/ServiceRequest.js"

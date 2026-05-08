@@ -1,6 +1,6 @@
 import type { MaybeTranslation, TranslationKey } from "../../../common/misc/LanguageViewModel"
 import { lang } from "../../../common/misc/LanguageViewModel"
-import { sortCompareByReverseId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { sortCompareByReverseId, tutanotaTypeRefs } from "../../../meta"
 import {
 	ContactAddressType,
 	ContactCustomDateType,

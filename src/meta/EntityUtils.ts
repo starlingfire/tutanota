@@ -12,7 +12,7 @@ import {
 	uint8ArrayToBase64,
 	uint8arrayToCustomId,
 } from "@tutao/utils"
-import { clone, isSameTypeRef, TypeRef } from "@tutao/typerefs"
+import { clone, isSameTypeRef, TypeRef } from "./"
 import { ElementEntity, Entity, ModelValue, ParsedInstance, SomeEntity, TypeModel } from "./EntityTypes.js"
 import { Cardinality, ValueType } from "./EntityConstants.js"
 

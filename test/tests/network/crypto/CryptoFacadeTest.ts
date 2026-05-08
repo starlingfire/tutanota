@@ -26,7 +26,7 @@ import {
 	TypeModel,
 	TypeModelResolver,
 	UntypedInstance,
-} from "@tutao/typerefs"
+} from "../../../../src/meta"
 import { RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod } from "@tutao/rest-client/types"
 import { EntityClient } from "../../../../src/network/EntityClient.js"

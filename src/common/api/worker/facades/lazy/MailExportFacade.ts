@@ -6,7 +6,7 @@ import {
 	storageTypeRefs as storageTypeRefs,
 	sysTypeRefs,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../../../meta"
 import { ArchiveDataType, assertWorkerOrNode } from "@tutao/app-env"
 import { BulkMailLoader, MailWithMailDetails } from "../../../../../mail-app/workerUtils/index/BulkMailLoader.js"
 import { BlobFacade } from "./BlobFacade.js"

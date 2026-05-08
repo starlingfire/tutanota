@@ -18,7 +18,7 @@ import { PermissionType } from "../../native-bridge/common/generatedipc/Permissi
 import { NotificationSettingsViewerModel } from "./NotificationSettingsViewerModel"
 import { noOp, ofClass } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
-import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, sysTypeRefs } from "../../meta"
 
 export class NotificationSettingsViewer implements UpdatableSettingsViewer {
 	private extendedNotificationMode: ExtendedNotificationMode | null = null

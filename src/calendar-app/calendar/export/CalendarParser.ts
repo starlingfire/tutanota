@@ -1,6 +1,6 @@
 import { filterInt, neverNull } from "@tutao/utils"
 import { DateTime, Duration, IANAZone } from "luxon"
-import { reverse, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { reverse, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import type { Parser } from "../../../common/misc/parsing/ParserCombinator"
 import {
 	combineParsers,

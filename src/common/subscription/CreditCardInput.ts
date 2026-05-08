@@ -6,7 +6,7 @@ import { TextField, TextFieldAttrs } from "../gui/base/TextField"
 import { Icons } from "../gui/base/icons/Icons"
 import { theme } from "../gui/theme"
 import { styles } from "../gui/styles"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../meta"
 
 export type SimplifiedCreditCardAttrs = {
 	viewModel: SimplifiedCreditCardViewModel

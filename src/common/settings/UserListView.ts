@@ -1,7 +1,7 @@
 import m, { Children } from "mithril"
 import * as restError from "@tutao/rest-client/error"
 import { component_size } from "../gui/size.js"
-import { elementIdPart, entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, entityUpdateUtils, sysTypeRefs } from "../../meta"
 import { contains, LazyLoaded, noOp } from "@tutao/utils"
 import { UserViewer } from "./UserViewer.js"
 import { assertMainOrNode, FeatureType, GroupType } from "@tutao/app-env"

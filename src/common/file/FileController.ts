@@ -1,5 +1,5 @@
 import { Dialog } from "../gui/base/Dialog.js"
-import { convertToDataFile, createDataFile, createReferencingInstance, DataFile, DownloadableFileEntity, FileReference } from "@tutao/typerefs"
+import { convertToDataFile, createDataFile, createReferencingInstance, DataFile, DownloadableFileEntity, FileReference } from "../../meta"
 import { ArchiveDataType, assertMainOrNode, isApp } from "@tutao/app-env"
 import { assertNotNull, filterInt, neverNull, newPromise, promiseMap } from "@tutao/utils"
 import { lang, TranslationKey } from "../misc/LanguageViewModel.js"

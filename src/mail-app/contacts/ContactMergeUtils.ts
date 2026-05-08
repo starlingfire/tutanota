@@ -1,6 +1,6 @@
 import { neverNull } from "@tutao/utils"
 import { isoDateToBirthday } from "../../common/api/common/utils/BirthdayUtils"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../meta"
 import { ContactComparisonResult, IndifferentContactComparisonResult } from "@tutao/app-env"
 
 type Contact = tutanotaTypeRefs.Contact

@@ -6,7 +6,7 @@ import { ViewSlider } from "../../../common/gui/nav/ViewSlider.js"
 import { isKeyPressed, Key, keyboardEventToKeyPress, keyManager, Shortcut } from "../../../common/misc/KeyManager"
 import { Icons } from "../../../common/gui/base/icons/Icons"
 import { base64ToBase64Url, base64UrlToBase64, decodeBase64, downcast, getStartOfDay, last, noOp, ofClass, stringToBase64 } from "@tutao/utils"
-import { elementIdPart, reverse, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, reverse, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import {
 	DEFAULT_CALENDAR_COLOR,
 	GroupType,

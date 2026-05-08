@@ -4,7 +4,7 @@ import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { assertMainOrNode } from "@tutao/app-env"
 import { ProgressTracker } from "./ProgressTracker"
-import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, sysTypeRefs } from "../../../meta"
 import { ProgressMonitorId } from "../../../network/ProgressMonitorInterface"
 
 assertMainOrNode()

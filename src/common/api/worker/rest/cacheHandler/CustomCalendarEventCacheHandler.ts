@@ -11,7 +11,7 @@ import {
 	tutanotaTypeRefs,
 	TypeModel,
 	TypeModelResolver,
-} from "@tutao/typerefs"
+} from "../../../../../meta"
 import { Range } from "../../../../../local-store/OfflineStorage.js"
 import { ProgrammingError } from "@tutao/app-env"
 import { CacheStorage } from "../../../../../local-store/CacheStorage"

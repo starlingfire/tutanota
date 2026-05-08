@@ -27,7 +27,7 @@
 			"path": "tsconfig.network.json"
 		},
 		{
-			"path": "tsconfig.typerefs.json"
+			"path": "tsconfig.meta.json"
 		},
 		{
 			"path": "tsconfig.instance-pipeline.json"

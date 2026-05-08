@@ -12,7 +12,7 @@ import {
 	Type,
 	TypeRef,
 	ValueType,
-} from "@tutao/typerefs"
+} from "../../../src/meta"
 import { TestAggregateRef, TestEntity } from "./InstancePipelineTestUtils"
 import { InvalidModelError, ProgrammingError } from "@tutao/app-env"
 import { removeOriginals } from "../TestUtils"

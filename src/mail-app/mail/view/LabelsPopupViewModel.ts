@@ -1,7 +1,7 @@
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { LabelState } from "../model/MailModel"
 import { MAX_LABELS_PER_MAIL } from "@tutao/app-env"
-import { getElementId } from "@tutao/typerefs"
+import { getElementId } from "../../../meta"
 
 type MailSet = tutanotaTypeRefs.MailSet
 export class LabelsPopupViewModel {

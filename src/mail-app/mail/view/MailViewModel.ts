@@ -1,6 +1,6 @@
 import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { EntityClient } from "../../../network/EntityClient.js"
-import { elementIdPart, entityUpdateUtils, getElementId, getMailSetKind, isPermanentDeleteAllowedForFolder, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, entityUpdateUtils, getElementId, getMailSetKind, isPermanentDeleteAllowedForFolder, isSameId, tutanotaTypeRefs } from "../../../meta"
 import { $Promisable, assertNotNull, count, debounce, isEmpty, lazyMemoized, mapWith, mapWithout, ofClass } from "@tutao/utils"
 import { ListLoadingState, ListState } from "../../../common/gui/base/List.js"
 import { ConversationPrefProvider, ConversationViewModel, ConversationViewModelFactory } from "./ConversationViewModel.js"

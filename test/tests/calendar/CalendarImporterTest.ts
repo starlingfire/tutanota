@@ -7,7 +7,7 @@ import {
 	serializeRepeatRule,
 	serializeTrigger,
 } from "../../../src/calendar-app/calendar/export/CalendarExporter.js"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../src/meta"
 import { DateTime } from "luxon"
 import { CalendarAttendeeStatus, EndType, RepeatPeriod } from "../../../src/app-env"
 import { getAllDayDateUTC } from "../../../src/common/api/common/utils/CommonCalendarUtils.js"
@@ -26,7 +26,7 @@ import {
 	ParsedEvent,
 	sortOutParsedEvents,
 } from "../../../src/common/calendar/gui/ImportExportUtils.js"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../src/meta"
 
 const zone = "Europe/Berlin"
 const now = new Date("2019-08-13T14:01:00.630Z")

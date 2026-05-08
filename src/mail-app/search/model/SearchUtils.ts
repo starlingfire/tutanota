@@ -26,7 +26,7 @@ import {
 	tutanotaTypeModels,
 	tutanotaTypeRefs,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import { RouteSetFn, throttleRoute } from "../../../common/misc/RouteChange"
 import { SearchRestriction, type SearchResult } from "../../../common/api/worker/search/SearchTypes"
 import { assertMainOrNode } from "@tutao/app-env"

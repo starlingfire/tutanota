@@ -10,7 +10,7 @@ import { matchers, object, reset, verify } from "testdouble"
 import { domainConfigStub } from "../TestUtils"
 import { ClientPlatform } from "../../../src/app-env/boot/ClientDetector"
 import { APPLICATION_TYPES_HASH_HEADER } from "@tutao/app-env"
-import { baseServices, getServiceRestPath, ServerModelInfo } from "@tutao/typerefs"
+import { baseServices, getServiceRestPath, ServerModelInfo } from "../../../src/meta"
 import { UpdateAppTypesHashMiddleware } from "@tutao/instance-pipeline"
 
 type SuspensionHandler = restSuspension.SuspensionHandler

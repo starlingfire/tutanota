@@ -15,7 +15,7 @@
 			"path": "tsconfig.utils.json"
 		},
 		{
-			"path": "tsconfig.typerefs.json"
+			"path": "tsconfig.meta.json"
 		},
 		{
 			"path": "tsconfig.crypto.json"

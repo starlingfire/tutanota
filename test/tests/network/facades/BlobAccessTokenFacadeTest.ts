@@ -2,7 +2,16 @@ import o from "@tutao/otest"
 import { ArchiveDataType, BlobAccessTokenKind } from "@tutao/app-env"
 import { ServiceExecutor } from "@tutao/network"
 import { matchers, object, verify, when } from "testdouble"
-import { BlobReferencingInstance, getElementId, getEtId, getListId, storageServices, storageTypeRefs, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import {
+	BlobReferencingInstance,
+	getElementId,
+	getEtId,
+	getListId,
+	storageServices,
+	storageTypeRefs,
+	sysTypeRefs,
+	tutanotaTypeRefs,
+} from "../../../../src/meta"
 import { BlobAccessTokenFacade } from "../../../../src/network/BlobAccessTokenFacade.js"
 import { DateTime } from "luxon"
 import { clientInitializedTypeModelResolver, createTestEntity } from "../../TestUtils.js"

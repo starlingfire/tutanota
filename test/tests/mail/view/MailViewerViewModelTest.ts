@@ -5,7 +5,7 @@ import {
 	MailViewerViewModel,
 	UnsubscribeType,
 } from "../../../../src/mail-app/mail/view/MailViewerViewModel.js"
-import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs, tutanotaTypeRefs } from "../../../../src/meta"
 import { matchers, object, verify, when } from "testdouble"
 import { EntityClient } from "../../../../src/network/EntityClient.js"
 import { ConfigurationDatabase } from "../../../../src/common/api/worker/facades/lazy/ConfigurationDatabase.js"

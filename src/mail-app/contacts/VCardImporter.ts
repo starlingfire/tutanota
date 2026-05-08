@@ -9,7 +9,7 @@ import {
 	ContactRelationshipType,
 	ContactWebsiteType,
 } from "@tutao/app-env"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../meta"
 
 assertMainOrNode()
 

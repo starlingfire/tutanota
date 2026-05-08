@@ -1,4 +1,4 @@
-import { ListElement } from "@tutao/typerefs"
+import { ListElement } from "../../../meta"
 import { Shortcut } from "../../misc/KeyManager.js"
 import { Keys } from "@tutao/app-env"
 import { mapLazily, NBSP } from "@tutao/utils"

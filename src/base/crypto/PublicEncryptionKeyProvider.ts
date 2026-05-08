@@ -1,5 +1,5 @@
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
-import { sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { sysServices, sysTypeRefs } from "../../meta"
 import {
 	bytesToKyberPublicKey,
 	cryptoUtils,

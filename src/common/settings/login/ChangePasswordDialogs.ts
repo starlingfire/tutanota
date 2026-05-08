@@ -5,7 +5,7 @@ import m from "mithril"
 import * as restError from "@tutao/rest-client/error"
 import { PasswordForm, PasswordModel } from "../PasswordForm.js"
 import { assertNonNull, assertNotNull, newPromise, ofClass } from "@tutao/utils"
-import { asKdfType, sysTypeRefs } from "@tutao/typerefs"
+import { asKdfType, sysTypeRefs } from "../../../meta"
 import { DEFAULT_KDF_TYPE } from "@tutao/app-env"
 
 /**

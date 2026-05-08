@@ -1,4 +1,4 @@
-import { AttributeModel, ClientTypeModelResolver, isSameId, ServerModelUntypedInstance, sysTypeRefs, TypeModel, UntypedInstance } from "@tutao/typerefs"
+import { AttributeModel, ClientTypeModelResolver, isSameId, ServerModelUntypedInstance, sysTypeRefs, TypeModel, UntypedInstance } from "../../meta"
 import { assertNotNull, base64ToUint8Array } from "@tutao/utils"
 
 export class EncryptedAlarmNotification {

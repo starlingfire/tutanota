@@ -1,5 +1,5 @@
 import m from "mithril"
-import { entityUpdateUtils, isSameId, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, isSameId, sysTypeRefs } from "../../../meta"
 import { Dialog } from "../../gui/base/Dialog"
 import { assertMainOrNode, OperationType, SessionState } from "@tutao/app-env"
 import { lang } from "../LanguageViewModel"

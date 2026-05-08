@@ -11,7 +11,7 @@ import {
 	SYSTEM_GROUP_MAIL_ADDRESS,
 	TUTA_MAIL_ADDRESS_DOMAINS,
 } from "@tutao/app-env"
-import { Attachment, DataFile, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { Attachment, DataFile, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
 import { fullNameToFirstAndLastName, mailAddressToFirstAndLastName } from "../misc/parsing/MailAddressParser.js"
 import { assertNotNull, endsWith, neverNull, uint8ArrayToBase64 } from "@tutao/utils"
 import { UserController } from "../api/main/UserController.js"

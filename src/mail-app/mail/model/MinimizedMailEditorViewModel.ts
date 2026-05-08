@@ -1,8 +1,8 @@
 import type { Dialog } from "../../../common/gui/base/Dialog"
 import type { SendMailModel } from "../../../common/mailFunctionality/SendMailModel.js"
 import { lastThrow, remove } from "@tutao/utils"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
-import { isSameId } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
+import { isSameId } from "../../../meta"
 import Stream from "mithril/stream"
 
 export const enum SaveStatusEnum {

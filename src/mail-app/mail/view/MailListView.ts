@@ -2,7 +2,7 @@ import m, { Children, Component, Vnode } from "mithril"
 import { lang } from "../../../common/misc/LanguageViewModel"
 
 import { Keys } from "@tutao/app-env"
-import { getElementId, getLetId, haveSameId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { getElementId, getLetId, haveSameId, tutanotaTypeRefs } from "../../../meta"
 import { component_size } from "../../../common/gui/size"
 import { styles } from "../../../common/gui/styles"
 import { Icon } from "../../../common/gui/base/Icon"

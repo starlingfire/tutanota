@@ -3,7 +3,7 @@ import { OfflineStorage } from "../OfflineStorage.js"
 import { SqlCipherFacade } from "../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { assertNotNull, isEmpty } from "@tutao/utils"
 import { sql } from "../Sql"
-import { CUSTOM_MIN_ID, getTypeString, tutanotaTypeRefs, untagSqlObject } from "@tutao/typerefs"
+import { CUSTOM_MIN_ID, getTypeString, tutanotaTypeRefs, untagSqlObject } from "../../meta"
 
 /**
  * Delete MailSetEntry ranges that might have been made inconsistent by offline cleaner

@@ -7,7 +7,7 @@ import {
 	ServerTypeModel,
 	ServerTypeReferenceResolver,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../../../src/meta"
 import { assertNotNull } from "@tutao/utils"
 import o, { assertThrows } from "@tutao/otest"
 import { TypeMapper } from "@tutao/instance-pipeline"

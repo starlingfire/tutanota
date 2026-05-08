@@ -14,14 +14,14 @@ import { ContactBook } from "../../native-bridge/common/generatedipc/ContactBook
 import { PermissionType } from "../../native-bridge/common/generatedipc/PermissionType.js"
 import { SystemPermissionHandler } from "../../common/native/SystemPermissionHandler.js"
 import { mailLocator } from "../mailLocator.js"
-import { FileReference } from "@tutao/typerefs"
+import { FileReference } from "../../meta"
 import { AttachmentType, getAttachmentType } from "../../common/gui/AttachmentBubble.js"
 import { NativeFileApp } from "../../native-bridge/common/FileApp.js"
 import { MobileContactsFacade } from "../../native-bridge/common/generatedipc/MobileContactsFacade.js"
 import { NativeContactsSyncManager } from "./model/NativeContactsSyncManager"
 import { _compareContactsForMerge } from "./ContactMergeUtils"
 import { ContactSelectionDialogAttrs, ContactSelectionDialogSize, showContactSelectionDialog } from "./view/ContactSelectionDialog"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../meta"
 import { ContactComparisonResult, isIOSApp } from "@tutao/app-env"
 
 export class ContactImporter {

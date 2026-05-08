@@ -12,7 +12,7 @@ import { ContactModel } from "../../../src/common/contactsFunctionality/ContactM
 import { MailFacade } from "../../../src/common/api/worker/facades/lazy/MailFacade"
 import { LoginController } from "../../../src/common/api/main/LoginController"
 import { assert, assertNotNull } from "@tutao/utils"
-import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
 
 const { anything } = matchers
 

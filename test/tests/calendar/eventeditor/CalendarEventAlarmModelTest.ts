@@ -7,7 +7,7 @@ import { object, when } from "testdouble"
 import { DateProvider } from "../../../../src/utils/DateProvider.js"
 import { AlarmIntervalUnit, StandardAlarmInterval } from "../../../../src/common/calendar/date/CalendarUtils.js"
 import { createTestEntity } from "../../TestUtils"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../src/meta"
 import { serializeAlarmInterval } from "../../../../src/common/api/common/utils/CommonCalendarUtils"
 
 const dateProvider: DateProvider = object()

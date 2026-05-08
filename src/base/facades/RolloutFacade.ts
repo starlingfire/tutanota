@@ -1,5 +1,5 @@
 import { assertWorkerOrNode } from "@tutao/app-env"
-import { getAsEnumValue, sysServices } from "@tutao/typerefs"
+import { getAsEnumValue, sysServices } from "../../meta"
 import { IServiceExecutor } from "../../network/ServiceRequest"
 import { RolloutType } from "@tutao/app-env"
 import { assertNotNull, LazyLoaded } from "@tutao/utils"

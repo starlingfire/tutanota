@@ -18,7 +18,7 @@
 			"path": "tsconfig.crypto.json"
 		},
 		{
-			"path": "tsconfig.typerefs.json"
+			"path": "tsconfig.meta.json"
 		},
 		{
 			"path": "tsconfig.native-bridge.json"

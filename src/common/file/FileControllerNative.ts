@@ -1,5 +1,5 @@
 import { Dialog } from "../gui/base/Dialog.js"
-import { createReferencingInstance, DataFile, FileReference, tutanotaTypeRefs } from "@tutao/typerefs"
+import { createReferencingInstance, DataFile, FileReference, tutanotaTypeRefs } from "../../meta"
 import { ArchiveDataType, assertMainOrNode, isAdminClient, isAndroidApp, isApp, isDesktop, isIOSApp, Mode, ProgrammingError } from "@tutao/app-env"
 import { assert, assertNotNull, promiseMap, sortableTimestamp } from "@tutao/utils"
 import { assertOnlyFileReferences } from "../api/common/utils/FileUtils"

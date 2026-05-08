@@ -1,4 +1,4 @@
-import { isSameTypeRef, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
+import { isSameTypeRef, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../../meta"
 import type { ShareCapability } from "@tutao/app-env"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { neverNull } from "@tutao/utils"

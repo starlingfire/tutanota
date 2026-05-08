@@ -3,7 +3,7 @@ import { assertNotNull, downcast, incrementDate, isNotEmpty, mapAndFilterNull, n
 import { calendarAttendeeStatusToParstat, iCalReplacements, repeatPeriodToIcalFrequency } from "./CalendarParser"
 import { getAllDayDateLocal, isAllDayEvent } from "../../../common/api/common/utils/CommonCalendarUtils"
 import { AlarmIntervalUnit, ByRule, generateUid, getTimeZone, parseAlarmInterval } from "../../../common/calendar/date/CalendarUtils"
-import { assertEnumValue, convertToDataFile, DataFile, getLetId, reverse, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { assertEnumValue, convertToDataFile, DataFile, getLetId, reverse, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { DateTime } from "luxon"
 import { CALENDAR_MIME_TYPE } from "../../../common/file/FileController.js"
 

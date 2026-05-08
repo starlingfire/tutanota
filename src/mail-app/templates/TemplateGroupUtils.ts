@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../meta"
 import { showPlanUpgradeRequiredDialog } from "../../common/misc/SubscriptionDialogs"
 import { locator } from "../../common/api/main/CommonLocator"
 import { FeatureType, UpgradePromptType } from "@tutao/app-env"

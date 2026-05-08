@@ -11,7 +11,7 @@ import {
 	StrippedEntity,
 	timestampToGeneratedId,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import { SpamDecision } from "@tutao/app-env"
 import { BulkMailLoader, MailWithMailDetails } from "../index/BulkMailLoader"
 import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade"

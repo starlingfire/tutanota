@@ -1,5 +1,5 @@
 import { promiseMap } from "@tutao/utils"
-import { DataFile, FileReference, MailBundle } from "@tutao/typerefs"
+import { DataFile, FileReference, MailBundle } from "../../meta"
 import { HttpMethod } from "@tutao/rest-client/types"
 import { UploadTaskResponse } from "./generatedipc/UploadTaskResponse.js"
 import { DownloadTaskResponse } from "./generatedipc/DownloadTaskResponse.js"

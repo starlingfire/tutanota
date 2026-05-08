@@ -16,7 +16,7 @@ import {
 	isBirthdayEvent,
 	isLongEvent,
 } from "./CalendarUtils.js"
-import { elementIdPart, entityUpdateUtils, getElementId, getListId, isSameId, listIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, entityUpdateUtils, getElementId, getListId, isSameId, listIdPart, tutanotaTypeRefs } from "../../../meta"
 import { DateTime } from "luxon"
 import { CalendarFacade } from "../../api/worker/facades/lazy/CalendarFacade.js"
 import { EntityClient } from "../../../network/EntityClient.js"

@@ -1,6 +1,6 @@
 import { HttpMethod, RestClientMiddleware } from "@tutao/rest-client/types"
 import { isNotNull } from "@tutao/utils"
-import { baseServices, getServiceRestPath, ServerModelInfo } from "@tutao/typerefs"
+import { baseServices, getServiceRestPath, ServerModelInfo } from "../meta"
 import { APPLICATION_TYPES_HASH_HEADER } from "@tutao/app-env"
 
 /**

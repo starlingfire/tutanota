@@ -11,7 +11,7 @@ import { createTestEntity } from "../../TestUtils.js"
 import { WhitelabelThemeGenerator } from "../../../../src/common/gui/WhitelabelThemeGenerator"
 import { matchers, object, when } from "testdouble"
 import { BaseThemeId, MaterialPalette, Theme } from "../../../../src/common/gui/theme"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../src/meta"
 
 o.spec("CustomColorEditorViewModel", () => {
 	let model: CustomColorsEditorViewModel

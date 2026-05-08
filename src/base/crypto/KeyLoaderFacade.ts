@@ -14,7 +14,7 @@ import {
 import { customIdToString, KeyVersion, lazyAsync, promiseMap, stringToCustomId, Versioned } from "@tutao/utils"
 import { UserFacade } from "../facades/UserFacade.js"
 import * as restError from "@tutao/rest-client/error"
-import { getElementId, isSameId, sysTypeRefs, TypeId } from "@tutao/typerefs"
+import { getElementId, isSameId, sysTypeRefs, TypeId } from "../../meta"
 import { KeyCache } from "../../local-store/KeyCache.js"
 import { GroupType, ProgrammingError } from "@tutao/app-env"
 import { CryptoError } from "@tutao/crypto/error"

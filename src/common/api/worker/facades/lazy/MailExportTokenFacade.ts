@@ -1,5 +1,5 @@
 import * as restError from "@tutao/rest-client/error"
-import { tutanotaServices } from "@tutao/typerefs"
+import { tutanotaServices } from "../../../../../meta"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
 import { SuspensionBehavior } from "@tutao/rest-client/types"
 

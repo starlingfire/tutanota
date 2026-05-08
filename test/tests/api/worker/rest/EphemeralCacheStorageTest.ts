@@ -1,11 +1,11 @@
 import o, { verify } from "@tutao/otest"
 import { EphemeralCacheStorage } from "../../../../../src/common/api/worker/rest/EphemeralCacheStorage.js"
-import { ServerModelParsedInstance, TypeModelResolver } from "@tutao/typerefs"
+import { ServerModelParsedInstance, TypeModelResolver } from "../../../../../src/meta"
 import { clientInitializedTypeModelResolver, createTestEntity, modelMapperFromTypeModelResolver, removeOriginals } from "../../../TestUtils.js"
 import { ModelMapper } from "@tutao/instance-pipeline"
 import { CustomCacheHandler, CustomCacheHandlerMap } from "../../../../../src/local-store/CustomCacheHandler"
 import { object, when } from "testdouble"
-import { tutanotaTypeRefs, sysTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs, sysTypeRefs } from "../../../../../src/meta"
 
 o.spec("EphemeralCacheStorage", function () {
 	const userId = "userId"

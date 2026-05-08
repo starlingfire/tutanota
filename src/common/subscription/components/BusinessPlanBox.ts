@@ -16,7 +16,7 @@ import { PlanBadge } from "./PlanBadge"
 import { DiscountDetail, getCampaignTheme, getHasCampaign } from "../utils/PlanSelectorUtils"
 import { PromotionRibbon } from "./PromotionRibbon"
 import Stream from "mithril/stream"
-import { PlanTypeToName } from "@tutao/typerefs"
+import { PlanTypeToName } from "../../../meta"
 import { PlanType } from "@tutao/app-env"
 
 type BusinessPlanBoxAttrs = {

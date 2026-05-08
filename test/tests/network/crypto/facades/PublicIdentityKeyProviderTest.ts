@@ -1,5 +1,5 @@
 import o, { assertThrows } from "@tutao/otest"
-import { sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { sysServices, sysTypeRefs } from "../../../../../src/meta"
 import { matchers, object, verify, when } from "testdouble"
 import { brandKeyMac, IdentityPubKeyAuthenticationParams, KeyAuthenticationFacade, SigningKeyPairType } from "@tutao/crypto"
 import { createTestEntity } from "../../../TestUtils"

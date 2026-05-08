@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 
 export interface MailWithDetailsAndAttachments {
 	mail: tutanotaTypeRefs.Mail

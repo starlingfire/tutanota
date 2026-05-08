@@ -13,7 +13,7 @@ import {
 	listIdPart,
 	sysTypeRefs,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../../src/meta"
 import { matchers, object, verify, when } from "testdouble"
 import { ConversationPrefProvider } from "../../../../src/mail-app/mail/view/ConversationViewModel"
 import { EntityClient } from "../../../../src/network/EntityClient"

@@ -25,7 +25,7 @@ import {
 	TypeModelResolver,
 	TypeRef,
 	ValueType,
-} from "@tutao/typerefs"
+} from "../../../../meta"
 import { assertNotNull, downcast, getFirstOrThrow, isNotEmpty, lastThrow, lazyAsync } from "@tutao/utils"
 import { assertWorkerOrNode, Mode, OperationType, ProgrammingError } from "@tutao/app-env"
 import { ENTITY_EVENT_BATCH_EXPIRE_MS } from "../../../../network/EventBusClient.js"

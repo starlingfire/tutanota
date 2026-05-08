@@ -17,7 +17,7 @@ import {
 	sysTypeRefs,
 	timestampToGeneratedId,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import type { DatabaseEntry, DbKey, DbTransaction } from "../../../common/api/worker/search/DbFacade.js"
 import { b64UserIdHash, DbFacade } from "../../../common/api/worker/search/DbFacade.js"
 import { contains, defer, downcast, isNotNull, millisToDays, neverNull, promiseMap } from "@tutao/utils"

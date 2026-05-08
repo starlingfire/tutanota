@@ -1,5 +1,5 @@
 import { assertWorkerOrNode, CounterType, GroupType } from "@tutao/app-env"
-import { sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
+import { sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../../meta"
 import { freshVersioned, getFirstOrThrow, neverNull } from "@tutao/utils"
 import { CounterFacade } from "../../../network/CounterFacade.js"
 import { EntityClient } from "../../../network/EntityClient.js"

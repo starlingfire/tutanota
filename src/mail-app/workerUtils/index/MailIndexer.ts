@@ -12,7 +12,7 @@ import {
 	listIdPart,
 	sysTypeRefs,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import * as restError from "@tutao/rest-client/error"
 import { filterMailMemberships } from "../../../common/api/common/utils/IndexUtils.js"
 import { IndexingErrorReason, SearchIndexStateInfo } from "../../../common/api/worker/search/SearchTypes.js"

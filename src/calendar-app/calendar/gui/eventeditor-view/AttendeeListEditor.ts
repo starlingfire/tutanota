@@ -28,7 +28,7 @@ import { PasswordInput } from "../../../../common/gui/PasswordInput.js"
 import { Switch } from "../../../../common/gui/base/Switch.js"
 import { Divider } from "../../../../common/gui/Divider.js"
 import { getContactDisplayName } from "../../../../common/contactsFunctionality/ContactUtils"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../meta"
 import { cleanMailAddress } from "../../../../common/api/common/utils/CommonCalendarUtils"
 import { AccountType } from "@tutao/app-env"
 

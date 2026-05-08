@@ -1,6 +1,6 @@
 import { ExportFacade } from "../../../native-bridge/common/generatedipc/ExportFacade.js"
 import { MailboxExportState } from "../../../native-bridge/common/generatedipc/MailboxExportState.js"
-import { createDataFile, DataFile, elementIdPart } from "@tutao/typerefs"
+import { createDataFile, DataFile, elementIdPart } from "../../../meta"
 import { fileExists } from "../PathUtils.js"
 import path from "node:path"
 import { DesktopConfigKey } from "@tutao/app-env"

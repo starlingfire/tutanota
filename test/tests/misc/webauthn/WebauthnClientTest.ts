@@ -5,7 +5,7 @@ import { WebauthnClient } from "../../../../src/common/misc/2fa/webauthn/Webauth
 import { WebAuthnFacade } from "../../../../src/native-bridge/common/generatedipc/WebAuthnFacade.js"
 import { createTestEntity, domainConfigStub } from "../../TestUtils.js"
 import { DomainConfigProvider } from "../../../../src/common/api/common/DomainConfigProvider.js"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../src/meta"
 
 o.spec("WebauthnClient", function () {
 	let webauthn: WebAuthnFacade

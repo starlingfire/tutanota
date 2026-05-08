@@ -2,7 +2,7 @@ import type { MaybeTranslation, TranslationKey } from "../misc/LanguageViewModel
 import { lang } from "../misc/LanguageViewModel"
 import { getDefaultGroupName, ShareableGroupType } from "./GroupUtils"
 import type { lazy } from "@tutao/utils"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../meta"
 import { GroupType } from "@tutao/app-env"
 
 export type GroupSharingTexts = {

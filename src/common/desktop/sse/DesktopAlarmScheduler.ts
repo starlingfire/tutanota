@@ -1,11 +1,11 @@
-import { ClientModelUntypedInstance } from "@tutao/typerefs"
+import { ClientModelUntypedInstance } from "../../../meta"
 import type { DesktopNotifier } from "../notifications/DesktopNotifier"
 import type { WindowManager } from "../DesktopWindowManager"
 import type { DesktopAlarmStorage } from "./DesktopAlarmStorage"
 import { log } from "../DesktopLog"
 import type { AlarmScheduler } from "../../calendar/date/AlarmScheduler.js"
 
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../meta"
 
 import { formatNotificationForDisplay } from "../../misc/Formatter"
 import { isAllDayEvent } from "../../api/common/utils/CommonCalendarUtils"

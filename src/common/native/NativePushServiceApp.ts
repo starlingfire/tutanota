@@ -1,4 +1,4 @@
-import { getElementId, sysModelInfo, sysTypeRefs } from "@tutao/typerefs"
+import { getElementId, sysModelInfo, sysTypeRefs } from "../../meta"
 import { assertNotNull } from "@tutao/utils"
 import { lang } from "../misc/LanguageViewModel"
 import { LoginController } from "../api/main/LoginController"

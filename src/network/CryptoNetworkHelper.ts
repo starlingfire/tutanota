@@ -10,7 +10,7 @@ import {
 	tutanotaTypeRefs,
 	TypeModelResolver,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../meta"
 import { aes256RandomKey, AesKey, cryptoUtils, CryptoWrapper, decryptKey, VersionedEncryptedKey, VersionedKey } from "@tutao/crypto"
 import { EntityAdapter, InstancePipeline, LoggedInUserProvider, SymmetricGroupKeyLoader, typeModelToRestPath } from "@tutao/instance-pipeline"
 import { assertNotNull, downcast, ofClass, uint8ArrayToBase64 } from "@tutao/utils"

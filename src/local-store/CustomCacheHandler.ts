@@ -1,4 +1,4 @@
-import { entityUpdateUtils, getTypeString, SomeEntity, sysTypeRefs, tutanotaTypeRefs, TypeRef } from "@tutao/typerefs"
+import { entityUpdateUtils, getTypeString, SomeEntity, sysTypeRefs, tutanotaTypeRefs, TypeRef } from "../meta"
 import { freezeMap } from "@tutao/utils"
 import { ExposedCacheStorage } from "./CacheStorage.js"
 

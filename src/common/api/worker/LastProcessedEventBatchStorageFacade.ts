@@ -1,7 +1,7 @@
 import { IndexerCore } from "../../../mail-app/workerUtils/index/IndexerCore"
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { sql } from "../../../local-store/Sql"
-import { TaggedSqlValue } from "@tutao/typerefs"
+import { TaggedSqlValue } from "../../../meta"
 import { lazyAsync, noOp } from "@tutao/utils"
 import { EphemeralCacheStorage } from "./rest/EphemeralCacheStorage"
 import { IndexingNotSupportedError } from "../common/error/IndexingNotSupportedError"

@@ -1,4 +1,4 @@
-import { DataFile, DownloadableFileEntity, FileReference } from "@tutao/typerefs"
+import { DataFile, DownloadableFileEntity, FileReference } from "../../meta"
 import { ArchiveDataType, assertMainOrNode } from "@tutao/app-env"
 import { downloadAndDecryptFromArchive, FileController, openDataFileInBrowser, zipDataFiles } from "./FileController.js"
 import { sortableTimestamp } from "@tutao/utils"

@@ -4,7 +4,7 @@ import { OfflineMigration } from "../OfflineStorageMigrator.js"
 import { AppType, NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import { sql } from "../Sql"
 import { assertNotNull } from "@tutao/utils"
-import { untagSqlValue } from "@tutao/typerefs"
+import { untagSqlValue } from "../../meta"
 
 /**
  * Empties search index since it could have been inconsistent.

@@ -1,7 +1,7 @@
 import m, { Children, Component } from "mithril"
 import { component_size, layout_size, px } from "../../gui/size"
 import { Button, ButtonType } from "../../gui/base/Button.js"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { MailRow } from "../../../mail-app/mail/view/MailRow"
 import { noOp } from "@tutao/utils"
 import { IconButton } from "../../gui/base/IconButton.js"

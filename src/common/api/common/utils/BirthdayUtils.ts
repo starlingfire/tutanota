@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../meta"
 import { formatSortableDate } from "@tutao/utils"
 import { ParsingError } from "../error/ParsingError"
 

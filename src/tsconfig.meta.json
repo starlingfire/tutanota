@@ -1,10 +1,10 @@
 {
 	"extends": "../tsconfig_common.json",
-	"include": ["typerefs", "./../types/"],
+	"include": ["meta", "./../types/"],
 	"compilerOptions": {
-		"rootDir": "typerefs",
-		"outDir": "../build/typerefs",
-		"tsBuildInfoFile": "../build/typerefs/tsbuildinfo",
+		"rootDir": "meta",
+		"outDir": "../build/meta",
+		"tsBuildInfoFile": "../build/meta/tsbuildinfo",
 		"composite": true
 	},
 	"references": [

@@ -1,4 +1,4 @@
-import { AttributeModel, ClientTypeModelResolver, ServerModelUntypedInstance, sysTypeRefs, TypeModel } from "@tutao/typerefs"
+import { AttributeModel, ClientTypeModelResolver, ServerModelUntypedInstance, sysTypeRefs, TypeModel } from "../../meta"
 import { base64ToUint8Array, Nullable } from "@tutao/utils"
 
 export class EncryptedMissedNotification {

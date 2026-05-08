@@ -13,7 +13,7 @@ import {
 	SpamRuleFieldType,
 	SpamRuleType,
 } from "@tutao/app-env"
-import { DataFile, PaymentData, sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
+import { DataFile, PaymentData, sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../../../../meta"
 import { assertNotNull, lazyAsync, neverNull, noOp, Nullable, ofClass, stringToUtf8Uint8Array, uint8ArrayToBase64, uint8ArrayToHex } from "@tutao/utils"
 import { CryptoFacade } from "../../../../../base/crypto/CryptoFacade.js"
 import type { UserManagementFacade } from "./UserManagementFacade.js"

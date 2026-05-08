@@ -9,7 +9,7 @@ import { ThemeController } from "../../gui/ThemeController"
 import { EntityClient } from "../../../network/EntityClient"
 import type { LoginController } from "../../api/main/LoginController"
 import type { WhitelabelThemeGenerator } from "../../gui/WhitelabelThemeGenerator"
-import { clone, sysTypeRefs } from "@tutao/typerefs"
+import { clone, sysTypeRefs } from "../../../meta"
 
 assertMainOrNode()
 export type CustomColor = {

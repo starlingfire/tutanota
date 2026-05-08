@@ -16,7 +16,7 @@ import {
 	ServerTypeModel,
 	ServiceDefinition,
 	Type,
-} from "@tutao/typerefs"
+} from "../../../src/meta"
 import { downcast, stringToUtf8Uint8Array } from "@tutao/utils"
 import { RestClient } from "@tutao/rest-client"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"

@@ -1,7 +1,7 @@
 import type { TranslationKey } from "../../misc/LanguageViewModel"
 import { downcast, isEmpty, LazyLoaded } from "@tutao/utils"
 import { locator } from "../../api/main/CommonLocator"
-import { entityUpdateUtils, getClientType, getPaymentMethodType, PlanTypeToName, sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, getClientType, getPaymentMethodType, PlanTypeToName, sysServices, sysTypeRefs } from "../../../meta"
 import {
 	AccountType,
 	AvailablePlans,

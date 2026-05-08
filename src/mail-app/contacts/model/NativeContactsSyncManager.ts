@@ -1,4 +1,4 @@
-import { elementIdPart, entityUpdateUtils, getElementId, StrippedEntity, tutanotaTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, entityUpdateUtils, getElementId, StrippedEntity, tutanotaTypeRefs } from "../../../meta"
 import { assert, defer, getFirstOrThrow, getFromMap, ofClass } from "@tutao/utils"
 import { StructuredContact } from "../../../native-bridge/common/generatedipc/StructuredContact.js"
 import {

@@ -1,5 +1,5 @@
 import { stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
-import { ClientTypeModelResolver, TypeRef } from "@tutao/typerefs"
+import { ClientTypeModelResolver, TypeRef } from "../../../meta"
 import { aes256EncryptSearchIndexEntry, aesDecryptUnauthenticated } from "@tutao/crypto"
 import { SearchTermSuggestionsOS } from "../../../common/api/worker/search/IndexTables.js"
 import { EncryptedDbWrapper } from "../../../common/api/worker/search/EncryptedDbWrapper"

@@ -19,7 +19,7 @@ import {
 	Type,
 	TypeModelResolver,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../../../../../src/meta"
 import * as restError from "@tutao/rest-client/error"
 import { downcast } from "@tutao/utils"
 import { clientInitializedTypeModelResolver, IdGenerator, instancePipelineFromTypeModelResolver } from "../../../TestUtils"

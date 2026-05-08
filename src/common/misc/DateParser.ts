@@ -1,5 +1,5 @@
 import { DateTime } from "luxon"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../meta"
 import { ProgrammingError } from "@tutao/app-env"
 
 /**

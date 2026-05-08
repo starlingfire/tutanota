@@ -1,4 +1,12 @@
-import { ClientModelInfo, ClientTypeModelResolver, entityUpdateUtils, sysTypeRefs, timestampToGeneratedId, tutanotaTypeRefs, TypeRef } from "@tutao/typerefs"
+import {
+	ClientModelInfo,
+	ClientTypeModelResolver,
+	entityUpdateUtils,
+	sysTypeRefs,
+	timestampToGeneratedId,
+	tutanotaTypeRefs,
+	TypeRef,
+} from "../../../../../src/meta"
 import { DbFacade } from "../../../../../src/common/api/worker/search/DbFacade.js"
 import { daysToMillis, ENTITY_EVENT_BATCH_TTL_DAYS, GroupType, NOTHING_INDEXED_TIMESTAMP, OperationType } from "../../../../../src/app-env"
 import { IndexedDbIndexer, initSearchIndexObjectStores } from "../../../../../src/mail-app/workerUtils/index/IndexedDbIndexer.js"

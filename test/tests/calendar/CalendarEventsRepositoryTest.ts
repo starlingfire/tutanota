@@ -14,7 +14,7 @@ import { createTestEntity } from "../TestUtils"
 import { CalendarFacade } from "../../../src/common/api/worker/facades/lazy/CalendarFacade"
 import { getFirstOrThrow, getStartOfDay } from "@tutao/utils"
 import { EventWrapper } from "../../../src/calendar-app/calendar/view/CalendarViewModel"
-import { entityUpdateUtils, tutanotaTypeRefs, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, tutanotaTypeRefs, sysTypeRefs } from "../../../src/meta"
 import { OperationType } from "../../../src/app-env"
 
 o.spec("CalendarEventRepositoryTest", function () {

@@ -1,5 +1,5 @@
 import { ListElementListModel } from "../../../common/misc/ListElementListModel.js"
-import { entityUpdateUtils, getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { GroupManagementFacade } from "../../../base/facades/lazy/GroupManagementFacade.js"
 import { LoginController } from "../../../common/api/main/LoginController.js"

@@ -9,8 +9,8 @@ import type { InvoiceData } from "@tutao/app-env"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { locator } from "../api/main/CommonLocator"
-import { sysServices } from "@tutao/typerefs"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysServices } from "../../meta"
+import { sysTypeRefs } from "../../meta"
 
 export enum InvoiceDataInputLocation {
 	InWizard = 0,

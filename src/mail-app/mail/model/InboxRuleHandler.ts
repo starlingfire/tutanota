@@ -1,4 +1,4 @@
-import { elementIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, tutanotaTypeRefs } from "../../../meta"
 import { ProcessingState } from "@tutao/app-env"
 import { isDomainName, isRegularExpression } from "../../../common/misc/FormatValidator"
 import { assertNotNull, asyncFind, Nullable } from "@tutao/utils"

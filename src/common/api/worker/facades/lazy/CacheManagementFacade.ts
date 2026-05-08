@@ -1,4 +1,4 @@
-import { isSameId, SomeEntity, sysTypeRefs, TypeRef } from "@tutao/typerefs"
+import { isSameId, SomeEntity, sysTypeRefs, TypeRef } from "../../../../../meta"
 import { EntityClient } from "../../../../../network/EntityClient.js"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { UserFacade } from "../../../../../base/facades/UserFacade.js"

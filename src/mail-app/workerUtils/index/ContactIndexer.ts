@@ -1,4 +1,4 @@
-import { collapseId, entityUpdateUtils, tutanotaTypeRefs } from "@tutao/typerefs"
+import { collapseId, entityUpdateUtils, tutanotaTypeRefs } from "../../../meta"
 import { lazyMemoized } from "@tutao/utils"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { ContactIndexerBackend } from "./ContactIndexerBackend"

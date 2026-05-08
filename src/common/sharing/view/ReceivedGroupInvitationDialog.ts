@@ -1,4 +1,4 @@
-import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import m, { Children } from "mithril"
 import { lang } from "../../misc/LanguageViewModel.js"
 import { LegacyTextField } from "../../gui/base/LegacyTextField.js"

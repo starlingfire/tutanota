@@ -10,7 +10,7 @@ import { isApp, isBrowser, isDesktop, PushServiceType } from "@tutao/app-env"
 import { NotificationTargetsList, NotificationTargetsListAttrs } from "../../../common/settings/NotificationTargetsList.js"
 import { calendarLocator } from "../../calendarLocator.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
-import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, sysTypeRefs } from "../../../meta"
 import { AppType } from "@tutao/app-env"
 
 export class NotificationSettingsViewer implements UpdatableSettingsViewer {

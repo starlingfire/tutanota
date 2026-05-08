@@ -1,5 +1,5 @@
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
-import { TaggedSqlValue } from "@tutao/typerefs"
+import { TaggedSqlValue } from "../../../meta"
 import { ProgrammingError } from "@tutao/app-env"
 import { log } from "../DesktopLog.js"
 import { OfflineDbClosedError } from "../../api/common/error/OfflineDbClosedError.js"

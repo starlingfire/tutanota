@@ -1,4 +1,4 @@
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../meta"
 import { WsConnectionState } from "./Constants.js"
 
 export interface WebsocketConnectivityListener {

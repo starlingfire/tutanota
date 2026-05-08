@@ -49,7 +49,7 @@ import {
 	ShareCapability,
 	TutanotaError,
 } from "@tutao/app-env"
-import { sysServices, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { sysServices, sysTypeRefs, tutanotaTypeRefs } from "../../../../../src/meta"
 import { CryptoFacade } from "../../../../../src/base/crypto/CryptoFacade.js"
 import { assertNotNull, concat, findAllAndRemove, lazyAsync, lazyMemoized, Versioned } from "@tutao/utils"
 import { RecoverCodeFacade } from "../../../../../src/base/facades/lazy/RecoverCodeFacade.js"

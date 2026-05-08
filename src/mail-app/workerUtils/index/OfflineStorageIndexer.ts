@@ -8,7 +8,7 @@ import { Indexer } from "./Indexer"
 import { InfoMessageHandler } from "../../../common/gui/InfoMessageHandler"
 import { ContactIndexer } from "./ContactIndexer"
 import { ProgrammingError } from "@tutao/app-env"
-import { entityUpdateUtils } from "@tutao/typerefs"
+import { entityUpdateUtils } from "../../../meta"
 import { GroupType } from "@tutao/app-env"
 
 export class OfflineStorageIndexer implements Indexer {

@@ -36,7 +36,7 @@
 			"path": "tsconfig.base.json"
 		},
 		{
-			"path": "tsconfig.typerefs.json"
+			"path": "tsconfig.meta.json"
 		},
 		{
 			"path": "tsconfig.instance-pipeline.json"

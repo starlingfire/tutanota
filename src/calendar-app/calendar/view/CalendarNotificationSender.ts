@@ -2,7 +2,7 @@ import { InfoLink, lang, TranslationKey } from "../../../common/misc/LanguageVie
 import { makeInvitationCalendarFile } from "../export/CalendarExporter.js"
 import { CalendarAttendeeStatus, MailMethod, mailMethodToCalendarMethod } from "@tutao/app-env"
 import { getTimeZone } from "../../../common/calendar/date/CalendarUtils.js"
-import { getAttendeeStatus, tutanotaTypeRefs } from "@tutao/typerefs"
+import { getAttendeeStatus, tutanotaTypeRefs } from "../../../meta"
 import { difference, noOp, ofClass } from "@tutao/utils"
 import type { SendMailModel } from "../../../common/mailFunctionality/SendMailModel.js"
 import { windowFacade } from "../../../common/misc/WindowFacade.js"

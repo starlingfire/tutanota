@@ -4,7 +4,7 @@ import {
 	SpamClassifierDataDealer,
 	UnencryptedPopulateClientSpamTrainingDatum,
 } from "../../../../../../src/mail-app/workerUtils/spamClassification/SpamClassifierDataDealer"
-import { compareNewestFirst, GENERATED_MIN_ID, getElementId, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { compareNewestFirst, GENERATED_MIN_ID, getElementId, isSameId, tutanotaTypeRefs } from "../../../../../../src/meta"
 import { SpamDecision } from "../../../../../../src/app-env"
 import { matchers, object, verify, when } from "testdouble"
 import { EntityClient } from "../../../../../../src/network/EntityClient"

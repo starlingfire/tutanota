@@ -12,7 +12,7 @@ import {
 	timestampToGeneratedId,
 	tutanotaTypeModels,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../../../src/meta"
 import {
 	_getCurrentIndexTimestamp,
 	INITIAL_MAIL_INDEX_INTERVAL_DAYS,

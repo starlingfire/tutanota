@@ -75,7 +75,7 @@ import { DesktopMailImportFacade } from "./mailimport/DesktopMailImportFacade.js
 import { MailboxExportPersistence } from "./export/MailboxExportPersistence.js"
 import { DesktopExportLock } from "./export/DesktopExportLock"
 import { InstancePipeline } from "@tutao/instance-pipeline"
-import { ClientModelInfo } from "@tutao/typerefs"
+import { ClientModelInfo } from "../../meta"
 import { CommandExecutor } from "./CommandExecutor"
 import { makeSuspensionAwareFetch } from "./net/SuspensionAwareFetch"
 import { restSuspension } from "@tutao/rest-client"

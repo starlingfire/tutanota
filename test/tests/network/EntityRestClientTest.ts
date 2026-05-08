@@ -15,7 +15,7 @@ import {
 	TypeModel,
 	TypeModelResolver,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../../../src/meta"
 import { doBlobRequestWithRetry, EntityRestClient, ServiceExecutor, tryServers } from "@tutao/network"
 import { CryptoFacade } from "../../../src/base/crypto/CryptoFacade.js"
 import { func, instance, matchers, object, verify, when } from "testdouble"

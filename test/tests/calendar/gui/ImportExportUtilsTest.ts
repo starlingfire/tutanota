@@ -10,7 +10,7 @@ import {
 } from "../../../../src/common/calendar/gui/ImportExportUtils"
 import { object } from "testdouble"
 import { clone } from "@tutao/utils"
-import { sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs, tutanotaTypeRefs } from "../../../../src/meta"
 
 o.spec("ImportExportUtilsTest", function () {
 	o.spec("makeCalendarEventFromIcsCalendarEvent", function () {

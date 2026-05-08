@@ -29,7 +29,7 @@ import {
 	TypeRef,
 	untagSqlObject,
 	untagSqlValue,
-} from "@tutao/typerefs"
+} from "../meta"
 import * as cborg from "cborg"
 import { EncodeOptions, Token, Type } from "cborg"
 import {

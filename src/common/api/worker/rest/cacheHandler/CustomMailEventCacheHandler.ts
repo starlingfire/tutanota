@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../../meta"
 import { assertNotNull, lazy, lazyAsync } from "@tutao/utils"
 import { MailIndexer } from "../../../../../mail-app/workerUtils/index/MailIndexer"
 import { CustomCacheHandler } from "../../../../../local-store/CustomCacheHandler"

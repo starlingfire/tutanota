@@ -1,4 +1,4 @@
-import { DataFile, tutanotaTypeRefs } from "@tutao/typerefs"
+import { DataFile, tutanotaTypeRefs } from "../../../meta"
 import { utf8Uint8ArrayToString } from "@tutao/utils"
 import { getTimeZone } from "../date/CalendarUtils.js"
 import { ParserError } from "../../misc/parsing/ParserCombinator.js"

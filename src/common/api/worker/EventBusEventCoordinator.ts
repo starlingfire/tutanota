@@ -1,5 +1,5 @@
 import { EventBusListener } from "../../../network/EventBusClient.js"
-import { entityUpdateUtils, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { MailFacade } from "./facades/lazy/MailFacade.js"
 import { UserFacade } from "../../../base/facades/UserFacade.js"
 import { EntityClient } from "../../../network/EntityClient.js"

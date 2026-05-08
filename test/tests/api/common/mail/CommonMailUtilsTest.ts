@@ -10,7 +10,7 @@ import { isSystemNotification } from "../../../../../src/mail-app/mail/view/Mail
 import { compareMails } from "../../../../../src/mail-app/mail/model/MailUtils"
 import { isTutanotaTeamAddress, isTutaTeamMail } from "../../../../../src/common/mailFunctionality/SharedMailUtils"
 import { MailState } from "../../../../../src/app-env"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../../src/meta"
 
 export function createSystemMail(overrides: Partial<tutanotaTypeRefs.Mail> = {}): tutanotaTypeRefs.Mail {
 	return createTestEntity(tutanotaTypeRefs.MailTypeRef, {

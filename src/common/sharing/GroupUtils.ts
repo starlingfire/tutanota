@@ -1,4 +1,4 @@
-import { getEtId, GroupTypeNameByCode, isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { getEtId, GroupTypeNameByCode, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
 import { GroupType, ShareCapability } from "@tutao/app-env"
 import { lang } from "../misc/LanguageViewModel"
 import { downcast, ofClass, promiseMap } from "@tutao/utils"

@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { Dialog } from "../../common/gui/base/Dialog"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../meta"
 import { LegacyTextField } from "../../common/gui/base/LegacyTextField.js"
 import { lang } from "../../common/misc/LanguageViewModel"
 import { Keys, UpgradePromptType } from "@tutao/app-env"

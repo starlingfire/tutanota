@@ -5,7 +5,7 @@ import {
 	EntityRestClientUpdateOptions,
 	EntityRestInterface,
 } from "./EntityRestClient"
-import type { ElementEntity, ListElementEntity, SomeEntity } from "@tutao/typerefs"
+import type { ElementEntity, ListElementEntity, SomeEntity } from "../meta"
 import {
 	ClientTypeModelResolver,
 	CUSTOM_MIN_ID,
@@ -20,7 +20,7 @@ import {
 	Type,
 	TypeRef,
 	ValueType,
-} from "@tutao/typerefs"
+} from "../meta"
 import { downcast, groupByAndMap, last, promiseMap } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { ProgrammingError } from "@tutao/app-env"

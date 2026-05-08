@@ -4,7 +4,7 @@ import { createUpgradePriceServiceMock, PLAN_PRICES } from "./priceTestUtils.js"
 
 import { getAvailableMatchingPlans } from "../../../src/common/subscription/utils/SubscriptionUtils.js"
 import { NewPaidPlans, PlanType } from "../../../src/app-env"
-import { clone } from "@tutao/typerefs"
+import { clone } from "../../../src/meta"
 
 o.spec("SubscriptionUtilsTest", function () {
 	let serviceExecutor: IServiceExecutor

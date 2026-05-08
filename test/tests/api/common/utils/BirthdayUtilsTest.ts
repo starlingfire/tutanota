@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../../src/meta"
 import { birthdayToIsoDate, isoDateToBirthday } from "../../../../../src/common/api/common/utils/BirthdayUtils.js"
 import { ParsingError } from "../../../../../src/common/api/common/error/ParsingError.js"
 import { TutanotaError } from "../../../../../src/app-env"

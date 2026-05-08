@@ -11,7 +11,7 @@ import {
 	sysTypeRefs,
 	tutanotaServices,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../../../meta"
 import {
 	assertNotNull,
 	flatMap,

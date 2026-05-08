@@ -13,7 +13,7 @@ import {
 	UpgradePromptType,
 } from "@tutao/app-env"
 import { lang, type MaybeTranslation } from "../../common/misc/LanguageViewModel"
-import { elementIdPart, entityUpdateUtils, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, entityUpdateUtils, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
 import { defer, LazyLoaded, noOp, ofClass, promiseMap } from "@tutao/utils"
 import { getInboxRuleTypeName } from "../mail/model/InboxRuleHandler"
 import { MailAddressTable } from "../../common/settings/mailaddress/MailAddressTable.js"

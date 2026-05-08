@@ -1,4 +1,4 @@
-import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, sysTypeRefs } from "../../../meta"
 
 export interface IndexerInitParams {
 	user: sysTypeRefs.User

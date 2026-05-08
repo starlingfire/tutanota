@@ -1,4 +1,4 @@
-import { elementIdPart, entityUpdateUtils, getElementId, listIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, entityUpdateUtils, getElementId, listIdPart, tutanotaTypeRefs } from "../../../meta"
 import { ListFilter } from "../../../common/misc/ListModel"
 import { ListLoadingState, ListState } from "../../../common/gui/base/List"
 import Stream from "mithril/stream"

@@ -4,7 +4,7 @@ import { reminderCutoffDate, shouldShowUpgradeReminder } from "../../../src/comm
 import { object, when } from "testdouble"
 import { Const } from "../../../src/app-env"
 import { createTestEntity } from "../TestUtils.js"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../src/meta"
 
 o.spec("PostLoginUtils", () => {
 	o.spec("shouldShowUpgradeReminder", () => {

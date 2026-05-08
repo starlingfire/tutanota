@@ -1,6 +1,6 @@
 import { OfflineStorage, Range } from "../../../../local-store/OfflineStorage.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { Entity, ListElementEntity, ServerModelParsedInstance, SomeEntity, TypeRef } from "@tutao/typerefs"
+import { Entity, ListElementEntity, ServerModelParsedInstance, SomeEntity, TypeRef } from "../../../../meta"
 import { Nullable } from "@tutao/utils"
 import { EphemeralCacheStorage } from "./EphemeralCacheStorage"
 import { CustomCacheHandlerMap } from "../../../../local-store/CustomCacheHandler.js"

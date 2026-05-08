@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { Checkbox } from "../../../common/gui/base/Checkbox.js"
 import { lang } from "../../../common/misc/LanguageViewModel"
 import m from "mithril"

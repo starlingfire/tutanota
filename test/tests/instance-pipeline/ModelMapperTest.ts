@@ -19,7 +19,7 @@ import {
 	ServerModelParsedInstance,
 	ServerTypeReferenceResolver,
 	ValueType,
-} from "@tutao/typerefs"
+} from "../../../src/meta"
 import { assertNotNull, downcast, uint8ArrayToBase64 } from "@tutao/utils"
 import { dummyResolver, TestAggregate, TestAggregateRef, TestEntity, TestTypeRef } from "./InstancePipelineTestUtils"
 import { ProgrammingError } from "@tutao/app-env"

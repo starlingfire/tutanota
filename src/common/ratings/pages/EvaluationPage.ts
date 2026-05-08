@@ -9,7 +9,7 @@ import { ImageWithOptionsDialog } from "../../gui/dialogs/ImageWithOptionsDialog
 import { UserSatisfactionDialogPage } from "../UserSatisfactionDialog.js"
 import { px } from "../../gui/size.js"
 import { isApp, isIOSApp } from "@tutao/app-env"
-import { getCurrentDate } from "@tutao/typerefs"
+import { getCurrentDate } from "../../../meta"
 
 interface EvaluationPageAttrs {
 	triggerType: TriggerType

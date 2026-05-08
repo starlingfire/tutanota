@@ -3,7 +3,7 @@
  * the scenarios are mostly divided into deciding the type of operation (edit, delete, create)
  * and the scope of the operation (only the clicked instance or all instances)
  * */
-import { clone, getAsEnumValue, StrippedEntity, tutanotaTypeRefs } from "@tutao/typerefs"
+import { clone, getAsEnumValue, StrippedEntity, tutanotaTypeRefs } from "../../../../meta"
 import { assertEventValidity, CalendarModel } from "../../model/CalendarModel.js"
 import { CalendarNotificationModel } from "./CalendarNotificationModel.js"
 import { assertNotNull, identity, incrementDate, isNotEmpty } from "@tutao/utils"

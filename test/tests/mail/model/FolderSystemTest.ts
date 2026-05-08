@@ -1,9 +1,9 @@
 import o from "@tutao/otest"
-import { getElementId } from "@tutao/typerefs"
+import { getElementId } from "../../../../src/meta"
 import { FolderSystem } from "../../../../src/common/api/common/mail/FolderSystem.js"
 import { createTestEntity } from "../../TestUtils.js"
 import { MailSetKind } from "../../../../src/app-env"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../src/meta"
 
 o.spec("FolderSystem", function () {
 	const listId = "listId"

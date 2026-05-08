@@ -5,7 +5,7 @@ import { UpdatableSettingsViewer } from "../../../common/settings/Interfaces.js"
 import { LazyLoaded, neverNull, noOp, promiseMap } from "@tutao/utils"
 import stream from "mithril/stream"
 import { calendarLocator } from "../../calendarLocator.js"
-import { entityUpdateUtils, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, sysTypeRefs } from "../../../meta"
 
 assertMainOrNode()
 

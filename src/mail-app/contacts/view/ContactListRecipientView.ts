@@ -5,7 +5,7 @@ import ColumnEmptyMessageBox from "../../../common/gui/base/ColumnEmptyMessageBo
 import { theme } from "../../../common/gui/theme.js"
 import { Icons } from "../../../common/gui/base/icons/Icons.js"
 import { List, MultiselectMode, RenderConfig } from "../../../common/gui/base/List.js"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { noOp } from "@tutao/utils"
 import { ContactListViewModel } from "./ContactListViewModel.js"
 import { VirtualRow } from "../../../common/gui/base/ListUtils.js"

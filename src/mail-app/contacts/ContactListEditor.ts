@@ -1,4 +1,4 @@
-import { clone, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { clone, isSameId, tutanotaTypeRefs } from "../../meta"
 import { locator } from "../../common/api/main/CommonLocator.js"
 import { DialogHeaderBarAttrs } from "../../common/gui/base/DialogHeaderBar.js"
 import { ButtonType } from "../../common/gui/base/Button.js"

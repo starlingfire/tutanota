@@ -1,5 +1,5 @@
 import m, { Children } from "mithril"
-import { entityUpdateUtils, isSameId, listIdPart, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, isSameId, listIdPart, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
 import { lang } from "../../common/misc/LanguageViewModel"
 
 import { component_size } from "../../common/gui/size"

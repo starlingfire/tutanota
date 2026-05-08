@@ -1,6 +1,6 @@
 import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../local-store/IdentityKeyTrustDatabase"
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
-import { sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { sysServices, sysTypeRefs } from "../../meta"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { bytesToEd25519PublicKey, cryptoUtils, SigningKeyPairType } from "@tutao/crypto"
 import { Versioned } from "@tutao/utils"

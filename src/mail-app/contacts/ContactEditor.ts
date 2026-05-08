@@ -17,7 +17,7 @@ import {
 	Keys,
 	ProgrammingError,
 } from "@tutao/app-env"
-import { clone, timestampToGeneratedId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { clone, timestampToGeneratedId, tutanotaTypeRefs } from "../../meta"
 import { assertNotNull, downcast, findAndRemove, lastIndex, lastThrow, noOp, typedEntries } from "@tutao/utils"
 import { windowFacade } from "../../common/misc/WindowFacade"
 import * as restError from "@tutao/rest-client/error"

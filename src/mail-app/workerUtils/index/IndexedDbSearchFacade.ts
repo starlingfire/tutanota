@@ -1,4 +1,4 @@
-import type { TypeModel } from "@tutao/typerefs"
+import type { TypeModel } from "../../../meta"
 import {
 	AssociationType,
 	Cardinality,
@@ -11,7 +11,7 @@ import {
 	tutanotaTypeRefs,
 	TypeRef,
 	ValueType,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import { DbTransaction } from "../../../common/api/worker/search/DbFacade.js"
 import {
 	arrayHashSigned,

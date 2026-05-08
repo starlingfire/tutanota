@@ -14,7 +14,7 @@ import {
 	tutanotaModelInfo,
 	tutanotaTypeRefs,
 	TypeModel,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import { CredentialEncryptionMode } from "@tutao/app-env"
 import { assertNotNull, base64ToBase64Url, getFirstOrThrow, groupBy, neverNull } from "@tutao/utils"
 import { log } from "../DesktopLog"

@@ -4,7 +4,7 @@ import { CacheInfo, LoginFailReason, LoginListener } from "../../../base/facades
 import { SessionType } from "@tutao/app-env"
 import { CredentialsProvider } from "../../misc/credentials/CredentialsProvider.js"
 import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/PersistedCredentials.js"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../meta"
 import { Credentials } from "../../../network/Constants"
 
 /** Listener for the login events from the worker side. */

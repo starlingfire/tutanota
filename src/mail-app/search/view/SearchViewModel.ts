@@ -18,7 +18,7 @@ import {
 	sortCompareByReverseId,
 	tutanotaTypeRefs,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import { FULL_INDEXED_TIMESTAMP, isAdminClient, isBrowser, MailSetKind, Mode, NOTHING_INDEXED_TIMESTAMP, OperationType, ProgrammingError } from "@tutao/app-env"
 import { ListLoadingState, ListState } from "../../../common/gui/base/List.js"
 import {

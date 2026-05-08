@@ -13,7 +13,7 @@ import { WebauthnError } from "../../api/common/error/WebauthnError.js"
 import { appIdToLoginUrl } from "./SecondFactorUtils.js"
 
 import { DomainConfigProvider } from "../../api/common/DomainConfigProvider.js"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../meta"
 
 type AuthData = {
 	readonly sessionId: IdTuple

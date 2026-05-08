@@ -1,4 +1,4 @@
-import { sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
+import { sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../../../../meta"
 import { assertWorkerOrNode, ProgrammingError } from "@tutao/app-env"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
 import { UserFacade } from "../../../../../base/facades/UserFacade.js"

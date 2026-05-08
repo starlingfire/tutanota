@@ -16,7 +16,7 @@ import {
 import { EntityClient } from "../../../network/EntityClient.js"
 import { UserFacade } from "../UserFacade.js"
 import { KeyLoaderFacade } from "../../crypto/KeyLoaderFacade.js"
-import { asKdfType, sysTypeRefs } from "@tutao/typerefs"
+import { asKdfType, sysTypeRefs } from "../../../meta"
 
 assertWorkerOrNode()
 

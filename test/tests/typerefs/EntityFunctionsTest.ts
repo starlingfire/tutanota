@@ -1,12 +1,12 @@
 import o, { assertThrows } from "@tutao/otest"
-import { ClientModelInfo, ServerModelInfo, ServerModels } from "@tutao/typerefs"
+import { ClientModelInfo, ServerModelInfo, ServerModels } from "../../../src/meta"
 import { stringToUtf8Uint8Array } from "@tutao/utils"
-import { Cardinality, Type, ValueType } from "@tutao/typerefs"
+import { Cardinality, Type, ValueType } from "../../../src/meta"
 import { ProgrammingError } from "@tutao/app-env"
 import { ApplicationTypesFacade } from "../../../src/instance-pipeline/ApplicationTypesFacade"
 import { object } from "testdouble"
-import { TypeModel } from "@tutao/typerefs"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { TypeModel } from "../../../src/meta"
+import { tutanotaTypeRefs } from "../../../src/meta"
 import { clientModelAsServerModel } from "../TestUtils"
 
 o.spec("EntityFunctionsTest", function () {

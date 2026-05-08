@@ -14,7 +14,7 @@ import {
 	storageTypeRefs,
 	sysTypeRefs,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../../../src/meta"
 import { instance, matchers, object, verify, when } from "testdouble"
 import { aes256RandomKey, aesDecrypt, aesEncrypt } from "@tutao/crypto"
 import { arrayEquals, base64ExtToBase64, base64ToUint8Array, concat, neverNull, stringToUtf8Uint8Array } from "@tutao/utils"

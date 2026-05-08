@@ -17,7 +17,7 @@ import {
 	tutanotaTypeRefs,
 	TypeModelResolver,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../meta"
 import { DateProvider, delay, identity, lazyAsync, Nullable, ofClass, promiseMap, randomIntFromInterval } from "@tutao/utils"
 import { OutOfSyncError } from "../local-store/OutOfSyncError.js"
 import { EntityAdapter, InstancePipeline, LoggedInUserProvider, SessionKeyResolver } from "@tutao/instance-pipeline"

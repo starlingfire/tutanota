@@ -8,7 +8,7 @@ import {
 	ServerModelUntypedInstance,
 	ServerTypeReferenceResolver,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../meta"
 import { ModelMapper } from "./ModelMapper"
 import { downcast, lazy, Nullable } from "@tutao/utils"
 import { AesKey, SymmetricCipherFacade } from "@tutao/crypto"

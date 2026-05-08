@@ -1,4 +1,4 @@
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../meta"
 import { GroupType } from "@tutao/app-env"
 
 export function getEnabledMailAddressesForGroupInfo(groupInfo: sysTypeRefs.GroupInfo): string[] {

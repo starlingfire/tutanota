@@ -4,7 +4,7 @@ import { KeyCache } from "../../../src/local-store/KeyCache.js"
 import { matchers, object, verify, when } from "testdouble"
 import { createTestEntity } from "../TestUtils.js"
 import { aes256RandomKey, encryptKey } from "@tutao/crypto"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../src/meta"
 
 o.spec("UserFacadeTest", function () {
 	let keyCache: KeyCache

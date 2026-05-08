@@ -8,7 +8,7 @@ import { CacheManagementFacade } from "../../../../../src/common/api/worker/faca
 import { AsymmetricCryptoFacade } from "../../../../../src/base/crypto/AsymmetricCryptoFacade.js"
 import { matchers, object, verify, when } from "testdouble"
 import { createTestEntity } from "../../../TestUtils.js"
-import { sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { sysServices, sysTypeRefs } from "../../../../../src/meta"
 import { KeyAuthenticationFacade } from "@tutao/crypto"
 import { Ed25519Facade } from "../../../../../src/base/crypto/Ed25519Facade"
 import { PublicKeySignatureFacade } from "../../../../../src/base/crypto/PublicKeySignatureFacade"

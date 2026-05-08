@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { theme } from "../../../common/gui/theme.js"
 import { Button, ButtonType } from "../../../common/gui/base/Button.js"
 import { responsiveCardHMargin } from "../../../common/gui/cards.js"

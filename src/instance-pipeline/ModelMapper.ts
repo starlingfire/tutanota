@@ -23,7 +23,7 @@ import {
 	Type,
 	TypeRef,
 	ValueType,
-} from "@tutao/typerefs"
+} from "../meta"
 import { compress, uncompress } from "./Compression"
 import { random } from "@tutao/crypto"
 
@@ -146,9 +146,9 @@ function assertCompatibleModelTypesForApplyingClientModel(
  */
 export class ModelMapper {
 	constructor(
-		/** resolves typerefs against the type models used by the clients business logic. */
+		/** resolves meta against the type models used by the clients business logic. */
 		private readonly clientTypeReferenceResolver: ClientTypeReferenceResolver,
-		/** resolves typerefs against the current type models as used on the server the client connects to */
+		/** resolves meta against the current type models as used on the server the client connects to */
 		private readonly serverTypeReferenceResolver: ServerTypeReferenceResolver | ClientTypeReferenceResolver,
 	) {
 		if (isWebClient() && serverTypeReferenceResolver === clientTypeReferenceResolver) {

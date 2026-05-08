@@ -1,7 +1,7 @@
 import { formatDate } from "./Formatter"
 import { lang } from "./LanguageViewModel"
 import { locator } from "../api/main/CommonLocator"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../meta"
 import { getDayShifted } from "@tutao/utils"
 
 /**

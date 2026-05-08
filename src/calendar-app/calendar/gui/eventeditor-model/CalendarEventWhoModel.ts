@@ -1,4 +1,4 @@
-import { clone, getAttendeeStatus, haveSameId, Stripped, tutanotaTypeRefs } from "@tutao/typerefs"
+import { clone, getAttendeeStatus, haveSameId, Stripped, tutanotaTypeRefs } from "../../../../meta"
 import { PartialRecipient, Recipient, RecipientType } from "../../../../common/api/common/recipients/Recipient.js"
 import { cleanMailAddress, findRecipientWithAddress } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
 import { assertNotNull, contains, defer, DeferredObject, findAll, lazy, noOp, trisectingDiff } from "@tutao/utils"

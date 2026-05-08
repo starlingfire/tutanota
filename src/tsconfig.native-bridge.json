@@ -9,7 +9,7 @@
 	},
 	"references": [
 		{
-			"path": "tsconfig.typerefs.json"
+			"path": "tsconfig.meta.json"
 		},
 		{
 			"path": "tsconfig.app-env.json"

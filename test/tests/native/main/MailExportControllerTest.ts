@@ -7,7 +7,7 @@ import { MailboxExportState } from "../../../../src/native-bridge/common/generat
 import { LoginController } from "../../../../src/common/api/main/LoginController.js"
 import { MailboxDetail, MailboxModel } from "../../../../src/common/mailFunctionality/MailboxModel.js"
 import { createTestEntity, SchedulerMock } from "../../TestUtils.js"
-import { createDataFile, GENERATED_MAX_ID, getElementId, storageTypeRefs, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { createDataFile, GENERATED_MAX_ID, getElementId, storageTypeRefs, sysTypeRefs, tutanotaTypeRefs } from "../../../../src/meta"
 import { UserController } from "../../../../src/common/api/main/UserController.js"
 import { assertNotNull } from "@tutao/utils"
 import { makeMailBundle } from "../../../../src/mail-app/mail/export/Bundler.js"

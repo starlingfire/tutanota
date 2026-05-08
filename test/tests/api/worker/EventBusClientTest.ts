@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
 import { EventBusClient, EventBusListener } from "../../../../src/network/EventBusClient.js"
-import { entityUpdateUtils, sysTypeRefs, timestampToGeneratedId, tutanotaTypeRefs, TypeModelResolver } from "@tutao/typerefs"
+import { entityUpdateUtils, sysTypeRefs, timestampToGeneratedId, tutanotaTypeRefs, TypeModelResolver } from "../../../../src/meta"
 import { DefaultEntityRestCache } from "../../../../src/common/api/worker/rest/DefaultEntityRestCache.js"
 import { OutOfSyncError } from "../../../../src/local-store/OutOfSyncError.js"
 import { matchers, object, verify, when } from "testdouble"

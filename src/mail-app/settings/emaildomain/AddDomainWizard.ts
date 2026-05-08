@@ -13,7 +13,7 @@ import { MailAddressTableModel } from "../../../common/settings/mailaddress/Mail
 import { DialogType } from "../../../common/gui/base/Dialog.js"
 
 import { newPromise } from "@tutao/utils"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../meta"
 
 assertMainOrNode()
 export type AddDomainData = {

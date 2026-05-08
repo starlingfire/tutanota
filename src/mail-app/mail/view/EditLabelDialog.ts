@@ -1,7 +1,7 @@
 import { Dialog } from "../../../common/gui/base/Dialog"
 import { LegacyTextField, LegacyTextFieldAttrs } from "../../../common/gui/base/LegacyTextField"
 import m from "mithril"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import * as restError from "@tutao/rest-client/error"
 import { MailViewModel } from "./MailViewModel"
 import { ColorPickerView } from "../../../common/gui/base/colorPicker/ColorPickerView"

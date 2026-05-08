@@ -15,7 +15,7 @@ import {
 	NewBusinessPlans,
 	PlanType,
 } from "@tutao/app-env"
-import { PlanTypeToName } from "@tutao/typerefs"
+import { PlanTypeToName } from "../../meta"
 
 export function createEvent(deviceConfig: DeviceConfig): void {
 	const retentionPeriod: number = 30

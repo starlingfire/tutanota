@@ -11,7 +11,7 @@ import { PublicKeySignatureFacade } from "../../../../../../src/base/crypto/Publ
 import { ProgrammingError } from "@tutao/app-env"
 import { PublicIdentityKeyProvider } from "../../../../../../src/base/crypto/PublicIdentityKeyProvider"
 import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../../../../../src/local-store/IdentityKeyTrustDatabase"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../../../src/meta"
 import { SigningPublicKey } from "../../../../../../src/crypto/encryption/Ed25519"
 import { PublicKeyIdentifier } from "../../../../../../src/crypto/CryptoTypes"
 import { MaybeSignedPublicKey } from "../../../../../../src/local-store/PublicEncryptionKeyCache"

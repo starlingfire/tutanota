@@ -15,7 +15,7 @@ import {
 	UntypedAssociation,
 	UntypedInstance,
 	UntypedValue,
-} from "@tutao/typerefs"
+} from "../meta"
 import { uint8ArrayToBase64 } from "@tutao/utils"
 import { isWebClient, ProgrammingError } from "@tutao/app-env"
 import { convertDbToJsType, convertJsToDbType } from "./ModelMapper"

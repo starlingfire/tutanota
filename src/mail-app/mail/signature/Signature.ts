@@ -1,5 +1,5 @@
 import { InfoLink, lang } from "../../../common/misc/LanguageViewModel"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { getHtmlSanitizer } from "../../../common/misc/HtmlSanitizer"
 import type { LoginController } from "../../../common/api/main/LoginController"
 import { assertMainOrNode, EmailSignatureType } from "@tutao/app-env"

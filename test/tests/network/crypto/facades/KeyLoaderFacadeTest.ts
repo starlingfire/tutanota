@@ -28,7 +28,7 @@ import { CacheManagementFacade } from "../../../../../src/common/api/worker/faca
 import { CryptoError } from "@tutao/crypto/error"
 import { RSA_TEST_KEYPAIR } from "../../../api/worker/facades/RsaPqPerformanceTest.js"
 import { loadLibOQSWASM } from "../../../crypto/WebAssemblyTestUtils"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../../src/meta"
 
 o.spec("KeyLoaderFacadeTest", function () {
 	let keyCache: KeyCache

@@ -25,7 +25,7 @@ import {
 	sysTypeRefs,
 	TypeModelResolver,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../meta"
 import { assertNotNull, deepEqual, isEmpty, KeyVersion, lazy, Nullable, promiseMap } from "@tutao/utils"
 import { convertDbToJsType, EntityAdapter, InstancePipeline, PatchOperationError } from "@tutao/instance-pipeline"
 import { Aes256Key, AesKey, InstanceDecryptor, SymmetricCipherFacade, VersionedEncryptedKey } from "@tutao/crypto"

@@ -1,6 +1,6 @@
 import { lang } from "./LanguageViewModel"
 import { isSameDay, isSameDayOfDate, pad } from "@tutao/utils"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../meta"
 import { TimeFormat } from "@tutao/app-env"
 import { assertMainOrNode } from "@tutao/app-env"
 import { cleanMailAddress } from "../api/common/utils/CommonCalendarUtils.js"

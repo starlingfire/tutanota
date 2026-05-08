@@ -13,7 +13,7 @@ import { showFileChooser } from "../../file/FileController.js"
 import { IconButton } from "../../gui/base/IconButton.js"
 import { ButtonSize } from "../../gui/base/ButtonSize.js"
 import type { WhitelabelThemeGenerator } from "../../gui/WhitelabelThemeGenerator"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../meta"
 
 export type WhitelabelData = {
 	customTheme: ThemeCustomizations

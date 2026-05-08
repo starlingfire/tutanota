@@ -13,7 +13,7 @@ import {
 	ServerModelUntypedInstance,
 	TypeModelResolver,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../meta"
 import { RestClient } from "@tutao/rest-client"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
 import { ExtraServiceParams, IServiceExecutor } from "./ServiceRequest.js"

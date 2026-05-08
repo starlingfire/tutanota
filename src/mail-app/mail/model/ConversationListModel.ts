@@ -10,7 +10,7 @@ import {
 	isSameId,
 	listIdPart,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import { ListFilter, ListModel } from "../../../common/misc/ListModel"
 import Stream from "mithril/stream"
 import { ConversationPrefProvider } from "../view/ConversationViewModel"

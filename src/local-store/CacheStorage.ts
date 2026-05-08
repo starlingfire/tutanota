@@ -1,4 +1,4 @@
-import { Entity, ListElementEntity, ServerModelParsedInstance, SomeEntity, TypeRef } from "@tutao/typerefs"
+import { Entity, ListElementEntity, ServerModelParsedInstance, SomeEntity, TypeRef } from "../meta"
 import { Nullable } from "@tutao/utils"
 import { CustomCacheHandlerMap } from "./CustomCacheHandler"
 import { GetOrPutInstance } from "@tutao/instance-pipeline"

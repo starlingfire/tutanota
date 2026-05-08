@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { entityUpdateUtils, sysTypeRefs, tutanotaTypeRefs, TypeRef } from "@tutao/typerefs"
+import { entityUpdateUtils, sysTypeRefs, tutanotaTypeRefs, TypeRef } from "../../../../../src/meta"
 import { ContactIndexer } from "../../../../../src/mail-app/workerUtils/index/ContactIndexer.js"
 import { createTestEntity } from "../../../TestUtils.js"
 import { matchers, object, verify, when } from "testdouble"

@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
 import { matchers, object, verify, when } from "testdouble"
-import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
 import { MailSetKind, ProcessingState, SpamDecision } from "../../../src/app-env"
 import { ClientClassifierType } from "../../../src/common/api/common/ClientClassifierType"
 import { assertNotNull, delay } from "@tutao/utils"

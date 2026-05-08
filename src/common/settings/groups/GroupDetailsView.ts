@@ -16,7 +16,7 @@ import { ButtonSize } from "../../gui/base/ButtonSize.js"
 import { GroupDetailsModel } from "../../../mail-app/settings/groups/GroupDetailsModel.js"
 import { showBuyDialog } from "../../subscription/BuyDialog.js"
 import { UpdatableSettingsDetailsViewer } from "../Interfaces.js"
-import { entityUpdateUtils } from "@tutao/typerefs"
+import { entityUpdateUtils } from "../../../meta"
 
 assertMainOrNode()
 

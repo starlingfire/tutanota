@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { AttributeModel, ClientModelInfo, getElementId } from "@tutao/typerefs"
+import { AttributeModel, ClientModelInfo, getElementId } from "../../../../../src/meta"
 import { FULL_INDEXED_TIMESTAMP } from "../../../../../src/app-env"
 import { _createNewIndexUpdate, typeRefToTypeInfo } from "../../../../../src/common/api/common/utils/IndexUtils.js"
 import { clientInitializedTypeModelResolver, createTestEntity } from "../../../TestUtils.js"
@@ -9,7 +9,7 @@ import { IndexedDbContactIndexerBackend } from "../../../../../src/mail-app/work
 import { IndexerCore } from "../../../../../src/mail-app/workerUtils/index/IndexerCore"
 import { SuggestionFacade } from "../../../../../src/mail-app/workerUtils/index/SuggestionFacade"
 import { assertNotNull, neverNull } from "@tutao/utils"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../../src/meta"
 
 o.spec("IndexedDbContactIndexerBackend", () => {
 	let entityClient: EntityClient

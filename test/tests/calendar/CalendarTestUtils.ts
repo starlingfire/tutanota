@@ -1,6 +1,6 @@
 import { FeatureType, PresentableKeyVerificationState, ShareCapability, TimeFormat } from "../../../src/app-env"
 import type { UserController } from "../../../src/common/api/main/UserController.js"
-import { GENERATED_MAX_ID, sysTypeRefs, tutanotaTypeRefs } from "@tutao/typerefs"
+import { GENERATED_MAX_ID, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
 import { downcast, LazyLoaded } from "@tutao/utils"
 import type { CalendarInfo } from "../../../src/calendar-app/calendar/model/CalendarModel"
 import { Recipient, RecipientType } from "../../../src/common/api/common/recipients/Recipient.js"

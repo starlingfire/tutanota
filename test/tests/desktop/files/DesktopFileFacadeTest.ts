@@ -1,5 +1,5 @@
 import o, { assertThrows } from "@tutao/otest"
-import { createDataFile } from "@tutao/typerefs"
+import { createDataFile } from "../../../../src/meta"
 import { DesktopFileFacade } from "../../../../src/common/desktop/files/DesktopFileFacade.js"
 import { ApplicationWindow } from "../../../../src/common/desktop/ApplicationWindow.js"
 import { func, matchers, object, verify, when } from "testdouble"

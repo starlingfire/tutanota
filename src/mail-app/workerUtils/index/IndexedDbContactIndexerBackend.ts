@@ -1,5 +1,5 @@
 import { ContactIndexerBackend } from "./ContactIndexerBackend"
-import { AttributeModel, ClientTypeModelResolver, elementIdPart, getElementId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { AttributeModel, ClientTypeModelResolver, elementIdPart, getElementId, tutanotaTypeRefs } from "../../../meta"
 import { IndexerCore } from "./IndexerCore"
 import type { SearchIndexEntry } from "../../../common/api/worker/search/SearchTypes"
 import { EntityClient } from "../../../network/EntityClient"

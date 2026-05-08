@@ -23,7 +23,7 @@ import {
 	TypeModelResolver,
 	TypeRef,
 	ValueType,
-} from "@tutao/typerefs"
+} from "../../src/meta"
 import { type fetch as undiciFetch, type Response } from "undici"
 import { InstancePipeline, ModelMapper } from "@tutao/instance-pipeline"
 import { dummyResolver } from "./instance-pipeline/InstancePipelineTestUtils"

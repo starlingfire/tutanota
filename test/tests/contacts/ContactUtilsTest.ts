@@ -8,7 +8,7 @@ import {
 	extractStructuredPhoneNumbers,
 	formatBirthdayNumeric,
 } from "../../../src/common/contactsFunctionality/ContactUtils.js"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../src/meta"
 import { ContactAddressType, ContactPhoneNumberType } from "../../../src/app-env"
 
 o.spec("ContactUtilsTest", function () {

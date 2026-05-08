@@ -1,7 +1,7 @@
 import { Aes256Key, AesKey, cryptoUtils, CryptoWrapper, decryptKey, VersionedKey } from "@tutao/crypto"
 import { assertNotNull, KeyVersion } from "@tutao/utils"
 import { GroupType, ProgrammingError } from "@tutao/app-env"
-import { isSameId, sysTypeRefs } from "@tutao/typerefs"
+import { isSameId, sysTypeRefs } from "../../meta"
 import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
 import { CryptoError } from "@tutao/crypto/error"
 import { KeyCache } from "../../local-store/KeyCache"

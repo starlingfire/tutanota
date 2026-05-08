@@ -1,5 +1,5 @@
 import { IdentityKeySourceOfTrust, isBrowser, ProgrammingError, SessionType } from "@tutao/app-env"
-import { TaggedSqlValue } from "@tutao/typerefs"
+import { TaggedSqlValue } from "../meta"
 import { bytesToEd25519PublicKey, cryptoUtils, ed25519PublicKeyToBytes, SigningKeyPairType } from "@tutao/crypto"
 import { lazy, Versioned } from "@tutao/utils"
 import { sql } from "./Sql"

@@ -1,6 +1,6 @@
 import { _encryptBytes, aesDecrypt, cryptoUtils, EntropySource, random, Randomizer } from "@tutao/crypto"
 import { UserFacade } from "./UserFacade.js"
-import { tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaServices, tutanotaTypeRefs } from "../../meta"
 import { lazy, noOp, ofClass } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { IServiceExecutor } from "../../network/ServiceRequest.js"

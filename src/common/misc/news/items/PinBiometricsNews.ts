@@ -1,5 +1,5 @@
 import { NewsListItem } from "../NewsListItem.js"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../../meta"
 import Mithril from "mithril"
 import m from "mithril"
 import { lang } from "../../LanguageViewModel.js"

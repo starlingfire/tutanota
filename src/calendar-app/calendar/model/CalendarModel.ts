@@ -42,7 +42,7 @@ import {
 	sysServices,
 	sysTypeRefs,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import type { LoginController } from "../../../common/api/main/LoginController"
 import * as restError from "@tutao/rest-client/error"
 import { ParserError } from "../../../common/misc/parsing/ParserCombinator"

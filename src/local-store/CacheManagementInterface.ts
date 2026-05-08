@@ -1,4 +1,4 @@
-import { SomeEntity, sysTypeRefs, TypeRef } from "@tutao/typerefs"
+import { SomeEntity, sysTypeRefs, TypeRef } from "../meta"
 
 export interface CacheManagementInterface {
 	/**

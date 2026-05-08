@@ -1,7 +1,7 @@
 //@bundleInto:common-min
 
 import { TutanotaError } from "@tutao/app-env"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../meta"
 
 export class SecondFactorPendingError extends TutanotaError {
 	data: {

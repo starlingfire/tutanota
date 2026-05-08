@@ -1,4 +1,4 @@
-import { elementIdPart, entityUpdateUtils, GENERATED_MIN_ID, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, entityUpdateUtils, GENERATED_MIN_ID, isSameId, tutanotaTypeRefs } from "../../../meta"
 import { assertNotNull, first, isEmpty } from "@tutao/utils"
 import { NativeMailImportFacade } from "../../../native-bridge/common/generatedipc/NativeMailImportFacade.js"
 import { CredentialsProvider } from "../../../common/misc/credentials/CredentialsProvider"

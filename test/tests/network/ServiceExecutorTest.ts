@@ -15,7 +15,7 @@ import {
 	ServerModelUntypedInstance,
 	sysTypeRefs,
 	TypeModelResolver,
-} from "@tutao/typerefs"
+} from "../../../src/meta"
 import { deepEqual } from "@tutao/utils"
 import { ProgrammingError } from "@tutao/app-env"
 import { LoginIncompleteError } from "../../../src/network/error/LoginIncompleteError.js"

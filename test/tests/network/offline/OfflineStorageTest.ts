@@ -23,11 +23,11 @@ import {
 	Type as TypeId,
 	TypeModelResolver,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../../../../src/meta"
 import { assertNotNull, downcast, getDayShifted, getFirstOrThrow, lastThrow, mapNullable, promiseMap, typedKeys } from "@tutao/utils"
 import { DateProvider } from "../../../../src/utils/DateProvider.js"
 import { OfflineStorageMigrator } from "../../../../src/local-store/OfflineStorageMigrator.js"
-import { SqlType, untagSqlObject } from "../../../../src/typerefs/SqlValue.js"
+import { SqlType, untagSqlObject } from "../../../../src/meta/SqlValue.js"
 import { AccountType, FREE_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS, MailSetKind } from "@tutao/app-env"
 import { DesktopSqlCipher } from "../../../../src/common/desktop/db/DesktopSqlCipher.js"
 import { clientInitializedTypeModelResolver, createTestEntity, IdGenerator, modelMapperFromTypeModelResolver, removeOriginals } from "../../TestUtils.js"

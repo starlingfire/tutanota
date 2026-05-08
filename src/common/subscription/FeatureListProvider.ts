@@ -2,7 +2,7 @@ import Stream from "mithril/stream"
 import { TranslationKey } from "../misc/LanguageViewModel"
 import { PaymentInterval } from "./utils/PriceUtils.js"
 import { downcast, getFromMap } from "@tutao/utils"
-import { PlanTypeToName, sysTypeRefs } from "@tutao/typerefs"
+import { PlanTypeToName, sysTypeRefs } from "../../meta"
 import { AvailablePlans, isIOSApp, PlanName, PlanType } from "@tutao/app-env"
 
 let dataProvider: FeatureListProvider | null = null

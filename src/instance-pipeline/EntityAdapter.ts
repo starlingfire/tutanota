@@ -1,6 +1,6 @@
 import { assertNotNull, downcast, Nullable } from "@tutao/utils"
-import type { EncryptedParsedInstance, Entity, ServerModelEncryptedParsedInstance, ServerModelParsedInstance, TypeModel } from "@tutao/typerefs"
-import { AttributeModel, sysTypeRefs, TypeRef } from "@tutao/typerefs"
+import type { EncryptedParsedInstance, Entity, ServerModelEncryptedParsedInstance, ServerModelParsedInstance, TypeModel } from "../meta"
+import { AttributeModel, sysTypeRefs, TypeRef } from "../meta"
 import { ModelMapper } from "./ModelMapper"
 
 export class EntityAdapter implements Entity {

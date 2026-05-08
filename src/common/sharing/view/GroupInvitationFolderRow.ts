@@ -7,7 +7,7 @@ import { Icons } from "../../gui/base/icons/Icons"
 import type { AllIcons } from "../../gui/base/Icon"
 import { IconButton } from "../../gui/base/IconButton.js"
 import { getMailAddressDisplayText } from "../../mailFunctionality/SharedMailUtils.js"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../meta"
 
 export type GroupInvitationFolderRowAttrs = {
 	invitation: sysTypeRefs.ReceivedGroupInvitation

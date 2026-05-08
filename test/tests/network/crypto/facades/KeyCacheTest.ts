@@ -6,7 +6,7 @@ import * as restError from "@tutao/rest-client/error"
 import { object } from "testdouble"
 import { KeyVersion } from "@tutao/utils"
 import { CryptoError } from "@tutao/crypto/error"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../../src/meta"
 
 o.spec("KeyCacheTest", function () {
 	let keyCache: KeyCache

@@ -12,7 +12,7 @@ import { px } from "../gui/size"
 import { styles } from "../gui/styles"
 import { MessageBanner } from "../gui/base/MessageBanner"
 import { Icons } from "../gui/base/icons/Icons"
-import { PlanTypeToName } from "@tutao/typerefs"
+import { PlanTypeToName } from "../../meta"
 import { AvailablePlanType, PlanType } from "@tutao/app-env"
 
 export class PlanSelectorPage implements ClassComponent<WizardStepComponentAttrs<SignupViewModel>> {

@@ -1,5 +1,5 @@
 import { ContactIndexerBackend } from "./ContactIndexerBackend"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { OfflineStoragePersistence } from "./OfflineStoragePersistence"
 import { EntityClient } from "../../../network/EntityClient"
 

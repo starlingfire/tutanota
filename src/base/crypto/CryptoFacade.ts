@@ -39,7 +39,7 @@ import {
 	sysTypeRefs,
 	tutanotaTypeRefs,
 	TypeModelResolver,
-} from "@tutao/typerefs"
+} from "../../meta"
 import { RestClientInterface, restError } from "@tutao/rest-client"
 import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
 import {

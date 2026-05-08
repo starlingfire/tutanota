@@ -1,6 +1,6 @@
-import { entityUpdateUtils, ListElementEntity, SomeEntity } from "@tutao/typerefs"
+import { entityUpdateUtils, ListElementEntity, SomeEntity } from "../../../../meta"
 import { ProgrammingError } from "@tutao/app-env"
-import { TypeRef } from "@tutao/typerefs"
+import { TypeRef } from "../../../../meta"
 import { EntityRestCache } from "../../../../network/EntityRestCacheInterface"
 import { EntityRestClientLoadOptions } from "../../../../network/EntityRestClient"
 

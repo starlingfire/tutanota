@@ -1,5 +1,5 @@
 import { LoginController } from "../api/main/LoginController.js"
-import { createDataFile, sysTypeRefs } from "@tutao/typerefs"
+import { createDataFile, sysTypeRefs } from "../../meta"
 import { assertNotNull, mapNullable, pad, promiseMap, renderCsv, splitInChunks, stringToUtf8Uint8Array } from "@tutao/utils"
 import { EntityClient } from "../../network/EntityClient.js"
 import { FileController } from "../file/FileController.js"

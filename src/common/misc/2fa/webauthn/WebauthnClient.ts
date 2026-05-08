@@ -4,7 +4,7 @@ import { WebAuthnFacade } from "../../../../native-bridge/common/generatedipc/We
 import { WebauthnKeyDescriptor } from "../../../../native-bridge/common/generatedipc/WebauthnKeyDescriptor.js"
 import { Const } from "@tutao/app-env"
 import { DomainConfigProvider } from "../../../api/common/DomainConfigProvider.js"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../meta"
 import { getApiBaseUrl } from "@tutao/app-env"
 
 /** Web authentication entry point for the rest of the app. */

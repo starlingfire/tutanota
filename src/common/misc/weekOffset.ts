@@ -1,5 +1,5 @@
 import { WeekStart } from "@tutao/app-env"
-import { getWeekStart, tutanotaTypeRefs } from "@tutao/typerefs"
+import { getWeekStart, tutanotaTypeRefs } from "../../meta"
 
 /** Start of the week offset relative to Sunday (forward). */
 export function getStartOfTheWeekOffset(weekStart: WeekStart): number {

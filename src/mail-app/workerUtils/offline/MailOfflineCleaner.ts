@@ -9,7 +9,7 @@ import {
 	listIdPart,
 	sysTypeRefs,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import { OfflineStorage, OfflineStorageCleaner } from "../../../local-store/OfflineStorage.js"
 import { AccountType, daysToMillis } from "@tutao/app-env"
 

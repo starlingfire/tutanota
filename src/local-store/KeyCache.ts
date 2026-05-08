@@ -1,6 +1,6 @@
 import { getFromMap, neverNull } from "@tutao/utils"
 import { Aes256Key, cryptoUtils, VersionedKey } from "@tutao/crypto"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../meta"
 
 /**
  * A cache for decrypted current keys of each group. Encrypted keys are stored on membership.symEncGKey.

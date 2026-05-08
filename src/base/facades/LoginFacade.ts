@@ -24,7 +24,7 @@ import {
 	sysTypeRefs,
 	tutanotaTypeRefs,
 	TypeModelResolver,
-} from "@tutao/typerefs"
+} from "../../meta"
 import {
 	assertWorkerOrNode,
 	CancelledError,
@@ -77,7 +77,7 @@ import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
 import { CacheStorageLateInitializer, SessionTypeProvider } from "../../local-store/types.js"
 import { Argon2idFacade } from "../crypto/WasmArgon2idFacade"
 import { CacheManagementInterface } from "../../local-store/CacheManagementInterface"
-import { User } from "../../typerefs/entities/sys/TypeRefs"
+import { User } from "../../meta/entities/sys/TypeRefs"
 import { EventBusClient } from "../../network/EventBusClient"
 import { CacheMode, EntityRestClient } from "../../network/EntityRestClient"
 import { ConnectMode, Credentials } from "../../network/Constants"

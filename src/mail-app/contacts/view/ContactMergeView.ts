@@ -9,7 +9,7 @@ import { formatContactDate } from "../../../common/contactsFunctionality/Contact
 import { defer, DeferredObject, delay, downcast, Thunk } from "@tutao/utils"
 import { HtmlEditor, HtmlEditorMode } from "../../../common/gui/editor/HtmlEditor"
 import { ButtonType } from "../../../common/gui/base/Button.js"
-import { getContactSocialType, tutanotaTypeRefs } from "@tutao/typerefs"
+import { getContactSocialType, tutanotaTypeRefs } from "../../../meta"
 import { getContactAddressTypeLabel, getContactPhoneNumberTypeLabel, getContactSocialTypeLabel } from "./ContactGuiUtils"
 import { LegacyTextField } from "../../../common/gui/base/LegacyTextField.js"
 import { TextDisplayArea } from "../../../common/gui/base/TextDisplayArea"

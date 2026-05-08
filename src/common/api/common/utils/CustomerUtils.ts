@@ -1,4 +1,4 @@
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../meta"
 import { FeatureType } from "@tutao/app-env"
 
 export function getWhitelabelDomainInfo(customerInfo: sysTypeRefs.CustomerInfo, domainName?: string): sysTypeRefs.DomainInfo | null {

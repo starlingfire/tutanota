@@ -5,7 +5,7 @@ import { DropDownSelector, SelectorItemList } from "../gui/base/DropDownSelector
 import { deviceConfig } from "../misc/DeviceConfig.js"
 import { TimeFormat, WeekStart } from "@tutao/app-env"
 import { downcast, incrementDate, noOp, ofClass, promiseMap } from "@tutao/utils"
-import { entityUpdateUtils, tutanotaTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, tutanotaTypeRefs } from "../../meta"
 import { getHourCycle } from "../../common/misc/Formatter"
 import { ThemeId, themeOptions, ThemePreference } from "../../common/gui/theme"
 import type { UpdatableSettingsViewer } from "./Interfaces.js"

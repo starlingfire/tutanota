@@ -9,7 +9,7 @@ import {
 	isSameId,
 	listIdPart,
 	tutanotaTypeRefs,
-} from "@tutao/typerefs"
+} from "../../../meta"
 import { EntityClient } from "../../../network/EntityClient"
 import { ConversationPrefProvider } from "../view/ConversationViewModel"
 import { assertMainOrNode, OperationType } from "@tutao/app-env"

@@ -21,7 +21,7 @@ import { createTestEntity } from "../../../TestUtils.js"
 import { CryptoProtocolVersion, GroupType, ProgrammingError, PublicKeyIdentifierType, TutanotaError } from "@tutao/app-env"
 import { CryptoError } from "@tutao/crypto/error"
 import { AdminKeyLoaderFacade } from "../../../../../src/base/crypto/AdminKeyLoaderFacade"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../../../src/meta"
 
 const { anything, argThat, captor } = matchers
 

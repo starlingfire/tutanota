@@ -12,7 +12,7 @@ import {
 	sortCompareByReverseId,
 	sysTypeRefs,
 	timestampToGeneratedId,
-} from "@tutao/typerefs"
+} from "../../meta"
 import stream from "mithril/stream"
 import { formatDateTime } from "../../common/misc/Formatter"
 import { Dialog } from "../../common/gui/base/Dialog"

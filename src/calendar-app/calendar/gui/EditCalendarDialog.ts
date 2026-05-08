@@ -17,7 +17,7 @@ import { ColorPickerView } from "../../../common/gui/base/colorPicker/ColorPicke
 import { generateRandomColor } from "./CalendarGuiUtils.js"
 import { GroupNameData } from "../../../common/sharing/model/GroupSettingsModel"
 import { GroupSettingNameInputFields } from "../../../common/sharing/view/GroupSettingNameInputFields"
-import { clone } from "@tutao/typerefs"
+import { clone } from "../../../meta"
 
 export type CalendarProperties = {
 	nameData: GroupNameData

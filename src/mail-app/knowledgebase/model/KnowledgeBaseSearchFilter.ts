@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { search } from "../../../common/api/common/utils/PlainTextSearch.js"
 
 export function knowledgeBaseSearch(

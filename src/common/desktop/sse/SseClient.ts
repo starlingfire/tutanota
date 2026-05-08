@@ -5,7 +5,7 @@ import { Scheduler } from "../../api/common/utils/Scheduler.js"
 import { ProgrammingError } from "@tutao/app-env"
 
 import { newPromise } from "@tutao/utils"
-import { reverse } from "@tutao/typerefs"
+import { reverse } from "../../../meta"
 
 const log = makeTaggedLogger("[SSE]")
 

@@ -1,6 +1,6 @@
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
-import { isSameTypeRef, listIdPart, tutanotaTypeRefs } from "@tutao/typerefs"
+import { isSameTypeRef, listIdPart, tutanotaTypeRefs } from "../../../meta"
 import { assertMainOrNode, NOTHING_INDEXED_TIMESTAMP, ProgrammingError } from "@tutao/app-env"
 import { DbError } from "../../../common/api/common/error/DbError"
 import type { SearchIndexStateInfo, SearchRestriction, SearchResult } from "../../../common/api/worker/search/SearchTypes"

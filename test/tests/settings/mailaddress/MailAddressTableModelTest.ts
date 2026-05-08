@@ -11,7 +11,7 @@ import { noOp } from "@tutao/utils"
 import { UpgradeRequiredError } from "../../../../src/common/api/main/UpgradeRequiredError.js"
 import { UserError } from "../../../../src/common/api/main/UserError.js"
 import { createTestEntity } from "../../TestUtils.js"
-import { clone, sysTypeRefs } from "@tutao/typerefs"
+import { clone, sysTypeRefs } from "../../../../src/meta"
 import { PlanType } from "../../../../src/app-env"
 
 o.spec("MailAddressTableModel", function () {

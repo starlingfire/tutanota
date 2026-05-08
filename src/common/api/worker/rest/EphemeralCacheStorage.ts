@@ -18,7 +18,7 @@ import {
 	Type as TypeId,
 	TypeModel,
 	TypeRef,
-} from "@tutao/typerefs"
+} from "../../../../meta"
 import { assertNotNull, filterNull, getFromMap, Nullable, remove } from "@tutao/utils"
 import { CustomCacheHandlerMap } from "../../../../local-store/CustomCacheHandler.js"
 import { ProgrammingError } from "@tutao/app-env"

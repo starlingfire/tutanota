@@ -1,5 +1,5 @@
 import { Request } from "../../../native-bridge/shared/MessageTypes"
-import { TaggedSqlValue } from "@tutao/typerefs"
+import { TaggedSqlValue } from "../../../meta"
 import { Worker } from "node:worker_threads"
 import { MessageDispatcher } from "../../../native-bridge/shared/MessageDispatcher.js"
 import { SqlCipherCommandNames, WorkerLogCommandNames } from "../sqlworker.js"

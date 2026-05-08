@@ -1,4 +1,4 @@
-import { entityUpdateUtils, getElementId, getEtId, getLetId, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, getElementId, getEtId, getLetId, isSameId, tutanotaTypeRefs } from "../../../meta"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { knowledgeBaseSearch } from "./KnowledgeBaseSearchFilter.js"
 import type { LanguageCode } from "../../../common/misc/LanguageViewModel.js"

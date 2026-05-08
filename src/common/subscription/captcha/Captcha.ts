@@ -1,5 +1,5 @@
 import { locator } from "../../api/main/CommonLocator.js"
-import { sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { sysServices, sysTypeRefs } from "../../../meta"
 import { deviceConfig } from "../../misc/DeviceConfig.js"
 import * as restError from "@tutao/rest-client/error"
 import { Dialog } from "../../gui/base/Dialog.js"

@@ -9,7 +9,7 @@ import {
 	isEmpty,
 	uint8ArrayToBase64,
 } from "@tutao/utils"
-import { elementIdPart, GENERATED_MAX_ID, sysServices, sysTypeRefs } from "@tutao/typerefs"
+import { elementIdPart, GENERATED_MAX_ID, sysServices, sysTypeRefs } from "../../../../../meta"
 import { _encryptKeyWithVersionedKey, aes256RandomKey, base64ToKey, keyToUint8Array, sha256Hash } from "@tutao/crypto"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
 import { CryptoFacade } from "../../../../../base/crypto/CryptoFacade.js"

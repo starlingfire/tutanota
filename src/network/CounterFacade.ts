@@ -1,6 +1,6 @@
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { IServiceExecutor } from "./ServiceRequest.js"
-import { monitorServices, monitorTypeRefs } from "@tutao/typerefs"
+import { monitorServices, monitorTypeRefs } from "../meta"
 import { CounterType } from "@tutao/app-env"
 
 assertWorkerOrNode()

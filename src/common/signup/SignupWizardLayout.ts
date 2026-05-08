@@ -19,7 +19,7 @@ import { PrimaryButton } from "../gui/base/buttons/VariantButtons.js"
 import { CAMPAIGN_NAME, shouldFixButtonPosition } from "../subscription/utils/PlanSelectorUtils"
 import { windowFacade } from "../misc/WindowFacade"
 import { SignupFlowStage, SignupFlowUsageTestController } from "../subscription/usagetest/UpgradeSubscriptionWizardUsageTestUtils"
-import { PlanTypeToName } from "@tutao/typerefs"
+import { PlanTypeToName } from "../../meta"
 import { AvailablePlanType, PlanType } from "@tutao/app-env"
 
 const INFO_BOX_TRANSITION_MS = 500

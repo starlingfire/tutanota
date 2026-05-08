@@ -4,11 +4,11 @@ import { DesktopAlarmStorage } from "./DesktopAlarmStorage.js"
 import { ExtendedNotificationMode } from "../../../native-bridge/common/generatedipc/ExtendedNotificationMode.js"
 import { SseStorage } from "./SseStorage.js"
 import { TutaSseFacade } from "./TutaSseFacade.js"
-import { ClientModelUntypedInstance, ServerModelUntypedInstance } from "@tutao/typerefs"
+import { ClientModelUntypedInstance, ServerModelUntypedInstance } from "../../../meta"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { base64ToKey } from "@tutao/crypto"
 import { log } from "../DesktopLog"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../meta"
 
 export class DesktopNativePushFacade implements NativePushFacade {
 	constructor(

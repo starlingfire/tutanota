@@ -1,23 +1,16 @@
 import type { DesktopConfig } from "../config/DesktopConfig"
 import { DesktopNativeCryptoFacade } from "../DesktopNativeCryptoFacade"
-import {
-	AttributeModel,
-	ClientModelUntypedInstance,
-	ClientTypeModelResolver,
-	elementIdPart,
-	ServerModelUntypedInstance,
-	UntypedInstance,
-} from "@tutao/typerefs"
+import { AttributeModel, ClientModelUntypedInstance, ClientTypeModelResolver, elementIdPart, ServerModelUntypedInstance, UntypedInstance } from "../../../meta"
 import { DesktopConfigKey } from "../../../app-env/ConfigKeys"
 import type { DesktopKeyStoreFacade } from "../DesktopKeyStoreFacade.js"
 import { assertNotNull, base64ToUint8Array, findAllAndRemove, uint8ArrayToBase64 } from "@tutao/utils"
 import { log } from "../DesktopLog"
 import { AesKey, base64ToKey, decryptKey, keyToBase64, uint8ArrayToKey } from "@tutao/crypto"
 import { InstancePipeline } from "@tutao/instance-pipeline"
-import { hasError } from "@tutao/typerefs"
+import { hasError } from "../../../meta"
 import { CryptoError } from "@tutao/crypto/error"
 import { EncryptedAlarmNotification } from "../../../native-bridge/common/EncryptedAlarmNotification"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../../../meta"
 
 /**
  * manages session keys used for decrypting alarm notifications, encrypting & persisting them to disk

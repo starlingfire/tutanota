@@ -3,7 +3,7 @@ import ColumnEmptyMessageBox from "../../../common/gui/base/ColumnEmptyMessageBo
 import { lang, Translation } from "../../../common/misc/LanguageViewModel"
 import { theme } from "../../../common/gui/theme"
 import { assertMainOrNode } from "@tutao/app-env"
-import { tutanotaTypeRefs } from "@tutao/typerefs"
+import { tutanotaTypeRefs } from "../../../meta"
 import { Button, ButtonType } from "../../../common/gui/base/Button.js"
 import { Icons } from "../../../common/gui/base/icons/Icons"
 

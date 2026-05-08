@@ -1,7 +1,7 @@
 import { KeyVersion, Versioned } from "@tutao/utils"
 import { PublicKeyIdentifierType, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/app-env"
 import { PublicKey, PublicKeyIdentifier } from "@tutao/crypto"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { sysTypeRefs } from "../meta"
 
 export type MaybeSignedPublicKey = { publicKey: Versioned<PublicKey>; signature: sysTypeRefs.PublicKeySignature | null }
 

@@ -25,7 +25,7 @@ import {
 	TypeModelResolver,
 	TypeRef,
 	UntypedInstance,
-} from "@tutao/typerefs"
+} from "../meta"
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { assertNotNull, Category, downcast, lazy, Mapper, Nullable, ofClass, promiseMap, splitInChunks, syncMetrics } from "@tutao/utils"
 import { assertWorkerOrNode } from "@tutao/app-env"

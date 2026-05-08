@@ -3,7 +3,7 @@ import { assertMainOrNode, BookingItemFeatureType, GroupType, OperationType, Uns
 import { Dialog } from "../gui/base/Dialog.js"
 import { formatDateWithMonth, formatStorageSize } from "../misc/Formatter.js"
 import { lang } from "../misc/LanguageViewModel.js"
-import { entityUpdateUtils, isSameId, sysTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, isSameId, sysTypeRefs } from "../../meta"
 import { asyncFind, getFirstOrThrow, LazyLoaded, neverNull, ofClass, promiseMap } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { ColumnWidth, Table, TableAttrs } from "../gui/base/Table.js"

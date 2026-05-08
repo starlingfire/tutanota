@@ -1,6 +1,6 @@
 //@bundleInto:common
 
-import { isFolderReadOnly, tutanotaTypeRefs } from "@tutao/typerefs"
+import { isFolderReadOnly, tutanotaTypeRefs } from "../../../meta"
 import { MailModel } from "./MailModel.js"
 import { FolderSystem } from "../../../common/api/common/mail/FolderSystem.js"
 import { MailSetKind, MailState, SystemFolderType } from "@tutao/app-env"

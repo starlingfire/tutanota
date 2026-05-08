@@ -10,17 +10,17 @@ import {
 	testTypeModel,
 	TestTypeRef,
 } from "../instance-pipeline/InstancePipelineTestUtils"
-import { ClientTypeReferenceResolver, PatchOperationType, ServerTypeReferenceResolver } from "@tutao/typerefs"
+import { ClientTypeReferenceResolver, PatchOperationType, ServerTypeReferenceResolver } from "../../../src/meta"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { aes256RandomKey } from "@tutao/crypto"
 import { assertNotNull, base64ToUint8Array, uint8ArrayToBase64 } from "@tutao/utils"
-import { GENERATED_MAX_ID, GENERATED_MIN_ID } from "@tutao/typerefs"
-import { sysTypeRefs } from "@tutao/typerefs"
+import { GENERATED_MAX_ID, GENERATED_MIN_ID } from "../../../src/meta"
+import { sysTypeRefs } from "../../../src/meta"
 import { createTestEntityWithDummyResolver } from "../TestUtils"
-import { ClientModelEncryptedParsedInstance, ClientTypeModel } from "@tutao/typerefs"
-import { AttributeModel } from "@tutao/typerefs"
-import { ValueType } from "@tutao/typerefs"
-import { areValuesDifferent, computePatches } from "@tutao/typerefs"
+import { ClientModelEncryptedParsedInstance, ClientTypeModel } from "../../../src/meta"
+import { AttributeModel } from "../../../src/meta"
+import { ValueType } from "../../../src/meta"
+import { areValuesDifferent, computePatches } from "../../../src/meta"
 import { object } from "testdouble"
 
 o.spec("computePatches", function () {

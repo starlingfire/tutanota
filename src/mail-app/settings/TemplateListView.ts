@@ -1,7 +1,7 @@
 import m, { Children } from "mithril"
 
 import { showTemplateEditor } from "./TemplateEditor"
-import { entityUpdateUtils, isSameId, tutanotaTypeRefs } from "@tutao/typerefs"
+import { entityUpdateUtils, isSameId, tutanotaTypeRefs } from "../../meta"
 import { EntityClient } from "../../network/EntityClient"
 import { searchInTemplates, TEMPLATE_SHORTCUT_PREFIX } from "../templates/model/TemplatePopupModel"
 import { hasCapabilityOnGroup } from "../../common/sharing/GroupUtils"

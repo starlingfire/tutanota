@@ -12,7 +12,7 @@ import path from "node:path"
 import { DateProvider } from "../../../../src/utils/DateProvider.js"
 import { ExportError } from "../../../../src/common/api/common/error/ExportError"
 import { DesktopExportLock, LockResult } from "../../../../src/common/desktop/export/DesktopExportLock"
-import { elementIdPart, MailboxExportState } from "@tutao/typerefs"
+import { elementIdPart, MailboxExportState } from "../../../../src/meta"
 
 function enoentError() {
 	const err = new Error()
