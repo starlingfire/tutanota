@@ -6,7 +6,6 @@ import {
 	baseTypeRefs,
 	ClientModelUntypedInstance,
 	ClientTypeModel,
-	computePatchPayload,
 	elementIdPart,
 	Entity,
 	entityUpdateUtils,
@@ -44,6 +43,7 @@ import {
 	typeModelToRestPath,
 } from "@tutao/instance-pipeline"
 import { CryptoNetworkHelper } from "./CryptoNetworkHelper"
+import { computePatchPayload as computePatchPayloadReal } from "../instance-pipeline/PatchGenerator"
 
 assertWorkerOrNode()
 
@@ -201,10 +201,6 @@ export interface EntityRestInterface {
  *
  */
 export class EntityRestClient implements EntityRestInterface {
-	get _crypto(): CryptoNetworkHelper {
-		return this.lazyCrypto()
-	}
-
 	constructor(
 		private readonly authDataProvider: LoggedInUserProvider,
 		private readonly restClient: RestClient,
@@ -214,6 +210,10 @@ export class EntityRestClient implements EntityRestInterface {
 		private readonly typeModelResolver: TypeModelResolver,
 		private readonly sessionKeyResolver: lazy<SessionKeyResolver>,
 	) {}
+
+	get _crypto(): CryptoNetworkHelper {
+		return this.lazyCrypto()
+	}
 
 	async loadParsedInstance<T extends SomeEntity>(
 		typeRef: TypeRef<T>,
@@ -364,55 +364,6 @@ export class EntityRestClient implements EntityRestInterface {
 	): Promise<Array<T>> {
 		const parsedInstances = await this.loadMultipleParsedInstances(typeRef, listId, elementIds, ownerEncSessionKeyProvider, opts)
 		return await this.mapInstancesToEntity(typeRef, parsedInstances)
-	}
-
-	private async loadMultipleBlobElements(
-		archiveId: Id | null,
-		queryParams: { ids: string },
-		headers: Dict | undefined,
-		path: string,
-		typeRef: TypeRef<any>,
-		opts: EntityRestClientLoadOptions = {},
-	): Promise<string> {
-		if (archiveId == null) {
-			throw new Error("archiveId must be set to load BlobElementTypes")
-		}
-		const doBlobRequest = async () => {
-			const blobServerAccessInfo = await this.blobAccessTokenFacade.requestReadTokenArchive(archiveId)
-			const additionalRequestParams = Object.assign(
-				{},
-				headers, // prevent CORS request due to non standard header usage
-				queryParams,
-			)
-			const allParams = await this.blobAccessTokenFacade.createQueryParams(blobServerAccessInfo, additionalRequestParams, typeRef)
-
-			let serversToTry = blobServerAccessInfo.servers
-			if (opts.baseUrl) {
-				const preferredServer = blobServerAccessInfo.servers.find((server) => server.url === opts.baseUrl)
-
-				if (preferredServer) {
-					// preferredServer takes precedence over the rest
-					serversToTry = [preferredServer].concat(blobServerAccessInfo.servers.filter((server) => server.url !== opts.baseUrl))
-				}
-			}
-
-			return tryServers(
-				serversToTry,
-				async (serverUrl) =>
-					this.restClient.request(path, HttpMethod.GET, {
-						queryParams: allParams,
-						headers: {}, // prevent CORS request due to non standard header usage
-						responseType: MediaType.Json,
-						baseUrl: serverUrl,
-						noCORS: true,
-						suspensionBehavior: opts.suspensionBehavior,
-					}),
-				`can't load instances from server `,
-			)
-		}
-		const doEvictToken = () => this.blobAccessTokenFacade.evictArchiveToken(archiveId)
-
-		return doBlobRequestWithRetry(doBlobRequest, doEvictToken)
 	}
 
 	async _handleLoadResult<T extends SomeEntity>(
@@ -587,7 +538,7 @@ export class EntityRestClient implements EntityRestInterface {
 		const encryptedParsedInstance = await this.instancePipeline.cryptoMapper.encryptParsedInstance(clientTypeModel, parsedInstance, sessionKey)
 		const untypedInstance = await this.instancePipeline.typeMapper.applyDbTypes(clientTypeModel, encryptedParsedInstance)
 		// figure out differing fields and build the PATCH request payload
-		const patchList = await computePatchPayload(
+		const patchList = await computePatchPayloadReal(
 			originalParsedInstance,
 			parsedInstance,
 			untypedInstance,
@@ -709,6 +660,55 @@ export class EntityRestClient implements EntityRestInterface {
 
 	getRestClient(): RestClient {
 		return this.restClient
+	}
+
+	private async loadMultipleBlobElements(
+		archiveId: Id | null,
+		queryParams: { ids: string },
+		headers: Dict | undefined,
+		path: string,
+		typeRef: TypeRef<any>,
+		opts: EntityRestClientLoadOptions = {},
+	): Promise<string> {
+		if (archiveId == null) {
+			throw new Error("archiveId must be set to load BlobElementTypes")
+		}
+		const doBlobRequest = async () => {
+			const blobServerAccessInfo = await this.blobAccessTokenFacade.requestReadTokenArchive(archiveId)
+			const additionalRequestParams = Object.assign(
+				{},
+				headers, // prevent CORS request due to non standard header usage
+				queryParams,
+			)
+			const allParams = await this.blobAccessTokenFacade.createQueryParams(blobServerAccessInfo, additionalRequestParams, typeRef)
+
+			let serversToTry = blobServerAccessInfo.servers
+			if (opts.baseUrl) {
+				const preferredServer = blobServerAccessInfo.servers.find((server) => server.url === opts.baseUrl)
+
+				if (preferredServer) {
+					// preferredServer takes precedence over the rest
+					serversToTry = [preferredServer].concat(blobServerAccessInfo.servers.filter((server) => server.url !== opts.baseUrl))
+				}
+			}
+
+			return tryServers(
+				serversToTry,
+				async (serverUrl) =>
+					this.restClient.request(path, HttpMethod.GET, {
+						queryParams: allParams,
+						headers: {}, // prevent CORS request due to non standard header usage
+						responseType: MediaType.Json,
+						baseUrl: serverUrl,
+						noCORS: true,
+						suspensionBehavior: opts.suspensionBehavior,
+					}),
+				`can't load instances from server `,
+			)
+		}
+		const doEvictToken = () => this.blobAccessTokenFacade.evictArchiveToken(archiveId)
+
+		return doBlobRequestWithRetry(doBlobRequest, doEvictToken)
 	}
 
 	private async parseSetupMultiple(result: Array<UntypedInstance>): Promise<Array<Id>> {

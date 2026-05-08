@@ -10,18 +10,59 @@ import {
 	testTypeModel,
 	TestTypeRef,
 } from "../instance-pipeline/InstancePipelineTestUtils"
-import { ClientTypeReferenceResolver, PatchOperationType, ServerTypeReferenceResolver } from "../../../src/meta"
+import areValuesDifferentReal1 from "../../../src/meta"
+import areValuesDifferentReal2 from "../../../src/meta"
+import areValuesDifferentReal3 from "../../../src/meta"
+import areValuesDifferentReal4 from "../../../src/meta"
+import areValuesDifferentReal5 from "../../../src/meta"
+import areValuesDifferentReal6 from "../../../src/meta"
+import areValuesDifferentReal7 from "../../../src/meta"
+import areValuesDifferentReal8 from "../../../src/meta"
+import areValuesDifferentReal9 from "../../../src/meta"
+import areValuesDifferentReal10 from "../../../src/meta"
+import areValuesDifferentReal11 from "../../../src/meta"
+import areValuesDifferentReal12 from "../../../src/meta"
+import areValuesDifferentReal13 from "../../../src/meta"
+import areValuesDifferentReal14 from "../../../src/meta"
+import areValuesDifferentReal15 from "../../../src/meta"
+import areValuesDifferentReal16 from "../../../src/meta"
+import areValuesDifferentReal17 from "../../../src/meta"
+import computePatchesReal1 from "../../../src/meta"
+import computePatchesReal2 from "../../../src/meta"
+import computePatchesReal3 from "../../../src/meta"
+import computePatchesReal4 from "../../../src/meta"
+import computePatchesReal5 from "../../../src/meta"
+import computePatchesReal6 from "../../../src/meta"
+import computePatchesReal7 from "../../../src/meta"
+import computePatchesReal8 from "../../../src/meta"
+import computePatchesReal9 from "../../../src/meta"
+import computePatchesReal10 from "../../../src/meta"
+import computePatchesReal11 from "../../../src/meta"
+import computePatchesReal12 from "../../../src/meta"
+import computePatchesReal13 from "../../../src/meta"
+import computePatchesReal14 from "../../../src/meta"
+import computePatchesReal15 from "../../../src/meta"
+import computePatchesReal16 from "../../../src/meta"
+import computePatchesReal17 from "../../../src/meta"
+import computePatchesReal18 from "../../../src/meta"
+import computePatchesReal19, {
+	AttributeModel,
+	ClientModelEncryptedParsedInstance,
+	ClientTypeModel,
+	ClientTypeReferenceResolver,
+	GENERATED_MAX_ID,
+	GENERATED_MIN_ID,
+	PatchOperationType,
+	ServerTypeReferenceResolver,
+	sysTypeRefs,
+	ValueType,
+} from "../../../src/meta"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { aes256RandomKey } from "@tutao/crypto"
 import { assertNotNull, base64ToUint8Array, uint8ArrayToBase64 } from "@tutao/utils"
-import { GENERATED_MAX_ID, GENERATED_MIN_ID } from "../../../src/meta"
-import { sysTypeRefs } from "../../../src/meta"
 import { createTestEntityWithDummyResolver } from "../TestUtils"
-import { ClientModelEncryptedParsedInstance, ClientTypeModel } from "../../../src/meta"
-import { AttributeModel } from "../../../src/meta"
-import { ValueType } from "../../../src/meta"
-import { areValuesDifferent, computePatches } from "../../../src/meta"
 import { object } from "testdouble"
+import { areValuesDifferent as areValuesDifferentReal, computePatches as computePatchesReal } from "../../../src/instance-pipeline/PatchGenerator"
 
 o.spec("computePatches", function () {
 	const dummyTypeReferenceResolver = dummyResolver as ClientTypeReferenceResolver
@@ -39,7 +80,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		const objectDiff = await computePatches(
+		const objectDiff = await computePatchesReal19(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -59,7 +100,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		const objectDiff = await computePatches(
+		const objectDiff = await computePatchesReal18(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -84,7 +125,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		const objectDiff = await computePatches(
+		const objectDiff = await computePatchesReal17(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -103,7 +144,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		const objectDiff = await computePatches(
+		const objectDiff = await computePatchesReal16(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -130,7 +171,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		const objectDiff = await computePatches(
+		const objectDiff = await computePatchesReal15(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -160,7 +201,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		const objectDiff = await computePatches(
+		const objectDiff = await computePatchesReal14(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -185,7 +226,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal13(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -218,7 +259,7 @@ o.spec("computePatches", function () {
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
 
-		const objectDiff = await computePatches(
+		const objectDiff = await computePatchesReal12(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -243,7 +284,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal11(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -268,7 +309,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal10(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -293,7 +334,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal9(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -340,7 +381,7 @@ o.spec("computePatches", function () {
 		const testAssociationSecondEncryptedInstance = (
 			AttributeModel.getAttribute(currentEncryptedParsedInstance, "testAssociation", testTypeModel) as Array<ClientModelEncryptedParsedInstance>
 		)[2]
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal8(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -394,7 +435,7 @@ o.spec("computePatches", function () {
 		const testAssociationFirstEncryptedInstance = encryptedAssociationArray[0]
 		const testAssociationSecondEncryptedInstance = encryptedAssociationArray[1]
 		const testAssociationOriginalEncryptedInstance = encryptedAssociationArray[2]
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal7(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -423,7 +464,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal6(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -449,7 +490,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal5(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -474,7 +515,7 @@ o.spec("computePatches", function () {
 		const originalParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, assertNotNull(testEntity._original))
 		const currentParsedInstance = await dummyInstancePipeline.modelMapper.mapToClientModelParsedInstance(TestTypeRef, testEntity)
 		const currentUntypedInstance = await dummyInstancePipeline.mapAndEncrypt(TestTypeRef, testEntity, sk)
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal4(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -519,7 +560,7 @@ o.spec("computePatches", function () {
 				testAggregateModel,
 			) as Array<ClientModelEncryptedParsedInstance>
 		)[0]
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal3(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -561,7 +602,7 @@ o.spec("computePatches", function () {
 				testAggregateModel,
 			) as Array<ClientModelEncryptedParsedInstance>
 		)[0]
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal2(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -606,7 +647,7 @@ o.spec("computePatches", function () {
 			) as Array<ClientModelEncryptedParsedInstance>
 		)[1]
 
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal1(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -637,7 +678,7 @@ o.spec("computePatches", function () {
 			sk,
 		)
 		const currentUntypedInstance = await dummyInstancePipeline.typeMapper.applyDbTypes(testTypeModel as ClientTypeModel, currentEncryptedParsedInstance)
-		let objectDiff = await computePatches(
+		let objectDiff = await computePatchesReal(
 			originalParsedInstance,
 			currentParsedInstance,
 			currentUntypedInstance,
@@ -696,22 +737,22 @@ o.spec("computePatches", function () {
 })
 
 o("areValuesDifferent works as expected", function () {
-	o(areValuesDifferent(ValueType.String, "example", "example")).equals(false)
-	o(areValuesDifferent(ValueType.String, "example", "different")).equals(true)
-	o(areValuesDifferent(ValueType.Number, 123, 123)).equals(false)
-	o(areValuesDifferent(ValueType.Number, 123, 456)).equals(true)
-	o(areValuesDifferent(ValueType.Bytes, base64ToUint8Array("byte"), base64ToUint8Array("byte"))).equals(false)
-	o(areValuesDifferent(ValueType.Bytes, base64ToUint8Array("byte"), base64ToUint8Array("diffbyte"))).equals(true)
-	o(areValuesDifferent(ValueType.Date, new Date(2025, 6, 6), new Date(2025, 6, 6))).equals(false)
-	o(areValuesDifferent(ValueType.Date, new Date(2025, 6, 6), new Date(2025, 6, 5))).equals(true)
-	o(areValuesDifferent(ValueType.Boolean, true, true)).equals(false)
-	o(areValuesDifferent(ValueType.Boolean, true, false)).equals(true)
-	o(areValuesDifferent(ValueType.GeneratedId, GENERATED_MIN_ID, GENERATED_MIN_ID)).equals(false)
-	o(areValuesDifferent(ValueType.GeneratedId, GENERATED_MIN_ID, GENERATED_MAX_ID)).equals(true)
-	o(areValuesDifferent(ValueType.GeneratedId, [GENERATED_MIN_ID, GENERATED_MIN_ID], [GENERATED_MIN_ID, GENERATED_MIN_ID])).equals(false)
-	o(areValuesDifferent(ValueType.GeneratedId, [GENERATED_MIN_ID, GENERATED_MIN_ID], [GENERATED_MAX_ID, GENERATED_MAX_ID])).equals(true)
-	o(areValuesDifferent(ValueType.CustomId, "customId", "customId")).equals(false)
-	o(areValuesDifferent(ValueType.CustomId, "customId", "diffcustomId")).equals(true)
-	o(areValuesDifferent(ValueType.CompressedString, "compress string", "compress string")).equals(false)
-	o(areValuesDifferent(ValueType.CompressedString, "compress string", "compress different string")).equals(true)
+	o(areValuesDifferentReal17(ValueType.String, "example", "example")).equals(false)
+	o(areValuesDifferentReal16(ValueType.String, "example", "different")).equals(true)
+	o(areValuesDifferentReal15(ValueType.Number, 123, 123)).equals(false)
+	o(areValuesDifferentReal14(ValueType.Number, 123, 456)).equals(true)
+	o(areValuesDifferentReal13(ValueType.Bytes, base64ToUint8Array("byte"), base64ToUint8Array("byte"))).equals(false)
+	o(areValuesDifferentReal12(ValueType.Bytes, base64ToUint8Array("byte"), base64ToUint8Array("diffbyte"))).equals(true)
+	o(areValuesDifferentReal11(ValueType.Date, new Date(2025, 6, 6), new Date(2025, 6, 6))).equals(false)
+	o(areValuesDifferentReal10(ValueType.Date, new Date(2025, 6, 6), new Date(2025, 6, 5))).equals(true)
+	o(areValuesDifferentReal9(ValueType.Boolean, true, true)).equals(false)
+	o(areValuesDifferentReal8(ValueType.Boolean, true, false)).equals(true)
+	o(areValuesDifferentReal7(ValueType.GeneratedId, GENERATED_MIN_ID, GENERATED_MIN_ID)).equals(false)
+	o(areValuesDifferentReal6(ValueType.GeneratedId, GENERATED_MIN_ID, GENERATED_MAX_ID)).equals(true)
+	o(areValuesDifferentReal5(ValueType.GeneratedId, [GENERATED_MIN_ID, GENERATED_MIN_ID], [GENERATED_MIN_ID, GENERATED_MIN_ID])).equals(false)
+	o(areValuesDifferentReal4(ValueType.GeneratedId, [GENERATED_MIN_ID, GENERATED_MIN_ID], [GENERATED_MAX_ID, GENERATED_MAX_ID])).equals(true)
+	o(areValuesDifferentReal3(ValueType.CustomId, "customId", "customId")).equals(false)
+	o(areValuesDifferentReal2(ValueType.CustomId, "customId", "diffcustomId")).equals(true)
+	o(areValuesDifferentReal1(ValueType.CompressedString, "compress string", "compress string")).equals(false)
+	o(areValuesDifferentReal(ValueType.CompressedString, "compress string", "compress different string")).equals(true)
 })

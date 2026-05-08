@@ -1,29 +1,10 @@
 import { assertNotNull, lazyAsync } from "@tutao/utils"
-import { TypeRef, isSameTypeRefByAttr, isSameTypeRef, getTypeString, parseTypeString, isSameTypeRefNullable, AppNameEnum, type AppName } from "./TypeRef.js"
+import { type AppName, AppNameEnum, TypeRef } from "./TypeRef.js"
 import type { AttributeId, ClientTypeModel, ModelAssociation, ModelValue, ServerTypeModel } from "./EntityTypes"
 
 import { AssociationType, Cardinality, Type, ValueType } from "./EntityConstants.js"
-import { default as accountingModelInfo } from "./entities/accounting/ModelInfo.js"
-import { default as accountingTypeModels } from "./entities/accounting/TypeModels.js"
-import { default as storageModelInfo } from "./entities/storage/ModelInfo.js"
-import { default as storageTypeModels } from "./entities/storage/TypeModels.js"
-import { default as tutanotaModelInfo } from "./entities/tutanota/ModelInfo.js"
-import { default as tutanotaTypeModels } from "./entities/tutanota/TypeModels.js"
-import { default as usageModelInfo } from "./entities/usage/ModelInfo.js"
-import { default as usageTypeModels } from "./entities/usage/TypeModels.js"
-import { default as driveModelInfo } from "./entities/drive/ModelInfo.js"
-import { default as driveTypeModels } from "./entities/drive/TypeModels.js"
-import { default as baseModelInfo } from "./entities/base/ModelInfo.js"
-import { default as baseTypeModels } from "./entities/base/TypeModels.js"
-import { default as gossipModelInfo } from "./entities/gossip/ModelInfo.js"
-import { default as gossipTypeModels } from "./entities/gossip/TypeModels.js"
-import { default as monitorModelInfo } from "./entities/monitor/ModelInfo.js"
-import { default as monitorTypeModels } from "./entities/monitor/TypeModels.js"
-import { default as sysModelInfo } from "./entities/sys/ModelInfo.js"
-import { default as sysTypeModels } from "./entities/sys/TypeModels.js"
 
 import { isTest, ProgrammingError } from "@tutao/app-env"
-import { ApplicationTypesGetOut } from "./customTypes"
 
 export type ApplicationTypesHash = string
 export type ApplicationVersionSum = number
@@ -43,56 +24,18 @@ export type ClientModels = {
 }
 
 export class ClientModelInfo {
-	private static instance: ClientModelInfo = new ClientModelInfo()
-
-	/**
-	 * Get an instance. AVOID using it, you should inject this instead.
-	 */
-	public static getInstance(): ClientModelInfo {
-		return ClientModelInfo.instance
-	}
+	public constructor(
+		public readonly typeModels: ClientModels,
+		public readonly modelInfos: ModelInfos = this.modelInfos,
+	) {}
 
 	/**
 	 * Get a fresh instance for tests. Will fail outside of tests. Reusing the same instance in tests leads to
 	 * corrupted state so better be safe and use a fresh one.
 	 */
 	public static getNewInstanceForTestsOnly(): ClientModelInfo {
-		if (!isTest()) {
-			throw new ProgrammingError()
-		}
-		return new ClientModelInfo()
+		throw new ProgrammingError()
 	}
-
-	private constructor() {}
-
-	/**
-	 * Model maps are needed for static analysis and dead-code elimination.
-	 * We access most types through the TypeRef but also sometimes we include them completely dynamically (e.g. encryption of aggregates).
-	 * This means that we need to tell our bundler which ones do exist so that they are included.
-	 */
-	public typeModels: ClientModels = Object.freeze({
-		base: baseTypeModels,
-		sys: sysTypeModels,
-		tutanota: tutanotaTypeModels,
-		monitor: monitorTypeModels,
-		accounting: accountingTypeModels,
-		gossip: gossipTypeModels,
-		storage: storageTypeModels,
-		usage: usageTypeModels,
-		drive: driveTypeModels,
-	} as const)
-
-	public readonly modelInfos: ModelInfos = Object.freeze({
-		base: baseModelInfo,
-		sys: sysModelInfo,
-		tutanota: tutanotaModelInfo,
-		monitor: monitorModelInfo,
-		accounting: accountingModelInfo,
-		gossip: gossipModelInfo,
-		storage: storageModelInfo,
-		usage: usageModelInfo,
-		drive: driveModelInfo,
-	} as const)
 
 	public applicationVersionSum(): ApplicationVersionSum {
 		return Object.values(this.modelInfos).reduce((sum, i) => sum + i.version, 0)
@@ -133,18 +76,14 @@ export class ClientModelInfo {
 }
 
 export class ServerModelInfo {
-	private applicationTypesHash: ApplicationTypesHash | null = null
-	public typeModels: ServerModels | null = null
-
 	private static instance: ServerModelInfo | null
+	public typeModels: ServerModels | null = null
+	private applicationTypesHash: ApplicationTypesHash | null = null
 
-	public setCurrentHash(newHash: string) {
-		if (this.applicationTypesHash === newHash) {
-			return
-		}
-		this.typeModels = null
-		this.applicationTypesHash = newHash
-	}
+	private constructor(
+		private readonly clientModelInfo: ClientModelInfo,
+		private readonly fetcher: ServerTypeFetcher,
+	) {}
 
 	/**
 	 *  Get an instance. Might or might not be initialized.
@@ -178,10 +117,30 @@ export class ServerModelInfo {
 		return serverModelInfo
 	}
 
-	private constructor(
-		private readonly clientModelInfo: ClientModelInfo,
-		private readonly fetcher: ServerTypeFetcher,
-	) {}
+	public setCurrentHash(newHash: string) {
+		if (this.applicationTypesHash === newHash) {
+			return
+		}
+		this.typeModels = null
+		this.applicationTypesHash = newHash
+	}
+
+	public getApplicationTypesHash(): ApplicationTypesHash | null {
+		return this.applicationTypesHash
+	}
+
+	public async resolveServerTypeReference(typeRef: TypeRef<any>): Promise<ServerTypeModel> {
+		if (this.typeModels == null) {
+			const getOut = await this.fetcher(this.applicationTypesHash)
+			this.init(getOut)
+		}
+		const typeModel = assertNotNull(this.typeModels)[typeRef.app].types[typeRef.typeId]
+		if (typeModel == null) {
+			throw new Error("Cannot find TypeRef: " + JSON.stringify(typeRef))
+		} else {
+			return typeModel
+		}
+	}
 
 	private init({ applicationTypesHash, applicationTypesJson }: ApplicationTypesGetOut) {
 		const parsedApplicationTypesJson = JSON.parse(applicationTypesJson)
@@ -193,10 +152,6 @@ export class ServerModelInfo {
 
 		this.typeModels = newTypeModels
 		this.applicationTypesHash = applicationTypesHash
-	}
-
-	public getApplicationTypesHash(): ApplicationTypesHash | null {
-		return this.applicationTypesHash
 	}
 
 	private parseAllTypesForModel(modelInfo: Record<string, unknown>): {
@@ -320,19 +275,6 @@ export class ServerModelInfo {
 		else throw new Error(`value: ${value} is not boolean compatible`)
 	}
 
-	public async resolveServerTypeReference(typeRef: TypeRef<any>): Promise<ServerTypeModel> {
-		if (this.typeModels == null) {
-			const getOut = await this.fetcher(this.applicationTypesHash)
-			this.init(getOut)
-		}
-		const typeModel = assertNotNull(this.typeModels)[typeRef.app].types[typeRef.typeId]
-		if (typeModel == null) {
-			throw new Error("Cannot find TypeRef: " + JSON.stringify(typeRef))
-		} else {
-			return typeModel
-		}
-	}
-
 	private getClientModelType(appName: AppName, typeId: string): ClientTypeModel | null {
 		const clientApp = this.clientModelInfo.typeModels[appName]
 		if (clientApp) {
@@ -388,4 +330,15 @@ export class TypeModelResolver implements ClientTypeModelResolver, ServerTypeMod
 	setServerApplicationTypesModelHash(hash: string): void {
 		this.serverModelInfo.setCurrentHash(hash)
 	}
+}
+
+/**
+ * Do **NOT** change the names of these attributes, they need to match the record found on the
+ * server at ApplicationTypesService#ApplicationTypesGetOut. This is to make sure we can update the
+ * format of the service output in the future. With general schema definitions this would not be
+ * possible as schemas returned by this service are required to read the schemas themselves.
+ */
+export type ApplicationTypesGetOut = {
+	applicationTypesHash: ApplicationTypesHash
+	applicationTypesJson: string
 }

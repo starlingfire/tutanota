@@ -709,6 +709,12 @@ class Environment {
         this.getQueryParams = getQueryParams;
         this.populateURLFlags();
     }
+
+    // For backwards compatibility.
+    get features() {
+        return this.flags;
+    }
+
     setPlatform(platformName, platform) {
         if (this.platform != null) {
             if (!(env().getBool('IS_TEST') || env().getBool('PROD'))) {
@@ -719,6 +725,7 @@ class Environment {
         this.platformName = platformName;
         this.platform = platform;
     }
+
     registerFlag(flagName, evaluationFn, setHook) {
         this.flagRegistry[flagName] = { evaluationFn, setHook };
         // Override the flag value from the URL. This has to happen here because
@@ -731,6 +738,7 @@ class Environment {
             this.set(flagName, flagValue);
         }
     }
+
     async getAsync(flagName) {
         if (flagName in this.flags) {
             return this.flags[flagName];
@@ -738,6 +746,7 @@ class Environment {
         this.flags[flagName] = await this.evaluateFlag(flagName);
         return this.flags[flagName];
     }
+
     get(flagName) {
         if (flagName in this.flags) {
             return this.flags[flagName];
@@ -750,22 +759,23 @@ class Environment {
         this.flags[flagName] = flagValue;
         return this.flags[flagName];
     }
+
     getNumber(flagName) {
         return this.get(flagName);
     }
+
     getBool(flagName) {
         return this.get(flagName);
     }
+
     getString(flagName) {
         return this.get(flagName);
     }
+
     getFlags() {
         return this.flags;
     }
-    // For backwards compatibility.
-    get features() {
-        return this.flags;
-    }
+
     set(flagName, value) {
         if (this.flagRegistry[flagName] == null) {
             throw new Error(`Cannot set flag ${flagName} as it has not been registered.`);
@@ -3402,6 +3412,11 @@ class TensorBuffer {
         this.values = values || getArrayFromDType(dtype, this.size);
         this.strides = computeStrides(shape);
     }
+
+    get rank() {
+        return this.shape.length;
+    }
+
     /**
      * Sets a value in the buffer at a given location.
      *
@@ -3419,6 +3434,7 @@ class TensorBuffer {
         const index = this.locToIndex(locs);
         this.values[index] = value;
     }
+
     /**
      * Returns the value in the buffer at the provided location.
      *
@@ -3445,6 +3461,7 @@ class TensorBuffer {
         }
         return this.values[index];
     }
+
     locToIndex(locs) {
         if (this.rank === 0) {
             return 0;
@@ -3458,6 +3475,7 @@ class TensorBuffer {
         }
         return index;
     }
+
     indexToLoc(index) {
         if (this.rank === 0) {
             return [];
@@ -3473,9 +3491,7 @@ class TensorBuffer {
         locs[locs.length - 1] = index;
         return locs;
     }
-    get rank() {
-        return this.shape.length;
-    }
+
     /**
      * Creates an immutable `tf.Tensor` object from the buffer.
      *
@@ -3535,6 +3551,11 @@ class Tensor {
     get rank() {
         return this.shape.length;
     }
+
+    get isDisposed() {
+        return this.isDisposedInternal;
+    }
+
     /**
      * Returns a promise of `tf.TensorBuffer` that holds the underlying data.
      *
@@ -3544,6 +3565,7 @@ class Tensor {
         const vals = await this.data();
         return opHandler$1.buffer(this.shape, this.dtype, vals);
     }
+
     /**
      * Returns a `tf.TensorBuffer` that holds the underlying data.
      * @doc {heading: 'Tensors', subheading: 'Classes'}
@@ -3551,6 +3573,7 @@ class Tensor {
     bufferSync() {
         return opHandler$1.buffer(this.shape, this.dtype, this.dataSync());
     }
+
     /**
      * Returns the tensor data as a nested array. The transfer of data is done
      * asynchronously.
@@ -3561,6 +3584,7 @@ class Tensor {
         const vals = await this.data();
         return toNestedArray(this.shape, vals, this.dtype === 'complex64');
     }
+
     /**
      * Returns the tensor data as a nested array. The transfer of data is done
      * synchronously.
@@ -3570,6 +3594,7 @@ class Tensor {
     arraySync() {
         return toNestedArray(this.shape, this.dataSync(), this.dtype === 'complex64');
     }
+
     /**
      * Asynchronously downloads the values from the `tf.Tensor`. Returns a
      * promise of `TypedArray` that resolves when the computation has finished.
@@ -3591,6 +3616,7 @@ class Tensor {
         }
         return data;
     }
+
     /**
      * Copy the tensor's data to a new GPU resource. Comparing to the `dataSync()`
      * and `data()`, this method prevents data from being downloaded to CPU.
@@ -3629,6 +3655,7 @@ class Tensor {
         this.throwIfDisposed();
         return trackerFn().readToGPU(this.dataId, options);
     }
+
     /**
      * Synchronously downloads the values from the `tf.Tensor`. This blocks the
      * UI thread until the values are ready, which can cause performance issues.
@@ -3649,6 +3676,7 @@ class Tensor {
         }
         return data;
     }
+
     /** Returns the underlying bytes of the tensor's data. */
     async bytes() {
         this.throwIfDisposed();
@@ -3660,6 +3688,7 @@ class Tensor {
             return new Uint8Array(data.buffer);
         }
     }
+
     /**
      * Disposes `tf.Tensor` from memory.
      *
@@ -3675,9 +3704,7 @@ class Tensor {
         trackerFn().disposeTensor(this);
         this.isDisposedInternal = true;
     }
-    get isDisposed() {
-        return this.isDisposedInternal;
-    }
+
     throwIfDisposed() {
         if (this.isDisposed) {
             throw new Error(`Tensor is disposed.`);
@@ -4006,6 +4033,29 @@ class Engine {
         this.pendingBackendInitId = 0;
         this.state = new EngineState();
     }
+
+    get backend() {
+        if (this.pendingBackendInit != null) {
+            throw new Error(`Backend '${this.backendName}' has not yet been initialized. Make ` +
+                `sure to await tf.ready() or await tf.setBackend() before calling ` +
+                `other methods`);
+        }
+        if (this.backendInstance == null) {
+            const { name, asyncInit } = this.initializeBackendsAndReturnBest();
+            if (asyncInit) {
+                throw new Error(`The highest priority backend '${name}' has not yet been ` +
+                    `initialized. Make sure to await tf.ready() or ` +
+                    `await tf.setBackend() before calling other methods`);
+            }
+            this.setBackend(name);
+        }
+        return this.backendInstance;
+    }
+
+    get registeredVariables() {
+        return this.state.registeredVariables;
+    }
+
     async ready() {
         if (this.pendingBackendInit != null) {
             return this.pendingBackendInit.then(() => { });
@@ -4025,26 +4075,11 @@ class Engine {
         throw new Error(`Could not initialize any backends, all backend initializations ` +
             `failed.`);
     }
-    get backend() {
-        if (this.pendingBackendInit != null) {
-            throw new Error(`Backend '${this.backendName}' has not yet been initialized. Make ` +
-                `sure to await tf.ready() or await tf.setBackend() before calling ` +
-                `other methods`);
-        }
-        if (this.backendInstance == null) {
-            const { name, asyncInit } = this.initializeBackendsAndReturnBest();
-            if (asyncInit) {
-                throw new Error(`The highest priority backend '${name}' has not yet been ` +
-                    `initialized. Make sure to await tf.ready() or ` +
-                    `await tf.setBackend() before calling other methods`);
-            }
-            this.setBackend(name);
-        }
-        return this.backendInstance;
-    }
+
     backendNames() {
         return Object.keys(this.registryFactory);
     }
+
     findBackend(backendName) {
         if (!(backendName in this.registry)) {
             // If the backend hasn't been initialized but we have a registry entry for
@@ -4062,12 +4097,14 @@ class Engine {
         }
         return this.registry[backendName];
     }
+
     findBackendFactory(backendName) {
         if (!(backendName in this.registryFactory)) {
             return null;
         }
         return this.registryFactory[backendName].factory;
     }
+
     registerBackend(backendName, factory, priority = 1) {
         if (backendName in this.registryFactory) {
             warn(`${backendName} backend was already registered. ` +
@@ -4077,6 +4114,7 @@ class Engine {
         this.registryFactory[backendName] = { factory, priority };
         return true;
     }
+
     async setBackend(backendName) {
         if (this.registryFactory[backendName] == null) {
             throw new Error(`Backend name '${backendName}' not found in registry`);
@@ -4096,6 +4134,7 @@ class Engine {
         this.profiler = new Profiler(this.backendInstance);
         return true;
     }
+
     setupRegisteredKernels() {
         const kernels = getKernelsForBackend(this.backendName);
         kernels.forEach(kernel => {
@@ -4104,6 +4143,7 @@ class Engine {
             }
         });
     }
+
     disposeRegisteredKernels(backendName) {
         const kernels = getKernelsForBackend(backendName);
         kernels.forEach(kernel => {
@@ -4112,6 +4152,7 @@ class Engine {
             }
         });
     }
+
     /**
      * Initializes a backend by looking up the backend name in the factory
      * registry and calling the factory method. Returns a boolean representing
@@ -4167,6 +4208,7 @@ class Engine {
             return { success: false, asyncInit: false };
         }
     }
+
     removeBackend(backendName) {
         if (!(backendName in this.registryFactory)) {
             throw new Error(`${backendName} backend not found in registry`);
@@ -4189,6 +4231,7 @@ class Engine {
             this.backendInstance = null;
         }
     }
+
     getSortedBackends() {
         if (Object.keys(this.registryFactory).length === 0) {
             throw new Error('No backend found in registry.');
@@ -4199,6 +4242,7 @@ class Engine {
                 this.registryFactory[a].priority;
         });
     }
+
     initializeBackendsAndReturnBest() {
         const sortedBackends = this.getSortedBackends();
         for (let i = 0; i < sortedBackends.length; i++) {
@@ -4211,6 +4255,7 @@ class Engine {
         throw new Error(`Could not initialize any backends, all backend initializations ` +
             `failed.`);
     }
+
     moveData(backend, dataId) {
         const info = this.state.tensorInfo.get(dataId);
         const srcBackend = info.backend;
@@ -4227,6 +4272,7 @@ class Engine {
             this.state.numDataMovesStack[this.state.numDataMovesStack.length - 1]++;
         }
     }
+
     tidy(nameOrFn, fn) {
         let name = null;
         if (fn == null) {
@@ -4259,6 +4305,7 @@ class Engine {
             return result;
         });
     }
+
     scopedRun(start, end, f) {
         start();
         try {
@@ -4271,12 +4318,15 @@ class Engine {
             throw ex;
         }
     }
+
     nextTensorId() {
         return Engine.nextTensorId++;
     }
+
     nextVariableId() {
         return Engine.nextVariableId++;
     }
+
     /**
      * This method is called instead of the public-facing tensor.clone() when
      * saving a tensor for backwards pass. It makes sure to add the clone
@@ -4291,7 +4341,7 @@ class Engine {
                 const dtype = 'float32';
                 const gradInputs = { x: dy };
                 const attrs = { dtype };
-                return ENGINE.runKernel(Cast, gradInputs, 
+                return ENGINE.runKernel(Cast, gradInputs,
                 // tslint:disable-next-line: no-unnecessary-type-assertion
                 attrs);
             }
@@ -4300,6 +4350,7 @@ class Engine {
         this.addTapeNode(this.state.activeScope.name, inputs, [y], grad, saved, {});
         return y;
     }
+
     /**
      * Execute a kernel with the given name and return the output tensor.
      *
@@ -4320,9 +4371,11 @@ class Engine {
         }
         return this.runKernelFunc({ kernelName, inputs, attrs });
     }
+
     shouldCheckForMemLeaks() {
         return this.ENV.getBool('IS_TEST');
     }
+
     checkKernelForMemLeak(kernelName, numDataIdsBefore, outInfos) {
         const numDataIdsAfter = this.backend.numDataIds();
         // Count the number of data ids associated with the result of the kernel.
@@ -4344,6 +4397,7 @@ class Engine {
                 `(${dataIdsLeaked} data ids) after running '${kernelName}'`);
         }
     }
+
     /**
      * Internal helper method to execute a kernel Func
      *
@@ -4460,6 +4514,7 @@ class Engine {
         }
         return (Array.isArray(out) ? outputs : outputs[0]);
     }
+
     /**
      * Saves tensors used in forward mode for use in backward mode.
      *
@@ -4469,6 +4524,7 @@ class Engine {
         const saved = tensors.map(tensor => this.keep(this.clone(tensor)));
         return saved;
     }
+
     /**
      * Returns a list of tensors to save for a given gradient calculation.
      *
@@ -4502,6 +4558,7 @@ class Engine {
         // in gradients_test.ts for an example.
         return [];
     }
+
     /**
      * Internal method used by public APIs for tensor creation. Makes a new
      * tensor with the provided shape, dtype and values. It always
@@ -4529,6 +4586,7 @@ class Engine {
         }
         return t;
     }
+
     /**
      * Internal method used by backends. Makes a new tensor
      * that is a wrapper around an existing data id. It doesn't create
@@ -4540,6 +4598,7 @@ class Engine {
         const tensorInfo = { dataId, shape, dtype };
         return this.makeTensorFromTensorInfo(tensorInfo, backend);
     }
+
     /**
      * Internal method used by backends. Makes a new tensor that is a wrapper
      * around an existing data id in TensorInfo. It doesn't create a new data id,
@@ -4551,6 +4610,7 @@ class Engine {
         this.trackTensor(t, backend);
         return t;
     }
+
     makeVariable(initialValue, trainable = true, name, dtype) {
         name = name || this.nextVariableId().toString();
         if (dtype != null && dtype !== initialValue.dtype) {
@@ -4564,6 +4624,11 @@ class Engine {
         this.incRef(v, this.backend);
         return v;
     }
+    // Track the tensor by dataId and increase the refCount for the dataId in the
+    // backend.
+    // TODO(pyu10055): This is currently used by makeVariable method, to increase
+    // refCount on the backend for the dataId. It can potentially be replaced with
+
     trackTensor(a, backend) {
         this.state.numTensors++;
         if (a.dtype === 'string') {
@@ -4589,15 +4654,13 @@ class Engine {
             this.track(a);
         }
     }
-    // Track the tensor by dataId and increase the refCount for the dataId in the
-    // backend.
-    // TODO(pyu10055): This is currently used by makeVariable method, to increase
-    // refCount on the backend for the dataId. It can potentially be replaced with
+
     // Identity op indead of calling backend directly.
     incRef(a, backend) {
         this.trackTensor(a, backend);
         this.backend.incRef(a.dataId);
     }
+
     removeDataId(dataId, backend) {
         if (this.state.tensorInfo.has(dataId) &&
             this.state.tensorInfo.get(dataId).backend === backend) {
@@ -4605,6 +4668,7 @@ class Engine {
             this.state.numDataBuffers--;
         }
     }
+
     disposeTensor(a) {
         if (!this.state.tensorInfo.has(a.dataId)) {
             return;
@@ -4629,18 +4693,21 @@ class Engine {
         // debugging when in debug mode. Creating a stack trace is too expensive
         // to do unconditionally.
     }
+
     disposeVariables() {
         for (const varName in this.state.registeredVariables) {
             const v = this.state.registeredVariables[varName];
             this.disposeVariable(v);
         }
     }
+
     disposeVariable(v) {
         this.disposeTensor(v);
         if (this.state.registeredVariables[v.name] != null) {
             delete this.state.registeredVariables[v.name];
         }
     }
+
     memory() {
         const info = this.backend.memory();
         info.numTensors = this.state.numTensors;
@@ -4656,6 +4723,7 @@ class Engine {
         }
         return info;
     }
+
     async profile(query) {
         this.state.profiling = true;
         const startBytes = this.state.numBytes;
@@ -4673,9 +4741,11 @@ class Engine {
         }
         return this.state.activeProfile;
     }
+
     isTapeOn() {
         return this.state.gradientDepth > 0 && this.state.kernelDepth === 0;
     }
+
     addTapeNode(kernelName, inputs, outputs, gradientsFunc, saved, attrs) {
         const tapeNode = { id: this.state.nextTapeNodeId++, kernelName, inputs, outputs, saved };
         const gradConfig = getGradient(kernelName);
@@ -4701,19 +4771,23 @@ class Engine {
         }
         this.state.activeTape.push(tapeNode);
     }
+
     keep(result) {
         result.kept = true;
         return result;
     }
+
     startTape() {
         if (this.state.gradientDepth === 0) {
             this.state.activeTape = [];
         }
         this.state.gradientDepth++;
     }
+
     endTape() {
         this.state.gradientDepth--;
     }
+
     /**
      * Start a scope. Use this with endScope() to achieve the same functionality
      * as scope() without the need for a function closure.
@@ -4730,6 +4804,7 @@ class Engine {
         this.state.scopeStack.push(scopeInfo);
         this.state.activeScope = scopeInfo;
     }
+
     /**
      * End a scope. Use this with startScope() to achieve the same functionality
      * as scope() without the need for a function closure.
@@ -4757,6 +4832,7 @@ class Engine {
             }
         });
     }
+
     /**
      * Returns gradients of `f` with respect to each of the `xs`. The gradients
      * returned are of the same length as `xs`, but some might be null if `f`
@@ -4781,9 +4857,9 @@ class Engine {
             const accumulatedGradientMap = {};
             accumulatedGradientMap[y.id] = (dy == null) ? ones$1(y.shape) : dy;
             // Backprop gradients through the filtered nodes.
-            backpropagateGradients(accumulatedGradientMap, filteredTape, 
+            backpropagateGradients(accumulatedGradientMap, filteredTape,
             // Pass the tidy function to avoid circular dep with `tape.ts`.
-            f => this.tidy(f), 
+            f => this.tidy(f),
             // Pass an add function to avoide a circular dep with `tape.ts`.
             add$2);
             const grads = xs.map(x => accumulatedGradientMap[x.id]);
@@ -4800,6 +4876,7 @@ class Engine {
             return { value: y, grads };
         });
     }
+
     customGrad(f) {
         assert$1(isFunction(f), () => 'The f passed in customGrad(f) must be a function.');
         return (...inputs) => {
@@ -4840,27 +4917,32 @@ class Engine {
             });
         };
     }
+
     readSync(dataId) {
         // Route the read to the correct backend.
         const info = this.state.tensorInfo.get(dataId);
         return info.backend.readSync(dataId);
     }
+
     read(dataId) {
         // Route the read to the correct backend.
         const info = this.state.tensorInfo.get(dataId);
         return info.backend.read(dataId);
     }
+
     readToGPU(dataId, options) {
         // Route the read to the correct backend.
         const info = this.state.tensorInfo.get(dataId);
         return info.backend.readToGPU(dataId, options);
     }
+
     async time(query) {
         const start = now();
         const timingInfo = await this.backend.time(query);
         timingInfo.wallMs = now() - start;
         return timingInfo;
     }
+
     /**
      * Tracks a Tensor in the current scope to be automatically cleaned up
      * when the current scope ends, and returns the value.
@@ -4874,9 +4956,7 @@ class Engine {
         }
         return result;
     }
-    get registeredVariables() {
-        return this.state.registeredVariables;
-    }
+
     /**
      * Resets the engine state. Removes all backends but does not remove
      * registered backend factories.
@@ -13304,6 +13384,19 @@ const GLOBAL_CUSTOM_NAMES = new Map();
  */
 class Serializable {
     /**
+     * Creates an instance of T from a ConfigDict.
+     *
+     * This works for most descendants of serializable.  A few need to
+     * provide special handling.
+     * @param cls A Constructor for the class to instantiate.
+     * @param config The Configuration for the object.
+     */
+    /** @nocollapse */
+    static fromConfig(cls, config) {
+        return new cls(config);
+    }
+
+    /**
      * Return the class name for this class to use in serialization contexts.
      *
      * Generally speaking this will be the same thing that constructor.name
@@ -13317,18 +13410,6 @@ class Serializable {
     getClassName() {
         return this.constructor
             .className;
-    }
-    /**
-     * Creates an instance of T from a ConfigDict.
-     *
-     * This works for most descendants of serializable.  A few need to
-     * provide special handling.
-     * @param cls A Constructor for the class to instantiate.
-     * @param config The Configuration for the object.
-     */
-    /** @nocollapse */
-    static fromConfig(cls, config) {
-        return new cls(config);
     }
 }
 /**
@@ -13473,6 +13554,16 @@ function registerClass(cls, pkg, name) {
 /** @doc {heading: 'Training', subheading: 'Classes', namespace: 'train'} */
 class Optimizer extends Serializable {
     /**
+     * The number of iterations that this optimizer instance has been invoked for.
+     */
+    get iterations() {
+        if (this.iterations_ == null) {
+            this.iterations_ = 0;
+        }
+        return this.iterations_;
+    }
+
+    /**
      * Executes `f()` and minimizes the scalar output of `f()` by computing
      * gradients of y with respect to the list of trainable variables provided by
      * `varList`. If no list is provided, it defaults to all trainable variables.
@@ -13505,15 +13596,7 @@ class Optimizer extends Serializable {
             return null;
         }
     }
-    /**
-     * The number of iterations that this optimizer instance has been invoked for.
-     */
-    get iterations() {
-        if (this.iterations_ == null) {
-            this.iterations_ = 0;
-        }
-        return this.iterations_;
-    }
+
     incrementIterations() {
         this.iterations_ = this.iterations + 1;
     }
@@ -13595,13 +13678,6 @@ Object.defineProperty(Optimizer, Symbol.hasInstance, {
  */
 /** @doclink Optimizer */
 class AdadeltaOptimizer extends Optimizer {
-    /** @nocollapse */
-    static get className() {
-        // Name matters for Python compatibility.
-        // This is a getter instead of a property because when it's a property, it
-        // prevents the entire class from being tree-shaken.
-        return 'Adadelta';
-    }
     constructor(learningRate, rho, epsilon = null) {
         super();
         this.learningRate = learningRate;
@@ -13613,6 +13689,20 @@ class AdadeltaOptimizer extends Optimizer {
             this.epsilon = ENGINE.backend.epsilon();
         }
     }
+
+    /** @nocollapse */
+    static get className() {
+        // Name matters for Python compatibility.
+        // This is a getter instead of a property because when it's a property, it
+        // prevents the entire class from being tree-shaken.
+        return 'Adadelta';
+    }
+
+    /** @nocollapse */
+    static fromConfig(cls, config) {
+        return new cls(config['learningRate'], config['rho'], config['epsilon']);
+    }
+
     applyGradients(variableGradients) {
         const variableNames = Array.isArray(variableGradients) ?
             variableGradients.map(item => item.name) :
@@ -13652,17 +13742,20 @@ class AdadeltaOptimizer extends Optimizer {
         });
         this.incrementIterations();
     }
+
     dispose() {
         if (this.accumulatedUpdates != null) {
             dispose(this.accumulatedGrads.map(v => v.variable));
             dispose(this.accumulatedUpdates.map(v => v.variable));
         }
     }
+
     async getWeights() {
         // Order matters for Python compatibility.
         const variables = [...this.accumulatedGrads, ...this.accumulatedUpdates];
         return [await this.saveIterations()].concat(variables.map(v => ({ name: v.originalName, tensor: v.variable })));
     }
+
     async setWeights(weightValues) {
         weightValues = await this.extractIterations(weightValues);
         const variableCount = weightValues.length / 2;
@@ -13679,16 +13772,13 @@ class AdadeltaOptimizer extends Optimizer {
                 variable: v.tensor.variable(trainable)
             }));
     }
+
     getConfig() {
         return {
             'learningRate': this.learningRate,
             'rho': this.rho,
             'epsilon': this.epsilon
         };
-    }
-    /** @nocollapse */
-    static fromConfig(cls, config) {
-        return new cls(config['learningRate'], config['rho'], config['epsilon']);
     }
 }
 
@@ -13710,6 +13800,13 @@ class AdadeltaOptimizer extends Optimizer {
  */
 /** @doclink Optimizer */
 class AdagradOptimizer extends Optimizer {
+    constructor(learningRate, initialAccumulatorValue = 0.1) {
+        super();
+        this.learningRate = learningRate;
+        this.initialAccumulatorValue = initialAccumulatorValue;
+        this.accumulatedGrads = [];
+    }
+
     /** @nocollapse */
     static get className() {
         // Name matters for Python compatibility.
@@ -13717,12 +13814,12 @@ class AdagradOptimizer extends Optimizer {
         // prevents the entire class from being tree-shaken.
         return 'Adagrad';
     }
-    constructor(learningRate, initialAccumulatorValue = 0.1) {
-        super();
-        this.learningRate = learningRate;
-        this.initialAccumulatorValue = initialAccumulatorValue;
-        this.accumulatedGrads = [];
+
+    /** @nocollapse */
+    static fromConfig(cls, config) {
+        return new cls(config['learningRate'], config['initialAccumulatorValue']);
     }
+
     applyGradients(variableGradients) {
         const variableNames = Array.isArray(variableGradients) ?
             variableGradients.map(item => item.name) :
@@ -13753,29 +13850,29 @@ class AdagradOptimizer extends Optimizer {
         });
         this.incrementIterations();
     }
+
     dispose() {
         if (this.accumulatedGrads != null) {
             dispose(this.accumulatedGrads.map(v => v.variable));
         }
     }
+
     async getWeights() {
         // Order matters for Python compatibility.
         return [await this.saveIterations()].concat(this.accumulatedGrads.map(v => ({ name: v.originalName, tensor: v.variable })));
     }
+
     async setWeights(weightValues) {
         weightValues = await this.extractIterations(weightValues);
         const trainable = false;
         this.accumulatedGrads = weightValues.map(v => ({ originalName: v.name, variable: v.tensor.variable(trainable) }));
     }
+
     getConfig() {
         return {
             'learningRate': this.learningRate,
             'initialAccumulatorValue': this.initialAccumulatorValue,
         };
-    }
-    /** @nocollapse */
-    static fromConfig(cls, config) {
-        return new cls(config['learningRate'], config['initialAccumulatorValue']);
     }
 }
 
@@ -13796,13 +13893,6 @@ class AdagradOptimizer extends Optimizer {
  * =============================================================================
  */
 class AdamOptimizer extends Optimizer {
-    /** @nocollapse */
-    static get className() {
-        // Name matters for Python compatibility.
-        // This is a getter instead of a property because when it's a property, it
-        // prevents the entire class from being tree-shaken.
-        return 'Adam';
-    }
     constructor(learningRate, beta1, beta2, epsilon = null) {
         super();
         this.learningRate = learningRate;
@@ -13820,6 +13910,20 @@ class AdamOptimizer extends Optimizer {
             this.epsilon = ENGINE.backend.epsilon();
         }
     }
+
+    /** @nocollapse */
+    static get className() {
+        // Name matters for Python compatibility.
+        // This is a getter instead of a property because when it's a property, it
+        // prevents the entire class from being tree-shaken.
+        return 'Adam';
+    }
+
+    /** @nocollapse */
+    static fromConfig(cls, config) {
+        return new cls(config['learningRate'], config['beta1'], config['beta2'], config['epsilon']);
+    }
+
     applyGradients(variableGradients) {
         const varNames = Array.isArray(variableGradients) ?
             variableGradients.map(v => v.name) :
@@ -13864,6 +13968,7 @@ class AdamOptimizer extends Optimizer {
         });
         this.incrementIterations();
     }
+
     dispose() {
         this.accBeta1.dispose();
         this.accBeta2.dispose();
@@ -13874,11 +13979,13 @@ class AdamOptimizer extends Optimizer {
             dispose(this.accumulatedSecondMoment.map(v => v.variable));
         }
     }
+
     async getWeights() {
         // Order matters for Python compatibility.
         const variables = [...this.accumulatedFirstMoment, ...this.accumulatedSecondMoment];
         return [await this.saveIterations()].concat(variables.map(v => ({ name: v.originalName, tensor: v.variable })));
     }
+
     async setWeights(weightValues) {
         weightValues = await this.extractIterations(weightValues);
         tidy(() => {
@@ -13899,6 +14006,7 @@ class AdamOptimizer extends Optimizer {
                 variable: v.tensor.variable(trainable)
             }));
     }
+
     getConfig() {
         return {
             'learningRate': this.learningRate,
@@ -13906,10 +14014,6 @@ class AdamOptimizer extends Optimizer {
             'beta2': this.beta2,
             'epsilon': this.epsilon,
         };
-    }
-    /** @nocollapse */
-    static fromConfig(cls, config) {
-        return new cls(config['learningRate'], config['beta1'], config['beta2'], config['epsilon']);
     }
 }
 
@@ -13930,13 +14034,6 @@ class AdamOptimizer extends Optimizer {
  * =============================================================================
  */
 class AdamaxOptimizer extends Optimizer {
-    /** @nocollapse */
-    static get className() {
-        // Name matters for Python compatibility.
-        // This is a getter instead of a property because when it's a property, it
-        // prevents the entire class from being tree-shaken.
-        return 'Adamax';
-    }
     constructor(learningRate, beta1, beta2, epsilon = null, decay = 0.0) {
         super();
         this.learningRate = learningRate;
@@ -13954,6 +14051,20 @@ class AdamaxOptimizer extends Optimizer {
             this.epsilon = ENGINE.backend.epsilon();
         }
     }
+
+    /** @nocollapse */
+    static get className() {
+        // Name matters for Python compatibility.
+        // This is a getter instead of a property because when it's a property, it
+        // prevents the entire class from being tree-shaken.
+        return 'Adamax';
+    }
+
+    /** @nocollapse */
+    static fromConfig(cls, config) {
+        return new cls(config['learningRate'], config['beta1'], config['beta2'], config['epsilon'], config['decay']);
+    }
+
     applyGradients(variableGradients) {
         const variableNames = Array.isArray(variableGradients) ?
             variableGradients.map(item => item.name) :
@@ -13998,6 +14109,7 @@ class AdamaxOptimizer extends Optimizer {
         });
         this.incrementIterations();
     }
+
     dispose() {
         this.accBeta1.dispose();
         this.iteration.dispose();
@@ -14008,12 +14120,15 @@ class AdamaxOptimizer extends Optimizer {
             dispose(this.accumulatedWeightedInfNorm.map(v => v.variable));
         }
     }
+
     async getWeights() {
         throw new Error('getWeights() is not implemented for Adamax yet.');
     }
+
     async setWeights(weightValues) {
         throw new Error('setWeights() is not implemented for Adamax yet.');
     }
+
     getConfig() {
         return {
             'learningRate': this.learningRate,
@@ -14022,10 +14137,6 @@ class AdamaxOptimizer extends Optimizer {
             'epsilon': this.epsilon,
             'decay': this.decay
         };
-    }
-    /** @nocollapse */
-    static fromConfig(cls, config) {
-        return new cls(config['learningRate'], config['beta1'], config['beta2'], config['epsilon'], config['decay']);
     }
 }
 
@@ -14047,6 +14158,12 @@ class AdamaxOptimizer extends Optimizer {
  */
 /** @doclink Optimizer */
 class SGDOptimizer extends Optimizer {
+    constructor(learningRate) {
+        super();
+        this.learningRate = learningRate;
+        this.setLearningRate(learningRate);
+    }
+
     /** @nocollapse */
     static get className() {
         // Name matters for Python compatibility.
@@ -14054,11 +14171,12 @@ class SGDOptimizer extends Optimizer {
         // prevents the entire class from being tree-shaken.
         return 'SGD';
     }
-    constructor(learningRate) {
-        super();
-        this.learningRate = learningRate;
-        this.setLearningRate(learningRate);
+
+    /** @nocollapse */
+    static fromConfig(cls, config) {
+        return new cls(config['learningRate']);
     }
+
     applyGradients(variableGradients) {
         const varNames = Array.isArray(variableGradients) ?
             variableGradients.map(v => v.name) :
@@ -14078,6 +14196,7 @@ class SGDOptimizer extends Optimizer {
         });
         this.incrementIterations();
     }
+
     /**
      * Sets the learning rate of the optimizer.
      */
@@ -14088,24 +14207,24 @@ class SGDOptimizer extends Optimizer {
         }
         this.c = keep(scalar(-learningRate));
     }
+
     dispose() {
         this.c.dispose();
     }
+
     async getWeights() {
         return [await this.saveIterations()];
     }
+
     async setWeights(weightValues) {
         weightValues = await this.extractIterations(weightValues);
         if (weightValues.length !== 0) {
             throw new Error('SGD optimizer does not have settable weights.');
         }
     }
+
     getConfig() {
         return { 'learningRate': this.learningRate };
-    }
-    /** @nocollapse */
-    static fromConfig(cls, config) {
-        return new cls(config['learningRate']);
     }
 }
 
@@ -14127,14 +14246,6 @@ class SGDOptimizer extends Optimizer {
  */
 /** @doclink Optimizer */
 class MomentumOptimizer extends SGDOptimizer {
-    /** @nocollapse */
-    // Name matters for Python compatibility.
-    static get className() {
-        // Name matters for Python compatibility.
-        // This is a getter instead of a property because when it's a property, it
-        // prevents the entire class from being tree-shaken.
-        return 'Momentum';
-    }
     constructor(learningRate, momentum, useNesterov = false) {
         super(learningRate);
         this.learningRate = learningRate;
@@ -14143,6 +14254,21 @@ class MomentumOptimizer extends SGDOptimizer {
         this.accumulations = [];
         this.m = scalar(this.momentum);
     }
+
+    /** @nocollapse */
+    // Name matters for Python compatibility.
+    static get className() {
+        // Name matters for Python compatibility.
+        // This is a getter instead of a property because when it's a property, it
+        // prevents the entire class from being tree-shaken.
+        return 'Momentum';
+    }
+
+    /** @nocollapse */
+    static fromConfig(cls, config) {
+        return new cls(config['learningRate'], config['momentum'], config['useNesterov']);
+    }
+
     applyGradients(variableGradients) {
         const variableNames = Array.isArray(variableGradients) ?
             variableGradients.map(item => item.name) :
@@ -14178,12 +14304,14 @@ class MomentumOptimizer extends SGDOptimizer {
         });
         this.incrementIterations();
     }
+
     dispose() {
         this.m.dispose();
         if (this.accumulations != null) {
             dispose(this.accumulations.map(v => v.variable));
         }
     }
+
     /**
      * Sets the momentum of the optimizer.
      *
@@ -14192,25 +14320,24 @@ class MomentumOptimizer extends SGDOptimizer {
     setMomentum(momentum) {
         this.momentum = momentum;
     }
+
     async getWeights() {
         // Order matters for Python compatibility.
         return [await this.saveIterations()].concat(this.accumulations.map(v => ({ name: v.originalName, tensor: v.variable })));
     }
+
     async setWeights(weightValues) {
         weightValues = await this.extractIterations(weightValues);
         const trainable = false;
         this.accumulations = weightValues.map(v => ({ originalName: v.name, variable: v.tensor.variable(trainable) }));
     }
+
     getConfig() {
         return {
             'learningRate': this.learningRate,
             'momentum': this.momentum,
             'useNesterov': this.useNesterov
         };
-    }
-    /** @nocollapse */
-    static fromConfig(cls, config) {
-        return new cls(config['learningRate'], config['momentum'], config['useNesterov']);
     }
 }
 
@@ -14232,13 +14359,6 @@ class MomentumOptimizer extends SGDOptimizer {
  */
 /** @doclink Optimizer */
 class RMSPropOptimizer extends Optimizer {
-    /** @nocollapse */
-    static get className() {
-        // Name matters for Python compatibility.
-        // This is a getter instead of a property because when it's a property, it
-        // prevents the entire class from being tree-shaken.
-        return 'RMSProp';
-    }
     constructor(learningRate, decay = 0.9, momentum = 0.0, epsilon = null, centered = false) {
         super();
         this.learningRate = learningRate;
@@ -14256,6 +14376,20 @@ class RMSPropOptimizer extends Optimizer {
             throw new Error(`learningRate for RMSPropOptimizer must be defined.`);
         }
     }
+
+    /** @nocollapse */
+    static get className() {
+        // Name matters for Python compatibility.
+        // This is a getter instead of a property because when it's a property, it
+        // prevents the entire class from being tree-shaken.
+        return 'RMSProp';
+    }
+
+    /** @nocollapse */
+    static fromConfig(cls, config) {
+        return new cls(config['learningRate'], config['decay'], config['momentum'], config['epsilon'], config['centered']);
+    }
+
     applyGradients(variableGradients) {
         const variableNames = Array.isArray(variableGradients) ?
             variableGradients.map(item => item.name) :
@@ -14316,6 +14450,7 @@ class RMSPropOptimizer extends Optimizer {
         });
         this.incrementIterations();
     }
+
     dispose() {
         if (this.accumulatedMeanSquares != null) {
             dispose(this.accumulatedMeanSquares.map(v => v.variable));
@@ -14327,6 +14462,7 @@ class RMSPropOptimizer extends Optimizer {
             dispose(this.accumulatedMoments.map(v => v.variable));
         }
     }
+
     async getWeights() {
         // Order matters for Python compatibility.
         const variables = [...this.accumulatedMeanSquares, ...this.accumulatedMoments];
@@ -14335,6 +14471,7 @@ class RMSPropOptimizer extends Optimizer {
         }
         return [await this.saveIterations()].concat(variables.map(v => ({ name: v.originalName, tensor: v.variable })));
     }
+
     async setWeights(weightValues) {
         weightValues = await this.extractIterations(weightValues);
         const variableCount = this.centered ? weightValues.length / 3 : weightValues.length / 2;
@@ -14359,6 +14496,7 @@ class RMSPropOptimizer extends Optimizer {
                 }));
         }
     }
+
     getConfig() {
         return {
             'learningRate': this.learningRate,
@@ -14367,10 +14505,6 @@ class RMSPropOptimizer extends Optimizer {
             'epsilon': this.epsilon,
             'centered': this.centered
         };
-    }
-    /** @nocollapse */
-    static fromConfig(cls, config) {
-        return new cls(config['learningRate'], config['decay'], config['momentum'], config['epsilon'], config['centered']);
     }
 }
 
@@ -14446,16 +14580,6 @@ const DTYPE_VALUE_SIZE_MAP = {
  * tensors out of it, but for large models, a different approach is needed.
  */
 class CompositeArrayBuffer {
-    /**
-     * Concatenate a number of ArrayBuffers into one.
-     *
-     * @param buffers An array of ArrayBuffers to concatenate, or a single
-     *     ArrayBuffer.
-     * @returns Result of concatenating `buffers` in order.
-     */
-    static join(buffers) {
-        return new CompositeArrayBuffer(buffers).slice();
-    }
     constructor(buffers) {
         this.shards = [];
         this.previousShardIndex = 0;
@@ -14498,6 +14622,18 @@ class CompositeArrayBuffer {
         }
         this.byteLength = this.shards[this.shards.length - 1].end;
     }
+
+    /**
+     * Concatenate a number of ArrayBuffers into one.
+     *
+     * @param buffers An array of ArrayBuffers to concatenate, or a single
+     *     ArrayBuffer.
+     * @returns Result of concatenating `buffers` in order.
+     */
+    static join(buffers) {
+        return new CompositeArrayBuffer(buffers).slice();
+    }
+
     slice(start = 0, end = this.byteLength) {
         // If there are no shards, then the CompositeArrayBuffer was initialized
         // with no data.
@@ -23676,34 +23812,7 @@ class RaggedTensorToTensorOp {
             getRowPartitionTypesHelper(rowPartitionTypeStrings);
         this.raggedRank = getRaggedRank(this.rowPartitionTypes);
     }
-    getRowPartitionTypeByDimension(dimension) {
-        if (this.rowPartitionTypes[0] === RowPartitionType.FIRST_DIM_SIZE) {
-            return this.rowPartitionTypes[dimension + 1];
-        }
-        else {
-            return this.rowPartitionTypes[dimension];
-        }
-    }
-    // Returns the relationship between dimension and dimension + 1.
-    getRowPartitionTensor(dimension) {
-        if (this.rowPartitionTypes[0] === RowPartitionType.FIRST_DIM_SIZE) {
-            return this.rowPartitionValues[dimension + 1];
-        }
-        else {
-            return this.rowPartitionValues[dimension];
-        }
-    }
-    getMaxWidth(dimension) {
-        const rowPartitionTensor = this.getRowPartitionTensor(dimension - 1);
-        switch (this.getRowPartitionTypeByDimension(dimension - 1)) {
-            case RowPartitionType.VALUE_ROWIDS:
-                return RaggedTensorToTensorOp.getMaxWidthValueRowID(rowPartitionTensor);
-            case RowPartitionType.ROW_SPLITS:
-                return RaggedTensorToTensorOp.getMaxWidthRowSplit(rowPartitionTensor);
-            default:
-                throw new Error(`Cannot handle partition type ${RowPartitionType[this.getRowPartitionTypeByDimension(dimension - 1)]}`);
-        }
-    }
+
     static getMaxWidthRowSplit(rowSplit) {
         const tensorLength = rowSplit.length;
         if (tensorLength === 0 || tensorLength === 1) {
@@ -23718,6 +23827,7 @@ class RaggedTensorToTensorOp {
         }
         return maxWidth;
     }
+
     static getMaxWidthValueRowID(valueRowIds) {
         const indexLength = valueRowIds.length;
         if (indexLength === 0) {
@@ -23736,6 +23846,38 @@ class RaggedTensorToTensorOp {
         }
         return Math.max(indexLength - firstEqualIndex, maxWidth);
     }
+
+    getRowPartitionTypeByDimension(dimension) {
+        if (this.rowPartitionTypes[0] === RowPartitionType.FIRST_DIM_SIZE) {
+            return this.rowPartitionTypes[dimension + 1];
+        }
+        else {
+            return this.rowPartitionTypes[dimension];
+        }
+    }
+
+    // Returns the relationship between dimension and dimension + 1.
+    getRowPartitionTensor(dimension) {
+        if (this.rowPartitionTypes[0] === RowPartitionType.FIRST_DIM_SIZE) {
+            return this.rowPartitionValues[dimension + 1];
+        }
+        else {
+            return this.rowPartitionValues[dimension];
+        }
+    }
+
+    getMaxWidth(dimension) {
+        const rowPartitionTensor = this.getRowPartitionTensor(dimension - 1);
+        switch (this.getRowPartitionTypeByDimension(dimension - 1)) {
+            case RowPartitionType.VALUE_ROWIDS:
+                return RaggedTensorToTensorOp.getMaxWidthValueRowID(rowPartitionTensor);
+            case RowPartitionType.ROW_SPLITS:
+                return RaggedTensorToTensorOp.getMaxWidthRowSplit(rowPartitionTensor);
+            default:
+                throw new Error(`Cannot handle partition type ${RowPartitionType[this.getRowPartitionTypeByDimension(dimension - 1)]}`);
+        }
+    }
+
     tensorShapeFromTensor(t, tShape, isPartial = true) {
         if (tShape.length === 0) {
             if (t[0] === -1) {
@@ -25638,6 +25780,15 @@ class TextureManager {
         this.usedTextures = {};
         this.logEnabled = false;
     }
+
+    get numBytesAllocated() {
+        return this._numBytesAllocated;
+    }
+
+    get numBytesFree() {
+        return this._numBytesFree;
+    }
+
     acquireTexture(shapeRC, usage, isPacked) {
         const physicalTexType = getPhysicalFromLogicalTextureType(usage, isPacked);
         const shapeKey = getKeyFromTextureShape(shapeRC, physicalTexType, isPacked);
@@ -25683,6 +25834,7 @@ class TextureManager {
         this.log();
         return newTexture;
     }
+
     releaseTexture(texture, shape, logicalTexType, isPacked) {
         if (this.freeTextures == null) {
             // Already disposed.
@@ -25717,6 +25869,7 @@ class TextureManager {
         texList.pop();
         this.log();
     }
+
     log() {
         if (!this.logEnabled) {
             return;
@@ -25727,12 +25880,7 @@ class TextureManager {
         console.log(`Bytes allocated: ${this._numBytesAllocated}`);
         console.log(`Bytes unused: ${this._numBytesFree} (${Math.round(100 * freeRatio)}%)`);
     }
-    get numBytesAllocated() {
-        return this._numBytesAllocated;
-    }
-    get numBytesFree() {
-        return this._numBytesFree;
-    }
+
     getNumUsedTextures() {
         return this.numUsedTextures;
     }
@@ -26054,9 +26202,6 @@ function numMBBeforeWarning() {
         BEFORE_PAGING_CONSTANT / 1024 / 1024;
 }
 class MathBackendWebGL extends KernelBackend {
-    nextDataId() {
-        return MathBackendWebGL.nextDataId++;
-    }
     constructor(gpuResource) {
         super();
         // Maps data ids that have a pending read operation, to list of subscribers.
@@ -26104,6 +26249,11 @@ class MathBackendWebGL extends KernelBackend {
         this.numMBBeforeWarning = numMBBeforeWarning();
         this.texData = new DataStorage(this, engine());
     }
+
+    nextDataId() {
+        return MathBackendWebGL.nextDataId++;
+    }
+
     numDataIds() {
         return this.texData.numDataIds() - this.pendingDeletes;
     }
@@ -27076,7 +27226,7 @@ function float32ToTypedArray(a, dtype) {
  * limitations under the License.
  * =============================================================================
  */
-// base.ts is the webgl backend without auto kernel registration.
+// index.ts is the webgl backend without auto kernel registration.
 if (isBrowser()) {
     registerBackend('webgl', () => new MathBackendWebGL(), 2 /* priority */);
 }
@@ -41956,15 +42106,17 @@ for (const kernelConfig of kernelConfigs$1) {
  */
 const whereImpl = whereImpl$2;
 class MathBackendCPU extends KernelBackend {
-    nextDataId() {
-        return MathBackendCPU.nextDataId++;
-    }
     constructor() {
         super();
         this.blockSize = 48;
         this.firstUse = true;
         this.data = new DataStorage(this, engine());
     }
+
+    nextDataId() {
+        return MathBackendCPU.nextDataId++;
+    }
+
     write(values, shape, dtype) {
         if (this.firstUse) {
             this.firstUse = false;
@@ -42125,7 +42277,7 @@ MathBackendCPU.nextDataId = 0;
  * =============================================================================
  */
 /*
- * base.ts contains all the exports from tfjs-backend-cpu
+ * index.ts contains all the exports from tfjs-backend-cpu
  * without auto-kernel registration
  */
 // Side effects for default initialization of MathBackendCPU
@@ -53660,7 +53812,7 @@ function serializeKerasObject(instance) {
  */
 function convertNDArrayScalarsInConfig(config) {
     if (config == null || typeof config !== 'object') {
-        return;
+
     }
     else if (Array.isArray(config)) {
         config.forEach(configItem => convertNDArrayScalarsInConfig(configItem));
@@ -55229,6 +55381,16 @@ class LayerVariable {
         this.constraint = constraint;
         this.val = variable(val, this.trainable_, this.name, this.dtype);
     }
+
+    get trainable() {
+        return this.trainable_;
+    }
+
+    set trainable(trainable) {
+        this.trainable_ = trainable;
+        this.val.trainable = trainable;
+    }
+
     /**
      * Get a snapshot of the Variable's value.
      *
@@ -55240,6 +55402,7 @@ class LayerVariable {
         this.assertNotDisposed();
         return this.val;
     }
+
     /**
      * Update the value of the Variable.
      *
@@ -55260,6 +55423,7 @@ class LayerVariable {
         }
         return this;
     }
+
     /**
      * Dispose this LayersVariable instance from memory.
      */
@@ -55267,17 +55431,11 @@ class LayerVariable {
         this.assertNotDisposed();
         this.val.dispose();
     }
+
     assertNotDisposed() {
         if (this.val.isDisposed) {
             throw new Error(`LayersVariable ${this.name} is already disposed.`);
         }
-    }
-    get trainable() {
-        return this.trainable_;
-    }
-    set trainable(trainable) {
-        this.trainable_ = trainable;
-        this.val.trainable = trainable;
     }
 }
 function checkShapesMatch(x, y) {
@@ -55559,60 +55717,7 @@ class Layer extends Serializable {
         this._refCount = null;
         this.fastWeightInitDuringBuild = false;
     }
-    /**
-     * Converts a layer and its index to a unique (immutable type) name.
-     * This function is used internally with `this.containerNodes`.
-     * @param layer The layer.
-     * @param nodeIndex The layer's position (e.g. via enumerate) in a list of
-     *   nodes.
-     *
-     * @returns The unique name.
-     */
-    static nodeKey(layer, nodeIndex) {
-        return layer.name + '_ib-' + nodeIndex.toString();
-    }
-    /**
-     * Returns this.inboundNode at index nodeIndex.
-     *
-     * Porting note: This is a replacement for _get_node_attribute_at_index()
-     * @param nodeIndex
-     * @param attrName The name of the attribute related to request for this node.
-     */
-    getNodeAtIndex(nodeIndex, attrName) {
-        if (this.inboundNodes.length === 0) {
-            throw new RuntimeError('The layer has never been called ' +
-                `and thus has no defined ${attrName}.`);
-        }
-        if (this.inboundNodes.length <= nodeIndex) {
-            throw new ValueError(`Asked to get ${attrName} at node ${nodeIndex}, ` +
-                `but the layer has only ${this.inboundNodes.length} inbound nodes.`);
-        }
-        return this.inboundNodes[nodeIndex];
-    }
-    /**
-     * Retrieves the input tensor(s) of a layer at a given node.
-     *
-     * @param nodeIndex Integer, index of the node from which to retrieve the
-     *   attribute. E.g. `nodeIndex=0` will correspond to the first time the layer
-     *   was called.
-     *
-     * @return A tensor (or list of tensors if the layer has multiple inputs).
-     */
-    getInputAt(nodeIndex) {
-        return singletonOrArray(this.getNodeAtIndex(nodeIndex, 'input').inputTensors);
-    }
-    /**
-     * Retrieves the output tensor(s) of a layer at a given node.
-     *
-     * @param nodeIndex Integer, index of the node from which to retrieve the
-     *   attribute. E.g. `nodeIndex=0` will correspond to the first time the layer
-     *   was called.
-     *
-     * @return A tensor (or list of tensors if the layer has multiple outputs).
-     */
-    getOutputAt(nodeIndex) {
-        return singletonOrArray(this.getNodeAtIndex(nodeIndex, 'output').outputTensors);
-    }
+
     // Properties
     /**
      * Retrieves the input tensor(s) of a layer.
@@ -55639,6 +55744,7 @@ class Layer extends Serializable {
         }
         return singletonOrArray(this.getNodeAtIndex(0, 'input').inputTensors);
     }
+
     /**
      * Retrieves the output tensor(s) of a layer.
      *
@@ -55664,9 +55770,171 @@ class Layer extends Serializable {
         }
         return singletonOrArray(this.getNodeAtIndex(0, 'output').outputTensors);
     }
+
     get losses() {
         return this._losses;
     }
+
+    get updates() {
+        return this._updates;
+    }
+
+    get built() {
+        return this._built;
+    }
+
+    set built(built) {
+        this._built = built;
+    }
+
+    get trainable() {
+        return this.trainable_;
+    }
+
+    set trainable(trainable) {
+        this._trainableWeights.forEach(w => w.trainable = trainable);
+        this.trainable_ = trainable;
+    }
+
+    get trainableWeights() {
+        if (this.trainable_) {
+            return this._trainableWeights.filter(w => w.trainable);
+        }
+        else {
+            return [];
+        }
+    }
+
+    set trainableWeights(weights) {
+        this._trainableWeights = weights;
+    }
+
+    get nonTrainableWeights() {
+        if (this.trainable) {
+            return this._trainableWeights.filter(w => !w.trainable)
+                .concat(this._nonTrainableWeights);
+        }
+        else {
+            return this._trainableWeights.concat(this._nonTrainableWeights);
+        }
+    }
+
+    set nonTrainableWeights(weights) {
+        this._nonTrainableWeights = weights;
+    }
+
+    /**
+     * The concatenation of the lists trainableWeights and nonTrainableWeights
+     * (in this order).
+     */
+    get weights() {
+        return this.trainableWeights.concat(this.nonTrainableWeights);
+    }
+
+    get stateful() {
+        return this._stateful;
+    }
+
+    /**
+     * Retrieves the output shape(s) of a layer.
+     *
+     * Only applicable if the layer has only one inbound node, or if all inbound
+     * nodes have the same output shape.
+     *
+     * @returns Output shape or shapes.
+     * @throws AttributeError: if the layer is connected to more than one incoming
+     *   nodes.
+     *
+     * @doc {heading: 'Models', 'subheading': 'Classes'}
+     */
+    get outputShape() {
+        if (this.inboundNodes == null || this.inboundNodes.length === 0) {
+            throw new AttributeError(`The layer ${this.name} has never been called and thus has no ` +
+                `defined output shape.`);
+        }
+        const allOutputShapes = [];
+        for (const node of this.inboundNodes) {
+            const shapeString = JSON.stringify(node.outputShapes);
+            if (allOutputShapes.indexOf(shapeString) === -1) {
+                allOutputShapes.push(shapeString);
+            }
+        }
+        if (allOutputShapes.length === 1) {
+            const outputShapes = this.inboundNodes[0].outputShapes;
+            if (Array.isArray(outputShapes) && Array.isArray(outputShapes[0]) &&
+                outputShapes.length === 1) {
+                return outputShapes[0];
+            }
+            else {
+                return outputShapes;
+            }
+        }
+        else {
+            throw new AttributeError(`The layer ${this.name} has multiple inbound nodes with different ` +
+                `output shapes. Hence the notion of "output shape" is ill-defined ` +
+                `for the layer.`);
+            // TODO(cais): Implement getOutputShapeAt().
+        }
+    }
+
+    /**
+     * Converts a layer and its index to a unique (immutable type) name.
+     * This function is used internally with `this.containerNodes`.
+     * @param layer The layer.
+     * @param nodeIndex The layer's position (e.g. via enumerate) in a list of
+     *   nodes.
+     *
+     * @returns The unique name.
+     */
+    static nodeKey(layer, nodeIndex) {
+        return layer.name + '_ib-' + nodeIndex.toString();
+    }
+
+    /**
+     * Returns this.inboundNode at index nodeIndex.
+     *
+     * Porting note: This is a replacement for _get_node_attribute_at_index()
+     * @param nodeIndex
+     * @param attrName The name of the attribute related to request for this node.
+     */
+    getNodeAtIndex(nodeIndex, attrName) {
+        if (this.inboundNodes.length === 0) {
+            throw new RuntimeError('The layer has never been called ' +
+                `and thus has no defined ${attrName}.`);
+        }
+        if (this.inboundNodes.length <= nodeIndex) {
+            throw new ValueError(`Asked to get ${attrName} at node ${nodeIndex}, ` +
+                `but the layer has only ${this.inboundNodes.length} inbound nodes.`);
+        }
+        return this.inboundNodes[nodeIndex];
+    }
+
+    /**
+     * Retrieves the input tensor(s) of a layer at a given node.
+     *
+     * @param nodeIndex Integer, index of the node from which to retrieve the
+     *   attribute. E.g. `nodeIndex=0` will correspond to the first time the layer
+     *   was called.
+     *
+     * @return A tensor (or list of tensors if the layer has multiple inputs).
+     */
+    getInputAt(nodeIndex) {
+        return singletonOrArray(this.getNodeAtIndex(nodeIndex, 'input').inputTensors);
+    }
+
+    /**
+     * Retrieves the output tensor(s) of a layer at a given node.
+     *
+     * @param nodeIndex Integer, index of the node from which to retrieve the
+     *   attribute. E.g. `nodeIndex=0` will correspond to the first time the layer
+     *   was called.
+     *
+     * @return A tensor (or list of tensors if the layer has multiple outputs).
+     */
+    getOutputAt(nodeIndex) {
+        return singletonOrArray(this.getNodeAtIndex(nodeIndex, 'output').outputTensors);
+    }
+
     /**
      * Retrieves the Layer's current loss values.
      *
@@ -55679,55 +55947,7 @@ class Layer extends Serializable {
         //   imperative backend.
         return this.losses.map(lossFn => lossFn());
     }
-    get updates() {
-        return this._updates;
-    }
-    get built() {
-        return this._built;
-    }
-    set built(built) {
-        this._built = built;
-    }
-    get trainable() {
-        return this.trainable_;
-    }
-    set trainable(trainable) {
-        this._trainableWeights.forEach(w => w.trainable = trainable);
-        this.trainable_ = trainable;
-    }
-    get trainableWeights() {
-        if (this.trainable_) {
-            return this._trainableWeights.filter(w => w.trainable);
-        }
-        else {
-            return [];
-        }
-    }
-    set trainableWeights(weights) {
-        this._trainableWeights = weights;
-    }
-    get nonTrainableWeights() {
-        if (this.trainable) {
-            return this._trainableWeights.filter(w => !w.trainable)
-                .concat(this._nonTrainableWeights);
-        }
-        else {
-            return this._trainableWeights.concat(this._nonTrainableWeights);
-        }
-    }
-    set nonTrainableWeights(weights) {
-        this._nonTrainableWeights = weights;
-    }
-    /**
-     * The concatenation of the lists trainableWeights and nonTrainableWeights
-     * (in this order).
-     */
-    get weights() {
-        return this.trainableWeights.concat(this.nonTrainableWeights);
-    }
-    get stateful() {
-        return this._stateful;
-    }
+
     /**
      * Reset the states of the layer.
      *
@@ -55741,6 +55961,7 @@ class Layer extends Serializable {
                 'object.');
         }
     }
+
     /**
      * Checks compatibility between the layer and provided inputs.
      *
@@ -55830,6 +56051,7 @@ class Layer extends Serializable {
             }
         }
     }
+
     /**
      * This is where the layer's logic lives.
      *
@@ -55841,11 +56063,13 @@ class Layer extends Serializable {
     call(inputs, kwargs) {
         return inputs;
     }
+
     invokeCallHook(inputs, kwargs) {
         if (this._callHook != null) {
             this._callHook(inputs, kwargs);
         }
     }
+
     /**
      * Set call hook.
      * This is currently used for testing only.
@@ -55854,6 +56078,7 @@ class Layer extends Serializable {
     setCallHook(callHook) {
         this._callHook = callHook;
     }
+
     /**
      * Clear call hook.
      * This is currently used for testing only.
@@ -55861,6 +56086,7 @@ class Layer extends Serializable {
     clearCallHook() {
         this._callHook = null;
     }
+
     /**
      * Builds or executes a `Layer`'s logic.
      *
@@ -56036,6 +56262,7 @@ class Layer extends Serializable {
             }
         });
     }
+
     /**
      * Check compatibility between input shape and this layer's batchInputShape.
      *
@@ -56045,7 +56272,7 @@ class Layer extends Serializable {
      */
     warnOnIncompatibleInputShape(inputShape) {
         if (this.batchInputShape == null) {
-            return;
+
         }
         else if (inputShape.length !== this.batchInputShape.length) {
             console.warn(`The rank of the input tensor provided (shape: ` +
@@ -56069,47 +56296,7 @@ class Layer extends Serializable {
             }
         }
     }
-    /**
-     * Retrieves the output shape(s) of a layer.
-     *
-     * Only applicable if the layer has only one inbound node, or if all inbound
-     * nodes have the same output shape.
-     *
-     * @returns Output shape or shapes.
-     * @throws AttributeError: if the layer is connected to more than one incoming
-     *   nodes.
-     *
-     * @doc {heading: 'Models', 'subheading': 'Classes'}
-     */
-    get outputShape() {
-        if (this.inboundNodes == null || this.inboundNodes.length === 0) {
-            throw new AttributeError(`The layer ${this.name} has never been called and thus has no ` +
-                `defined output shape.`);
-        }
-        const allOutputShapes = [];
-        for (const node of this.inboundNodes) {
-            const shapeString = JSON.stringify(node.outputShapes);
-            if (allOutputShapes.indexOf(shapeString) === -1) {
-                allOutputShapes.push(shapeString);
-            }
-        }
-        if (allOutputShapes.length === 1) {
-            const outputShapes = this.inboundNodes[0].outputShapes;
-            if (Array.isArray(outputShapes) && Array.isArray(outputShapes[0]) &&
-                outputShapes.length === 1) {
-                return outputShapes[0];
-            }
-            else {
-                return outputShapes;
-            }
-        }
-        else {
-            throw new AttributeError(`The layer ${this.name} has multiple inbound nodes with different ` +
-                `output shapes. Hence the notion of "output shape" is ill-defined ` +
-                `for the layer.`);
-            // TODO(cais): Implement getOutputShapeAt().
-        }
-    }
+
     /**
      * Counts the total number of numbers (e.g., float32, int32) in the
      * weights.
@@ -59058,56 +59245,11 @@ class Container extends Layer {
         this.built = true;
         this._refCount = 1; // The ref count of a container always start at 1.
     }
-    assertNotDisposed() {
-        if (this._refCount === 0) {
-            throw new Error(`Container '${this.name}' is already disposed.`);
-        }
-    }
-    /**
-     * Attempt to dispose a LayersModel's weights.
-     *
-     * This method decrease the reference count of the LayersModel object by 1.
-     *
-     * A LayersModel is reference-counted. Its reference count is incremented by 1
-     * when it is first constructed and when it is used as a Layer of another
-     * LayersModel.
-     *
-     * If the reference count of a LayersModel becomes 0, the `dispose` method of
-     * all its constituent `Layer`s will be called.
-     *
-     * Note: If the reference count is greater than 0 after the decrement, the
-     * `dispose` method of its constituent `Layer`s will *not* be called.
-     *
-     * After a LayersModel is disposed, it cannot be used in calls such as
-     * 'predict`, `evaluate` or `fit` anymore.
-     *
-     * @returns A DisposeResult Object with the following fields:
-     *   - refCountAfterDispose: The reference count of the LayersModel after this
-     *     `dispose()` call.
-     *   - numDisposedVariables: Number of `tf.Variable`s (i.e., weights) disposed
-     *     during this `dispose()` call.
-     * @throws {Error} If the layer is not built yet, or if the LayersModel has
-     *   already been disposed.
-     */
-    dispose() {
-        this.assertNotDisposed();
-        const result = { refCountAfterDispose: null, numDisposedVariables: 0 };
-        if (--this._refCount === 0) {
-            for (const layer of this.layers) {
-                result.numDisposedVariables += layer.dispose().numDisposedVariables;
-            }
-            // Call dispose on each internally created container layer again to ensure
-            // their refCounts hit zero and their tensors are subsequently deleted.
-            for (const container of this.internalContainerRefs) {
-                result.numDisposedVariables += container.dispose().numDisposedVariables;
-            }
-        }
-        result.refCountAfterDispose = this._refCount;
-        return result;
-    }
+
     get trainable() {
         return this.trainable_;
     }
+
     set trainable(trainable) {
         this.layers.forEach(layer => {
             // tslint:disable-next-line:no-any
@@ -59116,6 +59258,7 @@ class Container extends Layer {
         });
         this.trainable_ = trainable;
     }
+
     get trainableWeights() {
         // Porting Note: This check below is to prevent errors where the
         //   _trainableWeights inherited from the parent class (Layer) gets
@@ -59135,6 +59278,7 @@ class Container extends Layer {
         }
         return weights;
     }
+
     get nonTrainableWeights() {
         const weights = [];
         for (const layer of this.layers) {
@@ -59149,532 +59293,33 @@ class Container extends Layer {
         }
         return weights;
     }
+
     get weights() {
         return this.trainableWeights.concat(this.nonTrainableWeights);
     }
+
     /**
-     * Loads all layer weights from a JSON object.
+     * Determine whether the container is stateful.
      *
-     * Porting Note: HDF5 weight files cannot be directly loaded in JavaScript /
-     *   TypeScript. The utility script at `scripts/pykeras.py` offers means
-     *   to convert them into JSON strings compatible with this method.
-     * Porting Note: TensorFlow.js Layers supports only loading by name currently.
-     *
-     * @param weights A JSON mapping weight names to weight values as nested
-     *   arrays of numbers, or a `NamedTensorMap`, i.e., a JSON mapping weight
-     *   names to `tf.Tensor` objects.
-     * @param strict Require that the provided weights exactly match those
-     *   required by the container.  Default: `true`.  Passing `false` means that
-     *   extra weights and missing weights will be silently ignored.
+     * Porting Note: this is the equivalent of the stateful @property of
+     *   the Container class in PyKeras.
      */
-    loadWeights(weights, strict = true) {
-        const nameToWeight = {};
-        let totalWeightsCount = 0;
-        const modelIsKerasSavedModelFormat = isKerasSavedModelFormat(weights);
-        if (modelIsKerasSavedModelFormat) {
-            this.parseWeights(weights);
-        }
-        // Check if weights from keras v3.
-        for (const layer of this.layers) {
-            for (const [index, weight] of layer.weights.entries()) {
-                // Parse the name to layerName/index.
-                // e.g. dense/0, dense/1, dense_1/0, dense_1/1
-                const parsedName = modelIsKerasSavedModelFormat ?
-                    `${weight.name.split('/').slice(0, -1).join('/') + '/'}${index}` :
-                    weight.originalName;
-                if (nameToWeight[parsedName] != null) {
-                    throw new ValueError(`Duplicate weight name: ${parsedName}`);
-                }
-                nameToWeight[parsedName] = weight;
-                totalWeightsCount++;
-            }
-        }
-        const weightValueTuples = [];
-        for (const name in weights) {
-            // TF 2.2.0 added cell name to the weight name in the format of
-            // layer_name/cell_name/weight_name, we need to remove
-            // the inner cell name.
-            let validatedName = name;
-            if (nameToWeight[name] == null) {
-                const tokens = name.split('/');
-                const shortenNameArray = tokens.slice(0, -2).concat([tokens[tokens.length - 1]]);
-                validatedName = shortenNameArray.join('/');
-            }
-            if (nameToWeight[validatedName] != null) {
-                weightValueTuples.push([nameToWeight[validatedName], weights[name]]);
-            }
-            else if (strict) {
-                throw new ValueError(`Provided weight data has no target variable: ${name}`);
-            }
-            delete nameToWeight[validatedName];
-        }
-        if (strict) {
-            // Check that all weights are set.
-            const unsetNames = [];
-            for (const name in nameToWeight) {
-                unsetNames.push(name);
-            }
-            if (unsetNames.length > 0) {
-                throw new ValueError(`${unsetNames.length} of ${totalWeightsCount} weights are not set: ` +
-                    `${unsetNames}`);
-            }
-        }
-        batchSetValue(weightValueTuples);
-    }
-    parseWeights(weights) {
-        for (const key in Object.keys(weights)) {
-            const listParts = key.split('/');
-            const list = ['vars', 'layer_checkpoint_dependencies'];
-            // For keras v3, the weights name are saved based on the folder structure.
-            // e.g. _backbone/_layer_checkpoint_dependencies/transformer/_self../
-            // _output_dense/vars/0
-            // Therefore we discard the `vars` and `layer_checkpoint_depencies` within
-            // the saved name and only keeps the layer name and weights.
-            // This can help to mapping the actual name of the layers and load each
-            // weight accordingly.
-            const newKey = listParts
-                .map(str => {
-                if (str.startsWith('_')) {
-                    return str.slice(1);
-                }
-                return str;
-            })
-                .filter(str => !list.includes(str))
-                .join('/');
-            if (newKey !== key) {
-                weights[newKey] = weights[key];
-                delete weights[key];
-            }
-        }
-    }
-    /**
-     * Util shared between different serialization methods.
-     * @returns LayersModel config with Keras version information added.
-     */
-    updatedConfig() {
-        const theConfig = this.getConfig();
-        const modelConfig = {};
-        modelConfig['className'] = this.getClassName();
-        modelConfig['config'] = theConfig;
-        modelConfig['kerasVersion'] = `tfjs-layers ${version}`;
-        // TODO(nielsene): Replace something like K.backend() once
-        // possible.
-        modelConfig['backend'] = 'TensorFlow.js';
-        return modelConfig;
-    }
-    /**
-     * Returns a JSON string containing the network configuration.
-     *
-     * To load a network from a JSON save file, use
-     * models.modelFromJSON(jsonString);
-     * @param extraJsonArgs Unused in tfjs-layers, maintained for PyKeras
-     * @param returnString Whether the return value should be stringified
-     *    (default: `true`).
-     * @returns a JSON string if `returnString` (default), or a JSON object if
-     *   `!returnString`.
-     */
-    // tslint:disable-next-line:no-any
-    toJSON(unused, returnString = true) {
-        const modelConfig = convertTsToPythonic(this.updatedConfig());
-        return returnString ? JSON.stringify(modelConfig) : modelConfig;
-    }
-    /**
-     * Call the model on new inputs.
-     *
-     * In this case `call` just reapplies all ops in the graph to the new inputs
-     * (e.g. build a new computational graph from the provided inputs).
-     *
-     * @param inputs A tensor or list of tensors.
-     * @param mask A mask or list of masks. A mask can be either a tensor or null
-     *   (no mask).
-     *
-     * @return A tensor if there is a single output, or a list of tensors if there
-     *   are more than one outputs.
-     */
-    call(inputs, kwargs) {
-        return tidy(() => {
-            inputs = toList(inputs);
-            const feedDict = new FeedDict();
-            for (let i = 0; i < this.inputs.length; ++i) {
-                feedDict.add(this.inputs[i], inputs[i]);
-            }
-            return execute(this.outputs, feedDict, kwargs);
-        });
-    }
-    /**
-     * Computes an output mask tensor.
-     *
-     * @param inputs Tensor or list of tensors.
-     * @param mask Tensor or list of tensors.
-     *
-     * @return null or a tensor (or list of tensors, one per output tensor of the
-     * layer).
-     */
-    computeMask(inputs, mask) {
-        return tidy(() => {
-            inputs = toList(inputs);
-            let masks;
-            if (mask == null) {
-                masks = pyListRepeat(null, inputs.length);
-            }
-            else {
-                masks = toList(mask);
-            }
-            // TODO(michaelterry): Add support for mask caching.
-            return this.runInternalGraph(inputs, masks)[1];
-        });
-    }
-    /**
-     * Computes the output shape of the layer.
-     *
-     * Assumes that the layer will be built to match that input shape provided.
-     *
-     * @param inputShape A shape (tuple of integers) or a list of shape tuples
-     *   (one per output tensor of the layer). Shape tuples can include null for
-     *   free dimensions, instead of an integer.
-     */
-    computeOutputShape(inputShape) {
-        const inputShapes = normalizeShapeList(inputShape);
-        if (inputShapes.length !== this.inputLayers.length) {
-            throw new ValueError(`Invalid inputShape argument ${inputShape}: ` +
-                `model has ${this.inputLayers.length} tensor inputs.`);
-        }
-        // TODO(michaelterry): Add caching
-        const layersToOutputShapes = {};
-        for (let i = 0; i < inputShapes.length; i++) {
-            const layer = this.inputLayers[i];
-            const inputShape = inputShapes[i];
-            // It's an input layer: computeOutputShape is identity,
-            // and there is only one node and one tensor output.
-            const shapeKey = layer.name + '_0_0';
-            layersToOutputShapes[shapeKey] = inputShape;
-        }
-        const depthKeys = Object.keys(this.nodesByDepth)
-            .map(x => parseInt(x, 10))
-            .sort(reverseNumberCompare);
-        // Iterate over nodes, by depth level.
-        if (depthKeys.length > 1) {
-            for (const depth of depthKeys) {
-                const nodes = this.nodesByDepth[depth];
-                for (const node of nodes) {
-                    // This is always a single layer, never a list.
-                    const layer = node.outboundLayer;
-                    if (this.inputLayers.map(x => x.id).indexOf(layer.id) !== -1) {
-                        // We've already covered the input layers a few lines above.
-                        continue;
-                    }
-                    // Potentially redundant list, same size of node.inputTensors.
-                    const inputShapes = [];
-                    for (let j = 0; j < node.inboundLayers.length; j++) {
-                        const inboundLayer = node.inboundLayers[j];
-                        const nodeIndex = node.nodeIndices[j];
-                        const tensorIndex = node.tensorIndices[j];
-                        const shapeKey = `${inboundLayer.name}_${nodeIndex}_${tensorIndex}`;
-                        const inputShape = layersToOutputShapes[shapeKey];
-                        inputShapes.push(inputShape);
-                    }
-                    const outputShape = layer.computeOutputShape(singletonOrArray(inputShapes));
-                    const outputShapes = normalizeShapeList(outputShape);
-                    const nodeIndex = layer.inboundNodes.indexOf(node);
-                    for (let j = 0; j < outputShapes.length; j++) {
-                        const shapeKey = `${layer.name}_${nodeIndex}_${j}`;
-                        layersToOutputShapes[shapeKey] = outputShapes[j];
-                    }
-                }
-            }
-        }
-        // Read final output shapes from layersToOutputShapes.
-        const outputShapes = [];
-        const outputShapeKeys = [];
-        for (let i = 0; i < this.outputLayers.length; i++) {
-            const layer = this.outputLayers[i];
-            const nodeIndex = this.outputLayersNodeIndices[i];
-            const tensorIndex = this.outputLayersTensorIndices[i];
-            const shapeKey = `${layer.name}_${nodeIndex}_${tensorIndex}`;
-            outputShapeKeys.push(shapeKey);
-        }
-        for (let i = 0; i < outputShapeKeys.length; i++) {
-            const key = outputShapeKeys[i];
-            assert(key in layersToOutputShapes);
-            outputShapes.push(layersToOutputShapes[key]);
-        }
-        // TODO(michaelterry): Update cache
-        return singletonOrArray(outputShapes);
-    }
-    /**
-     * Computes output tensors for new inputs.
-     *
-     * Note:
-     *   - Expects `inputs` to be a list (potentially with 1 element).
-     *
-     * @param inputs List of tensors
-     * @param masks List of masks (tensors or null).
-     * @return Three lists: outputTensors, outputMasks, outputShapes
-     */
-    runInternalGraph(inputs, masks) {
-        if (masks == null) {
-            masks = pyListRepeat(null, inputs.length);
-        }
-        // Dictionary mapping reference tensors to tuples
-        // (computed tensor, compute mask)
-        // we assume a 1:1 mapping from tensor to mask
-        // TODO: raise exception when a `.computeMask()` call
-        // does not return a list the same size as `call`
-        const tensorMap = {};
-        for (let i = 0; i < this.inputs.length; ++i) {
-            const x = this.inputs[i];
-            const y = inputs[i];
-            const mask = masks[i];
-            tensorMap[x.id] = [y, mask];
-        }
-        const depthKeys = Object.keys(this.nodesByDepth)
-            .map(x => parseInt(x, 10))
-            .sort(reverseNumberCompare);
-        for (const depth of depthKeys) {
-            const nodes = this.nodesByDepth[depth];
-            for (const node of nodes) {
-                // This is always a single layer, never a list.
-                const layer = node.outboundLayer;
-                const referenceInputTensors = node.inputTensors;
-                const referenceOutputTensors = node.outputTensors;
-                // If all previous input tensors are available in tensorMap,
-                // then call node.inboundLayer on them.
-                // List of tuples [input, mask]:
-                const computedData = new Array();
-                for (const x of referenceInputTensors) {
-                    if (x.id in tensorMap) {
-                        computedData.push(tensorMap[x.id]);
-                    }
-                }
-                if (computedData.length === referenceInputTensors.length) {
-                    // TODO(michaelterry): Add K.name_scope here, if we need it.
-                    let kwargs = {};
-                    let computedTensors;
-                    let computedMasks;
-                    let outputTensors;
-                    let outputMasks;
-                    // call layer
-                    if (node.callArgs != null) {
-                        kwargs = node.callArgs;
-                    }
-                    if (computedData.length === 1) {
-                        const [computedTensor, computedMask] = computedData[0];
-                        if (kwargs['mask'] == null) {
-                            kwargs['mask'] = computedMask;
-                        }
-                        outputTensors =
-                            toList(layer.call(computedTensor, kwargs));
-                        outputMasks = toList(layer.computeMask(computedTensor, computedMask));
-                        computedTensors = [computedTensor];
-                        computedMasks = [computedMask];
-                    }
-                    else {
-                        computedTensors = computedData.map(x => x[0]);
-                        computedMasks = computedData.map(x => x[1]);
-                        if (kwargs['mask'] == null) {
-                            kwargs['mask'] = computedMasks;
-                        }
-                        outputTensors =
-                            toList(layer.call(computedTensors, kwargs));
-                        outputMasks = toList(layer.computeMask(computedTensors, computedMasks));
-                    }
-                    if (layer.activityRegularizer) {
-                        throw new NotImplementedError('LayersModel invocation with concrete Tensor value(s) in the ' +
-                            'presence of activity regularizer(s) is not supported yet.');
-                    }
-                    // TODO(michaelterry): Add model updates and losses
-                    // Update tensor map.
-                    for (let i = 0; i < referenceOutputTensors.length; ++i) {
-                        const x = referenceOutputTensors[i];
-                        const y = outputTensors[i];
-                        const mask = outputMasks[i];
-                        tensorMap[x.id] = [y, mask];
-                    }
-                }
-            }
-        }
-        const outputTensors = [];
-        const outputMasks = [];
-        const outputShapes = [];
-        for (const x of this.outputs) {
-            assert(x.id in tensorMap, `Could not compute output ${x.name} : ${x.id}`);
-            const [tensor, mask] = tensorMap[x.id];
-            outputShapes.push(tensor.shape);
-            outputTensors.push(tensor);
-            outputMasks.push(mask);
-        }
-        // TODO(michaelterry): Add support for caches.
-        return [outputTensors, outputMasks, outputShapes];
-    }
-    /**
-     * Builds a map of internal node keys to node ordering.
-     * Used in serializaion a node orderings may change as unused nodes are
-     * dropped. Porting Note:  This helper method was pulled out of getConfig to
-     * improve readability.
-     * @param layers An array of Layers in the model.
-     * @returns Map of Node Keys to index order within the layer.
-     */
-    buildNodeConversionMap(layers) {
-        const nodeConversionMap = {};
-        let keptNodes;
-        for (const layer of this.layers) {
-            keptNodes = layer instanceof Container ? 1 : 0;
-            for (let originalNodeIndex = 0; originalNodeIndex < layer.inboundNodes.length; originalNodeIndex++) {
-                const nodeKey = Container.nodeKey(layer, originalNodeIndex);
-                if (this.containerNodes.has(nodeKey)) {
-                    // i.e. we mark it to be saved
-                    nodeConversionMap[nodeKey] = keptNodes;
-                    keptNodes += 1;
-                }
-            }
-        }
-        return nodeConversionMap;
-    }
-    getLayer(nameOrIndex, index) {
-        if (index != null) {
-            return this.findLayer(index);
-        }
-        else {
-            if (nameOrIndex == null) {
-                throw new ValueError('Provide either a layer name or layer index');
-            }
-            if (typeof nameOrIndex === 'number') {
-                return this.findLayer(nameOrIndex);
-            }
+    get stateful() {
+        // Porting Note: This check is to prevent inadvertent setting of the
+        //   _stateful property of the Container instance.
+        if (this._stateful) {
+            throw new ValueError('Container instance unexpectedly has _stateful = true. The ' +
+                'statefulness of a Container is determined by the Layers it ' +
+                'contains. Its _stateful property must remain the default false.');
         }
         for (const layer of this.layers) {
-            if (layer.name === nameOrIndex) {
-                return layer;
+            if (layer.stateful) {
+                return true;
             }
         }
-        throw new ValueError(`No such layer: ${nameOrIndex}`);
+        return false;
     }
-    findLayer(index) {
-        if (this.layers.length <= index) {
-            throw new ValueError(`Was asked to retrieve layer at index ${index}, but model only ` +
-                `has ${this.layers.length} layer(s).`);
-        }
-        else {
-            return this.layers[index];
-        }
-    }
-    /**
-     * Retrieves the Container's current loss values.
-     *
-     * Used for regularizers during training.
-     */
-    calculateLosses() {
-        // Porting Node: This is an augmentation to Container.loss in PyKeras.
-        //   In PyKeras, Container.loss returns symbolic tensors. Here a concrete
-        //   Tensor (specifically Scalar) values are returned. This is due to the
-        //   imperative backend.
-        return tidy(() => {
-            const losses = [];
-            for (const layer of this.layers) {
-                for (let nodeIndex = 0; nodeIndex < layer.inboundNodes.length; ++nodeIndex) {
-                    const nodeKey = Container.nodeKey(layer, nodeIndex);
-                    if (this.containerNodes.has(nodeKey)) {
-                        losses.push(...layer.calculateLosses());
-                    }
-                }
-            }
-            // TODO(cais): Add any unconditional model-level losses?
-            return losses;
-        });
-    }
-    getConfig() {
-        const config = { name: this.name };
-        // Build a map from layer unique name (self._node_key)
-        // to the index of the nodes that are saved in the config.
-        // Only nodes in container_nodes are saved.
-        const nodeConversionMap = this.buildNodeConversionMap(this.layers);
-        // Serialize and save the layers in layerConfigs
-        const layerConfigs = [];
-        for (const layer of this.layers) {
-            const layerClassName = layer.getClassName();
-            const layerConfig = layer.getConfig();
-            const filteredInboundNodes = [];
-            for (let originalNodeIndex = 0; originalNodeIndex < layer.inboundNodes.length; originalNodeIndex++) {
-                const node = layer.inboundNodes[originalNodeIndex];
-                const nodeKey = Container.nodeKey(layer, originalNodeIndex);
-                let kwargs = {};
-                if (this.containerNodes.has(nodeKey)) {
-                    // The node is relevant to the model:
-                    // add to filteredInboundNodes.
-                    if (node.callArgs) {
-                        try {
-                            JSON.stringify(node.callArgs);
-                            kwargs = node.callArgs;
-                        }
-                        catch (err) {
-                            console.warn(`Layer ${layer.name} was passed ` +
-                                `non-serializable keyword arguments: ` +
-                                `${node.callArgs}. They will not be included ` +
-                                `in the serialized model (and thus will be ` +
-                                `missing at deserialization time).`);
-                            kwargs = {};
-                        }
-                    }
-                    if (node.inboundLayers.length > 0) {
-                        const nodeData = [];
-                        for (let i = 0; i < node.inboundLayers.length; i++) {
-                            const inboundLayer = node.inboundLayers[i];
-                            const nodeIndex = node.nodeIndices[i];
-                            const tensorIndex = node.tensorIndices[i];
-                            const nodeKey = Container.nodeKey(inboundLayer, nodeIndex);
-                            let newNodeIndex = nodeConversionMap[nodeKey];
-                            if (newNodeIndex == null) {
-                                newNodeIndex = 0;
-                            }
-                            nodeData.push([inboundLayer.name, newNodeIndex, tensorIndex, kwargs]);
-                        }
-                        filteredInboundNodes.push(nodeData);
-                    }
-                }
-            }
-            const dict = {};
-            dict['name'] = layer.name;
-            dict['className'] = layerClassName;
-            dict['config'] = layerConfig;
-            dict['inboundNodes'] = filteredInboundNodes;
-            layerConfigs.push(dict);
-        }
-        config['layers'] = layerConfigs;
-        // Gather info about inputs and outputs
-        const modelInputs = [];
-        for (let i = 0; i < this.inputLayers.length; i++) {
-            const layer = this.inputLayers[i];
-            const nodeIndex = this.inputLayersNodeIndices[i];
-            const nodeKey = Container.nodeKey(layer, nodeIndex);
-            if (!this.containerNodes.has(nodeKey)) {
-                continue;
-            }
-            let newNodeIndex = nodeConversionMap[nodeKey];
-            if (newNodeIndex === null || newNodeIndex === undefined) {
-                newNodeIndex = 0;
-            }
-            const tensorIndex = this.inputLayersTensorIndices[i];
-            modelInputs.push([layer.name, newNodeIndex, tensorIndex]);
-        }
-        config['inputLayers'] = modelInputs;
-        const modelOutputs = [];
-        for (let i = 0; i < this.outputLayers.length; i++) {
-            const layer = this.outputLayers[i];
-            const nodeIndex = this.outputLayersNodeIndices[i];
-            const nodeKey = Container.nodeKey(layer, nodeIndex);
-            if (!this.containerNodes.has(nodeKey)) {
-                continue;
-            }
-            let newNodeIndex = nodeConversionMap[nodeKey];
-            if (newNodeIndex === null || newNodeIndex === undefined) {
-                newNodeIndex = 0;
-            }
-            const tensorIndex = this.outputLayersTensorIndices[i];
-            modelOutputs.push([layer.name, newNodeIndex, tensorIndex]);
-        }
-        config['outputLayers'] = modelOutputs;
-        return config;
-    }
+
     /**
      * Instantiates a LayersModel from its config (output of `get_config()`).
      * @param cls the class to create
@@ -59808,27 +59453,592 @@ class Container extends Layer {
         }
         return new cls({ inputs: inputTensors, outputs: outputTensors, name });
     }
-    /**
-     * Determine whether the container is stateful.
-     *
-     * Porting Note: this is the equivalent of the stateful @property of
-     *   the Container class in PyKeras.
-     */
-    get stateful() {
-        // Porting Note: This check is to prevent inadvertent setting of the
-        //   _stateful property of the Container instance.
-        if (this._stateful) {
-            throw new ValueError('Container instance unexpectedly has _stateful = true. The ' +
-                'statefulness of a Container is determined by the Layers it ' +
-                'contains. Its _stateful property must remain the default false.');
+
+    assertNotDisposed() {
+        if (this._refCount === 0) {
+            throw new Error(`Container '${this.name}' is already disposed.`);
         }
-        for (const layer of this.layers) {
-            if (layer.stateful) {
-                return true;
+    }
+
+    /**
+     * Attempt to dispose a LayersModel's weights.
+     *
+     * This method decrease the reference count of the LayersModel object by 1.
+     *
+     * A LayersModel is reference-counted. Its reference count is incremented by 1
+     * when it is first constructed and when it is used as a Layer of another
+     * LayersModel.
+     *
+     * If the reference count of a LayersModel becomes 0, the `dispose` method of
+     * all its constituent `Layer`s will be called.
+     *
+     * Note: If the reference count is greater than 0 after the decrement, the
+     * `dispose` method of its constituent `Layer`s will *not* be called.
+     *
+     * After a LayersModel is disposed, it cannot be used in calls such as
+     * 'predict`, `evaluate` or `fit` anymore.
+     *
+     * @returns A DisposeResult Object with the following fields:
+     *   - refCountAfterDispose: The reference count of the LayersModel after this
+     *     `dispose()` call.
+     *   - numDisposedVariables: Number of `tf.Variable`s (i.e., weights) disposed
+     *     during this `dispose()` call.
+     * @throws {Error} If the layer is not built yet, or if the LayersModel has
+     *   already been disposed.
+     */
+    dispose() {
+        this.assertNotDisposed();
+        const result = { refCountAfterDispose: null, numDisposedVariables: 0 };
+        if (--this._refCount === 0) {
+            for (const layer of this.layers) {
+                result.numDisposedVariables += layer.dispose().numDisposedVariables;
+            }
+            // Call dispose on each internally created container layer again to ensure
+            // their refCounts hit zero and their tensors are subsequently deleted.
+            for (const container of this.internalContainerRefs) {
+                result.numDisposedVariables += container.dispose().numDisposedVariables;
             }
         }
-        return false;
+        result.refCountAfterDispose = this._refCount;
+        return result;
     }
+
+    /**
+     * Loads all layer weights from a JSON object.
+     *
+     * Porting Note: HDF5 weight files cannot be directly loaded in JavaScript /
+     *   TypeScript. The utility script at `scripts/pykeras.py` offers means
+     *   to convert them into JSON strings compatible with this method.
+     * Porting Note: TensorFlow.js Layers supports only loading by name currently.
+     *
+     * @param weights A JSON mapping weight names to weight values as nested
+     *   arrays of numbers, or a `NamedTensorMap`, i.e., a JSON mapping weight
+     *   names to `tf.Tensor` objects.
+     * @param strict Require that the provided weights exactly match those
+     *   required by the container.  Default: `true`.  Passing `false` means that
+     *   extra weights and missing weights will be silently ignored.
+     */
+    loadWeights(weights, strict = true) {
+        const nameToWeight = {};
+        let totalWeightsCount = 0;
+        const modelIsKerasSavedModelFormat = isKerasSavedModelFormat(weights);
+        if (modelIsKerasSavedModelFormat) {
+            this.parseWeights(weights);
+        }
+        // Check if weights from keras v3.
+        for (const layer of this.layers) {
+            for (const [index, weight] of layer.weights.entries()) {
+                // Parse the name to layerName/index.
+                // e.g. dense/0, dense/1, dense_1/0, dense_1/1
+                const parsedName = modelIsKerasSavedModelFormat ?
+                    `${weight.name.split('/').slice(0, -1).join('/') + '/'}${index}` :
+                    weight.originalName;
+                if (nameToWeight[parsedName] != null) {
+                    throw new ValueError(`Duplicate weight name: ${parsedName}`);
+                }
+                nameToWeight[parsedName] = weight;
+                totalWeightsCount++;
+            }
+        }
+        const weightValueTuples = [];
+        for (const name in weights) {
+            // TF 2.2.0 added cell name to the weight name in the format of
+            // layer_name/cell_name/weight_name, we need to remove
+            // the inner cell name.
+            let validatedName = name;
+            if (nameToWeight[name] == null) {
+                const tokens = name.split('/');
+                const shortenNameArray = tokens.slice(0, -2).concat([tokens[tokens.length - 1]]);
+                validatedName = shortenNameArray.join('/');
+            }
+            if (nameToWeight[validatedName] != null) {
+                weightValueTuples.push([nameToWeight[validatedName], weights[name]]);
+            }
+            else if (strict) {
+                throw new ValueError(`Provided weight data has no target variable: ${name}`);
+            }
+            delete nameToWeight[validatedName];
+        }
+        if (strict) {
+            // Check that all weights are set.
+            const unsetNames = [];
+            for (const name in nameToWeight) {
+                unsetNames.push(name);
+            }
+            if (unsetNames.length > 0) {
+                throw new ValueError(`${unsetNames.length} of ${totalWeightsCount} weights are not set: ` +
+                    `${unsetNames}`);
+            }
+        }
+        batchSetValue(weightValueTuples);
+    }
+
+    parseWeights(weights) {
+        for (const key in Object.keys(weights)) {
+            const listParts = key.split('/');
+            const list = ['vars', 'layer_checkpoint_dependencies'];
+            // For keras v3, the weights name are saved based on the folder structure.
+            // e.g. _backbone/_layer_checkpoint_dependencies/transformer/_self../
+            // _output_dense/vars/0
+            // Therefore we discard the `vars` and `layer_checkpoint_depencies` within
+            // the saved name and only keeps the layer name and weights.
+            // This can help to mapping the actual name of the layers and load each
+            // weight accordingly.
+            const newKey = listParts
+                .map(str => {
+                if (str.startsWith('_')) {
+                    return str.slice(1);
+                }
+                return str;
+            })
+                .filter(str => !list.includes(str))
+                .join('/');
+            if (newKey !== key) {
+                weights[newKey] = weights[key];
+                delete weights[key];
+            }
+        }
+    }
+
+    /**
+     * Util shared between different serialization methods.
+     * @returns LayersModel config with Keras version information added.
+     */
+    updatedConfig() {
+        const theConfig = this.getConfig();
+        const modelConfig = {};
+        modelConfig['className'] = this.getClassName();
+        modelConfig['config'] = theConfig;
+        modelConfig['kerasVersion'] = `tfjs-layers ${version}`;
+        // TODO(nielsene): Replace something like K.backend() once
+        // possible.
+        modelConfig['backend'] = 'TensorFlow.js';
+        return modelConfig;
+    }
+
+    /**
+     * Returns a JSON string containing the network configuration.
+     *
+     * To load a network from a JSON save file, use
+     * models.modelFromJSON(jsonString);
+     * @param extraJsonArgs Unused in tfjs-layers, maintained for PyKeras
+     * @param returnString Whether the return value should be stringified
+     *    (default: `true`).
+     * @returns a JSON string if `returnString` (default), or a JSON object if
+     *   `!returnString`.
+     */
+    // tslint:disable-next-line:no-any
+    toJSON(unused, returnString = true) {
+        const modelConfig = convertTsToPythonic(this.updatedConfig());
+        return returnString ? JSON.stringify(modelConfig) : modelConfig;
+    }
+
+    /**
+     * Call the model on new inputs.
+     *
+     * In this case `call` just reapplies all ops in the graph to the new inputs
+     * (e.g. build a new computational graph from the provided inputs).
+     *
+     * @param inputs A tensor or list of tensors.
+     * @param mask A mask or list of masks. A mask can be either a tensor or null
+     *   (no mask).
+     *
+     * @return A tensor if there is a single output, or a list of tensors if there
+     *   are more than one outputs.
+     */
+    call(inputs, kwargs) {
+        return tidy(() => {
+            inputs = toList(inputs);
+            const feedDict = new FeedDict();
+            for (let i = 0; i < this.inputs.length; ++i) {
+                feedDict.add(this.inputs[i], inputs[i]);
+            }
+            return execute(this.outputs, feedDict, kwargs);
+        });
+    }
+
+    /**
+     * Computes an output mask tensor.
+     *
+     * @param inputs Tensor or list of tensors.
+     * @param mask Tensor or list of tensors.
+     *
+     * @return null or a tensor (or list of tensors, one per output tensor of the
+     * layer).
+     */
+    computeMask(inputs, mask) {
+        return tidy(() => {
+            inputs = toList(inputs);
+            let masks;
+            if (mask == null) {
+                masks = pyListRepeat(null, inputs.length);
+            }
+            else {
+                masks = toList(mask);
+            }
+            // TODO(michaelterry): Add support for mask caching.
+            return this.runInternalGraph(inputs, masks)[1];
+        });
+    }
+
+    /**
+     * Computes the output shape of the layer.
+     *
+     * Assumes that the layer will be built to match that input shape provided.
+     *
+     * @param inputShape A shape (tuple of integers) or a list of shape tuples
+     *   (one per output tensor of the layer). Shape tuples can include null for
+     *   free dimensions, instead of an integer.
+     */
+    computeOutputShape(inputShape) {
+        const inputShapes = normalizeShapeList(inputShape);
+        if (inputShapes.length !== this.inputLayers.length) {
+            throw new ValueError(`Invalid inputShape argument ${inputShape}: ` +
+                `model has ${this.inputLayers.length} tensor inputs.`);
+        }
+        // TODO(michaelterry): Add caching
+        const layersToOutputShapes = {};
+        for (let i = 0; i < inputShapes.length; i++) {
+            const layer = this.inputLayers[i];
+            const inputShape = inputShapes[i];
+            // It's an input layer: computeOutputShape is identity,
+            // and there is only one node and one tensor output.
+            const shapeKey = layer.name + '_0_0';
+            layersToOutputShapes[shapeKey] = inputShape;
+        }
+        const depthKeys = Object.keys(this.nodesByDepth)
+            .map(x => parseInt(x, 10))
+            .sort(reverseNumberCompare);
+        // Iterate over nodes, by depth level.
+        if (depthKeys.length > 1) {
+            for (const depth of depthKeys) {
+                const nodes = this.nodesByDepth[depth];
+                for (const node of nodes) {
+                    // This is always a single layer, never a list.
+                    const layer = node.outboundLayer;
+                    if (this.inputLayers.map(x => x.id).indexOf(layer.id) !== -1) {
+                        // We've already covered the input layers a few lines above.
+                        continue;
+                    }
+                    // Potentially redundant list, same size of node.inputTensors.
+                    const inputShapes = [];
+                    for (let j = 0; j < node.inboundLayers.length; j++) {
+                        const inboundLayer = node.inboundLayers[j];
+                        const nodeIndex = node.nodeIndices[j];
+                        const tensorIndex = node.tensorIndices[j];
+                        const shapeKey = `${inboundLayer.name}_${nodeIndex}_${tensorIndex}`;
+                        const inputShape = layersToOutputShapes[shapeKey];
+                        inputShapes.push(inputShape);
+                    }
+                    const outputShape = layer.computeOutputShape(singletonOrArray(inputShapes));
+                    const outputShapes = normalizeShapeList(outputShape);
+                    const nodeIndex = layer.inboundNodes.indexOf(node);
+                    for (let j = 0; j < outputShapes.length; j++) {
+                        const shapeKey = `${layer.name}_${nodeIndex}_${j}`;
+                        layersToOutputShapes[shapeKey] = outputShapes[j];
+                    }
+                }
+            }
+        }
+        // Read final output shapes from layersToOutputShapes.
+        const outputShapes = [];
+        const outputShapeKeys = [];
+        for (let i = 0; i < this.outputLayers.length; i++) {
+            const layer = this.outputLayers[i];
+            const nodeIndex = this.outputLayersNodeIndices[i];
+            const tensorIndex = this.outputLayersTensorIndices[i];
+            const shapeKey = `${layer.name}_${nodeIndex}_${tensorIndex}`;
+            outputShapeKeys.push(shapeKey);
+        }
+        for (let i = 0; i < outputShapeKeys.length; i++) {
+            const key = outputShapeKeys[i];
+            assert(key in layersToOutputShapes);
+            outputShapes.push(layersToOutputShapes[key]);
+        }
+        // TODO(michaelterry): Update cache
+        return singletonOrArray(outputShapes);
+    }
+
+    /**
+     * Computes output tensors for new inputs.
+     *
+     * Note:
+     *   - Expects `inputs` to be a list (potentially with 1 element).
+     *
+     * @param inputs List of tensors
+     * @param masks List of masks (tensors or null).
+     * @return Three lists: outputTensors, outputMasks, outputShapes
+     */
+    runInternalGraph(inputs, masks) {
+        if (masks == null) {
+            masks = pyListRepeat(null, inputs.length);
+        }
+        // Dictionary mapping reference tensors to tuples
+        // (computed tensor, compute mask)
+        // we assume a 1:1 mapping from tensor to mask
+        // TODO: raise exception when a `.computeMask()` call
+        // does not return a list the same size as `call`
+        const tensorMap = {};
+        for (let i = 0; i < this.inputs.length; ++i) {
+            const x = this.inputs[i];
+            const y = inputs[i];
+            const mask = masks[i];
+            tensorMap[x.id] = [y, mask];
+        }
+        const depthKeys = Object.keys(this.nodesByDepth)
+            .map(x => parseInt(x, 10))
+            .sort(reverseNumberCompare);
+        for (const depth of depthKeys) {
+            const nodes = this.nodesByDepth[depth];
+            for (const node of nodes) {
+                // This is always a single layer, never a list.
+                const layer = node.outboundLayer;
+                const referenceInputTensors = node.inputTensors;
+                const referenceOutputTensors = node.outputTensors;
+                // If all previous input tensors are available in tensorMap,
+                // then call node.inboundLayer on them.
+                // List of tuples [input, mask]:
+                const computedData = new Array();
+                for (const x of referenceInputTensors) {
+                    if (x.id in tensorMap) {
+                        computedData.push(tensorMap[x.id]);
+                    }
+                }
+                if (computedData.length === referenceInputTensors.length) {
+                    // TODO(michaelterry): Add K.name_scope here, if we need it.
+                    let kwargs = {};
+                    let computedTensors;
+                    let computedMasks;
+                    let outputTensors;
+                    let outputMasks;
+                    // call layer
+                    if (node.callArgs != null) {
+                        kwargs = node.callArgs;
+                    }
+                    if (computedData.length === 1) {
+                        const [computedTensor, computedMask] = computedData[0];
+                        if (kwargs['mask'] == null) {
+                            kwargs['mask'] = computedMask;
+                        }
+                        outputTensors =
+                            toList(layer.call(computedTensor, kwargs));
+                        outputMasks = toList(layer.computeMask(computedTensor, computedMask));
+                        computedTensors = [computedTensor];
+                        computedMasks = [computedMask];
+                    }
+                    else {
+                        computedTensors = computedData.map(x => x[0]);
+                        computedMasks = computedData.map(x => x[1]);
+                        if (kwargs['mask'] == null) {
+                            kwargs['mask'] = computedMasks;
+                        }
+                        outputTensors =
+                            toList(layer.call(computedTensors, kwargs));
+                        outputMasks = toList(layer.computeMask(computedTensors, computedMasks));
+                    }
+                    if (layer.activityRegularizer) {
+                        throw new NotImplementedError('LayersModel invocation with concrete Tensor value(s) in the ' +
+                            'presence of activity regularizer(s) is not supported yet.');
+                    }
+                    // TODO(michaelterry): Add model updates and losses
+                    // Update tensor map.
+                    for (let i = 0; i < referenceOutputTensors.length; ++i) {
+                        const x = referenceOutputTensors[i];
+                        const y = outputTensors[i];
+                        const mask = outputMasks[i];
+                        tensorMap[x.id] = [y, mask];
+                    }
+                }
+            }
+        }
+        const outputTensors = [];
+        const outputMasks = [];
+        const outputShapes = [];
+        for (const x of this.outputs) {
+            assert(x.id in tensorMap, `Could not compute output ${x.name} : ${x.id}`);
+            const [tensor, mask] = tensorMap[x.id];
+            outputShapes.push(tensor.shape);
+            outputTensors.push(tensor);
+            outputMasks.push(mask);
+        }
+        // TODO(michaelterry): Add support for caches.
+        return [outputTensors, outputMasks, outputShapes];
+    }
+
+    /**
+     * Builds a map of internal node keys to node ordering.
+     * Used in serializaion a node orderings may change as unused nodes are
+     * dropped. Porting Note:  This helper method was pulled out of getConfig to
+     * improve readability.
+     * @param layers An array of Layers in the model.
+     * @returns Map of Node Keys to index order within the layer.
+     */
+    buildNodeConversionMap(layers) {
+        const nodeConversionMap = {};
+        let keptNodes;
+        for (const layer of this.layers) {
+            keptNodes = layer instanceof Container ? 1 : 0;
+            for (let originalNodeIndex = 0; originalNodeIndex < layer.inboundNodes.length; originalNodeIndex++) {
+                const nodeKey = Container.nodeKey(layer, originalNodeIndex);
+                if (this.containerNodes.has(nodeKey)) {
+                    // i.e. we mark it to be saved
+                    nodeConversionMap[nodeKey] = keptNodes;
+                    keptNodes += 1;
+                }
+            }
+        }
+        return nodeConversionMap;
+    }
+
+    getLayer(nameOrIndex, index) {
+        if (index != null) {
+            return this.findLayer(index);
+        }
+        else {
+            if (nameOrIndex == null) {
+                throw new ValueError('Provide either a layer name or layer index');
+            }
+            if (typeof nameOrIndex === 'number') {
+                return this.findLayer(nameOrIndex);
+            }
+        }
+        for (const layer of this.layers) {
+            if (layer.name === nameOrIndex) {
+                return layer;
+            }
+        }
+        throw new ValueError(`No such layer: ${nameOrIndex}`);
+    }
+
+    findLayer(index) {
+        if (this.layers.length <= index) {
+            throw new ValueError(`Was asked to retrieve layer at index ${index}, but model only ` +
+                `has ${this.layers.length} layer(s).`);
+        }
+        else {
+            return this.layers[index];
+        }
+    }
+
+    /**
+     * Retrieves the Container's current loss values.
+     *
+     * Used for regularizers during training.
+     */
+    calculateLosses() {
+        // Porting Node: This is an augmentation to Container.loss in PyKeras.
+        //   In PyKeras, Container.loss returns symbolic tensors. Here a concrete
+        //   Tensor (specifically Scalar) values are returned. This is due to the
+        //   imperative backend.
+        return tidy(() => {
+            const losses = [];
+            for (const layer of this.layers) {
+                for (let nodeIndex = 0; nodeIndex < layer.inboundNodes.length; ++nodeIndex) {
+                    const nodeKey = Container.nodeKey(layer, nodeIndex);
+                    if (this.containerNodes.has(nodeKey)) {
+                        losses.push(...layer.calculateLosses());
+                    }
+                }
+            }
+            // TODO(cais): Add any unconditional model-level losses?
+            return losses;
+        });
+    }
+
+    getConfig() {
+        const config = { name: this.name };
+        // Build a map from layer unique name (self._node_key)
+        // to the index of the nodes that are saved in the config.
+        // Only nodes in container_nodes are saved.
+        const nodeConversionMap = this.buildNodeConversionMap(this.layers);
+        // Serialize and save the layers in layerConfigs
+        const layerConfigs = [];
+        for (const layer of this.layers) {
+            const layerClassName = layer.getClassName();
+            const layerConfig = layer.getConfig();
+            const filteredInboundNodes = [];
+            for (let originalNodeIndex = 0; originalNodeIndex < layer.inboundNodes.length; originalNodeIndex++) {
+                const node = layer.inboundNodes[originalNodeIndex];
+                const nodeKey = Container.nodeKey(layer, originalNodeIndex);
+                let kwargs = {};
+                if (this.containerNodes.has(nodeKey)) {
+                    // The node is relevant to the model:
+                    // add to filteredInboundNodes.
+                    if (node.callArgs) {
+                        try {
+                            JSON.stringify(node.callArgs);
+                            kwargs = node.callArgs;
+                        }
+                        catch (err) {
+                            console.warn(`Layer ${layer.name} was passed ` +
+                                `non-serializable keyword arguments: ` +
+                                `${node.callArgs}. They will not be included ` +
+                                `in the serialized model (and thus will be ` +
+                                `missing at deserialization time).`);
+                            kwargs = {};
+                        }
+                    }
+                    if (node.inboundLayers.length > 0) {
+                        const nodeData = [];
+                        for (let i = 0; i < node.inboundLayers.length; i++) {
+                            const inboundLayer = node.inboundLayers[i];
+                            const nodeIndex = node.nodeIndices[i];
+                            const tensorIndex = node.tensorIndices[i];
+                            const nodeKey = Container.nodeKey(inboundLayer, nodeIndex);
+                            let newNodeIndex = nodeConversionMap[nodeKey];
+                            if (newNodeIndex == null) {
+                                newNodeIndex = 0;
+                            }
+                            nodeData.push([inboundLayer.name, newNodeIndex, tensorIndex, kwargs]);
+                        }
+                        filteredInboundNodes.push(nodeData);
+                    }
+                }
+            }
+            const dict = {};
+            dict['name'] = layer.name;
+            dict['className'] = layerClassName;
+            dict['config'] = layerConfig;
+            dict['inboundNodes'] = filteredInboundNodes;
+            layerConfigs.push(dict);
+        }
+        config['layers'] = layerConfigs;
+        // Gather info about inputs and outputs
+        const modelInputs = [];
+        for (let i = 0; i < this.inputLayers.length; i++) {
+            const layer = this.inputLayers[i];
+            const nodeIndex = this.inputLayersNodeIndices[i];
+            const nodeKey = Container.nodeKey(layer, nodeIndex);
+            if (!this.containerNodes.has(nodeKey)) {
+                continue;
+            }
+            let newNodeIndex = nodeConversionMap[nodeKey];
+            if (newNodeIndex === null || newNodeIndex === undefined) {
+                newNodeIndex = 0;
+            }
+            const tensorIndex = this.inputLayersTensorIndices[i];
+            modelInputs.push([layer.name, newNodeIndex, tensorIndex]);
+        }
+        config['inputLayers'] = modelInputs;
+        const modelOutputs = [];
+        for (let i = 0; i < this.outputLayers.length; i++) {
+            const layer = this.outputLayers[i];
+            const nodeIndex = this.outputLayersNodeIndices[i];
+            const nodeKey = Container.nodeKey(layer, nodeIndex);
+            if (!this.containerNodes.has(nodeKey)) {
+                continue;
+            }
+            let newNodeIndex = nodeConversionMap[nodeKey];
+            if (newNodeIndex === null || newNodeIndex === undefined) {
+                newNodeIndex = 0;
+            }
+            const tensorIndex = this.outputLayersTensorIndices[i];
+            modelOutputs.push([layer.name, newNodeIndex, tensorIndex]);
+        }
+        config['outputLayers'] = modelOutputs;
+        return config;
+    }
+
     /**
      * Reset the state of all stateful constituent layers (if any).
      *
@@ -60858,6 +61068,57 @@ class LayersModel extends Container {
         super(args);
         this.isTraining = false;
     }
+
+    get stopTraining() {
+        return this.stopTraining_;
+    }
+
+    /**
+     * Setter used for force stopping of LayersModel.fit() (i.e., training).
+     *
+     * Example:
+     *
+     * ```js
+     * const input = tf.input({shape: [10]});
+     * const output = tf.layers.dense({units: 1}).apply(input);
+     * const model = tf.model({inputs: [input], outputs: [output]});
+     * model.compile({loss: 'meanSquaredError', optimizer: 'sgd'});
+     * const xs = tf.ones([8, 10]);
+     * const ys = tf.zeros([8, 1]);
+     *
+     * const history = await model.fit(xs, ys, {
+     *   epochs: 10,
+     *   callbacks: {
+     *     onEpochEnd: async (epoch, logs) => {
+     *       if (epoch === 2) {
+     *         model.stopTraining = true;
+     *       }
+     *     }
+     *   }
+     * });
+     *
+     * // There should be only 3 values in the loss array, instead of 10
+     * values,
+     * // due to the stopping after 3 epochs.
+     * console.log(history.history.loss);
+     * ```
+     */
+    set stopTraining(stop) {
+        this.stopTraining_ = stop;
+    }
+
+    get optimizer() {
+        return this.optimizer_;
+    }
+
+    set optimizer(optimizer) {
+        if (this.optimizer_ !== optimizer) {
+            this.optimizer_ = optimizer;
+            this.isOptimizerOwned = false;
+        }
+    }
+    // TODO(cais): Add code snippet below once real dataset objects are
+
     /**
      * Print a text summary of the model's layers.
      *
@@ -60901,6 +61162,7 @@ class LayersModel extends Container {
         }
         printSummary(this, lineLength, positions, printFn);
     }
+
     /**
      * Configures and prepares the model for training and evaluation.  Compiling
      * outfits the model with an optimizer, loss, and/or metrics.  Calling `fit`
@@ -61099,6 +61361,7 @@ class LayersModel extends Container {
         //   there is no need for constructing the symbolic graph and placeholders.
         this.collectedTrainableWeights = this.trainableWeights;
     }
+
     /**
      * Check trainable weights count consistency.
      *
@@ -61119,6 +61382,7 @@ class LayersModel extends Container {
                 '`model.compile()` afterwards?');
         }
     }
+
     /**
      * Returns the loss value & metrics values for the model in test mode.
      *
@@ -61171,7 +61435,7 @@ class LayersModel extends Container {
             disposeNewTensors(standardizedOuts[1], y);
         }
     }
-    // TODO(cais): Add code snippet below once real dataset objects are
+
     //   available.
     /**
      * Evaluate model using a dataset object.
@@ -61197,6 +61461,7 @@ class LayersModel extends Container {
         this.makeTestFunction();
         return evaluateDataset(this, dataset, args);
     }
+
     /**
      * Get number of samples provided for training, evaluation or prediction.
      *
@@ -61230,6 +61495,7 @@ class LayersModel extends Container {
         }
         return numSamples;
     }
+
     /**
      * Execute internal tensors of the model with input data feed.
      * @param inputs Input data feed. Must match the inputs of the model.
@@ -61272,6 +61538,7 @@ class LayersModel extends Container {
         const executeOutputs = execute(outputSymbolicTensors, feedDict);
         return outputsIsArray ? executeOutputs : executeOutputs[0];
     }
+
     /**
      * Retrieve the model's internal symbolic tensors from symbolic-tensor names.
      */
@@ -61307,6 +61574,7 @@ class LayersModel extends Container {
         }
         return outputSymbolicTensors;
     }
+
     /**
      * Helper method to loop over some data in batches.
      *
@@ -61358,6 +61626,7 @@ class LayersModel extends Container {
             return singletonOrArray(outsBatches.map(batches => concat$2(batches, 0)));
         });
     }
+
     /**
      * Generates output predictions for the input samples.
      *
@@ -61401,6 +61670,7 @@ class LayersModel extends Container {
             disposeNewTensors(xsRank2OrHigher, x);
         }
     }
+
     /**
      * Returns predictions for a single batch of samples.
      *
@@ -61423,6 +61693,7 @@ class LayersModel extends Container {
         const batchSize = (Array.isArray(x) ? x[0] : x).shape[0];
         return this.predictLoop(x, batchSize);
     }
+
     standardizeUserDataXY(x, y, checkBatchAxis = true, batchSize) {
         // TODO(cais): Add sampleWeight, classWeight
         if (this.optimizer_ == null) {
@@ -61456,6 +61727,7 @@ class LayersModel extends Container {
         }
         return [x, y];
     }
+
     async standardizeUserData(x, y, sampleWeight, classWeight, checkBatchAxis = true, batchSize) {
         const [standardXs, standardYs] = this.standardizeUserDataXY(x, y, checkBatchAxis, batchSize);
         // TODO(cais): Handle sampleWeights.
@@ -61473,6 +61745,7 @@ class LayersModel extends Container {
         // TODO(cais): Deal with the case of model.stateful == true.
         return [standardXs, standardYs, standardSampleWeights];
     }
+
     /**
      * Loop over some test data in batches.
      * @param f A Function returning a list of tensors.
@@ -61524,6 +61797,7 @@ class LayersModel extends Container {
             return outs;
         });
     }
+
     getDedupedMetricsNames() {
         const outLabels = this.metricsNames;
         // Rename duplicated metrics names (can happen with an output layer
@@ -61540,6 +61814,8 @@ class LayersModel extends Container {
         }
         return dedupedOutLabels;
     }
+    // TODO(cais): Add code snippet below when it's possible to instantiate
+
     /**
      * Creates a function that performs the following actions:
      *
@@ -61618,6 +61894,7 @@ class LayersModel extends Container {
             return [totalLossValue].concat(metricsValues);
         };
     }
+
     /**
      * Create a function which, when invoked with an array of `tf.Tensor`s as a
      * batch of inputs, returns the prespecified loss and metrics of the model
@@ -61662,6 +61939,7 @@ class LayersModel extends Container {
             });
         };
     }
+
     /**
      * Trains the model for a fixed number of epochs (iterations on a
      * dataset).
@@ -61813,6 +62091,7 @@ class LayersModel extends Container {
         }
         // TODO(cais): Add value to outLabels.
     }
+
     /**
      * Abstract fit function for `f(ins)`.
      * @param f A Function returning a list of tensors. For training, this
@@ -61952,7 +62231,7 @@ class LayersModel extends Container {
         await this.history.syncData();
         return this.history;
     }
-    // TODO(cais): Add code snippet below when it's possible to instantiate
+
     //   actual dataset objects.
     /**
      * Trains the model using a dataset object.
@@ -61978,6 +62257,7 @@ class LayersModel extends Container {
     async fitDataset(dataset, args) {
         return fitDataset(this, dataset, args);
     }
+
     /**
      * Runs a single gradient update on a single batch of data.
      *
@@ -62019,6 +62299,7 @@ class LayersModel extends Container {
         disposeNewTensors(standardizeOut[1], y);
         return singletonOrArray(lossValues);
     }
+
     /**
      * Extract weight values of the model.
      *
@@ -62042,51 +62323,7 @@ class LayersModel extends Container {
         }
         return namedWeights;
     }
-    /**
-     * Setter used for force stopping of LayersModel.fit() (i.e., training).
-     *
-     * Example:
-     *
-     * ```js
-     * const input = tf.input({shape: [10]});
-     * const output = tf.layers.dense({units: 1}).apply(input);
-     * const model = tf.model({inputs: [input], outputs: [output]});
-     * model.compile({loss: 'meanSquaredError', optimizer: 'sgd'});
-     * const xs = tf.ones([8, 10]);
-     * const ys = tf.zeros([8, 1]);
-     *
-     * const history = await model.fit(xs, ys, {
-     *   epochs: 10,
-     *   callbacks: {
-     *     onEpochEnd: async (epoch, logs) => {
-     *       if (epoch === 2) {
-     *         model.stopTraining = true;
-     *       }
-     *     }
-     *   }
-     * });
-     *
-     * // There should be only 3 values in the loss array, instead of 10
-     * values,
-     * // due to the stopping after 3 epochs.
-     * console.log(history.history.loss);
-     * ```
-     */
-    set stopTraining(stop) {
-        this.stopTraining_ = stop;
-    }
-    get stopTraining() {
-        return this.stopTraining_;
-    }
-    get optimizer() {
-        return this.optimizer_;
-    }
-    set optimizer(optimizer) {
-        if (this.optimizer_ !== optimizer) {
-            this.optimizer_ = optimizer;
-            this.isOptimizerOwned = false;
-        }
-    }
+
     dispose() {
         const result = super.dispose();
         if (result.refCountAfterDispose === 0 && this.optimizer != null &&
@@ -62485,6 +62722,95 @@ class Sequential extends LayersModel {
         }
     }
     // Helper function to Sequential.add  Throws if the new output shape will be
+
+    get optimizer() {
+        return this.model == null ? undefined : this.model.optimizer;
+    }
+
+    set optimizer(optimizer) {
+        this.model.optimizer = optimizer;
+    }
+
+    get stopTraining() {
+        if (this.model == null) {
+            throw new ValueError('Cannot get the stopTraining property of a sequential model before ' +
+                'it is compiled.');
+        }
+        return this.model.stopTraining;
+    }
+
+    /**
+     * Setter used for force stopping of LayersModel.fit() (i.e., training).
+     *
+     * Example:
+     *
+     * ```js
+     * const model = tf.sequential();
+     * model.add(tf.layers.dense({units: 1, inputShape: [10]}));
+     * model.compile({loss: 'meanSquaredError', optimizer: 'sgd'});
+     * const xs = tf.ones([8, 10]);
+     * const ys = tf.zeros([8, 1]);
+     *
+     * const history = await model.fit(xs, ys, {
+     *   epochs: 10,
+     *   callbacks: {
+     *     onEpochEnd: async (epoch, logs) => {
+     *       if (epoch === 2) {
+     *         model.stopTraining = true;
+     *       }
+     *     }
+     *   }
+     * });
+     *
+     * // There should be only 3 values in the loss array, instead of 10 values,
+     * // due to the stopping after 3 epochs.
+     * console.log(history.history.loss);
+     * ```
+     */
+    set stopTraining(stop) {
+        // TODO(cais): When refactoring to remove the composition pattern happens,
+        // remove this method overriding.
+        if (this.model == null) {
+            throw new ValueError('Cannot set the stopTraining property of a sequential model before ' +
+                'it is compiled.');
+        }
+        this.model.stopTraining = stop;
+    }
+
+    /* See parent class for JsDoc */
+    /** @nocollapse */
+    static fromConfig(cls, config, customObjects = {}, fastWeightInit = false) {
+        let configArray;
+        let extraModelConfig = {};
+        if (config instanceof Array) {
+            if (!(config[0].className != null) ||
+                config[0]['className'] === 'Merge') {
+                throw new ValueError('Legacy serialization format not supported yet.');
+            }
+            configArray = config;
+        }
+        else {
+            assert$1(config['layers'] != null, () => `When the config data for a Sequential model is not an Array, ` +
+                `it must be an Object that contains the 'layers' field.`);
+            configArray = config['layers'];
+            delete config['layers'];
+            extraModelConfig = config;
+        }
+        const model = new cls(extraModelConfig);
+        if (!(model instanceof Sequential)) {
+            throw new NotImplementedError(`Sequential.fromConfig called on non-Sequential input: ${model}`);
+        }
+        for (const conf of configArray) {
+            const customObjects = undefined;
+            const layer = deserialize(conf, customObjects, fastWeightInit);
+            if (fastWeightInit) {
+                layer.setFastWeightInitDuringBuild(true);
+            }
+            model.add(layer);
+        }
+        return model;
+    }
+
     // invalid.
     checkShape(layer) {
         const shape = layer.inboundNodes[0].outputTensors[0].shape;
@@ -62494,6 +62820,7 @@ class Sequential extends LayersModel {
                 `${layer.inboundNodes[0].inputTensors[0].shape}]`);
         }
     }
+
     /**
      * Adds a layer instance on top of the layer stack.
      *
@@ -62608,6 +62935,7 @@ class Sequential extends LayersModel {
         this.layers.push(layer);
         this.built = false;
     }
+
     /**
      * Removes the last layer in the model.
      *
@@ -62632,12 +62960,15 @@ class Sequential extends LayersModel {
             this.inboundNodes[0].outputShapes = [this.outputs[0].shape];
         }
     }
+
     call(inputs, kwargs) {
         if (this.model == null) {
             this.build();
         }
         return this.model.call(inputs, kwargs);
     }
+    // TODO(cais): Add code snippet below once real dataset objects are
+
     build(inputShape) {
         // Call `getExactlyOneShape` without using its return value,
         // to verify that exactly one input shape is provided.
@@ -62670,12 +63001,14 @@ class Sequential extends LayersModel {
         // TODO(michaelterry): Add callbackModel if needed.
         this.built = true;
     }
+
     countParams() {
         if (!this.built) {
             this.build();
         }
         return super.countParams();
     }
+
     /**
      * Print a text summary of the Sequential model's layers.
      *
@@ -62712,6 +63045,7 @@ class Sequential extends LayersModel {
         }
         super.summary(lineLength, positions, printFn);
     }
+
     /**
      * Sets the weights of the model.
      *
@@ -62724,6 +63058,7 @@ class Sequential extends LayersModel {
         }
         this.model.setWeights(weights);
     }
+
     /**
      * Returns the loss value & metrics values for the model in test mode.
      *
@@ -62762,7 +63097,7 @@ class Sequential extends LayersModel {
         }
         return this.model.evaluate(x, y, args);
     }
-    // TODO(cais): Add code snippet below once real dataset objects are
+
     //   available.
     /**
      * Evaluate model using a dataset object.
@@ -62790,6 +63125,7 @@ class Sequential extends LayersModel {
         }
         return this.model.evaluateDataset(dataset, args);
     }
+
     /**
      * Generates output predictions for the input samples.
      *
@@ -62823,6 +63159,7 @@ class Sequential extends LayersModel {
         }
         return this.model.predict(x, args);
     }
+
     /**
      * Returns predictions for a single batch of samples.
      *
@@ -62836,6 +63173,7 @@ class Sequential extends LayersModel {
         }
         return this.model.predictOnBatch(x);
     }
+
     /**
      * See `LayersModel.compile`.
      *
@@ -62855,12 +63193,7 @@ class Sequential extends LayersModel {
         this.metricsNames = this.model.metricsNames;
         // TODO(cais): Add sampleWeights.
     }
-    get optimizer() {
-        return this.model == null ? undefined : this.model.optimizer;
-    }
-    set optimizer(optimizer) {
-        this.model.optimizer = optimizer;
-    }
+
     /**
      * Trains the model for a fixed number of epochs (iterations on a dataset).
      *
@@ -62899,6 +63232,7 @@ class Sequential extends LayersModel {
         }
         return this.model.fit(x, y, args);
     }
+
     /**
      * Trains the model using a dataset object.
      *
@@ -62991,6 +63325,7 @@ class Sequential extends LayersModel {
         }
         return this.model.fitDataset(dataset, args);
     }
+
     /**
      * Runs a single gradient update on a single batch of data.
      *
@@ -63017,84 +63352,8 @@ class Sequential extends LayersModel {
     async trainOnBatch(x, y) {
         return this.model.trainOnBatch(x, y);
     }
-    /* See parent class for JsDoc */
-    /** @nocollapse */
-    static fromConfig(cls, config, customObjects = {}, fastWeightInit = false) {
-        let configArray;
-        let extraModelConfig = {};
-        if (config instanceof Array) {
-            if (!(config[0].className != null) ||
-                config[0]['className'] === 'Merge') {
-                throw new ValueError('Legacy serialization format not supported yet.');
-            }
-            configArray = config;
-        }
-        else {
-            assert$1(config['layers'] != null, () => `When the config data for a Sequential model is not an Array, ` +
-                `it must be an Object that contains the 'layers' field.`);
-            configArray = config['layers'];
-            delete config['layers'];
-            extraModelConfig = config;
-        }
-        const model = new cls(extraModelConfig);
-        if (!(model instanceof Sequential)) {
-            throw new NotImplementedError(`Sequential.fromConfig called on non-Sequential input: ${model}`);
-        }
-        for (const conf of configArray) {
-            const customObjects = undefined;
-            const layer = deserialize(conf, customObjects, fastWeightInit);
-            if (fastWeightInit) {
-                layer.setFastWeightInitDuringBuild(true);
-            }
-            model.add(layer);
-        }
-        return model;
-    }
-    /**
-     * Setter used for force stopping of LayersModel.fit() (i.e., training).
-     *
-     * Example:
-     *
-     * ```js
-     * const model = tf.sequential();
-     * model.add(tf.layers.dense({units: 1, inputShape: [10]}));
-     * model.compile({loss: 'meanSquaredError', optimizer: 'sgd'});
-     * const xs = tf.ones([8, 10]);
-     * const ys = tf.zeros([8, 1]);
-     *
-     * const history = await model.fit(xs, ys, {
-     *   epochs: 10,
-     *   callbacks: {
-     *     onEpochEnd: async (epoch, logs) => {
-     *       if (epoch === 2) {
-     *         model.stopTraining = true;
-     *       }
-     *     }
-     *   }
-     * });
-     *
-     * // There should be only 3 values in the loss array, instead of 10 values,
-     * // due to the stopping after 3 epochs.
-     * console.log(history.history.loss);
-     * ```
-     */
-    set stopTraining(stop) {
-        // TODO(cais): When refactoring to remove the composition pattern happens,
-        // remove this method overriding.
-        if (this.model == null) {
-            throw new ValueError('Cannot set the stopTraining property of a sequential model before ' +
-                'it is compiled.');
-        }
-        this.model.stopTraining = stop;
-    }
-    get stopTraining() {
-        if (this.model == null) {
-            throw new ValueError('Cannot get the stopTraining property of a sequential model before ' +
-                'it is compiled.');
-        }
-        return this.model.stopTraining;
-    }
     // TODO(cais): Override get trainableWeights() here
+
     // tslint:disable-next-line:no-any
     getConfig() {
         // NOTE(cais): We override the return type of getConfig() to `any` here,
@@ -63516,6 +63775,12 @@ class L1L2 extends Regularizer {
         this.hasL1 = this.l1 !== 0;
         this.hasL2 = this.l2 !== 0;
     }
+
+    /** @nocollapse */
+    static fromConfig(cls, config) {
+        return new cls({ l1: config['l1'], l2: config['l2'] });
+    }
+
     /**
      * Porting note: Renamed from __call__.
      * @param x Variable of which to calculate the regularization score.
@@ -63533,12 +63798,9 @@ class L1L2 extends Regularizer {
             return reshape$2(regularization, []);
         });
     }
+
     getConfig() {
         return { 'l1': this.l1, 'l2': this.l2 };
-    }
-    /** @nocollapse */
-    static fromConfig(cls, config) {
-        return new cls({ l1: config['l1'], l2: config['l2'] });
     }
 }
 /** @nocollapse */

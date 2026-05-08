@@ -12,9 +12,10 @@ import {
 	uint8ArrayToBase64,
 	uint8arrayToCustomId,
 } from "@tutao/utils"
-import { clone, isSameTypeRef, TypeRef } from "./"
+import { clone } from "./TypeRefUtils"
 import { ElementEntity, Entity, ModelValue, ParsedInstance, SomeEntity, TypeModel } from "./EntityTypes.js"
 import { Cardinality, ValueType } from "./EntityConstants.js"
+import { isSameTypeRef, TypeRef } from "./TypeRef"
 
 /**
  * the maximum ID for elements stored on the server (number with the length of 10 bytes) => 2^80 - 1

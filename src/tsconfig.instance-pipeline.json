@@ -19,6 +19,9 @@
 		},
 		{
 			"path": "tsconfig.crypto.json"
+		},
+		{
+			"path": "tsconfig.entities.sys.json"
 		}
 	]
 }

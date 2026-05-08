@@ -5,38 +5,12 @@
 		"rootDir": "base",
 		"outDir": "../build/base",
 		"tsBuildInfoFile": "../build/base/tsbuildinfo",
-		"composite": true
+		"composite": true,
+		"allowJs": true
 	},
 	"references": [
 		{
-			"path": "tsconfig.mimimi.json"
-		},
-		{
-			"path": "tsconfig.utils.json"
-		},
-		{
-			"path": "tsconfig.crypto.json"
-		},
-		{
-			"path": "tsconfig.usagetests.json"
-		},
-		{
-			"path": "tsconfig.rest-client.json"
-		},
-		{
-			"path": "tsconfig.network.json"
-		},
-		{
 			"path": "tsconfig.meta.json"
-		},
-		{
-			"path": "tsconfig.instance-pipeline.json"
-		},
-		{
-			"path": "tsconfig.native-bridge.json"
-		},
-		{
-			"path": "tsconfig.local-store.json"
 		}
 	]
 }

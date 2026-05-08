@@ -128,9 +128,6 @@ pub struct GroupInfo {
 	pub groupType: Option<i64>,
 	#[serde(rename = "2225")]
 	pub _ownerKeyVersion: Option<i64>,
-	#[serde(rename = "2703")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "20")]
 	pub group: GeneratedId,
 	#[serde(rename = "687")]
@@ -656,9 +653,6 @@ pub struct AccountingInfo {
 	pub _ownerKeyVersion: Option<i64>,
 	#[serde(rename = "2690")]
 	pub lastUsedOffer: Option<String>,
-	#[serde(rename = "2712")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "771")]
 	pub invoiceInfo: Option<GeneratedId>,
 	#[serde(rename = "2424")]
@@ -728,8 +722,6 @@ pub struct CustomerInfo {
 	pub promotionId: Option<String>,
 	#[serde(rename = "2691")]
 	pub confirmedHuman: bool,
-	#[serde(rename = "2732")]
-	pub adAttributionCampaignId: Option<String>,
 	#[serde(rename = "158")]
 	pub customer: GeneratedId,
 	#[serde(rename = "159")]
@@ -1576,9 +1568,6 @@ pub struct PushIdentifier {
 	pub _ownerKeyVersion: Option<i64>,
 	#[serde(rename = "2426")]
 	pub app: i64,
-	#[serde(rename = "2709")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 
 	#[serde(default)]
 	pub _errors: Errors,
@@ -1892,12 +1881,8 @@ pub struct Booking {
 	pub _ownerGroup: Option<GeneratedId>,
 	#[serde(rename = "2103")]
 	pub bonusMonth: i64,
-	#[serde(rename = "2739")]
-	pub renewalEnabled: bool,
 	#[serde(rename = "721")]
 	pub items: Vec<BookingItem>,
-	#[serde(rename = "2738")]
-	pub subscriptionReference: Option<SubscriptionReference>,
 }
 
 impl Entity for Booking {
@@ -2376,9 +2361,6 @@ pub struct CustomerServerProperties {
 	pub saveEncryptedIpAddressInSession: bool,
 	#[serde(rename = "2224")]
 	pub _ownerKeyVersion: Option<i64>,
-	#[serde(rename = "2720")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "959")]
 	pub emailSenderList: Vec<EmailSenderListElement>,
 
@@ -2518,9 +2500,6 @@ pub struct AuditLogEntry {
 	pub date: DateTime,
 	#[serde(rename = "2227")]
 	pub _ownerKeyVersion: Option<i64>,
-	#[serde(rename = "2706")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "1113")]
 	pub groupInfo: Option<IdTupleGenerated>,
 	#[serde(rename = "1307")]
@@ -2798,9 +2777,6 @@ pub struct Session {
 	pub state: i64,
 	#[serde(rename = "2229")]
 	pub _ownerKeyVersion: Option<i64>,
-	#[serde(rename = "2714")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "1204")]
 	pub challenges: Vec<Challenge>,
 	#[serde(rename = "1205")]
@@ -3030,9 +3006,6 @@ pub struct WhitelabelChild {
 	pub comment: String,
 	#[serde(rename = "2230")]
 	pub _ownerKeyVersion: Option<i64>,
-	#[serde(rename = "2716")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "1268")]
 	pub customer: GeneratedId,
 
@@ -3156,9 +3129,6 @@ pub struct OrderProcessingAgreement {
 	pub signatureDate: DateTime,
 	#[serde(rename = "2231")]
 	pub _ownerKeyVersion: Option<i64>,
-	#[serde(rename = "2718")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "1336")]
 	pub signerUserGroupInfo: IdTupleGenerated,
 	#[serde(rename = "1337")]
@@ -3391,8 +3361,6 @@ pub struct UpgradePriceServiceReturn {
 	pub firstMonthForFreeForYearlyPlan: bool,
 	#[serde(rename = "2613")]
 	pub hasGlobalFirstYearDiscount: bool,
-	#[serde(rename = "2731")]
-	pub globalCampaignName: Option<String>,
 	#[serde(rename = "1473")]
 	pub premiumPrices: PlanPrices,
 	#[serde(rename = "1474")]
@@ -3639,9 +3607,6 @@ pub struct UserAlarmInfo {
 	pub _ownerEncSessionKey: Option<Vec<u8>>,
 	#[serde(rename = "2233")]
 	pub _ownerKeyVersion: Option<i64>,
-	#[serde(rename = "2702")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "1548")]
 	pub alarmInfo: AlarmInfo,
 
@@ -3772,8 +3737,6 @@ pub struct AlarmServicePost {
 	pub _format: i64,
 	#[serde(rename = "1578")]
 	pub alarmNotifications: Vec<AlarmNotification>,
-	#[serde(rename = "2730")]
-	pub userAlarmInfoData: Vec<UserAlarmInfoData>,
 
 	#[serde(default)]
 	pub _errors: Errors,
@@ -3907,9 +3870,6 @@ pub struct ReceivedGroupInvitation {
 	pub _ownerKeyVersion: Option<i64>,
 	#[serde(rename = "2280")]
 	pub sharedGroupKeyVersion: i64,
-	#[serde(rename = "2705")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "1615")]
 	pub sharedGroup: GeneratedId,
 	#[serde(rename = "1616")]
@@ -4053,9 +4013,6 @@ pub struct Invoice {
 	pub reason: Option<String>,
 	#[serde(rename = "2235")]
 	pub _ownerKeyVersion: Option<i64>,
-	#[serde(rename = "2710")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "1670")]
 	pub items: Vec<InvoiceItem>,
 	#[serde(rename = "1671")]
@@ -4094,9 +4051,6 @@ pub struct MissedNotification {
 	pub lastProcessedNotificationId: Option<GeneratedId>,
 	#[serde(rename = "2236")]
 	pub _ownerKeyVersion: Option<i64>,
-	#[serde(rename = "2713")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "1702")]
 	pub notificationInfos: Vec<NotificationInfo>,
 	#[serde(rename = "1703")]
@@ -4273,9 +4227,6 @@ pub struct GiftCard {
 	pub migrated: bool,
 	#[serde(rename = "2238")]
 	pub _ownerKeyVersion: Option<i64>,
-	#[serde(rename = "2717")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 
 	#[serde(default)]
 	pub _errors: Errors,
@@ -5544,9 +5495,6 @@ pub struct GroupKeyUpdate {
 	pub groupKey: Vec<u8>,
 	#[serde(rename = "2378")]
 	pub groupKeyVersion: i64,
-	#[serde(rename = "2719")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "2379")]
 	pub bucketKey: BucketKey,
 
@@ -6314,9 +6262,6 @@ pub struct PartnerManagedCustomer {
 	pub _ownerEncSessionKey: Option<Vec<u8>>,
 	#[serde(rename = "2679")]
 	pub _ownerKeyVersion: Option<i64>,
-	#[serde(rename = "2708")]
-	#[serde(with = "serde_bytes")]
-	pub _kdfNonce: Option<Vec<u8>>,
 	#[serde(rename = "2680")]
 	pub customerInfo: IdTupleGenerated,
 
@@ -6377,58 +6322,6 @@ impl Entity for OperationStatusUpdate {
 		TypeRef {
 			app: AppName::Sys,
 			type_id: TypeId::from(2692),
-		}
-	}
-}
-
-#[derive(uniffi::Record, Clone, Serialize, Deserialize)]
-#[cfg_attr(any(test, feature = "testing"), derive(PartialEq, Debug))]
-pub struct UserAlarmInfoData {
-	#[serde(rename = "2723")]
-	pub _id: Option<CustomId>,
-	#[serde(rename = "2724")]
-	#[serde(with = "serde_bytes")]
-	pub ownerEncSessionKey: Vec<u8>,
-	#[serde(rename = "2725")]
-	pub ownerKeyVersion: i64,
-	#[serde(rename = "2727")]
-	#[serde(with = "serde_bytes")]
-	pub encryptedTrigger: Vec<u8>,
-	#[serde(rename = "2728")]
-	pub alarmIdentifier: String,
-	#[serde(rename = "2726")]
-	pub ownerGroup: GeneratedId,
-	#[serde(rename = "2729")]
-	pub calendarEventRef: CalendarEventRef,
-}
-
-impl Entity for UserAlarmInfoData {
-	fn type_ref() -> TypeRef {
-		TypeRef {
-			app: AppName::Sys,
-			type_id: TypeId::from(2722),
-		}
-	}
-}
-
-#[derive(uniffi::Record, Clone, Serialize, Deserialize)]
-#[cfg_attr(any(test, feature = "testing"), derive(PartialEq, Debug))]
-pub struct SubscriptionReference {
-	#[serde(rename = "2734")]
-	pub _id: Option<CustomId>,
-	#[serde(rename = "2735")]
-	pub subscriptionProvider: i64,
-	#[serde(rename = "2736")]
-	pub foreignKey: Option<String>,
-	#[serde(rename = "2737")]
-	pub subscriptionApp: i64,
-}
-
-impl Entity for SubscriptionReference {
-	fn type_ref() -> TypeRef {
-		TypeRef {
-			app: AppName::Sys,
-			type_id: TypeId::from(2733),
 		}
 	}
 }

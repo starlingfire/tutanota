@@ -2,7 +2,7 @@ import { AssociationType, Cardinality, Type, ValueType } from "./EntityConstants
 import { AppName, TypeRef } from "./TypeRef.js"
 import { Nullable } from "@tutao/utils"
 import type { BlobElement, Element, ListElement } from "./EntityUtils.js"
-import * as sysTypeRefs from "./entities/sys/TypeRefs.js"
+import * as sysTypeRefs from "../entities/sys/TypeRefs.js"
 
 /**
  * Tuta Metamodel Entity Types

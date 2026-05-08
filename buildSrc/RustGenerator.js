@@ -4,7 +4,7 @@
  */
 
 import { AssociationType, Type, ValueType } from "../src/meta/EntityConstants.js"
-import { capitalizeFirstLetter } from "../src/utils/dist/StringUtils.js"
+import { capitalizeFirstLetter } from "../build/utils/StringUtils.js"
 
 /**
  * @param models {object}

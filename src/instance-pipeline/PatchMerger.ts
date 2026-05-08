@@ -30,6 +30,7 @@ import { assertNotNull, deepEqual, isEmpty, KeyVersion, lazy, Nullable, promiseM
 import { convertDbToJsType, EntityAdapter, InstancePipeline, PatchOperationError } from "@tutao/instance-pipeline"
 import { Aes256Key, AesKey, InstanceDecryptor, SymmetricCipherFacade, VersionedEncryptedKey } from "@tutao/crypto"
 import { CryptoError } from "@tutao/crypto/error"
+import { PatchOperationType as PatchOperationTypeReal } from "./PatchGenerator"
 
 export interface OwnerKeyProvider {
 	(ownerKeyVersion: KeyVersion): Promise<AesKey>
@@ -168,7 +169,7 @@ export class PatchMerger {
 	}
 
 	private async applyPatchOperation(
-		patchOperation: Values<PatchOperationType>,
+		patchOperation: Values<PatchOperationTypeReal>,
 		pathResult: PathResult,
 		value: Nullable<ParsedValue | ParsedAssociation> | Array<Id | IdTuple>,
 	) {
