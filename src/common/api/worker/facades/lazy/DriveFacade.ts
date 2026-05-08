@@ -6,17 +6,10 @@ import { BlobFacade } from "./BlobFacade"
 import { UserFacade } from "../../../../../base/facades/UserFacade"
 import { aes256RandomKey, CryptoWrapper, VersionedKey } from "@tutao/crypto"
 import { assertNotNull, first, groupBy, isEmpty, partition, promiseMap, Require } from "@tutao/utils"
-import {
-	driveServices,
-	driveTypeRefs,
-	getCleanedMimeType,
-	getElementId,
-	getListId,
-	isSameId,
-	isSameTypeRef,
-	listIdPart,
-	sysTypeRefs,
-} from "../../../../../meta"
+import { getCleanedMimeType, getElementId, getListId, isSameId, isSameTypeRef, listIdPart } from "../../../../../meta"
+import { sysTypeRefs } from "../../../../../entities/sys"
+import { driveServices, driveTypeRefs } from "../../../../../entities/drive"
+
 import { CryptoFacade } from "../../../../../base/crypto/CryptoFacade"
 import { TransferId } from "../../../common/drive/DriveTypes"
 import * as restError from "@tutao/rest-client/error"
@@ -68,12 +61,6 @@ export class DriveFacade {
 		private readonly cryptoFacade: CryptoFacade,
 		private readonly cryptoWrapper: CryptoWrapper,
 	) {}
-
-	private async getCryptoInfo(): Promise<DriveCryptoInfo> {
-		const fileGroupId = this.userFacade.getGroupId(GroupType.File)
-		const fileGroupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(fileGroupId)
-		return { fileGroupId, fileGroupKey }
-	}
 
 	public async rename(item: driveTypeRefs.DriveFile | driveTypeRefs.DriveFolder, newName: string) {
 		const sessionKey = assertNotNull(await this.cryptoFacade.resolveSessionKey(item))
@@ -135,24 +122,6 @@ export class DriveFacade {
 		}
 
 		return { root: driveGroupRoot.root, trash: driveGroupRoot.trash }
-	}
-
-	private async createGroupRoot(fileGroupId: Id): Promise<driveTypeRefs.DriveGroupRoot> {
-		const fileGroupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(fileGroupId)
-		const rootFolderSessionKey = aes256RandomKey()
-		const trashFolderSessionKey = aes256RandomKey()
-		const encRootFolderSessionKey = this.cryptoWrapper.encryptKey(fileGroupKey.object, rootFolderSessionKey)
-		const encTrashFolderSessionKey = this.cryptoWrapper.encryptKey(fileGroupKey.object, trashFolderSessionKey)
-		await this.serviceExecutor.post(
-			driveServices.DriveService,
-			driveTypeRefs.createDrivePostIn({
-				fileGroupId: fileGroupId,
-				ownerKeyVersion: String(fileGroupKey.version),
-				ownerEncRootFolderSessionKey: encRootFolderSessionKey,
-				ownerEncTrashFolderSessionKey: encTrashFolderSessionKey,
-			}),
-		)
-		return this.entityClient.load(driveTypeRefs.DriveGroupRootTypeRef, fileGroupId)
 	}
 
 	public async getFolderContents(folderId: IdTuple): Promise<FolderContents> {
@@ -353,6 +322,30 @@ export class DriveFacade {
 			result.unshift(currentParent)
 		} while (currentParent.parent != null)
 		return result
+	}
+
+	private async getCryptoInfo(): Promise<DriveCryptoInfo> {
+		const fileGroupId = this.userFacade.getGroupId(GroupType.File)
+		const fileGroupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(fileGroupId)
+		return { fileGroupId, fileGroupKey }
+	}
+
+	private async createGroupRoot(fileGroupId: Id): Promise<driveTypeRefs.DriveGroupRoot> {
+		const fileGroupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(fileGroupId)
+		const rootFolderSessionKey = aes256RandomKey()
+		const trashFolderSessionKey = aes256RandomKey()
+		const encRootFolderSessionKey = this.cryptoWrapper.encryptKey(fileGroupKey.object, rootFolderSessionKey)
+		const encTrashFolderSessionKey = this.cryptoWrapper.encryptKey(fileGroupKey.object, trashFolderSessionKey)
+		await this.serviceExecutor.post(
+			driveServices.DriveService,
+			driveTypeRefs.createDrivePostIn({
+				fileGroupId: fileGroupId,
+				ownerKeyVersion: String(fileGroupKey.version),
+				ownerEncRootFolderSessionKey: encRootFolderSessionKey,
+				ownerEncTrashFolderSessionKey: encTrashFolderSessionKey,
+			}),
+		)
+		return this.entityClient.load(driveTypeRefs.DriveGroupRootTypeRef, fileGroupId)
 	}
 }
 

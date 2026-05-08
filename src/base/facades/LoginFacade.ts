@@ -77,7 +77,7 @@ import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
 import { CacheStorageLateInitializer, SessionTypeProvider } from "../../local-store/types.js"
 import { Argon2idFacade } from "../crypto/WasmArgon2idFacade"
 import { CacheManagementInterface } from "../../local-store/CacheManagementInterface"
-import { User } from "../../meta/entities/sys/TypeRefs"
+import { User } from "../../entities/sys/TypeRefs"
 import { EventBusClient } from "../../network/EventBusClient"
 import { CacheMode, EntityRestClient } from "../../network/EntityRestClient"
 import { ConnectMode, Credentials } from "../../network/Constants"
@@ -173,20 +173,17 @@ export interface LoginListener {
 }
 
 export class LoginFacade implements SessionTypeProvider {
+	/** On platforms with local-store cache we do the actual login asynchronously and we can retry it. This is the state of such async login. */
+	asyncLoginState: AsyncLoginState = { state: "idle" }
 	private eventBusClient!: EventBusClient
 	/**
 	 * Used for cancelling second factor and to not mix different attempts
 	 */
 	private loginRequestSessionId: IdTuple | null = null
-
 	/**
 	 * Used for cancelling second factor immediately
 	 */
 	private loggingInPromiseWrapper: DeferredObject<void> | null = null
-
-	/** On platforms with local-store cache we do the actual login asynchronously and we can retry it. This is the state of such async login. */
-	asyncLoginState: AsyncLoginState = { state: "idle" }
-
 	/** Keep track of the session type of the last partial/full log in */
 	private lastLoginSessionType: SessionType | null = null
 
@@ -316,21 +313,6 @@ export class LoginFacade implements SessionTypeProvider {
 		}
 	}
 
-	private async initializeKeyRotationRollouts(userPassphraseKey: AesKey, modernKdfType: boolean, sessionType: SessionType) {
-		// configure key rotation rollouts. For admin group key or user group key rotation we need access to the password key.
-		// We bind this here to the rollout action. The actual key rotation is then executed after the client is synchronized.
-		const rollouts = await this.rolloutFacade.getScheduledRolloutTypes()
-		for (const rolloutType of rollouts) {
-			// the server will schedule either one or the other, but not both at the same time
-			if (rolloutType === RolloutType.AdminOrUserGroupKeyRotation || rolloutType === RolloutType.OtherGroupKeyRotation) {
-				await this.rolloutFacade.configureRollout(
-					rolloutType,
-					new KeyRotationRolloutAction(this.keyRotationFacade, this.userFacade, rolloutType, userPassphraseKey, modernKdfType, sessionType),
-				)
-			}
-		}
-	}
-
 	/**
 	 * Ensure that the user is using a modern KDF type, migrating if not.
 	 * @param targetKdfType the current KDF type
@@ -378,70 +360,6 @@ export class LoginFacade implements SessionTypeProvider {
 		// replace the cached instances after doing the migration
 		await (await this.cacheManagementFacade()).reloadUser()
 		this.userFacade.setUserDistKey(currentUserGroupKey.version, newUserPassphraseKey)
-	}
-
-	/**
-	 * Checks if the given KDF type is phased out.
-	 * @param kdfType
-	 * @private
-	 */
-	private isModernKdfType(kdfType: KdfType): boolean {
-		// resist the temptation to just check if it is equal to the default, because that will yield false for KDF types we don't know about yet
-		return kdfType !== KdfType.Bcrypt
-	}
-
-	/**
-	 * If the second factor login has been cancelled a CancelledError is thrown.
-	 */
-	private waitUntilSecondFactorApprovedOrCancelled(
-		createSessionReturn: sysTypeRefs.CreateSessionReturn,
-		mailAddress: string | null,
-	): Promise<{
-		sessionId: IdTuple
-		userId: Id
-		accessToken: Base64Url
-	}> {
-		let p = Promise.resolve()
-		let sessionId = [this.getSessionListId(createSessionReturn.accessToken), this.getSessionElementId(createSessionReturn.accessToken)] as const
-		this.loginRequestSessionId = sessionId
-
-		if (createSessionReturn.challenges.length > 0) {
-			// Show a message to the user and give them a chance to complete the challenges.
-			this.loginListener.onSecondFactorChallenge(sessionId, createSessionReturn.challenges, mailAddress)
-
-			p = this.waitUntilSecondFactorApproved(createSessionReturn.accessToken, sessionId, 0)
-		}
-
-		this.loggingInPromiseWrapper = defer()
-		// Wait for either login or cancel
-		return Promise.race([this.loggingInPromiseWrapper.promise, p]).then(() => ({
-			sessionId,
-			accessToken: createSessionReturn.accessToken,
-			userId: createSessionReturn.user,
-		}))
-	}
-
-	private async waitUntilSecondFactorApproved(accessToken: Base64Url, sessionId: IdTuple, retryOnNetworkError: number): Promise<void> {
-		let secondFactorAuthGetData = sysTypeRefs.createSecondFactorAuthGetData({
-			accessToken,
-		})
-		try {
-			const secondFactorAuthGetReturn = await this.serviceExecutor.get(sysServices.SecondFactorAuthService, secondFactorAuthGetData)
-			if (!this.loginRequestSessionId || !isSameId(this.loginRequestSessionId, sessionId)) {
-				throw new CancelledError("login cancelled")
-			}
-
-			if (secondFactorAuthGetReturn.secondFactorPending) {
-				return this.waitUntilSecondFactorApproved(accessToken, sessionId, 0)
-			}
-		} catch (e) {
-			if (e instanceof restError.ConnectionError && retryOnNetworkError < 10) {
-				// Connection error can occur on ios when switching between apps or just as a timeout (our request timeout is shorter than the overall
-				// auth flow timeout). Just retry in this case.
-				return this.waitUntilSecondFactorApproved(accessToken, sessionId, retryOnNetworkError + 1)
-			}
-			throw e
-		}
 	}
 
 	/**
@@ -642,6 +560,365 @@ export class LoginFacade implements SessionTypeProvider {
 		}
 	}
 
+	public async getSessionType(): Promise<SessionType | null> {
+		// Consider the information invalid if we do not have an active session
+		if (!this.userFacade.isPartiallyLoggedIn()) {
+			return null
+		}
+
+		return this.lastLoginSessionType
+	}
+
+	/**
+	 * We use the accessToken that should be deleted for authentication. Therefore it can be invoked while logged in or logged out.
+	 *
+	 * @param pushIdentifier identifier associated with this device, if any, to delete PushIdentifier on the server
+	 */
+	async deleteSession(accessToken: Base64Url, pushIdentifier: string | null = null): Promise<void> {
+		const typeModel = await this.typeModelResolver.resolveServerTypeReference(sysTypeRefs.SessionTypeRef)
+		let path = typeModelToRestPath(typeModel) + "/" + this.getSessionListId(accessToken) + "/" + this.getSessionElementId(accessToken)
+		const sessionTypeModel = await this.typeModelResolver.resolveClientTypeReference(sysTypeRefs.SessionTypeRef)
+
+		const headers = {
+			accessToken: neverNull(accessToken),
+			v: String(sessionTypeModel.version),
+		}
+		const queryParams: Dict = pushIdentifier == null ? {} : { pushIdentifier }
+		return this.restClient
+			.request(path, HttpMethod.DELETE, {
+				headers,
+				responseType: MediaType.Json,
+				queryParams,
+			})
+			.catch(
+				ofClass(restError.NotAuthenticatedError, () => {
+					console.log("authentication failed => session is already closed")
+				}),
+			)
+			.catch(
+				ofClass(restError.NotFoundError, () => {
+					console.log("authentication failed => session instance is already deleted")
+				}),
+			)
+	}
+
+	/**
+	 * Change password and/or KDF type for the current user. This will cause all other sessions to be closed.
+	 * @return New password encrypted with accessKey if this is a persistent session or {@code null}  if it's an ephemeral one.
+	 */
+	async changePassword(
+		currentPasswordKeyData: PassphraseKeyData,
+		newPasswordKeyDataTemplate: Omit<PassphraseKeyData, "salt">,
+	): Promise<{
+		newEncryptedPassphrase: Base64
+		newEncryptedPassphraseKey: Uint8Array
+	} | null> {
+		const currentUserPassphraseKey = await this.deriveUserPassphraseKey(currentPasswordKeyData)
+		const currentAuthVerifier = createAuthVerifier(currentUserPassphraseKey)
+		const newPasswordKeyData = { ...newPasswordKeyDataTemplate, salt: generateRandomSalt() }
+
+		const newUserPassphraseKey = await this.deriveUserPassphraseKey(newPasswordKeyData)
+		const currentUserGroupKey = this.userFacade.getCurrentUserGroupKey()
+		const pwEncUserGroupKey = encryptKey(newUserPassphraseKey, currentUserGroupKey.object)
+		const authVerifier = createAuthVerifier(newUserPassphraseKey)
+		const service = sysTypeRefs.createChangePasswordPostIn({
+			code: null,
+			kdfVersion: newPasswordKeyDataTemplate.kdfType,
+			oldVerifier: currentAuthVerifier,
+			pwEncUserGroupKey: pwEncUserGroupKey,
+			recoverCodeVerifier: null,
+			salt: newPasswordKeyData.salt,
+			verifier: authVerifier,
+			userGroupKeyVersion: String(currentUserGroupKey.version),
+		})
+
+		await this.serviceExecutor.post(sysServices.ChangePasswordService, service)
+
+		this.userFacade.setUserDistKey(currentUserGroupKey.version, newUserPassphraseKey)
+		const accessToken = assertNotNull(this.userFacade.getAccessToken())
+		const sessionData = await this.loadSessionData(accessToken)
+		if (sessionData.accessKey != null) {
+			// if we have an accessKey, this means we are storing the encrypted password locally, in which case we need to store the new one
+			const newEncryptedPassphrase = uint8ArrayToBase64(_encryptString(sessionData.accessKey, newPasswordKeyDataTemplate.passphrase))
+			const newEncryptedPassphraseKey = encryptKey(sessionData.accessKey, newUserPassphraseKey)
+			return { newEncryptedPassphrase, newEncryptedPassphraseKey }
+		} else {
+			return null
+		}
+	}
+
+	async deleteAccount(password: string, takeover: string, surveyData: sysTypeRefs.SurveyData | null = null): Promise<void> {
+		const userSalt = assertNotNull(this.userFacade.getLoggedInUser().salt)
+
+		const passphraseKeyData = {
+			kdfType: asKdfType(this.userFacade.getLoggedInUser().kdfVersion),
+			passphrase: password,
+			salt: userSalt,
+		}
+		const passwordKey = await this.deriveUserPassphraseKey(passphraseKeyData)
+		const deleteCustomerData = sysTypeRefs.createDeleteCustomerData({
+			authVerifier: createAuthVerifier(passwordKey),
+			reason: DeactivationReason.UserRequest.toString(),
+			formattedReason: null,
+			takeoverMailAddress: null,
+			undelete: false,
+			customer: neverNull(neverNull(this.userFacade.getLoggedInUser()).customer),
+			surveyData: surveyData,
+			abuseDeactivationInfos: [],
+		})
+
+		if (takeover !== "") {
+			deleteCustomerData.takeoverMailAddress = takeover
+		} else {
+			deleteCustomerData.takeoverMailAddress = null
+		}
+		await this.serviceExecutor.delete(sysServices.CustomerService, deleteCustomerData)
+	}
+
+	/** Changes user password to another one using recoverCode instead of the old password. */
+	async recoverLogin(mailAddress: string, recoverCode: string, newPassword: string, clientIdentifier: string): Promise<void> {
+		const recoverCodeKey = uint8ArrayToKey(hexToUint8Array(recoverCode))
+		const recoverCodeVerifier = createAuthVerifier(recoverCodeKey)
+		const recoverCodeVerifierBase64 = base64ToBase64Url(uint8ArrayToBase64(recoverCodeVerifier))
+		const sessionData = sysTypeRefs.createCreateSessionData({
+			accessKey: null,
+			authToken: null,
+			authVerifier: null,
+			clientIdentifier: clientIdentifier,
+			mailAddress: mailAddress.toLowerCase().trim(),
+			recoverCodeVerifier: recoverCodeVerifierBase64,
+			user: null,
+		})
+		// we need a separate entity rest client because to avoid caching of the user instance which is updated on password change.
+		// the web socket is not connected because we don't do a normal login, and therefore we would not get any user update events.
+		// we can not use permanentLogin=false with initSession because caching would be enabled,
+		// and therefore we would not be able to read the updated user.
+		// additionally, we do not want to use initSession() to keep the LoginFacade stateless (except second factor handling)
+		// because we do not want to have any race conditions when logging in normally after resetting the password.
+		const tempAuthDataProvider = new (class extends LoggedInUserProvider {
+			createAuthHeaders(): Dict {
+				return {}
+			}
+			isFullyLoggedIn(): boolean {
+				return false
+			}
+			getLoggedInUser(): User {
+				throw new Error("No LoggedIn User to return")
+			}
+			getCurrentUserGroupKey(): VersionedKey {
+				throw new Error("No loggedInUser to get userGroupKey")
+			}
+
+			setLeaderStatus(data: sysTypeRefs.WebsocketLeaderStatus): void {
+				throw new Error("No loggedInUser to update leader status")
+			}
+		})()
+		const lazyCrypto = () => this.cryptoFacade
+		const eventRestClient = new EntityRestClient(
+			tempAuthDataProvider,
+			this.restClient,
+			lazyCrypto,
+			this.instancePipeline,
+			this.blobAccessTokenFacade,
+			this.typeModelResolver,
+			lazyCrypto,
+		)
+		const entityClient = new EntityClient(eventRestClient, this.typeModelResolver)
+		const createSessionReturn = await this.serviceExecutor.post(sysServices.SessionService, sessionData) // Don't pass email address to avoid proposing to reset second factor when we're resetting password
+
+		const { userId, accessToken } = await this.waitUntilSecondFactorApprovedOrCancelled(createSessionReturn, null)
+		const user = await entityClient.load(sysTypeRefs.UserTypeRef, userId, {
+			extraHeaders: {
+				accessToken,
+			},
+		})
+		if (user.auth == null || user.auth.recoverCode == null) {
+			throw new Error("missing recover code")
+		}
+		const recoverCodeExtraHeaders = {
+			accessToken,
+			recoverCodeVerifier: recoverCodeVerifierBase64,
+		}
+
+		const recoverCodeData = await entityClient.load(sysTypeRefs.RecoverCodeTypeRef, user.auth.recoverCode, { extraHeaders: recoverCodeExtraHeaders })
+		try {
+			const groupKey = aes256DecryptWithRecoveryKey(recoverCodeKey, recoverCodeData.recoverCodeEncUserGroupKey)
+			const salt = generateRandomSalt()
+			const newKdfType = DEFAULT_KDF_TYPE
+
+			const newPassphraseKeyData = { kdfType: newKdfType, passphrase: newPassword, salt }
+			const userPassphraseKey = await this.deriveUserPassphraseKey(newPassphraseKeyData)
+			const pwEncUserGroupKey = encryptKey(userPassphraseKey, groupKey)
+			const newPasswordVerifier = createAuthVerifier(userPassphraseKey)
+			const postData = sysTypeRefs.createChangePasswordPostIn({
+				code: null,
+				kdfVersion: newKdfType,
+				oldVerifier: null,
+				salt: salt,
+				pwEncUserGroupKey: pwEncUserGroupKey,
+				verifier: newPasswordVerifier,
+				recoverCodeVerifier: recoverCodeVerifier,
+				userGroupKeyVersion: recoverCodeData.userKeyVersion,
+			})
+
+			const extraHeaders = {
+				accessToken,
+			}
+			await this.serviceExecutor.post(sysServices.ChangePasswordService, postData, { extraHeaders })
+		} finally {
+			this.deleteSession(accessToken)
+		}
+	}
+
+	/** Deletes second factors using recoverCode as second factor. */
+	resetSecondFactors(mailAddress: string, password: string, recoverCode: Hex): Promise<void> {
+		return this.loadUserPassphraseKey(mailAddress, password).then((passphraseReturn) => {
+			const authVerifier = createAuthVerifierAsBase64Url(passphraseReturn.userPassphraseKey)
+			const recoverCodeKey = uint8ArrayToKey(hexToUint8Array(recoverCode))
+			const recoverCodeVerifier = createAuthVerifierAsBase64Url(recoverCodeKey)
+			const deleteData = sysTypeRefs.createResetFactorsDeleteData({
+				mailAddress,
+				authVerifier,
+				recoverCodeVerifier,
+			})
+			return this.serviceExecutor.delete(sysServices.ResetFactorsService, deleteData)
+		})
+	}
+
+	takeOverDeletedAddress(mailAddress: string, password: string, recoverCode: Hex | null, targetAccountMailAddress: string): Promise<void> {
+		return this.loadUserPassphraseKey(mailAddress, password).then((passphraseReturn) => {
+			const authVerifier = createAuthVerifierAsBase64Url(passphraseReturn.userPassphraseKey)
+			let recoverCodeVerifier: Base64 | null = null
+
+			if (recoverCode) {
+				const recoverCodeKey = uint8ArrayToKey(hexToUint8Array(recoverCode))
+				recoverCodeVerifier = createAuthVerifierAsBase64Url(recoverCodeKey)
+			}
+
+			let data = sysTypeRefs.createTakeOverDeletedAddressData({
+				mailAddress,
+				authVerifier,
+				recoverCodeVerifier,
+				targetAccountMailAddress,
+			})
+			return this.serviceExecutor.post(sysServices.TakeOverDeletedAddressService, data)
+		})
+	}
+
+	generateTotpSecret(): Promise<TotpSecret> {
+		return this.getTotpVerifier().then((totp) => totp.generateSecret())
+	}
+
+	generateTotpCode(time: number, key: Uint8Array): Promise<number> {
+		return this.getTotpVerifier().then((totp) => totp.generateTotp(time, key))
+	}
+
+	async retryAsyncLogin(): Promise<void> {
+		if (this.asyncLoginState.state === "running") {
+			return
+		} else if (this.asyncLoginState.state === "failed") {
+			await this.asyncResumeSession(this.asyncLoginState.credentials, this.asyncLoginState.cacheInfo)
+		} else {
+			throw new Error("credentials went missing")
+		}
+	}
+
+	/**
+	 * Returns a verifier token, which is proof of password authentication and is valid for a limited time.
+	 * This token will have to be passed back to the server with the appropriate call.
+	 */
+	async getVerifierToken(passphrase: string): Promise<string> {
+		const user = this.userFacade.getLoggedInUser()
+		const passphraseKey = await this.deriveUserPassphraseKey({
+			kdfType: asKdfType(user.kdfVersion),
+			passphrase,
+			salt: assertNotNull(user.salt),
+		})
+
+		const authVerifier = createAuthVerifier(passphraseKey)
+		const out = await this.serviceExecutor.post(sysServices.VerifierTokenService, sysTypeRefs.createVerifierTokenServiceIn({ authVerifier }))
+		return out.token
+	}
+
+	private async initializeKeyRotationRollouts(userPassphraseKey: AesKey, modernKdfType: boolean, sessionType: SessionType) {
+		// configure key rotation rollouts. For admin group key or user group key rotation we need access to the password key.
+		// We bind this here to the rollout action. The actual key rotation is then executed after the client is synchronized.
+		const rollouts = await this.rolloutFacade.getScheduledRolloutTypes()
+		for (const rolloutType of rollouts) {
+			// the server will schedule either one or the other, but not both at the same time
+			if (rolloutType === RolloutType.AdminOrUserGroupKeyRotation || rolloutType === RolloutType.OtherGroupKeyRotation) {
+				await this.rolloutFacade.configureRollout(
+					rolloutType,
+					new KeyRotationRolloutAction(this.keyRotationFacade, this.userFacade, rolloutType, userPassphraseKey, modernKdfType, sessionType),
+				)
+			}
+		}
+	}
+
+	/**
+	 * Checks if the given KDF type is phased out.
+	 * @param kdfType
+	 * @private
+	 */
+	private isModernKdfType(kdfType: KdfType): boolean {
+		// resist the temptation to just check if it is equal to the default, because that will yield false for KDF types we don't know about yet
+		return kdfType !== KdfType.Bcrypt
+	}
+
+	/**
+	 * If the second factor login has been cancelled a CancelledError is thrown.
+	 */
+	private waitUntilSecondFactorApprovedOrCancelled(
+		createSessionReturn: sysTypeRefs.CreateSessionReturn,
+		mailAddress: string | null,
+	): Promise<{
+		sessionId: IdTuple
+		userId: Id
+		accessToken: Base64Url
+	}> {
+		let p = Promise.resolve()
+		let sessionId = [this.getSessionListId(createSessionReturn.accessToken), this.getSessionElementId(createSessionReturn.accessToken)] as const
+		this.loginRequestSessionId = sessionId
+
+		if (createSessionReturn.challenges.length > 0) {
+			// Show a message to the user and give them a chance to complete the challenges.
+			this.loginListener.onSecondFactorChallenge(sessionId, createSessionReturn.challenges, mailAddress)
+
+			p = this.waitUntilSecondFactorApproved(createSessionReturn.accessToken, sessionId, 0)
+		}
+
+		this.loggingInPromiseWrapper = defer()
+		// Wait for either login or cancel
+		return Promise.race([this.loggingInPromiseWrapper.promise, p]).then(() => ({
+			sessionId,
+			accessToken: createSessionReturn.accessToken,
+			userId: createSessionReturn.user,
+		}))
+	}
+
+	private async waitUntilSecondFactorApproved(accessToken: Base64Url, sessionId: IdTuple, retryOnNetworkError: number): Promise<void> {
+		let secondFactorAuthGetData = sysTypeRefs.createSecondFactorAuthGetData({
+			accessToken,
+		})
+		try {
+			const secondFactorAuthGetReturn = await this.serviceExecutor.get(sysServices.SecondFactorAuthService, secondFactorAuthGetData)
+			if (!this.loginRequestSessionId || !isSameId(this.loginRequestSessionId, sessionId)) {
+				throw new CancelledError("login cancelled")
+			}
+
+			if (secondFactorAuthGetReturn.secondFactorPending) {
+				return this.waitUntilSecondFactorApproved(accessToken, sessionId, 0)
+			}
+		} catch (e) {
+			if (e instanceof restError.ConnectionError && retryOnNetworkError < 10) {
+				// Connection error can occur on ios when switching between apps or just as a timeout (our request timeout is shorter than the overall
+				// auth flow timeout). Just retry in this case.
+				return this.waitUntilSecondFactorApproved(accessToken, sessionId, retryOnNetworkError + 1)
+			}
+			throw e
+		}
+	}
+
 	private async triggerPartialLoginSuccess(sessionType: SessionType, cacheInfo: CacheInfo, credentials: Credentials): Promise<void> {
 		this.lastLoginSessionType = sessionType
 		await this.loginListener.onPartialLoginSuccess(sessionType, cacheInfo, credentials)
@@ -660,15 +937,6 @@ export class LoginFacade implements SessionTypeProvider {
 		} else {
 			await this.eventBusClient.connect(ConnectMode.Initial)
 		}
-	}
-
-	public async getSessionType(): Promise<SessionType | null> {
-		// Consider the information invalid if we do not have an active session
-		if (!this.userFacade.isPartiallyLoggedIn()) {
-			return null
-		}
-
-		return this.lastLoginSessionType
 	}
 
 	private getSessionId(credentials: Credentials): IdTuple {
@@ -893,39 +1161,6 @@ export class LoginFacade implements SessionTypeProvider {
 		}
 	}
 
-	/**
-	 * We use the accessToken that should be deleted for authentication. Therefore it can be invoked while logged in or logged out.
-	 *
-	 * @param pushIdentifier identifier associated with this device, if any, to delete PushIdentifier on the server
-	 */
-	async deleteSession(accessToken: Base64Url, pushIdentifier: string | null = null): Promise<void> {
-		const typeModel = await this.typeModelResolver.resolveServerTypeReference(sysTypeRefs.SessionTypeRef)
-		let path = typeModelToRestPath(typeModel) + "/" + this.getSessionListId(accessToken) + "/" + this.getSessionElementId(accessToken)
-		const sessionTypeModel = await this.typeModelResolver.resolveClientTypeReference(sysTypeRefs.SessionTypeRef)
-
-		const headers = {
-			accessToken: neverNull(accessToken),
-			v: String(sessionTypeModel.version),
-		}
-		const queryParams: Dict = pushIdentifier == null ? {} : { pushIdentifier }
-		return this.restClient
-			.request(path, HttpMethod.DELETE, {
-				headers,
-				responseType: MediaType.Json,
-				queryParams,
-			})
-			.catch(
-				ofClass(restError.NotAuthenticatedError, () => {
-					console.log("authentication failed => session is already closed")
-				}),
-			)
-			.catch(
-				ofClass(restError.NotFoundError, () => {
-					console.log("authentication failed => session instance is already deleted")
-				}),
-			)
-	}
-
 	private getSessionElementId(accessToken: Base64Url): Id {
 		let byteAccessToken = base64ToUint8Array(base64UrlToBase64(neverNull(accessToken)))
 		return base64ToBase64Url(uint8ArrayToBase64(sha256Hash(byteAccessToken.slice(GENERATED_ID_BYTES_LENGTH))))
@@ -974,245 +1209,7 @@ export class LoginFacade implements SessionTypeProvider {
 		return this.entropyFacade.loadEntropy(tutanotaProperties)
 	}
 
-	/**
-	 * Change password and/or KDF type for the current user. This will cause all other sessions to be closed.
-	 * @return New password encrypted with accessKey if this is a persistent session or {@code null}  if it's an ephemeral one.
-	 */
-	async changePassword(
-		currentPasswordKeyData: PassphraseKeyData,
-		newPasswordKeyDataTemplate: Omit<PassphraseKeyData, "salt">,
-	): Promise<{
-		newEncryptedPassphrase: Base64
-		newEncryptedPassphraseKey: Uint8Array
-	} | null> {
-		const currentUserPassphraseKey = await this.deriveUserPassphraseKey(currentPasswordKeyData)
-		const currentAuthVerifier = createAuthVerifier(currentUserPassphraseKey)
-		const newPasswordKeyData = { ...newPasswordKeyDataTemplate, salt: generateRandomSalt() }
-
-		const newUserPassphraseKey = await this.deriveUserPassphraseKey(newPasswordKeyData)
-		const currentUserGroupKey = this.userFacade.getCurrentUserGroupKey()
-		const pwEncUserGroupKey = encryptKey(newUserPassphraseKey, currentUserGroupKey.object)
-		const authVerifier = createAuthVerifier(newUserPassphraseKey)
-		const service = sysTypeRefs.createChangePasswordPostIn({
-			code: null,
-			kdfVersion: newPasswordKeyDataTemplate.kdfType,
-			oldVerifier: currentAuthVerifier,
-			pwEncUserGroupKey: pwEncUserGroupKey,
-			recoverCodeVerifier: null,
-			salt: newPasswordKeyData.salt,
-			verifier: authVerifier,
-			userGroupKeyVersion: String(currentUserGroupKey.version),
-		})
-
-		await this.serviceExecutor.post(sysServices.ChangePasswordService, service)
-
-		this.userFacade.setUserDistKey(currentUserGroupKey.version, newUserPassphraseKey)
-		const accessToken = assertNotNull(this.userFacade.getAccessToken())
-		const sessionData = await this.loadSessionData(accessToken)
-		if (sessionData.accessKey != null) {
-			// if we have an accessKey, this means we are storing the encrypted password locally, in which case we need to store the new one
-			const newEncryptedPassphrase = uint8ArrayToBase64(_encryptString(sessionData.accessKey, newPasswordKeyDataTemplate.passphrase))
-			const newEncryptedPassphraseKey = encryptKey(sessionData.accessKey, newUserPassphraseKey)
-			return { newEncryptedPassphrase, newEncryptedPassphraseKey }
-		} else {
-			return null
-		}
-	}
-
-	async deleteAccount(password: string, takeover: string, surveyData: sysTypeRefs.SurveyData | null = null): Promise<void> {
-		const userSalt = assertNotNull(this.userFacade.getLoggedInUser().salt)
-
-		const passphraseKeyData = {
-			kdfType: asKdfType(this.userFacade.getLoggedInUser().kdfVersion),
-			passphrase: password,
-			salt: userSalt,
-		}
-		const passwordKey = await this.deriveUserPassphraseKey(passphraseKeyData)
-		const deleteCustomerData = sysTypeRefs.createDeleteCustomerData({
-			authVerifier: createAuthVerifier(passwordKey),
-			reason: DeactivationReason.UserRequest.toString(),
-			formattedReason: null,
-			takeoverMailAddress: null,
-			undelete: false,
-			customer: neverNull(neverNull(this.userFacade.getLoggedInUser()).customer),
-			surveyData: surveyData,
-			abuseDeactivationInfos: [],
-		})
-
-		if (takeover !== "") {
-			deleteCustomerData.takeoverMailAddress = takeover
-		} else {
-			deleteCustomerData.takeoverMailAddress = null
-		}
-		await this.serviceExecutor.delete(sysServices.CustomerService, deleteCustomerData)
-	}
-
-	/** Changes user password to another one using recoverCode instead of the old password. */
-	async recoverLogin(mailAddress: string, recoverCode: string, newPassword: string, clientIdentifier: string): Promise<void> {
-		const recoverCodeKey = uint8ArrayToKey(hexToUint8Array(recoverCode))
-		const recoverCodeVerifier = createAuthVerifier(recoverCodeKey)
-		const recoverCodeVerifierBase64 = base64ToBase64Url(uint8ArrayToBase64(recoverCodeVerifier))
-		const sessionData = sysTypeRefs.createCreateSessionData({
-			accessKey: null,
-			authToken: null,
-			authVerifier: null,
-			clientIdentifier: clientIdentifier,
-			mailAddress: mailAddress.toLowerCase().trim(),
-			recoverCodeVerifier: recoverCodeVerifierBase64,
-			user: null,
-		})
-		// we need a separate entity rest client because to avoid caching of the user instance which is updated on password change.
-		// the web socket is not connected because we don't do a normal login, and therefore we would not get any user update events.
-		// we can not use permanentLogin=false with initSession because caching would be enabled,
-		// and therefore we would not be able to read the updated user.
-		// additionally, we do not want to use initSession() to keep the LoginFacade stateless (except second factor handling)
-		// because we do not want to have any race conditions when logging in normally after resetting the password.
-		const tempAuthDataProvider = new (class extends LoggedInUserProvider {
-			createAuthHeaders(): Dict {
-				return {}
-			}
-			isFullyLoggedIn(): boolean {
-				return false
-			}
-			getLoggedInUser(): User {
-				throw new Error("No LoggedIn User to return")
-			}
-			getCurrentUserGroupKey(): VersionedKey {
-				throw new Error("No loggedInUser to get userGroupKey")
-			}
-
-			setLeaderStatus(data: sysTypeRefs.WebsocketLeaderStatus): void {
-				throw new Error("No loggedInUser to update leader status")
-			}
-		})()
-		const lazyCrypto = () => this.cryptoFacade
-		const eventRestClient = new EntityRestClient(
-			tempAuthDataProvider,
-			this.restClient,
-			lazyCrypto,
-			this.instancePipeline,
-			this.blobAccessTokenFacade,
-			this.typeModelResolver,
-			lazyCrypto,
-		)
-		const entityClient = new EntityClient(eventRestClient, this.typeModelResolver)
-		const createSessionReturn = await this.serviceExecutor.post(sysServices.SessionService, sessionData) // Don't pass email address to avoid proposing to reset second factor when we're resetting password
-
-		const { userId, accessToken } = await this.waitUntilSecondFactorApprovedOrCancelled(createSessionReturn, null)
-		const user = await entityClient.load(sysTypeRefs.UserTypeRef, userId, {
-			extraHeaders: {
-				accessToken,
-			},
-		})
-		if (user.auth == null || user.auth.recoverCode == null) {
-			throw new Error("missing recover code")
-		}
-		const recoverCodeExtraHeaders = {
-			accessToken,
-			recoverCodeVerifier: recoverCodeVerifierBase64,
-		}
-
-		const recoverCodeData = await entityClient.load(sysTypeRefs.RecoverCodeTypeRef, user.auth.recoverCode, { extraHeaders: recoverCodeExtraHeaders })
-		try {
-			const groupKey = aes256DecryptWithRecoveryKey(recoverCodeKey, recoverCodeData.recoverCodeEncUserGroupKey)
-			const salt = generateRandomSalt()
-			const newKdfType = DEFAULT_KDF_TYPE
-
-			const newPassphraseKeyData = { kdfType: newKdfType, passphrase: newPassword, salt }
-			const userPassphraseKey = await this.deriveUserPassphraseKey(newPassphraseKeyData)
-			const pwEncUserGroupKey = encryptKey(userPassphraseKey, groupKey)
-			const newPasswordVerifier = createAuthVerifier(userPassphraseKey)
-			const postData = sysTypeRefs.createChangePasswordPostIn({
-				code: null,
-				kdfVersion: newKdfType,
-				oldVerifier: null,
-				salt: salt,
-				pwEncUserGroupKey: pwEncUserGroupKey,
-				verifier: newPasswordVerifier,
-				recoverCodeVerifier: recoverCodeVerifier,
-				userGroupKeyVersion: recoverCodeData.userKeyVersion,
-			})
-
-			const extraHeaders = {
-				accessToken,
-			}
-			await this.serviceExecutor.post(sysServices.ChangePasswordService, postData, { extraHeaders })
-		} finally {
-			this.deleteSession(accessToken)
-		}
-	}
-
-	/** Deletes second factors using recoverCode as second factor. */
-	resetSecondFactors(mailAddress: string, password: string, recoverCode: Hex): Promise<void> {
-		return this.loadUserPassphraseKey(mailAddress, password).then((passphraseReturn) => {
-			const authVerifier = createAuthVerifierAsBase64Url(passphraseReturn.userPassphraseKey)
-			const recoverCodeKey = uint8ArrayToKey(hexToUint8Array(recoverCode))
-			const recoverCodeVerifier = createAuthVerifierAsBase64Url(recoverCodeKey)
-			const deleteData = sysTypeRefs.createResetFactorsDeleteData({
-				mailAddress,
-				authVerifier,
-				recoverCodeVerifier,
-			})
-			return this.serviceExecutor.delete(sysServices.ResetFactorsService, deleteData)
-		})
-	}
-
-	takeOverDeletedAddress(mailAddress: string, password: string, recoverCode: Hex | null, targetAccountMailAddress: string): Promise<void> {
-		return this.loadUserPassphraseKey(mailAddress, password).then((passphraseReturn) => {
-			const authVerifier = createAuthVerifierAsBase64Url(passphraseReturn.userPassphraseKey)
-			let recoverCodeVerifier: Base64 | null = null
-
-			if (recoverCode) {
-				const recoverCodeKey = uint8ArrayToKey(hexToUint8Array(recoverCode))
-				recoverCodeVerifier = createAuthVerifierAsBase64Url(recoverCodeKey)
-			}
-
-			let data = sysTypeRefs.createTakeOverDeletedAddressData({
-				mailAddress,
-				authVerifier,
-				recoverCodeVerifier,
-				targetAccountMailAddress,
-			})
-			return this.serviceExecutor.post(sysServices.TakeOverDeletedAddressService, data)
-		})
-	}
-
-	generateTotpSecret(): Promise<TotpSecret> {
-		return this.getTotpVerifier().then((totp) => totp.generateSecret())
-	}
-
-	generateTotpCode(time: number, key: Uint8Array): Promise<number> {
-		return this.getTotpVerifier().then((totp) => totp.generateTotp(time, key))
-	}
-
 	private getTotpVerifier(): Promise<TotpVerifier> {
 		return Promise.resolve(new TotpVerifier())
-	}
-
-	async retryAsyncLogin(): Promise<void> {
-		if (this.asyncLoginState.state === "running") {
-			return
-		} else if (this.asyncLoginState.state === "failed") {
-			await this.asyncResumeSession(this.asyncLoginState.credentials, this.asyncLoginState.cacheInfo)
-		} else {
-			throw new Error("credentials went missing")
-		}
-	}
-
-	/**
-	 * Returns a verifier token, which is proof of password authentication and is valid for a limited time.
-	 * This token will have to be passed back to the server with the appropriate call.
-	 */
-	async getVerifierToken(passphrase: string): Promise<string> {
-		const user = this.userFacade.getLoggedInUser()
-		const passphraseKey = await this.deriveUserPassphraseKey({
-			kdfType: asKdfType(user.kdfVersion),
-			passphrase,
-			salt: assertNotNull(user.salt),
-		})
-
-		const authVerifier = createAuthVerifier(passphraseKey)
-		const out = await this.serviceExecutor.post(sysServices.VerifierTokenService, sysTypeRefs.createVerifierTokenServiceIn({ authVerifier }))
-		return out.token
 	}
 }

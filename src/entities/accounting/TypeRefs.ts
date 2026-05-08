@@ -1,8 +1,6 @@
-import { TypeRef } from "../../TypeRef.js"
-import { create, StrippedEntity } from "../../EntityUtils.js"
+import { TypeRef } from "../../meta/TypeRef.js"
+import { create, StrippedEntity } from "../../meta/EntityUtils.js"
 import { default as typeModels } from "./TypeModels.js"
-
-
 
 
 export const CustomerAccountPostingTypeRef: TypeRef<CustomerAccountPosting> = new TypeRef("accounting", 79)

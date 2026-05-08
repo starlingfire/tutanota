@@ -13,6 +13,30 @@
 		},
 		{
 			"path": "tsconfig.utils.json"
+		},
+		{
+			"path": "tsconfig.entities.accounting.json"
+		},
+		{
+			"path": "tsconfig.entities.base.jsona"
+		},
+		{
+			"path": "tsconfig.entities.drive.json"
+		},
+		{
+			"path": "tsconfig.entities.monitor.json"
+		},
+		{
+			"path": "tsconfig.entities.storage.json"
+		},
+		{
+			"path": "tsconfig.entities.sys.json"
+		},
+		{
+			"path": "tsconfig.entities.tutanota.json"
+		},
+		{
+			"path": "tsconfig.entities.usage.json"
 		}
 	]
 }

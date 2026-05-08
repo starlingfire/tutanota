@@ -1,6 +1,6 @@
 import { OperationType } from "@tutao/app-env"
 import { BlobElementEntity, ListElementEntity, ServerModelParsedInstance, SomeEntity } from "./EntityTypes.js"
-import * as sysTypeRefs from "./entities/sys/TypeRefs.js"
+import * as sysTypeRefs from "../entities/sys/TypeRefs.js"
 import { Nullable } from "@tutao/utils"
 import { isSameId } from "./EntityUtils.js"
 import { AppName, getTypeString, isSameTypeRef, TypeRef } from "./TypeRef.js"

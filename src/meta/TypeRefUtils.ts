@@ -1,5 +1,5 @@
-import * as sysTypeRefs from "./entities/sys/TypeRefs.js"
-import * as tutanotaTypeRefs from "./entities/tutanota/TypeRefs.js"
+import * as sysTypeRefs from "../entities/sys/TypeRefs.js"
+import * as tutanotaTypeRefs from "../entities/tutanota/TypeRefs.js"
 import {
 	AccountType,
 	ApprovalStatus,
@@ -22,7 +22,6 @@ import {
 	isIOSApp,
 	KdfType,
 	MailSetKind,
-	Mode,
 	PAID_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS,
 	PaymentMethodType,
 	PlanName,

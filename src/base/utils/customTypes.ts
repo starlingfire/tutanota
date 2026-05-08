@@ -1,6 +1,6 @@
-import { ApplicationTypesHash } from "./EntityFunctions.js"
+import { ApplicationTypesHash } from "../../meta/EntityFunctions.js"
 import { DownloadableFileEntity } from "./BlobUtils.js"
-import * as tutanotaTypeRefs from "./entities/tutanota/TypeRefs.js"
+import * as tutanotaTypeRefs from "../../entities/tutanota/TypeRefs.js"
 
 /**
  * Do **NOT** change the names of these attributes, they need to match the record found on the
