@@ -92,15 +92,7 @@ export class SymmetricKeyDeriver {
 	deriveSubKeysAeadFromGroupKey(groupKey: VersionedKey, kdfNonce: KdfNonce, instanceTypeId: InstanceTypeId): AeadSubKeys {
 		const context = `${AEAD_GROUP_KEY_NONCE_DERIVATION}${instanceTypeId.applicationName}/${instanceTypeId.typeId}`
 		const inputKeyMaterial = concat(keyToUint8Array(groupKey.object), kdfNonce)
-		const aeadSubKeys = this.deriveAeadSubKeys(inputKeyMaterial, context, {
-			cipherVersion: SymmetricCipherVersion.AeadWithGroupKey,
-			groupKeyVersion: groupKey.version,
-		}) as any
-		aeadSubKeys.inputKeyMaterial = inputKeyMaterial
-		aeadSubKeys.context = context
-		aeadSubKeys.cipherVersion = SymmetricCipherVersion.AeadWithGroupKey
-		aeadSubKeys.groupKey = groupKey
-		return aeadSubKeys as AeadSubKeys
+		return this.deriveAeadSubKeys(inputKeyMaterial, context, { cipherVersion: SymmetricCipherVersion.AeadWithGroupKey, groupKeyVersion: groupKey.version })
 	}
 
 	/**

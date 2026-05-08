@@ -44,9 +44,6 @@ export class InstanceDecryptor {
 					throw new CryptoError("no kdf nonce for group key encrypted value")
 				}
 				const associatedData = stringToUtf8Uint8Array(AEAD_ATTRIBUTE_ON_UNAUTHENTICATED_INSTANCE_GROUP_KEY_DOMAIN + fieldPath)
-				if (fieldPath.match(/^\D/)) {
-					console.log("terrible")
-				}
 				return new AeadWithGroupKeyDecryptor(
 					parsedCiphertext,
 					this.aeadFacade,

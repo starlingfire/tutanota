@@ -128,7 +128,7 @@ export class PatchMerger {
 				const isAggregation = pathResultTypeModel.associations[attributeId]?.type === AssociationType.Aggregation
 				const isEncryptedValue = pathResultTypeModel.values[attributeId]?.encrypted
 
-				let fieldPath: string
+				let fieldPath: string // TODO extract this
 				if (env.networkDebugging) {
 					fieldPath = patch.attributePath
 						.split("/")
@@ -300,16 +300,6 @@ export class PatchMerger {
 			const modelAssociation = typeModel.associations[attributeId]
 			const appName = modelAssociation.dependency ?? typeModel.app
 			const aggregationTypeModel = await this.typeModelResolver.resolveServerTypeReference(new TypeRef(appName, modelAssociation.refTypeId))
-
-			// let i = fieldPath.length - 1
-			// while (i >= 0) {
-			// 	if (fieldPath.at(i) === "/") {
-			// 		break
-			// 	}
-			// 	i = i - 1
-			// }
-			// const fieldPathPrefix = fieldPath.substring(0, i + 1)
-
 			const decryptedAggregates = await this.instancePipeline.cryptoMapper.decryptAggregateAssociation(
 				aggregationTypeModel,
 				encryptedAggregatedEntities,

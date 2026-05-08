@@ -20,7 +20,6 @@ import {
 	Base64,
 	base64ToUint8Array,
 	concat,
-	filterInt,
 	KeyVersion,
 	lazy,
 	Nullable,
@@ -85,16 +84,6 @@ export class CryptoMapper {
 		ownerGroupId: Nullable<Id>,
 		fieldPathPrefix: string = "",
 	): Promise<ServerModelParsedInstance> {
-		let lastB = true
-		for (const b of fieldPathPrefix
-			.split("/")
-			.filter((s) => s.length > 0)
-			.map((s) => Number.isNaN(filterInt(s)))) {
-			if (b === lastB) {
-				console.log("not good") // FIXME remove this
-			}
-			lastB = b
-		}
 		const instanceTypeId: InstanceTypeId = {
 			applicationName: serverTypeModel.app,
 			typeId: serverTypeModel.id,
