@@ -33,9 +33,10 @@ import { InstancePipeline } from "@tutao/instance-pipeline"
 import { CacheManagementFacade } from "../../../src/common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { CacheMode } from "@tutao/network"
 import { RolloutFacade } from "../../../src/base/facades/RolloutFacade"
-import { ConnectMode, Credentials } from "../../../src/network/Constants"
+import { ConnectMode } from "../../../src/network/Constants"
 import { CacheStorageLateInitializer } from "../../../src/local-store/types"
 import { Argon2idFacade } from "../../../src/base/crypto/WasmArgon2idFacade"
+import { Credentials } from "../../../src/network/Credentials"
 
 const { anything, argThat } = matchers
 

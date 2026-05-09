@@ -1,6 +1,7 @@
 import { ProgrammingError } from "@tutao/app-env"
 import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
-import { Credentials } from "../../../network/Constants"
+
+import { Credentials } from "../../../network/Credentials"
 
 export function credentialsToUnencrypted(credentials: Credentials, databaseKey: Uint8Array | null): UnencryptedCredentials {
 	if (credentials.encryptedPassword == null) {

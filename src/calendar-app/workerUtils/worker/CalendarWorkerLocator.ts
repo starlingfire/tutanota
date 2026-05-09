@@ -97,12 +97,12 @@ import {
 import { DateProvider } from "../../../utils/DateProvider"
 import { CacheStorage } from "../../../local-store/CacheStorage"
 import { EntityRestCache } from "../../../network/EntityRestCacheInterface"
-import { Credentials } from "../../../network/Constants"
 import { Argon2idFacade, WASMArgon2idFacade } from "../../../base/crypto/WasmArgon2idFacade"
 import { EntityRestClient, EntityRestInterface } from "../../../network/EntityRestClient"
 import { KeyAuthenticationFacade } from "../../../network/KeyAuthenticationFacade"
 import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
 import { ServiceExecutor } from "../../../network/ServiceExecutor"
+import { Credentials } from "../../../network/Credentials"
 
 assertWorkerOrNode()
 

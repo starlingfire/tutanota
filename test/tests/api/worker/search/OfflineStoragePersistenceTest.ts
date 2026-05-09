@@ -3,7 +3,7 @@ import { IndexedGroupData, OfflineStoragePersistence, SearchTableDefinitions } f
 import { SqlCipherFacade } from "../../../../../src/native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { DesktopSqlCipher } from "../../../../../src/common/desktop/db/DesktopSqlCipher"
 import { assertNotNull, typedValues } from "@tutao/utils"
-import { untagSqlObject, untagSqlValue } from "../../../../../src/meta/SqlValue"
+import { untagSqlObject, untagSqlValue } from "../../../../../src/local-store/SqlValue"
 import { sql } from "../../../../../src/local-store/Sql"
 import { ClientModelInfo, ensureBase64Ext, getElementId, getListId, getTypeString, ListElementEntity, tutanotaTypeRefs } from "../../../../../src/meta"
 import { createTestEntity } from "../../../TestUtils"

@@ -1,6 +1,6 @@
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { sql } from "../../../local-store/Sql"
-import { SqlValue, untagSqlObject, untagSqlValue } from "../../../meta/SqlValue"
+import { SqlValue, untagSqlObject, untagSqlValue } from "../../../local-store/SqlValue"
 import { NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import { MailWithDetailsAndAttachments } from "./MailIndexerBackend"
 import { getTypeString, TypeRef } from "../../../meta"

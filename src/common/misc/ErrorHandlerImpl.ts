@@ -20,7 +20,8 @@ import { showRequestPasswordDialog } from "./passwords/PasswordRequestDialog.js"
 import { ServerModelsUnavailableError } from "../../instance-pipeline/ServerModelsUnavailableError"
 import { sysTypeRefs } from "../../meta"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
-import { Credentials } from "../../network/Constants"
+
+import { Credentials } from "../../network/Credentials"
 
 assertMainOrNode()
 

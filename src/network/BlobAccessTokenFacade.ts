@@ -3,6 +3,7 @@ import { IServiceExecutor } from "./ServiceRequest"
 import { DateProvider, deduplicate, first, isEmpty, lazyMemoized } from "@tutao/utils"
 import { SuspensionBehavior } from "@tutao/rest-client/types"
 import { LoggedInUserProvider } from "@tutao/instance-pipeline"
+import { TypeModelResolver } from "../instance-pipeline/EntityFunctions"
 
 assertWorkerOrNode()
 
@@ -43,9 +44,9 @@ export class BlobAccessTokenFacade {
 	 */
 	async requestWriteToken(archiveDataType: ArchiveDataType, ownerGroupId: Id): Promise<storageTypeRefs.BlobServerAccessInfo> {
 		const requestNewToken = async () => {
-			const tokenRequest = storageTypeRefs.createBlobAccessTokenPostIn({
+			const tokenRequest = createBlobAccessTokenPostIn({
 				archiveDataType,
-				write: storageTypeRefs.createBlobWriteData({
+				write: createBlobWriteData({
 					archiveOwnerGroup: ownerGroupId,
 				}),
 				read: null,

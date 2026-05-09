@@ -2,7 +2,7 @@
 	"name": "TaggedSqlValue",
 	"type": "typeref",
 	"location": {
-		"typescript": "@tutao/typerefs",
+		"typescript": "../src/local-store/SqlValue.js",
 		"kotlin": "de.tutao.tutashared.offline.TaggedSqlValue"
 	}
 }

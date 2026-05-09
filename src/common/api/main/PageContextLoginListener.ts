@@ -5,7 +5,8 @@ import { SessionType } from "@tutao/app-env"
 import { CredentialsProvider } from "../../misc/credentials/CredentialsProvider.js"
 import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/PersistedCredentials.js"
 import { sysTypeRefs } from "../../../meta"
-import { Credentials } from "../../../network/Constants"
+
+import { Credentials } from "../../../network/Credentials"
 
 /** Listener for the login events from the worker side. */
 export class PageContextLoginListener implements LoginListener {

@@ -2,6 +2,6 @@
 	"name": "DataFile",
 	"type": "typeref",
 	"location": {
-		"typescript": "@tutao/typerefs"
+		"typescript": "../src/common/api/worker/utils/DataFile.js"
 	}
 }

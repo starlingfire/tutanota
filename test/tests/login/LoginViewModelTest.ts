@@ -22,7 +22,8 @@ import { stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
 import { AppLock } from "../../../src/common/login/AppLock.js"
 import { lang } from "../../../src/ui/utils/LanguageViewModel.js"
 import { sysTypeRefs } from "../../../src/meta"
-import { Credentials } from "../../../src/network/Constants"
+
+import { Credentials } from "../../../src/network/Credentials"
 
 const { anything } = matchers
 

@@ -29,7 +29,7 @@ import { client } from "../../../app-env/boot/ClientDetector"
 import { formatMonthlyPrice, PaymentInterval, PriceAndConfigProvider } from "./PriceUtils.js"
 import { ReplacementKey, UpgradePriceType } from "../FeatureListProvider.js"
 import { CacheMode } from "../../../network/EntityRestClient"
-import * as sysTypeRefs from "../../../meta/sys/TypeRefs"
+import * as sysTypeRefs from "../../../entities/sys/TypeRefs"
 
 export const enum UpgradeType {
 	/**

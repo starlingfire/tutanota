@@ -23,7 +23,7 @@ import { EntityClient } from "../../network/EntityClient.js"
 import { showFileChooser } from "../file/FileController.js"
 import { Dialog } from "../../ui/base/Dialog.js"
 import { ImageHandler } from "../../ui/editor/Editor"
-import { User } from "../../meta/sys/TypeRefs"
+import { User } from "../../entities/sys/TypeRefs"
 import { Contact, createContact, createContactMailAddress } from "../../entities/tutanota/TypeRefs"
 
 assertMainOrNode()

@@ -1,4 +1,4 @@
-export * as tutanotaTypeRefs from "./TypeRefs.js"
-export * as tutanotaServices from "./Services.js"
+export * from "./TypeRefs.js"
+export * from "./Services.js"
 export { default as tutanotaTypeModels } from "./TypeModels.js"
 export { default as tutanotaModelInfo } from "./ModelInfo.js"

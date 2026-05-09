@@ -1,5 +1,5 @@
 import o, { assertThrows } from "@tutao/otest"
-import { SqlType, TaggedSqlValue } from "../../../../src/meta/SqlValue"
+import { SqlType, TaggedSqlValue } from "../../../../src/local-store/SqlValue"
 import { matchers, object, verify, when } from "testdouble"
 import { TrustedIdentity } from "../../../../src/base/facades/lazy/KeyVerificationFacade"
 import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../../../src/local-store/IdentityKeyTrustDatabase"

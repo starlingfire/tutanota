@@ -12,13 +12,10 @@
 			"path": "tsconfig.meta.json"
 		},
 		{
-			"path": "tsconfig.app-env.json"
-		},
-		{
 			"path": "tsconfig.crypto.json"
 		},
 		{
-			"path": "tsconfig.utils.json"
+			"path": "tsconfig.entities.sys.json"
 		}
 	]
 }

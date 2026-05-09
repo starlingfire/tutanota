@@ -2,7 +2,7 @@ import { BlobElementEntity, ListElementEntity, OperationType, ServerModelParsedI
 import { Nullable } from "@tutao/utils"
 import { isSameId } from "../meta/EntityUtils.js"
 import { AppName, getTypeString, isSameTypeRef, TypeRef } from "../meta/TypeRef.js"
-import { EntityUpdate, Patch } from "../meta/sys/TypeRefs"
+import { EntityUpdate, Patch } from "../entities/sys/TypeRefs"
 
 /**
  * A type similar to {@link EntityUpdate} but mapped to make it easier to work with.

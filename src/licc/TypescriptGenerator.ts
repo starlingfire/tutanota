@@ -169,8 +169,7 @@ export class TypescriptGenerator implements LangGenerator {
 			const actualPath = isRelative ? path.relative(path.resolve(outDir), path.resolve(definitionPath, tsPath)) : tsPath
 			acc.line(`export type {${definition.name}} from "${actualPath}"`)
 		} else if (tsPath instanceof Object) {
-			acc.line(`import type {${tsPath.namespace}} from "${tsPath.package}"`)
-			acc.line(`export type ${definition.name} = ${tsPath.namespace}.${definition.name}`)
+			acc.line(`export type {${definition.name}} from "${tsPath.package}"`)
 		}
 
 		return acc.finish()

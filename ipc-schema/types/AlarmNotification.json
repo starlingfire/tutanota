@@ -3,8 +3,7 @@
 	"type": "typeref",
 	"location": {
 		"typescript": {
-			"package": "@tutao/typerefs",
-			"namespace": "sysTypeRefs"
+			"package": "@tutao/entities/sys"
 		},
 		"kotlin": "de.tutao.tutashared.alarms.EncryptedAlarmNotification"
 	}

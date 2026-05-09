@@ -23,7 +23,7 @@ import {
 } from "../meta/EntityTypes"
 import { PatchOperationType } from "./PatchGenerator.js"
 import { TypeModelResolver } from "./EntityFunctions"
-import { Patch, UserTypeRef } from "../meta/sys/TypeRefs"
+import { Patch, UserTypeRef } from "../entities/sys/TypeRefs"
 import { EntityUpdateData } from "./EntityUpdateUtils"
 
 export interface OwnerKeyProvider {

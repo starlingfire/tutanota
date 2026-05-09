@@ -11,8 +11,8 @@ import { LoggedInEvent } from "../../../native-bridge/common/PostLoginAction.js"
 import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { PageContextLoginListener } from "./PageContextLoginListener.js"
 import { CustomerFacade } from "../worker/facades/lazy/CustomerFacade"
-import { Credentials } from "../../../network/Constants"
 import { CacheMode } from "../../../network/EntityRestClient"
+import { Credentials } from "../../../network/Credentials"
 
 assertMainOrNodeBoot()
 

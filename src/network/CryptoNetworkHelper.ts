@@ -1,25 +1,25 @@
-import {
-	AttributeModel,
-	ClientTypeModel,
-	elementIdPart,
-	Entity,
-	isSameTypeRef,
-	PatchOperationType,
-	sysTypeRefs,
-	tutanotaServices,
-	tutanotaTypeRefs,
-	TypeModelResolver,
-	TypeRef,
-} from "../meta"
+import { AttributeModel, elementIdPart, isSameTypeRef, TypeRef } from "../meta"
 import { aes256RandomKey, AesKey, cryptoUtils, CryptoWrapper, decryptKey, VersionedEncryptedKey, VersionedKey } from "@tutao/crypto"
 import { EntityAdapter, InstancePipeline, LoggedInUserProvider, SymmetricGroupKeyLoader, typeModelToRestPath } from "@tutao/instance-pipeline"
 import { assertNotNull, downcast, ofClass, uint8ArrayToBase64 } from "@tutao/utils"
-import { GroupType } from "@tutao/app-env"
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { HttpMethod, RestClientInterface } from "@tutao/rest-client/types"
 import { restError } from "@tutao/rest-client"
 import { EntityClient } from "./EntityClient"
 import { IServiceExecutor } from "./ServiceRequest"
+import { TypeModelResolver } from "../instance-pipeline/EntityFunctions"
+import { ClientTypeModel, Entity } from "../meta/EntityTypes"
+import {
+	createPatch,
+	createPatchList,
+	GroupInfoTypeRef,
+	GroupMembership,
+	PatchListTypeRef,
+	PermissionTypeRef,
+	PushIdentifierTypeRef,
+} from "@tutao/entities/sys"
+import { createEncryptTutanotaPropertiesData, EncryptTutanotaPropertiesService, TutanotaPropertiesTypeRef } from "@tutao/entities/tutanota"
+import { PatchOperationType } from "../instance-pipeline/PatchGenerator"
 
 export class CryptoNetworkHelper {
 	constructor(
@@ -77,11 +77,11 @@ export class CryptoNetworkHelper {
 	 * @return the unmapped and still encrypted instance
 	 */
 	async applyMigrations(typeRef: TypeRef<Entity>, data: EntityAdapter): Promise<EntityAdapter> {
-		if (isSameTypeRef(typeRef, sysTypeRefs.GroupInfoTypeRef) && data._ownerGroup == null) {
+		if (isSameTypeRef(typeRef, GroupInfoTypeRef) && data._ownerGroup == null) {
 			return this.applyCustomerGroupOwnershipToGroupInfo(data)
-		} else if (isSameTypeRef(typeRef, tutanotaTypeRefs.TutanotaPropertiesTypeRef) && data._ownerEncSessionKey == null) {
+		} else if (isSameTypeRef(typeRef, TutanotaPropertiesTypeRef) && data._ownerEncSessionKey == null) {
 			return this.encryptTutanotaProperties(data)
-		} else if (isSameTypeRef(typeRef, sysTypeRefs.PushIdentifierTypeRef) && data._ownerEncSessionKey == null) {
+		} else if (isSameTypeRef(typeRef, PushIdentifierTypeRef) && data._ownerEncSessionKey == null) {
 			return this.addSessionKeyToPushIdentifier(data)
 		} else {
 			return data
@@ -90,9 +90,9 @@ export class CryptoNetworkHelper {
 
 	private async applyCustomerGroupOwnershipToGroupInfo(data: EntityAdapter): Promise<EntityAdapter> {
 		const customerGroupMembership = assertNotNull(
-			this.loggedInUserProvider.getLoggedInUser().memberships.find((g: sysTypeRefs.GroupMembership) => g.groupType === GroupType.Customer),
+			this.loggedInUserProvider.getLoggedInUser().memberships.find((g: GroupMembership) => g.groupType === GroupType.Customer),
 		)
-		const listPermissions = await this.entityClient.loadAll(sysTypeRefs.PermissionTypeRef, data._id[0])
+		const listPermissions = await this.entityClient.loadAll(PermissionTypeRef, data._id[0])
 		const customerGroupPermission = listPermissions.find((p) => p.group === customerGroupMembership.group)
 
 		if (!customerGroupPermission) throw new SessionKeyNotFoundError("Permission not found, could not apply OwnerGroup migration")
@@ -120,12 +120,12 @@ export class CryptoNetworkHelper {
 		// EncryptTutanotaPropertiesService could be removed and replaced with a Migration that writes the key
 		const groupEncSessionKey = this.cryptoWrapper.encryptKeyWithVersionedKey(userGroupKey, aes256RandomKey())
 		this.setOwnerEncSessionKey(instance, groupEncSessionKey, this.loggedInUserProvider.getUserGroupId())
-		const migrationData = tutanotaTypeRefs.createEncryptTutanotaPropertiesData({
+		const migrationData = createEncryptTutanotaPropertiesData({
 			properties: elementIdPart(downcast<IdTuple>(instance._id)),
 			symKeyVersion: String(groupEncSessionKey.encryptingKeyVersion),
 			symEncSessionKey: groupEncSessionKey.key,
 		})
-		await this.serviceExecutor.post(tutanotaServices.EncryptTutanotaPropertiesService, migrationData)
+		await this.serviceExecutor.post(EncryptTutanotaPropertiesService, migrationData)
 		return instance
 	}
 
@@ -146,14 +146,14 @@ export class CryptoNetworkHelper {
 			ownerKeyVersionAttributeIdStr += ":_ownerKeyVersion"
 		}
 
-		const patchList = sysTypeRefs.createPatchList({
+		const patchList = createPatchList({
 			patches: [
-				sysTypeRefs.createPatch({
+				createPatch({
 					patchOperation: PatchOperationType.REPLACE,
 					value: uint8ArrayToBase64(newOwnerEncSessionKey.key),
 					attributePath: ownerEncSessionKeyAttributeIdStr,
 				}),
-				sysTypeRefs.createPatch({
+				createPatch({
 					patchOperation: PatchOperationType.REPLACE,
 					value: newOwnerEncSessionKey.encryptingKeyVersion.toString(),
 					attributePath: ownerKeyVersionAttributeIdStr,
@@ -161,7 +161,7 @@ export class CryptoNetworkHelper {
 			],
 		})
 
-		const patchPayload = await this.instancePipeline.mapAndEncrypt(sysTypeRefs.PatchListTypeRef, patchList, null)
+		const patchPayload = await this.instancePipeline.mapAndEncrypt(PatchListTypeRef, patchList, null)
 
 		await this.restClient
 			.request(path, HttpMethod.PATCH, {

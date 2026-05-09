@@ -2,7 +2,7 @@ import { assertNotNull, downcast, Nullable } from "@tutao/utils"
 import { AttributeModel, TypeRef } from "../meta"
 import { ModelMapper } from "./ModelMapper"
 import { EncryptedParsedInstance, Entity, ServerModelEncryptedParsedInstance, ServerModelParsedInstance, TypeModel } from "../meta/EntityTypes"
-import { BucketKey, BucketKeyTypeRef } from "../meta/sys/TypeRefs"
+import { BucketKey, BucketKeyTypeRef } from "../entities/sys/TypeRefs"
 
 export class EntityAdapter implements Entity {
 	isAdapter = true

@@ -109,13 +109,13 @@ import { OfflineStorage } from "../../../local-store/OfflineStorage"
 import { AesApp } from "../../../native-bridge/worker/AesApp.js"
 import { createRsaImplementation, RsaImplementation } from "../../../native-bridge/worker/RsaImplementation.js"
 import { CacheStorage } from "../../../local-store/CacheStorage"
-import { Credentials } from "../../../network/Constants"
 import { Argon2idFacade, WASMArgon2idFacade } from "../../../base/crypto/WasmArgon2idFacade"
 import { KeyAuthenticationFacade } from "../../../network/KeyAuthenticationFacade"
 import { EntityRestClient, EntityRestInterface } from "../../../network/EntityRestClient"
 import { EntityClient } from "../../../network/EntityClient"
 import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
 import { ServiceExecutor } from "../../../network/ServiceExecutor"
+import { Credentials } from "../../../network/Credentials"
 assertWorkerOrNode()
 
 export type WorkerLocatorType = {

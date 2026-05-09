@@ -5,7 +5,7 @@ import { aesEncrypt, AesKey, AsymmetricKeyPair, InstanceDecryptor, MissingSessio
 import { convertDbToJsType, convertJsToDbType, decompressString, ModelMapper, valueToDefault } from "./ModelMapper.js"
 import { isWebClient, ProgrammingError } from "@tutao/app-env"
 import { EntityAdapter } from "./EntityAdapter.js"
-import { User, WebsocketLeaderStatus } from "../meta/sys/TypeRefs"
+import { User, WebsocketLeaderStatus } from "../entities/sys/TypeRefs"
 import {
 	ClientModelEncryptedParsedInstance,
 	ClientModelParsedInstance,

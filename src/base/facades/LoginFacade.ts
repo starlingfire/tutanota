@@ -77,10 +77,11 @@ import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
 import { CacheStorageLateInitializer, SessionTypeProvider } from "../../local-store/types.js"
 import { Argon2idFacade } from "../crypto/WasmArgon2idFacade"
 import { CacheManagementInterface } from "../../local-store/CacheManagementInterface"
-import { User } from "../../meta/sys/TypeRefs"
+import { User } from "../../entities/sys/TypeRefs"
 import { EventBusClient } from "../../network/EventBusClient"
 import { CacheMode, EntityRestClient } from "../../network/EntityRestClient"
-import { ConnectMode, Credentials } from "../../network/Constants"
+import { ConnectMode } from "../../network/Constants"
+import { Credentials } from "../../network/Credentials"
 
 assertWorkerOrNode()
 

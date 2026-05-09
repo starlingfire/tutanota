@@ -10,7 +10,7 @@ import {
 	SYSTEM_FOLDERS,
 } from "@tutao/app-env"
 import { downcast } from "@tutao/utils"
-import * as sysTypeRefs from "../../meta/sys/TypeRefs"
+import * as sysTypeRefs from "../../entities/sys/TypeRefs"
 import { getAsEnumValue } from "../../meta/TypeRefUtils"
 
 export const getMailFolderType = (folder: tutanotaTypeRefs.MailSet): MailSetKind => downcast(folder.folderType)
@@ -164,30 +164,6 @@ export function getSpamRuleField(spamRule: sysTypeRefs.EmailSenderListElement): 
 	return downcast(spamRule.field)
 }
 
-export type MailboxExportState =
-	| {
-			type: "running"
-			userId: Id
-			mailboxId: Id
-			exportDirectoryPath: string
-			mailBagId: Id
-			mailId: Id
-			exportedMails: number
-			failedCount: number
-			failedMailIds: IdTuple[]
-	  }
-	| {
-			type: "finished"
-			userId: Id
-			mailboxId: Id
-			exportDirectoryPath: string
-			failedCount: number
-			failedMailIds: IdTuple[]
-	  }
-	| {
-			type: "locked"
-			userId: Id
-	  }
 export type SimpleMoveMailTarget = (typeof SYSTEM_FOLDERS)[number]
 
 export function getOfflineStorageDefaultTimeRangeDays(accountType: AccountType): number {

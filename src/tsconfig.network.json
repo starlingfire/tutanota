@@ -9,22 +9,16 @@
 	},
 	"references": [
 		{
-			"path": "tsconfig.meta.json"
-		},
-		{
-			"path": "tsconfig.crypto.json"
-		},
-		{
 			"path": "tsconfig.instance-pipeline.json"
 		},
 		{
 			"path": "tsconfig.rest-client.json"
 		},
 		{
-			"path": "tsconfig.native-bridge.json"
+			"path": "tsconfig.entities.storage.json"
 		},
 		{
-			"path": "tsconfig.local-store.json"
+			"path": "tsconfig.entities.tutanota.json"
 		}
 	]
 }

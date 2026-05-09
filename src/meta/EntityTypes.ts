@@ -2,7 +2,6 @@ import { AssociationType, Cardinality, Type, ValueType } from "./EntityConstants
 import { AppName, TypeRef } from "./TypeRef.js"
 import { Nullable } from "@tutao/utils"
 import type { BlobElement, Element, ListElement } from "./EntityUtils.js"
-import { BucketKey } from "./sys/TypeRefs"
 
 /**
  * Tuta Metamodel Entity Types
@@ -222,6 +221,15 @@ export type ServerModelUntypedInstance = Distinct<UntypedInstance, ServerModelTy
 //
 // // //
 
+// decouples from sys entities
+export interface IBucketKey {
+	pubEncBucketKey: null | Uint8Array
+	groupEncBucketKey: null | Uint8Array
+	protocolVersion: NumberString
+	recipientKeyVersion: NumberString
+	senderKeyVersion: null | NumberString
+}
+
 /**
  * representation of an instance of a type defined in the model.
  * this interface is the bare minimum, actual entities need more fields in order to be useful.
@@ -232,7 +240,7 @@ export interface Entity {
 	_type: TypeRef<this>
 	_id?: Id | IdTuple
 	_original?: this
-	bucketKey?: null | BucketKey
+	bucketKey?: null | IBucketKey
 	_ownerGroup?: null | Id
 	_ownerEncSessionKey?: null | Uint8Array
 	_ownerKeyVersion?: null | NumberString

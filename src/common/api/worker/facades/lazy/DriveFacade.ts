@@ -7,7 +7,7 @@ import { UserFacade } from "../../../../../base/facades/UserFacade"
 import { aes256RandomKey, CryptoWrapper, VersionedKey } from "@tutao/crypto"
 import { assertNotNull, first, groupBy, isEmpty, partition, promiseMap, Require } from "@tutao/utils"
 import { getCleanedMimeType, getElementId, getListId, isSameId, isSameTypeRef, listIdPart } from "../../../../../meta"
-import { sysTypeRefs } from "../../../../../meta/sys"
+import { sysTypeRefs } from "../../../../../entities/sys"
 import { driveServices, driveTypeRefs } from "../../../../../entities/drive"
 
 import { CryptoFacade } from "../../../../../base/crypto/CryptoFacade"
