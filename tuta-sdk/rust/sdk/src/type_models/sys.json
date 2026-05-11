@@ -15258,22 +15258,6 @@
 				"type": "Bytes",
 				"cardinality": "One",
 				"encrypted": false
-			},
-			"2746": {
-				"final": true,
-				"name": "encryptionAuthStatus",
-				"id": 2746,
-				"type": "Bytes",
-				"cardinality": "ZeroOrOne",
-				"encrypted": false
-			},
-			"2747": {
-				"final": true,
-				"name": "keyVerificationState",
-				"id": 2747,
-				"type": "Bytes",
-				"cardinality": "ZeroOrOne",
-				"encrypted": false
 			}
 		},
 		"associations": {
@@ -15288,32 +15272,32 @@
 			}
 		}
 	},
-	"2748": {
+	"2746": {
 		"name": "UpdateKdfNoncePostIn",
 		"app": "sys",
 		"version": 151,
 		"since": 151,
 		"type": "DATA_TRANSFER_TYPE",
-		"id": 2748,
-		"rootId": "A3N5cwAKvA",
+		"id": 2746,
+		"rootId": "A3N5cwAKug",
 		"versioned": false,
 		"encrypted": false,
 		"isPublic": true,
 		"values": {
-			"2749": {
+			"2747": {
 				"final": false,
 				"name": "_format",
-				"id": 2749,
+				"id": 2747,
 				"type": "Number",
 				"cardinality": "One",
 				"encrypted": false
 			}
 		},
 		"associations": {
-			"2750": {
+			"2748": {
 				"final": false,
 				"name": "instanceKdfNonce",
-				"id": 2750,
+				"id": 2748,
 				"type": "AGGREGATION",
 				"cardinality": "One",
 				"refTypeId": 2740,

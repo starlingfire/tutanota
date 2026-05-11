@@ -6445,12 +6445,6 @@ pub struct InstanceKdfNonce {
 	#[serde(rename = "2745")]
 	#[serde(with = "serde_bytes")]
 	pub kdfNonce: Vec<u8>,
-	#[serde(rename = "2746")]
-	#[serde(with = "serde_bytes")]
-	pub encryptionAuthStatus: Option<Vec<u8>>,
-	#[serde(rename = "2747")]
-	#[serde(with = "serde_bytes")]
-	pub keyVerificationState: Option<Vec<u8>>,
 	#[serde(rename = "2742")]
 	pub typeInfo: TypeInfo,
 }
@@ -6467,9 +6461,9 @@ impl Entity for InstanceKdfNonce {
 #[derive(uniffi::Record, Clone, Serialize, Deserialize)]
 #[cfg_attr(any(test, feature = "testing"), derive(PartialEq, Debug))]
 pub struct UpdateKdfNoncePostIn {
-	#[serde(rename = "2749")]
+	#[serde(rename = "2747")]
 	pub _format: i64,
-	#[serde(rename = "2750")]
+	#[serde(rename = "2748")]
 	pub instanceKdfNonce: InstanceKdfNonce,
 }
 
@@ -6477,7 +6471,7 @@ impl Entity for UpdateKdfNoncePostIn {
 	fn type_ref() -> TypeRef {
 		TypeRef {
 			app: AppName::Sys,
-			type_id: TypeId::from(2748),
+			type_id: TypeId::from(2746),
 		}
 	}
 }

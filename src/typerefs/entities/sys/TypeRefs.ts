@@ -4268,12 +4268,10 @@ export type InstanceKdfNonce = {
 	instanceList: null | Id;
 	instanceId: Id;
 	kdfNonce: Uint8Array;
-	encryptionAuthStatus: null | Uint8Array;
-	keyVerificationState: null | Uint8Array;
 
 	typeInfo: TypeInfo;
 }
-export const UpdateKdfNoncePostInTypeRef: TypeRef<UpdateKdfNoncePostIn> = new TypeRef("sys", 2748)
+export const UpdateKdfNoncePostInTypeRef: TypeRef<UpdateKdfNoncePostIn> = new TypeRef("sys", 2746)
 
 export function createUpdateKdfNoncePostIn(values: StrippedEntity<UpdateKdfNoncePostIn>): UpdateKdfNoncePostIn {
     return Object.assign(create(typeModels[UpdateKdfNoncePostInTypeRef.typeId], UpdateKdfNoncePostInTypeRef), values)
