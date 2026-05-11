@@ -5,7 +5,6 @@ import type { UserController } from "../../../src/common/api/main/UserController
 import type { LoginController } from "../../../src/common/api/main/LoginController.js"
 import { isSameId, isSameTypeRef, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
 import { downcast } from "@tutao/utils"
-import { MailMethod } from "@tutao/app-env"
 import { lang, TranslationKey } from "../../../src/ui/utils/LanguageViewModel.js"
 import { EventController } from "../../../src/common/api/main/EventController.js"
 import { UserError } from "../../../src/common/api/main/UserError.js"
@@ -25,7 +24,8 @@ import { SyncTracker } from "../../../src/common/api/main/SyncTracker"
 import { DateProvider } from "../../../src/utils/DateProvider"
 import { ProgrammingError } from "@tutao/app-env"
 import { noPatchesAndInstance } from "../api/worker/EventBusClientTest"
-import { ConversationType, GroupType, OperationType } from "../../../src/app-env"
+import { GroupType, OperationType } from "../../../src/app-env"
+import { ConversationType, MailMethod } from "../../../src/entities/tutanota"
 
 const { anything, argThat } = matchers
 

@@ -3,7 +3,8 @@ import { _findMatchingRule, _matchesRegularExpression } from "../../../src/mail-
 import { tutanotaTypeRefs } from "../../../src/meta"
 import { EntityRestClientMock } from "../api/worker/rest/EntityRestClientMock.js"
 import { createTestEntity } from "../TestUtils.js"
-import { InboxRuleType } from "../../../src/app-env"
+
+import { InboxRuleType } from "../../../src/entities/tutanota"
 
 o.spec("InboxRuleHandlerTest", function () {
 	o.spec("Test _matchesRegularExpression", function () {

@@ -222,13 +222,42 @@ export type ServerModelUntypedInstance = Distinct<UntypedInstance, ServerModelTy
 // // //
 
 // decouples from sys entities
+// FIXME
 export interface IBucketKey {
+	bucketEncSessionKeys: IInstanceSessionsKey[]
+	keyGroup: Id | null
 	pubEncBucketKey: null | Uint8Array
 	groupEncBucketKey: null | Uint8Array
 	protocolVersion: NumberString
 	recipientKeyVersion: NumberString
 	senderKeyVersion: null | NumberString
 }
+export interface IInstanceSessionsKey {
+	instanceList: Id
+	instanceId: Id
+	symEncSessionKey: Uint8Array
+	encryptionAuthStatus: null | Uint8Array
+	symKeyVersion: NumberString
+	keyVerificationState: null | Uint8Array
+	typeInfo: ITypeInfo
+}
+
+export interface ITypeInfo {
+	_type: TypeRef<ITypeInfo>
+	_original?: ITypeInfo
+
+	_id: Id
+	application: string
+	typeId: NumberString
+}
+//	pubEncBucketKey: null | Uint8Array
+// 	groupEncBucketKey: null | Uint8Array
+// 	protocolVersion: NumberString
+// 	recipientKeyVersion: NumberString
+// 	senderKeyVersion: null | NumberString
+//
+// 	keyGroup: null | Id
+// 	bucketEncSessionKeys: InstanceSessionKey[]
 
 /**
  * representation of an instance of a type defined in the model.

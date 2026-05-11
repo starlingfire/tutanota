@@ -24,7 +24,8 @@ import { MailModel } from "../model/MailModel.js"
 
 import { isDraft, isOfTypeOrSubfolderOf } from "../model/MailChecks.js"
 import { compareMails } from "../model/MailUtils"
-import { ConversationType, MailSetKind, OperationType } from "@tutao/app-env"
+import { OperationType } from "@tutao/app-env"
+import { ConversationType, MailSetKind } from "@tutao/entities/tutanota"
 
 export type MailViewerViewModelFactory = (options: CreateMailViewerOptions) => MailViewerViewModel
 

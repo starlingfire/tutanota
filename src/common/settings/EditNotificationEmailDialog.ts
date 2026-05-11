@@ -18,10 +18,11 @@ import { showNotAvailableForFreeDialog, showPlanUpgradeRequiredDialog } from "..
 import { getAvailablePlansWithWhitelabel, isWhitelabelActive } from "../subscription/utils/SubscriptionUtils.js"
 import type { UserController } from "../api/main/UserController.js"
 import { locator } from "../api/main/CommonLocator.js"
-import { PlanType, UpgradePromptType } from "@tutao/app-env"
+import { UpgradePromptType } from "@tutao/app-env"
 import { getWhitelabelDomainInfo } from "../api/common/utils/CustomerUtils.js"
 
 import { insertInlineImageB64ClickHandler } from "../mailFunctionality/SharedMailUtils.js"
+import { PlanType } from "@tutao/entities/sys"
 
 export function showAddOrEditNotificationEmailDialog(userController: UserController, selectedNotificationLanguage?: string) {
 	let existingTemplate: sysTypeRefs.NotificationMailTemplate | undefined = undefined

@@ -10,7 +10,8 @@ import { MobilePlanPrice } from "../../../native-bridge/common/generatedipc/Mobi
 import { locator } from "../../api/main/CommonLocator.js"
 import { UpgradeSubscriptionData } from "../UpgradeSubscriptionWizard.js"
 import { SignupViewModel } from "../../signup/SignupView"
-import { BookingItemFeatureType, isIOSApp, PaymentMethodType, PlanType } from "@tutao/app-env"
+import { isIOSApp } from "@tutao/app-env"
+import { BookingItemFeatureType, PaymentMethodType, PlanType } from "@tutao/entities/sys"
 
 export enum PaymentInterval {
 	Monthly = 1,

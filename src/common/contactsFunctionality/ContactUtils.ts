@@ -1,13 +1,4 @@
-import {
-	assertMainOrNode,
-	ContactAddressType,
-	ContactCustomDateType,
-	ContactMessengerHandleType,
-	ContactPhoneNumberType,
-	ContactRelationshipType,
-	ContactSocialType,
-	ContactWebsiteType,
-} from "@tutao/app-env"
+import { assertMainOrNode } from "@tutao/app-env"
 import { tutanotaTypeRefs } from "../../meta"
 import { formatDate } from "../../ui/utils/Formatter.js"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
@@ -21,6 +12,15 @@ import { StructuredPhoneNumber } from "../../native-bridge/common/generatedipc/S
 import { StructuredRelationship } from "../../native-bridge/common/generatedipc/StructuredRelationship.js"
 import { StructuredWebsite } from "../../native-bridge/common/generatedipc/StructuredWebsite.js"
 import { parseUrl } from "@tutao/utils"
+import {
+	ContactAddressType,
+	ContactCustomDateType,
+	ContactMessengerHandleType,
+	ContactPhoneNumberType,
+	ContactRelationshipType,
+	ContactSocialType,
+	ContactWebsiteType,
+} from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

@@ -1,6 +1,6 @@
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
 import { Dialog } from "../../../ui/base/Dialog.js"
-import { DEFAULT_FREE_MAIL_ADDRESS_SIGNUP_DOMAIN, NewPaidPlans, TUTA_MAIL_ADDRESS_DOMAINS, UpgradePromptType } from "@tutao/app-env"
+import { DEFAULT_FREE_MAIL_ADDRESS_SIGNUP_DOMAIN, TUTA_MAIL_ADDRESS_DOMAINS, UpgradePromptType } from "@tutao/app-env"
 import m from "mithril"
 import { SelectMailAddressForm } from "../SelectMailAddressForm.js"
 import { ExpanderPanel } from "../../../ui/base/Expander.js"
@@ -11,6 +11,7 @@ import { MailAddressTableModel } from "./MailAddressTableModel.js"
 import { Autocomplete, LegacyTextField } from "../../../ui/base/LegacyTextField.js"
 import { UpgradeRequiredError } from "../../api/main/UpgradeRequiredError.js"
 import { showPlanUpgradeRequiredDialog } from "../../misc/SubscriptionDialogs.js"
+import { NewPaidPlans } from "@tutao/entities/sys"
 
 const FAILURE_USER_DISABLED = "mailaddressaliasservice.group_disabled"
 

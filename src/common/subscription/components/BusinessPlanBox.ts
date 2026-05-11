@@ -17,7 +17,8 @@ import { DiscountDetail, getCampaignTheme, getHasCampaign } from "../utils/PlanS
 import { PromotionRibbon } from "./PromotionRibbon"
 import Stream from "mithril/stream"
 import { PlanTypeToName } from "../../../meta"
-import { PlanType } from "@tutao/app-env"
+
+import { PlanType } from "@tutao/entities/sys"
 
 type BusinessPlanBoxAttrs = {
 	planConfig: PlanConfig

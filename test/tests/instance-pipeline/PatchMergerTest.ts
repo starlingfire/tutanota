@@ -33,7 +33,7 @@ import { CustomCacheHandlerMap } from "../../../src/local-store/CustomCacheHandl
 import { EphemeralCacheStorage } from "../../../src/common/api/worker/rest/EphemeralCacheStorage"
 import { createSystemMail } from "../api/common/mail/CommonMailUtilsTest"
 import { EncryptionAuthStatus } from "@tutao/app-env"
-import { PublicEncryptionKeyProvider } from "../../../src/base/crypto/PublicEncryptionKeyProvider"
+import PublicEncryptionKeyProvider from "../../../src/base/crypto/PublicEncryptionKeyProvider"
 import { InstanceSessionKeysCache } from "../../../src/local-store/InstanceSessionKeysCache"
 import { CacheStorage } from "../../../src/local-store/CacheStorage"
 

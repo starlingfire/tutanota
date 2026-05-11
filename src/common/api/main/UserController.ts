@@ -1,4 +1,4 @@
-import { AccountType, assertMainOrNode, FeatureType, getApiBaseUrl, GroupType, isDesktop, LegacyPlans, OperationType, PlanType } from "@tutao/app-env"
+import { assertMainOrNode, FeatureType, getApiBaseUrl, GroupType, isDesktop, OperationType } from "@tutao/app-env"
 import { assertNotNull, downcast, first, mapAndFilterNull, newPromise, ofClass } from "@tutao/utils"
 import { elementIdPart, entityUpdateUtils, isSameId, listIdPart, sysServices, sysTypeModels, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import * as restError from "@tutao/rest-client/error"
@@ -11,6 +11,7 @@ import { isCustomizationEnabledForCustomer } from "../common/utils/CustomerUtils
 import { isGlobalAdmin, isInternalUser } from "../common/utils/UserUtils.js"
 import { MediaType } from "@tutao/rest-client/types"
 import { CacheMode } from "../../../network/EntityRestClient"
+import { AccountType, LegacyPlans, PlanType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

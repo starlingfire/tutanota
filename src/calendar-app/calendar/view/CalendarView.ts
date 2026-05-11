@@ -7,19 +7,7 @@ import { isKeyPressed, Key, keyboardEventToKeyPress, keyManager, Shortcut } from
 import { Icons } from "../../../ui/base/icons/Icons"
 import { base64ToBase64Url, base64UrlToBase64, decodeBase64, downcast, getStartOfDay, last, noOp, ofClass, stringToBase64 } from "@tutao/utils"
 import { elementIdPart, PartialRecipient, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
-import {
-	DEFAULT_CALENDAR_COLOR,
-	GroupType,
-	isApp,
-	isDesktop,
-	Keys,
-	NewPaidPlans,
-	reverse,
-	ShareCapability,
-	TimeFormat,
-	UpgradePromptType,
-	WeekStart,
-} from "@tutao/app-env"
+import { DEFAULT_CALENDAR_COLOR, GroupType, isApp, isDesktop, Keys, reverse, ShareCapability, TimeFormat, UpgradePromptType, WeekStart } from "@tutao/app-env"
 import { locator } from "../../../common/api/main/CommonLocator"
 import {
 	CalendarType,
@@ -97,6 +85,7 @@ import { showGroupSharingDialog } from "../../../common/sharing/view/GroupSharin
 import { UserController } from "../../../common/api/main/UserController"
 
 import { PosRect } from "../../../native-bridge/shared/PosRect"
+import { NewPaidPlans } from "@tutao/entities/sys"
 
 export type GroupColors = Map<Id, string>
 

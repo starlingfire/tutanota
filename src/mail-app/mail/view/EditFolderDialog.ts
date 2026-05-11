@@ -7,7 +7,6 @@ import { locator } from "../../../common/api/main/CommonLocator.js"
 import * as restError from "@tutao/rest-client/error"
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
 import { MailboxDetail } from "../../../common/mailFunctionality/MailboxModel.js"
-import { MailReportType, MailSetKind } from "@tutao/app-env"
 import { reportMailsAutomatically } from "./MailReportDialog.js"
 import { groupByAndMap } from "@tutao/utils"
 import { mailLocator } from "../../mailLocator.js"
@@ -15,6 +14,7 @@ import type { FolderSystem, IndentedFolder } from "../../../common/api/common/ma
 import { getFolderName, getIndentedFolderNameForDropdown, getPathToFolderString } from "../model/MailUtils.js"
 import { isSpamOrTrashFolder } from "../model/MailChecks.js"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
+import { MailReportType, MailSetKind } from "@tutao/entities/tutanota"
 
 type MailSet = tutanotaTypeRefs.MailSet
 /**

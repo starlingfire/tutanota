@@ -53,8 +53,6 @@ import {
 	StandardAlarmInterval,
 } from "../../../common/calendar/date/CalendarUtils.js"
 import {
-	AccountType,
-	CalendarAttendeeStatus,
 	DAY_IN_MILLIS,
 	DEFAULT_CALENDAR_COLOR,
 	EndType,
@@ -92,6 +90,8 @@ import { getStartOfTheWeekOffset } from "../../../common/misc/weekOffset"
 import { EventInviteEmailType } from "../view/CalendarNotificationSender.js"
 import { Key } from "../../../ui/utils/KeyManager.js"
 import { IcsCalendarEvent } from "../../../common/calendar/gui/ImportExportUtils.js"
+import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
+import { AccountType } from "@tutao/entities/sys"
 
 export interface IntervalOption {
 	value: number

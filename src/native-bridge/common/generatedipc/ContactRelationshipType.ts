@@ -1,3 +1,3 @@
 /* generated file, don't edit. */
 
-export type { ContactRelationshipType } from "@tutao/app-env"
+export { ContactRelationshipType } from "@tutao/entities/tutanota"

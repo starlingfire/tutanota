@@ -75,7 +75,7 @@ import { CalendarOfflineCleaner } from "../offline/CalendarOfflineCleaner.js"
 import { AsymmetricCryptoFacade } from "../../../base/crypto/AsymmetricCryptoFacade.js"
 import { InstancePipeline, PatchMerger, UpdateAppTypesHashMiddleware } from "@tutao/instance-pipeline"
 import { KeyVerificationFacade } from "../../../base/facades/lazy/KeyVerificationFacade"
-import { PublicEncryptionKeyProvider } from "../../../base/crypto/PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "../../../base/crypto/PublicEncryptionKeyProvider.js"
 import { ApplicationTypesFacade } from "../../../instance-pipeline/ApplicationTypesFacade"
 import { Ed25519Facade, NativeEd25519Facade, WASMEd25519Facade } from "../../../base/crypto/Ed25519Facade"
 import { CustomCacheHandlerMap } from "../../../local-store/CustomCacheHandler"
@@ -102,7 +102,7 @@ import { EntityRestClient, EntityRestInterface } from "../../../network/EntityRe
 import { KeyAuthenticationFacade } from "../../../network/KeyAuthenticationFacade"
 import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
 import { ServiceExecutor } from "../../../network/ServiceExecutor"
-import { Credentials } from "../../../network/Credentials"
+import { Credentials } from "../../../network/Types"
 
 assertWorkerOrNode()
 

@@ -3,13 +3,14 @@ import { assertNotNull, filterInt, incrementDate, newPromise, ofClass } from "@t
 import { LegacyTextField, LegacyTextFieldType } from "../../ui/base/LegacyTextField.js"
 import { Dialog, DialogType } from "../../ui/base/Dialog.js"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
-import { assertMainOrNode, BookingItemFeatureType, FeatureType } from "@tutao/app-env"
+import { assertMainOrNode, FeatureType } from "@tutao/app-env"
 import { formatDate } from "../../ui/utils/Formatter.js"
 import * as restError from "@tutao/rest-client/error"
 import { asPaymentInterval, formatPrice, getPriceItem, PaymentInterval } from "./utils/PriceUtils.js"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog.js"
 import { locator } from "../api/main/CommonLocator.js"
 import { sysTypeRefs } from "../../meta"
+import { BookingItemFeatureType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

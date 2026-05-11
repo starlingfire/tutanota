@@ -29,7 +29,7 @@ import { getFolderName } from "../model/MailUtils"
 import { client } from "../../../app-env/boot/ClientDetector"
 import { isTutaTeamMail } from "../../../common/mailFunctionality/SharedMailUtils"
 import { isEditableDraft } from "../model/MailChecks"
-import { MailSetKind, ReplyType } from "@tutao/app-env"
+import { MailSetKind, ReplyType } from "@tutao/entities/tutanota"
 
 const iconMap: Record<MailSetKind, string> = {
 	[MailSetKind.CUSTOM]: FontIcons.FolderFilled,

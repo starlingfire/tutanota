@@ -14,6 +14,7 @@ import {
 	createPatchList,
 	GroupInfoTypeRef,
 	GroupMembership,
+	GroupType,
 	PatchListTypeRef,
 	PermissionTypeRef,
 	PushIdentifierTypeRef,

@@ -11,7 +11,8 @@ import { Icons } from "../../ui/base/icons/Icons"
 import { InfoIcon } from "../../ui/base/InfoIcon.js"
 import { isDarkTheme, theme } from "../../ui/theme.js"
 import { goEuropeanBlue } from "../../ui/builtinThemes.js"
-import { AvailablePlanType, isIOSApp, PlanType } from "@tutao/app-env"
+import { isIOSApp } from "@tutao/app-env"
+import { AvailablePlanType, PlanType } from "@tutao/entities/sys"
 
 export type BuyOptionBoxAttr = {
 	heading: string | Children

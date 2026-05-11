@@ -1,12 +1,11 @@
 import { IdentityKeySourceOfTrust, isBrowser, ProgrammingError, SessionType } from "@tutao/app-env"
-import { TaggedSqlValue } from "../meta"
 import { bytesToEd25519PublicKey, cryptoUtils, ed25519PublicKeyToBytes, SigningKeyPairType } from "@tutao/crypto"
 import { lazy, Versioned } from "@tutao/utils"
 import { sql } from "./Sql"
 import { SqlCipherFacade } from "../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import type { OfflineStorageTable } from "./OfflineStorage"
 import { SigningPublicKey } from "../crypto/encryption/Ed25519"
-import { SessionTypeProvider } from "./types.js"
+import { SessionTypeProvider, TaggedSqlValue } from "./types.js"
 
 /**
  * Defines tables created for this interface

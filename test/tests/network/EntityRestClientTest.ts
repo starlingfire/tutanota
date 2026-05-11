@@ -30,7 +30,7 @@ import { aes256RandomKey, AesKey, CryptoWrapper, decryptKey, VersionedKey } from
 import { EntityClient } from "../../../src/network/EntityClient"
 import { KeyLoaderFacade } from "../../../src/base/crypto/KeyLoaderFacade"
 import { AsymmetricCryptoFacade } from "../../../src/base/crypto/AsymmetricCryptoFacade"
-import { PublicEncryptionKeyProvider } from "../../../src/base/crypto/PublicEncryptionKeyProvider"
+import PublicEncryptionKeyProvider from "../../../src/base/crypto/PublicEncryptionKeyProvider"
 import { KeyRotationFacade } from "../../../src/base/crypto/KeyRotationFacade"
 import { InstanceSessionKeysCache } from "../../../src/local-store/InstanceSessionKeysCache"
 import { CacheManagementInterface } from "../../../src/local-store/CacheManagementInterface"

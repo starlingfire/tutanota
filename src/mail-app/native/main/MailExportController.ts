@@ -1,7 +1,7 @@
 import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
-import { GENERATED_MAX_ID, getElementId, isSameId, MailboxExportState, storageTypeRefs, tutanotaTypeRefs } from "../../../meta"
+import { GENERATED_MAX_ID, getElementId, isSameId } from "../../../meta"
 import { assertNotNull, delay, filterInt, isNotNull, lastThrow } from "@tutao/utils"
 import { HtmlSanitizer } from "../../../ui/utils/HtmlSanitizer.js"
 import { ExportFacade } from "../../../native-bridge/common/generatedipc/ExportFacade.js"
@@ -44,7 +44,7 @@ const TAG = "MailboxExport"
 export class MailExportController {
 	private _state: Stream<MailExportState> = stream({ type: "idle" })
 	public expanded = stream<boolean>(false)
-	private servers?: storageTypeRefs.BlobServerUrl[]
+	private servers?: BlobServerUrl[]
 	private serverIndex: number = 0
 
 	constructor(

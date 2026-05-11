@@ -1,8 +1,9 @@
 import { convertToDataFile, tutanotaTypeRefs } from "../../meta"
 import { stringToUtf8Uint8Array } from "@tutao/utils"
-import { assertMainOrNode, ContactAddressType, ContactPhoneNumberType } from "@tutao/app-env"
+import { assertMainOrNode } from "@tutao/app-env"
 import { locator } from "../../common/api/main/CommonLocator"
 import { getSocialUrl, getWebsiteUrl } from "../../common/contactsFunctionality/ContactUtils.js"
+import { ContactAddressType, ContactPhoneNumberType } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

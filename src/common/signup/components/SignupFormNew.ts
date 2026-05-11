@@ -23,7 +23,8 @@ import { PasswordFormNew, PasswordModel } from "./PasswordFormNew.js"
 import { styles } from "../../../ui/styles"
 import { SignupViewModel } from "../SignupView"
 import { getWhitelabelRegistrationDomains } from "../../../ui/utils/WhitelabelUtils"
-import { PlanType } from "@tutao/app-env"
+
+import { PlanType } from "@tutao/entities/sys"
 
 export type SignupFormAttrs = {
 	// will return an error message that needs to be displayed in case of recoverable errors.

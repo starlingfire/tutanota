@@ -21,10 +21,13 @@
 			"path": "tsconfig.meta.json"
 		},
 		{
-			"path": "tsconfig.native-bridge.json"
+			"path": "tsconfig.instance-pipeline.json"
 		},
 		{
-			"path": "tsconfig.instance-pipeline.json"
+			"path": "tsconfig.entities.tutanota.json"
+		},
+		{
+			"path": "tsconfig.native-bridge.json"
 		}
 	]
 }

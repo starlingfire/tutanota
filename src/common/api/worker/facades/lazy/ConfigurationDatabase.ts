@@ -1,6 +1,6 @@
 import { DbFacade } from "../../search/DbFacade.js"
 import { assertNotNull, concat, downcast, LazyLoaded, Nullable, stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
-import { ExternalImageRule, NewsletterBannerRule, OperationType } from "@tutao/app-env"
+import { OperationType } from "@tutao/app-env"
 import {
 	_encryptKeyWithVersionedKey,
 	Aes128Key,
@@ -33,6 +33,7 @@ import { decodeSpamClassificationModel, encodeSpamClassificationModel, SpamClass
 import { SpamClassificationModel } from "../../../../../mail-app/workerUtils/spamClassification/SpamClassifier.js"
 import { entityUpdateUtils, sysTypeRefs } from "../../../../../meta"
 import { b64UserIdHash } from "../../utils/DbUtils"
+import { ExternalImageRule, NewsletterBannerRule } from "@tutao/entities/tutanota"
 
 const VERSION: number = 5
 const DB_KEY_PREFIX: string = "ConfigStorage"

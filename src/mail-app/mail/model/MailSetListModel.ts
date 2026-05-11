@@ -5,7 +5,8 @@ import Stream from "mithril/stream"
 import { MailModel } from "./MailModel"
 import { groupByAndMap, isEmpty, promiseFilter } from "@tutao/utils"
 import { ProcessInboxHandler } from "./ProcessInboxHandler"
-import { MailSetKind } from "@tutao/app-env"
+
+import { MailSetKind } from "@tutao/entities/tutanota"
 
 type Mail = tutanotaTypeRefs.Mail
 type MailSetEntry = tutanotaTypeRefs.MailSetEntry

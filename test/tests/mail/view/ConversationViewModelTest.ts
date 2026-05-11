@@ -12,7 +12,8 @@ import { createTestEntity } from "../../TestUtils.js"
 import { MailboxDetail, MailboxModel } from "../../../../src/common/mailFunctionality/MailboxModel.js"
 import { MailModel } from "../../../../src/mail-app/mail/model/MailModel.js"
 import { noPatchesAndInstance } from "../../api/worker/EventBusClientTest"
-import { MailSetKind, MailState, OperationType } from "@tutao/app-env"
+import { OperationType } from "@tutao/app-env"
+import { MailSetKind, MailState } from "../../../../src/entities/tutanota"
 
 o.spec("ConversationViewModel", function () {
 	let conversation: tutanotaTypeRefs.ConversationEntry[]

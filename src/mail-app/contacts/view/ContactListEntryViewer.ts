@@ -5,7 +5,8 @@ import { Button, ButtonType } from "../../../ui/base/Button.js"
 import { responsiveCardHMargin } from "../../../ui/cards.js"
 import { ContactCardViewer } from "./ContactCardViewer.js"
 import { lang, Translation } from "../../../ui/utils/LanguageViewModel.js"
-import { ContactAddressType } from "@tutao/app-env"
+
+import { ContactAddressType } from "@tutao/entities/tutanota"
 
 type Contact = tutanotaTypeRefs.Contact
 export interface ContactListEntryViewerAttrs {

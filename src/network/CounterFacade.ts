@@ -1,7 +1,8 @@
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { IServiceExecutor } from "./ServiceRequest.js"
-import { monitorServices, monitorTypeRefs } from "../meta"
-import { CounterType } from "@tutao/app-env"
+import { CounterValue, createReadCounterData } from "../entities/monitor/TypeRefs"
+import { CounterService } from "../entities/monitor/Services"
+import { CounterType } from "@tutao/entities/monitor"
 
 assertWorkerOrNode()
 
@@ -9,22 +10,22 @@ export class CounterFacade {
 	constructor(private readonly serviceExecutor: IServiceExecutor) {}
 
 	async readCounterValue(counterType: CounterType, rowName: string, columnName: Id): Promise<number> {
-		const counterData = monitorTypeRefs.createReadCounterData({
+		const counterData = createReadCounterData({
 			counterType,
 			rowName,
 			columnName,
 		})
-		const counterReturn = await this.serviceExecutor.get(monitorServices.CounterService, counterData)
+		const counterReturn = await this.serviceExecutor.get(CounterService, counterData)
 		return Number(counterReturn.counterValues[0].value)
 	}
 
-	async readAllCustomerCounterValues(counterType: CounterType, customerId: Id): Promise<monitorTypeRefs.CounterValue[]> {
-		const counterData = monitorTypeRefs.createReadCounterData({
+	async readAllCustomerCounterValues(counterType: CounterType, customerId: Id): Promise<CounterValue[]> {
+		const counterData = createReadCounterData({
 			counterType,
 			rowName: customerId,
 			columnName: null,
 		})
-		const counterReturn = await this.serviceExecutor.get(monitorServices.CounterService, counterData)
+		const counterReturn = await this.serviceExecutor.get(CounterService, counterData)
 		return counterReturn.counterValues
 	}
 }

@@ -4,11 +4,9 @@ import {
 	Const,
 	FeatureType,
 	FREE_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS,
-	InboxRuleType,
 	isApp,
 	isBrowser,
 	OperationType,
-	ReportMovedMailsType,
 	UNDO_SEND_TIMEOUT_SECONDS,
 	UpgradePromptType,
 } from "@tutao/app-env"
@@ -54,6 +52,7 @@ import { OfflineStorageSettingsModel } from "../../common/offline/OfflineStorage
 import { client } from "../../app-env/boot/ClientDetector"
 import { ProgressBar, ProgressBarType } from "../../ui/base/ProgressBar"
 import { PrimaryButton } from "../../ui/base/buttons/VariantButtons.js"
+import { InboxRuleType, ReportMovedMailsType } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

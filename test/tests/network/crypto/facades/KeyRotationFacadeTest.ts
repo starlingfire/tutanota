@@ -38,7 +38,6 @@ import type { PQFacade } from "../../../../../src/base/crypto/PQFacade.js"
 import { IServiceExecutor } from "../../../../../src/network/ServiceRequest.js"
 import { ServiceExecutor } from "@tutao/network"
 import {
-	AccountType,
 	CryptoProtocolVersion,
 	EncryptionKeyVerificationState,
 	GroupKeyRotationType,
@@ -60,12 +59,13 @@ import { RecipientsNotFoundError } from "../../../../../src/network/error/Recipi
 import * as restError from "@tutao/rest-client/error"
 import { AsymmetricCryptoFacade, PubEncSymKey } from "../../../../../src/base/crypto/AsymmetricCryptoFacade.js"
 import { CryptoError } from "@tutao/crypto/error"
-import { PublicEncryptionKeyProvider } from "../../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "../../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
 import { PublicKeySignatureFacade } from "../../../../../src/base/crypto/PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "../../../../../src/base/crypto/AdminKeyLoaderFacade"
 import { VerifiedPublicEncryptionKey } from "../../../../../src/base/facades/lazy/KeyVerificationFacade"
 import { KeyVerificationMismatchError } from "../../../../../src/network/error/KeyVerificationMismatchError"
 import { SessionType } from "../../../../../src/app-env/SessionType"
+import { AccountType } from "../../../../../src/entities/sys"
 
 const { anything } = matchers
 const PQ_SAFE_BITARRAY_KEY_LENGTH = getKeyLengthInBytes(AesKeyLength.Aes256) / 4

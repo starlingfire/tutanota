@@ -1,24 +1,7 @@
-import { assertNotNull, downcast, intersection, toLowerCase } from "@tutao/utils"
-import { Attachment, DataFile, isSameTypeRef, tutanotaTypeRefs } from "../../../../meta"
+import { assertNotNull, intersection, toLowerCase } from "@tutao/utils"
+import { Attachment, WebFile } from "../../entities/tutanota/Utils"
 
 type StringPredicate = (arg0: string) => boolean
-
-/**
- * a reference by path to a file on disk
- */
-export interface FileReference {
-	readonly _type: "FileReference"
-	name: string
-	mimeType: string
-	location: string
-	size: number
-	cid?: string
-}
-
-export interface WebFile {
-	readonly _type: "WebFile"
-	file: globalThis.File
-}
 
 /**
  * Get the file extension of a filename
@@ -148,33 +131,8 @@ export function isReservedFilename(filename: string): boolean {
 	return (env.platformId === "win32" && winReservedRe.test(filename)) || reservedRe.test(filename)
 }
 
-export function isTutanotaFile(file: Attachment): file is tutanotaTypeRefs.File {
-	return (
-		file._type &&
-		typeof file._type === "object" &&
-		Object.hasOwn(file._type, "app") &&
-		Object.hasOwn(file._type, "typeId") &&
-		isSameTypeRef(downcast(file._type), tutanotaTypeRefs.FileTypeRef)
-	)
-}
-
-export function isDataFile(file: Attachment): file is DataFile {
-	return file._type === "DataFile"
-}
-
-export function isFileReference(file: Attachment | WebFile): file is FileReference {
-	return file._type === "FileReference"
-}
 export function isWebFile(file: Attachment | WebFile): file is WebFile {
 	return file._type === "WebFile"
-}
-
-export function assertOnlyFileReferences(files: Array<Attachment>): asserts files is Array<FileReference> {
-	if (files.some((f) => !isFileReference(f))) throw new TypeError("not only FileReference")
-}
-
-export function assertOnlyDataFiles(files: Array<Attachment>): asserts files is Array<DataFile> {
-	if (files.some((f) => !isDataFile(f))) throw new TypeError("not only DataFiles")
 }
 
 export function fileListToArray(fileList: FileList): Array<File> {

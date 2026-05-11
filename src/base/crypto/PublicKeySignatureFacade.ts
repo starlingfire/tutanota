@@ -1,4 +1,3 @@
-import { asPublicKeySignatureType, assertWorkerOrNode, PublicKeySignatureType } from "@tutao/app-env"
 import { Ed25519Facade } from "./Ed25519Facade"
 import { byteArraysToBytes, bytesToByteArrays, KeyVersion, Versioned } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
@@ -19,8 +18,10 @@ import {
 	PublicKey,
 	rsaPublicKeyToBytes,
 } from "@tutao/crypto"
-import { sysTypeRefs } from "../../meta"
 import { EncodedEd25519Signature } from "../../crypto/encryption/Ed25519"
+import { assertWorkerOrNode } from "@tutao/app-env"
+import { asPublicKeySignatureType, PublicKeySignatureType } from "./Constants"
+import { createPublicKeySignature, PublicKeySignature } from "@tutao/entities/sys"
 
 assertWorkerOrNode()
 
@@ -139,7 +140,7 @@ export class PublicKeySignatureFacade {
 	async signPublicKey(
 		versionedEncryptionKeyPair: Versioned<AsymmetricKeyPair>,
 		privateIdentityKey: Versioned<Ed25519PrivateKey>,
-	): Promise<sysTypeRefs.PublicKeySignature> {
+	): Promise<PublicKeySignature> {
 		const encryptionKeyPair = versionedEncryptionKeyPair.object
 		let publicEncryptionKey = this.extractAndValidatePublicKey(encryptionKeyPair)
 		const { encodedKeyPairForSigning, signatureType } = this.serializePublicKeyForSigning({
@@ -147,7 +148,7 @@ export class PublicKeySignatureFacade {
 			version: versionedEncryptionKeyPair.version,
 		})
 		const signatureBytes = await this.ed25519Facade.sign(privateIdentityKey.object, encodedKeyPairForSigning)
-		return sysTypeRefs.createPublicKeySignature({
+		return createPublicKeySignature({
 			signature: signatureBytes,
 			signingKeyVersion: privateIdentityKey.version.toString(),
 			signatureType,

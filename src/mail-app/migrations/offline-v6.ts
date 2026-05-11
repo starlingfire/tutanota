@@ -1,14 +1,13 @@
-import { OfflineStorage } from "../OfflineStorage.js"
-import { SqlCipherFacade } from "../../native-bridge/common/generatedipc/SqlCipherFacade.js"
-import { OfflineMigration } from "../OfflineStorageMigrator.js"
+import { OfflineStorage } from "../../local-store/OfflineStorage.js"
+import { OfflineMigration } from "../../local-store/OfflineStorageMigrator.js"
 import { isAdminClient, isBrowser } from "@tutao/app-env"
 
 /**
  * indexedDB index is no longer needed once migrated to local-store storage index
  */
-export const offline6: OfflineMigration = {
-	version: 6,
-	async migrate(storage: OfflineStorage, _: SqlCipherFacade): Promise<void> {
+export class offline6 implements OfflineMigration {
+	readonly version: number = 6
+	async migrate(storage: OfflineStorage): Promise<void> {
 		if (!isBrowser() && !isAdminClient()) {
 			const { uint8ArrayToBase64, stringToUtf8Uint8Array } = await import("@tutao/utils")
 			const { sha256Hash } = await import("@tutao/crypto")
@@ -16,5 +15,5 @@ export const offline6: OfflineMigration = {
 			const userIdAsDbName = uint8ArrayToBase64(sha256Hash(stringToUtf8Uint8Array(userId)))
 			indexedDB.deleteDatabase(userIdAsDbName)
 		}
-	},
+	}
 }

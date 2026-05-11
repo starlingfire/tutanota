@@ -1,17 +1,18 @@
 import { Aes256Key, AesKey, cryptoUtils, CryptoWrapper, decryptKey, VersionedKey } from "@tutao/crypto"
 import { assertNotNull, KeyVersion } from "@tutao/utils"
-import { GroupType, ProgrammingError } from "@tutao/app-env"
-import { isSameId, sysTypeRefs } from "../../meta"
+import { ProgrammingError } from "@tutao/app-env"
+import { isSameId } from "../../meta"
 import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
 import { CryptoError } from "@tutao/crypto/error"
 import { KeyCache } from "../../local-store/KeyCache"
 import { LoggedInUserProvider } from "@tutao/instance-pipeline"
+import { createWebsocketLeaderStatus, GroupMembership, GroupType, User, UserGroupKeyDistribution, WebsocketLeaderStatus } from "@tutao/entities/sys"
 
 /** Holder for the user and session-related data on the worker side. */
 export class UserFacade extends LoggedInUserProvider {
-	private user: sysTypeRefs.User | null = null
+	private user: User | null = null
 	private accessToken: string | null = null
-	private leaderStatus!: sysTypeRefs.WebsocketLeaderStatus
+	private leaderStatus!: WebsocketLeaderStatus
 
 	constructor(
 		private readonly keyCache: KeyCache,
@@ -36,7 +37,7 @@ export class UserFacade extends LoggedInUserProvider {
 		return this.accessToken
 	}
 
-	setUser(user: sysTypeRefs.User) {
+	setUser(user: User) {
 		if (this.accessToken == null) {
 			throw new ProgrammingError("invalid state: no access token")
 		}
@@ -106,7 +107,7 @@ export class UserFacade extends LoggedInUserProvider {
 		})
 	}
 
-	async updateUser(user: sysTypeRefs.User) {
+	async updateUser(user: User) {
 		if (this.user == null) {
 			throw new ProgrammingError("Update user is called without logging in. This function is not for you.")
 		}
@@ -114,7 +115,7 @@ export class UserFacade extends LoggedInUserProvider {
 		await this.keyCache.removeOutdatedGroupKeys(user)
 	}
 
-	getUser(): sysTypeRefs.User | null {
+	getUser(): User | null {
 		return this.user
 	}
 
@@ -143,8 +144,8 @@ export class UserFacade extends LoggedInUserProvider {
 		return currentUserGroupKey
 	}
 
-	getMembership(groupId: Id): sysTypeRefs.GroupMembership {
-		let membership = this.getLoggedInUser().memberships.find((g: sysTypeRefs.GroupMembership) => isSameId(g.group, groupId))
+	getMembership(groupId: Id): GroupMembership {
+		let membership = this.getLoggedInUser().memberships.find((g: GroupMembership) => isSameId(g.group, groupId))
 
 		if (!membership) {
 			throw new Error(`No membership with groupId ${groupId} found!`)
@@ -190,11 +191,11 @@ export class UserFacade extends LoggedInUserProvider {
 		return this.keyCache.getCurrentUserGroupKey() != null
 	}
 
-	getLoggedInUser(): sysTypeRefs.User {
+	getLoggedInUser(): User {
 		return assertNotNull(this.user)
 	}
 
-	setLeaderStatus(status: sysTypeRefs.WebsocketLeaderStatus) {
+	setLeaderStatus(status: WebsocketLeaderStatus) {
 		this.leaderStatus = status
 		console.log("New leader status set:", status.leaderStatus)
 	}
@@ -207,7 +208,7 @@ export class UserFacade extends LoggedInUserProvider {
 		this.user = null
 		this.accessToken = null
 		this.keyCache.reset()
-		this.leaderStatus = sysTypeRefs.createWebsocketLeaderStatus({
+		this.leaderStatus = createWebsocketLeaderStatus({
 			leaderStatus: false,
 			// a valid applicationVersionSum and applicationTypesHash can only be provided by the server
 			applicationVersionSum: null,
@@ -215,7 +216,7 @@ export class UserFacade extends LoggedInUserProvider {
 		})
 	}
 
-	updateUserGroupKey(userGroupKeyDistribution: sysTypeRefs.UserGroupKeyDistribution) {
+	updateUserGroupKey(userGroupKeyDistribution: UserGroupKeyDistribution) {
 		const userDistKey = this.keyCache.getUserDistKey()
 		if (userDistKey == null) {
 			console.log("could not update userGroupKey because distribution key is not available")

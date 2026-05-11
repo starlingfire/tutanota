@@ -9,7 +9,7 @@ import { Button, ButtonType } from "../../ui/base/Button.js"
 import { ExpanderButton, ExpanderPanel } from "../../ui/base/Expander"
 import { downcast, ErrorInfo, errorToString, neverNull, newPromise, typedKeys, uint8ArrayToString } from "@tutao/utils"
 import { locator } from "../api/main/CommonLocator"
-import { AccountType, ConversationType, isApp, isDesktop, Keys, MailMethod, Mode, PresentableKeyVerificationState } from "@tutao/app-env"
+import { isApp, isDesktop, Keys, Mode, PresentableKeyVerificationState } from "@tutao/app-env"
 import { copyToClipboard } from "../../ui/utils/ClipboardUtils"
 import { px } from "../../ui/size"
 import { createLogFile } from "../api/common/Logger.js"
@@ -19,6 +19,8 @@ import { ErrorReportClientType } from "../../app-env/boot/ClientConstants.js"
 import { client } from "../../app-env/boot/ClientDetector.js"
 import { BubbleButton } from "../../ui/base/buttons/BubbleButton.js"
 import { getTimeZone } from "../calendar/date/CalendarUtils.js"
+import { ConversationType, MailMethod } from "@tutao/entities/tutanota"
+import { AccountType } from "@tutao/entities/sys"
 
 type FeedbackContent = {
 	message: string

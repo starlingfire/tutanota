@@ -7,7 +7,7 @@ import { styles } from "../../../ui/styles"
 import { lang, Translation } from "../../../ui/utils/LanguageViewModel"
 import { isDarkTheme, Theme, theme } from "../../../ui/theme"
 import { getRawApplePrice, hasAppleIntroOffer } from "./SubscriptionUtils"
-import { AvailablePlans, AvailablePlanType, NewPersonalPaidPlans, NewPersonalPlans, PlanType } from "@tutao/app-env"
+import { AvailablePlans, AvailablePlanType, NewPersonalPaidPlans, NewPersonalPlans, PlanType } from "@tutao/entities/sys"
 
 export type DiscountDetail = {
 	ribbonTranslation: Translation

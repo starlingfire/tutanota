@@ -15,9 +15,9 @@ import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
 import { TextDisplayArea } from "../../../ui/base/TextDisplayArea"
 import { DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar"
 import { IconButton } from "../../../ui/base/IconButton.js"
-import { ContactAddressType } from "@tutao/app-env"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { Contact } from "../../../entities/tutanota/TypeRefs"
+import { ContactAddressType } from "@tutao/entities/tutanota"
 
 export class ContactMergeView {
 	dialog: Dialog

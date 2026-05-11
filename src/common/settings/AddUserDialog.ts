@@ -1,6 +1,6 @@
 import m from "mithril"
 import { lang, MaybeTranslation, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
-import { assertMainOrNode, BookingItemFeatureType, UpgradePromptType } from "@tutao/app-env"
+import { assertMainOrNode, UpgradePromptType } from "@tutao/app-env"
 import { Dialog } from "../../ui/base/Dialog.js"
 import { PasswordForm, PasswordModel } from "./PasswordForm.js"
 import { SelectMailAddressForm } from "./SelectMailAddressForm.js"
@@ -13,6 +13,7 @@ import { locator } from "../api/main/CommonLocator.js"
 import { getAvailableDomains } from "./mailaddress/MailAddressesUtils.js"
 import { toFeatureType } from "../subscription/utils/SubscriptionUtils.js"
 import { showUpgradeWizard } from "../subscription/UpgradeSubscriptionWizard.js"
+import { BookingItemFeatureType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

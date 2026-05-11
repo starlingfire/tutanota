@@ -3,7 +3,8 @@ import { TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { PaymentInterval } from "./utils/PriceUtils.js"
 import { downcast, getFromMap } from "@tutao/utils"
 import { PlanTypeToName, sysTypeRefs } from "../../meta"
-import { AvailablePlans, isIOSApp, PlanName, PlanType } from "@tutao/app-env"
+import { isIOSApp } from "@tutao/app-env"
+import { AvailablePlans, PlanName, PlanType } from "@tutao/entities/sys"
 
 let dataProvider: FeatureListProvider | null = null
 

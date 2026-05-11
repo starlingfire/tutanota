@@ -1,17 +1,10 @@
 import * as tutanotaTypeRefs from "../../entities/tutanota/TypeRefs"
-import {
-	AccountType,
-	Const,
-	FREE_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS,
-	MailSetKind,
-	PAID_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS,
-	SpamRuleFieldType,
-	SpamRuleType,
-	SYSTEM_FOLDERS,
-} from "@tutao/app-env"
+import { Const, FREE_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS, PAID_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS } from "@tutao/app-env"
 import { downcast } from "@tutao/utils"
 import * as sysTypeRefs from "../../entities/sys/TypeRefs"
 import { getAsEnumValue } from "../../meta/TypeRefUtils"
+import { MailSetKind, SpamRuleFieldType, SpamRuleType, SYSTEM_FOLDERS } from "@tutao/entities/tutanota"
+import { AccountType } from "@tutao/entities/sys"
 
 export const getMailFolderType = (folder: tutanotaTypeRefs.MailSet): MailSetKind => downcast(folder.folderType)
 

@@ -1,22 +1,12 @@
 import { OfflineDbMeta, OfflineStorage } from "./OfflineStorage.js"
 import { assertNotNull, last } from "@tutao/utils"
-import { SqlCipherFacade } from "../native-bridge/common/generatedipc/SqlCipherFacade.js"
-import { OutOfSyncError } from "./OutOfSyncError.js"
+import { OutOfSyncError } from "../app-env/OutOfSyncError.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { ApplicationTypesFacade } from "@tutao/instance-pipeline"
-import { offline5 } from "./migrations/offline-v5.js"
-import { offline6 } from "./migrations/offline-v6.js"
-import { offline7 } from "./migrations/offline-v7.js"
-import { offline8 } from "./migrations/offline-v8.js"
-import { offline9 } from "./migrations/offline-v9.js"
-import { offline10 } from "./migrations/offline-v10.js"
-import { offline11 } from "./migrations/offline-v11.js"
-import { offline12 } from "./migrations/offline-v12.js"
 
 export interface OfflineMigration {
 	readonly version: number
 
-	migrate(storage: OfflineStorage, sqlCipherFacade: SqlCipherFacade, applicationTypesFacade: ApplicationTypesFacade): Promise<void>
+	migrate(storage: OfflineStorage): Promise<void>
 }
 
 // in cases where the actual migration is not there anymore (we clean up old migrations no client would apply anymore)
@@ -37,12 +27,9 @@ export const CURRENT_OFFLINE_VERSION = 12
  *  Migrations might read and write to the database and they should use StandardMigrations when needed.
  */
 export class OfflineStorageMigrator {
-	constructor(
-		private readonly migrations: ReadonlyArray<OfflineMigration>,
-		private readonly applicationTypesFacade: ApplicationTypesFacade,
-	) {}
+	constructor(private readonly migrations: ReadonlyArray<OfflineMigration>) {}
 
-	async migrate(storage: OfflineStorage, sqlCipherFacade: SqlCipherFacade) {
+	async migrate(storage: OfflineStorage) {
 		assertLastMigrationConsistentVersion(this.migrations)
 
 		const meta = await storage.dumpMetadata()
@@ -66,15 +53,15 @@ export class OfflineStorageMigrator {
 		}
 
 		// note: we are passing populatedMeta to have up-to-date version
-		await this.runMigrations(populatedMeta, storage, sqlCipherFacade)
+		await this.runMigrations(populatedMeta, storage)
 	}
 
-	private async runMigrations(meta: Pick<OfflineDbMeta, "offline-version">, storage: OfflineStorage, sqlCipherFacade: SqlCipherFacade) {
+	private async runMigrations(meta: Pick<OfflineDbMeta, "offline-version">, storage: OfflineStorage) {
 		let currentOfflineVersion = meta[`offline-version`]
 		for (const { version, migrate } of this.migrations) {
 			if (currentOfflineVersion < version) {
 				console.log(`running offline db migration from ${currentOfflineVersion} to ${version}`)
-				await migrate(storage, sqlCipherFacade, this.applicationTypesFacade)
+				await migrate(storage)
 				await storage.setCurrentOfflineSchemaVersion(version)
 				currentOfflineVersion = version
 				console.log(`migration finished to ${currentOfflineVersion}`)
@@ -118,14 +105,6 @@ export class OfflineStorageMigrator {
 		return assertNotNull(meta[`offline-version`]) > CURRENT_OFFLINE_VERSION
 	}
 }
-
-/**
- * List of migrations that will be run when needed. Please add your migrations to the list.
- *
- * Normally you should only add them to the end of the list but with local-store ones it can be a bit tricky since they change the db structure itself so sometimes
- * they should rather be in the beginning.
- */
-export const OFFLINE_STORAGE_MIGRATIONS: ReadonlyArray<OfflineMigration> = [offline5, offline6, offline7, offline8, offline9, offline10, offline11, offline12]
 
 export function assertLastMigrationConsistentVersion(migrations: ReadonlyArray<OfflineMigration>): void {
 	const lastMigration = last(migrations)

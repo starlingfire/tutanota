@@ -1,1 +1,1 @@
-import { type DownloadableFileEntity } from "./BlobUtils.js"
+import { type DownloadableFileEntity } from "../../entities/storage/BlobUtils.js"

@@ -7,8 +7,8 @@ import { getApplePriceStr, getPriceStr, shouldShowApplePrices } from "../../subs
 import { getDiscountDetails, getHasCampaign } from "../../subscription/utils/PlanSelectorUtils"
 import { PaymentInterval } from "../../subscription/utils/PriceUtils"
 import { px, size } from "../../../ui/size"
-import { AvailablePlanType, NewPersonalPlans, PlanType } from "@tutao/app-env"
 import { SignupFlowUsageTestController } from "../../subscription/usagetest/UpgradeSubscriptionWizardUsageTestUtils"
+import { AvailablePlanType, NewPersonalPlans, PlanType } from "@tutao/entities/sys"
 
 type SignupInlinePlanSelectorAttrs = {
 	viewModel: SignupViewModel

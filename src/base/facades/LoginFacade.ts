@@ -14,31 +14,8 @@ import {
 	uint8ArrayToBase64,
 	utf8Uint8ArrayToString,
 } from "@tutao/utils"
-import {
-	AttributeModel,
-	GENERATED_ID_BYTES_LENGTH,
-	isSameId,
-	ServerModelUntypedInstance,
-	sysServices,
-	sysTypeRefs,
-	tutanotaTypeRefs,
-	TypeModelResolver,
-} from "../../meta"
-import {
-	asKdfType,
-	assertWorkerOrNode,
-	CancelledError,
-	CloseEventBusOption,
-	Const,
-	CredentialType,
-	DeactivationReason,
-	DEFAULT_KDF_TYPE,
-	ExternalUserKeyDeriver,
-	KdfType,
-	ProgrammingError,
-	RolloutType,
-	SessionType,
-} from "@tutao/app-env"
+import { AttributeModel, GENERATED_ID_BYTES_LENGTH, isSameId } from "../../meta"
+import { assertWorkerOrNode, CancelledError, Const, DeactivationReason, ProgrammingError, RolloutType, SessionType } from "@tutao/app-env"
 import { RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
 import { EntityClient } from "../../network/EntityClient"
@@ -77,17 +54,54 @@ import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
 import { CacheStorageLateInitializer, SessionTypeProvider } from "../../local-store/types.js"
 import { Argon2idFacade } from "../crypto/WasmArgon2idFacade"
 import { CacheManagementInterface } from "../../local-store/CacheManagementInterface"
-import { User } from "../../entities/sys/TypeRefs"
+import {
+	Challenge,
+	createChangeKdfPostIn,
+	createChangePasswordPostIn,
+	createCreateSessionData,
+	createDeleteCustomerData,
+	createResetFactorsDeleteData,
+	createSaltData,
+	createSecondFactorAuthDeleteData,
+	createSecondFactorAuthGetData,
+	CreateSessionReturn,
+	createTakeOverDeletedAddressData,
+	createVerifierTokenServiceIn,
+	GroupInfo,
+	GroupInfoTypeRef,
+	RecoverCodeTypeRef,
+	SecondFactorAuthData,
+	SessionTypeRef,
+	SurveyData,
+	User,
+	UserTypeRef,
+	WebsocketLeaderStatus,
+} from "../../entities/sys/TypeRefs"
 import { EventBusClient } from "../../network/EventBusClient"
 import { CacheMode, EntityRestClient } from "../../network/EntityRestClient"
-import { ConnectMode } from "../../network/Constants"
-import { Credentials } from "../../network/Credentials"
+import { CloseEventBusOption, ConnectMode } from "../../network/Constants"
+import { Credentials, CredentialType } from "../../network/Types"
+import { asKdfType, DEFAULT_KDF_TYPE, ExternalUserKeyDeriver, KdfType } from "../crypto/Constants"
+import { ServerModelUntypedInstance } from "../../meta/EntityTypes"
+import { TypeModelResolver } from "../../instance-pipeline/EntityFunctions"
+import {
+	ChangeKdfService,
+	ChangePasswordService,
+	CustomerService,
+	ResetFactorsService,
+	SaltService,
+	SecondFactorAuthService,
+	SessionService,
+	TakeOverDeletedAddressService,
+	VerifierTokenService,
+} from "@tutao/entities/sys"
+import { TutanotaPropertiesTypeRef } from "@tutao/entities/tutanota"
 
 assertWorkerOrNode()
 
 export type NewSessionData = {
-	user: sysTypeRefs.User
-	userGroupInfo: sysTypeRefs.GroupInfo
+	user: User
+	userGroupInfo: GroupInfo
 	sessionId: IdTuple
 	credentials: Credentials
 	databaseKey: Uint8Array | null
@@ -100,8 +114,8 @@ export type CacheInfo = {
 }
 
 interface ResumeSessionResultData {
-	user: sysTypeRefs.User
-	userGroupInfo: sysTypeRefs.GroupInfo
+	user: User
+	userGroupInfo: GroupInfo
 	sessionId: IdTuple
 }
 
@@ -170,7 +184,7 @@ export interface LoginListener {
 	/**
 	 * Shows a dialog with possibility to use second factor and with a message that the login can be approved from another client.
 	 */
-	onSecondFactorChallenge(sessionId: IdTuple, challenges: ReadonlyArray<sysTypeRefs.Challenge>, mailAddress: string | null): Promise<void>
+	onSecondFactorChallenge(sessionId: IdTuple, challenges: ReadonlyArray<Challenge>, mailAddress: string | null): Promise<void>
 }
 
 export class LoginFacade implements SessionTypeProvider {
@@ -249,7 +263,7 @@ export class LoginFacade implements SessionTypeProvider {
 		const { userPassphraseKey, kdfType } = await this.loadUserPassphraseKey(mailAddress, passphrase)
 		// the verifier is always sent as url parameter, so it must be url encoded
 		const authVerifier = createAuthVerifierAsBase64Url(userPassphraseKey)
-		const createSessionData = sysTypeRefs.createCreateSessionData({
+		const createSessionData = createCreateSessionData({
 			accessKey: null,
 			authToken: null,
 			authVerifier,
@@ -265,7 +279,7 @@ export class LoginFacade implements SessionTypeProvider {
 			accessKey = aes256RandomKey()
 			createSessionData.accessKey = keyToUint8Array(accessKey)
 		}
-		const createSessionReturn = await this.serviceExecutor.post(sysServices.SessionService, createSessionData)
+		const createSessionReturn = await this.serviceExecutor.post(SessionService, createSessionData)
 		const sessionData = await this.waitUntilSecondFactorApprovedOrCancelled(createSessionReturn, mailAddress)
 
 		const forceNewDatabase = sessionType === SessionType.Persistent && databaseKey == null
@@ -320,7 +334,7 @@ export class LoginFacade implements SessionTypeProvider {
 	 * @param passphrase either the plaintext passphrase or the encrypted passphrase with the access token necessary to decrypt it
 	 * @param user the user we are updating
 	 */
-	public async migrateKdfType(targetKdfType: KdfType, passphrase: string, user: sysTypeRefs.User): Promise<void> {
+	public async migrateKdfType(targetKdfType: KdfType, passphrase: string, user: User): Promise<void> {
 		if (!Const.EXECUTE_KDF_MIGRATION) {
 			// Migration is not yet enabled on this version.
 			return
@@ -345,7 +359,7 @@ export class LoginFacade implements SessionTypeProvider {
 		const pwEncUserGroupKey = encryptKey(newUserPassphraseKey, currentUserGroupKey.object)
 		const newAuthVerifier = createAuthVerifier(newUserPassphraseKey)
 
-		const changeKdfPostIn = sysTypeRefs.createChangeKdfPostIn({
+		const changeKdfPostIn = createChangeKdfPostIn({
 			kdfVersion: newPassphraseKeyData.kdfType,
 			salt: newPassphraseKeyData.salt,
 			pwEncUserGroupKey,
@@ -354,7 +368,7 @@ export class LoginFacade implements SessionTypeProvider {
 			userGroupKeyVersion: String(currentUserGroupKey.version),
 		})
 		console.log("Migrate KDF from:", user.kdfVersion, "to", targetKdfType)
-		await this.serviceExecutor.post(sysServices.ChangeKdfService, changeKdfPostIn)
+		await this.serviceExecutor.post(ChangeKdfService, changeKdfPostIn)
 		// We reload the user because we experienced a race condition
 		// were we do not process the User update after doing the argon2 migration from the web client.´
 		// In order do not rework the entity processing and its initialization for new clients we
@@ -383,7 +397,7 @@ export class LoginFacade implements SessionTypeProvider {
 		// the verifier is always sent as url parameter, so it must be url encoded
 		const authVerifier = createAuthVerifierAsBase64Url(userPassphraseKey)
 		const authToken = base64ToBase64Url(uint8ArrayToBase64(sha256Hash(salt)))
-		const sessionData = sysTypeRefs.createCreateSessionData({
+		const sessionData = createCreateSessionData({
 			accessKey: null,
 			authToken,
 			authVerifier,
@@ -399,7 +413,7 @@ export class LoginFacade implements SessionTypeProvider {
 			sessionData.accessKey = keyToUint8Array(accessKey)
 		}
 
-		const createSessionReturn = await this.serviceExecutor.post(sysServices.SessionService, sessionData)
+		const createSessionReturn = await this.serviceExecutor.post(SessionService, sessionData)
 
 		let sessionId = [this.getSessionListId(createSessionReturn.accessToken), this.getSessionElementId(createSessionReturn.accessToken)] as const
 		const cacheInfo = await this.initCache({
@@ -450,11 +464,11 @@ export class LoginFacade implements SessionTypeProvider {
 			throw new Error("Trying to cancel session creation but the state is invalid")
 		}
 
-		const secondFactorAuthDeleteData = sysTypeRefs.createSecondFactorAuthDeleteData({
+		const secondFactorAuthDeleteData = createSecondFactorAuthDeleteData({
 			session: sessionId,
 		})
 		await this.serviceExecutor
-			.delete(sysServices.SecondFactorAuthService, secondFactorAuthDeleteData)
+			.delete(SecondFactorAuthService, secondFactorAuthDeleteData)
 			.catch(
 				ofClass(restError.NotFoundError, (e) => {
 					// This can happen during some odd behavior in browser where main loop would be blocked by webauthn (hello, FF) and then we would try to
@@ -473,8 +487,8 @@ export class LoginFacade implements SessionTypeProvider {
 	}
 
 	/** Finishes 2FA process either using second factor or approving session on another client. */
-	async authenticateWithSecondFactor(data: sysTypeRefs.SecondFactorAuthData, host?: string): Promise<void> {
-		await this.serviceExecutor.post(sysServices.SecondFactorAuthService, data, { baseUrl: host })
+	async authenticateWithSecondFactor(data: SecondFactorAuthData, host?: string): Promise<void> {
+		await this.serviceExecutor.post(SecondFactorAuthService, data, { baseUrl: host })
 	}
 
 	/**
@@ -518,14 +532,14 @@ export class LoginFacade implements SessionTypeProvider {
 			// synchronous login in order to load all the necessary keys and such
 			// the next time they log in they will be able to do asynchronous login
 			if (cacheInfo?.isPersistent && !cacheInfo.isNewOfflineDb) {
-				const user = await this.entityClient.load(sysTypeRefs.UserTypeRef, credentials.userId)
+				const user = await this.entityClient.load(UserTypeRef, credentials.userId)
 				this.userFacade.setUser(user)
 
 				// Before local-store login was enabled (in 3.96.4) we didn't use cache for the login process, only afterwards.
 				// This could lead to a situation where we never loaded or saved user groupInfo but would try to use it now.
-				let userGroupInfo: sysTypeRefs.GroupInfo
+				let userGroupInfo: GroupInfo
 				try {
-					userGroupInfo = await this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, user.userGroup.groupInfo)
+					userGroupInfo = await this.entityClient.load(GroupInfoTypeRef, user.userGroup.groupInfo)
 				} catch (e) {
 					console.log("Could not do start login, groupInfo is not cached, falling back to sync login")
 					if (e instanceof LoginIncompleteError) {
@@ -576,9 +590,9 @@ export class LoginFacade implements SessionTypeProvider {
 	 * @param pushIdentifier identifier associated with this device, if any, to delete PushIdentifier on the server
 	 */
 	async deleteSession(accessToken: Base64Url, pushIdentifier: string | null = null): Promise<void> {
-		const typeModel = await this.typeModelResolver.resolveServerTypeReference(sysTypeRefs.SessionTypeRef)
+		const typeModel = await this.typeModelResolver.resolveServerTypeReference(SessionTypeRef)
 		let path = typeModelToRestPath(typeModel) + "/" + this.getSessionListId(accessToken) + "/" + this.getSessionElementId(accessToken)
-		const sessionTypeModel = await this.typeModelResolver.resolveClientTypeReference(sysTypeRefs.SessionTypeRef)
+		const sessionTypeModel = await this.typeModelResolver.resolveClientTypeReference(SessionTypeRef)
 
 		const headers = {
 			accessToken: neverNull(accessToken),
@@ -622,7 +636,7 @@ export class LoginFacade implements SessionTypeProvider {
 		const currentUserGroupKey = this.userFacade.getCurrentUserGroupKey()
 		const pwEncUserGroupKey = encryptKey(newUserPassphraseKey, currentUserGroupKey.object)
 		const authVerifier = createAuthVerifier(newUserPassphraseKey)
-		const service = sysTypeRefs.createChangePasswordPostIn({
+		const service = createChangePasswordPostIn({
 			code: null,
 			kdfVersion: newPasswordKeyDataTemplate.kdfType,
 			oldVerifier: currentAuthVerifier,
@@ -633,7 +647,7 @@ export class LoginFacade implements SessionTypeProvider {
 			userGroupKeyVersion: String(currentUserGroupKey.version),
 		})
 
-		await this.serviceExecutor.post(sysServices.ChangePasswordService, service)
+		await this.serviceExecutor.post(ChangePasswordService, service)
 
 		this.userFacade.setUserDistKey(currentUserGroupKey.version, newUserPassphraseKey)
 		const accessToken = assertNotNull(this.userFacade.getAccessToken())
@@ -648,7 +662,7 @@ export class LoginFacade implements SessionTypeProvider {
 		}
 	}
 
-	async deleteAccount(password: string, takeover: string, surveyData: sysTypeRefs.SurveyData | null = null): Promise<void> {
+	async deleteAccount(password: string, takeover: string, surveyData: SurveyData | null = null): Promise<void> {
 		const userSalt = assertNotNull(this.userFacade.getLoggedInUser().salt)
 
 		const passphraseKeyData = {
@@ -657,7 +671,7 @@ export class LoginFacade implements SessionTypeProvider {
 			salt: userSalt,
 		}
 		const passwordKey = await this.deriveUserPassphraseKey(passphraseKeyData)
-		const deleteCustomerData = sysTypeRefs.createDeleteCustomerData({
+		const deleteCustomerData = createDeleteCustomerData({
 			authVerifier: createAuthVerifier(passwordKey),
 			reason: DeactivationReason.UserRequest.toString(),
 			formattedReason: null,
@@ -673,7 +687,7 @@ export class LoginFacade implements SessionTypeProvider {
 		} else {
 			deleteCustomerData.takeoverMailAddress = null
 		}
-		await this.serviceExecutor.delete(sysServices.CustomerService, deleteCustomerData)
+		await this.serviceExecutor.delete(CustomerService, deleteCustomerData)
 	}
 
 	/** Changes user password to another one using recoverCode instead of the old password. */
@@ -681,7 +695,7 @@ export class LoginFacade implements SessionTypeProvider {
 		const recoverCodeKey = uint8ArrayToKey(hexToUint8Array(recoverCode))
 		const recoverCodeVerifier = createAuthVerifier(recoverCodeKey)
 		const recoverCodeVerifierBase64 = base64ToBase64Url(uint8ArrayToBase64(recoverCodeVerifier))
-		const sessionData = sysTypeRefs.createCreateSessionData({
+		const sessionData = createCreateSessionData({
 			accessKey: null,
 			authToken: null,
 			authVerifier: null,
@@ -710,7 +724,7 @@ export class LoginFacade implements SessionTypeProvider {
 				throw new Error("No loggedInUser to get userGroupKey")
 			}
 
-			setLeaderStatus(data: sysTypeRefs.WebsocketLeaderStatus): void {
+			setLeaderStatus(data: WebsocketLeaderStatus): void {
 				throw new Error("No loggedInUser to update leader status")
 			}
 		})()
@@ -725,10 +739,10 @@ export class LoginFacade implements SessionTypeProvider {
 			lazyCrypto,
 		)
 		const entityClient = new EntityClient(eventRestClient, this.typeModelResolver)
-		const createSessionReturn = await this.serviceExecutor.post(sysServices.SessionService, sessionData) // Don't pass email address to avoid proposing to reset second factor when we're resetting password
+		const createSessionReturn = await this.serviceExecutor.post(SessionService, sessionData) // Don't pass email address to avoid proposing to reset second factor when we're resetting password
 
 		const { userId, accessToken } = await this.waitUntilSecondFactorApprovedOrCancelled(createSessionReturn, null)
-		const user = await entityClient.load(sysTypeRefs.UserTypeRef, userId, {
+		const user = await entityClient.load(UserTypeRef, userId, {
 			extraHeaders: {
 				accessToken,
 			},
@@ -741,7 +755,7 @@ export class LoginFacade implements SessionTypeProvider {
 			recoverCodeVerifier: recoverCodeVerifierBase64,
 		}
 
-		const recoverCodeData = await entityClient.load(sysTypeRefs.RecoverCodeTypeRef, user.auth.recoverCode, { extraHeaders: recoverCodeExtraHeaders })
+		const recoverCodeData = await entityClient.load(RecoverCodeTypeRef, user.auth.recoverCode, { extraHeaders: recoverCodeExtraHeaders })
 		try {
 			const groupKey = aes256DecryptWithRecoveryKey(recoverCodeKey, recoverCodeData.recoverCodeEncUserGroupKey)
 			const salt = generateRandomSalt()
@@ -751,7 +765,7 @@ export class LoginFacade implements SessionTypeProvider {
 			const userPassphraseKey = await this.deriveUserPassphraseKey(newPassphraseKeyData)
 			const pwEncUserGroupKey = encryptKey(userPassphraseKey, groupKey)
 			const newPasswordVerifier = createAuthVerifier(userPassphraseKey)
-			const postData = sysTypeRefs.createChangePasswordPostIn({
+			const postData = createChangePasswordPostIn({
 				code: null,
 				kdfVersion: newKdfType,
 				oldVerifier: null,
@@ -765,7 +779,7 @@ export class LoginFacade implements SessionTypeProvider {
 			const extraHeaders = {
 				accessToken,
 			}
-			await this.serviceExecutor.post(sysServices.ChangePasswordService, postData, { extraHeaders })
+			await this.serviceExecutor.post(ChangePasswordService, postData, { extraHeaders })
 		} finally {
 			this.deleteSession(accessToken)
 		}
@@ -777,12 +791,12 @@ export class LoginFacade implements SessionTypeProvider {
 			const authVerifier = createAuthVerifierAsBase64Url(passphraseReturn.userPassphraseKey)
 			const recoverCodeKey = uint8ArrayToKey(hexToUint8Array(recoverCode))
 			const recoverCodeVerifier = createAuthVerifierAsBase64Url(recoverCodeKey)
-			const deleteData = sysTypeRefs.createResetFactorsDeleteData({
+			const deleteData = createResetFactorsDeleteData({
 				mailAddress,
 				authVerifier,
 				recoverCodeVerifier,
 			})
-			return this.serviceExecutor.delete(sysServices.ResetFactorsService, deleteData)
+			return this.serviceExecutor.delete(ResetFactorsService, deleteData)
 		})
 	}
 
@@ -796,13 +810,13 @@ export class LoginFacade implements SessionTypeProvider {
 				recoverCodeVerifier = createAuthVerifierAsBase64Url(recoverCodeKey)
 			}
 
-			let data = sysTypeRefs.createTakeOverDeletedAddressData({
+			let data = createTakeOverDeletedAddressData({
 				mailAddress,
 				authVerifier,
 				recoverCodeVerifier,
 				targetAccountMailAddress,
 			})
-			return this.serviceExecutor.post(sysServices.TakeOverDeletedAddressService, data)
+			return this.serviceExecutor.post(TakeOverDeletedAddressService, data)
 		})
 	}
 
@@ -837,7 +851,7 @@ export class LoginFacade implements SessionTypeProvider {
 		})
 
 		const authVerifier = createAuthVerifier(passphraseKey)
-		const out = await this.serviceExecutor.post(sysServices.VerifierTokenService, sysTypeRefs.createVerifierTokenServiceIn({ authVerifier }))
+		const out = await this.serviceExecutor.post(VerifierTokenService, createVerifierTokenServiceIn({ authVerifier }))
 		return out.token
 	}
 
@@ -870,7 +884,7 @@ export class LoginFacade implements SessionTypeProvider {
 	 * If the second factor login has been cancelled a CancelledError is thrown.
 	 */
 	private waitUntilSecondFactorApprovedOrCancelled(
-		createSessionReturn: sysTypeRefs.CreateSessionReturn,
+		createSessionReturn: CreateSessionReturn,
 		mailAddress: string | null,
 	): Promise<{
 		sessionId: IdTuple
@@ -898,11 +912,11 @@ export class LoginFacade implements SessionTypeProvider {
 	}
 
 	private async waitUntilSecondFactorApproved(accessToken: Base64Url, sessionId: IdTuple, retryOnNetworkError: number): Promise<void> {
-		let secondFactorAuthGetData = sysTypeRefs.createSecondFactorAuthGetData({
+		let secondFactorAuthGetData = createSecondFactorAuthGetData({
 			accessToken,
 		})
 		try {
-			const secondFactorAuthGetReturn = await this.serviceExecutor.get(sysServices.SecondFactorAuthService, secondFactorAuthGetData)
+			const secondFactorAuthGetReturn = await this.serviceExecutor.get(SecondFactorAuthService, secondFactorAuthGetData)
 			if (!this.loginRequestSessionId || !isSameId(this.loginRequestSessionId, sessionId)) {
 				throw new CancelledError("login cancelled")
 			}
@@ -1034,7 +1048,7 @@ export class LoginFacade implements SessionTypeProvider {
 		userId: Id,
 		accessToken: Base64Url,
 		userPassphraseKey: AesKey,
-	): Promise<{ user: sysTypeRefs.User; accessToken: string; userGroupInfo: sysTypeRefs.GroupInfo }> {
+	): Promise<{ user: User; accessToken: string; userGroupInfo: GroupInfo }> {
 		// We might have userId already if:
 		// - session has expired and a new one was created
 		// - if it's a partial login
@@ -1048,7 +1062,7 @@ export class LoginFacade implements SessionTypeProvider {
 
 		try {
 			// We need to use up-to-date user to make sure that we are not checking for outdated verified against cached user.
-			const user = await this.entityClient.load(sysTypeRefs.UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })
+			const user = await this.entityClient.load(UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })
 			await this.checkOutdatedVerifier(user, accessToken, userPassphraseKey)
 
 			// this may be the second time we set user in case we had a partial local-store login before
@@ -1056,7 +1070,7 @@ export class LoginFacade implements SessionTypeProvider {
 			this.userFacade.setUser(user)
 			this.userFacade.unlockUserGroupKey(userPassphraseKey)
 
-			const userGroupInfo = await this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, user.userGroup.groupInfo)
+			const userGroupInfo = await this.entityClient.load(GroupInfoTypeRef, user.userGroup.groupInfo)
 			await this.loadEntropy()
 
 			await this.entropyFacade.storeEntropy()
@@ -1117,7 +1131,7 @@ export class LoginFacade implements SessionTypeProvider {
 		externalUserSalt: Uint8Array,
 	) {
 		this.userFacade.setAccessToken(credentials.accessToken)
-		const user = await this.entityClient.load(sysTypeRefs.UserTypeRef, sessionData.userId)
+		const user = await this.entityClient.load(UserTypeRef, sessionData.userId)
 		const latestSaltHash = assertNotNull(user.externalAuthInfo!.latestSaltHash, "latestSaltHash is not set!")
 		if (!arrayEquals(latestSaltHash, sha256Hash(externalUserSalt))) {
 			// Do not delete session or credentials, we can still use them if the password
@@ -1135,7 +1149,7 @@ export class LoginFacade implements SessionTypeProvider {
 	 *
 	 * @param user Should be up-to-date, i.e., not loaded from cache, but fresh from the server, otherwise an outdated verifier will cause a logout.
 	 */
-	private async checkOutdatedVerifier(user: sysTypeRefs.User, accessToken: string, userPassphraseKey: Aes128Key) {
+	private async checkOutdatedVerifier(user: User, accessToken: string, userPassphraseKey: Aes128Key) {
 		if (uint8ArrayToBase64(user.verifier) !== uint8ArrayToBase64(sha256Hash(createAuthVerifier(userPassphraseKey)))) {
 			console.log("Auth verifier has changed")
 			// delete the obsolete session to make sure it can not be used any more
@@ -1153,8 +1167,8 @@ export class LoginFacade implements SessionTypeProvider {
 		userPassphraseKey: AesKey
 	}> {
 		mailAddress = mailAddress.toLowerCase().trim()
-		const saltRequest = sysTypeRefs.createSaltData({ mailAddress })
-		const saltReturn = await this.serviceExecutor.get(sysServices.SaltService, saltRequest)
+		const saltRequest = createSaltData({ mailAddress })
+		const saltReturn = await this.serviceExecutor.get(SaltService, saltRequest)
 		const kdfType = asKdfType(saltReturn.kdfVersion)
 		return {
 			userPassphraseKey: await this.deriveUserPassphraseKey({ kdfType, passphrase, salt: saltReturn.salt }),
@@ -1176,9 +1190,9 @@ export class LoginFacade implements SessionTypeProvider {
 		userId: Id
 		accessKey: AesKey | null
 	}> {
-		const typeModel = await this.typeModelResolver.resolveClientTypeReference(sysTypeRefs.SessionTypeRef)
+		const typeModel = await this.typeModelResolver.resolveClientTypeReference(SessionTypeRef)
 		const path = typeModelToRestPath(typeModel) + "/" + this.getSessionListId(accessToken) + "/" + this.getSessionElementId(accessToken)
-		const SessionTypeModel = await this.typeModelResolver.resolveClientTypeReference(sysTypeRefs.SessionTypeRef)
+		const SessionTypeModel = await this.typeModelResolver.resolveClientTypeReference(SessionTypeRef)
 
 		let headers = {
 			accessToken: accessToken,
@@ -1206,7 +1220,7 @@ export class LoginFacade implements SessionTypeProvider {
 	 * Loads entropy from the last logout.
 	 */
 	private async loadEntropy(): Promise<void> {
-		const tutanotaProperties = await this.entityClient.loadRoot(tutanotaTypeRefs.TutanotaPropertiesTypeRef, this.userFacade.getUserGroupId())
+		const tutanotaProperties = await this.entityClient.loadRoot(TutanotaPropertiesTypeRef, this.userFacade.getUserGroupId())
 		return this.entropyFacade.loadEntropy(tutanotaProperties)
 	}
 

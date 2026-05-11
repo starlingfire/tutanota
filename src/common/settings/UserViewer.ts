@@ -1,5 +1,5 @@
 import m, { Children } from "mithril"
-import { assertMainOrNode, BookingItemFeatureType, GroupType, OperationType, UnsubscribeFailureReason } from "@tutao/app-env"
+import { assertMainOrNode, GroupType, OperationType, UnsubscribeFailureReason } from "@tutao/app-env"
 import { Dialog } from "../../ui/base/Dialog.js"
 import { formatDateWithMonth, formatStorageSize } from "../../ui/utils/Formatter.js"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
@@ -27,6 +27,7 @@ import { MailAddressTableModel } from "./mailaddress/MailAddressTableModel.js"
 import { progressIcon } from "../../ui/base/Icon.js"
 import { toFeatureType } from "../subscription/utils/SubscriptionUtils.js"
 import { UpdatableSettingsDetailsViewer } from "./Interfaces.js"
+import { BookingItemFeatureType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

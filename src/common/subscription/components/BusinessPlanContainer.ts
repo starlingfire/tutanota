@@ -9,7 +9,8 @@ import { Icons } from "../../../ui/base/icons/Icons"
 import { TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import { filterPlanConfigsAndGetSelectedPlan, getHasCampaign, PlanBoxContainerAttrs } from "../utils/PlanSelectorUtils"
 import { PaymentInterval } from "../utils/PriceUtils"
-import { PlanType } from "@tutao/app-env"
+
+import { PlanType } from "@tutao/entities/sys"
 
 export type PlanFeature = {
 	label: TranslationKey

@@ -34,7 +34,7 @@ import { ExposedEventBus, MainInterface, WorkerRandomizer } from "../../../commo
 import { CryptoError } from "@tutao/crypto/error"
 import { AsymmetricCryptoFacade } from "../../../base/crypto/AsymmetricCryptoFacade.js"
 import { KeyVerificationFacade } from "../../../base/facades/lazy/KeyVerificationFacade"
-import { PublicEncryptionKeyProvider } from "../../../base/crypto/PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "../../../base/crypto/PublicEncryptionKeyProvider.js"
 import { MailExportFacade } from "../../../common/api/worker/facades/lazy/MailExportFacade"
 import { BulkMailLoader } from "../index/BulkMailLoader.js"
 import { ApplicationTypesFacade } from "../../../instance-pipeline/ApplicationTypesFacade"

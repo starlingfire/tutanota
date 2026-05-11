@@ -9,7 +9,6 @@ import {
 } from "../../../../../src/common/api/worker/facades/lazy/ConfigurationDatabase.js"
 import { downcast, KeyVersion } from "@tutao/utils"
 import { DbStub } from "../search/DbStub.js"
-import { ExternalImageRule, NewsletterBannerRule } from "../../../../../src/app-env"
 import { aes256RandomKey, aesEncrypt, AesKey, decryptKey, encryptKey, IV_BYTE_LENGTH, random, VersionedKey } from "@tutao/crypto"
 import { createTestEntity } from "../../../TestUtils.js"
 import { KeyLoaderFacade } from "../../../../../src/base/crypto/KeyLoaderFacade.js"
@@ -18,6 +17,7 @@ import { UserFacade } from "../../../../../src/base/facades/UserFacade.js"
 import { DbFacade, DbTransaction } from "../../../../../src/common/api/worker/search/DbFacade.js"
 import { Metadata } from "../../../../../src/common/api/worker/search/IndexTables.js"
 import { sysTypeRefs } from "../../../../../src/meta"
+import { ExternalImageRule, NewsletterBannerRule } from "../../../../../src/entities/tutanota"
 
 o.spec("ConfigurationDbTest", function () {
 	let keyLoaderFacade: KeyLoaderFacade

@@ -1,4 +1,4 @@
-import { assertWorkerOrNode, Const, CounterType, DEFAULT_KDF_TYPE, GroupType } from "@tutao/app-env"
+import { assertWorkerOrNode, Const, GroupType } from "@tutao/app-env"
 import { sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../../../../meta"
 import { freshVersioned, getFirstOrThrow, neverNull } from "@tutao/utils"
 import type { GroupManagementFacade } from "../../../../../base/facades/lazy/GroupManagementFacade.js"
@@ -11,6 +11,7 @@ import {
 	aes256RandomKey,
 	AesKey,
 	createAuthVerifier,
+	DEFAULT_KDF_TYPE,
 	encryptKey,
 	generateRandomSalt,
 	random,
@@ -24,6 +25,7 @@ import { KeyLoaderFacade } from "../../../../../base/crypto/KeyLoaderFacade.js"
 import { RecoverCodeFacade, RecoverData } from "../../../../../base/facades/lazy/RecoverCodeFacade.js"
 import { AdminKeyLoaderFacade } from "../../../../../base/crypto/AdminKeyLoaderFacade"
 import { IdentityKeyCreator } from "../../../../../base/crypto/IdentityKeyCreator"
+import { CounterType } from "@tutao/entities/monitor"
 
 assertWorkerOrNode()
 

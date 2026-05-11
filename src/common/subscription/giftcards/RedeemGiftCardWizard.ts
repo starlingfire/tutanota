@@ -35,7 +35,7 @@ import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { CredentialsInfo } from "../../../native-bridge/common/generatedipc/CredentialsInfo.js"
 import { signup } from "../utils/PaymentUtils"
 import { MessageBanner } from "../../../ui/base/MessageBanner"
-import { PaymentMethodType, PlanType } from "@tutao/app-env"
+import { PaymentMethodType, PlanType } from "@tutao/entities/sys"
 
 const enum GetCredentialsMethod {
 	Login,

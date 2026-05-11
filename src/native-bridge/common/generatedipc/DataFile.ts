@@ -1,3 +1,3 @@
 /* generated file, don't edit. */
 
-export type { DataFile } from "../../../common/api/worker/utils/DataFile.js"
+export { DataFile } from "../../../entities/tutanota/MailBundle"

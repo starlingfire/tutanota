@@ -1,3 +1,3 @@
 /* generated file, don't edit. */
 
-export type { ContactWebsiteType } from "@tutao/app-env"
+export { ContactWebsiteType } from "@tutao/entities/tutanota"

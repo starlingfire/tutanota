@@ -1,10 +1,11 @@
 import { _encryptBytes, aesDecrypt, cryptoUtils, EntropySource, random, Randomizer } from "@tutao/crypto"
 import { UserFacade } from "./UserFacade.js"
-import { tutanotaServices, tutanotaTypeRefs } from "../../meta"
 import { lazy, noOp, ofClass } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
 import { KeyLoaderFacade } from "../crypto/KeyLoaderFacade.js"
+import * as tutanotaTypeRefs from "@tutao/entities/tutanota"
+import { EntropyService } from "@tutao/entities/tutanota"
 
 export interface EntropyDataChunk {
 	source: EntropySource
@@ -51,7 +52,7 @@ export class EntropyFacade {
 			userKeyVersion: userGroupKey.version.toString(),
 		})
 		return this.serviceExecutor
-			.put(tutanotaServices.EntropyService, entropyData)
+			.put(EntropyService, entropyData)
 			.catch(ofClass(restError.LockedError, noOp))
 			.catch(
 				ofClass(restError.ConnectionError, (e) => {

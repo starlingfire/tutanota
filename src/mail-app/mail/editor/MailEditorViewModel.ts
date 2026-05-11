@@ -10,12 +10,12 @@ import { FileOpenError } from "../../../common/api/common/error/FileOpenError"
 import { UserError } from "../../../common/api/main/UserError"
 import { showUserError } from "../../../common/misc/ErrorHandlerImpl"
 import { locator } from "../../../common/api/main/CommonLocator"
-import { isDataFile, isFileReference, isTutanotaFile } from "../../../ui/utils/FileUtils"
 import { DataFile } from "../../../meta"
 import { showFileChooser } from "../../../common/file/FileController.js"
 import { Mode, ProgrammingError } from "@tutao/app-env"
 import { AttachmentBubbleAttrs, AttachmentType } from "../../../ui/AttachmentBubble.js"
 import { showDownloadProgressDialog } from "../view/MailGuiUtils"
+import { isDataFile, isFileReference, isTutanotaFile } from "../../../entities/tutanota/Utils"
 
 export async function chooseAndAttachFile(
 	model: SendMailModel,

@@ -17,11 +17,12 @@ import {
 } from "../../../common/misc/parsing/ParserCombinator"
 import WindowsZones from "./WindowsZones"
 import { isMailAddress } from "../../../utils/FormatUtils"
-import { CalendarAttendeeStatus, CalendarMethod, DAY_IN_MILLIS, EndType, RepeatPeriod, reverse } from "@tutao/app-env"
+import { DAY_IN_MILLIS, EndType, RepeatPeriod, reverse } from "@tutao/app-env"
 import { AlarmInterval, AlarmIntervalUnit, BYRULE_MAP } from "../../../common/calendar/date/CalendarUtils.js"
 import { AlarmInfoTemplate } from "../../../common/api/worker/facades/lazy/CalendarFacade.js"
 import { serializeAlarmInterval } from "../../../common/api/common/utils/CommonCalendarUtils.js"
 import { IcsCalendarEvent, ParsedCalendarData, ParsedEvent } from "../../../common/calendar/gui/ImportExportUtils"
+import { CalendarAttendeeStatus, CalendarMethod } from "@tutao/entities/tutanota"
 
 function parseDateString(dateString: string): {
 	year: number

@@ -5,6 +5,7 @@ import { stringToUtf8Uint8Array } from "@tutao/utils"
 import { CryptoError } from "@tutao/crypto/error"
 import { sha256Hash } from "./Sha256.js"
 import { AesKey, uint8ArrayToKey } from "../encryption/symmetric/SymmetricCipherUtils.js"
+
 import { KeyLength } from "../CryptoTypes"
 
 const logRounds = 8 // pbkdf2 number of iterations

@@ -1,6 +1,6 @@
 import { tutanotaTypeRefs } from "../../meta"
-import { ReportMovedMailsType } from "@tutao/app-env"
 import { downcast } from "@tutao/utils"
+import { ReportMovedMailsType } from "@tutao/entities/tutanota"
 
 /**
  * @returns ALWAYS_ASK if not set yet.

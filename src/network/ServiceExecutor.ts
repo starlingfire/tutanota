@@ -1,7 +1,6 @@
 import {
 	AttributeModel,
 	DeleteService,
-	Entity,
 	GetService,
 	getServiceRestPath,
 	isSameTypeRef,
@@ -10,8 +9,6 @@ import {
 	PostService,
 	PutService,
 	ReturnTypeFromRef,
-	ServerModelUntypedInstance,
-	TypeModelResolver,
 	TypeRef,
 } from "../meta"
 import { RestClient } from "@tutao/rest-client"
@@ -21,6 +18,8 @@ import { lazy } from "@tutao/utils"
 import { assertWorkerOrNode, ProgrammingError } from "@tutao/app-env"
 import { LoginIncompleteError } from "./error/LoginIncompleteError.js"
 import { EntityAdapter, InstancePipeline, LoggedInUserProvider, SessionKeyResolver } from "@tutao/instance-pipeline"
+import { TypeModelResolver } from "../instance-pipeline/EntityFunctions"
+import { Entity, ServerModelUntypedInstance } from "../meta/EntityTypes"
 
 assertWorkerOrNode()
 

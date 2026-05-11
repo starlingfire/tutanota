@@ -1,5 +1,6 @@
 import { EntityRestInterface } from "./EntityRestClient"
-import { SomeEntity, TypeRef } from "../meta"
+import { SomeEntity } from "../meta/EntityTypes"
+import { TypeRef } from "@tutao/meta"
 
 export interface EntityRestCache extends EntityRestInterface {
 	/**

@@ -3,14 +3,11 @@ import { arrayEquals, assertNotNull, hexToUint8Array, KeyVersion, neverNull, noO
 import { CryptoFacade } from "../../../../src/base/crypto/CryptoFacade.js"
 import {
 	asCryptoProtoocolVersion,
-	BucketPermissionType,
 	CryptoProtocolVersion,
 	EncryptionAuthStatus,
 	EncryptionKeyVerificationState,
 	GroupType,
-	PermissionType,
 	PresentableKeyVerificationState,
-	ProcessingState,
 	PublicKeyIdentifierType,
 } from "@tutao/app-env"
 import {
@@ -37,6 +34,7 @@ import {
 	aesEncrypt,
 	AesKey,
 	bitArrayToUint8Array,
+	BucketPermissionType,
 	cryptoUtils,
 	CryptoWrapper,
 	decryptKey,
@@ -68,12 +66,14 @@ import { DefaultEntityRestCache } from "../../../../src/common/api/worker/rest/D
 import { AsymmetricCryptoFacade } from "../../../../src/base/crypto/AsymmetricCryptoFacade.js"
 import { VerifiedPublicEncryptionKey } from "../../../../src/base/facades/lazy/KeyVerificationFacade"
 import { KeyLoaderFacade } from "../../../../src/base/crypto/KeyLoaderFacade.js"
-import { PublicEncryptionKeyProvider } from "../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
 import { KeyRotationFacade } from "../../../../src/base/crypto/KeyRotationFacade.js"
 import { EntityAdapter } from "@tutao/instance-pipeline"
 import { KeyVerificationMismatchError } from "../../../../src/network/error/KeyVerificationMismatchError"
 import { loadLibOQSWASM } from "../../crypto/WebAssemblyTestUtils"
 import { CacheManagementInterface } from "../../../../src/local-store/CacheManagementInterface"
+import { ProcessingState } from "../../../../src/entities/tutanota"
+import { PermissionType } from "../../../../src/entities/sys"
 
 const { anything, argThat } = matchers
 

@@ -33,8 +33,9 @@ import { FolderSystem } from "../../../../src/common/api/common/mail/FolderSyste
 import { WebsocketConnectivityModel } from "../../../../src/common/misc/WebsocketConnectivityModel"
 
 import { noPatchesAndInstance } from "../../api/worker/EventBusClientTest"
-import { MailSetKind, OperationType } from "../../../../src/app-env"
+import { OperationType } from "../../../../src/app-env"
 import { ExposedCacheStorage } from "../../../../src/local-store/CacheStorage"
+import { MailSetKind } from "../../../../src/entities/tutanota"
 
 o.spec("ConversationListModel", () => {
 	let model: ConversationListModel

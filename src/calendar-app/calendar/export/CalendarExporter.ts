@@ -1,4 +1,4 @@
-import { CalendarAttendeeStatus, CalendarMethod, EndType, RepeatPeriod, reverse, SECOND_MS } from "@tutao/app-env"
+import { EndType, RepeatPeriod, reverse, SECOND_MS } from "@tutao/app-env"
 import { assertNotNull, downcast, incrementDate, isNotEmpty, mapAndFilterNull, neverNull, pad, stringToUtf8Uint8Array } from "@tutao/utils"
 import { calendarAttendeeStatusToParstat, iCalReplacements, repeatPeriodToIcalFrequency } from "./CalendarParser"
 import { getAllDayDateLocal, isAllDayEvent } from "../../../common/api/common/utils/CommonCalendarUtils"
@@ -7,6 +7,7 @@ import { assertEnumValue, convertToDataFile, DataFile, getLetId, sysTypeRefs, tu
 import { DateTime } from "luxon"
 
 import { CALENDAR_MIME_TYPE } from "../../../base/utils_todo_move_elsewhere/FileConstants"
+import { CalendarAttendeeStatus, CalendarMethod } from "@tutao/entities/tutanota"
 
 /** create an ical data file that can be attached to an invitation/update/cancellation/response mail */
 export function makeInvitationCalendarFile(event: tutanotaTypeRefs.CalendarEvent, method: CalendarMethod, now: Date, zone: string): DataFile {

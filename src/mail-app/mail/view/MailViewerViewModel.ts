@@ -1,20 +1,5 @@
 import { entityUpdateUtils, haveSameId, isPermanentDeleteAllowedMailSetKind, isSameId, tutanotaTypeRefs } from "../../../meta"
-import {
-	ArchiveDataType,
-	ConversationType,
-	EncryptionAuthStatus,
-	ExternalImageRule,
-	FeatureType,
-	isBrowser,
-	MailAuthenticationStatus,
-	MailMethod,
-	MailPhishingStatus,
-	MailReportType,
-	MailSetKind,
-	MailState,
-	NewsletterBannerRule,
-	OperationType,
-} from "@tutao/app-env"
+import { EncryptionAuthStatus, FeatureType, isBrowser, MailAuthenticationStatus, OperationType } from "@tutao/app-env"
 import { EntityClient } from "../../../network/EntityClient"
 import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel.js"
@@ -78,6 +63,17 @@ import { locator } from "../../../common/api/main/CommonLocator"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 import { CALENDAR_MIME_TYPE } from "../../../base/utils_todo_move_elsewhere/FileConstants"
 import { SanitizedFragment } from "../../../ui/editor/HtmlSanitizerInterface"
+import { ArchiveDataType } from "@tutao/entities/sys"
+import {
+	ConversationType,
+	ExternalImageRule,
+	MailMethod,
+	MailPhishingStatus,
+	MailReportType,
+	MailSetKind,
+	MailState,
+	NewsletterBannerRule,
+} from "@tutao/entities/tutanota"
 
 export const enum ContentBlockingStatus {
 	Block = "0",

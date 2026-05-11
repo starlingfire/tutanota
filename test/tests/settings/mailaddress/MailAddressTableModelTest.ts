@@ -12,7 +12,8 @@ import { UpgradeRequiredError } from "../../../../src/common/api/main/UpgradeReq
 import { UserError } from "../../../../src/common/api/main/UserError.js"
 import { createTestEntity } from "../../TestUtils.js"
 import { clone, sysTypeRefs } from "../../../../src/meta"
-import { PlanType } from "../../../../src/app-env"
+
+import { PlanType } from "../../../../src/entities/sys"
 
 o.spec("MailAddressTableModel", function () {
 	let model: MailAddressTableModel

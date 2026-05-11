@@ -3,7 +3,7 @@ import { ToggleButton } from "../../../../ui/base/buttons/ToggleButton.js"
 import { Icons } from "../../../../ui/base/icons/Icons.js"
 import { ButtonSize } from "../../../../ui/base/ButtonSize.js"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
-import { CalendarAttendeeStatus, UpgradePromptType } from "@tutao/app-env"
+import { UpgradePromptType } from "@tutao/app-env"
 import { RecipientsSearchModel } from "../../../../common/misc/RecipientsSearchModel.js"
 import { Guest } from "../../view/CalendarInvites.js"
 import { theme } from "../../../../ui/theme.js"
@@ -28,9 +28,10 @@ import { Switch } from "../../../../ui/base/Switch.js"
 import { Divider } from "../../../../ui/Divider.js"
 import { getContactDisplayName } from "../../../../common/contactsFunctionality/ContactUtils"
 import { RecipientType, tutanotaTypeRefs } from "../../../../meta"
-import { AccountType } from "@tutao/app-env"
 
 import { cleanMailAddress } from "@tutao/utils"
+import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
+import { AccountType } from "@tutao/entities/sys"
 
 export type AttendeeListEditorAttrs = {
 	/** the event that is currently being edited */

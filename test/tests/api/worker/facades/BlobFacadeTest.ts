@@ -4,7 +4,7 @@ import { MAX_BLOB_SIZE_BYTES, RestClient, restSuspension } from "@tutao/rest-cli
 import { HttpMethod, RestClientOptions } from "@tutao/rest-client/types"
 import { NativeFileApp } from "../../../../../src/native-bridge/common/FileApp.js"
 import { AesApp } from "../../../../../src/native-bridge/worker/AesApp.js"
-import { ArchiveDataType, Mode, ProgrammingError } from "@tutao/app-env"
+import { Mode, ProgrammingError } from "@tutao/app-env"
 import {
 	BlobReferencingInstance,
 	elementIdPart,
@@ -24,6 +24,7 @@ import { BlobAccessTokenFacade } from "../../../../../src/network/BlobAccessToke
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, withOverriddenEnv } from "../../../TestUtils.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { TransferId } from "../../../../../src/common/api/common/drive/DriveTypes"
+import { ArchiveDataType } from "../../../../../src/entities/sys"
 
 const { anything, captor } = matchers
 

@@ -1,5 +1,5 @@
 import m, { Children } from "mithril"
-import { assertMainOrNode, PlanType } from "@tutao/app-env"
+import { assertMainOrNode } from "@tutao/app-env"
 import { formatDateWithMonth } from "../../ui/utils/Formatter.js"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { LegacyTextField } from "../../ui/base/LegacyTextField.js"
@@ -7,6 +7,7 @@ import { UpdatableSettingsDetailsViewer } from "../settings/Interfaces.js"
 import { getDisplayNameOfPlanType } from "../subscription/FeatureListProvider"
 import { Button, ButtonType } from "../../ui/base/Button"
 import { entityUpdateUtils, sysTypeRefs } from "../../meta"
+import { PlanType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

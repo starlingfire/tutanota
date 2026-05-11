@@ -1,5 +1,5 @@
 import m, { Children } from "mithril"
-import { AccountType, assertMainOrNode, AvailablePlans, isIOSApp, NewPaidPlans, PaymentMethodType, PostingType, UpgradePromptType } from "@tutao/app-env"
+import { assertMainOrNode, isIOSApp, PostingType, UpgradePromptType } from "@tutao/app-env"
 import { assertNotNull, last, neverNull, newPromise, ofClass } from "@tutao/utils"
 import { InfoLink, lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import {
@@ -42,6 +42,7 @@ import type { UpdatableSettingsViewer } from "../settings/Interfaces.js"
 import { ProgrammingError } from "@tutao/app-env"
 import { showSwitchDialog } from "./SwitchSubscriptionDialog.js"
 import { createDropdown } from "../../ui/base/Dropdown.js"
+import { AccountType, AvailablePlans, NewPaidPlans, PaymentMethodType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

@@ -1,4 +1,4 @@
-import { isSameTypeRef, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../../meta"
+import { isSameTypeRef } from "../../../meta"
 import type { ShareCapability } from "@tutao/app-env"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { neverNull } from "@tutao/utils"
@@ -20,6 +20,18 @@ import { KeyLoaderFacade } from "../../crypto/KeyLoaderFacade.js"
 import { KeyVerificationMismatchError } from "../../../network/error/KeyVerificationMismatchError"
 import { CryptoFacade } from "../../crypto/CryptoFacade"
 import { EntityClient } from "../../../network/EntityClient"
+import {
+	createGroupInvitationDeleteData,
+	createGroupInvitationPostData,
+	createGroupInvitationPutData,
+	createSharedGroupData,
+	GroupInvitationPostData,
+	GroupInvitationPostReturn,
+	GroupInvitationService,
+	InternalRecipientKeyData,
+	InternalRecipientKeyDataTypeRef,
+} from "@tutao/entities/tutanota"
+import { GroupInfo, GroupInfoTypeRef, ReceivedGroupInvitation } from "@tutao/entities/sys"
 
 assertWorkerOrNode()
 
@@ -33,33 +45,33 @@ export class ShareFacade {
 	) {}
 
 	async sendGroupInvitation(
-		sharedGroupInfo: sysTypeRefs.GroupInfo,
+		sharedGroupInfo: GroupInfo,
 		recipientMailAddresses: Array<string>,
 		shareCapability: ShareCapability,
-	): Promise<tutanotaTypeRefs.GroupInvitationPostReturn> {
+	): Promise<GroupInvitationPostReturn> {
 		const sharedGroupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(sharedGroupInfo.group)
 		const invitationData = await this.prepareGroupInvitation(sharedGroupKey, sharedGroupInfo, recipientMailAddresses, shareCapability)
 		return this.sendGroupInvitationRequest(invitationData)
 	}
 
-	async sendGroupInvitationRequest(invitationData: tutanotaTypeRefs.GroupInvitationPostData): Promise<tutanotaTypeRefs.GroupInvitationPostReturn> {
-		return this.serviceExecutor.post(tutanotaServices.GroupInvitationService, invitationData)
+	async sendGroupInvitationRequest(invitationData: GroupInvitationPostData): Promise<GroupInvitationPostReturn> {
+		return this.serviceExecutor.post(GroupInvitationService, invitationData)
 	}
 
 	async prepareGroupInvitation(
 		sharedGroupKey: VersionedKey,
-		sharedGroupInfo: sysTypeRefs.GroupInfo,
+		sharedGroupInfo: GroupInfo,
 		recipientMailAddresses: Array<string>,
 		shareCapability: ShareCapability,
-	): Promise<tutanotaTypeRefs.GroupInvitationPostData> {
-		const userGroupInfo = await this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, this.userFacade.getLoggedInUser().userGroup.groupInfo)
+	): Promise<GroupInvitationPostData> {
+		const userGroupInfo = await this.entityClient.load(GroupInfoTypeRef, this.userFacade.getLoggedInUser().userGroup.groupInfo)
 		const userGroupInfoSessionKey = await this.cryptoFacade.resolveSessionKey(userGroupInfo)
 		const sharedGroupInfoSessionKey = await this.cryptoFacade.resolveSessionKey(sharedGroupInfo)
 		const bucketKey = aes256RandomKey()
 		const invitationSessionKey = aes256RandomKey()
 		const sharedGroupEncInviterGroupInfoKey = _encryptKeyWithVersionedKey(sharedGroupKey, neverNull(userGroupInfoSessionKey))
 		const sharedGroupEncSharedGroupInfoKey = _encryptKeyWithVersionedKey(sharedGroupKey, neverNull(sharedGroupInfoSessionKey))
-		const sharedGroupData = tutanotaTypeRefs.createSharedGroupData({
+		const sharedGroupData = createSharedGroupData({
 			sessionEncInviterName: _encryptString(invitationSessionKey, userGroupInfo.name),
 			sessionEncSharedGroupKey: _encryptBytes(invitationSessionKey, keyToUint8Array(sharedGroupKey.object)),
 			sessionEncSharedGroupName: _encryptString(invitationSessionKey, sharedGroupInfo.name),
@@ -70,7 +82,7 @@ export class ShareFacade {
 			sharedGroupEncSharedGroupInfoKey: sharedGroupEncSharedGroupInfoKey.key,
 			sharedGroupKeyVersion: String(sharedGroupKey.version),
 		})
-		const invitationData = tutanotaTypeRefs.createGroupInvitationPostData({
+		const invitationData = createGroupInvitationPostData({
 			sharedGroupData,
 			internalKeyData: [],
 		})
@@ -85,8 +97,8 @@ export class ShareFacade {
 				notFoundRecipients,
 				keyVerificationMismatchRecipients,
 			)
-			if (keyData && isSameTypeRef(keyData._type, tutanotaTypeRefs.InternalRecipientKeyDataTypeRef)) {
-				invitationData.internalKeyData.push(keyData as tutanotaTypeRefs.InternalRecipientKeyData)
+			if (keyData && isSameTypeRef(keyData._type, InternalRecipientKeyDataTypeRef)) {
+				invitationData.internalKeyData.push(keyData as InternalRecipientKeyData)
 			}
 		}
 
@@ -101,8 +113,8 @@ export class ShareFacade {
 		return invitationData
 	}
 
-	async acceptGroupInvitation(invitation: sysTypeRefs.ReceivedGroupInvitation): Promise<void> {
-		const userGroupInfo = await this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, this.userFacade.getLoggedInUser().userGroup.groupInfo)
+	async acceptGroupInvitation(invitation: ReceivedGroupInvitation): Promise<void> {
+		const userGroupInfo = await this.entityClient.load(GroupInfoTypeRef, this.userFacade.getLoggedInUser().userGroup.groupInfo)
 		const userGroupInfoSessionKey = await this.cryptoFacade.resolveSessionKey(userGroupInfo)
 		const sharedGroupKey = {
 			object: uint8ArrayToKey(invitation.sharedGroupKey),
@@ -111,20 +123,20 @@ export class ShareFacade {
 		const userGroupKey = this.userFacade.getCurrentUserGroupKey()
 		const userGroupEncGroupKey = _encryptKeyWithVersionedKey(userGroupKey, sharedGroupKey.object)
 		const sharedGroupEncInviteeGroupInfoKey = _encryptKeyWithVersionedKey(sharedGroupKey, neverNull(userGroupInfoSessionKey))
-		const serviceData = tutanotaTypeRefs.createGroupInvitationPutData({
+		const serviceData = createGroupInvitationPutData({
 			receivedInvitation: invitation._id,
 			userGroupEncGroupKey: userGroupEncGroupKey.key,
 			sharedGroupEncInviteeGroupInfoKey: sharedGroupEncInviteeGroupInfoKey.key,
 			userGroupKeyVersion: userGroupEncGroupKey.encryptingKeyVersion.toString(),
 			sharedGroupKeyVersion: sharedGroupEncInviteeGroupInfoKey.encryptingKeyVersion.toString(),
 		})
-		await this.serviceExecutor.put(tutanotaServices.GroupInvitationService, serviceData)
+		await this.serviceExecutor.put(GroupInvitationService, serviceData)
 	}
 
 	async rejectOrCancelGroupInvitation(receivedGroupInvitationId: IdTuple): Promise<void> {
-		const serviceData = tutanotaTypeRefs.createGroupInvitationDeleteData({
+		const serviceData = createGroupInvitationDeleteData({
 			receivedInvitation: receivedGroupInvitationId,
 		})
-		await this.serviceExecutor.delete(tutanotaServices.GroupInvitationService, serviceData)
+		await this.serviceExecutor.delete(GroupInvitationService, serviceData)
 	}
 }

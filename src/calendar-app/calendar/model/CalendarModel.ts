@@ -16,8 +16,6 @@ import {
 } from "@tutao/utils"
 import {
 	BIRTHDAY_CALENDAR_BASE_ID,
-	CalendarAttendeeStatus,
-	CalendarMethod,
 	DEFAULT_BIRTHDAY_CALENDAR_COLOR,
 	DEFAULT_CALENDAR_COLOR,
 	EXTERNAL_CALENDAR_SYNC_INTERVAL,
@@ -107,6 +105,7 @@ import { NoopProgressMonitor, ProgressMonitorInterface } from "../../../network/
 import { getEnabledMailAddressesForGroupInfo } from "../../../network/GroupUtils"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel"
 import { formatNotificationForDisplay } from "../../../ui/utils/Formatter"
+import { CalendarAttendeeStatus, CalendarMethod } from "@tutao/entities/tutanota"
 
 type CalendarEvent = tutanotaTypeRefs.CalendarEvent
 type CalendarGroupRoot = tutanotaTypeRefs.CalendarGroupRoot

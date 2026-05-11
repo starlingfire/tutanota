@@ -6,7 +6,8 @@ import { object, replace, when } from "testdouble"
 import { UserController } from "../../../../src/common/api/main/UserController.js"
 import { createTestEntity } from "../../TestUtils.js"
 import { sysTypeRefs } from "../../../../src/meta"
-import { AccountType } from "../../../../src/app-env"
+
+import { AccountType } from "../../../../src/entities/sys"
 
 o.spec("CalendarNotificationModel", function () {
 	let userController: UserController

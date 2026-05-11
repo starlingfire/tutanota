@@ -1,12 +1,11 @@
 import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../../local-store/IdentityKeyTrustDatabase"
 import { KeyVerificationMismatchError } from "../../../network/error/KeyVerificationMismatchError"
-import { assertWorkerOrNode, EncryptionKeyVerificationState, IdentityKeySourceOfTrust, ProgrammingError, PublicKeyIdentifierType } from "@tutao/app-env"
+import { assertWorkerOrNode, EncryptionKeyVerificationState, IdentityKeySourceOfTrust, ProgrammingError } from "@tutao/app-env"
 import { concat, uint8ArrayToHex, Versioned } from "@tutao/utils"
-import { ed25519PublicKeyToBytes, PublicKey, sha256Hash, SigningKeyPairType } from "@tutao/crypto"
+import { ed25519PublicKeyToBytes, PublicKey, PublicKeyIdentifier, PublicKeyIdentifierType, sha256Hash, SigningKeyPairType } from "@tutao/crypto"
 import { PublicKeySignatureFacade } from "../../crypto/PublicKeySignatureFacade"
 import { PublicIdentityKeyProvider } from "../../crypto/PublicIdentityKeyProvider"
 import { SigningPublicKey } from "../../../crypto/encryption/Ed25519"
-import { PublicKeyIdentifier } from "@tutao/crypto"
 import { MaybeSignedPublicKey } from "../../../local-store/PublicEncryptionKeyCache"
 
 assertWorkerOrNode()

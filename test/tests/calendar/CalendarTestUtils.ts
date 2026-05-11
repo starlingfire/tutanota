@@ -9,7 +9,9 @@ import { matchers, object, when } from "testdouble"
 import { AlarmScheduler } from "../../../src/common/calendar/date/AlarmScheduler.js"
 import { CalendarType } from "../../../src/common/calendar/date/CalendarUtils"
 import { EventWrapper } from "../../../src/calendar-app/calendar/view/CalendarViewModel"
-import { AccountType, ContactAddressType, GroupType } from "../../../src/app-env"
+import { GroupType } from "../../../src/app-env"
+import { ContactAddressType } from "../../../src/entities/tutanota"
+import { AccountType } from "../../../src/entities/sys"
 
 export const ownerMailAddress = "calendarowner@tutanota.de" as const
 export const ownerId = "ownerId" as const

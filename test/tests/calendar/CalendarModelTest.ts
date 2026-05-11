@@ -2,7 +2,7 @@ import o, { verify } from "@tutao/otest"
 import { clone, elementIdPart, entityUpdateUtils, getListId, listIdPart, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
 import { getFirstOrThrow, neverNull, Require } from "@tutao/utils"
 import { CalendarModel } from "../../../src/calendar-app/calendar/model/CalendarModel.js"
-import { CalendarAttendeeStatus, CalendarMethod, GroupType, RepeatPeriod } from "../../../src/app-env"
+import { GroupType, RepeatPeriod } from "../../../src/app-env"
 import { DateTime } from "luxon"
 import { EventController } from "../../../src/common/api/main/EventController.js"
 import { Notifications } from "../../../src/ui/Notifications.js"
@@ -31,6 +31,7 @@ import { ContactModel } from "../../../src/common/contactsFunctionality/ContactM
 import { IcsCalendarEvent, ParsedCalendarData, ParsedEvent } from "../../../src/common/calendar/gui/ImportExportUtils"
 
 import { ProgressMonitorInterface } from "@tutao/network"
+import { CalendarAttendeeStatus, CalendarMethod } from "../../../src/entities/tutanota"
 
 o.spec("CalendarModel", function () {
 	const { anything } = matchers

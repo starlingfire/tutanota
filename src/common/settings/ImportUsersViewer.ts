@@ -9,7 +9,8 @@ import { locator } from "../api/main/CommonLocator.js"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog.js"
 import { OperationId } from "../api/main/OperationProgressTracker.js"
 import { toFeatureType } from "../subscription/utils/SubscriptionUtils.js"
-import { BookingItemFeatureType } from "@tutao/app-env"
+
+import { BookingItemFeatureType } from "@tutao/entities/sys"
 
 const delayTime = 900
 type UserImportDetails = {

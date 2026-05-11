@@ -1,11 +1,11 @@
 import o, { assertThrows } from "@tutao/otest"
 import { sysServices, sysTypeRefs } from "../../../../../src/meta"
 import { matchers, object, verify, when } from "testdouble"
-import { brandKeyMac, IdentityPubKeyAuthenticationParams, KeyAuthenticationFacade, SigningKeyPairType } from "@tutao/crypto"
+import { brandKeyMac, IdentityPubKeyAuthenticationParams, KeyAuthenticationFacade, PublicKeyIdentifier, SigningKeyPairType } from "@tutao/crypto"
 import { createTestEntity } from "../../../TestUtils"
 import { Aes256Key, bytesToEd25519PublicKey, Ed25519PublicKey } from "@tutao/crypto"
 import { arrayEquals, hexToUint8Array } from "@tutao/utils"
-import { IdentityKeySourceOfTrust, PublicKeyIdentifierType, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/app-env"
+import { IdentityKeySourceOfTrust, PublicKeyIdentifierType } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import testData from "../../../api/worker/crypto/CompatibilityTestData.json"
 import { PublicIdentityKeyProvider } from "../../../../../src/base/crypto/PublicIdentityKeyProvider"
@@ -14,7 +14,7 @@ import { EntityClient } from "../../../../../src/network/EntityClient"
 import { KeyLoaderFacade } from "../../../../../src/base/crypto/KeyLoaderFacade"
 import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../../../../src/local-store/IdentityKeyTrustDatabase"
 import { CryptoError } from "@tutao/crypto/error"
-import { PublicKeyIdentifier } from "../../../../../src/crypto/CryptoTypes"
+import { SYSTEM_GROUP_MAIL_ADDRESS } from "../../../../../src/entities/sys"
 
 o.spec("PublicIdentityKeyProviderTest", function () {
 	let serviceExecutor: ServiceExecutor

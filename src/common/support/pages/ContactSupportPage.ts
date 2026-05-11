@@ -1,14 +1,12 @@
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
 import { getCategoryName, getTopicIssue, SupportDialogState } from "../SupportDialog.js"
 import { clientInfoString, getLogAttachments } from "../../misc/ErrorReporter.js"
-import { DataFile } from "../../../meta"
 import { Thunk } from "@tutao/utils"
 import { locator } from "../../api/main/CommonLocator.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { Card } from "../../../ui/base/Card.js"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { getHtmlSanitizer, HtmlSanitizer } from "../../../ui/utils/HtmlSanitizer.js"
-import { MailMethod } from "@tutao/app-env"
 import type { SendMailModel } from "../../mailFunctionality/SendMailModel.js"
 import { convertTextToHtml } from "../../../ui/utils/Formatter.js"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog.js"
@@ -22,8 +20,11 @@ import { px, size } from "../../../ui/size.js"
 import type { HtmlEditor } from "../../../ui/editor/HtmlEditor.js"
 import { chooseAndAttachFile } from "../../../mail-app/mail/editor/MailEditorViewModel.js"
 import { getSupportUsageTestStage } from "../SupportUsageTestUtils.js"
-import { PlanTypeToName } from "../../../meta"
 import { theme } from "../../../ui/theme"
+import { MailMethod } from "@tutao/entities/tutanota"
+import { PlanTypeToName } from "../../subscription/utils/SubscriptionUtils"
+
+import { DataFile } from "../../../entities/tutanota/MailBundle"
 
 type Props = {
 	data: SupportDialogState

@@ -16,8 +16,6 @@ import { checkApprovalStatus } from "../../../common/misc/LoginUtils"
 import { locator } from "../../../common/api/main/CommonLocator"
 import {
 	ALLOWED_IMAGE_FORMATS,
-	ConversationType,
-	ExternalImageRule,
 	FeatureType,
 	isApp,
 	isBrowser,
@@ -25,7 +23,6 @@ import {
 	isIOSApp,
 	Keys,
 	MailAuthenticationStatus,
-	MailMethod,
 	minutesToMillis,
 	secondsToMillis,
 	UNDO_SEND_TIMEOUT_SECONDS,
@@ -66,7 +63,7 @@ import { KnowledgeBaseModel } from "../../knowledgebase/model/KnowledgeBaseModel
 import { styles } from "../../../ui/styles"
 import { showMinimizedMailEditor } from "../view/MinimizedMailEditorOverlay"
 import { MinimizedMailEditorViewModel, SaveErrorReason, SaveStatus, SaveStatusEnum } from "../model/MinimizedMailEditorViewModel"
-import { fileListToArray, isTutanotaFile } from "../../../ui/utils/FileUtils"
+import { fileListToArray } from "../../../ui/utils/FileUtils"
 import { parseMailtoUrl } from "../../../common/misc/parsing/MailAddressParser"
 import { CancelledError } from "@tutao/app-env"
 import { Shortcut } from "../../../ui/utils/KeyManager"
@@ -115,6 +112,8 @@ import { deviceConfig } from "../../../common/misc/DeviceConfig"
 import { showInfoSnackbar } from "../../../ui/base/SnackBar"
 import { loadMailDetails } from "../view/MailViewerUtils"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
+import { ConversationType, ExternalImageRule, MailMethod } from "@tutao/entities/tutanota"
+import { isTutanotaFile } from "../../../entities/tutanota/Utils"
 
 // Interval where we save drafts locally.
 //

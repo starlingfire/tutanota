@@ -1,6 +1,7 @@
 import { TimeFormat } from "@tutao/app-env"
 import { sysTypeRefs, tutanotaTypeRefs } from "../../../../meta"
-import { AccountType, GroupType } from "@tutao/app-env"
+import { GroupType } from "@tutao/app-env"
+import { AccountType } from "@tutao/entities/sys"
 
 /**
  * Checks if the current user is an admin of the customer.

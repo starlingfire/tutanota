@@ -1,11 +1,13 @@
 import o from "@tutao/otest"
 import { object } from "testdouble"
 import { KeyVersion } from "@tutao/utils"
-import { PublicKeyIdentifierType, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/app-env"
+import { PublicKeyIdentifierType } from "@tutao/app-env"
 import { createTestEntity } from "../../../TestUtils"
 import { MaybeSignedPublicKey, PublicEncryptionKeyCache } from "../../../../../src/local-store/PublicEncryptionKeyCache"
 import { sysTypeRefs } from "../../../../../src/meta"
-import { PublicKeyIdentifier } from "../../../../../src/crypto/CryptoTypes"
+import { SYSTEM_GROUP_MAIL_ADDRESS } from "../../../../../src/entities/sys"
+
+import { PublicKeyIdentifier } from "@tutao/crypto"
 
 const PUBLIC_KEY_IDENTIFIER_MAIL_ADDRESS = "alice@tuta.com"
 

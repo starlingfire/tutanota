@@ -1,13 +1,13 @@
 import { KeyLoaderFacade } from "../../../../../base/crypto/KeyLoaderFacade"
 import { EntityClient, loadMultipleFromLists } from "../../../../../network/EntityClient"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest"
-import { ArchiveDataType, GroupType, ProgrammingError } from "@tutao/app-env"
+import { GroupType, ProgrammingError } from "@tutao/app-env"
 import { BlobFacade } from "./BlobFacade"
 import { UserFacade } from "../../../../../base/facades/UserFacade"
 import { aes256RandomKey, CryptoWrapper, VersionedKey } from "@tutao/crypto"
 import { assertNotNull, first, groupBy, isEmpty, partition, promiseMap, Require } from "@tutao/utils"
 import { getCleanedMimeType, getElementId, getListId, isSameId, isSameTypeRef, listIdPart } from "../../../../../meta"
-import { sysTypeRefs } from "../../../../../entities/sys"
+import { ArchiveDataType, sysTypeRefs } from "../../../../../entities/sys"
 import { driveServices, driveTypeRefs } from "../../../../../entities/drive"
 
 import { CryptoFacade } from "../../../../../base/crypto/CryptoFacade"
@@ -16,7 +16,8 @@ import * as restError from "@tutao/rest-client/error"
 import { MoveCycleError } from "../../../common/error/MoveCycleError"
 import { MoveToTrashError } from "../../../common/error/MoveToTrashError"
 import { MoveDestinationIsSourceError } from "../../../common/error/MoveDestinationIsSourceError"
-import { FileReference, isWebFile, WebFile } from "../../../../../ui/utils/FileUtils"
+import { FileReference, isWebFile } from "../../../../../ui/utils/FileUtils"
+import { WebFile } from "../../../../../entities/tutanota/Utils"
 
 export interface BreadcrumbEntry {
 	folderName: string

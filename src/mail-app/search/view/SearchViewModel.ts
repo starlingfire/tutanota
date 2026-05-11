@@ -19,7 +19,7 @@ import {
 	tutanotaTypeRefs,
 	TypeRef,
 } from "../../../meta"
-import { FULL_INDEXED_TIMESTAMP, isAdminClient, isBrowser, MailSetKind, Mode, NOTHING_INDEXED_TIMESTAMP, OperationType, ProgrammingError } from "@tutao/app-env"
+import { FULL_INDEXED_TIMESTAMP, isAdminClient, isBrowser, Mode, NOTHING_INDEXED_TIMESTAMP, OperationType, ProgrammingError } from "@tutao/app-env"
 import { ListLoadingState, ListState } from "../../../ui/base/List.js"
 import {
 	assertNotNull,
@@ -79,6 +79,7 @@ import { getStartOfTheWeekOffsetForUser } from "../../../common/misc/weekOffset"
 import { Indexer } from "../../workerUtils/index/Indexer"
 import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
 import { isMailDeletable } from "../../mail/model/MailChecks"
+import { MailSetKind } from "@tutao/entities/tutanota"
 
 const SEARCH_PAGE_SIZE = 100
 

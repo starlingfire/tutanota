@@ -1,34 +1,20 @@
 import {
 	AttributeModel,
-	BlobElementEntity,
 	collapseId,
 	CUSTOM_MIN_ID,
 	customIdToBase64Url,
-	ElementEntity,
 	elementIdPart,
 	ensureBase64Ext,
-	Entity,
 	expandId,
 	firstBiggerThanSecond,
-	FormattedQuery,
 	GENERATED_MIN_ID,
 	getElementId,
 	getTypeString,
 	isCustomIdType,
-	ListElementEntity,
 	listIdPart,
 	parseTypeString,
-	ServerModelParsedInstance,
-	SomeEntity,
-	SqlValue,
-	TaggedSqlValue,
-	tagSqlValue,
 	Type as TypeId,
-	TypeModel,
-	TypeModelResolver,
 	TypeRef,
-	untagSqlObject,
-	untagSqlValue,
 } from "../meta"
 import * as cborg from "cborg"
 import { EncodeOptions, Token, Type } from "cborg"
@@ -49,15 +35,18 @@ import { DateProvider } from "../utils/DateProvider.js"
 import { TokenOrNestedTokens } from "cborg/interface"
 import { OfflineStorageMigrator } from "./OfflineStorageMigrator.js"
 import { CustomCacheHandlerMap } from "./CustomCacheHandler.js"
-import { InterWindowEventFacadeSendDispatcher } from "../native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
-import { SqlCipherFacade } from "../native-bridge/common/generatedipc/SqlCipherFacade.js"
-import { OutOfSyncError } from "./OutOfSyncError.js"
+import { OutOfSyncError } from "../app-env/OutOfSyncError.js"
 import { sql, SqlFragment } from "./Sql.js"
 import { ModelMapper } from "@tutao/instance-pipeline"
 import { Category, syncMetrics } from "../utils/SyncMetrics"
 import { isAdminClient, isBrowser, isDesktop, Mode } from "@tutao/app-env"
 import { CacheStorage, LastUpdateTime } from "./CacheStorage"
-import { OfflineStorageInitArgs } from "./types"
+import { FormattedQuery, OfflineStorageInitArgs, TaggedSqlValue } from "./types"
+import { BlobElementEntity, ElementEntity, Entity, ListElementEntity, ServerModelParsedInstance, SomeEntity, TypeModel } from "../meta/EntityTypes"
+import { TypeModelResolver } from "../instance-pipeline/EntityFunctions"
+import { tagSqlValue, untagSqlObject, untagSqlValue } from "./SqlValue"
+import type { SqlValue } from "./types.d.ts"
+import { SqlCipherFacade } from "../native-bridge/common/generatedipc/SqlCipherFacade"
 
 /**
  * this is the value of SQLITE_MAX_VARIABLE_NUMBER in sqlite3.c
@@ -200,7 +189,7 @@ export class OfflineStorage implements CacheStorage {
 
 	constructor(
 		private readonly sqlCipherFacade: SqlCipherFacade,
-		private readonly interWindowEventSender: InterWindowEventFacadeSendDispatcher,
+		private readonly interWindowEventSender: LocalUserDataInvalidator,
 		private readonly dateProvider: DateProvider,
 		private readonly migrator: OfflineStorageMigrator,
 		private readonly cleaner: OfflineStorageCleaner,
@@ -259,12 +248,12 @@ export class OfflineStorage implements CacheStorage {
 		await this.createTables()
 
 		try {
-			await this.migrator.migrate(this, this.sqlCipherFacade)
+			await this.migrator.migrate(this)
 		} catch (e) {
 			if (e instanceof OutOfSyncError) {
 				console.warn("Offline db is out of sync!", e)
 				await this.recreateDbFile(userId, databaseKey)
-				await this.migrator.migrate(this, this.sqlCipherFacade)
+				await this.migrator.migrate(this)
 			} else {
 				throw e
 			}
@@ -1122,4 +1111,7 @@ export async function tableExists(sqlCipherFacade: SqlCipherFacade, table: strin
 								  WHERE name = ${table}`
 	const result = assertNotNull(await sqlCipherFacade.get(query, params))
 	return untagSqlValue(result["metadata_exists"]) === 1
+}
+export interface LocalUserDataInvalidator {
+	localUserDataInvalidated(userId: Id): Promise<any>
 }

@@ -16,8 +16,9 @@ import { locator } from "../api/main/CommonLocator.js"
 import { tutanotaTypeRefs } from "../../meta"
 import { CalendarOpenAction } from "../../native-bridge/common/generatedipc/CalendarOpenAction.js"
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade"
-import { isDesktop, isHighestTierPlan } from "@tutao/app-env"
+import { isDesktop } from "@tutao/app-env"
 import { AppType } from "@tutao/app-env"
+import { isHighestTierPlan } from "@tutao/entities/sys"
 
 export class WebCommonNativeFacade implements CommonNativeFacade {
 	constructor(

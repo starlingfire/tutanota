@@ -9,8 +9,10 @@ import {
 	AesKey,
 	AesKeyLength,
 	createAuthVerifier,
+	DEFAULT_KDF_TYPE,
 	encryptKey,
 	getKeyLengthInBytes,
+	KdfType,
 	keyToUint8Array,
 	sha256Hash,
 	uint8ArrayToKey,
@@ -21,7 +23,7 @@ import { EntityClient } from "../../../src/network/EntityClient"
 import { CryptoFacade } from "../../../src/base/crypto/CryptoFacade"
 import { UserFacade } from "../../../src/base/facades/UserFacade"
 import { defer, DeferredObject, uint8ArrayToBase64 } from "@tutao/utils"
-import { AccountType, Const, CredentialType, DEFAULT_KDF_TYPE, KdfType, RolloutType } from "@tutao/app-env"
+import { Const, CredentialType, RolloutType } from "@tutao/app-env"
 import { SessionType } from "../../../src/app-env/SessionType"
 import { EventBusClient } from "../../../src/network/EventBusClient.js"
 import { BlobAccessTokenFacade } from "../../../src/network/BlobAccessTokenFacade.js"
@@ -36,7 +38,8 @@ import { RolloutFacade } from "../../../src/base/facades/RolloutFacade"
 import { ConnectMode } from "../../../src/network/Constants"
 import { CacheStorageLateInitializer } from "../../../src/local-store/types"
 import { Argon2idFacade } from "../../../src/base/crypto/WasmArgon2idFacade"
-import { Credentials } from "../../../src/network/Credentials"
+import { Credentials } from "../../../src/network/Types"
+import { AccountType } from "../../../src/entities/sys"
 
 const { anything, argThat } = matchers
 

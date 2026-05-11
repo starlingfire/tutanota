@@ -12,7 +12,8 @@ import { UpgradeRequiredError } from "../../common/api/main/UpgradeRequiredError
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
 
 import { getAvailablePlansWithAutoResponder } from "../../common/subscription/utils/SubscriptionUtils.js"
-import { OutOfOfficeNotificationMessageType } from "@tutao/app-env"
+
+import { OutOfOfficeNotificationMessageType } from "@tutao/entities/tutanota"
 
 export const enum RecipientMessageType {
 	EXTERNAL_TO_EVERYONE = 0,

@@ -10,7 +10,7 @@ import {
 	getRepeatEndTimeForDisplay,
 	getTimeZone,
 } from "../../../../common/calendar/date/CalendarUtils.js"
-import { CalendarAttendeeStatus, EndType, RepeatPeriod, UpgradePromptType } from "@tutao/app-env"
+import { EndType, RepeatPeriod, UpgradePromptType } from "@tutao/app-env"
 import { cleanMailAddress, downcast, memoized } from "@tutao/utils"
 import { lang, TranslationKey } from "../../../../ui/utils/LanguageViewModel.js"
 import { findAttendeeInAddresses, isAllDayEvent } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
@@ -27,6 +27,7 @@ import { SearchToken } from "../../../../common/api/common/utils/QueryTokenUtils
 import { highlightTextInQueryAsChildren } from "../../../../ui/TextHighlightViewUtils"
 import { ExpandableTextArea, ExpandableTextAreaAttrs } from "../../../../ui/base/ExpandableTextArea.js"
 import { sysTypeRefs } from "../../../../meta"
+import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
 
 export type EventPreviewViewAttrs = {
 	calendarEventPreviewModel: CalendarEventPreviewViewModel

@@ -1,4 +1,4 @@
-import { isApp, isBrowser, isDesktop, Keys, MailState, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/app-env"
+import { isApp, isBrowser, isDesktop, Keys } from "@tutao/app-env"
 import { $Promisable, assertNotNull, groupByAndMap, isEmpty, neverNull, promiseMap } from "@tutao/utils"
 import { InfoLink, lang, TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import { Dialog, DialogType } from "../../../ui/base/Dialog"
@@ -37,6 +37,8 @@ import { ContentWithOptionsDialog } from "../../../ui/dialogs/ContentWithOptions
 import { Card } from "../../../ui/base/Card"
 import { isDarkTheme, theme } from "../../../ui/theme"
 import { LocalAutosavedDraftData } from "../../../common/api/worker/facades/lazy/AutosaveFacade"
+import { MailState } from "@tutao/entities/tutanota"
+import { SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/entities/sys"
 
 export type MailViewerMoreActions = {
 	disallowExternalContentAction?: () => void

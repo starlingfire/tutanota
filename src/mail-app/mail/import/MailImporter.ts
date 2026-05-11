@@ -15,10 +15,10 @@ import { ImportErrorCategories, MailImportError } from "../../../common/api/comm
 import { showSnackBar, SnackBarButtonAttrs } from "../../../ui/base/SnackBar.js"
 import { OpenSettingsHandler } from "../../../common/native/OpenSettingsHandler.js"
 import { Dialog } from "../../../ui/base/Dialog"
-import { ImportStatus } from "@tutao/app-env"
 import { FolderSystem } from "../../../common/api/common/mail/FolderSystem"
 import { mailLocator } from "../../mailLocator"
-import { getApiBaseUrl, MailSetKind } from "@tutao/app-env"
+import { getApiBaseUrl } from "@tutao/app-env"
+import { ImportStatus, MailSetKind } from "@tutao/entities/tutanota"
 
 // keep in sync with napi binding.d.cts
 export const enum ImportProgressAction {

@@ -1,29 +1,12 @@
-import { assertWorkerOrNode, CancelledError, CloseEventBusOption, GroupType, isAdminClient, isBrowser, Mode, SECOND_MS } from "@tutao/app-env"
+import { assertWorkerOrNode, CancelledError, isAdminClient, isBrowser, Mode, SECOND_IN_MILLIS } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
-import {
-	type AppName,
-	AttributeModel,
-	Entity,
-	entityUpdateUtils,
-	GENERATED_MIN_ID,
-	hasError,
-	isSameTypeRef,
-	ServerModelParsedInstance,
-	ServerModelUntypedInstance,
-	sysModelInfo,
-	sysTypeRefs,
-	timestampToGeneratedId,
-	tutanotaModelInfo,
-	tutanotaTypeRefs,
-	TypeModelResolver,
-	TypeRef,
-} from "../meta"
+import { type AppName, AttributeModel, GENERATED_MIN_ID, hasError, isSameTypeRef, timestampToGeneratedId, TypeRef } from "../meta"
 import { DateProvider, delay, identity, lazyAsync, Nullable, ofClass, promiseMap, randomIntFromInterval } from "@tutao/utils"
-import { OutOfSyncError } from "../local-store/OutOfSyncError.js"
+import { OutOfSyncError } from "../app-env/OutOfSyncError.js"
 import { EntityAdapter, InstancePipeline, LoggedInUserProvider, SessionKeyResolver } from "@tutao/instance-pipeline"
-import { ConnectMode, WsConnectionState } from "./Constants.js"
+import { CloseEventBusOption, ConnectMode, WsConnectionState } from "./Constants.js"
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
-import { ProgressMonitorInterface, ProgressMonitorId } from "./ProgressMonitorInterface.js"
+import { ProgressMonitorId, ProgressMonitorInterface } from "./ProgressMonitorInterface.js"
 import { WebsocketConnectivityListener } from "./WebsocketConnectivityListener.js"
 import { LastProcessedEventBatchProvider } from "./LastProcessedEventBatchProvider.js"
 import { filterIndexMemberships } from "./GroupUtils.js"
@@ -31,6 +14,22 @@ import { isExpectedErrorForSynchronization } from "./error/NetworkErrorUtils.js"
 import { EntityRestCache } from "./EntityRestCacheInterface.js"
 import { ISleepDetector } from "./SleepDetector.js"
 import { CryptoNetworkHelper } from "./CryptoNetworkHelper"
+import {
+	createWebsocketLeaderStatus,
+	EntityUpdate,
+	GroupType,
+	OperationStatusUpdate,
+	OperationStatusUpdateTypeRef,
+	sysModelInfo,
+	WebsocketCounterData,
+	WebsocketCounterDataTypeRef,
+	WebsocketEntityDataTypeRef,
+	WebsocketLeaderStatusTypeRef,
+} from "@tutao/entities/sys"
+import { EntityUpdateData, entityUpdateToUpdateData } from "../instance-pipeline/EntityUpdateUtils"
+import { MailDetailsBlobTypeRef, MailTypeRef, PhishingMarkerWebsocketDataTypeRef, ReportedMailFieldMarker, tutanotaModelInfo } from "@tutao/entities/tutanota"
+import { TypeModelResolver } from "../instance-pipeline/EntityFunctions"
+import { Entity, ServerModelParsedInstance, ServerModelUntypedInstance } from "../meta/EntityTypes"
 
 assertWorkerOrNode()
 
@@ -69,10 +68,10 @@ const enum MessageType {
 }
 
 export interface EventBusListener {
-	onCounterChanged(counter: sysTypeRefs.WebsocketCounterData): unknown
+	onCounterChanged(counter: WebsocketCounterData): unknown
 
 	onEntityEventsReceived(
-		events: readonly entityUpdateUtils.EntityUpdateData[],
+		events: readonly EntityUpdateData[],
 		batchId: Id,
 		groupId: Id,
 		progressMonitorId: Nullable<ProgressMonitorId>,
@@ -82,13 +81,13 @@ export interface EventBusListener {
 	/**
 	 * @param markers only phishing (not spam) markers will be sent as event bus updates
 	 */
-	onPhishingMarkersReceived(markers: tutanotaTypeRefs.ReportedMailFieldMarker[]): unknown
+	onPhishingMarkersReceived(markers: ReportedMailFieldMarker[]): unknown
 
 	onError(tutanotaError: Error): void
 
 	onSyncDone(): unknown
 
-	onOperationStatusUpdate(update: sysTypeRefs.OperationStatusUpdate): unknown
+	onOperationStatusUpdate(update: OperationStatusUpdate): unknown
 }
 
 const PROGRESS_SYNC_DONE_TIMEOUT_DEBOUNCE_MS = 1000
@@ -302,7 +301,7 @@ export class EventBusClient {
 
 		switch (type) {
 			case MessageType.EntityUpdate: {
-				const entityUpdateData = await this.decodeEntityEventValue(sysTypeRefs.WebsocketEntityDataTypeRef, JSON.parse(value))
+				const entityUpdateData = await this.decodeEntityEventValue(WebsocketEntityDataTypeRef, JSON.parse(value))
 				this.typeModelResolver.setServerApplicationTypesModelHash(entityUpdateData.applicationTypesHash)
 
 				// We only process entity updates for apps and types the clients know about.
@@ -313,7 +312,7 @@ export class EventBusClient {
 
 				const updates = await promiseMap(entityUpdatesForClientApps, async (event) => {
 					let { parsedInstance, parsedBlobInstance } = await this.getParsedInstanceFromEntityEvent(event)
-					return entityUpdateUtils.entityUpdateToUpdateData(event, parsedInstance, parsedBlobInstance)
+					return entityUpdateToUpdateData(event, parsedInstance, parsedBlobInstance)
 				})
 				const groupId = entityUpdateData.eventBatchOwner
 				const batchId = entityUpdateData.eventBatchId
@@ -328,13 +327,13 @@ export class EventBusClient {
 				break
 			}
 			case MessageType.UnreadCounterUpdate: {
-				const counterData = await this.decodeEntityEventValue(sysTypeRefs.WebsocketCounterDataTypeRef, JSON.parse(value))
+				const counterData = await this.decodeEntityEventValue(WebsocketCounterDataTypeRef, JSON.parse(value))
 				this.typeModelResolver.setServerApplicationTypesModelHash(counterData.applicationTypesHash)
 				this.listener.onCounterChanged(counterData)
 				break
 			}
 			case MessageType.PhishingMarkers: {
-				const data = await this.decodeEntityEventValue(tutanotaTypeRefs.PhishingMarkerWebsocketDataTypeRef, JSON.parse(value))
+				const data = await this.decodeEntityEventValue(PhishingMarkerWebsocketDataTypeRef, JSON.parse(value))
 				this.typeModelResolver.setServerApplicationTypesModelHash(data.applicationTypesHash)
 
 				this.lastAntiphishingMarkersId = data.lastId
@@ -342,7 +341,7 @@ export class EventBusClient {
 				break
 			}
 			case MessageType.LeaderStatus: {
-				const data = await this.decodeEntityEventValue(sysTypeRefs.WebsocketLeaderStatusTypeRef, JSON.parse(value))
+				const data = await this.decodeEntityEventValue(WebsocketLeaderStatusTypeRef, JSON.parse(value))
 				if (data.applicationTypesHash) {
 					this.typeModelResolver.setServerApplicationTypesModelHash(data.applicationTypesHash)
 				}
@@ -352,7 +351,7 @@ export class EventBusClient {
 				break
 			}
 			case MessageType.OperationStatusUpdate: {
-				const data = await this.decodeEntityEventValue(sysTypeRefs.OperationStatusUpdateTypeRef, JSON.parse(value))
+				const data = await this.decodeEntityEventValue(OperationStatusUpdateTypeRef, JSON.parse(value))
 				this.listener.onOperationStatusUpdate(data)
 				break
 			}
@@ -387,7 +386,7 @@ export class EventBusClient {
 	}
 
 	private async getParsedInstanceFromEntityEvent(
-		event: sysTypeRefs.EntityUpdate,
+		event: EntityUpdate,
 	): Promise<{ parsedInstance: Nullable<ServerModelParsedInstance>; parsedBlobInstance: Nullable<ServerModelParsedInstance> }> {
 		const typeRef = new TypeRef<any>(event.application as AppName, parseInt(event.typeId))
 		if (event.instance != null) {
@@ -409,9 +408,9 @@ export class EventBusClient {
 
 				// we do not want to process the instance if there are _errors (when decrypting)
 				if (!hasError(parsedInstance)) {
-					if (isSameTypeRef(tutanotaTypeRefs.MailTypeRef, typeRef) && event.blobInstance != null) {
+					if (isSameTypeRef(MailTypeRef, typeRef) && event.blobInstance != null) {
 						// handle MailDetails blobs
-						const mailDetailsBlobServerTypeModel = await this.typeModelResolver.resolveServerTypeReference(tutanotaTypeRefs.MailDetailsBlobTypeRef)
+						const mailDetailsBlobServerTypeModel = await this.typeModelResolver.resolveServerTypeReference(MailDetailsBlobTypeRef)
 						const mailDetailsBlobUntypedInstance = JSON.parse(event.blobInstance) as ServerModelUntypedInstance
 						const mailDetailsBlobUntypedInstanceSanitized = AttributeModel.removeNetworkDebuggingInfoIfNeeded(mailDetailsBlobUntypedInstance)
 						const mailDetailsBlobEncryptedParsedInstance = await this.instancePipeline.typeMapper.applyJsTypes(
@@ -451,7 +450,7 @@ export class EventBusClient {
 		console.log("ws close event:", event, "state:", this.state)
 
 		this.loggedInUserProvider.setLeaderStatus(
-			sysTypeRefs.createWebsocketLeaderStatus({
+			createWebsocketLeaderStatus({
 				leaderStatus: false,
 				// a valid applicationVersionSum and applicationTypesHash can only be provided by the server
 				applicationVersionSum: null,
@@ -492,7 +491,7 @@ export class EventBusClient {
 					reconnectionInterval = RECONNECT_INTERVAL.LARGE
 				}
 
-				this.tryReconnect(false, false, SECOND_MS * randomIntFromInterval(reconnectionInterval[0], reconnectionInterval[1]))
+				this.tryReconnect(false, false, SECOND_IN_MILLIS * randomIntFromInterval(reconnectionInterval[0], reconnectionInterval[1]))
 			}
 		}
 	}
@@ -640,7 +639,7 @@ export class EventBusClient {
 		}
 	}
 
-	private async processEventBatch(entityUpdates: entityUpdateUtils.EntityUpdateData[], batchId: Id, groupId: Id, isInitialSyncDone: boolean): Promise<void> {
+	private async processEventBatch(entityUpdates: EntityUpdateData[], batchId: Id, groupId: Id, isInitialSyncDone: boolean): Promise<void> {
 		try {
 			if (this.isTerminated()) return
 			const filteredEvents = await this.cache.entityEventsReceived(entityUpdates, batchId, groupId)

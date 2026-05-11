@@ -3,7 +3,7 @@ import { KeyVerificationFacade } from "../../../../../../src/base/facades/lazy/K
 import { matchers, object, verify, when } from "testdouble"
 import { concat, hexToUint8Array, uint8ArrayToHex, Versioned } from "@tutao/utils"
 import { EncryptionKeyVerificationState, IdentityKeySourceOfTrust, PublicKeyIdentifierType } from "@tutao/app-env"
-import { bytesToEd25519PublicKey, Ed25519PublicKey, sha256Hash, SigningKeyPairType } from "@tutao/crypto"
+import { bytesToEd25519PublicKey, Ed25519PublicKey, PublicKeyIdentifier, sha256Hash, SigningKeyPairType } from "@tutao/crypto"
 import testData from "../../../../api/worker/crypto/CompatibilityTestData.json"
 import { createTestEntity } from "../../../../TestUtils"
 import { KeyVerificationMismatchError } from "../../../../../../src/network/error/KeyVerificationMismatchError"
@@ -13,7 +13,6 @@ import { PublicIdentityKeyProvider } from "../../../../../../src/base/crypto/Pub
 import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../../../../../src/local-store/IdentityKeyTrustDatabase"
 import { sysTypeRefs } from "../../../../../../src/meta"
 import { SigningPublicKey } from "../../../../../../src/crypto/encryption/Ed25519"
-import { PublicKeyIdentifier } from "../../../../../../src/crypto/CryptoTypes"
 import { MaybeSignedPublicKey } from "../../../../../../src/local-store/PublicEncryptionKeyCache"
 
 const { anything } = matchers

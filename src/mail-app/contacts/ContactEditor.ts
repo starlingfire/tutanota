@@ -4,19 +4,7 @@ import type { Translation, TranslationKey } from "../../ui/utils/LanguageViewMod
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { isMailAddress } from "../../utils/FormatUtils"
 import { formatBirthdayNumeric, formatContactDate } from "../../common/contactsFunctionality/ContactUtils.js"
-import {
-	assertMainOrNode,
-	ContactAddressType,
-	ContactCustomDateType,
-	ContactMessengerHandleType,
-	ContactPhoneNumberType,
-	ContactRelationshipType,
-	ContactSocialType,
-	ContactWebsiteType,
-	GroupType,
-	Keys,
-	ProgrammingError,
-} from "@tutao/app-env"
+import { assertMainOrNode, GroupType, Keys, ProgrammingError } from "@tutao/app-env"
 import { clone, timestampToGeneratedId, tutanotaTypeRefs } from "../../meta"
 import { assertNotNull, downcast, findAndRemove, lastIndex, lastThrow, noOp, typedEntries } from "@tutao/utils"
 import { windowFacade } from "../../common/misc/WindowFacade"
@@ -50,6 +38,15 @@ import { DialogHeaderBarAttrs } from "../../ui/base/DialogHeaderBar"
 import { locator } from "../../common/api/main/CommonLocator.js"
 import { formatDate } from "../../ui/utils/Formatter.js"
 import { PasswordField } from "../../common/misc/passwords/PasswordField.js"
+import {
+	ContactAddressType,
+	ContactCustomDateType,
+	ContactMessengerHandleType,
+	ContactPhoneNumberType,
+	ContactRelationshipType,
+	ContactSocialType,
+	ContactWebsiteType,
+} from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

@@ -26,17 +26,7 @@ import {
 	sysTypeRefs,
 	tutanotaTypeRefs,
 } from "../../../meta"
-import {
-	FeatureType,
-	MailReportType,
-	MailSetKind,
-	MAX_NBR_OF_MAILS_SYNC_OPERATION,
-	Mode,
-	OperationType,
-	ReportMovedMailsType,
-	SystemFolderType,
-	TutanotaError,
-} from "@tutao/app-env"
+import { FeatureType, Mode, OperationType, TutanotaError } from "@tutao/app-env"
 
 import m from "mithril"
 import { Notifications, NotificationType } from "../../../ui/Notifications.js"
@@ -54,6 +44,7 @@ import { ProcessInboxHandler } from "./ProcessInboxHandler"
 import { BulkMailLoader, MailWithMailDetails } from "../../workerUtils/index/BulkMailLoader"
 import { isExpectedErrorForSynchronization } from "../../../network/error/NetworkErrorUtils"
 import { EntityRestClientLoadOptions } from "../../../network/EntityRestClient"
+import { MailReportType, MailSetKind, MAX_NBR_OF_MAILS_SYNC_OPERATION, ReportMovedMailsType, SystemFolderType } from "@tutao/entities/tutanota"
 
 interface MailboxSets {
 	folders: FolderSystem

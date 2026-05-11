@@ -21,13 +21,8 @@ import { _contactToVCard } from "../../../src/mail-app/contacts/VCardExporter.js
 import { birthdayToIsoDate } from "../../../src/common/api/common/utils/BirthdayUtils.js"
 import { createTestEntity } from "../TestUtils.js"
 import { tutanotaTypeRefs } from "../../../src/meta"
-import {
-	ContactAddressType,
-	ContactComparisonResult,
-	ContactPhoneNumberType,
-	ContactSocialType,
-	IndifferentContactComparisonResult,
-} from "../../../src/app-env"
+import { ContactComparisonResult, IndifferentContactComparisonResult } from "../../../src/app-env"
+import { ContactAddressType, ContactPhoneNumberType, ContactSocialType } from "../../../src/entities/tutanota"
 
 o.spec("ContactMergeUtilsTest", function () {
 	// tests are made for the validation of the comparison functions to find mergable contacts

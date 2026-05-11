@@ -2,6 +2,7 @@ export const enum CredentialType {
 	Internal = "internal",
 	External = "external",
 }
+
 /** Data obtained after logging in. */
 export interface Credentials {
 	/**

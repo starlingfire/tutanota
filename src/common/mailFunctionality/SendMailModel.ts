@@ -1,16 +1,4 @@
-import {
-	ApprovalStatus,
-	assertMainOrNode,
-	CalendarAttendeeStatus,
-	ConversationType,
-	daysToMillis,
-	MailMethod,
-	MAX_ATTACHMENT_SIZE,
-	minutesToMillis,
-	OperationType,
-	ProgrammingError,
-	ReplyType,
-} from "@tutao/app-env"
+import { ApprovalStatus, assertMainOrNode, daysToMillis, minutesToMillis, OperationType, ProgrammingError } from "@tutao/app-env"
 import {
 	Attachment,
 	elementIdPart,
@@ -89,6 +77,7 @@ import { AutosaveFacade } from "../api/worker/facades/lazy/AutosaveFacade"
 import { Time } from "../calendar/date/Time"
 import { UndoModel } from "../../mail-app/UndoModel"
 import { isAliasEnabledForGroupInfo } from "../../network/GroupUtils"
+import { CalendarAttendeeStatus, ConversationType, MailMethod, MAX_ATTACHMENT_SIZE, ReplyType } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

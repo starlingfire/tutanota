@@ -138,7 +138,7 @@ import { getEventWithDefaultTimes, setNextHalfHour } from "../common/api/common/
 import { OfflineStorageSettingsModel } from "../common/offline/OfflineStorageSettingsModel"
 import { SearchToken } from "../common/api/common/utils/QueryTokenUtils"
 import type { ContactSearchFacade } from "./workerUtils/index/ContactSearchFacade"
-import { PublicEncryptionKeyProvider } from "../base/crypto/PublicEncryptionKeyProvider"
+import PublicEncryptionKeyProvider from "../base/crypto/PublicEncryptionKeyProvider"
 import { IdentityKeyCreator } from "../base/crypto/IdentityKeyCreator"
 import { PublicIdentityKeyProvider } from "../base/crypto/PublicIdentityKeyProvider"
 import { WhitelabelThemeGenerator } from "../ui/WhitelabelThemeGenerator"

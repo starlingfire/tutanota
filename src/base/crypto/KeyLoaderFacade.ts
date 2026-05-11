@@ -14,12 +14,14 @@ import {
 import { customIdToString, KeyVersion, lazyAsync, promiseMap, stringToCustomId, Versioned } from "@tutao/utils"
 import { UserFacade } from "../facades/UserFacade.js"
 import * as restError from "@tutao/rest-client/error"
-import { getElementId, isSameId, sysTypeRefs, TypeId } from "../../meta"
+import { getElementId, isSameId } from "../../meta"
 import { KeyCache } from "../../local-store/KeyCache.js"
-import { GroupType, ProgrammingError } from "@tutao/app-env"
 import { CryptoError } from "@tutao/crypto/error"
 import { CacheManagementInterface } from "../../local-store/CacheManagementInterface"
 import { SymmetricGroupKeyLoader } from "@tutao/instance-pipeline"
+import { Group, GroupKey, GroupKeyTypeRef, GroupType, GroupTypeRef, KeyPair } from "@tutao/entities/sys"
+import { TypeId } from "../../meta/EntityTypes"
+import { ProgrammingError } from "@tutao/app-env"
 
 function convertCustomIdToKeyVersion(customId: Id): KeyVersion {
 	return cryptoUtils.parseKeyVersion(customIdToString(customId))
@@ -69,7 +71,7 @@ export class KeyLoaderFacade implements SymmetricGroupKeyLoader {
 			return this.loadSymGroupKey(groupId, requestedVersion, refreshedGroupKey)
 		} else {
 			// we load a former key as the cached one is newer: groupKey.version > requestedVersion
-			const group = await this.entityClient.load(sysTypeRefs.GroupTypeRef, groupId)
+			const group = await this.entityClient.load(GroupTypeRef, groupId)
 			const { symmetricGroupKey } = await this.findFormerGroupKey(group, groupKey, requestedVersion)
 			return symmetricGroupKey
 		}
@@ -99,7 +101,7 @@ export class KeyLoaderFacade implements SymmetricGroupKeyLoader {
 	}
 
 	async loadKeypair(keyPairGroupId: Id, requestedVersion: KeyVersion, forTypeId: TypeId = -1): Promise<AsymmetricKeyPair> {
-		let group = await this.entityClient.load(sysTypeRefs.GroupTypeRef, keyPairGroupId)
+		let group = await this.entityClient.load(GroupTypeRef, keyPairGroupId)
 		let currentGroupKey = await this.getCurrentSymGroupKey(keyPairGroupId)
 
 		if (requestedVersion > currentGroupKey.version || requestedVersion > cryptoUtils.parseKeyVersion(group.groupKeyVersion)) {
@@ -110,7 +112,7 @@ export class KeyLoaderFacade implements SymmetricGroupKeyLoader {
 	}
 
 	async loadCurrentKeyPair(groupId: Id, currentGroupKey: VersionedKey | undefined = undefined): Promise<Versioned<AsymmetricKeyPair>> {
-		let group = await this.entityClient.load(sysTypeRefs.GroupTypeRef, groupId)
+		let group = await this.entityClient.load(GroupTypeRef, groupId)
 		if (currentGroupKey == null) {
 			currentGroupKey = await this.getCurrentSymGroupKey(groupId)
 		}
@@ -131,9 +133,9 @@ export class KeyLoaderFacade implements SymmetricGroupKeyLoader {
 		}
 	}
 
-	private async loadKeyPairImpl(group: sysTypeRefs.Group, requestedVersion: KeyVersion, currentGroupKey: VersionedKey, forTypeId: TypeId) {
+	private async loadKeyPairImpl(group: Group, requestedVersion: KeyVersion, currentGroupKey: VersionedKey, forTypeId: TypeId) {
 		const keyPairGroupId = group._id
-		let keyPair: sysTypeRefs.KeyPair | null
+		let keyPair: KeyPair | null
 		let symGroupKey: VersionedKey
 		console.log(
 			`KeyLoaderFacade - loadKeyPairImpl for group:${group._id}. group.groupKeyVersion:${group.groupKeyVersion}, requestedVersion: ${requestedVersion}, currentGroupKey.version:${currentGroupKey.version}, forTypeId:${forTypeId}`,
@@ -167,7 +169,7 @@ export class KeyLoaderFacade implements SymmetricGroupKeyLoader {
 		return this.validateAndDecryptKeyPair(keyPair, keyPairGroupId, symGroupKey)
 	}
 
-	async decryptPrivateIdentityKey(group: sysTypeRefs.Group): Promise<Versioned<Ed25519PrivateKey>> {
+	async decryptPrivateIdentityKey(group: Group): Promise<Versioned<Ed25519PrivateKey>> {
 		if (group.identityKeyPair == null) {
 			throw new Error(`Group ${group._id} does not have identity key pair`)
 		}
@@ -191,11 +193,11 @@ export class KeyLoaderFacade implements SymmetricGroupKeyLoader {
 	 * Loads all former key pairs for a group
 	 * @param group The group's former keys must have a keypair otherwise an exception is thrown
 	 */
-	async loadAllFormerKeyPairs(group: sysTypeRefs.Group, currentGroupKey: VersionedKey | undefined = undefined): Promise<Versioned<AsymmetricKeyPair>[]> {
+	async loadAllFormerKeyPairs(group: Group, currentGroupKey: VersionedKey | undefined = undefined): Promise<Versioned<AsymmetricKeyPair>[]> {
 		const currentKey = currentGroupKey ?? (await this.getCurrentSymGroupKey(group._id))
 		// this request makes sure everything is cached
 		// decryption and parsing will be inefficient if there are many former keys
-		const formerKeys = await this.entityClient.loadAll(sysTypeRefs.GroupKeyTypeRef, group.formerGroupKeys.list)
+		const formerKeys = await this.entityClient.loadAll(GroupKeyTypeRef, group.formerGroupKeys.list)
 		return promiseMap(formerKeys, async (groupKey) => {
 			const requestedVersion = convertCustomIdToKeyVersion(getElementId(groupKey))
 			return {
@@ -205,9 +207,9 @@ export class KeyLoaderFacade implements SymmetricGroupKeyLoader {
 		})
 	}
 
-	async loadFormerGroupKeyInstance(group: sysTypeRefs.Group, version: KeyVersion): Promise<sysTypeRefs.GroupKey> {
+	async loadFormerGroupKeyInstance(group: Group, version: KeyVersion): Promise<GroupKey> {
 		const formerKeysList = group.formerGroupKeys.list
-		return await this.entityClient.load(sysTypeRefs.GroupKeyTypeRef, [formerKeysList, convertKeyVersionToCustomId(version)])
+		return await this.entityClient.load(GroupKeyTypeRef, [formerKeysList, convertKeyVersionToCustomId(version)])
 	}
 
 	/**
@@ -228,29 +230,23 @@ export class KeyLoaderFacade implements SymmetricGroupKeyLoader {
 	}
 
 	private async findFormerGroupKey(
-		group: sysTypeRefs.Group,
+		group: Group,
 		currentGroupKey: VersionedKey,
 		targetKeyVersion: KeyVersion,
-	): Promise<{ symmetricGroupKey: AesKey; groupKeyInstance: sysTypeRefs.GroupKey }> {
+	): Promise<{ symmetricGroupKey: AesKey; groupKeyInstance: GroupKey }> {
 		const formerKeysList = group.formerGroupKeys.list
 		// start id is not included in the result of the range request, so we need to start at current version.
 		const startId = convertKeyVersionToCustomId(currentGroupKey.version)
 		const amountOfKeysIncludingTarget = currentGroupKey.version - targetKeyVersion
 
-		let formerKeys: sysTypeRefs.GroupKey[] = await this.entityClient.loadRange(
-			sysTypeRefs.GroupKeyTypeRef,
-			formerKeysList,
-			startId,
-			amountOfKeysIncludingTarget,
-			true,
-		)
+		let formerKeys: GroupKey[] = await this.entityClient.loadRange(GroupKeyTypeRef, formerKeysList, startId, amountOfKeysIncludingTarget, true)
 		if (amountOfKeysIncludingTarget > formerKeys.length) {
 			formerKeys = await this.fixOutdatedCache(amountOfKeysIncludingTarget, formerKeys, currentGroupKey, formerKeysList, startId)
 		}
 
 		let lastVersion = currentGroupKey.version
 		let lastGroupKey = currentGroupKey.object
-		let lastGroupKeyInstance: sysTypeRefs.GroupKey | null = null
+		let lastGroupKeyInstance: GroupKey | null = null
 
 		for (const formerKey of formerKeys) {
 			const version = this.decodeGroupKeyVersion(getElementId(formerKey))
@@ -283,11 +279,11 @@ export class KeyLoaderFacade implements SymmetricGroupKeyLoader {
 	 */
 	private async fixOutdatedCache(
 		amountOfKeysIncludingTarget: number,
-		formerKeys: sysTypeRefs.GroupKey[],
+		formerKeys: GroupKey[],
 		currentGroupKey: VersionedKey,
 		formerKeysList: string,
 		startId: string,
-	): Promise<sysTypeRefs.GroupKey[]> {
+	): Promise<GroupKey[]> {
 		const missingGroupKeyIds: Id[] = []
 		for (let i = 1; i <= amountOfKeysIncludingTarget; i++) {
 			const versionToCheck = convertKeyVersionToCustomId(cryptoUtils.checkKeyVersionConstraints(currentGroupKey.version - i))
@@ -295,15 +291,15 @@ export class KeyLoaderFacade implements SymmetricGroupKeyLoader {
 				missingGroupKeyIds.push(versionToCheck)
 			}
 		}
-		await this.entityClient.loadMultiple(sysTypeRefs.GroupKeyTypeRef, formerKeysList, missingGroupKeyIds)
-		return await this.entityClient.loadRange(sysTypeRefs.GroupKeyTypeRef, formerKeysList, startId, amountOfKeysIncludingTarget, true)
+		await this.entityClient.loadMultiple(GroupKeyTypeRef, formerKeysList, missingGroupKeyIds)
+		return await this.entityClient.loadRange(GroupKeyTypeRef, formerKeysList, startId, amountOfKeysIncludingTarget, true)
 	}
 
 	private decodeGroupKeyVersion(id: Id): KeyVersion {
 		return cryptoUtils.parseKeyVersion(customIdToString(id))
 	}
 
-	private validateAndDecryptKeyPair(keyPair: sysTypeRefs.KeyPair | null, groupId: Id, groupKey: VersionedKey) {
+	private validateAndDecryptKeyPair(keyPair: KeyPair | null, groupId: Id, groupKey: VersionedKey) {
 		if (keyPair == null) {
 			throw new restError.NotFoundError(`no key pair on group ${groupId}`)
 		}

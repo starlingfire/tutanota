@@ -1,6 +1,6 @@
 import { groupBy } from "@tutao/utils"
 import { elementIdPart, getElementId, isSameId, isTopLevelMailSet, isVisibleSystemMailSet, tutanotaTypeRefs } from "../../../../meta"
-import { MailSetKind, SystemFolderType } from "@tutao/app-env"
+import { MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
 
 export interface IndentedFolder {
 	level: number

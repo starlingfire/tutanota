@@ -1,18 +1,5 @@
-import { File } from "@tutao/entities/tutanota"
-import { DownloadableFileEntity } from "../../../../base/utils/BlobUtils"
-
-/**
- * a structure containing file content and metadata
- */
-export interface DataFile {
-	readonly _type: "DataFile"
-	name: string
-	mimeType: string
-	data: Uint8Array
-	size: number
-	id?: IdTuple
-	cid?: string
-}
+import { DownloadableFileEntity } from "../../../../entities/storage/BlobUtils"
+import { DataFile } from "../../../../entities/tutanota/MailBundle"
 
 export function createDataFile(name: string, mimeType: string, data: Uint8Array, cid?: string): DataFile {
 	return {

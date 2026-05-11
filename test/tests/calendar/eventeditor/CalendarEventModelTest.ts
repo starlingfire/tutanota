@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { AccountType, CalendarAttendeeStatus, EndType, RepeatPeriod } from "../../../../src/app-env"
+import { EndType, RepeatPeriod } from "../../../../src/app-env"
 import { func, matchers, object, verify, when } from "testdouble"
 import {
 	CalendarOperation,
@@ -20,6 +20,8 @@ import { areExcludedDatesEqual, areRepeatRulesEqual } from "../../../../src/comm
 import { SendMailModel } from "../../../../src/common/mailFunctionality/SendMailModel.js"
 import { MailboxDetail } from "../../../../src/common/mailFunctionality/MailboxModel.js"
 import { CalendarInviteHandler } from "../../../../src/calendar-app/calendar/view/CalendarInvites"
+import { CalendarAttendeeStatus } from "../../../../src/entities/tutanota"
+import { AccountType } from "../../../../src/entities/sys"
 
 o.spec("CalendarEventModel", function () {
 	let distributor: CalendarNotificationSender

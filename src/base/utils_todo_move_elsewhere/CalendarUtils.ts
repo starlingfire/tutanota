@@ -1,6 +1,7 @@
 import * as tutanotaTypeRefs from "../../entities/tutanota/TypeRefs"
-import { CalendarAttendeeStatus, WeekStart } from "@tutao/app-env"
+import { WeekStart } from "@tutao/app-env"
 import { downcast } from "@tutao/utils"
+import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
 
 export function getWeekStart(userSettings: tutanotaTypeRefs.UserSettingsGroupRoot): WeekStart {
 	return downcast(userSettings.startOfTheWeek)

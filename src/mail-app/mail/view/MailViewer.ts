@@ -2,7 +2,7 @@ import { component_size, font_size, px } from "../../../ui/size"
 import m, { Children, Component, Vnode } from "mithril"
 import stream from "mithril/stream"
 import { windowFacade } from "../../../common/misc/WindowFacade"
-import { assertMainOrNode, FeatureType, InboxRuleType, Keys, MailSetKind, SpamRuleFieldType, SpamRuleType } from "@tutao/app-env"
+import { assertMainOrNode, FeatureType, Keys } from "@tutao/app-env"
 import { sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import { assertNonNull, assertNotNull, createResizeObserver, defer, DeferredObject, memoized, noOp, ofClass } from "@tutao/utils"
@@ -34,6 +34,7 @@ import { getExistingRuleForType } from "../model/MailUtils.js"
 import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
 import { highlightTextInQueryAsChildren } from "../../../ui/TextHighlightViewUtils"
 import { windowSizeListener } from "../../../ui/utils/WindowUtils"
+import { InboxRuleType, MailSetKind, SpamRuleFieldType, SpamRuleType } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

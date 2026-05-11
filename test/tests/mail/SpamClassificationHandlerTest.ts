@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { matchers, object, verify, when } from "testdouble"
 import { SpamClassifier } from "../../../src/mail-app/workerUtils/spamClassification/SpamClassifier"
-import { EncryptionAuthStatus, MailAuthenticationStatus, MailPhishingStatus, MailSetKind, MailState, ProcessingState, SpamDecision } from "../../../src/app-env"
+import { EncryptionAuthStatus, MailAuthenticationStatus } from "../../../src/app-env"
 import { ClientClassifierType } from "../../../src/common/api/common/ClientClassifierType"
 import { createTestEntity } from "../TestUtils"
 import { SERVER_CLASSIFIERS_TO_TRUST, SpamClassificationHandler } from "../../../src/mail-app/mail/model/SpamClassificationHandler"
@@ -13,6 +13,7 @@ import { MailFacade } from "../../../src/common/api/worker/facades/lazy/MailFaca
 import { LoginController } from "../../../src/common/api/main/LoginController"
 import { assert, assertNotNull } from "@tutao/utils"
 import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
+import { MailPhishingStatus, MailSetKind, MailState, ProcessingState, SpamDecision } from "../../../src/entities/tutanota"
 
 const { anything } = matchers
 

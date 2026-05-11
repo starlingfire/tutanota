@@ -8,13 +8,14 @@ import { showNotAvailableForFreeDialog, showPlanUpgradeRequiredDialog } from "..
 import * as SetCustomDomainCertificateDialog from "../SetDomainCertificateDialog.js"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import m, { Children, Component, Vnode } from "mithril"
-import { CertificateState, CertificateType, PlanType, UpgradePromptType } from "@tutao/app-env"
+import { CertificateState, CertificateType, UpgradePromptType } from "@tutao/app-env"
 import { formatDateTime } from "../../../ui/utils/Formatter"
 import { locator } from "../../../common/api/main/CommonLocator"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { ButtonSize } from "../../../ui/base/ButtonSize.js"
 import { getAvailablePlansWithWhitelabel } from "../../subscription/utils/SubscriptionUtils.js"
 import { sysTypeRefs } from "../../../meta"
+import { PlanType } from "@tutao/entities/sys"
 
 export type WhitelabelBrandingDomainSettingsAttrs = {
 	customerInfo: sysTypeRefs.CustomerInfo

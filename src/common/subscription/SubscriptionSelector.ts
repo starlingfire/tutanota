@@ -29,8 +29,9 @@ import {
 	UpgradeType,
 } from "./utils/SubscriptionUtils.js"
 import { PlanTypeToName, sysTypeRefs } from "../../meta"
-import { AvailablePlanType, isIOSApp, LegacyPlans, LegacyPrivatePlans, NewBusinessPlans, NewPersonalPlans, PaymentMethodType, PlanType } from "@tutao/app-env"
+import { isIOSApp } from "@tutao/app-env"
 import { PrimaryButton, PrimaryButtonAttrs } from "../../ui/base/buttons/VariantButtons.js"
+import { AvailablePlanType, LegacyPlans, LegacyPrivatePlans, NewBusinessPlans, NewPersonalPlans, PaymentMethodType, PlanType } from "@tutao/entities/sys"
 
 const BusinessUseItems: SegmentControlItem<boolean>[] = [
 	{

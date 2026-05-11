@@ -6,7 +6,7 @@ import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { keyManager, Shortcut } from "../../../ui/utils/KeyManager.js"
 import { client } from "../../../app-env/boot/ClientDetector.js"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog.js"
-import { asKdfType, assertMainOrNode, KdfType, Keys } from "@tutao/app-env"
+import { asKdfType, assertMainOrNode, Keys } from "@tutao/app-env"
 import { progressIcon } from "../../../ui/base/Icon.js"
 import { Autocomplete } from "../../../ui/base/LegacyTextField.js"
 import { Checkbox } from "../../../ui/base/Checkbox.js"
@@ -25,6 +25,7 @@ import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { PasswordField } from "../../../common/misc/passwords/PasswordField.js"
 import { renderInfoLinks } from "../../../ui/RenderLoginInfoLinks.js"
+import { KdfType } from "@tutao/crypto"
 
 assertMainOrNode()
 

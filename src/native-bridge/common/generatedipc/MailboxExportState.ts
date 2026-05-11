@@ -1,3 +1,3 @@
 /* generated file, don't edit. */
 
-export type { MailboxExportState } from "../../../base/MailboxExportState.js"
+export { MailboxExportState } from "../../../entities/tutanota/Utils"

@@ -9,7 +9,7 @@ import { renderAcceptGiftCardTermsCheckbox, showGiftCardToShare } from "./GiftCa
 import type { DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar"
 import { showUserError } from "../../misc/ErrorHandlerImpl"
 import { UserError } from "../../api/main/UserError"
-import { isIOSApp, Keys, PaymentMethodType, PlanType } from "@tutao/app-env"
+import { isIOSApp, Keys } from "@tutao/app-env"
 import { lang, Translation } from "../../../ui/utils/LanguageViewModel"
 import * as restError from "@tutao/rest-client/error"
 import { GiftCardMessageEditorField } from "./GiftCardMessageEditorField"
@@ -24,6 +24,7 @@ import { Icon, IconSize } from "../../../ui/base/Icon"
 import { Icons } from "../../../ui/base/icons/Icons"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { MessageBanner } from "../../../ui/base/MessageBanner"
+import { PaymentMethodType, PlanType } from "@tutao/entities/sys"
 
 class PurchaseGiftCardModel {
 	message = lang.get("defaultGiftCardMessage_msg")

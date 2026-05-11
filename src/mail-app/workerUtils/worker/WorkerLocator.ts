@@ -22,6 +22,8 @@ import {
 	ProgrammingError,
 	SessionType,
 } from "@tutao/app-env"
+import { CalendarEventTypeRef, ContactTypeRef, MailTypeRef } from "@tutao/entities/tutanota"
+import { Challenge, UserTypeRef } from "@tutao/entities/sys"
 import type { BrowserData } from "../../../app-env/boot/ClientConstants.js"
 import type { CalendarFacade } from "../../../common/api/worker/facades/lazy/CalendarFacade.js"
 import type { ShareFacade } from "../../../base/facades/lazy/ShareFacade.js"
@@ -50,14 +52,13 @@ import type { BlobFacade } from "../../../common/api/worker/facades/lazy/BlobFac
 import { UserFacade } from "../../../base/facades/UserFacade.js"
 import { InstanceSessionKeysCache } from "../../../local-store/InstanceSessionKeysCache.js"
 import { KeyCache } from "../../../local-store/KeyCache.js"
-import { OFFLINE_STORAGE_MIGRATIONS, OfflineStorageMigrator } from "../../../local-store/OfflineStorageMigrator.js"
+import { OfflineMigration, OfflineStorageMigrator } from "../../../local-store/OfflineStorageMigrator.js"
 import { CryptoWrapper, random, SYMMETRIC_CIPHER_FACADE } from "@tutao/crypto"
 import { assertNotNull, delay, lazyAsync, lazyMemoized } from "@tutao/utils"
 import { EntropyFacade } from "../../../base/facades/EntropyFacade.js"
 import { BlobAccessTokenFacade } from "../../../network/BlobAccessTokenFacade.js"
 import { EventBusEventCoordinator } from "../../../common/api/worker/EventBusEventCoordinator.js"
 import { WorkerFacade } from "../../../common/api/worker/facades/WorkerFacade.js"
-import { ClientModelInfo, ServerModelInfo, sysTypeRefs, tutanotaTypeRefs, TypeModelResolver } from "../../../meta"
 import { NativeArgon2idFacade } from "../../../base/crypto/NativeArgon2idFacade.js"
 import { DomainConfigProvider } from "../../../common/api/common/DomainConfigProvider.js"
 import { KyberFacade, NativeKyberFacade, WASMKyberFacade } from "../../../base/crypto/KyberFacade.js"
@@ -72,7 +73,7 @@ import { CacheManagementFacade } from "../../../common/api/worker/facades/lazy/C
 import { MailOfflineCleaner } from "../offline/MailOfflineCleaner.js"
 import { AsymmetricCryptoFacade } from "../../../base/crypto/AsymmetricCryptoFacade.js"
 import { KeyVerificationFacade } from "../../../base/facades/lazy/KeyVerificationFacade"
-import { PublicEncryptionKeyProvider } from "../../../base/crypto/PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "../../../base/crypto/PublicEncryptionKeyProvider.js"
 import { EphemeralCacheStorage } from "../../../common/api/worker/rest/EphemeralCacheStorage.js"
 import { LocalTimeDateProvider } from "../../../common/api/worker/DateProvider.js"
 import type { BulkMailLoader } from "../index/BulkMailLoader.js"
@@ -115,7 +116,17 @@ import { EntityRestClient, EntityRestInterface } from "../../../network/EntityRe
 import { EntityClient } from "../../../network/EntityClient"
 import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
 import { ServiceExecutor } from "../../../network/ServiceExecutor"
-import { Credentials } from "../../../network/Credentials"
+import { Credentials } from "../../../network/Types"
+import { offline5 } from "../../migrations/offline-v5"
+import { offline6 } from "../../migrations/offline-v6"
+import { offline7 } from "../../migrations/offline-v7"
+import { offline8 } from "../../migrations/offline-v8"
+import { offline9 } from "../../migrations/offline-v9"
+import { offline10 } from "../../migrations/offline-v10"
+import { offline11 } from "../../migrations/offline-v11"
+import { offline12 } from "../../migrations/offline-v12"
+import { ClientModelInfo, ServerModelInfo, TypeModelResolver } from "../../../instance-pipeline/EntityFunctions"
+
 assertWorkerOrNode()
 
 export type WorkerLocatorType = {
@@ -314,7 +325,7 @@ export async function initLocator(worker: WorkerImpl, browserData: BrowserData) 
 
 	const contactSuggestionFacade = lazyMemoized(async () => {
 		const { SuggestionFacade } = await import("../index/SuggestionFacade")
-		return new SuggestionFacade(tutanotaTypeRefs.ContactTypeRef, await db(), typeModelResolver)
+		return new SuggestionFacade(ContactTypeRef, await db(), typeModelResolver)
 	})
 
 	const contactIndexer = lazyMemoized(async (): Promise<ContactIndexer> => {
@@ -348,23 +359,41 @@ export async function initLocator(worker: WorkerImpl, browserData: BrowserData) 
 
 			const customCacheHandler = new CustomCacheHandlerMap(
 				{
-					ref: tutanotaTypeRefs.CalendarEventTypeRef,
+					ref: CalendarEventTypeRef,
 					handler: new CustomCalendarEventCacheHandler(entityRestClient, typeModelResolver),
 				},
 				{
-					ref: tutanotaTypeRefs.MailTypeRef,
+					ref: MailTypeRef,
 					handler: new CustomMailEventCacheHandler(mailIndexer),
 				},
 				{
-					ref: sysTypeRefs.UserTypeRef,
+					ref: UserTypeRef,
 					handler: new CustomUserCacheHandler(locator.cacheStorage, await locator.spamClassifierStorageFacade()),
 				},
 			)
+
+			/**
+			 * List of migrations that will be run when needed. Please add your migrations to the list.
+			 *
+			 * Normally you should only add them to the end of the list but with local-store ones it can be a bit tricky since they change the db structure itself so sometimes
+			 * they should rather be in the beginning.
+			 */
+			const OFFLINE_STORAGE_MIGRATIONS: ReadonlyArray<OfflineMigration> = [
+				new offline5(),
+				new offline6(),
+				new offline7(locator.sqlCipherFacade),
+				new offline8(locator.sqlCipherFacade),
+				new offline9(locator.sqlCipherFacade),
+				new offline10(locator.sqlCipherFacade),
+				new offline11(locator.applicationTypesFacade),
+				new offline12(locator.sqlCipherFacade),
+			]
+
 			return new OfflineStorage(
 				locator.sqlCipherFacade,
 				new InterWindowEventFacadeSendDispatcher(worker),
 				dateProvider,
-				new OfflineStorageMigrator(OFFLINE_STORAGE_MIGRATIONS, locator.applicationTypesFacade),
+				new OfflineStorageMigrator(OFFLINE_STORAGE_MIGRATIONS),
 				new MailOfflineCleaner(),
 				locator.instancePipeline.modelMapper,
 				typeModelResolver,
@@ -377,7 +406,7 @@ export async function initLocator(worker: WorkerImpl, browserData: BrowserData) 
 	}
 	const ephemeralStorageProvider = async () => {
 		const customCacheHandler = new CustomCacheHandlerMap({
-			ref: sysTypeRefs.UserTypeRef,
+			ref: UserTypeRef,
 			handler: new CustomUserCacheHandler(locator.cacheStorage, await locator.spamClassifierStorageFacade()),
 		})
 		return new EphemeralCacheStorage(locator.instancePipeline.modelMapper, typeModelResolver, customCacheHandler)
@@ -651,7 +680,7 @@ export async function initLocator(worker: WorkerImpl, browserData: BrowserData) 
 			return mainInterface.loginListener.onLoginFailure(reason)
 		},
 
-		onSecondFactorChallenge(sessionId: IdTuple, challenges: ReadonlyArray<sysTypeRefs.Challenge>, mailAddress: string | null): Promise<void> {
+		onSecondFactorChallenge(sessionId: IdTuple, challenges: ReadonlyArray<Challenge>, mailAddress: string | null): Promise<void> {
 			return mainInterface.loginListener.onSecondFactorChallenge(sessionId, challenges, mailAddress)
 		},
 	}

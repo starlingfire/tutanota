@@ -8,7 +8,8 @@ import { lang, Translation } from "../../ui/utils/LanguageViewModel.js"
 import { SignupFlowStage, SignupFlowUsageTestController } from "./usagetest/UpgradeSubscriptionWizardUsageTestUtils.js"
 import { createAccount } from "./utils/PaymentUtils"
 import { Dialog } from "../../ui/base/Dialog"
-import { isIOSApp, PlanType } from "@tutao/app-env"
+import { isIOSApp } from "@tutao/app-env"
+import { PlanType } from "@tutao/entities/sys"
 
 export class SignupPage implements WizardPageN<UpgradeSubscriptionData> {
 	private dom!: HTMLElement

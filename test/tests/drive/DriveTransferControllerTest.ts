@@ -8,10 +8,10 @@ import { matchers, object, when } from "testdouble"
 import { createTestEntity, SchedulerMock } from "../TestUtils"
 import { TransferId } from "../../../src/common/api/common/drive/DriveTypes"
 import { driveTypeRefs } from "../../../src/meta"
-import { ArchiveDataType } from "@tutao/app-env"
 import { CancelledError } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
-import { WebFile } from "../../../src/ui/utils/FileUtils"
+import { ArchiveDataType } from "../../../src/entities/sys"
+import { WebFile } from "../../../src/entities/tutanota/Utils"
 
 o.spec("DriveTransferController", function () {
 	let transferController: DriveTransferController

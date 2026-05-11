@@ -16,6 +16,12 @@
 		},
 		{
 			"path": "tsconfig.entities.sys.json"
+		},
+		{
+			"path": "tsconfig.entities.tutanota.json"
+		},
+		{
+			"path": "tsconfig.instance-pipeline.json"
 		}
 	]
 }

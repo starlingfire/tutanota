@@ -4,7 +4,6 @@ import { ParsedIcalFileContent, ReplyResult } from "../../../calendar-app/calend
 import { mailLocator } from "../../mailLocator.js"
 import { CalendarEventsRepository } from "../../../common/calendar/date/CalendarEventsRepository.js"
 import { tutanotaTypeRefs } from "../../../meta"
-import { CalendarAttendeeStatus } from "@tutao/app-env"
 import { findAttendeeInAddresses } from "../../../common/api/common/utils/CommonCalendarUtils"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
 import { Dialog } from "../../../ui/base/Dialog"
@@ -12,6 +11,7 @@ import { locator } from "../../../common/api/main/CommonLocator"
 import type { EventBannerImpl, EventBannerImplAttrs } from "../../gui/date/EventBannerImpl"
 import { EventBannerSkeleton } from "../../gui/EventBannerSkeleton"
 import { type IcsCalendarEvent } from "../../../common/calendar/gui/ImportExportUtils"
+import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
 
 export type EventBannerAttrs = {
 	iCalContents: ParsedIcalFileContent

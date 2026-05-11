@@ -1,4 +1,4 @@
-import { assertMainOrNode, CustomDomainType, CustomDomainTypeCount, CustomDomainValidationResult, UpgradePromptType } from "@tutao/app-env"
+import { assertMainOrNode, CustomDomainValidationResult, UpgradePromptType } from "@tutao/app-env"
 import m, { Children, Vnode, VnodeDOM } from "mithril"
 import type { AddDomainData } from "./AddDomainWizard"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
@@ -15,6 +15,7 @@ import { getAvailableMatchingPlans } from "../../../common/subscription/utils/Su
 import { getCustomMailDomains } from "../../../common/api/common/utils/CustomerUtils.js"
 import { assertEnumValue } from "../../../meta"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
+import { CustomDomainType, CustomDomainTypeCount } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

@@ -6,7 +6,7 @@ import { CredentialsProvider } from "../../misc/credentials/CredentialsProvider.
 import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/PersistedCredentials.js"
 import { sysTypeRefs } from "../../../meta"
 
-import { Credentials } from "../../../network/Credentials"
+import { Credentials } from "../../../network/Types"
 
 /** Listener for the login events from the worker side. */
 export class PageContextLoginListener implements LoginListener {

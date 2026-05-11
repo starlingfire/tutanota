@@ -1,10 +1,10 @@
 import { locator } from "../api/main/CommonLocator"
-import { MailMethod } from "@tutao/app-env"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
 import type { GroupSharingTexts } from "./GroupGuiUtils"
 import { getDefaultGroupName, getInvitationGroupType, getSharedGroupName } from "./GroupUtils"
 import { getDefaultSender, getSenderNameForUser, isAliasEnabledWithUser } from "../mailFunctionality/SharedMailUtils.js"
 import { PartialRecipient, Recipients, sysTypeRefs } from "../../meta"
+import { MailMethod } from "@tutao/entities/tutanota"
 
 export function sendShareNotificationEmail(sharedGroupInfo: sysTypeRefs.GroupInfo, recipients: Array<PartialRecipient>, texts: GroupSharingTexts) {
 	locator.mailboxModel.getUserMailboxDetails().then((mailboxDetails) => {

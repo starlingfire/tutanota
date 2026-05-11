@@ -25,29 +25,16 @@ import {
 	tutanotaTypeRefs,
 } from "../../../../../meta"
 import {
-	ArchiveDataType,
 	assertWorkerOrNode,
-	ConversationType,
-	CounterType,
 	CryptoProtocolVersion,
-	DEFAULT_KDF_TYPE,
 	EncryptionAuthStatus,
 	GroupType,
 	isApp,
 	isDesktop,
-	KdfType,
 	MailAuthenticationStatus,
-	MailMethod,
-	MailReportType,
-	MailSetKind,
-	MAX_NBR_OF_CONVERSATIONS,
-	MAX_NBR_OF_MAILS_SYNC_OPERATION,
 	OperationType,
-	PhishingMarkerStatus,
 	ProgrammingError,
 	PublicKeyIdentifierType,
-	ReportedMailFieldType,
-	SYSTEM_GROUP_MAIL_ADDRESS,
 } from "@tutao/app-env"
 import {
 	Aes128Key,
@@ -58,8 +45,10 @@ import {
 	cryptoUtils,
 	CryptoWrapper,
 	decryptKey,
+	DEFAULT_KDF_TYPE,
 	encryptKey,
 	generateRandomSalt,
+	KdfType,
 	keyToUint8Array,
 	murmurHash,
 	random,
@@ -93,18 +82,30 @@ import { getEnabledMailAddressesForGroupInfo, getUserGroupMemberships, isAliasEn
 import { htmlToText } from "../../../common/utils/IndexUtils.js"
 import { MailBodyTooLargeError } from "../../../common/error/MailBodyTooLargeError.js"
 import { OwnerEncSessionKeyProvider, UNCOMPRESSED_MAX_SIZE } from "@tutao/instance-pipeline"
-import { isDataFile, isFileReference } from "../../../../../ui/utils/FileUtils.js"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
 import { UserFacade } from "../../../../../base/facades/UserFacade.js"
 import { NativeFileApp } from "../../../../../native-bridge/common/FileApp.js"
 import { LoginFacade } from "../../../../../base/facades/LoginFacade.js"
 import { KeyLoaderFacade } from "../../../../../base/crypto/KeyLoaderFacade.js"
-import { PublicEncryptionKeyProvider } from "../../../../../base/crypto/PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "../../../../../base/crypto/PublicEncryptionKeyProvider.js"
 import { KeyVerificationMismatchError } from "../../../../../network/error/KeyVerificationMismatchError"
 import { VerifiedPublicEncryptionKey } from "../../../../../base/facades/lazy/KeyVerificationFacade"
 import { UnencryptedProcessInboxDatum } from "../../../../../mail-app/mail/model/ProcessInboxHandler"
 import { UnencryptedPopulateClientSpamTrainingDatum } from "../../../../../mail-app/workerUtils/spamClassification/SpamClassifierDataDealer"
 import { createSpamMailDatum, SpamMailProcessor } from "../../../common/utils/spamClassificationUtils/SpamMailProcessor"
+import { ArchiveDataType, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/entities/sys"
+import { CounterType } from "@tutao/entities/monitor"
+import {
+	ConversationType,
+	MailMethod,
+	MailReportType,
+	MailSetKind,
+	MAX_NBR_OF_CONVERSATIONS,
+	MAX_NBR_OF_MAILS_SYNC_OPERATION,
+	PhishingMarkerStatus,
+	ReportedMailFieldType,
+} from "@tutao/entities/tutanota"
+import { isDataFile, isFileReference } from "../../../../../entities/tutanota/Utils"
 
 assertWorkerOrNode()
 type Attachments = ReadonlyArray<tutanotaTypeRefs.File | DataFile | FileReference>

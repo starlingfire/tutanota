@@ -14,7 +14,8 @@ import { PlanBadge } from "./PlanBadge.js"
 import { Callback } from "@tutao/utils"
 import { boxShadowHigh } from "../../../ui/main-styles"
 import { DiscountDetail, getBorderRadius, getBorderWidth } from "../utils/PlanSelectorUtils"
-import { PlanType } from "@tutao/app-env"
+
+import { PlanType } from "@tutao/entities/sys"
 
 type FreePlanBoxAttrs = {
 	isSelected: boolean

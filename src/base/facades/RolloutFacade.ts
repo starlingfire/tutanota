@@ -1,9 +1,8 @@
-import { assertWorkerOrNode } from "@tutao/app-env"
-import { getAsEnumValue, sysServices } from "../../meta"
+import { assertWorkerOrNode, ProgrammingError, RolloutType } from "@tutao/app-env"
+import { getAsEnumValue } from "../../meta"
 import { IServiceExecutor } from "../../network/ServiceRequest"
-import { RolloutType } from "@tutao/app-env"
 import { assertNotNull, LazyLoaded } from "@tutao/utils"
-import { ProgrammingError } from "@tutao/app-env"
+import { RolloutService } from "@tutao/entities/sys"
 
 assertWorkerOrNode()
 
@@ -24,7 +23,7 @@ export class RolloutFacade {
 		private readonly sendError: (error: Error) => Promise<void>,
 	) {
 		this.rolloutActions = new LazyLoaded(async () => {
-			const result = await this.serviceExecutor.get(sysServices.RolloutService, null)
+			const result = await this.serviceExecutor.get(RolloutService, null)
 			const rolloutActions = new Map<RolloutType, RolloutAction>()
 			for (const rollout of result.rollouts) {
 				const rolloutType = assertNotNull(getAsEnumValue(RolloutType, rollout.rolloutType))

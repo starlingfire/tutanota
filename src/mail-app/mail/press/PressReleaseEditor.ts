@@ -7,7 +7,7 @@ import { isMailAddress } from "../../../utils/FormatUtils"
 import { UserError } from "../../../common/api/main/UserError"
 import { showUserError } from "../../../common/misc/ErrorHandlerImpl"
 import type { MailboxDetail } from "../../../common/mailFunctionality/MailboxModel.js"
-import { Keys, MailMethod, TabIndex } from "@tutao/app-env"
+import { Keys, TabIndex } from "@tutao/app-env"
 import { progressIcon } from "../../../ui/base/Icon"
 import { Editor } from "../../../ui/editor/Editor"
 import { getHtmlSanitizer, HtmlSanitizer } from "../../../ui/utils/HtmlSanitizer"
@@ -18,6 +18,7 @@ import { RichTextToolbar } from "../../../ui/base/RichTextToolbar.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import { getDefaultSender } from "../../../common/mailFunctionality/SharedMailUtils.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
+import { MailMethod } from "@tutao/entities/tutanota"
 
 type PressContact = {
 	email: string

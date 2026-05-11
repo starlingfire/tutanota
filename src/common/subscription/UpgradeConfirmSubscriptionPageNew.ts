@@ -2,7 +2,7 @@ import m, { Children, ClassComponent, Vnode } from "mithril"
 import { Dialog } from "../../ui/base/Dialog"
 import { lang, MaybeTranslation } from "../../ui/utils/LanguageViewModel"
 import { formatPrice, formatPriceWithInfo, getPaymentMethodName, PaymentInterval } from "./utils/PriceUtils"
-import { AccountType, AvailablePlanType, Const, isIOSApp, PaymentMethodType, PlanType, SessionType } from "@tutao/app-env"
+import { Const, isIOSApp, SessionType } from "@tutao/app-env"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
 import * as restError from "@tutao/rest-client/error"
 import {
@@ -34,6 +34,7 @@ import { WizardStepComponentAttrs } from "../../ui/base/wizard/WizardStep"
 import { AllIcons } from "../../ui/base/Icon"
 import { layout_size, px } from "../../ui/size"
 import { SignupFlowStage, SignupFlowUsageTestController } from "./usagetest/UpgradeSubscriptionWizardUsageTestUtils"
+import { AccountType, AvailablePlanType, PaymentMethodType, PlanType } from "@tutao/entities/sys"
 
 export class UpgradeConfirmSubscriptionPageNew implements ClassComponent<WizardStepComponentAttrs<SignupViewModel>> {
 	private iconByPlanType: Record<AvailablePlanType, AllIcons> = {

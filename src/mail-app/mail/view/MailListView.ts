@@ -18,7 +18,7 @@ import { generateMailFile, getMailExportMode } from "../export/Exporter"
 import { deduplicateFilenames } from "../../../ui/utils/FileUtils"
 import { downloadMailBundle } from "../export/Bundler"
 import { ListColumnWrapper } from "../../../ui/ListColumnWrapper"
-import { assertMainOrNode, MailSetKind, SystemFolderType } from "@tutao/app-env"
+import { assertMainOrNode } from "@tutao/app-env"
 import { MailViewModel } from "./MailViewModel.js"
 import { List, ListAttrs, ListSwipeDecision, MultiselectMode, RenderConfig, SwipeConfiguration } from "../../../ui/base/List.js"
 import ColumnEmptyMessageBox from "../../../ui/base/ColumnEmptyMessageBox.js"
@@ -32,6 +32,7 @@ import { DropType } from "../../../ui/base/GuiUtils"
 import { ListElementListModel } from "../../../common/misc/ListElementListModel"
 import { generateExportFileName } from "../export/emlUtils.js"
 import { makeTrackedProgressMonitor } from "../../../common/api/common/utils/ProgressMonitor"
+import { MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

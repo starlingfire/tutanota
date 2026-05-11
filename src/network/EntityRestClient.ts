@@ -1,31 +1,6 @@
 import { type RestClient, restError } from "@tutao/rest-client"
 import { HttpMethod, MediaType, SuspensionBehavior } from "@tutao/rest-client/types"
-import {
-	_verifyType,
-	AttributeModel,
-	baseTypeRefs,
-	ClientModelUntypedInstance,
-	ClientTypeModel,
-	computePatchPayload,
-	elementIdPart,
-	Entity,
-	entityUpdateUtils,
-	expandId,
-	ListElementEntity,
-	LOAD_MULTIPLE_LIMIT,
-	POST_MULTIPLE_LIMIT,
-	ServerModelEncryptedParsedInstance,
-	ServerModelParsedInstance,
-	ServerModelUntypedInstance,
-	ServerTypeModel,
-	SomeEntity,
-	storageTypeRefs as storageTypeRefs,
-	sysTypeRefs,
-	Type,
-	TypeModelResolver,
-	TypeRef,
-	UntypedInstance,
-} from "../meta"
+import { AttributeModel, elementIdPart, expandId, LOAD_MULTIPLE_LIMIT, POST_MULTIPLE_LIMIT, Type, TypeRef } from "../meta"
 import { SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { assertNotNull, Category, downcast, lazy, Mapper, Nullable, ofClass, promiseMap, splitInChunks, syncMetrics } from "@tutao/utils"
 import { assertWorkerOrNode } from "@tutao/app-env"
@@ -44,6 +19,24 @@ import {
 	typeModelToRestPath,
 } from "@tutao/instance-pipeline"
 import { CryptoNetworkHelper } from "./CryptoNetworkHelper"
+import {
+	ClientModelUntypedInstance,
+	ClientTypeModel,
+	Entity,
+	ListElementEntity,
+	ServerModelEncryptedParsedInstance,
+	ServerModelParsedInstance,
+	ServerModelUntypedInstance,
+	ServerTypeModel,
+	SomeEntity,
+	UntypedInstance,
+} from "../meta/EntityTypes"
+import { _verifyType, TypeModelResolver } from "../instance-pipeline/EntityFunctions"
+import { PersistenceResourcePostReturnTypeRef } from "../entities/base/TypeRefs"
+import { computePatchPayload } from "../instance-pipeline/PatchGenerator"
+import { PatchListTypeRef } from "@tutao/entities/sys"
+import { EntityUpdateData } from "../instance-pipeline/EntityUpdateUtils"
+import { BlobServerUrl } from "../entities/storage/TypeRefs"
 
 assertWorkerOrNode()
 
@@ -184,11 +177,7 @@ export interface EntityRestInterface {
 	 * Must be called when entity events are received.
 	 * @return Similar to the events in the data parameter, but reduced by the events which are obsolete.
 	 */
-	entityEventsReceived(
-		events: readonly entityUpdateUtils.EntityUpdateData[],
-		batchId: Id,
-		groupId: Id,
-	): Promise<readonly entityUpdateUtils.EntityUpdateData[]>
+	entityEventsReceived(events: readonly EntityUpdateData[], batchId: Id, groupId: Id): Promise<readonly EntityUpdateData[]>
 }
 
 /**
@@ -495,7 +484,7 @@ export class EntityRestClient implements EntityRestInterface {
 			body: JSON.stringify(untypedInstance),
 			responseType: MediaType.Json,
 		})
-		const postReturnTypeModel = await this.typeModelResolver.resolveClientTypeReference(baseTypeRefs.PersistenceResourcePostReturnTypeRef)
+		const postReturnTypeModel = await this.typeModelResolver.resolveClientTypeReference(PersistenceResourcePostReturnTypeRef)
 		const untypedPersistencePostReturn = AttributeModel.removeNetworkDebuggingInfoIfNeeded<ClientModelUntypedInstance>(JSON.parse(persistencePostReturn))
 		return AttributeModel.getAttributeorNull<Id>(untypedPersistencePostReturn, "generatedId", postReturnTypeModel)
 	}
@@ -596,7 +585,7 @@ export class EntityRestClient implements EntityRestInterface {
 			env.networkDebugging,
 		)
 		// PatchList has no encrypted fields (sk == null)
-		const patchPayload = await this.instancePipeline.mapAndEncrypt(sysTypeRefs.PatchListTypeRef, patchList, null)
+		const patchPayload = await this.instancePipeline.mapAndEncrypt(PatchListTypeRef, patchList, null)
 		await this.restClient.request(path, HttpMethod.PATCH, {
 			baseUrl: options?.baseUrl,
 			queryParams,
@@ -699,11 +688,7 @@ export class EntityRestClient implements EntityRestInterface {
 	/**
 	 * for the admin area (no cache available)
 	 */
-	entityEventsReceived(
-		events: readonly entityUpdateUtils.EntityUpdateData[],
-		_batchId: Id,
-		_groupId: Id,
-	): Promise<readonly entityUpdateUtils.EntityUpdateData[]> {
+	entityEventsReceived(events: readonly EntityUpdateData[], _batchId: Id, _groupId: Id): Promise<readonly EntityUpdateData[]> {
 		return Promise.resolve(events)
 	}
 
@@ -715,11 +700,7 @@ export class EntityRestClient implements EntityRestInterface {
 		try {
 			return await promiseMap(Array.from(result), async (untypedPostReturn: any) => {
 				const sanitisedUntypedPostReturn = AttributeModel.removeNetworkDebuggingInfoIfNeeded<ServerModelUntypedInstance>(untypedPostReturn)
-				const parsedInstance = await this.instancePipeline.decryptAndMap(
-					baseTypeRefs.PersistenceResourcePostReturnTypeRef,
-					sanitisedUntypedPostReturn,
-					null,
-				)
+				const parsedInstance = await this.instancePipeline.decryptAndMap(PersistenceResourcePostReturnTypeRef, sanitisedUntypedPostReturn, null)
 				return parsedInstance.generatedId as Id // is null for customIds
 			})
 		} catch (e) {
@@ -734,7 +715,7 @@ export class EntityRestClient implements EntityRestInterface {
  * that might occur only for a single blob server, the next server is tried.
  * Throws in all other cases.
  */
-export async function tryServers<T>(servers: storageTypeRefs.BlobServerUrl[], mapper: Mapper<string, T>, errorMsg: string): Promise<T> {
+export async function tryServers<T>(servers: BlobServerUrl[], mapper: Mapper<string, T>, errorMsg: string): Promise<T> {
 	let index = 0
 	let error: Error | null = null
 	for (const server of servers) {

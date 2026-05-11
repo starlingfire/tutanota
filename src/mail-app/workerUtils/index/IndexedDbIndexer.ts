@@ -63,7 +63,7 @@ import { Indexer, IndexerInitParams } from "./Indexer"
 import { EncryptedDbWrapper } from "../../../common/api/worker/search/EncryptedDbWrapper"
 import { DateProvider } from "../../../utils/DateProvider"
 import { IndexingNotSupportedError } from "../../../common/api/common/error/IndexingNotSupportedError"
-import { OutOfSyncError } from "../../../local-store/OutOfSyncError"
+import { OutOfSyncError } from "../../../app-env/OutOfSyncError"
 
 export type InitParams = {
 	user: sysTypeRefs.User

@@ -36,7 +36,8 @@ import { UserError } from "../../../common/api/main/UserError"
 import { MoveCycleError } from "../../../common/api/common/error/MoveCycleError"
 import { MoveToTrashError } from "../../../common/api/common/error/MoveToTrashError"
 import { MoveDestinationIsSourceError } from "../../../common/api/common/error/MoveDestinationIsSourceError"
-import { FileReference, isWebFile, WebFile } from "../../../ui/utils/FileUtils"
+import { FileReference, isWebFile } from "../../../ui/utils/FileUtils"
+import { WebFile } from "../../../entities/tutanota/Utils"
 
 export interface RegularFolder {
 	type: DriveFolderType.Regular

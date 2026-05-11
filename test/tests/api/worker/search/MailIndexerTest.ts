@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { DAY_IN_MILLIS, FULL_INDEXED_TIMESTAMP, GroupType, MailState, NOTHING_INDEXED_TIMESTAMP } from "../../../../../src/app-env"
+import { DAY_IN_MILLIS, FULL_INDEXED_TIMESTAMP, GroupType, NOTHING_INDEXED_TIMESTAMP } from "../../../../../src/app-env"
 import {
 	ClientTypeModelResolver,
 	constructMailSetEntryId,
@@ -32,6 +32,7 @@ import { MailIndexerBackend, MailWithDetailsAndAttachments } from "../../../../.
 import { SearchIndexStateInfo } from "../../../../../src/common/api/worker/search/SearchTypes"
 import * as restError from "@tutao/rest-client/error"
 import { ProgressMonitor } from "@tutao/network"
+import { MailState } from "../../../../../src/entities/tutanota"
 
 class FixedDateProvider implements DateProvider {
 	now: number

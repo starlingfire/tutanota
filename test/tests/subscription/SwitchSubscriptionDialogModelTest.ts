@@ -4,7 +4,7 @@ import { SwitchSubscriptionDialogModel } from "../../../src/common/subscription/
 import { PaymentInterval } from "../../../src/common/subscription/utils/PriceUtils.js"
 import { createTestEntity } from "../TestUtils.js"
 import { sysTypeRefs } from "../../../src/meta"
-import { AccountType, BookingItemFeatureType, PlanType } from "../../../src/app-env"
+import { AccountType, BookingItemFeatureType, PlanType } from "../../../src/entities/sys"
 
 o.spec("SwitchSubscriptionDialogModelTest", function () {
 	const paidPlanType = PlanType.Premium

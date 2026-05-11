@@ -2,7 +2,7 @@ import m, { Children, Vnode } from "mithril"
 import { ViewSlider } from "../../../ui/nav/ViewSlider.js"
 import { ColumnType, ViewColumn } from "../../../ui/base/ViewColumn"
 import { InfoLink, lang, TranslationKey } from "../../../ui/utils/LanguageViewModel"
-import { assertMainOrNode, FeatureType, isApp, isBrowser, Keys, MailReportType, MailSetKind, ProgrammingError, UpgradePromptType } from "@tutao/app-env"
+import { assertMainOrNode, FeatureType, isApp, isBrowser, Keys, ProgrammingError, UpgradePromptType } from "@tutao/app-env"
 import { keyManager, Shortcut } from "../../../ui/utils/KeyManager"
 import { getElementId, getIds, isSameId, isSameTypeRef, SimpleMoveMailTarget, tutanotaTypeRefs, TypeRef } from "../../../meta"
 import { SearchListView, SearchListViewAttrs } from "./SearchListView"
@@ -115,6 +115,7 @@ import { deviceConfig } from "../../../common/misc/DeviceConfig"
 import { CalendarInfo } from "../../../calendar-app/calendar/model/CalendarModel"
 
 import { PosRect } from "../../../native-bridge/shared/PosRect"
+import { MailReportType, MailSetKind } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

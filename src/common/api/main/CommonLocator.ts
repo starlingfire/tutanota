@@ -71,7 +71,7 @@ import { KeyVerificationFacade } from "../../../base/facades/lazy/KeyVerificatio
 import { SearchToken } from "../common/utils/QueryTokenUtils"
 import type { CalendarInviteHandler } from "../../../calendar-app/calendar/view/CalendarInvites"
 import { GroupSettingsModel } from "../../sharing/model/GroupSettingsModel"
-import { PublicEncryptionKeyProvider } from "../../../base/crypto/PublicEncryptionKeyProvider"
+import PublicEncryptionKeyProvider from "../../../base/crypto/PublicEncryptionKeyProvider"
 import { IdentityKeyCreator } from "../../../base/crypto/IdentityKeyCreator"
 import { PublicIdentityKeyProvider } from "../../../base/crypto/PublicIdentityKeyProvider"
 import type { WhitelabelThemeGenerator } from "../../../ui/WhitelabelThemeGenerator"

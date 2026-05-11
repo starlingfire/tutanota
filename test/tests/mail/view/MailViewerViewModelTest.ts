@@ -17,7 +17,7 @@ import { SearchModel } from "../../../../src/mail-app/search/model/SearchModel.j
 import { MailFacade } from "../../../../src/common/api/worker/facades/lazy/MailFacade.js"
 import { FileController } from "../../../../src/common/file/FileController.js"
 import { createTestEntity } from "../../TestUtils.js"
-import { EncryptionAuthStatus, ExternalImageRule, isBrowser, MailAuthenticationStatus, MailPhishingStatus, MailState } from "../../../../src/app-env"
+import { EncryptionAuthStatus, isBrowser, MailAuthenticationStatus } from "../../../../src/app-env"
 import { CryptoFacade } from "../../../../src/base/crypto/CryptoFacade.js"
 import { ContactImporter } from "../../../../src/mail-app/contacts/ContactImporter.js"
 import { MailboxDetail, MailboxModel } from "../../../../src/common/mailFunctionality/MailboxModel.js"
@@ -30,6 +30,7 @@ import { UndoModel } from "../../../../src/mail-app/UndoModel"
 import { CommonSystemFacade } from "../../../../src/native-bridge/common/generatedipc/CommonSystemFacade.js"
 import { unsubscribe } from "../../../../src/mail-app/mail/view/MailViewerUtils"
 import { TransferProgressDispatcher } from "../../../../src/common/api/main/TransferProgressDispatcher"
+import { ExternalImageRule, MailPhishingStatus, MailState } from "../../../../src/entities/tutanota"
 
 o.spec("MailViewerViewModel", function () {
 	let mail: tutanotaTypeRefs.Mail

@@ -1,7 +1,7 @@
 import o, { assertThrows, verify } from "@tutao/otest"
 import { MailFacade, phishingMarkerValue, validateMimeTypesForAttachments } from "../../../../../src/common/api/worker/facades/lazy/MailFacade.js"
 import { DataFile, elementIdPart, getElementId, Recipient, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../../../../src/meta"
-import { CryptoProtocolVersion, GroupType, MailAuthenticationStatus, MAX_NBR_OF_MAILS_SYNC_OPERATION, ReportedMailFieldType } from "../../../../../src/app-env"
+import { CryptoProtocolVersion, GroupType, MailAuthenticationStatus } from "../../../../../src/app-env"
 import { matchers, object, when } from "testdouble"
 import { CryptoFacade } from "../../../../../src/base/crypto/CryptoFacade.js"
 import { IServiceExecutor } from "../../../../../src/network/ServiceRequest.js"
@@ -14,7 +14,7 @@ import { downcast, KeyVersion, lazyNumberRange } from "@tutao/utils"
 import { ProgrammingError } from "@tutao/app-env"
 import { createTestEntity } from "../../../TestUtils.js"
 import { KeyLoaderFacade } from "../../../../../src/base/crypto/KeyLoaderFacade.js"
-import { PublicEncryptionKeyProvider } from "../../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "../../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
 import { AesKey, CryptoWrapper, VersionedEncryptedKey } from "@tutao/crypto"
 import { RecipientsNotFoundError } from "../../../../../src/network/error/RecipientsNotFoundError"
 import { KeyVerificationMismatchError } from "../../../../../src/network/error/KeyVerificationMismatchError"
@@ -22,6 +22,7 @@ import { SpamClassifier } from "../../../../../src/mail-app/workerUtils/spamClas
 
 import { CacheStorage } from "../../../../../src/local-store/CacheStorage"
 import { OwnerEncSessionKeyProvider } from "@tutao/instance-pipeline"
+import { MAX_NBR_OF_MAILS_SYNC_OPERATION, ReportedMailFieldType } from "../../../../../src/entities/tutanota"
 
 o.spec("MailFacade test", function () {
 	let facade: MailFacade

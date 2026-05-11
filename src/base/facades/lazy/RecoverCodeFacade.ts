@@ -1,6 +1,6 @@
 import { assertNotNull, KeyVersion, uint8ArrayToHex } from "@tutao/utils"
 import { LoginFacade } from "../LoginFacade.js"
-import { asKdfType, assertWorkerOrNode } from "@tutao/app-env"
+import { assertWorkerOrNode } from "@tutao/app-env"
 import {
 	Aes256Key,
 	aes256RandomKey,
@@ -16,7 +16,8 @@ import {
 import { EntityClient } from "../../../network/EntityClient.js"
 import { UserFacade } from "../UserFacade.js"
 import { KeyLoaderFacade } from "../../crypto/KeyLoaderFacade.js"
-import { sysTypeRefs } from "../../../meta"
+import { createRecoverCode, RecoverCodeTypeRef, User } from "@tutao/entities/sys"
+import { asKdfType } from "../../crypto/Constants"
 
 assertWorkerOrNode()
 
@@ -75,12 +76,12 @@ export class RecoverCodeFacade {
 			authVerifier: createAuthVerifierAsBase64Url(passphraseKey),
 		}
 
-		const recoveryCodeEntity = await this.entityClient.load(sysTypeRefs.RecoverCodeTypeRef, recoverCodeId, { extraHeaders })
+		const recoveryCodeEntity = await this.entityClient.load(RecoverCodeTypeRef, recoverCodeId, { extraHeaders })
 		const userGroupKey = await this.keyLoaderFacade.loadSymUserGroupKey(cryptoUtils.parseKeyVersion(recoveryCodeEntity.userKeyVersion))
 		return decryptKey(userGroupKey, recoveryCodeEntity.userEncRecoverCode)
 	}
 
-	private async getPassphraseKey(user: sysTypeRefs.User, passphrase: string) {
+	private async getPassphraseKey(user: User, passphrase: string) {
 		const passphraseKeyData = {
 			kdfType: asKdfType(user.kdfVersion),
 			passphrase,
@@ -99,7 +100,7 @@ export class RecoverCodeFacade {
 		const { userEncRecoverCode, userKeyVersion, recoverCodeEncUserGroupKey, hexCode, recoveryCodeVerifier } = this.generateRecoveryCode(
 			this.userFacade.getCurrentUserGroupKey(),
 		)
-		const recoverPasswordEntity = sysTypeRefs.createRecoverCode({
+		const recoverPasswordEntity = createRecoverCode({
 			userEncRecoverCode: userEncRecoverCode,
 			userKeyVersion: String(userKeyVersion),
 			recoverCodeEncUserGroupKey: recoverCodeEncUserGroupKey,

@@ -1,13 +1,13 @@
-import { assertWorkerOrNode, ProgrammingError, PublicKeyIdentifierType, TutanotaError } from "@tutao/app-env"
+import { assertWorkerOrNode, ProgrammingError, TutanotaError } from "@tutao/app-env"
 import { assertNotNull, KeyVersion, lazyAsync } from "@tutao/utils"
 import { EntityClient } from "../../network/EntityClient.js"
 import { UserFacade } from "../facades/UserFacade.js"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { AsymmetricCryptoFacade } from "./AsymmetricCryptoFacade.js"
-import { AesKey, cryptoUtils, CryptoWrapper, VersionedEncryptedKey, VersionedKey } from "@tutao/crypto"
+import { AesKey, cryptoUtils, CryptoWrapper, PublicKeyIdentifierType, VersionedEncryptedKey, VersionedKey } from "@tutao/crypto"
 import { brandKeyMac, KeyAuthenticationFacade } from "../../network/KeyAuthenticationFacade.js"
-import { sysTypeRefs } from "../../meta"
 import { CacheManagementInterface } from "../../local-store/CacheManagementInterface.js"
+import { Group, PubEncKeyData, UserTypeRef } from "@tutao/entities/sys"
 
 assertWorkerOrNode()
 
@@ -34,7 +34,7 @@ export class AdminKeyLoaderFacade {
 	 * member and decrypting group key with that.
 	 */
 	async getCurrentGroupKeyViaUser(groupId: Id, viaUser: Id): Promise<VersionedKey> {
-		const user = await this.entityClient.load(sysTypeRefs.UserTypeRef, viaUser)
+		const user = await this.entityClient.load(UserTypeRef, viaUser)
 		const membership = user.memberships.find((m) => m.group === groupId)
 		if (membership == null) {
 			throw new Error(`User doesn't have this group membership! User: ${viaUser} groupId: ${groupId}`)
@@ -61,7 +61,7 @@ export class AdminKeyLoaderFacade {
 	/**
 	 * @returns true if the group currently has an adminEncGKey. This may be an asymmetrically encrypted one.
 	 */
-	hasAdminEncGKey(group: sysTypeRefs.Group) {
+	hasAdminEncGKey(group: Group) {
 		return (group.adminGroupEncGKey != null && group.adminGroupEncGKey.length !== 0) || group.pubAdminGroupEncGKey != null
 	}
 
@@ -103,11 +103,7 @@ export class AdminKeyLoaderFacade {
 		}
 	}
 
-	private async decryptViaSymmetricAdminGKey(
-		group: sysTypeRefs.Group,
-		encryptedGroupKey: VersionedEncryptedKey,
-		encryptedKeyVersion: KeyVersion,
-	): Promise<VersionedKey> {
+	private async decryptViaSymmetricAdminGKey(group: Group, encryptedGroupKey: VersionedEncryptedKey, encryptedKeyVersion: KeyVersion): Promise<VersionedKey> {
 		const requiredAdminGroupKey = await this.keyLoaderFacade.loadSymGroupKey(assertNotNull(group.admin), encryptedGroupKey.encryptingKeyVersion)
 		const decryptedKey = this.cryptoWrapper.decryptKey(requiredAdminGroupKey, encryptedGroupKey.key)
 		return { object: decryptedKey, version: encryptedKeyVersion }
@@ -118,7 +114,7 @@ export class AdminKeyLoaderFacade {
 	 * @param pubAdminEncUserKeyData some version of the group key encrypted with some version of the public admin group key. This can be the current one from the group or one of the former group keys.
 	 * @private
 	 */
-	private async decryptViaAsymmetricAdminGKey(userGroup: sysTypeRefs.Group, pubAdminEncUserKeyData: sysTypeRefs.PubEncKeyData): Promise<VersionedKey> {
+	private async decryptViaAsymmetricAdminGKey(userGroup: Group, pubAdminEncUserKeyData: PubEncKeyData): Promise<VersionedKey> {
 		const requiredAdminGroupKeyPair = await this.keyLoaderFacade.loadKeypair(
 			assertNotNull(userGroup.admin),
 			cryptoUtils.parseKeyVersion(pubAdminEncUserKeyData.recipientKeyVersion),
@@ -141,7 +137,7 @@ export class AdminKeyLoaderFacade {
 		return versionedDecryptedUserGroupKey
 	}
 
-	private async verifyUserGroupKeyMac(pubEncKeyData: sysTypeRefs.PubEncKeyData, userGroup: sysTypeRefs.Group, receivedUserGroupKey: VersionedKey) {
+	private async verifyUserGroupKeyMac(pubEncKeyData: PubEncKeyData, userGroup: Group, receivedUserGroupKey: VersionedKey) {
 		const givenUserGroupKeyMac = brandKeyMac(assertNotNull(pubEncKeyData.symKeyMac))
 
 		// The given mac is authenticated by the previous user group key, so we can get the version from there.

@@ -1,3 +1,3 @@
 /* generated file, don't edit. */
 
-export type { ContactPhoneNumberType } from "@tutao/app-env"
+export { ContactPhoneNumberType } from "@tutao/entities/tutanota"

@@ -8,7 +8,7 @@ import { BannerButtonAttrs, BannerType, InfoBanner } from "../../../ui/base/Info
 import { Icons } from "../../../ui/base/icons/Icons.js"
 import { RecipientButton } from "../../../ui/base/RecipientButton.js"
 import { createAsyncDropdown, createDropdown, DropdownButtonAttrs } from "../../../ui/base/Dropdown.js"
-import { Keys, MailAuthenticationStatus, NewsletterBannerRule, TabIndex, TimeFormat } from "@tutao/app-env"
+import { Keys, MailAuthenticationStatus, TabIndex, TimeFormat } from "@tutao/app-env"
 import { Icon, progressIcon } from "../../../ui/base/Icon.js"
 import { formatDateWithWeekday, formatDateWithWeekdayAndYear, formatStorageSize, formatTime } from "../../../ui/utils/Formatter.js"
 import { Button, ButtonType } from "../../../ui/base/Button.js"
@@ -34,7 +34,8 @@ import { EventBanner, EventBannerAttrs } from "./EventBanner"
 import { getGroupColors } from "../../../common/misc/GroupColors"
 import { getTimeFormatForUser } from "../../../common/api/common/utils/UserUtils"
 import { LabelsPopupViewModel } from "./LabelsPopupViewModel"
-import { InboxRuleType, isAndroidApp, isDesktop, isIOSApp } from "@tutao/app-env"
+import { isAndroidApp, isDesktop, isIOSApp } from "@tutao/app-env"
+import { InboxRuleType, NewsletterBannerRule } from "@tutao/entities/tutanota"
 
 export type MailAddressDropdownCreator = (args: {
 	mailAddress: MailAddressAndName

@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { assertMainOrNode, BookingItemFeatureType, FeatureType, GroupType, UpgradePromptType } from "@tutao/app-env"
+import { assertMainOrNode, FeatureType, GroupType, UpgradePromptType } from "@tutao/app-env"
 import { Dialog } from "../../../ui/base/Dialog.js"
 import type { ValidationResult } from "../../../common/settings/SelectMailAddressForm.js"
 import { SelectMailAddressForm } from "../../../common/settings/SelectMailAddressForm.js"
@@ -18,6 +18,7 @@ import { locator } from "../../../common/api/main/CommonLocator.js"
 import { EmailDomainData, getAvailableDomains } from "../../../common/settings/mailaddress/MailAddressesUtils.js"
 import { getAvailablePlansWithTemplates, toFeatureType } from "../../../common/subscription/utils/SubscriptionUtils.js"
 import { MoreInfoLink } from "../../../common/misc/news/MoreInfoLink.js"
+import { BookingItemFeatureType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

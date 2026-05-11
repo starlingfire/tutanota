@@ -1,6 +1,5 @@
 import { NewsListItem } from "../NewsListItem.js"
 import m, { Children } from "mithril"
-import { tutanotaTypeRefs } from "../../../../meta"
 import { InfoLink, lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { Dialog } from "../../../../ui/base/Dialog.js"
 import { Button, ButtonAttrs, ButtonType } from "../../../../ui/base/Button.js"
@@ -9,6 +8,7 @@ import { UsageTestModel } from "../../UsageTestModel.js"
 import { MoreInfoLink } from "../MoreInfoLink.js"
 import { Checkbox, CheckboxAttrs } from "../../../../ui/base/Checkbox"
 import { locator } from "../../../api/main/CommonLocator"
+import { NewsId } from "@tutao/entities/tutanota"
 
 /**
  * News item that informs users about the usage data opt-in.
@@ -25,7 +25,7 @@ export class UsageOptInNews implements NewsListItem {
 		return Promise.resolve(locator.usageTestModel.showOptInIndicator())
 	}
 
-	render(newsId: tutanotaTypeRefs.NewsId): Children {
+	render(newsId: NewsId): Children {
 		const closeAction = (optedIn?: boolean) => {
 			this.newsModel
 				.acknowledgeNews(newsId.newsItemId)

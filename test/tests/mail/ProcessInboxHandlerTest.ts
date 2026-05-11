@@ -1,7 +1,6 @@
 import o from "@tutao/otest"
 import { matchers, object, verify, when } from "testdouble"
 import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
-import { MailSetKind, ProcessingState, SpamDecision } from "../../../src/app-env"
 import { ClientClassifierType } from "../../../src/common/api/common/ClientClassifierType"
 import { assertNotNull, delay } from "@tutao/utils"
 import { MailFacade } from "../../../src/common/api/worker/facades/lazy/MailFacade"
@@ -14,6 +13,7 @@ import { MailboxDetail } from "../../../src/common/mailFunctionality/MailboxMode
 import { LoginController } from "../../../src/common/api/main/LoginController"
 import { CryptoFacade } from "../../../src/base/crypto/CryptoFacade"
 import * as restError from "@tutao/rest-client/error"
+import { MailSetKind, ProcessingState, SpamDecision } from "../../../src/entities/tutanota"
 
 const { captor, anything } = matchers
 

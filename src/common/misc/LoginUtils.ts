@@ -16,8 +16,9 @@ import { Params } from "mithril"
 import { LoginState } from "../login/LoginViewModel.js"
 import { showApprovalNeededMessageDialog } from "./ApprovalNeededMessageDialog.js"
 import { deviceConfig } from "./DeviceConfig"
-import { ApprovalStatus, AvailablePlans, AvailablePlanType, NewBusinessPlans, SubscriptionType } from "@tutao/app-env"
+import { ApprovalStatus } from "@tutao/app-env"
 import { CacheMode } from "../../network/EntityRestClient"
+import { AvailablePlans, AvailablePlanType, NewBusinessPlans, SubscriptionType } from "@tutao/entities/sys"
 
 function getAccountAgeInMs(customer: sysTypeRefs.Customer) {
 	return new Date().getTime() - generatedIdToTimestamp(customer._id)

@@ -1,6 +1,5 @@
 import { InfoLink, lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
 import { makeInvitationCalendarFile } from "../export/CalendarExporter.js"
-import { CalendarAttendeeStatus, MailMethod, mailMethodToCalendarMethod } from "@tutao/app-env"
 import { getTimeZone } from "../../../common/calendar/date/CalendarUtils.js"
 import { getAttendeeStatus, tutanotaTypeRefs } from "../../../meta"
 import { difference, noOp, ofClass } from "@tutao/utils"
@@ -13,6 +12,7 @@ import { calendarAttendeeStatusSymbol, eventInviteEmailTypeToCalendarAttendeeSta
 import { RecipientField } from "../../../common/mailFunctionality/SharedMailUtils.js"
 import { getLocationUrl } from "../gui/eventpopup/EventPreviewView"
 import { ProgrammingError } from "@tutao/app-env"
+import { CalendarAttendeeStatus, MailMethod, mailMethodToCalendarMethod } from "@tutao/entities/tutanota"
 
 export class CalendarNotificationSender {
 	/** Used for knowing how many emails are in the process of being sent. */

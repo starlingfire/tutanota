@@ -7,7 +7,7 @@ import {
 	sysTypeRefs,
 	tutanotaTypeRefs,
 } from "../../../../../meta"
-import { ArchiveDataType, assertWorkerOrNode } from "@tutao/app-env"
+import { assertWorkerOrNode } from "@tutao/app-env"
 import { BulkMailLoader, MailWithMailDetails } from "../../../../../mail-app/workerUtils/index/BulkMailLoader.js"
 import { BlobFacade } from "./BlobFacade.js"
 import { CryptoFacade } from "../../../../../base/crypto/CryptoFacade.js"
@@ -16,6 +16,7 @@ import { assertNotNull, isNotNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { BlobAccessTokenFacade } from "../../../../../network/BlobAccessTokenFacade"
 import { SuspensionBehavior } from "@tutao/rest-client/types"
+import { ArchiveDataType } from "@tutao/entities/sys"
 
 assertWorkerOrNode()
 

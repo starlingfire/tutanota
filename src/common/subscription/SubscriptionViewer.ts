@@ -1,20 +1,5 @@
 import m, { Children } from "mithril"
-import {
-	AccountType,
-	AccountTypeNames,
-	ApprovalStatus,
-	assertMainOrNode,
-	AvailablePlans,
-	BookingItemFeatureType,
-	Const,
-	isIOSApp,
-	LegacyPlans,
-	NewPaidPlans,
-	OperationType,
-	PaymentMethodType,
-	PlanType,
-	UpgradePromptType,
-} from "@tutao/app-env"
+import { ApprovalStatus, assertMainOrNode, Const, isIOSApp, OperationType, UpgradePromptType } from "@tutao/app-env"
 import { elementIdPart, entityUpdateUtils, GENERATED_MAX_ID, getEtId, getPaymentMethodType, sysServices, sysTypeRefs } from "../../meta"
 import { assertNotNull, base64ExtToBase64, base64ToUint8Array, downcast, incrementDate, neverNull, promiseMap, stringToBase64 } from "@tutao/utils"
 import { InfoLink, lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
@@ -69,6 +54,16 @@ import type { UpdatableSettingsViewer } from "../settings/Interfaces.js"
 import { client } from "../../app-env/boot/ClientDetector.js"
 import { ProgrammingError } from "@tutao/app-env"
 import { showUserSatisfactionDialogAfterUpgrade } from "../ratings/UserSatisfactionUtils"
+import {
+	AccountType,
+	AccountTypeNames,
+	AvailablePlans,
+	BookingItemFeatureType,
+	LegacyPlans,
+	NewPaidPlans,
+	PaymentMethodType,
+	PlanType,
+} from "@tutao/entities/sys"
 
 assertMainOrNode()
 const DAY = 1000 * 60 * 60 * 24

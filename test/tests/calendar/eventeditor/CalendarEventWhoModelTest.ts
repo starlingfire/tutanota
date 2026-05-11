@@ -2,7 +2,7 @@ import o from "@tutao/otest"
 import { Recipient, RecipientType, sysTypeRefs, tutanotaTypeRefs } from "../../../../src/meta"
 import { matchers, object, replace, verify, when } from "testdouble"
 import { RecipientsModel } from "../../../../src/common/api/main/RecipientsModel.js"
-import { CalendarAttendeeStatus, PresentableKeyVerificationState, ShareCapability } from "../../../../src/app-env"
+import { PresentableKeyVerificationState, ShareCapability } from "../../../../src/app-env"
 import { UserController } from "../../../../src/common/api/main/UserController.js"
 import { CalendarOperation, EventType } from "../../../../src/calendar-app/calendar/gui/eventeditor-model/CalendarEventModel.js"
 import {
@@ -28,7 +28,8 @@ import { ProgrammingError } from "@tutao/app-env"
 import { createTestEntity } from "../../TestUtils.js"
 import { SendMailModel } from "../../../../src/common/mailFunctionality/SendMailModel.js"
 import { CalendarEventWhoModel } from "../../../../src/calendar-app/calendar/gui/eventeditor-model/CalendarEventWhoModel.js"
-import { AccountType } from "../../../../src/app-env"
+import { CalendarAttendeeStatus } from "../../../../src/entities/tutanota"
+import { AccountType } from "../../../../src/entities/sys"
 
 type CalendarEvent = tutanotaTypeRefs.CalendarEvent
 const CalendarEventAttendeeTypeRef = tutanotaTypeRefs.CalendarEventAttendeeTypeRef

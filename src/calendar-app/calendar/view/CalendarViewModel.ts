@@ -21,7 +21,6 @@ import {
 	EndType,
 	EXTERNAL_CALENDAR_SYNC_INTERVAL,
 	GroupType,
-	NewPaidPlans,
 	OperationType,
 	ProgrammingError,
 	TimeFormat,
@@ -76,6 +75,7 @@ import { CalendarSidebarRowIconData } from "../gui/CalendarSidebarRow"
 import { Time } from "../../../common/calendar/date/Time"
 import { getTimeFormatForUser } from "../../../common/api/common/utils/UserUtils"
 import { ProgressMonitorInterface } from "../../../network/ProgressMonitorInterface"
+import { NewPaidPlans } from "@tutao/entities/sys"
 
 export interface EventWrapperFlags {
 	/**

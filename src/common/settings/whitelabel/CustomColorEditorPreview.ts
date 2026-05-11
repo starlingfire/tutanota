@@ -9,8 +9,8 @@ import { Icons } from "../../../ui/base/icons/Icons.js"
 import { ToggleButton } from "../../../ui/base/buttons/ToggleButton.js"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
-import { ProcessingState } from "@tutao/app-env"
 import { isApp, isDesktop } from "@tutao/app-env"
+import { ProcessingState } from "@tutao/entities/tutanota"
 
 export const BUTTON_WIDTH = 270
 

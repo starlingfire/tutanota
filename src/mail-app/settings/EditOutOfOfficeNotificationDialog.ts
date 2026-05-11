@@ -21,7 +21,8 @@ import { ofClass } from "@tutao/utils"
 import { DialogHeaderBarAttrs } from "../../ui/base/DialogHeaderBar"
 import { UpgradeRequiredError } from "../../common/api/main/UpgradeRequiredError.js"
 import { getStartOfTheWeekOffsetForUser } from "../../common/misc/weekOffset"
-import { OUT_OF_OFFICE_SUBJECT_PREFIX } from "@tutao/app-env"
+
+import { OUT_OF_OFFICE_SUBJECT_PREFIX } from "@tutao/entities/tutanota"
 
 export function showEditOutOfOfficeNotificationDialog(outOfOfficeNotification: tutanotaTypeRefs.OutOfOfficeNotification | null) {
 	const dialogModel = new EditOutOfOfficeNotificationDialogModel(

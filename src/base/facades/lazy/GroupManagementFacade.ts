@@ -1,5 +1,4 @@
-import { assertWorkerOrNode, CounterType, GroupType } from "@tutao/app-env"
-import { sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../../meta"
+import { assertWorkerOrNode } from "@tutao/app-env"
 import { freshVersioned, getFirstOrThrow, neverNull } from "@tutao/utils"
 import { CounterFacade } from "../../../network/CounterFacade.js"
 import { EntityClient } from "../../../network/EntityClient.js"
@@ -11,6 +10,33 @@ import { _encryptKeyWithVersionedKey, _encryptString, AesKey, CryptoWrapper, PQK
 import { IdentityKeyCreator } from "../../crypto/IdentityKeyCreator"
 import { AdminKeyLoaderFacade } from "../../crypto/AdminKeyLoaderFacade"
 import { CacheManagementInterface } from "../../../local-store/CacheManagementInterface"
+import { CounterType } from "@tutao/entities/monitor"
+import {
+	createMembershipAddData,
+	createMembershipRemoveData,
+	CustomerTypeRef,
+	Group,
+	GroupInfoTypeRef,
+	GroupType,
+	GroupTypeRef,
+	MembershipService,
+	User,
+} from "@tutao/entities/sys"
+import {
+	CalendarService,
+	ContactListGroupRoot,
+	ContactListGroupService,
+	createCreateMailGroupData,
+	createDeleteGroupData,
+	createInternalGroupData,
+	createUserAreaGroupData,
+	createUserAreaGroupDeleteData,
+	createUserAreaGroupPostData,
+	InternalGroupData,
+	MailGroupService,
+	TemplateGroupService,
+	UserAreaGroupData,
+} from "@tutao/entities/tutanota"
 
 assertWorkerOrNode()
 
@@ -28,7 +54,7 @@ export class GroupManagementFacade {
 		private readonly identityKeyCreator: IdentityKeyCreator,
 	) {}
 
-	async readUsedSharedMailGroupStorage(group: sysTypeRefs.Group): Promise<number> {
+	async readUsedSharedMailGroupStorage(group: Group): Promise<number> {
 		return this.counters.readCounterValue(CounterType.UserStorageLegacy, neverNull(group.customer), group._id)
 	}
 
@@ -54,13 +80,13 @@ export class GroupManagementFacade {
 
 		const mailEncMailboxSessionKey = this.cryptoWrapper.encryptKeyWithVersionedKey(mailGroupKey, mailboxSessionKey)
 
-		const data = tutanotaTypeRefs.createCreateMailGroupData({
+		const data = createCreateMailGroupData({
 			mailAddress,
 			encryptedName: this.cryptoWrapper.encryptString(mailGroupInfoSessionKey, name),
 			mailEncMailboxSessionKey: mailEncMailboxSessionKey.key,
 			groupData: mailGroupData,
 		})
-		const mailGroupPostOut = await this.serviceExecutor.post(tutanotaServices.MailGroupService, data)
+		const mailGroupPostOut = await this.serviceExecutor.post(MailGroupService, data)
 
 		await this.identityKeyCreator.createIdentityKeyPair(
 			mailGroupPostOut.mailGroup,
@@ -78,10 +104,10 @@ export class GroupManagementFacade {
 	 *
 	 * @param name Name of the group
 	 */
-	async generateUserAreaGroupData(name: string): Promise<tutanotaTypeRefs.UserAreaGroupData> {
+	async generateUserAreaGroupData(name: string): Promise<UserAreaGroupData> {
 		// adminGroup Is not set when generating new customer, then the admin group will be the admin of the customer
 		// adminGroupKey Is not set when generating calendar as normal user
-		const userGroup = await this.entityClient.load(sysTypeRefs.GroupTypeRef, this.userFacade.getUserGroupId())
+		const userGroup = await this.entityClient.load(GroupTypeRef, this.userFacade.getUserGroupId())
 		const adminGroupId = neverNull(userGroup.admin) // user group has always admin group
 
 		let adminGroupKey: VersionedKey | null = null
@@ -104,7 +130,7 @@ export class GroupManagementFacade {
 		const customerEncGroupInfoSessionKey = _encryptKeyWithVersionedKey(customerGroupKey, groupInfoSessionKey)
 		const groupEncGroupRootSessionKey = _encryptKeyWithVersionedKey(groupKey, groupRootSessionKey)
 
-		return tutanotaTypeRefs.createUserAreaGroupData({
+		return createUserAreaGroupData({
 			groupEncGroupRootSessionKey: groupEncGroupRootSessionKey.key,
 			customerEncGroupInfoSessionKey: customerEncGroupInfoSessionKey.key,
 			userEncGroupKey: userEncGroupKey.key,
@@ -117,13 +143,13 @@ export class GroupManagementFacade {
 		})
 	}
 
-	async createCalendar(name: string): Promise<{ user: sysTypeRefs.User; group: sysTypeRefs.Group }> {
+	async createCalendar(name: string): Promise<{ user: User; group: Group }> {
 		const groupData = await this.generateUserAreaGroupData(name)
-		const postData = tutanotaTypeRefs.createUserAreaGroupPostData({
+		const postData = createUserAreaGroupPostData({
 			groupData,
 		})
-		const postGroupData = await this.serviceExecutor.post(tutanotaServices.CalendarService, postData, { sessionKey: this.cryptoWrapper.aes256RandomKey() }) // we expect a session key to be defined as the entity is marked encrypted
-		const group = await this.entityClient.load(sysTypeRefs.GroupTypeRef, postGroupData.group)
+		const postGroupData = await this.serviceExecutor.post(CalendarService, postData, { sessionKey: this.cryptoWrapper.aes256RandomKey() }) // we expect a session key to be defined as the entity is marked encrypted
+		const group = await this.entityClient.load(GroupTypeRef, postGroupData.group)
 		const user = await this.cacheManagementFacade.reloadUser()
 
 		return { user, group }
@@ -131,11 +157,11 @@ export class GroupManagementFacade {
 
 	async createTemplateGroup(name: string): Promise<Id> {
 		const groupData = await this.generateUserAreaGroupData(name)
-		const serviceData = tutanotaTypeRefs.createUserAreaGroupPostData({
+		const serviceData = createUserAreaGroupPostData({
 			groupData,
 		})
 
-		const postGroupData = await this.serviceExecutor.post(tutanotaServices.TemplateGroupService, serviceData, {
+		const postGroupData = await this.serviceExecutor.post(TemplateGroupService, serviceData, {
 			sessionKey: this.cryptoWrapper.aes256RandomKey(),
 		}) // we expect a session key to be defined as the entity is marked encrypted
 
@@ -144,25 +170,25 @@ export class GroupManagementFacade {
 		return postGroupData.group
 	}
 
-	async createContactListGroup(name: string): Promise<sysTypeRefs.Group> {
+	async createContactListGroup(name: string): Promise<Group> {
 		const groupData = await this.generateUserAreaGroupData(name)
-		const serviceData = tutanotaTypeRefs.createUserAreaGroupPostData({
+		const serviceData = createUserAreaGroupPostData({
 			groupData,
 		})
-		const postGroupData = await this.serviceExecutor.post(tutanotaServices.ContactListGroupService, serviceData, {
+		const postGroupData = await this.serviceExecutor.post(ContactListGroupService, serviceData, {
 			sessionKey: this.cryptoWrapper.aes256RandomKey(),
 		}) // we expect a session key to be defined as the entity is marked encrypted
-		const group = await this.entityClient.load(sysTypeRefs.GroupTypeRef, postGroupData.group)
+		const group = await this.entityClient.load(GroupTypeRef, postGroupData.group)
 		await this.cacheManagementFacade.reloadUser()
 
 		return group
 	}
 
-	async deleteContactListGroup(groupRoot: tutanotaTypeRefs.ContactListGroupRoot) {
-		const serviceData = tutanotaTypeRefs.createUserAreaGroupDeleteData({
+	async deleteContactListGroup(groupRoot: ContactListGroupRoot) {
+		const serviceData = createUserAreaGroupDeleteData({
 			group: groupRoot._id,
 		})
-		await this.serviceExecutor.delete(tutanotaServices.ContactListGroupService, serviceData)
+		await this.serviceExecutor.delete(ContactListGroupService, serviceData)
 	}
 
 	/**
@@ -176,11 +202,11 @@ export class GroupManagementFacade {
 		adminGroupId: Id | null,
 		adminGroupKey: VersionedKey,
 		ownerGroupKey: VersionedKey,
-	): tutanotaTypeRefs.InternalGroupData {
+	): InternalGroupData {
 		const adminEncGroupKey = this.cryptoWrapper.encryptKeyWithVersionedKey(adminGroupKey, groupKey)
 		const ownerEncGroupInfoSessionKey = this.cryptoWrapper.encryptKeyWithVersionedKey(ownerGroupKey, groupInfoSessionKey)
 
-		return tutanotaTypeRefs.createInternalGroupData({
+		return createInternalGroupData({
 			pubRsaKey: null,
 			groupEncPrivRsaKey: null,
 			pubEccKey: keyPair.x25519KeyPair.publicKey,
@@ -202,41 +228,41 @@ export class GroupManagementFacade {
 		const customerId = this.userFacade.getUser()?.customer
 		if (!customerId) return [] // external users have no team groups
 
-		const customer = await this.entityClient.load(sysTypeRefs.CustomerTypeRef, customerId)
-		const teamGroupInfos = await this.entityClient.loadAll(sysTypeRefs.GroupInfoTypeRef, customer.teamGroups)
+		const customer = await this.entityClient.load(CustomerTypeRef, customerId)
+		const teamGroupInfos = await this.entityClient.loadAll(GroupInfoTypeRef, customer.teamGroups)
 		return teamGroupInfos.map((groupInfo) => groupInfo.group)
 	}
 
-	async addUserToGroup(user: sysTypeRefs.User, groupId: Id): Promise<void> {
+	async addUserToGroup(user: User, groupId: Id): Promise<void> {
 		const userGroupKey = await this.adminKeyLoaderFacade.getCurrentGroupKeyViaAdminEncGKey(user.userGroup.group)
 		const groupKey = await this.adminKeyLoaderFacade.getCurrentGroupKeyViaAdminEncGKey(groupId)
 		const symEncGKey = _encryptKeyWithVersionedKey(userGroupKey, groupKey.object)
-		const data = sysTypeRefs.createMembershipAddData({
+		const data = createMembershipAddData({
 			user: user._id,
 			group: groupId,
 			symEncGKey: symEncGKey.key,
 			groupKeyVersion: String(groupKey.version),
 			symKeyVersion: symEncGKey.encryptingKeyVersion.toString(),
 		})
-		await this.serviceExecutor.post(sysServices.MembershipService, data)
+		await this.serviceExecutor.post(MembershipService, data)
 	}
 
 	async removeUserFromGroup(userId: Id, groupId: Id): Promise<void> {
-		const data = sysTypeRefs.createMembershipRemoveData({
+		const data = createMembershipRemoveData({
 			user: userId,
 			group: groupId,
 		})
-		await this.serviceExecutor.delete(sysServices.MembershipService, data)
+		await this.serviceExecutor.delete(MembershipService, data)
 	}
 
-	async deactivateGroup(group: sysTypeRefs.Group, restore: boolean): Promise<void> {
-		const data = tutanotaTypeRefs.createDeleteGroupData({
+	async deactivateGroup(group: Group, restore: boolean): Promise<void> {
+		const data = createDeleteGroupData({
 			group: group._id,
 			restore,
 		})
 
 		if (group.type === GroupType.Mail) {
-			await this.serviceExecutor.delete(tutanotaServices.MailGroupService, data)
+			await this.serviceExecutor.delete(MailGroupService, data)
 		} else {
 			throw new Error("invalid group type for deactivation")
 		}

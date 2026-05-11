@@ -4,7 +4,7 @@ import { ImageWithOptionsDialog } from "../../../ui/dialogs/ImageWithOptionsDial
 import { client } from "../../../app-env/boot/ClientDetector.js"
 import { TranslationKeyType } from "../../../ui/utils/TranslationKey.js"
 import { locator } from "../../api/main/CommonLocator.js"
-import { NewPaidPlans, UpgradePromptType } from "@tutao/app-env"
+import { UpgradePromptType } from "@tutao/app-env"
 import { showUpgradeDialog } from "../../gui/nav/NavFunctions.js"
 import { windowFacade } from "../../misc/WindowFacade.js"
 import { progressIcon } from "../../../ui/base/Icon.js"
@@ -14,7 +14,7 @@ import { px } from "../../../ui/size.js"
 import { assertNotNull, last, neverNull } from "@tutao/utils"
 import { GENERATED_MAX_ID, sysTypeRefs } from "../../../meta"
 import { getReferralLink, ReferralLinkViewer } from "../../misc/news/items/ReferralLinkViewer"
-import { LegacyPrivatePlans, PlanType } from "@tutao/app-env"
+import { LegacyPrivatePlans, NewPaidPlans, PlanType } from "@tutao/entities/sys"
 
 interface SupportTutaPageAttrs {
 	dialog: Dialog

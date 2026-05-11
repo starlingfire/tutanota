@@ -1,17 +1,17 @@
 import { elementIdPart, tutanotaTypeRefs } from "../../../meta"
-import { ProcessingState } from "@tutao/app-env"
 import { isDomainName, isRegularExpression } from "../../../utils/FormatUtils"
 import { assertNotNull, asyncFind, Nullable } from "@tutao/utils"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import type { MailboxDetail } from "../../../common/mailFunctionality/MailboxModel.js"
 import type { SelectorItemList } from "../../../ui/base/DropDownSelector.js"
-import { assertMainOrNode, InboxRuleType, MailSetKind } from "@tutao/app-env"
+import { assertMainOrNode } from "@tutao/app-env"
 import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade.js"
 import { LoginController } from "../../../common/api/main/LoginController.js"
 import { getMailHeaders } from "./MailUtils.js"
 import { MailModel } from "./MailModel"
 import { UnencryptedProcessInboxDatum } from "./ProcessInboxHandler"
 import { ClientClassifierType } from "../../../common/api/common/ClientClassifierType"
+import { InboxRuleType, MailSetKind, ProcessingState } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

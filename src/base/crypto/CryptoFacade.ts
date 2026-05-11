@@ -12,34 +12,8 @@ import {
 	uint8ArrayToBase64,
 	Versioned,
 } from "@tutao/utils"
-import {
-	AccountType,
-	asCryptoProtoocolVersion,
-	assertWorkerOrNode,
-	BucketPermissionType,
-	CryptoProtocolVersion,
-	EncryptionAuthStatus,
-	GroupType,
-	PermissionType,
-	PresentableKeyVerificationState,
-	PublicKeyIdentifierType,
-	SYSTEM_GROUP_MAIL_ADDRESS,
-} from "@tutao/app-env"
-import {
-	assertEnumValue,
-	elementIdPart,
-	Entity,
-	getElementId,
-	getListId,
-	isSameId,
-	isSameTypeRef,
-	ServerModelEncryptedParsedInstance,
-	SomeEntity,
-	sysServices,
-	sysTypeRefs,
-	tutanotaTypeRefs,
-	TypeModelResolver,
-} from "../../meta"
+import { assertWorkerOrNode, CryptoProtocolVersion, EncryptionAuthStatus, PresentableKeyVerificationState } from "@tutao/app-env"
+import { assertEnumValue, elementIdPart, getElementId, getListId, isSameId, isSameTypeRef } from "../../meta"
 import { RestClientInterface, restError } from "@tutao/rest-client"
 import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
 import {
@@ -54,6 +28,7 @@ import {
 	isVersionedPqPublicKey,
 	keyToUint8Array,
 	PublicKey,
+	PublicKeyIdentifierType,
 	sha256Hash,
 	VersionedEncryptedKey,
 	VersionedKey,
@@ -65,7 +40,7 @@ import { UserFacade } from "../facades/UserFacade"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
 import { EntityAdapter, InstancePipeline, OwnerKeyProvider, SessionKeyResolver } from "@tutao/instance-pipeline"
 import { AsymmetricCryptoFacade, AuthenticateSenderReturnType } from "./AsymmetricCryptoFacade.js"
-import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "./PublicEncryptionKeyProvider.js"
 import { KeyRotationFacade } from "./KeyRotationFacade.js"
 import { KeyVerificationMismatchError } from "../../network/error/KeyVerificationMismatchError"
 import { NotFoundError } from "@tutao/rest-client/error"
@@ -74,12 +49,42 @@ import { CacheManagementInterface } from "../../local-store/CacheManagementInter
 import { InstanceSessionKeysCache } from "../../local-store/InstanceSessionKeysCache.js"
 import { CryptoNetworkHelper } from "../../network/CryptoNetworkHelper"
 import { EntityClient } from "../../network/EntityClient"
+import {
+	AccountType,
+	BucketPermission,
+	BucketPermissionTypeRef,
+	createInstanceSessionKey,
+	createUpdatePermissionKeyData,
+	createUpdateSessionKeysPostIn,
+	GroupType,
+	GroupTypeRef,
+	InstanceSessionKey,
+	Permission,
+	PermissionType,
+	PermissionTypeRef,
+	SYSTEM_GROUP_MAIL_ADDRESS,
+	UpdatePermissionKeyService,
+	UpdateSessionKeysService,
+} from "@tutao/entities/sys"
+import { TypeModelResolver } from "../../instance-pipeline/EntityFunctions"
+import { Entity, ServerModelEncryptedParsedInstance, SomeEntity } from "../../meta/EntityTypes"
+import { asCryptoProtoocolVersion, BucketPermissionType } from "./Constants"
+import {
+	createInternalRecipientKeyData,
+	createSymEncInternalRecipientKeyData,
+	File,
+	FileTypeRef,
+	InternalRecipientKeyData,
+	Mail,
+	MailTypeRef,
+	SymEncInternalRecipientKeyData,
+} from "@tutao/entities/tutanota"
 
 assertWorkerOrNode()
 
 type ResolvedSessionKeys = {
 	resolvedSessionKeyForInstance: AesKey
-	instanceSessionKeys: Array<sysTypeRefs.InstanceSessionKey>
+	instanceSessionKeys: Array<InstanceSessionKey>
 }
 
 export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResolver {
@@ -147,7 +152,7 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 				return this.decryptSessionKeyWithOwnerKey(instance._ownerEncSessionKey, gk)
 			} else {
 				// See PermissionType jsdoc for more info on permissions
-				const permissions = await this.entityClient.loadAll(sysTypeRefs.PermissionTypeRef, assertNotNull(instance._permissions))
+				const permissions = await this.entityClient.loadAll(PermissionTypeRef, assertNotNull(instance._permissions))
 				return (await this.trySymmetricPermission(permissions)) ?? (await this.resolveWithPublicOrExternalPermission(permissions, instance))
 			}
 		} catch (e) {
@@ -275,14 +280,14 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 			// internal user group key -> external user group key -> external mail group key -> bucket key
 			const externalMailGroupId = keyGroup
 			const externalMailGroupKeyVersion = groupKeyVersion
-			const externalMailGroup = await this.entityClient.load(sysTypeRefs.GroupTypeRef, externalMailGroupId)
+			const externalMailGroup = await this.entityClient.load(GroupTypeRef, externalMailGroupId)
 
 			const externalUserGroupId = externalMailGroup.admin
 			if (!externalUserGroupId) {
 				throw new SessionKeyNotFoundError("no admin group on key group: " + externalMailGroupId)
 			}
 			const externalUserGroupKeyVersion = cryptoUtils.parseKeyVersion(externalMailGroup.adminGroupKeyVersion ?? "0")
-			const externalUserGroup = await this.entityClient.load(sysTypeRefs.GroupTypeRef, externalUserGroupId)
+			const externalUserGroup = await this.entityClient.load(GroupTypeRef, externalUserGroupId)
 
 			const internalUserGroupId = externalUserGroup.admin
 			const internalUserGroupKeyVersion = cryptoUtils.parseKeyVersion(externalUserGroup.adminGroupKeyVersion ?? "0")
@@ -308,8 +313,8 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 		}
 	}
 
-	private async trySymmetricPermission(listPermissions: sysTypeRefs.Permission[]): Promise<AesKey | null> {
-		const symmetricPermission: sysTypeRefs.Permission | null =
+	private async trySymmetricPermission(listPermissions: Permission[]): Promise<AesKey | null> {
+		const symmetricPermission: Permission | null =
 			listPermissions.find(
 				(p) =>
 					(p.type === PermissionType.Public_Symmetric || p.type === PermissionType.Symmetric) &&
@@ -348,7 +353,7 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 			const decryptedSessionKey = decryptKey(decBucketKey, instanceSessionKey.symEncSessionKey)
 			const groupKey = await this.symGroupKeyLoader.getCurrentSymGroupKey(assertNotNull(instance._ownerGroup))
 			const ownerEncSessionKey = this.cryptoWrapper.encryptKeyWithVersionedKey(groupKey, decryptedSessionKey)
-			const instanceSessionKeyWithOwnerEncSessionKey = sysTypeRefs.createInstanceSessionKey(instanceSessionKey)
+			const instanceSessionKeyWithOwnerEncSessionKey = createInstanceSessionKey(instanceSessionKey)
 			if (elementId === instanceSessionKey.instanceId) {
 				resolvedSessionKeyForInstance = decryptedSessionKey
 				const pqSenderKeyVersion =
@@ -386,14 +391,14 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 		pqMessageSenderKeyVersion: KeyVersion | null,
 		instance: Entity,
 		resolvedSessionKeyForInstance: AesKey,
-		instanceSessionKeyWithOwnerEncSessionKey: sysTypeRefs.InstanceSessionKey,
+		instanceSessionKeyWithOwnerEncSessionKey: InstanceSessionKey,
 		decryptedSessionKey: AesKey,
 		keyGroup: Id | null,
 	) {
 		// we only authenticate mail instances
-		const isMailInstance = isSameTypeRef(tutanotaTypeRefs.MailTypeRef, instance._type)
+		const isMailInstance = isSameTypeRef(MailTypeRef, instance._type)
 		if (isMailInstance) {
-			let mail: tutanotaTypeRefs.Mail = await this.getDecryptedMailFromAdapter(instance, resolvedSessionKeyForInstance)
+			let mail: Mail = await this.getDecryptedMailFromAdapter(instance, resolvedSessionKeyForInstance)
 
 			if (!encryptionAuthStatus) {
 				if (!pqMessageSenderKey) {
@@ -428,7 +433,7 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 		}
 	}
 
-	private async getDecryptedMailFromAdapter(instance: Entity, resolvedSessionKeyForInstance: AesKey): Promise<tutanotaTypeRefs.Mail> {
+	private async getDecryptedMailFromAdapter(instance: Entity, resolvedSessionKeyForInstance: AesKey): Promise<Mail> {
 		let decryptedInstance: Entity = instance
 		if (decryptedInstance.isAdapter) {
 			const entityAdapter = downcast<EntityAdapter>(instance)
@@ -441,7 +446,7 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 			)
 			decryptedInstance = await this.instancePipeline.modelMapper.mapToInstance(instance._type, parsedInstance)
 		}
-		return downcast<tutanotaTypeRefs.Mail>(decryptedInstance)
+		return downcast<Mail>(decryptedInstance)
 	}
 
 	private async tryAuthenticateSenderOfMainInstance(
@@ -488,7 +493,7 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 		}
 	}
 
-	private async resolveWithPublicOrExternalPermission(listPermissions: sysTypeRefs.Permission[], instance: Entity): Promise<AesKey> {
+	private async resolveWithPublicOrExternalPermission(listPermissions: Permission[], instance: Entity): Promise<AesKey> {
 		const pubOrExtPermission = listPermissions.find((p) => p.type === PermissionType.Public || p.type === PermissionType.External) ?? null
 
 		if (pubOrExtPermission == null) {
@@ -498,10 +503,7 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 			)
 		}
 
-		const bucketPermissions = await this.entityClient.loadAll(
-			sysTypeRefs.BucketPermissionTypeRef,
-			assertNotNull(pubOrExtPermission.bucket).bucketPermissions,
-		)
+		const bucketPermissions = await this.entityClient.loadAll(BucketPermissionTypeRef, assertNotNull(pubOrExtPermission.bucket).bucketPermissions)
 		const bucketPermission = bucketPermissions.find(
 			(bp) => (bp.type === BucketPermissionType.Public || bp.type === BucketPermissionType.External) && pubOrExtPermission._ownerGroup === bp._ownerGroup,
 		)
@@ -518,11 +520,7 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 		}
 	}
 
-	private async decryptWithExternalBucket(
-		bucketPermission: sysTypeRefs.BucketPermission,
-		pubOrExtPermission: sysTypeRefs.Permission,
-		instance: Entity,
-	): Promise<AesKey> {
+	private async decryptWithExternalBucket(bucketPermission: BucketPermission, pubOrExtPermission: Permission, instance: Entity): Promise<AesKey> {
 		let bucketKey
 
 		if (bucketPermission.ownerEncBucketKey != null) {
@@ -548,8 +546,8 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 	}
 
 	private async decryptWithPublicBucketWithoutAuthentication(
-		bucketPermission: sysTypeRefs.BucketPermission,
-		pubOrExtPermission: sysTypeRefs.Permission,
+		bucketPermission: BucketPermission,
+		pubOrExtPermission: Permission,
 		instance: Entity,
 	): Promise<AesKey> {
 		const pubEncBucketKey = bucketPermission.pubEncBucketKey
@@ -609,7 +607,7 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 		recipientMailAddress: string,
 		notFoundRecipients: Array<string>,
 		keyVerificationMismatchRecipients: Array<string>,
-	): Promise<tutanotaTypeRefs.InternalRecipientKeyData | tutanotaTypeRefs.SymEncInternalRecipientKeyData | null> {
+	): Promise<InternalRecipientKeyData | SymEncInternalRecipientKeyData | null> {
 		try {
 			const publicKey = await this.publicEncryptionKeyProvider.loadCurrentPublicEncryptionKey({
 				identifier: recipientMailAddress,
@@ -653,7 +651,7 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 		senderGroupId: Id,
 	) {
 		const pubEncBucketKey = await this.asymmetricCryptoFacade.asymEncryptSymKey(bucketKey, recipientPublicKeys, senderGroupId)
-		return tutanotaTypeRefs.createInternalRecipientKeyData({
+		return createInternalRecipientKeyData({
 			mailAddress: recipientMailAddress,
 			pubEncBucketKey: pubEncBucketKey.pubEncSymKeyBytes,
 			recipientKeyVersion: pubEncBucketKey.recipientKeyVersion.toString(),
@@ -665,7 +663,7 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 	private async createSymEncInternalRecipientKeyData(recipientMailAddress: string, bucketKey: AesKey) {
 		const keyGroup = this.userFacade.getGroupId(GroupType.Mail)
 		const externalMailGroupKey = await this.symGroupKeyLoader.getCurrentSymGroupKey(keyGroup)
-		return tutanotaTypeRefs.createSymEncInternalRecipientKeyData({
+		return createSymEncInternalRecipientKeyData({
 			mailAddress: recipientMailAddress,
 			symEncBucketKey: encryptKey(externalMailGroupKey.object, bucketKey),
 			keyGroup,
@@ -683,8 +681,8 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 	 */
 	private async updateWithSymPermissionKey(
 		instance: Entity,
-		permission: sysTypeRefs.Permission,
-		bucketPermission: sysTypeRefs.BucketPermission,
+		permission: Permission,
+		bucketPermission: BucketPermission,
 		permissionOwnerGroupKey: VersionedKey,
 		sessionKey: AesKey,
 	): Promise<void> {
@@ -699,13 +697,13 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 		} else {
 			// instances shared via permissions (e.g. body)
 			const encryptedKey = this.cryptoWrapper.encryptKeyWithVersionedKey(permissionOwnerGroupKey, sessionKey)
-			let updateService = sysTypeRefs.createUpdatePermissionKeyData({
+			let updateService = createUpdatePermissionKeyData({
 				ownerKeyVersion: String(encryptedKey.encryptingKeyVersion),
 				ownerEncSessionKey: encryptedKey.key,
 				permission: permission._id,
 				bucketPermission: bucketPermission._id,
 			})
-			await this.serviceExecutor.post(sysServices.UpdatePermissionKeyService, updateService)
+			await this.serviceExecutor.post(UpdatePermissionKeyService, updateService)
 		}
 	}
 
@@ -715,7 +713,7 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 	 * @param instance
 	 * @param childInstances the files that belong to the mainInstance
 	 */
-	async enforceSessionKeyUpdateIfNeeded(instance: SomeEntity, childInstances: readonly tutanotaTypeRefs.File[]): Promise<tutanotaTypeRefs.File[]> {
+	async enforceSessionKeyUpdateIfNeeded(instance: SomeEntity, childInstances: readonly File[]): Promise<File[]> {
 		if (!childInstances.some((f) => f._ownerEncSessionKey == null || f._errors !== undefined)) {
 			return childInstances.slice()
 		}
@@ -728,11 +726,11 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 			console.warn("files are out of sync refreshing", outOfSyncInstances.map((f) => f._id).join(", "))
 		}
 		for (const childInstance of outOfSyncInstances) {
-			await (await this.cache())?.deleteFromCacheIfExists(tutanotaTypeRefs.FileTypeRef, getListId(childInstance), getElementId(childInstance))
+			await (await this.cache())?.deleteFromCacheIfExists(FileTypeRef, getListId(childInstance), getElementId(childInstance))
 		}
 		// we have a caching entity client, so this re-inserts the deleted instances
 		return await this.entityClient.loadMultiple(
-			tutanotaTypeRefs.FileTypeRef,
+			FileTypeRef,
 			getListId(childInstances[0]),
 			childInstances.map((childInstance) => getElementId(childInstance)),
 		)
@@ -747,9 +745,9 @@ export class CryptoFacade extends CryptoNetworkHelper implements SessionKeyResol
 		}
 	}
 
-	async postUpdateSessionKeysService(instanceSessionKeys: Array<sysTypeRefs.InstanceSessionKey>) {
-		const input = sysTypeRefs.createUpdateSessionKeysPostIn({ ownerEncSessionKeys: instanceSessionKeys })
-		await this.serviceExecutor.post(sysServices.UpdateSessionKeysService, input)
+	async postUpdateSessionKeysService(instanceSessionKeys: Array<InstanceSessionKey>) {
+		const input = createUpdateSessionKeysPostIn({ ownerEncSessionKeys: instanceSessionKeys })
+		await this.serviceExecutor.post(UpdateSessionKeysService, input)
 	}
 
 	/*************************** Migrations **********************************/

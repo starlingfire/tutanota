@@ -9,7 +9,7 @@ import {
 	formatBirthdayNumeric,
 } from "../../../src/common/contactsFunctionality/ContactUtils.js"
 import { tutanotaTypeRefs } from "../../../src/meta"
-import { ContactAddressType, ContactPhoneNumberType } from "../../../src/app-env"
+import { ContactAddressType, ContactPhoneNumberType } from "../../../src/entities/tutanota"
 
 o.spec("ContactUtilsTest", function () {
 	let compare = function (c1Firstname, c1Lastname, c1MailAddress, c2Firstname, c2Lastname, c2MailAddress, byFirstName, expectedResult) {

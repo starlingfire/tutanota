@@ -22,7 +22,8 @@ import { DropData, DropType } from "../../../ui/base/GuiUtils"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { getSafeAreaInsetBottom, getSafeAreaInsetTop } from "../../../ui/HtmlUtils"
 import { theme } from "../../../ui/theme.js"
-import { MailSetKind } from "@tutao/app-env"
+
+import { MailSetKind } from "@tutao/entities/tutanota"
 
 type MailSet = tutanotaTypeRefs.MailSet
 export interface MailFolderViewAttrs {

@@ -17,7 +17,8 @@ import { PaypalButton } from "./PaypalButton"
 import { getVisiblePaymentMethods, isOnAccountAllowed, validatePaymentData } from "./utils/PaymentUtils"
 import { MessageBox } from "../../ui/base/MessageBox"
 import { sysTypeRefs } from "../../meta"
-import { PaymentMethodType } from "@tutao/app-env"
+
+import { PaymentMethodType } from "@tutao/entities/sys"
 
 function renderCCInput(ccViewModel: SimplifiedCreditCardViewModel): Children {
 	return m(SimplifiedCreditCardInput, { viewModel: ccViewModel })

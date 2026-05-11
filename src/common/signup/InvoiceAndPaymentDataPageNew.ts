@@ -24,7 +24,8 @@ import { PaypalButtonNew } from "../subscription/PaypalButtonNew"
 import { styles } from "../../ui/styles"
 import { LegacyTextFieldType } from "../../ui/base/LegacyTextField"
 import { Icons } from "../../ui/base/icons/Icons"
-import { PaymentMethodType } from "@tutao/app-env"
+
+import { PaymentMethodType } from "@tutao/entities/sys"
 
 class InvoiceAndPaymentDataPageNew implements ClassComponent<WizardStepComponentAttrs<SignupViewModel>> {
 	private _hasClickedNext: boolean = false

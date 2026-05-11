@@ -5,9 +5,9 @@ import { LoginController } from "../../../src/common/api/main/LoginController.js
 import { matchers, object, when } from "testdouble"
 import { formatDateTimeUTC } from "../../../src/calendar-app/calendar/export/CalendarExporter.js"
 import { CounterFacade } from "../../../src/network/CounterFacade.js"
-import { CounterType } from "../../../src/app-env"
 import { createTestEntity } from "../TestUtils.js"
 import { monitorTypeRefs, sysTypeRefs, TypeRef } from "../../../src/meta"
+import { CounterType } from "../../../src/entities/monitor"
 
 o.spec("user data export", function () {
 	const customerId = "customerId"

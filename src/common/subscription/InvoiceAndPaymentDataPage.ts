@@ -25,7 +25,8 @@ import { SimplifiedCreditCardViewModel } from "./SimplifiedCreditCardInputModel"
 import { SimplifiedCreditCardInput } from "./SimplifiedCreditCardInput"
 import { PaypalButton } from "./PaypalButton"
 import { entityUpdateUtils, PaymentData, sysTypeRefs } from "../../meta"
-import { AvailablePlanType, PaymentDataResultType, PaymentMethodType } from "@tutao/app-env"
+import { PaymentDataResultType } from "@tutao/app-env"
+import { AvailablePlanType, PaymentMethodType } from "@tutao/entities/sys"
 
 /**
  * Wizard page for editing invoice and payment data.

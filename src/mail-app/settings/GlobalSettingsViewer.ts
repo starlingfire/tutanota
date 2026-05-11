@@ -2,7 +2,7 @@ import m, { Children } from "mithril"
 import { LazyLoaded, neverNull, noOp, ofClass, promiseMap } from "@tutao/utils"
 import { InfoLink, lang } from "../../ui/utils/LanguageViewModel"
 import { getSpamRuleFieldToName, getSpamRuleTypeNameMapping, showAddSpamRuleDialog } from "./AddSpamRuleDialog"
-import { assertMainOrNode, DAY_IN_MILLIS, GroupType, OperationType, SpamRuleFieldType, SpamRuleType, UpgradePromptType } from "@tutao/app-env"
+import { assertMainOrNode, DAY_IN_MILLIS, GroupType, OperationType, UpgradePromptType } from "@tutao/app-env"
 import {
 	entityUpdateUtils,
 	GENERATED_MAX_ID,
@@ -36,6 +36,7 @@ import { getCustomMailDomains } from "../../common/api/common/utils/CustomerUtil
 import { AccountMaintenanceSettings, AccountMaintenanceUpdateNotifier } from "../../common/settings/AccountMaintenanceSettings.js"
 import type { UpdatableSettingsViewer } from "../../common/settings/Interfaces.js"
 import { ExpandableTable } from "../../common/settings/ExpandableTable.js"
+import { SpamRuleFieldType, SpamRuleType } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 // Number of days for that we load rejected senders

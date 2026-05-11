@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 
 import { createTestEntity } from "../../TestUtils"
-import { CalendarAttendeeStatus, EndType, RepeatPeriod } from "@tutao/app-env"
+import { EndType, RepeatPeriod } from "@tutao/app-env"
 import {
 	eventHasSameFields,
 	IcsCalendarEvent,
@@ -11,6 +11,7 @@ import {
 import { object } from "testdouble"
 import { clone } from "@tutao/utils"
 import { sysTypeRefs, tutanotaTypeRefs } from "../../../../src/meta"
+import { CalendarAttendeeStatus } from "../../../../src/entities/tutanota"
 
 o.spec("ImportExportUtilsTest", function () {
 	o.spec("makeCalendarEventFromIcsCalendarEvent", function () {

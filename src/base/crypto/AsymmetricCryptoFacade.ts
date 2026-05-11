@@ -1,5 +1,4 @@
 import {
-	asCryptoProtoocolVersion,
 	assertWorkerOrNode,
 	CryptoProtocolVersion,
 	EncryptionAuthStatus,
@@ -21,6 +20,7 @@ import {
 	keyToUint8Array,
 	PQPublicKeys,
 	PublicKey,
+	PublicKeyIdentifier,
 	RsaPrivateKey,
 	uint8ArrayToKey,
 	X25519KeyPair,
@@ -31,13 +31,14 @@ import { PQFacade } from "./PQFacade.js"
 import { CryptoError } from "@tutao/crypto/error"
 import { arrayEquals, assertNotNull, KeyVersion, lazy, Versioned } from "@tutao/utils"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
-import { sysServices, sysTypeRefs, TypeId } from "../../meta"
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
-import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "./PublicEncryptionKeyProvider.js"
 import { Category, syncMetrics } from "../../utils/SyncMetrics"
 import { AdminKeyLoaderFacade } from "./AdminKeyLoaderFacade"
-import { PublicKeyIdentifier } from "../../crypto/CryptoTypes"
 import { KeyVerificationMismatchError } from "../../network/error/KeyVerificationMismatchError.js"
+import { asCryptoProtoocolVersion } from "./Constants"
+import { createPublicKeyPutIn, PubEncKeyData, PublicKeyService } from "@tutao/entities/sys"
+import { TypeId } from "../../meta/EntityTypes"
 
 assertWorkerOrNode()
 
@@ -143,7 +144,7 @@ export class AsymmetricCryptoFacade {
 	 */
 	async decryptSymKeyWithKeyPairAndAuthenticate(
 		recipientKeyPair: AsymmetricKeyPair,
-		pubEncKeyData: sysTypeRefs.PubEncKeyData,
+		pubEncKeyData: PubEncKeyData,
 		senderIdentifier: PublicKeyIdentifier,
 	): Promise<DecapsulatedAesKey> {
 		const cryptoProtocolVersion = asCryptoProtoocolVersion(pubEncKeyData.protocolVersion)
@@ -307,12 +308,12 @@ export class AsymmetricCryptoFacade {
 		const symGroupKey = await this.adminKeyLoaderFacade().getCurrentGroupKeyViaAdminEncGKey(keyGroupId)
 		const newX25519KeyPair = this.cryptoWrapper.generateEccKeyPair()
 		const symEncPrivEccKey = this.cryptoWrapper.encryptX25519Key(symGroupKey.object, newX25519KeyPair.privateKey)
-		const data = sysTypeRefs.createPublicKeyPutIn({
+		const data = createPublicKeyPutIn({
 			pubEccKey: newX25519KeyPair.publicKey,
 			symEncPrivEccKey,
 			keyGroup: keyGroupId,
 		})
-		await this.serviceExecutor.put(sysServices.PublicKeyService, data)
+		await this.serviceExecutor.put(PublicKeyService, data)
 		return newX25519KeyPair
 	}
 }

@@ -1,16 +1,15 @@
 import { IdentityKeyTrustDatabase, TrustDBEntry } from "../../local-store/IdentityKeyTrustDatabase"
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
-import { sysServices, sysTypeRefs } from "../../meta"
 import { KeyLoaderFacade } from "./KeyLoaderFacade.js"
-import { bytesToEd25519PublicKey, cryptoUtils, SigningKeyPairType } from "@tutao/crypto"
+import { bytesToEd25519PublicKey, cryptoUtils, PublicKeyIdentifier, PublicKeyIdentifierType, SigningKeyPairType } from "@tutao/crypto"
 import { Versioned } from "@tutao/utils"
-import { IdentityKeySourceOfTrust, PublicKeyIdentifierType, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { CryptoError } from "@tutao/crypto/error"
 import { EntityClient } from "../../network/EntityClient"
 import { brandKeyMac, KeyAuthenticationFacade } from "../../network/KeyAuthenticationFacade"
 import { SigningPublicKey } from "../../crypto/encryption/Ed25519"
-import { PublicKeyIdentifier } from "../../crypto/CryptoTypes"
+import { createIdentityKeyGetIn, GroupTypeRef, IdentityKeyService, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/entities/sys"
+import { IdentityKeySourceOfTrust } from "@tutao/app-env"
 
 type IdentityKeyRawData = {
 	identityKeyVersion: NumberString
@@ -46,7 +45,7 @@ export class PublicIdentityKeyProvider {
 	 * @return the requested identity key, or null if it is not available.
 	 */
 	async loadPublicIdentityKeyFromGroup(groupId: Id): Promise<Versioned<SigningPublicKey> | null> {
-		const group = await this.entityClient.load(sysTypeRefs.GroupTypeRef, groupId)
+		const group = await this.entityClient.load(GroupTypeRef, groupId)
 		const groupIdentityKeyPair = group.identityKeyPair
 
 		if (!groupIdentityKeyPair) {
@@ -103,14 +102,14 @@ export class PublicIdentityKeyProvider {
 			}
 		}
 
-		const requestData = sysTypeRefs.createIdentityKeyGetIn({
+		const requestData = createIdentityKeyGetIn({
 			version: null,
 			identifier: pubKeyIdentifier.identifier,
 			identifierType: pubKeyIdentifier.identifierType,
 		})
 
 		try {
-			const identityKeyGetOut = await this.serviceExecutor.get(sysServices.IdentityKeyService, requestData)
+			const identityKeyGetOut = await this.serviceExecutor.get(IdentityKeyService, requestData)
 			const identityKeyFromServer = this.convertFromIdentityKeyRawData({
 				publicIdentityKey: identityKeyGetOut.publicIdentityKey,
 				identityKeyVersion: identityKeyGetOut.publicIdentityKeyVersion,

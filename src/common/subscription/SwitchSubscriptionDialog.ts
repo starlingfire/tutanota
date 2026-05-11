@@ -3,21 +3,7 @@ import { Dialog } from "../../ui/base/Dialog"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { ButtonType } from "../../ui/base/Button.js"
 import { getPaymentMethodType, PlanTypeToName, sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../meta"
-import {
-	AccountType,
-	AvailablePlanType,
-	BookingFailureReason,
-	Const,
-	GroupType,
-	InvoiceData,
-	isIOSApp,
-	Keys,
-	LegacyPlans,
-	NewBusinessPlans,
-	PaymentMethodType,
-	PlanType,
-	UnsubscribeFailureReason,
-} from "@tutao/app-env"
+import { BookingFailureReason, Const, GroupType, InvoiceData, isIOSApp, Keys, UnsubscribeFailureReason } from "@tutao/app-env"
 import { SubscriptionActionButtons } from "./SubscriptionSelector"
 import stream from "mithril/stream"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
@@ -54,6 +40,7 @@ import { anyHasGlobalFirstYearCampaign, getDiscountDetails } from "./utils/PlanS
 import { px } from "../../ui/size"
 import { Icons } from "../../ui/base/icons/Icons"
 import { getUserGroupMemberships } from "../../network/GroupUtils"
+import { AccountType, AvailablePlanType, LegacyPlans, NewBusinessPlans, PaymentMethodType, PlanType } from "@tutao/entities/sys"
 
 /**
  * Allows cancelling the subscription (only private use) and switching the subscription to a different paid subscription.

@@ -3,7 +3,7 @@ import { ViewSlider } from "../../../ui/nav/ViewSlider.js"
 import { ColumnType, ViewColumn } from "../../../ui/base/ViewColumn"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import { Dialog } from "../../../ui/base/Dialog"
-import { assertMainOrNode, FeatureType, isApp, Keys, MailReportType, MailSetKind, SystemFolderType } from "@tutao/app-env"
+import { assertMainOrNode, FeatureType, isApp, Keys } from "@tutao/app-env"
 import { AppHeaderAttrs, Header } from "../../../ui/Header.js"
 import { getElementId, getMailFolderType, isFolder, isFolderReadOnly, isSameId, tutanotaTypeRefs } from "../../../meta"
 import { assertNotNull, first, getFirstOrThrow, isEmpty, isNotEmpty, noOp, ofClass } from "@tutao/utils"
@@ -85,6 +85,7 @@ import { MoveMode } from "../model/MailModel"
 import { UndoModel } from "../../UndoModel"
 
 import { PosRect } from "../../../native-bridge/shared/PosRect"
+import { MailReportType, MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

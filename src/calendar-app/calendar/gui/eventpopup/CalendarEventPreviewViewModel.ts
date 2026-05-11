@@ -8,7 +8,7 @@ import {
 import { CalendarEventModel, CalendarOperation, EventSaveResult, EventType, getNonOrganizerAttendees } from "../eventeditor-model/CalendarEventModel.js"
 import * as restError from "@tutao/rest-client/error"
 import { CalendarInfoBase, CalendarModel } from "../../model/CalendarModel.js"
-import { CalendarAttendeeStatus, EndType, ProgrammingError } from "@tutao/app-env"
+import { EndType, ProgrammingError } from "@tutao/app-env"
 import m from "mithril"
 import { deepEqual, incrementDate, isNotEmpty, LazyLoaded, Thunk } from "@tutao/utils"
 import { CalendarEventUidIndexEntry } from "../../../../common/api/worker/facades/lazy/CalendarFacade.js"
@@ -19,6 +19,7 @@ import { SearchToken } from "../../../../common/api/common/utils/QueryTokenUtils
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { EventWrapper } from "../../view/CalendarViewModel"
 import { CalendarInviteHandler } from "../../view/CalendarInvites"
+import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
 
 /**
  * makes decisions about which operations are available from the popup and knows how to implement them depending on the event's type.

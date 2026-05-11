@@ -1,6 +1,6 @@
 import { type ListElementEntity, type SomeEntity } from "../../meta/EntityTypes.js"
 import { elementIdPart, listIdPart } from "../../meta/EntityUtils.js"
-import * as sysTypeRefs from "../../meta/sys/TypeRefs.js"
+import { Blob } from "../sys"
 
 /**
  * Common interface for instances that are referencing blobs. Main purpose is to have a proper way to access the attribute for the Blob aggregated type
@@ -12,7 +12,7 @@ export type BlobReferencingInstance = {
 
 	listId: Id | null
 
-	blobs: readonly sysTypeRefs.Blob[]
+	blobs: readonly Blob[]
 
 	entity: SomeEntity
 }
@@ -28,7 +28,7 @@ export interface DownloadableFileEntity extends ListElementEntity {
 	mimeType: null | string
 	cid?: string | null
 
-	blobs: readonly sysTypeRefs.Blob[]
+	blobs: readonly Blob[]
 }
 
 export function createReferencingInstance(tutanotaFile: DownloadableFileEntity): BlobReferencingInstance {

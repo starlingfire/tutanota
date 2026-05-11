@@ -1,5 +1,5 @@
 import { defer } from "@tutao/utils"
-import { InvoiceData, NewPaidPlans, UpgradePromptType } from "@tutao/app-env"
+import { InvoiceData, UpgradePromptType } from "@tutao/app-env"
 import { countryList } from "@tutao/app-env"
 import stream from "mithril/stream"
 import { InfoLink, lang, MaybeTranslation, Translation, TranslationKey } from "../../ui/utils/LanguageViewModel"
@@ -7,7 +7,7 @@ import { createWizardDialog, wizardPageWrapper } from "../../ui/base/WizardDialo
 import { InvoiceAndPaymentDataPage, InvoiceAndPaymentDataPageAttrs } from "./InvoiceAndPaymentDataPage"
 import { UpgradeCongratulationsPage, UpgradeCongratulationsPageAttrs } from "./UpgradeCongratulationsPage.js"
 import { SignupPage, SignupPageAttrs } from "./SignupPage"
-import { assertMainOrNode, AvailablePlans, AvailablePlanType, isIOSApp, PlanType, SubscriptionType } from "@tutao/app-env"
+import { assertMainOrNode, isIOSApp } from "@tutao/app-env"
 import { locator } from "../api/main/CommonLocator"
 import { StorageBehavior } from "../misc/UsageTestModel"
 import { FeatureListProvider, SelectedSubscriptionOptions } from "./FeatureListProvider"
@@ -27,6 +27,7 @@ import { PowSolution } from "../api/common/pow-worker"
 import { windowFacade } from "../misc/WindowFacade"
 import type { UsageTest } from "@tutao/usagetests"
 import { getDefaultPaymentMethod, getPaymentMethodType, PaymentData, sysTypeRefs, UpgradePromptTypeByName } from "../../meta"
+import { AvailablePlans, AvailablePlanType, NewPaidPlans, PlanType, SubscriptionType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 export type SubscriptionParameters = {

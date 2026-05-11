@@ -1,5 +1,5 @@
 import o, { assertThrows } from "@tutao/otest"
-import { ArchiveDataType, Mode } from "@tutao/app-env"
+import { Mode } from "@tutao/app-env"
 import { BlobFacade } from "../../../src/common/api/worker/facades/lazy/BlobFacade.js"
 import { NativeFileApp } from "../../../src/native-bridge/common/FileApp.js"
 import { matchers, object, verify, when } from "testdouble"
@@ -11,6 +11,7 @@ import { FileControllerBrowser } from "../../../src/common/file/FileControllerBr
 import * as restError from "@tutao/rest-client/error"
 import { createTestEntity, withOverriddenEnv } from "../TestUtils.js"
 import { TransferId } from "../../../src/common/api/common/drive/DriveTypes"
+import { ArchiveDataType } from "../../../src/entities/sys"
 
 const { anything, argThat } = matchers
 

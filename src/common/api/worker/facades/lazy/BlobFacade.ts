@@ -19,7 +19,7 @@ import {
 	uint8ArrayToBase64,
 	uint8ArrayToString,
 } from "@tutao/utils"
-import { ArchiveDataType, assertWorkerOrNode, CANCEL_UPLOAD_EVENT, isApp, isDesktop, ProgrammingError } from "@tutao/app-env"
+import { assertWorkerOrNode, CANCEL_UPLOAD_EVENT, isApp, isDesktop, ProgrammingError } from "@tutao/app-env"
 import {
 	AttributeModel,
 	BlobReferencingInstance,
@@ -42,6 +42,7 @@ import { TransferId, UploadProgressInfo } from "../../../common/drive/DriveTypes
 import { CancelledError } from "@tutao/app-env"
 import { TransferProgressDispatcher } from "../../../main/TransferProgressDispatcher"
 import { doBlobRequestWithRetry, tryServers } from "../../../../../network/EntityRestClient"
+import { ArchiveDataType } from "@tutao/entities/sys"
 
 assertWorkerOrNode()
 export const BLOB_SERVICE_REST_PATH = `/rest/${storageServices.BlobService.app}/${storageServices.BlobService.name.toLowerCase()}`

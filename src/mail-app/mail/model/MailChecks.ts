@@ -3,7 +3,7 @@
 import { isFolderReadOnly, tutanotaTypeRefs } from "../../../meta"
 import { MailModel } from "./MailModel.js"
 import { FolderSystem } from "../../../common/api/common/mail/FolderSystem.js"
-import { MailSetKind, MailState, SystemFolderType } from "@tutao/app-env"
+import { MailSetKind, MailState, SystemFolderType } from "@tutao/entities/tutanota"
 
 export function isSubfolderOfType(system: FolderSystem, folder: tutanotaTypeRefs.MailSet, type: SystemFolderType): boolean {
 	const systemFolder = system.getSystemFolderByType(type)

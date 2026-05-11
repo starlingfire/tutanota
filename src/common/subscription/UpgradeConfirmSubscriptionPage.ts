@@ -2,7 +2,7 @@ import m, { Children, Vnode, VnodeDOM } from "mithril"
 import { Dialog } from "../../ui/base/Dialog"
 import { lang, MaybeTranslation, type TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { formatPrice, formatPriceWithInfo, getPaymentMethodName, PaymentInterval } from "./utils/PriceUtils"
-import { AccountType, Const, PaymentMethodType } from "@tutao/app-env"
+import { Const } from "@tutao/app-env"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
 import type { UpgradeSubscriptionData } from "./UpgradeSubscriptionWizard"
 import * as restError from "@tutao/rest-client/error"
@@ -30,6 +30,7 @@ import { DateTime } from "luxon"
 import { formatDate } from "../../ui/utils/Formatter.js"
 import { ReferralType, SignupFlowStage, SignupFlowUsageTestController } from "./usagetest/UpgradeSubscriptionWizardUsageTestUtils.js"
 import { completeUpgradeStage } from "../ratings/UserSatisfactionUtils"
+import { AccountType, PaymentMethodType } from "@tutao/entities/sys"
 
 export class UpgradeConfirmSubscriptionPage implements WizardPageN<UpgradeSubscriptionData> {
 	private dom!: HTMLElement

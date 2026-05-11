@@ -4,8 +4,8 @@ import { assertNotNull, mapNullable, pad, promiseMap, renderCsv, splitInChunks, 
 import { EntityClient } from "../../network/EntityClient.js"
 import { FileController } from "../file/FileController.js"
 import { CounterFacade } from "../../network/CounterFacade.js"
-import { CounterType } from "@tutao/app-env"
 import { CancelledError } from "@tutao/app-env"
+import { CounterType } from "@tutao/entities/monitor"
 
 const GROUP_DOWNLOAD_SIZE = 50
 

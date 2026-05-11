@@ -90,7 +90,8 @@ import { AlarmInfoTemplate } from "../../../../common/api/worker/facades/lazy/Ca
 import { getEventType } from "../CalendarGuiUtils.js"
 import { getDefaultSender } from "../../../../common/mailFunctionality/SharedMailUtils.js"
 import { CalendarInviteHandler } from "../../view/CalendarInvites"
-import { AccountType } from "@tutao/app-env"
+
+import { AccountType } from "@tutao/entities/sys"
 
 /** the type of the event determines which edit operations are available to us. */
 export const enum EventType {

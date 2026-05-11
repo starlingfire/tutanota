@@ -1,7 +1,7 @@
 import m from "mithril"
 import { Dialog } from "../../ui/base/Dialog"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
-import { assertMainOrNode, InboxRuleType, MailSetKind, UpgradePromptType } from "@tutao/app-env"
+import { assertMainOrNode, UpgradePromptType } from "@tutao/app-env"
 import { isDomainName, isMailAddress, isRegularExpression } from "../../utils/FormatUtils"
 import { getInboxRuleTypeNameMapping } from "../mail/model/InboxRuleHandler"
 import { elementIdPart, isSameId, tutanotaTypeRefs } from "../../meta"
@@ -24,6 +24,7 @@ import {
 import type { IndentedFolder } from "../../common/api/common/mail/FolderSystem.js"
 import { Checkbox } from "../../ui/base/Checkbox"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
+import { InboxRuleType, MailSetKind } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

@@ -1,24 +1,9 @@
 import { ShareFacade } from "../facades/lazy/ShareFacade.js"
 import { GroupManagementFacade } from "../facades/lazy/GroupManagementFacade.js"
 import { RecipientsNotFoundError } from "../../network/error/RecipientsNotFoundError.js"
-
 import { EntityClient } from "../../network/EntityClient.js"
 import { getUserGroupMemberships } from "../../network/GroupUtils.js"
-import { assertEnumValue, elementIdPart, getElementId, isSameId, isSameTypeRef, listIdPart, sysServices, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
-import {
-	AccountType,
-	asPublicKeyIdentifier,
-	assertWorkerOrNode,
-	CryptoProtocolVersion,
-	GroupKeyRotationType,
-	GroupType,
-	isAdminClient,
-	Mode,
-	PublicKeyIdentifierType,
-	RolloutType,
-	SessionType,
-	TutanotaError,
-} from "@tutao/app-env"
+import { assertWorkerOrNode, CryptoProtocolVersion, GroupKeyRotationType, isAdminClient, Mode, RolloutType, SessionType, TutanotaError } from "@tutao/app-env"
 import { assertNotNull, downcast, getFirstOrThrow, groupBy, isEmpty, isNotNull, KeyVersion, lazyAsync, promiseMap, Versioned } from "@tutao/utils"
 import {
 	Aes256Key,
@@ -35,6 +20,7 @@ import {
 	PQKeyPairs,
 	PQPublicKeys,
 	PublicKey,
+	PublicKeyIdentifierType,
 	uint8ArrayToKey,
 	VersionedEncryptedKey,
 	VersionedKey,
@@ -47,13 +33,64 @@ import { CryptoFacade } from "./CryptoFacade.js"
 import { UserFacade } from "../facades/UserFacade.js"
 import * as restError from "@tutao/rest-client/error"
 import { AsymmetricCryptoFacade } from "./AsymmetricCryptoFacade.js"
-import { PublicEncryptionKeyProvider } from "./PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "./PublicEncryptionKeyProvider.js"
 import { PublicKeySignatureFacade } from "./PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "./AdminKeyLoaderFacade"
 import { KeyVerificationMismatchError } from "../../network/error/KeyVerificationMismatchError"
 import { RolloutAction } from "../facades/RolloutFacade"
 import { RecoverCodeFacade } from "../facades/lazy/RecoverCodeFacade.js"
 import { brandKeyMac, KeyAuthenticationFacade } from "../../network/KeyAuthenticationFacade.js"
+import {
+	AccountType,
+	KeyRotationTypeRef,
+	User,
+	UserGroupRootTypeRef,
+	KeyRotation,
+	createGroupKeyRotationPostIn,
+	createPubEncKeyData,
+	createGroupKeyUpdateData,
+	Group,
+	UserTypeRef,
+	GroupKeyUpdateTypeRef,
+	GroupKeyUpdate,
+	createMembershipPutIn,
+	MembershipService,
+	GroupKeyRotationService,
+	GroupType,
+	AdminGroupKeyRotationService,
+	GroupKeyRotationData,
+	GroupTypeRef,
+	createGroupKeyRotationData,
+	createGroupMembershipUpdateData,
+	createUserGroupKeyRotationData,
+	createAdminGroupKeyRotationPostIn,
+	KeyMac,
+	CustomerTypeRef,
+	GroupInfoTypeRef,
+	createKeyMac,
+	GroupMemberTypeRef,
+	GroupMembershipUpdateData,
+	RecoverCodeData,
+	createRecoverCodeData,
+	SentGroupInvitationTypeRef,
+	GroupKeyUpdateData,
+	GroupMember,
+	GroupMembershipKeyData,
+	createGroupMembershipKeyData,
+	PubEncKeyData,
+	UserGroupKeyRotationService,
+	createUserGroupKeyRotationPostIn,
+	createAdminGroupKeyRotationPutIn,
+	PubDistributionKey,
+	AdminGroupKeyDistributionElement,
+	createAdminGroupKeyDistributionElement,
+	PublicKeySignature,
+	KeyPair,
+	createKeyPair,
+} from "@tutao/entities/sys"
+import { assertEnumValue, elementIdPart, getElementId, isSameId, isSameTypeRef, listIdPart } from "@tutao/meta"
+import { asPublicKeyIdentifier } from "./Constants"
+import { GroupInvitationPostData, InternalRecipientKeyData, InternalRecipientKeyDataTypeRef } from "@tutao/entities/tutanota"
 
 assertWorkerOrNode()
 
@@ -70,18 +107,18 @@ export enum MultiAdminGroupKeyAdminActionPath {
 export type PendingKeyRotation = {
 	//If we rotate the admin group we always want to rotate the user group for the admin user.
 	// Therefore, we do not need to save two different key rotations for this case.
-	adminOrUserGroupKeyRotation: sysTypeRefs.KeyRotation | null
-	teamOrCustomerGroupKeyRotations: Array<sysTypeRefs.KeyRotation>
-	userAreaGroupsKeyRotations: Array<sysTypeRefs.KeyRotation>
+	adminOrUserGroupKeyRotation: KeyRotation | null
+	teamOrCustomerGroupKeyRotations: Array<KeyRotation>
+	userAreaGroupsKeyRotations: Array<KeyRotation>
 }
 
 type PreparedUserAreaGroupKeyRotation = {
-	groupKeyRotationData: sysTypeRefs.GroupKeyRotationData
-	preparedReInvitations: tutanotaTypeRefs.GroupInvitationPostData[]
+	groupKeyRotationData: GroupKeyRotationData
+	preparedReInvitations: GroupInvitationPostData[]
 }
 
 type EncryptedPqKeyPairsMaybeWithSignature = EncryptedPqKeyPairs & {
-	signature: sysTypeRefs.PublicKeySignature | null
+	signature: PublicKeySignature | null
 }
 type GeneratedGroupKeys = {
 	symGroupKey: VersionedKey
@@ -97,8 +134,8 @@ type EncryptedGroupKeys = {
 type EncryptedUserGroupKeys = {
 	newUserGroupKeyEncCurrentGroupKey: VersionedEncryptedKey
 	passphraseKeyEncNewUserGroupKey: VersionedEncryptedKey
-	keyPair: sysTypeRefs.KeyPair
-	recoverCodeData: sysTypeRefs.RecoverCodeData | null
+	keyPair: KeyPair
+	recoverCodeData: RecoverCodeData | null
 	newAdminGroupKeyEncNewUserGroupKey: VersionedEncryptedKey
 	distributionKeyEncNewUserGroupKey: Uint8Array
 	authVerifier: Uint8Array
@@ -144,7 +181,7 @@ export class KeyRotationFacade {
 	 * Processes pending key rotations and performs follow-up tasks such as updating memberships for groups rotated by another user.
 	 * @param user
 	 */
-	async loadAndProcessPendingKeyRotations(user: sysTypeRefs.User, pwKey: Aes256Key | null): Promise<void> {
+	async loadAndProcessPendingKeyRotations(user: User, pwKey: Aes256Key | null): Promise<void> {
 		try {
 			const pendingKeyRotations = await this.loadPendingKeyRotations(user)
 			await this.processPendingKeyRotation(pendingKeyRotations, user, pwKey)
@@ -166,11 +203,11 @@ export class KeyRotationFacade {
 	 * This routine should be optimized in the future by saving a flag on the user to determine whether a key rotation is required or not.
 	 * @VisibleForTesting
 	 */
-	async loadPendingKeyRotations(user: sysTypeRefs.User): Promise<PendingKeyRotation> {
-		const userGroupRoot = await this.entityClient.load(sysTypeRefs.UserGroupRootTypeRef, user.userGroup.group)
-		const pendingKeyRotations = await this.entityClient.loadAll(sysTypeRefs.KeyRotationTypeRef, userGroupRoot.keyRotations.list)
+	async loadPendingKeyRotations(user: User): Promise<PendingKeyRotation> {
+		const userGroupRoot = await this.entityClient.load(UserGroupRootTypeRef, user.userGroup.group)
+		const pendingKeyRotations = await this.entityClient.loadAll(KeyRotationTypeRef, userGroupRoot.keyRotations.list)
 		const keyRotationsByType = groupBy(pendingKeyRotations, (keyRotation) => keyRotation.groupKeyRotationType)
-		let adminOrUserGroupKeyRotationArray: Array<sysTypeRefs.KeyRotation> = [
+		let adminOrUserGroupKeyRotationArray: Array<KeyRotation> = [
 			keyRotationsByType.get(GroupKeyRotationType.AdminGroupKeyRotationSingleUserAccount),
 			keyRotationsByType.get(GroupKeyRotationType.AdminGroupKeyRotationMultipleUserAccount),
 			keyRotationsByType.get(GroupKeyRotationType.AdminGroupKeyRotationMultipleAdminAccount),
@@ -191,7 +228,7 @@ export class KeyRotationFacade {
 	 * Processes the internal list of @PendingKeyRotation. Key rotations and (if existent) password keys are deleted after processing.
 	 * @VisibleForTesting
 	 */
-	async processPendingKeyRotation(pendingKeyRotations: PendingKeyRotation, user: sysTypeRefs.User, pwKey: Aes256Key | null) {
+	async processPendingKeyRotation(pendingKeyRotations: PendingKeyRotation, user: User, pwKey: Aes256Key | null) {
 		// first admin, then user and then user area
 		if (pendingKeyRotations.adminOrUserGroupKeyRotation && pwKey) {
 			const groupKeyRotationType = assertEnumValue(GroupKeyRotationType, pendingKeyRotations.adminOrUserGroupKeyRotation.groupKeyRotationType)
@@ -211,7 +248,7 @@ export class KeyRotationFacade {
 		}
 
 		//user area, team and customer key rotations are send in a single request, so that they can be processed in parallel
-		const serviceData = sysTypeRefs.createGroupKeyRotationPostIn({ groupKeyUpdates: [] })
+		const serviceData = createGroupKeyRotationPostIn({ groupKeyUpdates: [] })
 		if (!isEmpty(pendingKeyRotations.teamOrCustomerGroupKeyRotations)) {
 			const groupKeyRotationData = await this.rotateCustomerOrTeamGroupKeys(user, pendingKeyRotations)
 			if (groupKeyRotationData != null) {
@@ -220,7 +257,7 @@ export class KeyRotationFacade {
 			pendingKeyRotations.teamOrCustomerGroupKeyRotations = []
 		}
 
-		let invitationData: tutanotaTypeRefs.GroupInvitationPostData[] = []
+		let invitationData: GroupInvitationPostData[] = []
 		if (!isEmpty(pendingKeyRotations.userAreaGroupsKeyRotations)) {
 			const { groupKeyRotationData, preparedReInvites } = await this.rotateUserAreaGroupKeys(user, pendingKeyRotations)
 			invitationData = preparedReInvites
@@ -232,7 +269,7 @@ export class KeyRotationFacade {
 		if (serviceData.groupKeyUpdates.length <= 0) {
 			return
 		}
-		await this.serviceExecutor.post(sysServices.GroupKeyRotationService, serviceData)
+		await this.serviceExecutor.post(GroupKeyRotationService, serviceData)
 
 		for (const groupKeyUpdate of serviceData.groupKeyUpdates) {
 			this.groupIdsThatPerformedKeyRotations.add(groupKeyUpdate.group)
@@ -247,7 +284,7 @@ export class KeyRotationFacade {
 	/**
 	 * @VisibleForTesting
 	 */
-	async rotateSingleAdminGroupKeys(user: sysTypeRefs.User, passphraseKey: Aes256Key, keyRotation: sysTypeRefs.KeyRotation) {
+	async rotateSingleAdminGroupKeys(user: User, passphraseKey: Aes256Key, keyRotation: KeyRotation) {
 		if (hasNonQuantumSafeKeys(passphraseKey)) {
 			console.log("Not allowed to rotate admin group keys with a bcrypt password key")
 			return
@@ -257,18 +294,18 @@ export class KeyRotationFacade {
 		const currentAdminGroupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(adminGroupMembership.group)
 		const adminKeyRotationData = await this.prepareKeyRotationForSingleAdmin(keyRotation, user, currentUserGroupKey, currentAdminGroupKey, passphraseKey)
 
-		await this.serviceExecutor.post(sysServices.AdminGroupKeyRotationService, adminKeyRotationData.keyRotationData)
+		await this.serviceExecutor.post(AdminGroupKeyRotationService, adminKeyRotationData.keyRotationData)
 		this.userFacade.setNewUserGroupKey(adminKeyRotationData.newUserGroupKeys.symGroupKey)
 		this.groupIdsThatPerformedKeyRotations.add(user.userGroup.group)
 	}
 
 	//We assume that the logged-in user is an admin user and that the key encrypting the group key are already pq secure
 	private async rotateUserAreaGroupKeys(
-		user: sysTypeRefs.User,
+		user: User,
 		pendingKeyRotations: PendingKeyRotation,
 	): Promise<{
-		groupKeyRotationData: sysTypeRefs.GroupKeyRotationData[]
-		preparedReInvites: tutanotaTypeRefs.GroupInvitationPostData[]
+		groupKeyRotationData: GroupKeyRotationData[]
+		preparedReInvites: GroupInvitationPostData[]
 	}> {
 		// * the encrypting keys are 128-bit keys. (user group key)
 		const currentUserGroupKey = this.keyLoaderFacade.getCurrentSymUserGroupKey()
@@ -278,8 +315,8 @@ export class KeyRotationFacade {
 			return { groupKeyRotationData: [], preparedReInvites: [] }
 		}
 
-		const groupKeyUpdates = new Array<sysTypeRefs.GroupKeyRotationData>()
-		let preparedReInvites: tutanotaTypeRefs.GroupInvitationPostData[] = []
+		const groupKeyUpdates = new Array<GroupKeyRotationData>()
+		let preparedReInvites: GroupInvitationPostData[] = []
 		for (const keyRotation of pendingKeyRotations.userAreaGroupsKeyRotations) {
 			const { groupKeyRotationData, preparedReInvitations } = await this.prepareKeyRotationForAreaGroup(keyRotation, currentUserGroupKey, user)
 			groupKeyUpdates.push(groupKeyRotationData)
@@ -290,7 +327,7 @@ export class KeyRotationFacade {
 	}
 
 	//We assume that the logged-in user is an admin user and that the key encrypting the group key are already pq secure
-	private async rotateCustomerOrTeamGroupKeys(user: sysTypeRefs.User, pendingKeyRotations: PendingKeyRotation) {
+	private async rotateCustomerOrTeamGroupKeys(user: User, pendingKeyRotations: PendingKeyRotation) {
 		//group key rotation is skipped if
 		// * user is not an admin user
 		const adminGroupMembership = user.memberships.find((m) => m.groupType === GroupType.Admin)
@@ -308,7 +345,7 @@ export class KeyRotationFacade {
 			return
 		}
 
-		const groupKeyUpdates = new Array<sysTypeRefs.GroupKeyRotationData>()
+		const groupKeyUpdates = new Array<GroupKeyRotationData>()
 		for (const keyRotation of pendingKeyRotations.teamOrCustomerGroupKeyRotations) {
 			const groupKeyRotationData = await this.prepareKeyRotationForCustomerOrTeamGroup(keyRotation, currentUserGroupKey, currentAdminGroupKey, user)
 			groupKeyUpdates.push(groupKeyRotationData)
@@ -317,8 +354,8 @@ export class KeyRotationFacade {
 	}
 
 	private async prepareKeyRotationForSingleAdmin(
-		keyRotation: sysTypeRefs.KeyRotation,
-		user: sysTypeRefs.User,
+		keyRotation: KeyRotation,
+		user: User,
 		currentUserGroupKey: VersionedKey,
 		currentAdminGroupKey: VersionedKey,
 		passphraseKey: Aes256Key,
@@ -328,8 +365,8 @@ export class KeyRotationFacade {
 		const userGroupId = userGroupMembership.group
 		console.log(`KeyRotationFacade: rotate key for group: ${adminGroupId}, groupKeyRotationType: ${keyRotation.groupKeyRotationType}`)
 
-		const adminGroup = await this.entityClient.load(sysTypeRefs.GroupTypeRef, adminGroupId)
-		const userGroup = await this.entityClient.load(sysTypeRefs.GroupTypeRef, userGroupId)
+		const adminGroup = await this.entityClient.load(GroupTypeRef, adminGroupId)
+		const userGroup = await this.entityClient.load(GroupTypeRef, userGroupId)
 
 		const newAdminGroupKeys = await this.generateGroupKeys(adminGroup)
 		const adminKeyPair = assertNotNull(newAdminGroupKeys.encryptedKeyPair)
@@ -347,7 +384,7 @@ export class KeyRotationFacade {
 		const encryptedUserKeys = await this.encryptUserGroupKey(userGroup, currentUserGroupKey, newUserGroupKeys, passphraseKey, newAdminGroupKeys, user)
 		const membershipEncNewGroupKey = this.cryptoWrapper.encryptKeyWithVersionedKey(newUserGroupKeys.symGroupKey, newAdminGroupKeys.symGroupKey.object)
 
-		const adminGroupKeyData = sysTypeRefs.createGroupKeyRotationData({
+		const adminGroupKeyData = createGroupKeyRotationData({
 			adminGroupEncGroupKey: assertNotNull(encryptedAdminKeys.adminGroupKeyEncNewGroupKey).key,
 			adminGroupKeyVersion: String(assertNotNull(encryptedAdminKeys.adminGroupKeyEncNewGroupKey).encryptingKeyVersion),
 			groupEncPreviousGroupKey: encryptedAdminKeys.newGroupKeyEncCurrentGroupKey.key,
@@ -356,7 +393,7 @@ export class KeyRotationFacade {
 			keyPair: makeKeyPair(encryptedAdminKeys.keyPair),
 			groupKeyUpdatesForMembers: [], // we only rotated for admin groups with only one member,
 			groupMembershipUpdateData: [
-				sysTypeRefs.createGroupMembershipUpdateData({
+				createGroupMembershipUpdateData({
 					userId: user._id,
 					userEncGroupKey: membershipEncNewGroupKey.key,
 					userKeyVersion: String(membershipEncNewGroupKey.encryptingKeyVersion),
@@ -364,7 +401,7 @@ export class KeyRotationFacade {
 			],
 		})
 
-		const userGroupKeyData = sysTypeRefs.createUserGroupKeyRotationData({
+		const userGroupKeyData = createUserGroupKeyRotationData({
 			recoverCodeData: encryptedUserKeys.recoverCodeData,
 			distributionKeyEncUserGroupKey: encryptedUserKeys.distributionKeyEncNewUserGroupKey,
 			authVerifier: encryptedUserKeys.authVerifier,
@@ -380,7 +417,7 @@ export class KeyRotationFacade {
 		})
 
 		return {
-			keyRotationData: sysTypeRefs.createAdminGroupKeyRotationPostIn({
+			keyRotationData: createAdminGroupKeyRotationPostIn({
 				adminGroupKeyData,
 				userGroupKeyData,
 				adminPubKeyMacList,
@@ -397,11 +434,11 @@ export class KeyRotationFacade {
 		adminGroupId: Id,
 		customerId: Id,
 		groupToExclude: Id,
-	): Promise<Array<sysTypeRefs.KeyMac>> {
-		const keyTags: sysTypeRefs.KeyMac[] = []
+	): Promise<Array<KeyMac>> {
+		const keyTags: KeyMac[] = []
 
-		const customer = await this.entityClient.load(sysTypeRefs.CustomerTypeRef, customerId)
-		const userGroupInfos = await this.entityClient.loadAll(sysTypeRefs.GroupInfoTypeRef, customer.userGroups)
+		const customer = await this.entityClient.load(CustomerTypeRef, customerId)
+		const userGroupInfos = await this.entityClient.loadAll(GroupInfoTypeRef, customer.userGroups)
 
 		for (const userGroupInfo of userGroupInfos) {
 			if (isSameId(userGroupInfo.group, groupToExclude)) continue
@@ -419,7 +456,7 @@ export class KeyRotationFacade {
 				},
 			})
 
-			const publicKeyTag = sysTypeRefs.createKeyMac({
+			const publicKeyTag = createKeyMac({
 				taggingGroup: userGroupInfo.group,
 				tag,
 				taggedKeyVersion: String(newAdminGroupKeyVersion),
@@ -446,13 +483,13 @@ export class KeyRotationFacade {
 	}
 
 	private async prepareKeyRotationForAreaGroup(
-		keyRotation: sysTypeRefs.KeyRotation,
+		keyRotation: KeyRotation,
 		currentUserGroupKey: VersionedKey,
-		user: sysTypeRefs.User,
+		user: User,
 	): Promise<PreparedUserAreaGroupKeyRotation> {
 		const targetGroupId = this.getTargetGroupId(keyRotation)
 		console.log(`KeyRotationFacade: rotate key for group: ${targetGroupId}, groupKeyRotationType: ${keyRotation.groupKeyRotationType}`)
-		const targetGroup = await this.entityClient.load(sysTypeRefs.GroupTypeRef, targetGroupId)
+		const targetGroup = await this.entityClient.load(GroupTypeRef, targetGroupId)
 		const currentGroupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(targetGroupId)
 
 		const newGroupKeys = await this.generateGroupKeys(targetGroup)
@@ -462,7 +499,7 @@ export class KeyRotationFacade {
 
 		const groupKeyUpdatesForMembers = await this.createGroupKeyUpdatesForMembers(targetGroup, newGroupKeys.symGroupKey)
 
-		const groupKeyRotationData = sysTypeRefs.createGroupKeyRotationData({
+		const groupKeyRotationData = createGroupKeyRotationData({
 			adminGroupEncGroupKey: null, // for user area groups we do not have an adminGroupEncGroupKey, so we set it always to null.
 			adminGroupKeyVersion: null,
 			group: targetGroupId,
@@ -471,7 +508,7 @@ export class KeyRotationFacade {
 			keyPair: makeKeyPair(newGroupKeys.encryptedKeyPair),
 			groupKeyUpdatesForMembers,
 			groupMembershipUpdateData: [
-				sysTypeRefs.createGroupMembershipUpdateData({
+				createGroupMembershipUpdateData({
 					userId: user._id,
 					userEncGroupKey: membershipSymEncNewGroupKey.key,
 					userKeyVersion: String(currentUserGroupKey.version),
@@ -485,29 +522,29 @@ export class KeyRotationFacade {
 	}
 
 	private async prepareKeyRotationForCustomerOrTeamGroup(
-		keyRotation: sysTypeRefs.KeyRotation,
+		keyRotation: KeyRotation,
 		currentUserGroupKey: VersionedKey,
 		currentAdminGroupKey: VersionedKey,
-		user: sysTypeRefs.User,
+		user: User,
 	) {
 		const targetGroupId = this.getTargetGroupId(keyRotation)
 		console.log(`KeyRotationFacade: rotate key for group: ${targetGroupId}, groupKeyRotationType: ${keyRotation.groupKeyRotationType}`)
-		const targetGroup = await this.entityClient.load(sysTypeRefs.GroupTypeRef, targetGroupId)
+		const targetGroup = await this.entityClient.load(GroupTypeRef, targetGroupId)
 
-		const members = await this.entityClient.loadAll(sysTypeRefs.GroupMemberTypeRef, targetGroup.members)
+		const members = await this.entityClient.loadAll(GroupMemberTypeRef, targetGroup.members)
 		const ownMember = members.find((member) => member.user === user._id)
 		const otherMembers = members.filter((member) => member.user !== user._id)
 		let currentGroupKey = await this.getCurrentGroupKey(targetGroup)
 		const newGroupKeys = await this.generateGroupKeys(targetGroup)
 		const encryptedGroupKeys = await this.encryptGroupKeys(targetGroup, currentGroupKey, newGroupKeys, currentAdminGroupKey)
 
-		const groupMembershipUpdateData = new Array<sysTypeRefs.GroupMembershipUpdateData>()
+		const groupMembershipUpdateData = new Array<GroupMembershipUpdateData>()
 
 		//for team groups the admin user might not be a member of the group
 		if (ownMember) {
 			const membershipSymEncNewGroupKey = this.cryptoWrapper.encryptKeyWithVersionedKey(currentUserGroupKey, newGroupKeys.symGroupKey.object)
 			groupMembershipUpdateData.push(
-				sysTypeRefs.createGroupMembershipUpdateData({
+				createGroupMembershipUpdateData({
 					userId: user._id,
 					userEncGroupKey: membershipSymEncNewGroupKey.key,
 					userKeyVersion: String(currentUserGroupKey.version),
@@ -516,7 +553,7 @@ export class KeyRotationFacade {
 		}
 		for (const member of otherMembers) {
 			const userEncNewGroupKey: VersionedEncryptedKey = await this.encryptGroupKeyForOtherUsers(member.user, newGroupKeys.symGroupKey)
-			let groupMembershipUpdate = sysTypeRefs.createGroupMembershipUpdateData({
+			let groupMembershipUpdate = createGroupMembershipUpdateData({
 				userId: member.user,
 				userEncGroupKey: userEncNewGroupKey.key,
 				userKeyVersion: String(userEncNewGroupKey.encryptingKeyVersion),
@@ -524,7 +561,7 @@ export class KeyRotationFacade {
 			groupMembershipUpdateData.push(groupMembershipUpdate)
 		}
 
-		return sysTypeRefs.createGroupKeyRotationData({
+		return createGroupKeyRotationData({
 			adminGroupEncGroupKey: encryptedGroupKeys.adminGroupKeyEncNewGroupKey ? encryptedGroupKeys.adminGroupKeyEncNewGroupKey.key : null,
 			adminGroupKeyVersion: encryptedGroupKeys.adminGroupKeyEncNewGroupKey
 				? String(encryptedGroupKeys.adminGroupKeyEncNewGroupKey.encryptingKeyVersion)
@@ -538,7 +575,7 @@ export class KeyRotationFacade {
 		})
 	}
 
-	private async getCurrentGroupKey(targetGroup: sysTypeRefs.Group): Promise<VersionedKey> {
+	private async getCurrentGroupKey(targetGroup: Group): Promise<VersionedKey> {
 		try {
 			return await this.keyLoaderFacade.getCurrentSymGroupKey(targetGroup._id)
 		} catch (e) {
@@ -552,12 +589,12 @@ export class KeyRotationFacade {
 	}
 
 	private async encryptUserGroupKey(
-		userGroup: sysTypeRefs.Group,
+		userGroup: Group,
 		currentUserGroupKey: VersionedKey,
 		newUserGroupKeys: GeneratedGroupKeys,
 		passphraseKey: Aes256Key,
 		newAdminGroupKeys: GeneratedGroupKeys,
-		user: sysTypeRefs.User,
+		user: User,
 	): Promise<EncryptedUserGroupKeys> {
 		const { membershipSymEncNewGroupKey, distributionKeyEncNewUserGroupKey, authVerifier } = this.encryptUserGroupKeyForUser(
 			passphraseKey,
@@ -580,17 +617,13 @@ export class KeyRotationFacade {
 		}
 	}
 
-	private async reencryptRecoverCodeIfExists(
-		user: sysTypeRefs.User,
-		passphraseKey: AesKey,
-		newUserGroupKeys: GeneratedGroupKeys,
-	): Promise<sysTypeRefs.RecoverCodeData | null> {
-		let recoverCodeData: sysTypeRefs.RecoverCodeData | null = null
+	private async reencryptRecoverCodeIfExists(user: User, passphraseKey: AesKey, newUserGroupKeys: GeneratedGroupKeys): Promise<RecoverCodeData | null> {
+		let recoverCodeData: RecoverCodeData | null = null
 		if (user.auth?.recoverCode != null) {
 			const recoverCodeFacade = await this.recoverCodeFacade()
 			const recoverCode = await recoverCodeFacade.getRawRecoverCode(passphraseKey)
 			const recoverData = recoverCodeFacade.encryptRecoveryCode(recoverCode, newUserGroupKeys.symGroupKey)
-			recoverCodeData = sysTypeRefs.createRecoverCodeData({
+			recoverCodeData = createRecoverCodeData({
 				recoveryCodeVerifier: recoverData.recoveryCodeVerifier,
 				userEncRecoveryCode: recoverData.userEncRecoverCode,
 				userKeyVersion: String(recoverData.userKeyVersion),
@@ -600,12 +633,7 @@ export class KeyRotationFacade {
 		return recoverCodeData
 	}
 
-	private encryptUserGroupKeyForUser(
-		passphraseKey: AesKey,
-		newUserGroupKeys: GeneratedGroupKeys,
-		userGroup: sysTypeRefs.Group,
-		currentGroupKey: VersionedKey,
-	) {
+	private encryptUserGroupKeyForUser(passphraseKey: AesKey, newUserGroupKeys: GeneratedGroupKeys, userGroup: Group, currentGroupKey: VersionedKey) {
 		const versionedPassphraseKey: VersionedKey = {
 			object: passphraseKey,
 			version: 0, // dummy
@@ -623,10 +651,10 @@ export class KeyRotationFacade {
 		}
 	}
 
-	private async handlePendingInvitations(targetGroup: sysTypeRefs.Group, newTargetGroupKey: VersionedKey) {
-		const preparedReInvitations: Array<tutanotaTypeRefs.GroupInvitationPostData> = []
-		const targetGroupInfo = await this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, targetGroup.groupInfo)
-		const pendingInvitations = await this.entityClient.loadAll(sysTypeRefs.SentGroupInvitationTypeRef, targetGroup.invitations)
+	private async handlePendingInvitations(targetGroup: Group, newTargetGroupKey: VersionedKey) {
+		const preparedReInvitations: Array<GroupInvitationPostData> = []
+		const targetGroupInfo = await this.entityClient.load(GroupInfoTypeRef, targetGroup.groupInfo)
+		const pendingInvitations = await this.entityClient.loadAll(SentGroupInvitationTypeRef, targetGroup.invitations)
 		const sentInvitationsByCapability = groupBy(pendingInvitations, (invitation) => invitation.capability)
 		const shareFacade = await this.shareFacade()
 		for (const [capability, sentInvitations] of sentInvitationsByCapability) {
@@ -656,24 +684,20 @@ export class KeyRotationFacade {
 		return preparedReInvitations
 	}
 
-	private async createGroupKeyUpdatesForMembers(group: sysTypeRefs.Group, newGroupKey: VersionedKey): Promise<Array<sysTypeRefs.GroupKeyUpdateData>> {
-		const members = await this.entityClient.loadAll(sysTypeRefs.GroupMemberTypeRef, group.members)
+	private async createGroupKeyUpdatesForMembers(group: Group, newGroupKey: VersionedKey): Promise<Array<GroupKeyUpdateData>> {
+		const members = await this.entityClient.loadAll(GroupMemberTypeRef, group.members)
 		const otherMembers = members.filter((member) => member.user !== this.userFacade.getUser()?._id)
 		return await this.tryCreatingGroupKeyUpdatesForMembers(group._id, otherMembers, newGroupKey)
 	}
 
-	private async tryCreatingGroupKeyUpdatesForMembers(
-		groupId: Id,
-		otherMembers: sysTypeRefs.GroupMember[],
-		newGroupKey: VersionedKey,
-	): Promise<sysTypeRefs.GroupKeyUpdateData[]> {
-		const groupKeyUpdates = new Array<sysTypeRefs.GroupKeyUpdateData>()
+	private async tryCreatingGroupKeyUpdatesForMembers(groupId: Id, otherMembers: GroupMember[], newGroupKey: VersionedKey): Promise<GroupKeyUpdateData[]> {
+		const groupKeyUpdates = new Array<GroupKeyUpdateData>()
 		// try to reduce the amount of requests
 		const groupedMembers = groupBy(otherMembers, (member) => listIdPart(member.userGroupInfo))
-		const membersToRemove = new Array<sysTypeRefs.GroupMember>()
+		const membersToRemove = new Array<GroupMember>()
 		for (const [listId, members] of groupedMembers) {
 			const userGroupInfos = await this.entityClient.loadMultiple(
-				sysTypeRefs.GroupInfoTypeRef,
+				GroupInfoTypeRef,
 				listId,
 				members.map((member) => elementIdPart(member.userGroupInfo)),
 			)
@@ -699,9 +723,9 @@ export class KeyRotationFacade {
 					notFoundRecipients,
 					keyVerificationMismatchRecipients,
 				)
-				if (recipientKeyData != null && isSameTypeRef(recipientKeyData._type, tutanotaTypeRefs.InternalRecipientKeyDataTypeRef)) {
-					const keyData = recipientKeyData as tutanotaTypeRefs.InternalRecipientKeyData
-					const pubEncKeyData = sysTypeRefs.createPubEncKeyData({
+				if (recipientKeyData != null && isSameTypeRef(recipientKeyData._type, InternalRecipientKeyDataTypeRef)) {
+					const keyData = recipientKeyData as InternalRecipientKeyData
+					const pubEncKeyData = createPubEncKeyData({
 						recipientIdentifier: keyData.mailAddress,
 						recipientIdentifierType: PublicKeyIdentifierType.MAIL_ADDRESS,
 						pubEncSymKey: keyData.pubEncBucketKey,
@@ -712,7 +736,7 @@ export class KeyRotationFacade {
 						senderIdentifierType: PublicKeyIdentifierType.GROUP_ID,
 						symKeyMac: null,
 					})
-					const groupKeyUpdateData = sysTypeRefs.createGroupKeyUpdateData({
+					const groupKeyUpdateData = createGroupKeyUpdateData({
 						sessionKeyEncGroupKey: this.cryptoWrapper.encryptBytes(sessionKey, keyToUint8Array(newGroupKey.object)),
 						sessionKeyEncGroupKeyVersion: String(newGroupKey.version),
 						bucketKeyEncSessionKey: this.cryptoWrapper.encryptKey(bucketKey, sessionKey),
@@ -740,14 +764,14 @@ export class KeyRotationFacade {
 	/**
 	 * Get the ID of the group we want to rotate the keys for.
 	 */
-	private getTargetGroupId(keyRotation: sysTypeRefs.KeyRotation) {
+	private getTargetGroupId(keyRotation: KeyRotation) {
 		// The KeyRotation is a list element type whose list element ID part is the target group ID,
 		// i.e., an indirect reference to Group.
 		return elementIdPart(keyRotation._id)
 	}
 
 	private async encryptGroupKeys(
-		group: sysTypeRefs.Group,
+		group: Group,
 		currentGroupKey: VersionedKey,
 		newKeys: GeneratedGroupKeys,
 		adminGroupKeys: VersionedKey,
@@ -769,7 +793,7 @@ export class KeyRotationFacade {
      to be the admin of the same customer that the uer with userId belongs to.
      */
 	private async encryptGroupKeyForOtherUsers(userId: Id, newGroupKey: VersionedKey): Promise<VersionedEncryptedKey> {
-		const user = await this.entityClient.load(sysTypeRefs.UserTypeRef, userId)
+		const user = await this.entityClient.load(UserTypeRef, userId)
 		const userGroupKey = await this.adminKeyLoaderFacade.getGroupKeyViaAdminEncGKey(
 			user.userGroup.group,
 			cryptoUtils.parseKeyVersion(user.userGroup.groupKeyVersion),
@@ -781,7 +805,7 @@ export class KeyRotationFacade {
 		}
 	}
 
-	private async generateGroupKeys(group: sysTypeRefs.Group): Promise<GeneratedGroupKeys> {
+	private async generateGroupKeys(group: Group): Promise<GeneratedGroupKeys> {
 		const symGroupKeyBytes = this.cryptoWrapper.aes256RandomKey()
 		const maybeKeyPair = await this.createNewKeyPairValue(group, symGroupKeyBytes)
 		const identityKeyPair = group.identityKeyPair
@@ -806,7 +830,7 @@ export class KeyRotationFacade {
 	/**
 	 * Not all groups have key pairs, but if they do we need to rotate them as well.
 	 */
-	private async createNewKeyPairValue(groupToRotate: sysTypeRefs.Group, newSymmetricGroupKey: Aes256Key): Promise<EncryptedAndPlaintextKeyPair | null> {
+	private async createNewKeyPairValue(groupToRotate: Group, newSymmetricGroupKey: Aes256Key): Promise<EncryptedAndPlaintextKeyPair | null> {
 		if (groupToRotate.currentKeys) {
 			return this.generateAndEncryptPqKeyPairs(newSymmetricGroupKey)
 		} else {
@@ -838,25 +862,25 @@ export class KeyRotationFacade {
 		if (groupKeyUpdateIds.length < 1) return
 		console.log("handling group key update for groups: ", groupKeyUpdateIds)
 		const groupKeyUpdateInstances = await this.entityClient.loadMultiple(
-			sysTypeRefs.GroupKeyUpdateTypeRef,
+			GroupKeyUpdateTypeRef,
 			listIdPart(groupKeyUpdateIds[0]),
 			groupKeyUpdateIds.map((id) => elementIdPart(id)),
 		)
 		return this.updateGroupMemberships(groupKeyUpdateInstances)
 	}
 
-	async updateGroupMemberships(groupKeyUpdateInstances: sysTypeRefs.GroupKeyUpdate[]): Promise<void> {
+	async updateGroupMemberships(groupKeyUpdateInstances: GroupKeyUpdate[]): Promise<void> {
 		const groupKeyUpdates = groupKeyUpdateInstances.map((update) => this.prepareGroupMembershipUpdate(update))
-		const membershipPutIn = sysTypeRefs.createMembershipPutIn({
+		const membershipPutIn = createMembershipPutIn({
 			groupKeyUpdates,
 		})
-		return this.serviceExecutor.put(sysServices.MembershipService, membershipPutIn)
+		return this.serviceExecutor.put(MembershipService, membershipPutIn)
 	}
 
-	private prepareGroupMembershipUpdate(groupKeyUpdate: sysTypeRefs.GroupKeyUpdate): sysTypeRefs.GroupMembershipKeyData {
+	private prepareGroupMembershipUpdate(groupKeyUpdate: GroupKeyUpdate): GroupMembershipKeyData {
 		const userGroupKey = this.keyLoaderFacade.getCurrentSymUserGroupKey()
 		const symEncGroupKey = this.cryptoWrapper.encryptKeyWithVersionedKey(userGroupKey, uint8ArrayToKey(groupKeyUpdate.groupKey))
-		return sysTypeRefs.createGroupMembershipKeyData({
+		return createGroupMembershipKeyData({
 			group: elementIdPart(groupKeyUpdate._id),
 			symEncGKey: symEncGroupKey.key,
 			groupKeyVersion: groupKeyUpdate.groupKeyVersion,
@@ -874,13 +898,13 @@ export class KeyRotationFacade {
 	 * @param userGroupKeyRotation
 	 * @private
 	 */
-	private async rotateUserGroupKey(user: sysTypeRefs.User, pwKey: AesKey, userGroupKeyRotation: sysTypeRefs.KeyRotation) {
+	private async rotateUserGroupKey(user: User, pwKey: AesKey, userGroupKeyRotation: KeyRotation) {
 		const userGroupMembership = user.userGroup
 		const userGroupId = userGroupMembership.group
 		const currentUserGroupKey = this.keyLoaderFacade.getCurrentSymUserGroupKey()
 		console.log(`KeyRotationFacade: rotate key for group: ${userGroupId}, groupKeyRotationType: ${userGroupKeyRotation.groupKeyRotationType}`)
 
-		const userGroup: sysTypeRefs.Group = await this.entityClient.load(sysTypeRefs.GroupTypeRef, userGroupId)
+		const userGroup: Group = await this.entityClient.load(GroupTypeRef, userGroupId)
 
 		const adminGroupId = assertNotNull(userGroup.admin)
 
@@ -894,7 +918,7 @@ export class KeyRotationFacade {
 		)
 		const recoverCodeData = await this.reencryptRecoverCodeIfExists(user, pwKey, newUserGroupKeys)
 
-		let pubAdminGroupEncUserGroupKey: null | sysTypeRefs.PubEncKeyData = null
+		let pubAdminGroupEncUserGroupKey: null | PubEncKeyData = null
 		let adminGroupEncUserGroupKey: null | Uint8Array = null
 		let userGroupEncAdminGroupKey: null | Uint8Array = null
 		let adminGroupKeyVersion: NumberString
@@ -923,7 +947,7 @@ export class KeyRotationFacade {
 			adminGroupKeyVersion = String(encryptedKeysForUser.adminGroupKeyVersion)
 		}
 
-		const userGroupKeyData = sysTypeRefs.createUserGroupKeyRotationData({
+		const userGroupKeyData = createUserGroupKeyRotationData({
 			userGroupKeyVersion: String(newUserGroupKeys.symGroupKey.version),
 			userGroupEncPreviousGroupKey: newGroupKeyEncCurrentGroupKey.key,
 			passphraseEncUserGroupKey: membershipSymEncNewGroupKey.key,
@@ -939,8 +963,8 @@ export class KeyRotationFacade {
 		})
 
 		await this.serviceExecutor.post(
-			sysServices.UserGroupKeyRotationService,
-			sysTypeRefs.createUserGroupKeyRotationPostIn({
+			UserGroupKeyRotationService,
+			createUserGroupKeyRotationPostIn({
 				userGroupKeyData,
 			}),
 		)
@@ -949,7 +973,7 @@ export class KeyRotationFacade {
 	}
 
 	private async handleUserGroupKeyRotationAsUser(
-		userGroupKeyRotation: sysTypeRefs.KeyRotation,
+		userGroupKeyRotation: KeyRotation,
 		currentUserGroupKey: VersionedKey,
 		userGroupId: Id,
 		adminGroupId: Id,
@@ -1006,7 +1030,7 @@ export class KeyRotationFacade {
 	}
 
 	private async handleUserGroupKeyRotationAsAdmin(
-		userGroupKeyRotation: sysTypeRefs.KeyRotation,
+		userGroupKeyRotation: KeyRotation,
 		adminGroupId: Id,
 		pwKey: Aes256Key,
 		userGroupId: Id,
@@ -1072,7 +1096,7 @@ export class KeyRotationFacade {
 		adminPubKeys: Versioned<PublicKey>,
 		adminGroupId: Id,
 		currentUserGroupKey: VersionedKey,
-	): Promise<sysTypeRefs.PubEncKeyData> {
+	): Promise<PubEncKeyData> {
 		// we want to authenticate with new sender key pair. so we just decrypt it again
 		const pqKeyPair: PQKeyPairs = this.cryptoWrapper.decryptKeyPair(newUserGroupKeys.symGroupKey.object, assertNotNull(newUserGroupKeys.encryptedKeyPair))
 
@@ -1098,14 +1122,14 @@ export class KeyRotationFacade {
 			},
 		})
 
-		const symKeyMac = sysTypeRefs.createKeyMac({
+		const symKeyMac = createKeyMac({
 			taggingGroup: userGroupId,
 			tag,
 			taggedKeyVersion: String(newUserGroupKeys.symGroupKey.version),
 			taggingKeyVersion: String(currentUserGroupKey.version),
 		})
 
-		return sysTypeRefs.createPubEncKeyData({
+		return createPubEncKeyData({
 			recipientIdentifier: adminGroupId,
 			recipientIdentifierType: PublicKeyIdentifierType.GROUP_ID,
 			pubEncSymKey: pubEncSymKey.pubEncSymKeyBytes,
@@ -1118,7 +1142,7 @@ export class KeyRotationFacade {
 		})
 	}
 
-	private async createDistributionKeyPair(pwKey: Aes256Key, multiAdminKeyRotation: sysTypeRefs.KeyRotation) {
+	private async createDistributionKeyPair(pwKey: Aes256Key, multiAdminKeyRotation: KeyRotation) {
 		let adminGroupId = getElementId(multiAdminKeyRotation)
 		const currentAdminGroupKey = await this.keyLoaderFacade.getCurrentSymGroupKey(adminGroupId)
 		const currentUserGroupKey = this.keyLoaderFacade.getCurrentSymUserGroupKey()
@@ -1148,21 +1172,21 @@ export class KeyRotationFacade {
 			},
 		})
 
-		const putDistributionKeyPairsOnKeyRotation = sysTypeRefs.createAdminGroupKeyRotationPutIn({
+		const putDistributionKeyPairsOnKeyRotation = createAdminGroupKeyRotationPutIn({
 			adminDistKeyPair: assertNotNull(makeKeyPair(adminDistributionKeyPair)),
-			distKeyMac: sysTypeRefs.createKeyMac({
+			distKeyMac: createKeyMac({
 				tag,
 				taggedKeyVersion: "0", // dummy value because this is only used for the rotation and does not have a version
 				taggingGroup: adminGroupId,
 				taggingKeyVersion: currentAdminGroupKey.version.toString(),
 			}),
 		})
-		await this.serviceExecutor.put(sysServices.AdminGroupKeyRotationService, putDistributionKeyPairsOnKeyRotation)
+		await this.serviceExecutor.put(AdminGroupKeyRotationService, putDistributionKeyPairsOnKeyRotation)
 	}
 
-	async rotateMultipleAdminsGroupKeys(user: sysTypeRefs.User, passphraseKey: Aes256Key, keyRotation: sysTypeRefs.KeyRotation) {
+	async rotateMultipleAdminsGroupKeys(user: User, passphraseKey: Aes256Key, keyRotation: KeyRotation) {
 		// first get all admin members' available distribution keys
-		const { distributionKeys, userGroupIdsMissingDistributionKeys } = await this.serviceExecutor.get(sysServices.AdminGroupKeyRotationService, null)
+		const { distributionKeys, userGroupIdsMissingDistributionKeys } = await this.serviceExecutor.get(AdminGroupKeyRotationService, null)
 
 		switch (this.decideMultiAdminGroupKeyRotationNextPathOfAction(userGroupIdsMissingDistributionKeys, user, distributionKeys)) {
 			case MultiAdminGroupKeyAdminActionPath.WAIT_FOR_OTHER_ADMINS:
@@ -1181,12 +1205,7 @@ export class KeyRotationFacade {
 		}
 	}
 
-	private async performMultiAdminKeyRotation(
-		keyRotation: sysTypeRefs.KeyRotation,
-		user: sysTypeRefs.User,
-		passphraseKey: number[],
-		distributionKeys: sysTypeRefs.PubDistributionKey[],
-	) {
+	private async performMultiAdminKeyRotation(keyRotation: KeyRotation, user: User, passphraseKey: number[], distributionKeys: PubDistributionKey[]) {
 		const adminGroupId = this.getTargetGroupId(keyRotation)
 
 		// load current admin group key
@@ -1261,14 +1280,14 @@ export class KeyRotationFacade {
 				},
 			})
 
-			const symKeyMac = sysTypeRefs.createKeyMac({
+			const symKeyMac = createKeyMac({
 				taggingGroup: adminGroupId,
 				taggedKeyVersion: String(newSymAdminGroupKey.version),
 				taggingKeyVersion: String(currentAdminGroupKey.version),
 				tag: adminSymKeyTag,
 			})
 
-			const pubEncKeyData = sysTypeRefs.createPubEncKeyData({
+			const pubEncKeyData = createPubEncKeyData({
 				recipientIdentifierType: PublicKeyIdentifierType.GROUP_ID,
 				recipientIdentifier: "dummy",
 				recipientKeyVersion: "0",
@@ -1279,7 +1298,7 @@ export class KeyRotationFacade {
 				protocolVersion: CryptoProtocolVersion.TUTA_CRYPT,
 				symKeyMac,
 			})
-			const thisAdminDistributionElement: sysTypeRefs.AdminGroupKeyDistributionElement = sysTypeRefs.createAdminGroupKeyDistributionElement({
+			const thisAdminDistributionElement: AdminGroupKeyDistributionElement = createAdminGroupKeyDistributionElement({
 				userGroupId: distributionKey.userGroupId,
 				distEncAdminGroupKey: pubEncKeyData,
 			})
@@ -1288,7 +1307,7 @@ export class KeyRotationFacade {
 		}
 
 		// call service
-		await this.serviceExecutor.post(sysServices.AdminGroupKeyRotationService, keyRotationData)
+		await this.serviceExecutor.post(AdminGroupKeyRotationService, keyRotationData)
 		this.userFacade.setNewUserGroupKey(symUserGroupKey)
 		this.groupIdsThatPerformedKeyRotations.add(user.userGroup.group)
 	}
@@ -1309,8 +1328,8 @@ export class KeyRotationFacade {
 	 */
 	public decideMultiAdminGroupKeyRotationNextPathOfAction(
 		userGroupIdsMissingDistributionKeys: Id[],
-		adminUser: sysTypeRefs.User,
-		distributionKeys: sysTypeRefs.PubDistributionKey[],
+		adminUser: User,
+		distributionKeys: PubDistributionKey[],
 	): MultiAdminGroupKeyAdminActionPath {
 		const everyoneHasDistributionKeys = userGroupIdsMissingDistributionKeys.length === 0
 		const everyoneElseHasDistributionKeysButMe =
@@ -1348,8 +1367,8 @@ function hasNonQuantumSafeKeys(...keys: AesKey[]) {
 	return keys.some((key) => !isQuantumSafe(key))
 }
 
-function makeKeyPair(keyPair: EncryptedPqKeyPairsMaybeWithSignature | null): sysTypeRefs.KeyPair | null {
-	return keyPair != null ? sysTypeRefs.createKeyPair(keyPair) : null
+function makeKeyPair(keyPair: EncryptedPqKeyPairsMaybeWithSignature | null): KeyPair | null {
+	return keyPair != null ? createKeyPair(keyPair) : null
 }
 
 /**

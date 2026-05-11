@@ -5,9 +5,7 @@ import {
 	EntityRestClientUpdateOptions,
 	EntityRestInterface,
 } from "./EntityRestClient"
-import type { ElementEntity, ListElementEntity, SomeEntity } from "../meta"
 import {
-	ClientTypeModelResolver,
 	CUSTOM_MIN_ID,
 	elementIdPart,
 	firstBiggerThanSecond,
@@ -16,7 +14,6 @@ import {
 	getLetId,
 	listIdPart,
 	RANGE_ITEM_LIMIT,
-	sysTypeRefs,
 	Type,
 	TypeRef,
 	ValueType,
@@ -26,6 +23,9 @@ import * as restError from "@tutao/rest-client/error"
 import { ProgrammingError } from "@tutao/app-env"
 
 import { OwnerEncSessionKeyProvider } from "@tutao/instance-pipeline"
+import { ClientTypeModelResolver } from "../instance-pipeline/EntityFunctions"
+import { ElementEntity, ListElementEntity, SomeEntity } from "../meta/EntityTypes"
+import { RootInstance, RootInstanceTypeRef } from "@tutao/entities/sys"
 
 export class EntityClient {
 	_target: EntityRestInterface
@@ -143,7 +143,7 @@ export class EntityClient {
 	async loadRoot<T extends ElementEntity>(typeRef: TypeRef<T>, groupId: Id, opts: EntityRestClientLoadOptions = {}): Promise<T> {
 		const typeModel = await this.typeModelResolver.resolveClientTypeReference(typeRef)
 		const rootId = [groupId, typeModel.rootId] as const
-		const root = await this.load<sysTypeRefs.RootInstance>(sysTypeRefs.RootInstanceTypeRef, rootId, opts)
+		const root = await this.load<RootInstance>(RootInstanceTypeRef, rootId, opts)
 		return this.load<T>(typeRef, downcast(root.reference), opts)
 	}
 }

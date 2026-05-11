@@ -1,3 +1,3 @@
 /* generated file, don't edit. */
 
-export type { ContactCustomDateType } from "@tutao/app-env"
+export { ContactCustomDateType } from "@tutao/entities/tutanota"

@@ -7,7 +7,8 @@ import { lang } from "../../ui/utils/LanguageViewModel"
 import { theme } from "../../ui/theme"
 import { layout_size, px, size } from "../../ui/size"
 import { styles } from "../../ui/styles"
-import { PlanType } from "@tutao/app-env"
+
+import { PlanType } from "@tutao/entities/sys"
 
 export class SignupFormPage implements ClassComponent<WizardStepComponentAttrs<SignupViewModel>> {
 	view(vnode: Vnode<WizardStepComponentAttrs<SignupViewModel>>) {

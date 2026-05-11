@@ -1,7 +1,7 @@
 import { concat, KeyVersion } from "@tutao/utils"
 import { assertWorkerOrNode } from "@tutao/app-env"
-import { sysTypeRefs } from "../meta"
 import { Aes256Key, AesKey, CryptoWrapper, Ed25519PublicKey, ed25519PublicKeyToBytes, keyToUint8Array, MacTag, PQPublicKeys } from "@tutao/crypto"
+import { KeyMac } from "@tutao/entities/sys"
 
 assertWorkerOrNode()
 
@@ -228,11 +228,11 @@ export class KeyAuthenticationFacade {
 	}
 }
 
-type BrandedKeyMac = Omit<sysTypeRefs.KeyMac, "mac"> & { tag: MacTag }
+type BrandedKeyMac = Omit<KeyMac, "mac"> & { tag: MacTag }
 
 /**
  * Brands a KeyMac so that it has a branded MacTag, which can be used in authentication methods.
  */
-export function brandKeyMac(keyMac: sysTypeRefs.KeyMac): BrandedKeyMac {
+export function brandKeyMac(keyMac: KeyMac): BrandedKeyMac {
 	return keyMac as BrandedKeyMac
 }

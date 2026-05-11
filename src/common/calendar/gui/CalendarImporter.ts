@@ -1,4 +1,3 @@
-import { DataFile, tutanotaTypeRefs } from "../../../meta"
 import { utf8Uint8ArrayToString } from "@tutao/utils"
 import { getTimeZone } from "../date/CalendarUtils.js"
 import { ParserError } from "../../misc/parsing/ParserCombinator.js"
@@ -20,6 +19,8 @@ import { GroupColors } from "../../../calendar-app/calendar/view/CalendarView.js
 import { handleCalendarImport } from "./CalendarImporterDialog.js"
 import { parseCalendarStringData, ParsedCalendarData, ParsedEvent } from "./ImportExportUtils.js"
 import { Icons } from "../../../ui/base/icons/Icons"
+import { CalendarEvent } from "@tutao/entities/tutanota"
+import { DataFile } from "../../../entities/tutanota/MailBundle"
 
 /** given an ical datafile, get the parsed calendar events with their alarms as well as the ical method */
 export function parseCalendarFile(file: DataFile): ParsedCalendarData {
@@ -42,12 +43,12 @@ export function parseCalendarFile(file: DataFile): ParsedCalendarData {
  * @param title
  */
 export function showEventsImportDialog(
-	events: tutanotaTypeRefs.CalendarEvent[],
+	events: CalendarEvent[],
 	okAction: (dialog: Dialog) => unknown,
 	title: MaybeTranslation,
 	calendarInfo: CalendarInfoBase,
 ) {
-	const renderConfig: RenderConfig<tutanotaTypeRefs.CalendarEvent, KindaCalendarRow> = {
+	const renderConfig: RenderConfig<CalendarEvent, KindaCalendarRow> = {
 		itemHeight: component_size.list_row_height,
 		multiselectionAllowed: MultiselectMode.Disabled,
 		swipe: null,
@@ -99,12 +100,12 @@ export function showEventsImportDialog(
 							selectedItems: new Set(),
 						},
 						onLoadMore() {},
-						onRangeSelectionTowards(item: tutanotaTypeRefs.CalendarEvent) {},
+						onRangeSelectionTowards(item: CalendarEvent) {},
 						onRetryLoading() {},
-						onSingleSelection(item: tutanotaTypeRefs.CalendarEvent) {},
-						onSingleTogglingMultiselection(item: tutanotaTypeRefs.CalendarEvent) {},
+						onSingleSelection(item: CalendarEvent) {},
+						onSingleTogglingMultiselection(item: CalendarEvent) {},
 						onStopLoading() {},
-					} satisfies ListAttrs<tutanotaTypeRefs.CalendarEvent, KindaCalendarRow>),
+					} satisfies ListAttrs<CalendarEvent, KindaCalendarRow>),
 				),
 			]),
 		],

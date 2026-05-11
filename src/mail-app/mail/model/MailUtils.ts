@@ -3,7 +3,7 @@ import { isFolderReadOnly, isSameId, MOVE_SYSTEM_FOLDERS, sortCompareByReverseId
 import { assertNotNull, first } from "@tutao/utils"
 import { MailModel } from "./MailModel.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
-import { MailSetKind, ReplyType, SystemFolderType } from "@tutao/app-env"
+import { MailSetKind, ReplyType, SystemFolderType } from "@tutao/entities/tutanota"
 
 type MailSet = tutanotaTypeRefs.MailSet
 export type FolderInfo = { level: number; folder: MailSet }

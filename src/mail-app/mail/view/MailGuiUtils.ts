@@ -19,17 +19,7 @@ import {
 	noOp,
 	promiseMap,
 } from "@tutao/utils"
-import {
-	EncryptionAuthStatus,
-	isApp,
-	isDesktop,
-	MailAuthenticationStatus,
-	MailReportType,
-	MailSetKind,
-	ProgrammingError,
-	secondsToMillis,
-	SystemFolderType,
-} from "@tutao/app-env"
+import { EncryptionAuthStatus, isApp, isDesktop, MailAuthenticationStatus, ProgrammingError, secondsToMillis } from "@tutao/app-env"
 import { getReportConfirmation } from "./MailReportDialog"
 import { lang, Translation } from "../../../ui/utils/LanguageViewModel"
 import { DownloadReturn, FileController, handleDownloadErrors } from "../../../common/file/FileController"
@@ -71,6 +61,7 @@ import { ContactSelectionDialogAttrs } from "../../contacts/view/ContactSelectio
 import { TransferId } from "../../../common/api/common/drive/DriveTypes"
 
 import { PosRect } from "../../../native-bridge/shared/PosRect"
+import { MailReportType, MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
 
 type Mail = tutanotaTypeRefs.Mail
 type MailSet = tutanotaTypeRefs.MailSet

@@ -1,13 +1,14 @@
 import { Dialog } from "../../ui/base/Dialog.js"
 import { createReferencingInstance, DataFile, FileReference, tutanotaTypeRefs } from "../../meta"
-import { ArchiveDataType, assertMainOrNode, isAdminClient, isAndroidApp, isApp, isDesktop, isIOSApp, Mode, ProgrammingError } from "@tutao/app-env"
+import { assertMainOrNode, isAdminClient, isAndroidApp, isApp, isDesktop, isIOSApp, Mode, ProgrammingError } from "@tutao/app-env"
 import { assert, assertNotNull, promiseMap, sortableTimestamp } from "@tutao/utils"
-import { assertOnlyFileReferences } from "../../ui/utils/FileUtils"
 import { CancelledError } from "@tutao/app-env"
 import type { NativeFileApp } from "../../native-bridge/common/FileApp.js"
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade.js"
 import { FileController, zipDataFiles } from "./FileController.js"
 import { TransferId } from "../api/common/drive/DriveTypes"
+import { ArchiveDataType } from "@tutao/entities/sys"
+import { assertOnlyFileReferences } from "../../entities/tutanota/Utils"
 
 assertMainOrNode()
 

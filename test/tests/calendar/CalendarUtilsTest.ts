@@ -31,7 +31,7 @@ import {
 } from "../../../src/common/calendar/date/CalendarUtils.js"
 import { lang } from "../../../src/ui/utils/LanguageViewModel.js"
 import { clone, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
-import { AccountType, EndType, GroupType, RepeatPeriod, ShareCapability } from "../../../src/app-env"
+import { EndType, GroupType, RepeatPeriod, ShareCapability } from "../../../src/app-env"
 import { timeStringFromParts } from "../../../src/ui/utils/Formatter.js"
 import { DateTime } from "luxon"
 import {
@@ -54,6 +54,7 @@ import { CalendarInfo } from "../../../src/calendar-app/calendar/model/CalendarM
 import { Time } from "../../../src/common/calendar/date/Time.js"
 import type { UserController } from "../../../src/common/api/main/UserController.js"
 import { EventWrapper } from "../../../src/calendar-app/calendar/view/CalendarViewModel"
+import { AccountType } from "../../../src/entities/sys"
 
 const zone = "Europe/Berlin"
 

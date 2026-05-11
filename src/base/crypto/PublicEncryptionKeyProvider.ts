@@ -1,5 +1,4 @@
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
-import { sysServices, sysTypeRefs } from "../../meta"
 import {
 	bytesToKyberPublicKey,
 	cryptoUtils,
@@ -10,6 +9,7 @@ import {
 	KeyPairType,
 	PQPublicKeys,
 	PublicKey,
+	PublicKeyIdentifier,
 	RsaX25519PublicKey,
 } from "@tutao/crypto"
 import { KeyVersion, lazyAsync, uint8ArrayToHex, Versioned } from "@tutao/utils"
@@ -17,7 +17,8 @@ import * as restError from "@tutao/rest-client/error"
 import { CryptoError } from "@tutao/crypto/error"
 import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../facades/lazy/KeyVerificationFacade"
 import { MaybeSignedPublicKey, PublicEncryptionKeyCache } from "../../local-store/PublicEncryptionKeyCache"
-import { PublicKeyIdentifier, CryptoTypes } from "../../crypto/CryptoTypes"
+import { CryptoTypes } from "./Constants"
+import { createPublicKeyGetIn, PubDistributionKey, PublicKeyGetOut, PublicKeyService, SystemKeysReturn } from "@tutao/entities/sys"
 
 /**
  * Load public encryption keys.
@@ -27,7 +28,7 @@ import { PublicKeyIdentifier, CryptoTypes } from "../../crypto/CryptoTypes"
  *
  * This should be the only source of public keys (except for groups that belong to the user/admin).
  */
-export class PublicEncryptionKeyProvider {
+class PublicEncryptionKeyProvider {
 	constructor(
 		private readonly serviceExecutor: IServiceExecutor,
 		private readonly lazyKeyVerificationFacade: lazyAsync<KeyVerificationFacade>,
@@ -61,12 +62,12 @@ export class PublicEncryptionKeyProvider {
 	}
 
 	private async fetchAndValidatePublicEncryptionKey(version: any, pubKeyIdentifier: PublicKeyIdentifier): Promise<MaybeSignedPublicKey> {
-		const requestData = sysTypeRefs.createPublicKeyGetIn({
+		const requestData = createPublicKeyGetIn({
 			version: version != null ? String(version) : null,
 			identifier: pubKeyIdentifier.identifier,
 			identifierType: pubKeyIdentifier.identifierType,
 		})
-		const publicKeyGetOut = await this.serviceExecutor.get(sysServices.PublicKeyService, requestData)
+		const publicKeyGetOut = await this.serviceExecutor.get(PublicKeyService, requestData)
 		const publicEncryptionKey = this.convertFromPublicKeyGetOut(publicKeyGetOut)
 		this.enforceRsaKeyVersionConstraint(publicEncryptionKey.publicKey)
 		if (version != null && publicEncryptionKey.publicKey.version !== version) {
@@ -86,7 +87,7 @@ export class PublicEncryptionKeyProvider {
 		}
 	}
 
-	public convertFromPublicKeyGetOut(publicKeyGetOut: sysTypeRefs.PublicKeyGetOut): MaybeSignedPublicKey {
+	public convertFromPublicKeyGetOut(publicKeyGetOut: PublicKeyGetOut): MaybeSignedPublicKey {
 		const publicEncryptionKey = this.convertFromPublicKeyRawData({
 			pubRsaKey: publicKeyGetOut.pubRsaKey,
 			pubEccKey: publicKeyGetOut.pubEccKey,
@@ -99,7 +100,7 @@ export class PublicEncryptionKeyProvider {
 		}
 	}
 
-	public convertFromSystemKeysReturn(publicKeys: sysTypeRefs.SystemKeysReturn): Versioned<PublicKey> {
+	public convertFromSystemKeysReturn(publicKeys: SystemKeysReturn): Versioned<PublicKey> {
 		return this.convertFromPublicKeyRawData({
 			pubRsaKey: publicKeys.systemAdminPubRsaKey,
 			pubEccKey: publicKeys.systemAdminPubEccKey,
@@ -131,7 +132,7 @@ export class PublicEncryptionKeyProvider {
 	 * Converts some form of public PQ keys to the PQPublicKeys type. Assumes pubEccKey and pubKyberKey exist.
 	 * @param pubDistributionKey
 	 */
-	public convertFromPubDistributionKey(pubDistributionKey: sysTypeRefs.PubDistributionKey): Versioned<PQPublicKeys> {
+	public convertFromPubDistributionKey(pubDistributionKey: PubDistributionKey): Versioned<PQPublicKeys> {
 		const publicKey = this.convertFromPublicKeyRawData({
 			pubRsaKey: null,
 			pubEccKey: pubDistributionKey.pubEccKey,
@@ -183,3 +184,5 @@ export class PublicEncryptionKeyProvider {
 		}
 	}
 }
+
+export default PublicEncryptionKeyProvider

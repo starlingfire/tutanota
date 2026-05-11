@@ -7,3 +7,8 @@ export const enum ConnectMode {
 	Initial,
 	Reconnect,
 }
+export const enum CloseEventBusOption {
+	Terminate = "terminate",
+	Reconnect = "reconnect",
+	Pause = "pause",
+}

@@ -1,5 +1,5 @@
 import m, { Vnode } from "mithril"
-import { assertMainOrNode, AvailablePlanType, isDesktop, isIOSApp, PlanType, SubscriptionType } from "@tutao/app-env"
+import { assertMainOrNode, isDesktop, isIOSApp } from "@tutao/app-env"
 import { InfoLink, lang, MaybeTranslation, Translation, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import { BaseTopLevelView } from "../../ui/BaseTopLevelView.js"
 import { TopLevelAttrs, TopLevelView } from "../../TopLevelView.js"
@@ -40,6 +40,7 @@ import { noOp } from "@tutao/utils"
 import { Icons } from "../../ui/base/icons/Icons"
 import { getDefaultPaymentMethod, PaymentData, sysTypeRefs } from "../../meta"
 import { mailLocator } from "../../mail-app/mailLocator"
+import { AvailablePlanType, PlanType, SubscriptionType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

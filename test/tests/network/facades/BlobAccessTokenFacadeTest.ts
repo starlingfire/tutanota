@@ -1,5 +1,4 @@
 import o from "@tutao/otest"
-import { ArchiveDataType, BlobAccessTokenKind } from "@tutao/app-env"
 import { ServiceExecutor } from "@tutao/network"
 import { matchers, object, verify, when } from "testdouble"
 import {
@@ -16,6 +15,7 @@ import { BlobAccessTokenFacade } from "../../../../src/network/BlobAccessTokenFa
 import { DateTime } from "luxon"
 import { clientInitializedTypeModelResolver, createTestEntity } from "../../TestUtils.js"
 import { LoggedInUserProvider } from "@tutao/instance-pipeline"
+import { ArchiveDataType, BlobAccessTokenKind } from "../../../../src/entities/sys"
 
 const { anything, captor } = matchers
 

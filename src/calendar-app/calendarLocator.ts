@@ -9,7 +9,6 @@ import {
 	isBrowser,
 	isDesktop,
 	isIOSApp,
-	KdfType,
 	Mode,
 	ProgrammingError,
 } from "@tutao/app-env"
@@ -116,7 +115,7 @@ import type { CalendarContactPreviewViewModel } from "./calendar/gui/eventpopup/
 import { SyncTracker } from "../common/api/main/SyncTracker.js"
 import { KeyVerificationFacade } from "../base/facades/lazy/KeyVerificationFacade"
 import { getEventWithDefaultTimes, setNextHalfHour } from "../common/api/common/utils/CommonCalendarUtils.js"
-import { PublicEncryptionKeyProvider } from "../base/crypto/PublicEncryptionKeyProvider"
+import PublicEncryptionKeyProvider from "../base/crypto/PublicEncryptionKeyProvider"
 import { CommonLocator } from "../common/api/main/CommonLocator"
 import { SearchToken } from "../common/api/common/utils/QueryTokenUtils"
 import { GroupSettingsModel } from "../common/sharing/model/GroupSettingsModel"
@@ -134,6 +133,7 @@ import { SystemPermissionHandler } from "../common/native/SystemPermissionHandle
 import { ExposedCacheStorage } from "../local-store/CacheStorage"
 import { AppType } from "@tutao/app-env"
 import { CALENDAR_MIME_TYPE } from "../base/utils_todo_move_elsewhere/FileConstants"
+import { KdfType } from "@tutao/crypto"
 
 assertMainOrNode()
 

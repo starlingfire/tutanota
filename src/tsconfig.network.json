@@ -19,6 +19,12 @@
 		},
 		{
 			"path": "tsconfig.entities.tutanota.json"
+		},
+		{
+			"path": "tsconfig.entities.base.json"
+		},
+		{
+			"path": "tsconfig.entities.monitor.json"
 		}
 	]
 }

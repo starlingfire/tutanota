@@ -1,11 +1,11 @@
 import { Dialog } from "../../ui/base/Dialog.js"
 import { convertToDataFile, createDataFile, createReferencingInstance, DataFile, DownloadableFileEntity, FileReference } from "../../meta"
-import { ArchiveDataType, assertMainOrNode, isApp } from "@tutao/app-env"
+import { assertMainOrNode, isApp } from "@tutao/app-env"
 import { assertNotNull, filterInt, neverNull, newPromise, promiseMap } from "@tutao/utils"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import { BrowserType } from "../../app-env/boot/ClientConstants.js"
 import { client } from "../../app-env/boot/ClientDetector.js"
-import { deduplicateFilenames, sanitizeFilename, WebFile } from "../../ui/utils/FileUtils"
+import { deduplicateFilenames, sanitizeFilename } from "../../ui/utils/FileUtils"
 
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade.js"
 import * as restError from "@tutao/rest-client/error"
@@ -15,6 +15,8 @@ import { PermissionError } from "../api/common/error/PermissionError.js"
 import { FileNotFoundError } from "../api/common/error/FileNotFoundError.js"
 import { TransferId } from "../api/common/drive/DriveTypes"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
+import { ArchiveDataType } from "@tutao/entities/sys"
+import { WebFile } from "../../entities/tutanota/Utils"
 
 assertMainOrNode()
 

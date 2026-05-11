@@ -11,7 +11,8 @@ import {
 	tutanotaTypeRefs,
 } from "../../../meta"
 import { OfflineStorage, OfflineStorageCleaner } from "../../../local-store/OfflineStorage.js"
-import { AccountType, daysToMillis } from "@tutao/app-env"
+import { daysToMillis } from "@tutao/app-env"
+import { AccountType } from "@tutao/entities/sys"
 
 export class MailOfflineCleaner implements OfflineStorageCleaner {
 	private cutOffId: Id | null = null

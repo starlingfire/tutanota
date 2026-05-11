@@ -18,7 +18,8 @@ import { sysTypeRefs } from "../../../src/meta"
 import { elementIdPart, getElementId } from "../../../src/meta"
 import { FolderItemId } from "../../../src/drive-app/drive/view/DriveUtils"
 import { DriveTransferController } from "../../../src/drive-app/drive/view/DriveTransferController"
-import { WebFile } from "../../../src/ui/utils/FileUtils"
+
+import { WebFile } from "../../../src/entities/tutanota/Utils"
 
 o.spec("DriveViewModel", function () {
 	let driveViewModel: DriveViewModel

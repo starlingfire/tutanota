@@ -12,12 +12,13 @@ import { AllIcons, Icon } from "./base/Icon.js"
 import { theme } from "./theme.js"
 import { animations, height, opacity, transform, TransformEnum, width } from "./animation/Animations.js"
 import { ease } from "./animation/Easing.js"
-import { getFileBaseName, getFileExtension, isTutanotaFile } from "./utils/FileUtils.js"
+import { getFileBaseName, getFileExtension } from "./utils/FileUtils.js"
 import { getSafeAreaInsetBottom } from "./HtmlUtils.js"
 import { hasError } from "../../meta"
 import { BubbleButton, bubbleButtonHeight, bubbleButtonPadding } from "./base/buttons/BubbleButton.js"
 import { lang } from "./utils/LanguageViewModel.js"
 import { PosRect } from "../native-bridge/shared/PosRect"
+import { isTutanotaFile } from "../entities/tutanota/Utils"
 
 export enum AttachmentType {
 	GENERIC,

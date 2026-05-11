@@ -3,7 +3,7 @@ import { Dialog } from "../../ui/base/Dialog"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { assertMainOrNode, CancelledError, InvalidModelError, isAdminClient, isBrowser, isDesktop } from "@tutao/app-env"
 import { assertNotNull, newPromise, noOp } from "@tutao/utils"
-import { OutOfSyncError } from "../../local-store/OutOfSyncError"
+import { OutOfSyncError } from "../../app-env/OutOfSyncError"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
 import { IndexingNotSupportedError } from "../api/common/error/IndexingNotSupportedError"
 import { windowFacade } from "./WindowFacade"
@@ -21,7 +21,7 @@ import { ServerModelsUnavailableError } from "../../instance-pipeline/ServerMode
 import { sysTypeRefs } from "../../meta"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 
-import { Credentials } from "../../network/Credentials"
+import { Credentials } from "../../network/Types"
 
 assertMainOrNode()
 

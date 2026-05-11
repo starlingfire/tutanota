@@ -1,11 +1,20 @@
 import o, { assertThrows } from "@tutao/otest"
 import { matchers, object, verify, when } from "testdouble"
 import { getFirstOrThrow, hexToUint8Array, KeyVersion, uint8ArrayToHex, Versioned } from "@tutao/utils"
-import { PublicEncryptionKeyProvider } from "../../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "../../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
 import { ServiceExecutor } from "@tutao/network"
 import { sysServices, sysTypeRefs } from "../../../../../src/meta"
 import testData from "../../../api/worker/crypto/CompatibilityTestData.json"
-import { bytesToKyberPublicKey, EncryptedPqKeyPairs, hexToRsaPublicKey, KeyAuthenticationFacade, KeyPairType, PQPublicKeys, RsaPublicKey } from "@tutao/crypto"
+import {
+	bytesToKyberPublicKey,
+	EncryptedPqKeyPairs,
+	hexToRsaPublicKey,
+	KeyAuthenticationFacade,
+	KeyPairType,
+	PQPublicKeys,
+	PublicKeyIdentifier,
+	RsaPublicKey,
+} from "@tutao/crypto"
 import { CryptoError } from "@tutao/crypto/error"
 import * as restError from "@tutao/rest-client/error"
 import { EntityClient } from "../../../../../src/network/EntityClient"
@@ -14,7 +23,6 @@ import { PublicKeyIdentifierType } from "@tutao/app-env"
 import { KeyVerificationFacade, VerifiedPublicEncryptionKey } from "../../../../../src/base/facades/lazy/KeyVerificationFacade"
 import { createTestEntity } from "../../../TestUtils"
 import { MaybeSignedPublicKey, PublicEncryptionKeyCache } from "../../../../../src/local-store/PublicEncryptionKeyCache"
-import { PublicKeyIdentifier } from "../../../../../src/crypto/CryptoTypes"
 
 const PUBLIC_KEY_IDENTIFIER_MAIL_ADDRESS = "alice@tuta.com"
 

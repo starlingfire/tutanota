@@ -23,6 +23,7 @@ import {
 	KyberPublicKey,
 	PQKeyPairs,
 	PQPublicKeys,
+	PublicKeyIdentifier,
 	RsaKeyPair,
 	RsaPublicKey,
 	RsaX25519PublicKey,
@@ -35,9 +36,8 @@ import { KeyVersion, Versioned } from "@tutao/utils"
 import { sysServices, sysTypeRefs } from "../../../../src/meta"
 import { createTestEntity } from "../../TestUtils.js"
 import { VerifiedPublicEncryptionKey } from "../../../../src/base/facades/lazy/KeyVerificationFacade"
-import { PublicEncryptionKeyProvider } from "../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
+import PublicEncryptionKeyProvider from "../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
 import { AdminKeyLoaderFacade } from "../../../../src/base/crypto/AdminKeyLoaderFacade"
-import { PublicKeyIdentifier } from "../../../../src/crypto/CryptoTypes"
 
 o.spec("AsymmetricCryptoFacadeTest", function () {
 	let rsa: RsaImplementation

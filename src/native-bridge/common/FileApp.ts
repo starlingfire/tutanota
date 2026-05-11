@@ -1,11 +1,12 @@
 import { promiseMap } from "@tutao/utils"
-import { DataFile, FileReference, MailBundle } from "../../meta"
 import { HttpMethod } from "@tutao/rest-client/types"
 import { UploadTaskResponse } from "./generatedipc/UploadTaskResponse.js"
 import { DownloadTaskResponse } from "./generatedipc/DownloadTaskResponse.js"
 import { FileFacade } from "./generatedipc/FileFacade.js"
 import { ExportFacade } from "./generatedipc/ExportFacade.js"
 import { PosRect } from "../shared/PosRect.js"
+import { FileReference } from "../../entities/tutanota/Utils"
+import { DataFile, MailBundle } from "../../entities/tutanota/MailBundle"
 
 export type FileUri = string
 

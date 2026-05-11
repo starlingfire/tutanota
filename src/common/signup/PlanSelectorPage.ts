@@ -13,7 +13,7 @@ import { styles } from "../../ui/styles"
 import { MessageBanner } from "../../ui/base/MessageBanner"
 import { Icons } from "../../ui/base/icons/Icons"
 import { PlanTypeToName } from "../../meta"
-import { AvailablePlanType, PlanType } from "@tutao/app-env"
+import { AvailablePlanType, PlanType } from "@tutao/entities/sys"
 
 export class PlanSelectorPage implements ClassComponent<WizardStepComponentAttrs<SignupViewModel>> {
 	view(vnode: Vnode<WizardStepComponentAttrs<SignupViewModel>>) {

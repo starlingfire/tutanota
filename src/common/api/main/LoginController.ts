@@ -1,6 +1,6 @@
 import type { DeferredObject, lazy, lazyAsync } from "@tutao/utils"
 import { assertNotNull, defer } from "@tutao/utils"
-import { assertMainOrNodeBoot, ExternalUserKeyDeriver, FeatureType, InvalidModelError, isAdminClient, KdfType, Mode, SessionType } from "@tutao/app-env"
+import { assertMainOrNodeBoot, ExternalUserKeyDeriver, FeatureType, InvalidModelError, isAdminClient, Mode, SessionType } from "@tutao/app-env"
 import type { UserController, UserControllerInitData } from "./UserController"
 import { getWhitelabelCustomizations } from "../../../ui/utils/WhitelabelUtils.js"
 import * as restError from "@tutao/rest-client/error"
@@ -12,7 +12,8 @@ import { UnencryptedCredentials } from "../../../native-bridge/common/generatedi
 import { PageContextLoginListener } from "./PageContextLoginListener.js"
 import { CustomerFacade } from "../worker/facades/lazy/CustomerFacade"
 import { CacheMode } from "../../../network/EntityRestClient"
-import { Credentials } from "../../../network/Credentials"
+import { Credentials } from "../../../network/Types"
+import { KdfType } from "@tutao/crypto"
 
 assertMainOrNodeBoot()
 

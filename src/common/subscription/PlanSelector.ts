@@ -17,7 +17,8 @@ import { BusinessPlanContainer } from "./components/BusinessPlanContainer.js"
 import { getSafeAreaInsetBottom } from "../../ui/HtmlUtils.js"
 import { anyHasGlobalFirstYearCampaign, DiscountDetails, isPersonalPlanAvailable, shouldFixButtonPosition } from "./utils/PlanSelectorUtils.js"
 import { styles } from "../../ui/styles"
-import { AvailablePlanType, isIOSApp, PlanType } from "@tutao/app-env"
+import { isIOSApp } from "@tutao/app-env"
+import { AvailablePlanType, PlanType } from "@tutao/entities/sys"
 
 export type PlanSelectorAttr = {
 	options: SelectedSubscriptionOptions
