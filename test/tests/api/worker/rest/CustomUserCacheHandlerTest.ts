@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { createTestEntity } from "../../../TestUtils"
 import { matchers, object, verify, when } from "testdouble"
-import { CustomUserCacheHandler } from "../../../../../src/common/api/worker/rest/cacheHandler/CustomUserCacheHandler"
+import { CustomUserCacheHandler } from "../../../../../src/common/api/worker/rest/CustomUserCacheHandler"
 import { SpamClassifierStorageFacade } from "../../../../../src/common/api/worker/facades/lazy/SpamClassifierStorageFacade"
 import { GroupType } from "../../../../../src/app-env"
 import { sysTypeRefs } from "../../../../../src/meta"

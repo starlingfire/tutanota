@@ -7,12 +7,14 @@ import { CUSTOM_MIN_ID, getTypeString } from "@tutao/meta"
 import { untagSqlObject } from "../../local-store/SqlValue"
 import { MailSetEntryTypeRef } from "@tutao/entities/tutanota"
 
+const VERSION = 12
 /**
  * Delete MailSetEntry ranges that might have been made inconsistent by offline cleaner
  */
-export class offline12 implements OfflineMigration {
-	readonly version: number = 12
-	constructor(private readonly sqlCipherFacade: SqlCipherFacade) {}
+export class offline12 extends OfflineMigration {
+	constructor(private readonly sqlCipherFacade: SqlCipherFacade) {
+		super(VERSION)
+	}
 	async migrate(storage: OfflineStorage) {
 		const { query, params } = sql`SELECT listId
 									  FROM ranges

@@ -1,12 +1,15 @@
-import { OfflineStorage } from "../../local-store/OfflineStorage.js"
-import { OfflineMigration } from "../../local-store/OfflineStorageMigrator.js"
 import { isAdminClient, isBrowser } from "@tutao/app-env"
+import { OfflineMigration } from "../../local-store/OfflineStorageMigrator"
+import { OfflineStorage } from "../../local-store/OfflineStorage"
 
 /**
  * indexedDB index is no longer needed once migrated to offline storage index
  */
-export class offline6 implements OfflineMigration {
-	readonly version: number = 6
+const VERSION = 6
+export class offline6 extends OfflineMigration {
+	constructor() {
+		super(VERSION)
+	}
 	async migrate(storage: OfflineStorage): Promise<void> {
 		if (!isBrowser() && !isAdminClient()) {
 			const { uint8ArrayToBase64, stringToUtf8Uint8Array } = await import("@tutao/utils")

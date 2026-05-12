@@ -1,5 +1,4 @@
 import { DesktopFacade } from "../../native-bridge/common/generatedipc/DesktopFacade.js"
-import { showSpellcheckLanguageDialog } from "../../ui/dialogs/SpellcheckLanguageDialog"
 import { ElectronResult } from "../../native-bridge/common/generatedipc/ElectronResult.js"
 import { ErrorInfo } from "../../native-bridge/common/generatedipc/ErrorInfo.js"
 import { NativeShortcut } from "../../native-bridge/common/generatedipc/NativeShortcut.js"

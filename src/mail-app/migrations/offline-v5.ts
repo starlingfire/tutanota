@@ -1,9 +1,11 @@
 import { OfflineMigration } from "../../local-store/OfflineStorageMigrator.js"
 import { OfflineStorage } from "../../local-store/OfflineStorage.js"
 
-export class offline5 implements OfflineMigration {
-	constructor() {}
-	readonly version: number = 5
+const VERSION = 5
+export class offline5 extends OfflineMigration {
+	constructor() {
+		super(VERSION)
+	}
 
 	async migrate(storage: OfflineStorage): Promise<void> {
 		// Offline migrations are not needed anymore after releasing attribute Ids,

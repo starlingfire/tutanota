@@ -2,7 +2,7 @@ import { getTypeString, TypeRef } from "../meta"
 import { freezeMap } from "@tutao/utils"
 import { ExposedCacheStorage } from "./CacheStorage.js"
 import { CalendarEvent, Mail } from "@tutao/entities/tutanota"
-import { SomeEntity } from "../meta/EntityTypes"
+import { SomeEntity } from "@tutao/meta"
 import { EntityUpdateData } from "../instance-pipeline/EntityUpdateUtils"
 import { User } from "@tutao/entities/sys"
 

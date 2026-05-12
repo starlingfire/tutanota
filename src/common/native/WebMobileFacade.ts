@@ -1,17 +1,16 @@
 import m from "mithril"
-import { CancelledError } from "@tutao/app-env"
-import { assertMainOrNode } from "@tutao/app-env"
+import { assertMainOrNode, CancelledError, SECOND_IN_MILLIS, UpgradePromptType } from "@tutao/app-env"
 import { locator } from "../api/main/CommonLocator.js"
 import { modal } from "../../ui/base/Modal"
 import { showUpgradeDialog } from "../gui/nav/NavFunctions.js"
 import { CALENDAR_PREFIX, CONTACTS_PREFIX, SEARCH_PREFIX, SETTINGS_PREFIX } from "../../ui/utils/RouteChange"
 import { last } from "@tutao/utils"
-import { CloseEventBusOption, SECOND_MS, UpgradePromptType } from "@tutao/app-env"
 import { MobileFacade } from "../../native-bridge/common/generatedipc/MobileFacade.js"
 import { styles } from "../../ui/styles"
 import { WebsocketConnectivityModel } from "../misc/WebsocketConnectivityModel.js"
 import { TopLevelView } from "../../TopLevelView.js"
 import stream from "mithril/stream"
+import { CloseEventBusOption } from "../../network/Constants"
 
 assertMainOrNode()
 
@@ -94,7 +93,7 @@ export class WebMobileFacade implements MobileFacade {
 		} else {
 			this.disconnectTimeoutId = setTimeout(() => {
 				this.connectivityModel.close(CloseEventBusOption.Pause)
-			}, 30 * SECOND_MS)
+			}, 30 * SECOND_IN_MILLIS)
 		}
 	}
 

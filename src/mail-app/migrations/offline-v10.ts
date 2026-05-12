@@ -2,10 +2,11 @@ import { OfflineMigration } from "../../local-store/OfflineStorageMigrator.js"
 import { OfflineStorage } from "../../local-store/OfflineStorage.js"
 import { SqlCipherFacade } from "../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 
-export class offline10 implements OfflineMigration {
-	readonly version: number = 10
-
-	constructor(private readonly sqlCipherFacade: SqlCipherFacade) {}
+const VERSION = 10
+export class offline10 extends OfflineMigration {
+	constructor(private readonly sqlCipherFacade: SqlCipherFacade) {
+		super(VERSION)
+	}
 
 	async migrate(storage: OfflineStorage): Promise<void> {
 		console.log("dropping spam_classification_model, due to refactoring")

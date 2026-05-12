@@ -30,7 +30,7 @@ import {
 	removeOriginals,
 } from "../TestUtils"
 import { CustomCacheHandlerMap } from "../../../src/local-store/CustomCacheHandler"
-import { EphemeralCacheStorage } from "../../../src/common/api/worker/rest/EphemeralCacheStorage"
+import { EphemeralCacheStorage } from "../../../src/local-store/EphemeralCacheStorage"
 import { createSystemMail } from "../api/common/mail/CommonMailUtilsTest"
 import { EncryptionAuthStatus } from "@tutao/app-env"
 import PublicEncryptionKeyProvider from "../../../src/base/crypto/PublicEncryptionKeyProvider"

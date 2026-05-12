@@ -3,10 +3,10 @@ import { assertNotNull, last } from "@tutao/utils"
 import { OutOfSyncError } from "../app-env/OutOfSyncError.js"
 import { ProgrammingError } from "@tutao/app-env"
 
-export interface OfflineMigration {
-	readonly version: number
+export abstract class OfflineMigration {
+	protected constructor(readonly version: number) {}
 
-	migrate(storage: OfflineStorage): Promise<void>
+	abstract migrate(storage: OfflineStorage): Promise<void>
 }
 
 // in cases where the actual migration is not there anymore (we clean up old migrations no client would apply anymore)

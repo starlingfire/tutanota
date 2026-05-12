@@ -22,8 +22,7 @@ import {
 } from "../../../common/api/common/utils/spamClassificationUtils/SpamMailProcessor"
 import { SparseVectorCompressor } from "../../../common/api/common/utils/spamClassificationUtils/SparseVectorCompressor"
 import { SpamClassifierStorageFacade } from "../../../common/api/worker/facades/lazy/SpamClassifierStorageFacade"
-import { tutanotaTypeRefs } from "../../../meta"
-import { SpamDecision } from "@tutao/entities/tutanota"
+import { Mail, MailDetails, SpamDecision } from "@tutao/entities/tutanota"
 
 export type SpamClassificationModelMetaData = {
 	hamCount: number

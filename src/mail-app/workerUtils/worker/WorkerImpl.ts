@@ -49,7 +49,8 @@ import { DriveFacade } from "../../../common/api/worker/facades/lazy/DriveFacade
 import { errorToObj } from "@tutao/utils"
 import { objToError } from "../../../common/api/common/utils/ErrorUtils"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
-import { EntityRestInterface } from "../../../network/EntityRestClient"
+
+import { EntityRestInterface } from "../../../network/EntityRestCacheInterface"
 
 assertWorkerOrNode()
 

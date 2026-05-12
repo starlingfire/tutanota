@@ -6,12 +6,14 @@ import { sql } from "../../local-store/Sql"
 import { assertNotNull } from "@tutao/utils"
 import { untagSqlValue } from "../../local-store/SqlValue"
 
+const VERSION = 7
 /**
  * Empties search index since it could have been inconsistent.
  */
-export class offline7 implements OfflineMigration {
-	readonly version: number = 7
-	constructor(private readonly sqlCipherFacade: SqlCipherFacade) {}
+export class offline7 extends OfflineMigration {
+	constructor(private readonly sqlCipherFacade: SqlCipherFacade) {
+		super(VERSION)
+	}
 	async migrate(_: OfflineStorage): Promise<void> {
 		if (APP_TYPE === AppType.Mail || APP_TYPE === AppType.Integrated) {
 			console.log("Droping search indices...")

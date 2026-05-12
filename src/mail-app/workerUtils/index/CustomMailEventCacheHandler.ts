@@ -1,6 +1,6 @@
 import { lazyAsync } from "@tutao/utils"
-import { MailIndexer } from "../../../../../mail-app/workerUtils/index/MailIndexer"
-import { CustomCacheHandler } from "../../../../../local-store/CustomCacheHandler"
+import { MailIndexer } from "./MailIndexer"
+import { CustomCacheHandler } from "../../../local-store/CustomCacheHandler"
 import { Mail } from "@tutao/entities/tutanota"
 
 /**

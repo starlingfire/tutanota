@@ -7,7 +7,6 @@ import {
 	Entity,
 	expandId,
 	firstBiggerThanSecond,
-	GENERATED_MIN_ID,
 	getTypeString,
 	hasError,
 	ListElementEntity,
@@ -17,14 +16,13 @@ import {
 	Type as TypeId,
 	TypeModel,
 	TypeRef,
-} from "../../../../meta"
+} from "@tutao/meta"
 import { assertNotNull, filterNull, getFromMap, Nullable, remove } from "@tutao/utils"
-import { CustomCacheHandlerMap } from "../../../../local-store/CustomCacheHandler.js"
+import { CustomCacheHandlerMap } from "./CustomCacheHandler.js"
 import { ProgrammingError } from "@tutao/app-env"
 import { ModelMapper, ServerTypeModelResolver } from "@tutao/instance-pipeline"
-import type { SpamClassificationModel } from "../../../../mail-app/workerUtils/spamClassification/SpamClassifier"
-import { CacheStorage, LastUpdateTime } from "../../../../local-store/CacheStorage"
-import { EphemeralStorageInitArgs } from "../../../../local-store/types"
+import { CacheStorage, LastUpdateTime } from "./CacheStorage"
+import { EphemeralStorageInitArgs } from "./types"
 
 /** Cache for a single list. */
 type ListCache = {
@@ -52,10 +50,7 @@ export class EphemeralCacheStorage implements CacheStorage {
 	private readonly entities: Map<string, Map<Id, ServerModelParsedInstance>> = new Map()
 	private readonly lists: Map<string, ListTypeCache> = new Map()
 	private readonly blobEntities: Map<string, BlobElementTypeCache> = new Map()
-	private readonly spamClassificationModelCache: Map<Id, SpamClassificationModel> = new Map()
 	private lastUpdateTime: number | null = null
-	private lastTrainingDataId: Id = GENERATED_MIN_ID
-	private lastTrainedFromScratchTime: number | null = null
 	private userId: Id | null = null
 	private lastBatchIdPerGroup = new Map<Id, Id>()
 	constructor(
@@ -440,22 +435,6 @@ export class EphemeralCacheStorage implements CacheStorage {
 
 	async putLastUpdateTime(value: number): Promise<void> {
 		this.lastUpdateTime = value
-	}
-
-	async getLastTrainedFromScratchTime(): Promise<number> {
-		return this.lastTrainedFromScratchTime ?? Date.now()
-	}
-
-	async setLastTrainedFromScratchTime(ms: number): Promise<void> {
-		this.lastTrainedFromScratchTime = ms
-	}
-
-	async setSpamClassificationModel(model: SpamClassificationModel): Promise<void> {
-		this.spamClassificationModelCache.set(model.ownerGroup, model)
-	}
-
-	async getSpamClassificationModel(ownerGroup: Id): Promise<Nullable<SpamClassificationModel>> {
-		return this.spamClassificationModelCache.get(ownerGroup) ?? null
 	}
 
 	async getWholeList<T extends ListElementEntity>(typeRef: TypeRef<T>, listId: Id): Promise<Array<T>> {

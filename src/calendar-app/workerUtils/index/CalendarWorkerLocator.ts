@@ -10,6 +10,7 @@ import { EventBusClient } from "../../../network/EventBusClient.js"
 import { ProgressMonitorDelegate } from "../../../common/api/worker/ProgressMonitorDelegate.js"
 import {
 	assertWorkerOrNode,
+	BrowserData,
 	Const,
 	getWebsocketBaseUrl,
 	isAdminClient,
@@ -20,7 +21,6 @@ import {
 	ProgrammingError,
 	SessionType,
 } from "@tutao/app-env"
-import type { BrowserData } from "../../../app-env/boot/ClientConstants.js"
 import type { CalendarFacade } from "../../../common/api/worker/facades/lazy/CalendarFacade.js"
 import type { ShareFacade } from "../../../base/facades/lazy/ShareFacade.js"
 import { RestClient, restSuspension } from "@tutao/rest-client"
@@ -37,7 +37,7 @@ import { CryptoFacade } from "../../../base/crypto/CryptoFacade.js"
 import { SleepDetector } from "../../../common/api/worker/utils/SleepDetector.js"
 import { SchedulerImpl } from "../../../common/api/common/utils/Scheduler.js"
 import { NoZoneDateProvider } from "../../../common/api/common/utils/NoZoneDateProvider.js"
-import { LateInitializedCacheStorageImpl } from "../../../common/api/worker/rest/CacheStorageProxy.js"
+import { LateInitializedCacheStorageImpl } from "../../../local-store/CacheStorageProxy.js"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import type { BookingFacade } from "../../../common/api/worker/facades/lazy/BookingFacade.js"
 import type { BlobFacade } from "../../../common/api/worker/facades/lazy/BlobFacade.js"
@@ -45,7 +45,7 @@ import { UserFacade } from "../../../base/facades/UserFacade.js"
 import { OfflineStorage } from "../../../local-store/OfflineStorage.js"
 import { InstanceSessionKeysCache } from "../../../local-store/InstanceSessionKeysCache.js"
 import { KeyCache } from "../../../local-store/KeyCache.js"
-import { OFFLINE_STORAGE_MIGRATIONS, OfflineStorageMigrator } from "../../../local-store/OfflineStorageMigrator.js"
+import { OfflineMigration, OfflineStorageMigrator } from "../../../local-store/OfflineStorageMigrator.js"
 import { ExportFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/ExportFacadeSendDispatcher.js"
 import { FileFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/FileFacadeSendDispatcher.js"
 import { InterWindowEventFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
@@ -54,12 +54,11 @@ import { NativePushFacadeSendDispatcher } from "../../../native-bridge/common/ge
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { SqlCipherFacadeSendDispatcher } from "../../../native-bridge/common/generatedipc/SqlCipherFacadeSendDispatcher.js"
 import { CryptoWrapper, random, SYMMETRIC_CIPHER_FACADE } from "@tutao/crypto"
-import { lazyAsync, lazyMemoized, noOp } from "@tutao/utils"
+import { DateProvider, lazyAsync, lazyMemoized, noOp } from "@tutao/utils"
 import { EntropyFacade } from "../../../base/facades/EntropyFacade.js"
 import { BlobAccessTokenFacade } from "../../../network/BlobAccessTokenFacade.js"
 import { EventBusEventCoordinator } from "../../../common/api/worker/EventBusEventCoordinator.js"
 import { WorkerFacade } from "../../../common/api/worker/facades/WorkerFacade.js"
-import { ClientModelInfo, ServerModelInfo, sysTypeRefs, tutanotaTypeRefs, TypeModelResolver } from "../../../meta"
 import { NativeArgon2idFacade } from "../../../base/crypto/NativeArgon2idFacade.js"
 import { DomainConfigProvider } from "../../../common/api/common/DomainConfigProvider.js"
 import { KyberFacade, NativeKyberFacade, WASMKyberFacade } from "../../../base/crypto/KyberFacade.js"
@@ -70,18 +69,25 @@ import { KeyLoaderFacade } from "../../../base/crypto/KeyLoaderFacade.js"
 import { KeyRotationFacade } from "../../../base/crypto/KeyRotationFacade.js"
 import { RecoverCodeFacade } from "../../../base/facades/lazy/RecoverCodeFacade.js"
 import { CacheManagementFacade } from "../../../common/api/worker/facades/lazy/CacheManagementFacade.js"
-import { CalendarWorkerImpl } from "./CalendarWorkerImpl.js"
+import { CalendarWorkerImpl } from "../worker/CalendarWorkerImpl.js"
 import { CalendarOfflineCleaner } from "../offline/CalendarOfflineCleaner.js"
 import { AsymmetricCryptoFacade } from "../../../base/crypto/AsymmetricCryptoFacade.js"
-import { InstancePipeline, PatchMerger, UpdateAppTypesHashMiddleware } from "@tutao/instance-pipeline"
+import {
+	ApplicationTypesFacade,
+	ClientModelInfo,
+	InstancePipeline,
+	PatchMerger,
+	ServerModelInfo,
+	TypeModelResolver,
+	UpdateAppTypesHashMiddleware,
+} from "@tutao/instance-pipeline"
 import { KeyVerificationFacade } from "../../../base/facades/lazy/KeyVerificationFacade"
 import PublicEncryptionKeyProvider from "../../../base/crypto/PublicEncryptionKeyProvider.js"
-import { ApplicationTypesFacade } from "../../../instance-pipeline/ApplicationTypesFacade"
 import { Ed25519Facade, NativeEd25519Facade, WASMEd25519Facade } from "../../../base/crypto/Ed25519Facade"
 import { CustomCacheHandlerMap } from "../../../local-store/CustomCacheHandler"
-import { CustomUserCacheHandler } from "../../../common/api/worker/rest/cacheHandler/CustomUserCacheHandler"
-import { EphemeralCacheStorage } from "../../../common/api/worker/rest/EphemeralCacheStorage"
-import { CustomCalendarEventCacheHandler } from "../../../common/api/worker/rest/cacheHandler/CustomCalendarEventCacheHandler"
+import { CustomUserCacheHandler } from "../../../common/api/worker/rest/CustomUserCacheHandler"
+import { EphemeralCacheStorage } from "../../../local-store/EphemeralCacheStorage"
+import { CustomCalendarEventCacheHandler } from "../worker/CustomCalendarEventCacheHandler"
 import { RolloutFacade } from "../../../base/facades/RolloutFacade"
 import { PublicKeySignatureFacade } from "../../../base/crypto/PublicKeySignatureFacade"
 import { AdminKeyLoaderFacade } from "../../../base/crypto/AdminKeyLoaderFacade"
@@ -94,15 +100,24 @@ import {
 	NoOpLastProcessedEventBatchStorageFacade,
 	OfflineStorageLastProcessedEventBatchStorageFacade,
 } from "../../../common/api/worker/LastProcessedEventBatchStorageFacade"
-import { DateProvider } from "../../../utils/DateProvider"
 import { CacheStorage } from "../../../local-store/CacheStorage"
-import { EntityRestCache } from "../../../network/EntityRestCacheInterface"
+import { EntityRestCache, EntityRestInterface } from "../../../network/EntityRestCacheInterface"
 import { Argon2idFacade, WASMArgon2idFacade } from "../../../base/crypto/WasmArgon2idFacade"
-import { EntityRestClient, EntityRestInterface } from "../../../network/EntityRestClient"
+import { EntityRestClient } from "../../../network/EntityRestClient"
 import { KeyAuthenticationFacade } from "../../../network/KeyAuthenticationFacade"
 import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
 import { ServiceExecutor } from "../../../network/ServiceExecutor"
 import { Credentials } from "@tutao/network/types"
+import { CalendarEventTypeRef } from "@tutao/entities/tutanota"
+import { offline5 } from "../../../mail-app/migrations/offline-v5"
+import { offline6 } from "../../../mail-app/migrations/offline-v6"
+import { offline7 } from "../../../mail-app/migrations/offline-v7"
+import { offline8 } from "../../../mail-app/migrations/offline-v8"
+import { offline9 } from "../../../mail-app/migrations/offline-v9"
+import { offline10 } from "../../../mail-app/migrations/offline-v10"
+import { offline11 } from "../../../mail-app/migrations/offline-v11"
+import { offline12 } from "../../../mail-app/migrations/offline-v12"
+import { Challenge, UserTypeRef } from "@tutao/entities/sys"
 
 assertWorkerOrNode()
 
@@ -250,11 +265,21 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 				handler: new CustomCalendarEventCacheHandler(entityRestClient, typeModelResolver),
 			})
 
+			const OFFLINE_STORAGE_MIGRATIONS: ReadonlyArray<OfflineMigration> = [
+				new offline5(),
+				new offline6(),
+				new offline7(locator.sqlCipherFacade),
+				new offline8(locator.sqlCipherFacade),
+				new offline9(locator.sqlCipherFacade),
+				new offline10(locator.sqlCipherFacade),
+				new offline11(locator.applicationTypesFacade),
+				new offline12(locator.sqlCipherFacade),
+			]
 			return new OfflineStorage(
 				locator.sqlCipherFacade,
 				new InterWindowEventFacadeSendDispatcher(worker),
 				dateProvider,
-				new OfflineStorageMigrator(OFFLINE_STORAGE_MIGRATIONS, locator.applicationTypesFacade),
+				new OfflineStorageMigrator(OFFLINE_STORAGE_MIGRATIONS),
 				new CalendarOfflineCleaner(),
 				locator.instancePipeline.modelMapper,
 				typeModelResolver,
@@ -272,7 +297,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 
 	const ephemeralStorageProvider = async () => {
 		const customCacheHandler = new CustomCacheHandlerMap({
-			ref: sysTypeRefs.UserTypeRef,
+			ref: UserTypeRef,
 			handler: new CustomUserCacheHandler(locator.cacheStorage),
 		})
 		return new EphemeralCacheStorage(locator.instancePipeline.modelMapper, typeModelResolver, customCacheHandler)
@@ -466,7 +491,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 			return mainInterface.loginListener.onLoginFailure(reason)
 		},
 
-		onSecondFactorChallenge(sessionId: IdTuple, challenges: ReadonlyArray<sysTypeRefs.Challenge>, mailAddress: string | null): Promise<void> {
+		onSecondFactorChallenge(sessionId: IdTuple, challenges: ReadonlyArray<Challenge>, mailAddress: string | null): Promise<void> {
 			return mainInterface.loginListener.onSecondFactorChallenge(sessionId, challenges, mailAddress)
 		},
 	}

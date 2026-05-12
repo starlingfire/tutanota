@@ -1,10 +1,4 @@
-import {
-	EntityRestClientEraseOptions,
-	EntityRestClientLoadOptions,
-	EntityRestClientSetupOptions,
-	EntityRestClientUpdateOptions,
-	EntityRestInterface,
-} from "./EntityRestClient"
+import { EntityRestClientEraseOptions, EntityRestClientLoadOptions, EntityRestClientSetupOptions, EntityRestClientUpdateOptions } from "./EntityRestClient"
 import {
 	CUSTOM_MIN_ID,
 	elementIdPart,
@@ -21,11 +15,10 @@ import {
 import { downcast, groupByAndMap, last, promiseMap } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { ProgrammingError } from "@tutao/app-env"
-
-import { OwnerEncSessionKeyProvider } from "@tutao/instance-pipeline"
-import { ClientTypeModelResolver } from "../instance-pipeline/EntityFunctions"
-import { ElementEntity, ListElementEntity, SomeEntity } from "../meta/EntityTypes"
+import { ClientTypeModelResolver, OwnerEncSessionKeyProvider } from "@tutao/instance-pipeline"
+import { ElementEntity, ListElementEntity, SomeEntity } from "@tutao/meta"
 import { RootInstance, RootInstanceTypeRef } from "@tutao/entities/sys"
+import { EntityRestInterface } from "./EntityRestCacheInterface"
 
 export class EntityClient {
 	_target: EntityRestInterface

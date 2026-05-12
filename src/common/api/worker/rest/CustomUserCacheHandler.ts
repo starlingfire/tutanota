@@ -1,8 +1,8 @@
-import { CustomCacheHandler } from "../../../../../local-store/CustomCacheHandler"
+import { CustomCacheHandler } from "../../../../local-store/CustomCacheHandler"
 import { isSameId } from "@tutao/meta"
 import { difference } from "@tutao/utils"
-import { SpamClassifierStorageFacade } from "../../facades/lazy/SpamClassifierStorageFacade"
-import { CacheStorage } from "../../../../../local-store/CacheStorage"
+import { SpamClassifierStorageFacade } from "../facades/lazy/SpamClassifierStorageFacade"
+import { CacheStorage } from "../../../../local-store/CacheStorage"
 import { GroupType, User, UserTypeRef } from "@tutao/entities/sys"
 
 /**

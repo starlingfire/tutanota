@@ -2,9 +2,11 @@ import { OfflineMigration } from "../../local-store/OfflineStorageMigrator.js"
 import { OfflineStorage } from "../../local-store/OfflineStorage.js"
 import { SqlCipherFacade } from "../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 
-export class offline8 implements OfflineMigration {
-	readonly version: number = 8
-	constructor(private readonly sqlCipherFacade: SqlCipherFacade) {}
+const VERSION = 8
+export class offline8 extends OfflineMigration {
+	constructor(private readonly sqlCipherFacade: SqlCipherFacade) {
+		super(VERSION)
+	}
 
 	async migrate(storage: OfflineStorage) {
 		const { KeyVerificationTableDefinitions } = await import("../../local-store/IdentityKeyTrustDatabase.js")

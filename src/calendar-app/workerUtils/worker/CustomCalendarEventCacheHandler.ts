@@ -1,4 +1,4 @@
-import { CustomCacheHandler } from "../../../../../local-store/CustomCacheHandler"
+import { CustomCacheHandler } from "../../../local-store/CustomCacheHandler"
 import {
 	AttributeModel,
 	CUSTOM_MAX_ID,
@@ -10,10 +10,10 @@ import {
 	ServerModelParsedInstance,
 	TypeModel,
 } from "@tutao/meta"
-import { Range } from "../../../../../local-store/OfflineStorage.js"
+import { Range } from "../../../local-store/OfflineStorage.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { CacheStorage } from "../../../../../local-store/CacheStorage"
-import { EntityRestClient } from "../../../../../network/EntityRestClient"
+import { CacheStorage } from "../../../local-store/CacheStorage"
+import { EntityRestClient } from "../../../network/EntityRestClient"
 import { CalendarEvent, CalendarEventTypeRef } from "@tutao/entities/tutanota"
 import { TypeModelResolver } from "@tutao/instance-pipeline"
 

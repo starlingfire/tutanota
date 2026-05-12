@@ -29,7 +29,7 @@ import { DefaultEntityRestCache, EXTEND_RANGE_MIN_CHUNK_SIZE } from "../../../..
 import { OfflineStorage, OfflineStorageCleaner } from "../../../../../src/local-store/OfflineStorage.js"
 import { NoZoneDateProvider } from "../../../../../src/common/api/common/utils/NoZoneDateProvider.js"
 import { RestClient, restError } from "@tutao/rest-client"
-import { EphemeralCacheStorage } from "../../../../../src/common/api/worker/rest/EphemeralCacheStorage.js"
+import { EphemeralCacheStorage } from "../../../../../src/local-store/EphemeralCacheStorage.js"
 import { OfflineStorageMigrator } from "../../../../../src/local-store/OfflineStorageMigrator.js"
 import { InterWindowEventFacadeSendDispatcher } from "../../../../../src/native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
 import { func, instance, matchers, object, replace, when } from "testdouble"

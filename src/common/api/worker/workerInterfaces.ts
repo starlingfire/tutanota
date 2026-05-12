@@ -36,7 +36,8 @@ import { TransferProgressDispatcher } from "../main/TransferProgressDispatcher"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
 import { assertMainOrNode } from "@tutao/app-env"
 import { WebsocketConnectivityListener } from "../../../network/WebsocketConnectivityListener"
-import { EntityRestInterface } from "../../../network/EntityRestClient"
+
+import { EntityRestInterface } from "../../../network/EntityRestCacheInterface"
 
 assertMainOrNode()
 
