@@ -29,7 +29,7 @@ DerivedData/
 tuta-sdk/rust/out
 tuta-sdk/android
 import-trace.json
-src/crypto-primitives
+src/crypto/crypto-primitives
 **/fastlane/README.md
 **/fastlane/report.xml
 **/fastlane/Preview.html

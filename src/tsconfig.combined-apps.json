@@ -24,7 +24,7 @@
 			"path": "tsconfig.utils.json"
 		},
 		{
-			"path": "tsconfig.crypto.json"
+			"path": "tsconfig.crypto-primitives.json"
 		},
 		{
 			"path": "tsconfig.usagetests.json"

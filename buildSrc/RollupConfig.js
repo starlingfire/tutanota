@@ -26,7 +26,6 @@ export const dependencyMap = {
 
 export let tsImportAliases = {
 	"@tutao/utils": path.normalize("build/utils/index.js"),
-	"@tutao/crypto-primitives": path.normalize("src/crypto-primitives/crypto_primitives.js"),
 	"@tutao/crypto": path.normalize("build/crypto/index.js"),
 	"@tutao/crypto/error": path.normalize("build/crypto/error.js"),
 	"@tutao/usagetests": path.normalize("build/usagetests/index.js"),

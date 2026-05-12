@@ -12,7 +12,7 @@
 			"path": "tsconfig.meta.json"
 		},
 		{
-			"path": "tsconfig.crypto.json"
+			"path": "tsconfig.crypto-primitives.json"
 		},
 		{
 			"path": "tsconfig.entities.sys.json"
