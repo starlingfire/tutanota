@@ -5,15 +5,18 @@ import { locator } from "../common/api/main/CommonLocator"
 import { styles } from "./styles"
 import { DropDownSelectorLink } from "./base/DropDownSelectorLink"
 import { isDesktop } from "@tutao/app-env"
+import type { ThemeId, ThemePreference } from "./theme"
 
-export interface DeviceConfigurator {
+export interface DeviceUIConfigurator {
 	getLanguage(): LanguageCode | null
 	setLanguage(language: LanguageCode | null): void
+	getTheme(): ThemePreference
+	setTheme(theme: ThemeId): void
 }
 
 interface LanguageDropdownAttrs {
 	variant: "Link" | "TextField"
-	deviceConfig: DeviceConfigurator
+	deviceConfig: DeviceUIConfigurator
 }
 
 export class LanguageDropdown implements Component<LanguageDropdownAttrs> {

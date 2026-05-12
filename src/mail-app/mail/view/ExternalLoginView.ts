@@ -24,7 +24,7 @@ import { LoginScreenHeader } from "../../../ui/LoginScreenHeader.js"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
 import { PasswordField } from "../../../common/misc/passwords/PasswordField.js"
-import { renderInfoLinks } from "../../../ui/RenderLoginInfoLinks.js"
+import { renderInfoLinks } from "../../../common/gui/RenderLoginInfoLinks.js"
 import { KdfType } from "@tutao/crypto"
 
 assertMainOrNode()

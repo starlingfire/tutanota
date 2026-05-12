@@ -1,6 +1,6 @@
 {
 	"extends": "./../tsconfig_common.json",
-	"include": ["../types/", "./ui/"],
+	"include": ["../types/", "./ui/", "global.d.ts"],
 	"compilerOptions": {
 		"rootDir": "..",
 		"outDir": "../build/ui",

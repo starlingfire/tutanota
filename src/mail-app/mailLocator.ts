@@ -164,7 +164,6 @@ import { NativePushServiceApp } from "../common/native/NativePushServiceApp"
 import { DriveFilePicker } from "../drive-app/drive/view/DriveFilePicker"
 import { ExposedCacheStorage } from "../local-store/CacheStorage"
 import { CALENDAR_MIME_TYPE, MAIL_MIME_TYPES, VCARD_MIME_TYPES } from "../base/utils_todo_move_elsewhere/FileConstants"
-import { UrlPrefixes } from "../common/misc/UrlPrefixes"
 import { CalendarEvent, CalendarEventAttendee, Contact, Header, Mail, MailboxProperties } from "@tutao/entities/tutanota"
 import { GroupType } from "@tutao/entities/sys"
 import { ClientModelInfo, ClientTypeModelResolver } from "../instance-pipeline/EntityFunctions"
@@ -172,7 +171,6 @@ import { ClientModelInfo, ClientTypeModelResolver } from "../instance-pipeline/E
 assertMainOrNode()
 
 class MailLocator implements CommonLocator {
-	private urlPrefixes!: UrlPrefixes
 	eventController!: EventController
 	search!: SearchModel
 	mailboxModel!: MailboxModel
@@ -765,11 +763,10 @@ class MailLocator implements CommonLocator {
 		this._workerDeferred = defer()
 	}
 
-	async init(urlPrefixes: Readonly<UrlPrefixes>): Promise<void> {
+	async init(): Promise<void> {
 		// Split init in two separate parts: creating modules and causing side effects.
 		// We would like to do both on normal init but on HMR we just want to replace modules without a new worker. If we create a new
 		// worker we end up losing state on the worker side (including our session).
-		this.urlPrefixes = urlPrefixes
 		this.worker = bootstrapWorker(this)
 		await this._createInstances()
 		this._entropyCollector = new EntropyCollector(this.entropyFacade, await this.scheduler(), window)
@@ -1066,7 +1063,7 @@ class MailLocator implements CommonLocator {
 			? () => Promise.resolve(sanitizerStub as HtmlSanitizer)
 			: () => import("../common/gui/utils/HtmlSanitizer").then(({ getHtmlSanitizer }) => getHtmlSanitizer())
 
-		this.themeController = new ThemeController(theme, selectedThemeFacade, lazySanitizer, AppType.Mail, this.whitelabelThemeGenerator, this.urlPrefixes)
+		this.themeController = new ThemeController(theme, selectedThemeFacade, lazySanitizer, AppType.Mail, this.whitelabelThemeGenerator)
 
 		// For native targets WebCommonNativeFacade notifies themeController because Android and Desktop do not seem to work reliably via media queries
 		if (selectedThemeFacade instanceof WebThemeFacade) {

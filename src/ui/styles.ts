@@ -8,7 +8,6 @@ import { client } from "@tutao/app-env"
 import { ThemeController } from "./ThemeController.js"
 
 assertMainOrNodeBoot()
-
 export type StyleSheetId = "main" | "outline"
 
 /**
@@ -26,7 +25,7 @@ class Styles {
 	// theme-color hints web browsers what color to use when decorating their UIs
 	private readonly themeColorMeta: HTMLMetaElement | null
 
-	constructor(public readonly themeController: ThemeController) {
+	constructor() {
 		this.initialized = false
 		this.styles = new Map()
 		this.bodyWidth = neverNull(document.body).offsetWidth

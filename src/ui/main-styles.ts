@@ -3,7 +3,6 @@ import { component_size, font_size, layout_size, px, size } from "./size"
 import { assertMainOrNode, client, isAdminClient, isApp, isDesktop } from "@tutao/app-env"
 import { lang } from "./utils/LanguageViewModel"
 import { noselect, position_absolute } from "./mixins"
-import { ThemeController } from "./ThemeController"
 import { getElevatedBackground, getNavigationMenuBg, isLightTheme, theme } from "./theme"
 import { hexToRGBAString } from "./base/Color"
 import { goEuropeanBlue } from "./builtinThemes"
@@ -38,9 +37,10 @@ export const boxShadowLow = "0px 2px 4px rgb(0, 0, 0, 0.08)"
 const scrollbarWidthHeight = px(18)
 
 export class MainStyles {
-	constructor(themeController: ThemeController) {
+	constructor(private readonly themeController: ThemeController) {}
+	public init() {
 		styles.registerStyle("main", () => {
-			const lightTheme = themeController.getBaseTheme("light")
+			const lightTheme = this.themeController.getBaseTheme("light")
 			return {
 				"#link-tt":
 					isDesktop() || isAdminClient()
@@ -109,13 +109,13 @@ export class MainStyles {
 				},
 				"@font-face": {
 					"font-family": "'Ionicons'",
-					src: `url('${themeController.urlPrefixes.prefixWithoutFile}/images/font.ttf') format('truetype')`,
+					src: `url('/images/font.ttf') format('truetype')`,
 					"font-weight": "normal",
 					"font-style": "normal",
 				},
 				" @font-face": {
 					"font-family": "'MDIO'",
-					src: `url('${themeController.urlPrefixes.prefixWithoutFile}/images/MDIO-Semibold.woff2') format('woff2')`,
+					src: `url('/images/MDIO-Semibold.woff2') format('woff2')`,
 					"font-style": "normal",
 					"font-weight": 600,
 					"font-display": "block",

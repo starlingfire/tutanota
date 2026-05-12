@@ -7,7 +7,7 @@ import Mithril from "mithril"
 import { LanguageViewModel } from "./misc/LanguageViewModel"
 import { ClientDetector } from "./misc/ClientDetector"
 import { RootView } from "./ui/base/RootView"
-import { ICommonLocator } from "./api/main/CommonLocator"
+import { CommonLocator } from "./common/api/main/CommonLocator"
 import { WhitelabelCustomizations } from "./misc/WhitelabelUtils"
 import { WorkerLocatorType } from "./api/worker/WorkerLocator"
 import { TopLevelView } from "./ui/base/TopLevelView.js"
@@ -20,7 +20,7 @@ type Tutao = {
 	lang: LanguageViewModel
 	client: ClientDetector
 	root: RootView
-	locator: ICommonLocator | null
+	locator: CommonLocator | null
 	nativeApp? // Will either be IosNativeTransport or null
 	appState?
 }

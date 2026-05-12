@@ -54,7 +54,7 @@ import { DriveViewModel } from "../drive-app/drive/view/DriveViewModel"
 import { PartnerView, PartnerViewAttrs } from "../common/partner/PartnerView"
 import type { DriveFilePicker } from "../drive-app/drive/view/DriveFilePicker"
 import { CacheMode } from "../network/EntityRestClient"
-import { extractPathPrefixes } from "../common/misc/UrlPrefixes"
+import { MainStyles } from "../ui/main-styles"
 
 assertMainOrNodeBoot()
 bootFinished()
@@ -113,27 +113,23 @@ if (!client.isSupported()) {
 // we still want to do this ASAP so we can handle other errors
 setupExceptionHandling()
 
-// If the webapp is served under some folder e.g. /build we want to consider this our root
-const urlPrefixes = extractPathPrefixes()
-// Write it here for the WorkerClient so that it can load relative worker easily. Should do it here so that it doesn't break after HMR.
-window.tutao.appState = urlPrefixes
-
 const startRoute = getStartUrl(urlQueryParams)
-history.replaceState(null, "", urlPrefixes.prefix + startRoute)
+history.replaceState(null, "", startRoute)
 
 registerForMailto()
 
 import("../ui/translations/en.js")
 	.then((en) => lang.init(en.default))
 	.then(async () => {
-		await import("../ui/main-styles.js")
-
 		// do this after lang initialized
+
 		const { initCommonLocator } = await import("../common/api/main/CommonLocator.js")
 		const { mailLocator } = await import("./mailLocator.js")
-		await mailLocator.init(urlPrefixes)
-
+		await mailLocator.init()
 		initCommonLocator(mailLocator)
+
+		const mainStyles = new MainStyles(mailLocator.themeController)
+		mainStyles.init()
 
 		const { setupNavShortcuts } = await import("../common/misc/NavShortcuts.js")
 		setupNavShortcuts({ quickActionsModel: () => mailLocator.quickActionsModel(), logins: mailLocator.logins })
