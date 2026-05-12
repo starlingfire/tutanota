@@ -80,7 +80,7 @@ import {
 import { EventBusClient } from "../../network/EventBusClient"
 import { CacheMode, EntityRestClient } from "../../network/EntityRestClient"
 import { CloseEventBusOption, ConnectMode } from "../../network/Constants"
-import { Credentials, CredentialType } from "../../network/Types"
+import { Credentials, CredentialType } from "@tutao/network/types"
 import { asKdfType, DEFAULT_KDF_TYPE, ExternalUserKeyDeriver, KdfType } from "../crypto/Constants"
 import { ServerModelUntypedInstance } from "../../meta/EntityTypes"
 import { TypeModelResolver } from "../../instance-pipeline/EntityFunctions"

@@ -1,3 +1,3 @@
 /* generated file, don't edit. */
 
-export type { UpdateInfo } from "electron-updater"
+export { UpdateInfo } from "electron-updater"

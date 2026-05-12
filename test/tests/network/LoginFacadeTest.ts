@@ -38,7 +38,7 @@ import { RolloutFacade } from "../../../src/base/facades/RolloutFacade"
 import { ConnectMode } from "../../../src/network/Constants"
 import { CacheStorageLateInitializer } from "../../../src/local-store/types"
 import { Argon2idFacade } from "../../../src/base/crypto/WasmArgon2idFacade"
-import { Credentials } from "../../../src/network/Types"
+import { Credentials } from "../../../src/network/types"
 import { AccountType } from "../../../src/entities/sys"
 
 const { anything, argThat } = matchers

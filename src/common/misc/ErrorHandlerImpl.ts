@@ -21,7 +21,7 @@ import { ServerModelsUnavailableError } from "../../instance-pipeline/ServerMode
 import { sysTypeRefs } from "../../meta"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 
-import { Credentials } from "../../network/Types"
+import { Credentials } from "@tutao/network/types"
 
 assertMainOrNode()
 

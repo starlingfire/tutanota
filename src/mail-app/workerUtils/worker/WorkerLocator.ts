@@ -116,7 +116,7 @@ import { EntityRestClient, EntityRestInterface } from "../../../network/EntityRe
 import { EntityClient } from "../../../network/EntityClient"
 import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
 import { ServiceExecutor } from "../../../network/ServiceExecutor"
-import { Credentials } from "../../../network/Types"
+import { Credentials } from "@tutao/network/types"
 import { offline5 } from "../../migrations/offline-v5"
 import { offline6 } from "../../migrations/offline-v6"
 import { offline7 } from "../../migrations/offline-v7"

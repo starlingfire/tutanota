@@ -48,7 +48,8 @@
 			"@tutao/entities/sys": ["./src/entities/sys"],
 			"@tutao/entities/tutanota": ["./src/entities/tutanota"],
 			"@tutao/entities/usage": ["./src/entities/usage"],
-			"@tutao/instance-pipeline": ["./src/instance-pipeline"]
+			"@tutao/instance-pipeline": ["./src/instance-pipeline"],
+			"@tutao/network/types": ["./src/network/types.d.ts"]
 		}
 	}
 }

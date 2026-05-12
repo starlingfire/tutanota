@@ -164,13 +164,9 @@ export class TypescriptGenerator implements LangGenerator {
 	generateTypeRef(outDir: string, definitionPath: string, definition: TypeRefDefinition): string {
 		const acc = new Accumulator()
 		const tsPath = definition.location.typescript
-		if (typeof tsPath === "string") {
-			const isRelative = tsPath.startsWith(".")
-			const actualPath = isRelative ? path.relative(path.resolve(outDir), path.resolve(definitionPath, tsPath)) : tsPath
-			acc.line(`export type {${definition.name}} from "${actualPath}"`)
-		} else if (tsPath instanceof Object) {
-			acc.line(`export type {${definition.name}} from "${tsPath.package}"`)
-		}
+		const isRelative = tsPath.startsWith(".")
+		const actualPath = isRelative ? path.relative(path.resolve(outDir), path.resolve(definitionPath, tsPath)) : tsPath
+		acc.line(`export {${definition.name}} from "${actualPath}"`)
 
 		return acc.finish()
 	}

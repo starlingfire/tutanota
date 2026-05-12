@@ -1,3 +1,3 @@
 /* generated file, don't edit. */
 
-export { DataFile } from "../../../entities/tutanota/MailBundle"
+export { DataFile } from "@tutao/entities/tutanota"

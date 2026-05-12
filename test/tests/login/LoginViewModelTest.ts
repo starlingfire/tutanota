@@ -23,7 +23,7 @@ import { AppLock } from "../../../src/common/login/AppLock.js"
 import { lang } from "../../../src/ui/utils/LanguageViewModel.js"
 import { sysTypeRefs } from "../../../src/meta"
 
-import { Credentials } from "../../../src/network/Types"
+import { Credentials } from "../../../src/network/types"
 
 const { anything } = matchers
 

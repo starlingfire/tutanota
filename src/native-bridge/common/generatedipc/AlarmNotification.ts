@@ -1,3 +1,3 @@
 /* generated file, don't edit. */
 
-export type { AlarmNotification } from "@tutao/entities/sys"
+export { AlarmNotification } from "@tutao/entities/sys"

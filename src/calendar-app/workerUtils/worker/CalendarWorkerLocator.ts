@@ -102,7 +102,7 @@ import { EntityRestClient, EntityRestInterface } from "../../../network/EntityRe
 import { KeyAuthenticationFacade } from "../../../network/KeyAuthenticationFacade"
 import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
 import { ServiceExecutor } from "../../../network/ServiceExecutor"
-import { Credentials } from "../../../network/Types"
+import { Credentials } from "@tutao/network/types"
 
 assertWorkerOrNode()
 

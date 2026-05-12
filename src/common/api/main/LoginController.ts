@@ -12,7 +12,7 @@ import { UnencryptedCredentials } from "../../../native-bridge/common/generatedi
 import { PageContextLoginListener } from "./PageContextLoginListener.js"
 import { CustomerFacade } from "../worker/facades/lazy/CustomerFacade"
 import { CacheMode } from "../../../network/EntityRestClient"
-import { Credentials } from "../../../network/Types"
+import { Credentials } from "@tutao/network/types"
 import { KdfType } from "@tutao/crypto"
 
 assertMainOrNodeBoot()

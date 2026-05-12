@@ -1,3 +1,3 @@
 /* generated file, don't edit. */
 
-export type { CredentialType } from "../../../network/Types"
+export { CredentialType } from "@tutao/network/types"
