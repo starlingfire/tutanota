@@ -2,7 +2,7 @@ import { elementIdPart, isFolderReadOnly, isSameId, listIdPart, tutanotaTypeRefs
 import { DropDownSelector, SelectorItemList } from "../../../ui/base/DropDownSelector.js"
 import m from "mithril"
 import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
-import { Dialog } from "../../../common/gui/base/Dialog.js"
+import { Dialog } from "../../../ui/base/Dialog.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import * as restError from "@tutao/rest-client/error"
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
@@ -13,8 +13,8 @@ import { mailLocator } from "../../mailLocator.js"
 import type { FolderSystem, IndentedFolder } from "../../../common/api/common/mail/FolderSystem.js"
 import { getFolderName, getIndentedFolderNameForDropdown, getPathToFolderString } from "../model/MailUtils.js"
 import { isSpamOrTrashFolder } from "../model/MailChecks.js"
-import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 import { MailReportType, MailSetKind } from "@tutao/entities/tutanota"
+import { isOfflineError } from "@tutao/rest-client/error"
 
 type MailSet = MailSet
 /**

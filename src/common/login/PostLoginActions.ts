@@ -10,7 +10,7 @@ import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { isNotificationCurrentlyActive, loadOutOfOfficeNotification } from "../misc/OutOfOfficeNotificationUtils.js"
 import * as notificationOverlay from "../../ui/base/NotificationOverlay"
 import { ButtonType } from "../../ui/base/Button.js"
-import { Dialog } from "../gui/base/Dialog"
+import { Dialog } from "../../ui/base/Dialog"
 import {
 	CloseEventBusOption,
 	Const,

@@ -14,7 +14,7 @@ import { LoginController } from "../../../../common/api/main/LoginController.js"
 import { CalendarEventModel, CalendarOperation } from "../eventeditor-model/CalendarEventModel.js"
 import { showPlanUpgradeRequiredDialog } from "../../../../common/misc/SubscriptionDialogs.js"
 import { hasPlanWithInvites } from "../eventeditor-model/CalendarNotificationModel.js"
-import { Dialog } from "../../../../common/gui/base/Dialog.js"
+import { Dialog } from "../../../../ui/base/Dialog.js"
 
 import { AttendingItem, calendarAttendeeStatusText, createAttendingItems } from "../CalendarGuiUtils.js"
 import { Card } from "../../../../ui/base/Card.js"

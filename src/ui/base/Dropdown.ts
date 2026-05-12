@@ -20,7 +20,7 @@ import { client } from "../../app-env/boot/ClientDetector"
 import { InputAttrs, SingleLineTextField } from "./SingleLineTextField"
 import { LegacyTextFieldType } from "./LegacyTextField"
 
-import { PosRect } from "../../native-bridge/shared/PosRect"
+import { PosRect } from "../utils/PosRect"
 
 assertMainOrNode()
 export type DropdownInfoAttrs = {

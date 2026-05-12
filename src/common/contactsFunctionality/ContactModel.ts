@@ -6,7 +6,6 @@ import stream from "mithril/stream"
 import { EntityClient, loadMultipleFromLists } from "../../network/EntityClient.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { EventController } from "../api/main/EventController.js"
-import { LoginIncompleteError } from "../../network/error/LoginIncompleteError.js"
 import { DbError } from "../api/common/error/DbError.js"
 import * as restError from "@tutao/rest-client/error"
 
@@ -22,6 +21,7 @@ import {
 } from "@tutao/entities/tutanota"
 import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../instance-pipeline/EntityUpdateUtils"
 import { Group, GroupInfo, GroupInfoTypeRef, GroupMembership, GroupTypeRef } from "@tutao/entities/sys"
+import { LoginIncompleteError } from "@tutao/rest-client/error"
 
 assertMainOrNode()
 

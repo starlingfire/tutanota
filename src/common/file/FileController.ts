@@ -1,4 +1,4 @@
-import { Dialog } from "../gui/base/Dialog.js"
+import { Dialog } from "../../ui/base/Dialog.js"
 import { assertMainOrNode, BrowserType, client, isApp } from "@tutao/app-env"
 import { assertNotNull, filterInt, neverNull, newPromise, promiseMap } from "@tutao/utils"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
@@ -9,12 +9,12 @@ import { CryptoError } from "@tutao/crypto/error"
 import { locator } from "../api/main/CommonLocator.js"
 import { PermissionError } from "../api/common/error/PermissionError.js"
 import { FileNotFoundError } from "../api/common/error/FileNotFoundError.js"
-import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 import { ArchiveDataType } from "@tutao/entities/sys"
 import { DataFile, FileReference, WebFile } from "@tutao/entities/tutanota"
 import { TransferId } from "@tutao/entities/drive"
 import { convertToDataFile, createDataFile } from "../api/worker/utils/DataFile"
 import { createReferencingInstance, DownloadableFileEntity } from "@tutao/entities/storage"
+import { isOfflineError } from "@tutao/rest-client/error"
 
 assertMainOrNode()
 

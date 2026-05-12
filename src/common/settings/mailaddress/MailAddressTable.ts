@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "../../gui/base/Dialog.js"
+import { Dialog } from "../../../ui/base/Dialog.js"
 import type { TableLineAttrs } from "../../../ui/base/Table.js"
 import { ColumnWidth, Table } from "../../../ui/base/Table.js"
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"

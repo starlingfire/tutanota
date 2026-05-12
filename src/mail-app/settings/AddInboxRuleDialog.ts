@@ -1,5 +1,5 @@
 import m from "mithril"
-import { Dialog } from "../../common/gui/base/Dialog"
+import { Dialog } from "../../ui/base/Dialog"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { assertMainOrNode, UpgradePromptType } from "@tutao/app-env"
 import { isDomainName, isMailAddress, isRegularExpression } from "../../utils/FormatUtils"
@@ -23,8 +23,8 @@ import {
 } from "../mail/model/MailUtils.js"
 import type { IndentedFolder } from "../../common/api/common/mail/FolderSystem.js"
 import { Checkbox } from "../../ui/base/Checkbox"
-import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 import { InboxRuleType, MailSetKind } from "@tutao/entities/tutanota"
+import { isOfflineError } from "@tutao/rest-client/error"
 
 assertMainOrNode()
 

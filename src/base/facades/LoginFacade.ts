@@ -50,7 +50,6 @@ import { DatabaseKeyFactory } from "../crypto/DatabaseKeyFactory.js"
 import { ApplicationTypesFacade, InstancePipeline, LoggedInUserProvider, typeModelToRestPath } from "@tutao/instance-pipeline"
 import { KeyRotationFacade, KeyRotationRolloutAction } from "../crypto/KeyRotationFacade.js"
 import { RolloutFacade } from "./RolloutFacade"
-import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
 import { CacheStorageLateInitializer, SessionTypeProvider } from "../../local-store/types.js"
 import { Argon2idFacade } from "../crypto/WasmArgon2idFacade"
 import { CacheManagementInterface } from "../../local-store/CacheManagementInterface"
@@ -96,6 +95,7 @@ import {
 	VerifierTokenService,
 } from "@tutao/entities/sys"
 import { TutanotaPropertiesTypeRef } from "@tutao/entities/tutanota"
+import { LoginIncompleteError } from "@tutao/rest-client/error"
 
 assertWorkerOrNode()
 

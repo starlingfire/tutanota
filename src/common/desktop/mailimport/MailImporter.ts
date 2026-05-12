@@ -1,4 +1,4 @@
-import { Dialog, DialogType } from "../../gui/base/Dialog.js"
+import { Dialog, DialogType } from "../../../ui/base/Dialog.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { DialogHeaderBar } from "../../../ui/base/DialogHeaderBar.js"
 import { ButtonType } from "../../../ui/base/Button.js"

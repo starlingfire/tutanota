@@ -7,11 +7,14 @@ import { Keys } from "@tutao/app-env"
 import { LoginController } from "../api/main/LoginController.js"
 import { lazyAsync } from "@tutao/utils"
 import { NativeInterfaceMain } from "./NativeInterfaceMain.js"
+import { SpellcheckLanguageDialog } from "../../ui/dialogs/SpellcheckLanguageDialog"
+import { SettingsFacade } from "../../native-bridge/common/generatedipc/SettingsFacade"
 
 export class WebDesktopFacade implements DesktopFacade {
 	constructor(
 		private logins: LoginController,
 		private nativeInterface: lazyAsync<NativeInterfaceMain>,
+		private settingsFacade: SettingsFacade,
 	) {}
 
 	print(): Promise<void> {
@@ -20,17 +23,17 @@ export class WebDesktopFacade implements DesktopFacade {
 	}
 
 	async showSpellcheckDropdown(): Promise<void> {
-		await showSpellcheckLanguageDialog()
+		await new SpellcheckLanguageDialog(this.settingsFacade).showSpellcheckLanguageDialog()
 	}
 
 	async applySearchResultToOverlay(result: ElectronResult | null): Promise<void> {
-		const { searchInPageOverlay } = await import("../../ui/SearchInPageOverlay.js")
+		const { searchInPageOverlay } = await import("../gui/desktop/SearchInPageOverlay.js")
 		searchInPageOverlay.applyNextResult(result)
 		return Promise.resolve()
 	}
 
 	async openFindInPage(): Promise<void> {
-		const { searchInPageOverlay } = await import("../../ui/SearchInPageOverlay.js")
+		const { searchInPageOverlay } = await import("../gui/desktop/SearchInPageOverlay.js")
 		searchInPageOverlay.open()
 		return Promise.resolve()
 	}

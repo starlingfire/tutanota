@@ -1,5 +1,5 @@
 import { assertNotNull, downcast, isEmpty, neverNull } from "@tutao/utils"
-import { Dialog } from "../gui/base/Dialog"
+import { Dialog } from "../../ui/base/Dialog"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import type { ClickHandler } from "../../ui/base/GuiUtils"
 import { locator } from "../api/main/CommonLocator"

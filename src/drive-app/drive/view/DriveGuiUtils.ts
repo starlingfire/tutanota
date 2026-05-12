@@ -1,6 +1,6 @@
 import { DropdownButtonAttrs, DropdownChildAttrs } from "../../../ui/base/Dropdown"
 import { lang, Translation } from "../../../ui/utils/LanguageViewModel"
-import { Dialog } from "../../../common/gui/base/Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { driveTypeRefs } from "../../../meta"
 import { DriveFolderType } from "../../../common/api/worker/facades/lazy/DriveFacade"
 import { FileFolderItem, FolderFolderItem, FolderItem, FolderItemId } from "./DriveUtils"

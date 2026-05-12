@@ -8,7 +8,7 @@ import type { MailViewerMoreActions } from "./MailViewerUtils.js"
 import { multipleMailViewerMoreActions } from "./MailViewerUtils.js"
 import { component_size, px } from "../../../ui/size.js"
 
-import { PosRect } from "../../../native-bridge/shared/PosRect"
+import { PosRect } from "../../../ui/utils/PosRect"
 
 export interface MobileMailActionBarAttrs {
 	deleteMailsAction: (() => void) | null

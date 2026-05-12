@@ -1,19 +1,18 @@
-import type { InfoLink, MaybeTranslation, TranslationKey } from "../utils/LanguageViewModel"
+import type { MaybeTranslation, TranslationKey } from "../utils/LanguageViewModel"
 import { ButtonColor } from "./Button.js"
 import { Icons } from "./icons/Icons"
 import { createAsyncDropdown, DomRectReadOnlyPolyfilled, DropdownChildAttrs } from "./Dropdown.js"
 import type { $Promisable, lazy, MaybeLazy } from "@tutao/utils"
 import { assertNotNull, resolveMaybeLazy } from "@tutao/utils"
-import { Dialog } from "../../common/gui/base/Dialog"
+import { Dialog } from "./Dialog"
 import { ProgrammingError } from "@tutao/app-env"
 import m, { Children } from "mithril"
 import { IconButtonAttrs } from "./IconButton.js"
-import { LoginController } from "../../common/api/main/LoginController.js"
 import { client } from "../../app-env/boot/ClientDetector.js"
 import { isColorLight, isValidCSSHexColor } from "./Color.js"
 import { size } from "../size"
 
-import { PosRect } from "../../native-bridge/shared/PosRect"
+import { PosRect } from "../utils/PosRect"
 
 export const enum DropType {
 	ExternalFile = "ExternalFile",
@@ -147,33 +146,6 @@ export function scrollListDom(scrollDom: HTMLElement, entryHeight: number, selec
 	} else if (selectedRelativeBottom > scrollWindowHeight) {
 		scrollDom.scrollTop = selectedBottom - scrollWindowHeight
 	}
-}
-
-/**
- * Executes the passed function if the user is allowed to see `tuta.com` links.
- * @param logins LoginController to ask about login information
- * @param linkId
- * @param render receives the resolved link
- * @returns {Children|null}
- */
-export function ifAllowedTutaLinks(logins: LoginController, linkId: InfoLink, render: (linkId: InfoLink) => Children): Children | null {
-	// this is currently in gui-base, preventing us from accessing logins ourselves.
-	// may be subject to change
-	if (canSeeTutaLinks(logins)) {
-		return render(linkId)
-	}
-	return null
-}
-
-/**
- * Check if the user is allowed to see `tutanota.com` links or other major references to Tutanota.
- *
- * If the user is on whitelabel and they are not global admin, information like this should not be shown.
- * @param logins LoginController to ask about login information
- * @returns true if the user should see tutanota links or false if they should not
- */
-export function canSeeTutaLinks(logins: LoginController): boolean {
-	return !logins.isWhitelabel() || logins.getUserController().isGlobalAdmin()
 }
 
 export type MousePosAndBounds = {

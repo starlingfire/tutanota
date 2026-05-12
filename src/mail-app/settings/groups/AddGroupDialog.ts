@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { assertMainOrNode, FeatureType, GroupType, UpgradePromptType } from "@tutao/app-env"
-import { Dialog } from "../../../common/gui/base/Dialog.js"
+import { Dialog } from "../../../ui/base/Dialog.js"
 import type { ValidationResult } from "../../../common/settings/SelectMailAddressForm.js"
 import { SelectMailAddressForm } from "../../../common/settings/SelectMailAddressForm.js"
 import { getGroupTypeDisplayName } from "../../../common/settings/groups/GroupDetailsView.js"

@@ -30,7 +30,7 @@ import { FileController } from "../../../common/file/FileController"
 import { exportMails } from "../export/Exporter.js"
 import { IndexingNotSupportedError } from "../../../common/api/common/error/IndexingNotSupportedError"
 import { FileOpenError } from "../../../common/api/common/error/FileOpenError"
-import { Dialog } from "../../../common/gui/base/Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { checkApprovalStatus } from "../../../common/misc/LoginUtils"
 import { formatDateTime, urlEncodeHtmlTags } from "../../../ui/utils/Formatter"
 import { UserError } from "../../../common/api/main/UserError"
@@ -60,7 +60,6 @@ import { UndoModel } from "../../UndoModel"
 import { CommonSystemFacade } from "../../../native-bridge/common/generatedipc/CommonSystemFacade.js"
 import { TransferProgressDispatcher } from "../../../common/api/main/TransferProgressDispatcher"
 import { locator } from "../../../common/api/main/CommonLocator"
-import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 import { CALENDAR_MIME_TYPE } from "../../../base/utils_todo_move_elsewhere/FileConstants"
 import { SanitizedFragment } from "../../../ui/utils/HtmlSanitizerInterface"
 import { ArchiveDataType } from "@tutao/entities/sys"
@@ -74,6 +73,7 @@ import {
 	MailState,
 	NewsletterBannerRule,
 } from "@tutao/entities/tutanota"
+import { isOfflineError } from "@tutao/rest-client/error"
 
 export const enum ContentBlockingStatus {
 	Block = "0",

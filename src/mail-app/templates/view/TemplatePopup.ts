@@ -29,7 +29,7 @@ import { ScrollSelectList } from "../../../ui/ScrollSelectList"
 import { IconButton, IconButtonAttrs } from "../../../ui/base/IconButton.js"
 import { TEMPLATE_LIST_ENTRY_WIDTH, TEMPLATE_POPUP_HEIGHT, TEMPLATE_POPUP_TWO_COLUMN_MIN_WIDTH } from "./TemplateConstants.js"
 
-import { PosRect } from "../../../native-bridge/shared/PosRect"
+import { PosRect } from "../../../ui/utils/PosRect"
 import { windowSizeListener } from "../../../ui/utils/WindowUtils"
 
 type EmailTemplate = EmailTemplate

@@ -10,7 +10,7 @@ import { EnterDomainPage, EnterDomainPageAttrs } from "./EnterDomainPage"
 import { createWizardDialog, wizardPageWrapper } from "../../../ui/base/WizardDialog.js"
 import { assertMainOrNode } from "@tutao/app-env"
 import { MailAddressTableModel } from "../../../common/settings/mailaddress/MailAddressTableModel.js"
-import { DialogType } from "../../../common/gui/base/Dialog.js"
+import { DialogType } from "../../../ui/base/Dialog.js"
 
 import { newPromise } from "@tutao/utils"
 import { sysTypeRefs } from "../../../meta"

@@ -7,11 +7,11 @@ import { driveTypeRefs } from "../../../meta"
 import { SECOND_IN_MILLIS } from "@tutao/app-env"
 import { FileController } from "../../../common/file/FileController"
 import { Scheduler } from "../../../common/api/common/utils/Scheduler"
-import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 import { FileReference } from "../../../ui/utils/FileUtils"
 import { ArchiveDataType } from "@tutao/entities/sys"
 import { WebFile } from "../../../entities/tutanota/Utils"
 import { TransferId } from "../../../entities/drive/Utils"
+import { isOfflineError } from "@tutao/rest-client/error"
 
 type DriveTransferType = "upload" | "download"
 

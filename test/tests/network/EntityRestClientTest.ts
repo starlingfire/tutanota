@@ -20,7 +20,6 @@ import { doBlobRequestWithRetry, EntityRestClient, ServiceExecutor, tryServers }
 import { CryptoFacade } from "../../../src/base/crypto/CryptoFacade.js"
 import { func, instance, matchers, object, verify, when } from "testdouble"
 import { UserFacade } from "../../../src/base/facades/UserFacade.js"
-import { LoginIncompleteError } from "../../../src/network/error/LoginIncompleteError.js"
 import { assertNotNull, base64ToUint8Array, deepEqual, KeyVersion, Mapper, noOp, Nullable, ofClass, promiseMap, uint8ArrayToBase64 } from "@tutao/utils"
 import { ProgrammingError } from "@tutao/app-env"
 import { BlobAccessTokenFacade } from "../../../src/network/BlobAccessTokenFacade.js"
@@ -34,6 +33,7 @@ import PublicEncryptionKeyProvider from "../../../src/base/crypto/PublicEncrypti
 import { KeyRotationFacade } from "../../../src/base/crypto/KeyRotationFacade"
 import { InstanceSessionKeysCache } from "../../../src/local-store/InstanceSessionKeysCache"
 import { CacheManagementInterface } from "../../../src/local-store/CacheManagementInterface"
+import { LoginIncompleteError } from "@tutao/rest-client/error"
 
 const { anything, argThat, captor } = matchers
 

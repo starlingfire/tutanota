@@ -17,7 +17,7 @@ import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { noOp } from "@tutao/utils"
 import { LabelsPopupViewModel } from "./LabelsPopupViewModel"
 
-import { PosRect } from "../../../native-bridge/shared/PosRect"
+import { PosRect } from "../../../ui/utils/PosRect"
 
 /**
  * Popup that displays assigned labels and allows changing them

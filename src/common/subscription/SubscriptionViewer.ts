@@ -25,7 +25,7 @@ import {
 	SubscriptionApp,
 } from "./utils/SubscriptionUtils"
 import { LegacyTextField } from "../../ui/base/LegacyTextField.js"
-import { Dialog, DialogType } from "../gui/base/Dialog"
+import { Dialog, DialogType } from "../../ui/base/Dialog"
 import { ColumnWidth, Table } from "../../ui/base/Table.js"
 import { showPurchaseGiftCardDialog } from "./giftcards/PurchaseGiftCardDialog"
 import { GiftCardStatus, loadGiftCards, showGiftCardToShare } from "./giftcards/GiftCardUtils"

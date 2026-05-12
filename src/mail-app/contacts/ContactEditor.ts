@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "../../common/gui/base/Dialog"
+import { Dialog } from "../../ui/base/Dialog"
 import type { Translation, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { isMailAddress } from "../../utils/FormatUtils"

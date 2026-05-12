@@ -2,7 +2,6 @@ import {
 	assertMainOrNode,
 	Const,
 	FeatureType,
-	GroupType,
 	isAdminClient,
 	isAndroidApp,
 	isApp,
@@ -24,7 +23,7 @@ import { SecondFactorHandler } from "../common/misc/2fa/SecondFactorHandler.js"
 import { WebauthnClient } from "../common/misc/2fa/webauthn/WebauthnClient.js"
 import { LoginFacade } from "../base/facades/LoginFacade.js"
 import { LoginController } from "../common/api/main/LoginController.js"
-import { AppHeaderAttrs, Header } from "../ui/Header.js"
+import { AppHeaderAttrs, Header } from "../common/gui/Header.js"
 import { CustomerFacade } from "../common/api/worker/facades/lazy/CustomerFacade.js"
 import { GiftCardFacade } from "../common/api/worker/facades/lazy/GiftCardFacade.js"
 import { GroupManagementFacade } from "../base/facades/lazy/GroupManagementFacade.js"
@@ -68,7 +67,6 @@ import { EntropyFacade } from "../base/facades/EntropyFacade.js"
 import { assertNotNull, defer, DeferredObject, lazy, lazyAsync, LazyLoaded, lazyMemoized, noOp } from "@tutao/utils"
 import { RecipientsModel } from "../common/api/main/RecipientsModel.js"
 import { NoZoneDateProvider } from "../common/api/common/utils/NoZoneDateProvider.js"
-import { ClientModelInfo, ClientTypeModelResolver, tutanotaTypeRefs } from "../meta"
 import { SendMailModel } from "../common/mailFunctionality/SendMailModel.js"
 import { OfflineIndicatorViewModel } from "../common/gui/base/OfflineIndicatorViewModel.js"
 import { Router, ScopedRouter, ThrottledRouter } from "../ui/ScopedRouter.js"
@@ -86,7 +84,7 @@ import { ContactSuggestionProvider, RecipientsSearchModel } from "../common/misc
 import { NativeInterfaceMain } from "../common/native/NativeInterfaceMain.js"
 import { NativePushServiceApp } from "../common/native/NativePushServiceApp.js"
 import { MailAddressNameChanger, MailAddressTableModel, UserInfo } from "../common/settings/mailaddress/MailAddressTableModel.js"
-import { DrawerMenuAttrs } from "../ui/nav/DrawerMenu.js"
+import { DrawerMenuAttrs, isPartnerEnabled } from "../common/gui/nav/DrawerMenu.js"
 import { DomainConfigProvider } from "../common/api/common/DomainConfigProvider.js"
 import { CredentialRemovalHandler } from "../common/login/CredentialRemovalHandler.js"
 import { LoginViewModel } from "../common/login/LoginViewModel.js"
@@ -133,7 +131,10 @@ import { SystemPermissionHandler } from "../common/native/SystemPermissionHandle
 import { ExposedCacheStorage } from "../local-store/CacheStorage"
 import { AppType } from "@tutao/app-env"
 import { CALENDAR_MIME_TYPE } from "../base/utils_todo_move_elsewhere/FileConstants"
-import { KdfType } from "@tutao/crypto"
+import { CalendarEvent, CalendarEventAttendee, Contact, Mail, MailboxProperties } from "@tutao/entities/tutanota"
+import { ClientModelInfo, ClientTypeModelResolver } from "@tutao/instance-pipeline"
+import { GroupType } from "@tutao/entities/sys"
+import { KdfType } from "../base/crypto/Constants"
 
 assertMainOrNode()
 
@@ -236,7 +237,7 @@ class CalendarLocator implements CommonLocator {
 	async appHeaderAttrs(): Promise<AppHeaderAttrs> {
 		return {
 			offlineIndicatorModel: await this.offlineIndicatorViewModel(),
-			newsModel: this.newsModel,
+			newsItemsCount: () => this.newsModel.liveNewsIds.length,
 		}
 	}
 
@@ -496,6 +497,7 @@ class CalendarLocator implements CommonLocator {
 			logins: this.logins,
 			newsModel: this.newsModel,
 			desktopSystemFacade: this.desktopSystemFacade,
+			isPartnerEnabled: isPartnerEnabled(this.logins),
 		})
 	}
 
@@ -696,7 +698,7 @@ class CalendarLocator implements CommonLocator {
 			this.webMobileFacade = new WebMobileFacade(this.connectivityModel, CALENDAR_PREFIX)
 			this.nativeInterfaces = createNativeInterfaces(
 				this.webMobileFacade,
-				new WebDesktopFacade(this.logins, async () => this.native),
+				new WebDesktopFacade(this.logins, async () => this.native, this.desktopSettingsFacade),
 				new WebInterWindowEventFacade(this.logins, windowFacade, deviceConfig),
 				new WebCommonNativeFacade(
 					this.logins,

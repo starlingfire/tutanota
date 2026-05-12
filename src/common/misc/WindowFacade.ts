@@ -6,6 +6,7 @@ import { isSessionStorageAvailable, remove } from "@tutao/utils"
 import { WebsocketConnectivityModel } from "./WebsocketConnectivityModel.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { KeyboardSizeListener, windowSizeListener } from "../../ui/utils/WindowUtils"
+import { Dialog } from "../../ui/base/Dialog"
 
 assertMainOrNodeBoot()
 
@@ -127,7 +128,7 @@ export class WindowFacade {
 				}
 			})
 		}
-
+		this.addKeyboardSizeListener(Dialog.onKeyboardSizeChanged)
 		// call the resize listeners once to make sure everyone
 		// has the current window size once we're done initializing
 		this._resize()

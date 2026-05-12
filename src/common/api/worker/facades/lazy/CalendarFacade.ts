@@ -42,7 +42,6 @@ import { DaysToEvents } from "../../../../calendar/date/CalendarEventsRepository
 import type { EventAlarmsTuple } from "../../../../calendar/gui/ImportExportUtils.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { EventWrapper } from "../../../../../calendar-app/calendar/view/CalendarViewModel.js"
-import { isOfflineError } from "../../../../../network/error/NetworkErrorUtils"
 import {
 	AlarmInfo,
 	AlarmNotification,
@@ -76,6 +75,7 @@ import {
 	createCalendarDeleteIn,
 	UserSettingsGroupRootTypeRef,
 } from "@tutao/entities/tutanota"
+import { isOfflineError } from "@tutao/rest-client/error"
 
 assertWorkerOrNode()
 

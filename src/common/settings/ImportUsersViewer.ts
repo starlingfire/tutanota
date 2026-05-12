@@ -1,5 +1,5 @@
 import m from "mithril"
-import { Dialog } from "../gui/base/Dialog.js"
+import { Dialog } from "../../ui/base/Dialog.js"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import { isMailAddress } from "../../utils/FormatUtils.js"
 import { contains, delay, ofClass, promiseMap } from "@tutao/utils"

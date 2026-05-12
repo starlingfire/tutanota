@@ -1,5 +1,5 @@
 import m from "mithril"
-import { Dialog } from "../gui/base/Dialog"
+import { Dialog } from "../../ui/base/Dialog"
 import type { TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { InvoiceDataInput } from "./InvoiceDataInput"

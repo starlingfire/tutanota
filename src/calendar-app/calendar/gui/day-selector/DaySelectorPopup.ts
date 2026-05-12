@@ -11,7 +11,7 @@ import { incrementMonth } from "@tutao/utils"
 import { styles } from "../../../../ui/styles.js"
 import renderSwitchMonthArrowIcon from "../../../../ui/base/buttons/ArrowButton.js"
 
-import { PosRect } from "../../../../native-bridge/shared/PosRect"
+import { PosRect } from "../../../../ui/utils/PosRect"
 
 export interface DaySelectorPopupAttrs {
 	selectedDate: Date

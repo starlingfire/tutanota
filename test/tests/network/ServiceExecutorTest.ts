@@ -18,10 +18,10 @@ import {
 } from "../../../src/meta"
 import { deepEqual } from "@tutao/utils"
 import { ProgrammingError } from "@tutao/app-env"
-import { LoginIncompleteError } from "../../../src/network/error/LoginIncompleteError.js"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, removeOriginals } from "../TestUtils.js"
 import { InstancePipeline, LoggedInUserProvider } from "@tutao/instance-pipeline"
 import { aes256RandomKey } from "@tutao/crypto"
+import { LoginIncompleteError } from "@tutao/rest-client/error"
 
 const { anything } = matchers
 

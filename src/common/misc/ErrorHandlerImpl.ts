@@ -1,5 +1,5 @@
 import * as restError from "@tutao/rest-client/error"
-import { Dialog } from "../gui/base/Dialog"
+import { Dialog } from "../../ui/base/Dialog"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { assertMainOrNode, CancelledError, InvalidModelError, isAdminClient, isBrowser, isDesktop } from "@tutao/app-env"
 import { assertNotNull, newPromise, noOp } from "@tutao/utils"
@@ -19,9 +19,9 @@ import { OfflineDbClosedError } from "../api/common/error/OfflineDbClosedError.j
 import { showRequestPasswordDialog } from "./passwords/PasswordRequestDialog.js"
 import { ServerModelsUnavailableError } from "../../instance-pipeline/ServerModelsUnavailableError"
 import { sysTypeRefs } from "../../meta"
-import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 
 import { Credentials } from "@tutao/network/types"
+import { isOfflineError } from "@tutao/rest-client/error"
 
 assertMainOrNode()
 

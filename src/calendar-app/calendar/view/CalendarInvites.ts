@@ -3,7 +3,7 @@ import { clone, DataFile, getAsEnumValue, Recipient, RecipientList, tutanotaType
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import { assert, assertNotNull, filterInt, Require } from "@tutao/utils"
 import { CalendarNotificationSender } from "./CalendarNotificationSender.js"
-import { Dialog } from "../../../common/gui/base/Dialog.js"
+import { Dialog } from "../../../ui/base/Dialog.js"
 import { UserError } from "../../../common/api/main/UserError.js"
 import { findAttendeeInAddresses } from "../../../common/api/common/utils/CommonCalendarUtils.js"
 import { EventType } from "../gui/eventeditor-model/CalendarEventModel.js"

@@ -1,22 +1,22 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { NavBar } from "./base/NavBar.js"
-import { isSelectedPrefix, NavButton, NavButtonColor } from "./base/NavButton.js"
+import { NavBar } from "../../ui/base/NavBar.js"
+import { isSelectedPrefix, NavButton, NavButtonColor } from "../../ui/base/NavButton.js"
 import { assertMainOrNode, FeatureType } from "@tutao/app-env"
-import { CALENDAR_PREFIX, CONTACTLIST_PREFIX, CONTACTS_PREFIX, DRIVE_PREFIX, MAIL_PREFIX } from "./utils/RouteChange.js"
-import { OfflineIndicator } from "./base/OfflineIndicator.js"
-import { NewsModel } from "../common/misc/news/NewsModel.js"
-import { locator } from "../common/api/main/CommonLocator.js"
-import { ProgressBar } from "./base/ProgressBar.js"
-import { DesktopBaseHeader } from "./base/DesktopBaseHeader.js"
-import { layout_size } from "./size"
-import { Icons } from "./base/icons/Icons"
-import { IOfflineIndicatorViewModel } from "./IOfflineIndicatorViewModel"
+import { CALENDAR_PREFIX, CONTACTLIST_PREFIX, CONTACTS_PREFIX, DRIVE_PREFIX, MAIL_PREFIX } from "../../ui/utils/RouteChange.js"
+import { OfflineIndicator } from "../../ui/base/OfflineIndicator.js"
+import { locator } from "../api/main/CommonLocator.js"
+import { ProgressBar } from "../../ui/base/ProgressBar.js"
+import { DesktopBaseHeader } from "../../ui/base/DesktopBaseHeader.js"
+import { layout_size } from "../../ui/size"
+import { Icons } from "../../ui/base/icons/Icons"
+import { IOfflineIndicatorViewModel } from "../../ui/IOfflineIndicatorViewModel"
+import { lazy } from "@tutao/utils"
 
 assertMainOrNode()
 
 /** Attrs that are used by different header components in the app.  */
 export interface AppHeaderAttrs {
-	newsModel: NewsModel
+	newsItemsCount: lazy<number>
 	offlineIndicatorModel: IOfflineIndicatorViewModel
 }
 

@@ -2,11 +2,11 @@ import { Aes256Key, AesKey, cryptoUtils, CryptoWrapper, decryptKey, VersionedKey
 import { assertNotNull, KeyVersion } from "@tutao/utils"
 import { ProgrammingError } from "@tutao/app-env"
 import { isSameId } from "../../meta"
-import { LoginIncompleteError } from "../../network/error/LoginIncompleteError"
 import { CryptoError } from "@tutao/crypto/error"
 import { KeyCache } from "../../local-store/KeyCache"
 import { LoggedInUserProvider } from "@tutao/instance-pipeline"
 import { createWebsocketLeaderStatus, GroupMembership, GroupType, User, UserGroupKeyDistribution, WebsocketLeaderStatus } from "@tutao/entities/sys"
+import { LoginIncompleteError } from "@tutao/rest-client/error"
 
 /** Holder for the user and session-related data on the worker side. */
 export class UserFacade extends LoggedInUserProvider {

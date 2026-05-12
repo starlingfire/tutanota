@@ -33,8 +33,8 @@ import { ListFetchResult } from "../../../ui/base/ListUtils"
 import { ProcessInboxHandler } from "./ProcessInboxHandler"
 import { WebsocketConnectivityModel } from "../../../common/misc/WebsocketConnectivityModel"
 import { OperationType } from "@tutao/app-env"
-import { isExpectedErrorForSynchronization, isOfflineError } from "../../../network/error/NetworkErrorUtils"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
+import { isExpectedErrorForSynchronization, isOfflineError } from "@tutao/rest-client/error"
 
 type Mail = Mail
 /**

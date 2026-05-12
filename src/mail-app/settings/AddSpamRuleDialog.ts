@@ -4,7 +4,7 @@ import { lang } from "../../ui/utils/LanguageViewModel"
 import { isDomainOrTopLevelDomain, isMailAddress } from "../../utils/FormatUtils"
 import { TUTA_MAIL_ADDRESS_DOMAINS } from "@tutao/app-env"
 import { contains, objectEntries } from "@tutao/utils"
-import { Dialog } from "../../common/gui/base/Dialog"
+import { Dialog } from "../../ui/base/Dialog"
 import stream from "mithril/stream"
 import type { SelectorItemList } from "../../ui/base/DropDownSelector.js"
 import { DropDownSelector } from "../../ui/base/DropDownSelector.js"
@@ -12,8 +12,8 @@ import { Autocapitalize, LegacyTextField } from "../../ui/base/LegacyTextField.j
 import { locator } from "../../common/api/main/CommonLocator"
 import { assertMainOrNode } from "@tutao/app-env"
 import { getSpamRuleField, getSpamRuleType, sysTypeRefs } from "../../meta"
-import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 import { SpamRuleFieldType, SpamRuleType } from "@tutao/entities/tutanota"
+import { isOfflineError } from "@tutao/rest-client/error"
 
 assertMainOrNode()
 

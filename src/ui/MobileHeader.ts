@@ -1,7 +1,7 @@
 import { pureComponent } from "./base/PureComponent.js"
 import m, { Children, Component, Vnode } from "mithril"
 import { NBSP } from "@tutao/utils"
-import { AppHeaderAttrs } from "./Header.js"
+import { AppHeaderAttrs } from "../common/gui/Header.js"
 import { BaseMobileHeader } from "./BaseMobileHeader.js"
 import { IconButton } from "./base/IconButton.js"
 import { styles } from "./styles.js"
@@ -10,7 +10,6 @@ import { ProgressBar } from "./base/ProgressBar.js"
 import { CounterBadge } from "./base/CounterBadge.js"
 import { px } from "./size.js"
 import { theme } from "./theme.js"
-import { NewsModel } from "../common/misc/news/NewsModel.js"
 import { ClickHandler } from "./base/GuiUtils.js"
 import { lang, MaybeTranslation } from "./utils/LanguageViewModel.js"
 import { client } from "../app-env/boot/ClientDetector"
@@ -67,7 +66,7 @@ export class MobileHeader implements Component<MobileHeaderAttrs> {
 				return m(".ml-8")
 			}
 		} else if (attrs.columnType === "first" && !attrs.useBackButton) {
-			return m(MobileHeaderMenuButton, { newsModel: attrs.newsModel, backAction: attrs.backAction })
+			return m(MobileHeaderMenuButton, attrs)
 		} else if (styles.isSingleColumnLayout() || attrs.useBackButton) {
 			return m(MobileHeaderBackButton, { backAction: attrs.backAction })
 		} else {
@@ -100,17 +99,17 @@ export const MobileHeaderTitle = pureComponent(({ title, bottom, onTap }: { titl
 	])
 })
 
-export const MobileHeaderMenuButton = pureComponent(({ newsModel, backAction }: { newsModel: NewsModel; backAction: () => unknown }) => {
+export const MobileHeaderMenuButton = pureComponent((attrs: Pick<MobileHeaderAttrs, "newsItemsCount" | "backAction">) => {
 	return m(".rel", [
 		m(IconButton, {
 			title: "menu_label",
 			icon: Icons.Burger,
 			click: () => {
-				backAction()
+				attrs.backAction()
 			},
 		}),
 		m(CounterBadge, {
-			count: newsModel.liveNewsIds.length,
+			count: attrs.newsItemsCount(),
 			position: {
 				top: px(4),
 				right: px(5),

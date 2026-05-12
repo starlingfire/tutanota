@@ -6,7 +6,6 @@ import { InfoLink, lang } from "../../../../ui/utils/LanguageViewModel.js"
 import type { TableAttrs, TableLineAttrs } from "../../../../ui/base/Table.js"
 import { ColumnWidth, Table } from "../../../../ui/base/Table.js"
 import * as restError from "@tutao/rest-client/error"
-import { ifAllowedTutaLinks } from "../../../../ui/base/GuiUtils.js"
 import { locator } from "../../../api/main/CommonLocator.js"
 import { SecondFactorEditDialog } from "./SecondFactorEditDialog.js"
 import { SecondFactorTypeToNameTextId } from "./SecondFactorEditModel.js"
@@ -18,8 +17,9 @@ import { MoreInfoLink } from "../../../misc/news/MoreInfoLink.js"
 import { showRequestPasswordDialog } from "../../../misc/passwords/PasswordRequestDialog"
 import { LoginFacade } from "../../../../base/facades/LoginFacade"
 import { showProgressDialog } from "../../../../ui/dialogs/ProgressDialog"
-import { Dialog } from "../../../gui/base/Dialog"
+import { Dialog } from "../../../../ui/base/Dialog"
 import { assertEnumValue, entityUpdateUtils, sysTypeRefs } from "../../../../meta"
+import { ifAllowedTutaLinks } from "../../../gui/base/TutaLinkUtils"
 
 assertMainOrNode()
 

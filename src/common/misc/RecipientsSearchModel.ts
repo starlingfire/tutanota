@@ -5,10 +5,10 @@ import { ofClass } from "@tutao/utils"
 import { DbError } from "../api/common/error/DbError.js"
 import { locator } from "../api/main/CommonLocator.js"
 import { PartialRecipient, Recipient, tutanotaTypeRefs } from "../../meta"
-import { LoginIncompleteError } from "../../network/error/LoginIncompleteError.js"
 import { findRecipientWithAddress } from "../api/common/utils/CommonCalendarUtils.js"
 import { EntityClient } from "../../network/EntityClient.js"
 import { ContactSuggestion } from "../../native-bridge/common/generatedipc/ContactSuggestion.js"
+import { LoginIncompleteError } from "@tutao/rest-client/error"
 
 const MaxNativeSuggestions = 10
 

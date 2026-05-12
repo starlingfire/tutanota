@@ -8,7 +8,7 @@ import { getElementId, getIds, isSameId, isSameTypeRef, SimpleMoveMailTarget, tu
 import { SearchListView, SearchListViewAttrs } from "./SearchListView"
 import { layout_size } from "../../../ui/size"
 import { SEARCH_MAIL_FIELDS, SearchCategoryTypes } from "../model/SearchUtils"
-import { Dialog } from "../../../common/gui/base/Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { locator } from "../../../common/api/main/CommonLocator"
 import {
 	assertNotNull,
@@ -26,11 +26,11 @@ import {
 	setDifference,
 } from "@tutao/utils"
 import { Icons } from "../../../ui/base/icons/Icons"
-import { AppHeaderAttrs, Header } from "../../../ui/Header.js"
+import { AppHeaderAttrs, Header } from "../../../common/gui/Header.js"
 import { PermissionError } from "../../../common/api/common/error/PermissionError"
 import { ContactEditor } from "../../contacts/ContactEditor"
 import { styles } from "../../../ui/styles"
-import { FolderColumnView } from "../../../ui/FolderColumnView.js"
+import { FolderColumnView } from "../../../common/gui/FolderColumnView.js"
 import { getGroupInfoDisplayName } from "../../../network/GroupUtils"
 import { isNewMailActionAvailable } from "../../../common/gui/nav/NavFunctions"
 import { SidebarSection } from "../../../ui/SidebarSection"
@@ -38,7 +38,7 @@ import { ClickHandler, getDetachedDropdownBounds } from "../../../ui/base/GuiUti
 import { SelectorItem } from "../../../ui/base/DropDownSelector.js"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { MobileMailActionBar } from "../../mail/view/MobileMailActionBar.js"
-import { DrawerMenuAttrs } from "../../../ui/nav/DrawerMenu.js"
+import { DrawerMenuAttrs } from "../../../common/gui/nav/DrawerMenu.js"
 import { BaseTopLevelView } from "../../../ui/BaseTopLevelView.js"
 import { TopLevelAttrs, TopLevelView } from "../../../ui/base/TopLevelView.js"
 import { getContactSelectionMessage, MultiContactViewer } from "../../contacts/view/MultiContactViewer.js"
@@ -114,7 +114,7 @@ import { UndoModel } from "../../UndoModel"
 import { deviceConfig } from "../../../common/misc/DeviceConfig"
 import { CalendarInfo } from "../../../calendar-app/calendar/model/CalendarModel"
 
-import { PosRect } from "../../../native-bridge/shared/PosRect"
+import { PosRect } from "../../../ui/utils/PosRect"
 import { MailReportType, MailSetKind } from "@tutao/entities/tutanota"
 
 assertMainOrNode()

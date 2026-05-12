@@ -6,7 +6,7 @@
  * and which methods to call to save the changes.
  */
 
-import { Dialog } from "../../../../common/gui/base/Dialog.js"
+import { Dialog } from "../../../../ui/base/Dialog.js"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { ButtonAttrs, ButtonType } from "../../../../ui/base/Button.js"
 import { Keys, UpgradePromptType } from "@tutao/app-env"
@@ -30,7 +30,7 @@ import { getStartOfTheWeekOffsetForUser } from "../../../../common/misc/weekOffs
 import { newPromise } from "@tutao/utils"
 import { getTimeFormatForUser } from "../../../../common/api/common/utils/UserUtils"
 
-import { PosRect } from "../../../../native-bridge/shared/PosRect"
+import { PosRect } from "../../../../ui/utils/PosRect"
 
 const enum ConfirmationResult {
 	Cancel,

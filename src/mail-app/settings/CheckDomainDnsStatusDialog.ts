@@ -1,4 +1,4 @@
-import { Dialog, DialogType } from "../../common/gui/base/Dialog"
+import { Dialog, DialogType } from "../../ui/base/Dialog"
 import { DomainDnsStatus } from "./DomainDnsStatus"
 import { renderCheckResult } from "./emaildomain/VerifyDnsRecordsPage"
 import { assertMainOrNode } from "@tutao/app-env"

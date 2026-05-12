@@ -1,4 +1,4 @@
-import { Cat, log, timer } from "../common/misc/Log"
+import { Cat, log, timer } from "./utils/Log"
 import { layout_size } from "./size"
 import { assertMainOrNodeBoot, isAdminClient, isTest } from "@tutao/app-env"
 import { windowFacade } from "../common/misc/WindowFacade"

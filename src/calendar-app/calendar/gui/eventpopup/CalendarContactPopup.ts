@@ -15,9 +15,9 @@ import { locator } from "../../../../common/api/main/CommonLocator.js"
 import { listIdPart } from "../../../../meta"
 import { stringToBase64 } from "@tutao/utils"
 import { calendarLocator } from "../../../calendarLocator.js"
-import { Dialog } from "../../../../common/gui/base/Dialog.js"
+import { Dialog } from "../../../../ui/base/Dialog.js"
 
-import { PosRect } from "../../../../native-bridge/shared/PosRect"
+import { PosRect } from "../../../../ui/utils/PosRect"
 
 /**
  * small modal displaying all relevant information about a contact in a compact fashion. offers limited editing capabilities to participants in the

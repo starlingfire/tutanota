@@ -15,7 +15,7 @@ import { elementIdPart, entityUpdateUtils, sysTypeRefs, tutanotaTypeRefs } from 
 import { defer, LazyLoaded, noOp, ofClass, promiseMap } from "@tutao/utils"
 import { getInboxRuleTypeName } from "../mail/model/InboxRuleHandler"
 import { MailAddressTable } from "../../common/settings/mailaddress/MailAddressTable.js"
-import { Dialog } from "../../common/gui/base/Dialog"
+import { Dialog } from "../../ui/base/Dialog"
 import { Icons } from "../../ui/base/icons/Icons"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
 import type { MailboxDetail } from "../../common/mailFunctionality/MailboxModel.js"

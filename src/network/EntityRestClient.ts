@@ -5,10 +5,8 @@ import { SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { assertNotNull, Category, downcast, lazy, Mapper, Nullable, ofClass, promiseMap, splitInChunks, syncMetrics } from "@tutao/utils"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { SetupMultipleError } from "./error/SetupMultipleError"
-import { LoginIncompleteError } from "./error/LoginIncompleteError.js"
 import { BlobAccessTokenFacade } from "./BlobAccessTokenFacade.js"
 import { AesKey, VersionedKey } from "@tutao/crypto"
-import { isOfflineError } from "./error/NetworkErrorUtils.js"
 import {
 	_verifyType,
 	EntityAdapter,
@@ -39,6 +37,7 @@ import { PatchListTypeRef } from "@tutao/entities/sys"
 import { EntityUpdateData } from "../instance-pipeline/EntityUpdateUtils"
 import { BlobServerUrl } from "@tutao/entities/storage"
 import { EntityRestInterface } from "./EntityRestCacheInterface"
+import { isOfflineError, LoginIncompleteError } from "@tutao/rest-client/error"
 
 assertWorkerOrNode()
 

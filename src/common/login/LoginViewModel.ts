@@ -23,7 +23,8 @@ import { UnencryptedCredentials } from "../../native-bridge/common/generatedipc/
 import { AppLock } from "./AppLock.js"
 import { AppLockAuthenticationError } from "../api/common/error/AppLockAuthenticationError"
 import { getWhitelabelRegistrationDomains } from "../../ui/utils/WhitelabelUtils"
-import { isOfflineError } from "../../network/error/NetworkErrorUtils"
+
+import { isOfflineError } from "@tutao/rest-client/error"
 
 assertMainOrNode()
 

@@ -1,7 +1,7 @@
 import type { MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { DataFile, elementIdPart, getIdOfInstance, getIds, getMailFolderType, isSameId, SimpleMoveMailTarget, tutanotaTypeRefs } from "../../../meta"
 import * as restError from "@tutao/rest-client/error"
-import { Dialog } from "../../../common/gui/base/Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { AllIcons } from "../../../ui/base/Icon"
 import { Icons } from "../../../ui/base/icons/Icons"
 import {
@@ -59,7 +59,7 @@ import m from "mithril"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel"
 import { ContactSelectionDialogAttrs } from "../../contacts/view/ContactSelectionDialog"
 
-import { PosRect } from "../../../native-bridge/shared/PosRect"
+import { PosRect } from "../../../ui/utils/PosRect"
 import { MailReportType, MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
 import { TransferId } from "../../../entities/drive/Utils"
 

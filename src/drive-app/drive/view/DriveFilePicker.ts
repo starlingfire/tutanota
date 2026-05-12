@@ -2,7 +2,7 @@ import { FileReference } from "../../../ui/utils/FileUtils"
 import { showStandardsFileChooser } from "../../../common/file/FileController"
 import { NativeFileApp } from "../../../native-bridge/common/FileApp.js"
 import { isApp, isDesktop, ProgrammingError } from "@tutao/app-env"
-import { PosRect } from "../../../native-bridge/shared/PosRect.js"
+import { PosRect } from "../../../ui/utils/PosRect.js"
 import { WebFile } from "../../../entities/tutanota/Utils"
 
 /**

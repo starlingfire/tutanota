@@ -4,7 +4,7 @@
 import m, { Children } from "mithril"
 import { InfoLink, lang } from "../../ui/utils/LanguageViewModel"
 import { requestFromWebsite } from "../misc/Website"
-import { Dialog } from "../gui/base/Dialog"
+import { Dialog } from "../../ui/base/Dialog"
 import { getHtmlSanitizer } from "../gui/utils/HtmlSanitizer"
 import { DialogHeaderBarAttrs } from "../../ui/base/DialogHeaderBar"
 import { ButtonType } from "../../ui/base/Button.js"

@@ -4,14 +4,13 @@ import Mithril, { Children, ClassComponent, Component, RouteDefs, RouteResolver,
 import { lang, languageCodeToTag, languages } from "../ui/utils/LanguageViewModel.js"
 import { root } from "../ui/base/RootView.js"
 import { disableErrorHandlingDuringLogout, handleUncaughtError } from "../common/misc/ErrorHandler.js"
-import { assertMainOrNodeBoot, bootFinished, isAdminClient } from "@tutao/app-env"
+import { AppType, assertMainOrNodeBoot, bootFinished, isAdminClient, isApp, isBrowser, isDesktop, ProgrammingError } from "@tutao/app-env"
 import { assertNotNull, neverNull } from "@tutao/utils"
 import { windowFacade } from "../common/misc/WindowFacade.js"
 import { styles } from "../ui/styles.js"
 import { deviceConfig } from "../common/misc/DeviceConfig.js"
 import { Logger, replaceNativeLogger } from "../common/api/common/Logger.js"
 import { applicationPaths } from "./calendar-applicationPaths.js"
-import { ProgrammingError } from "@tutao/app-env"
 import type { LoginView, LoginViewAttrs } from "../common/login/LoginView.js"
 import type { LoginViewModel } from "../common/login/LoginViewModel.js"
 import { TerminationView, TerminationViewAttrs } from "../common/termination/TerminationView.js"
@@ -19,9 +18,9 @@ import { TerminationViewModel } from "../common/termination/TerminationViewModel
 import { MobileWebauthnAttrs, MobileWebauthnView } from "../common/login/MobileWebauthnView.js"
 import { BrowserWebauthn } from "../common/misc/2fa/webauthn/BrowserWebauthn.js"
 import { CalendarView, CalendarViewAttrs } from "./calendar/view/CalendarView.js"
-import { DrawerMenuAttrs } from "../ui/nav/DrawerMenu.js"
+import { DrawerMenuAttrs } from "../common/gui/nav/DrawerMenu.js"
 import { TopLevelAttrs, TopLevelView } from "../ui/base/TopLevelView.js"
-import { AppHeaderAttrs } from "../ui/Header.js"
+import { AppHeaderAttrs } from "../common/gui/Header.js"
 import { CalendarViewModel } from "./calendar/view/CalendarViewModel.js"
 import { LoginController } from "../common/api/main/LoginController.js"
 import { CalendarSettingsViewAttrs } from "../common/settings/Interfaces.js"
@@ -29,8 +28,7 @@ import { CalendarSearchView, CalendarSearchViewAttrs } from "./calendar/search/v
 import { CalendarSettingsView } from "./calendar/settings/CalendarSettingsView.js"
 import { CalendarSearchViewModel } from "./calendar/search/view/CalendarSearchViewModel.js"
 import { ContactModel } from "../common/contactsFunctionality/ContactModel.js"
-import { isApp, isBrowser, isDesktop, Mode } from "@tutao/app-env"
-import { AppType } from "@tutao/app-env"
+import { MainStyles } from "../ui/main-styles"
 
 assertMainOrNodeBoot()
 bootFinished()
@@ -80,6 +78,9 @@ import("../ui/translations/en.js")
 		await calendarLocator.init()
 
 		initCommonLocator(calendarLocator)
+
+		const mainStyles = new MainStyles(calendarLocator.themeController)
+		mainStyles.init()
 
 		// this needs to stay after client.init
 		windowFacade.init(calendarLocator.logins, calendarLocator.connectivityModel)

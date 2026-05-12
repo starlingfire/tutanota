@@ -4,7 +4,7 @@
  */
 import { PasswordField, PasswordFieldAttrs } from "./PasswordField.js"
 import { MaybeTranslation, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
-import { Dialog, INPUT } from "../../gui/base/Dialog.js"
+import { Dialog, INPUT } from "../../../ui/base/Dialog.js"
 import m from "mithril"
 import { Autocomplete } from "../../../ui/base/LegacyTextField.js"
 import { Icon } from "../../../ui/base/Icon.js"

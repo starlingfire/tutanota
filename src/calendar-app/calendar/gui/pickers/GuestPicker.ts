@@ -3,7 +3,7 @@ import { Select, SelectAttributes, SelectOption, SelectState } from "../../../..
 import { Keys, TabIndex } from "@tutao/app-env"
 import { SingleLineTextField } from "../../../../ui/base/SingleLineTextField.js"
 import { debounceStart, getFirstOrThrow } from "@tutao/utils"
-import { Dialog } from "../../../../common/gui/base/Dialog.js"
+import { Dialog } from "../../../../ui/base/Dialog.js"
 import { lang, TranslationKey } from "../../../../ui/utils/LanguageViewModel.js"
 import { parseMailAddress, parsePastedInput, parseTypedInput } from "../../../../mail-app/contacts/view/MailRecipientsTextField.js"
 import { tutanotaTypeRefs } from "../../../../meta"

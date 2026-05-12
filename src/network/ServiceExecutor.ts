@@ -16,10 +16,10 @@ import { HttpMethod, MediaType } from "@tutao/rest-client/types"
 import { ExtraServiceParams, IServiceExecutor } from "./ServiceRequest.js"
 import { lazy } from "@tutao/utils"
 import { assertWorkerOrNode, ProgrammingError } from "@tutao/app-env"
-import { LoginIncompleteError } from "./error/LoginIncompleteError.js"
 import { EntityAdapter, InstancePipeline, LoggedInUserProvider, SessionKeyResolver } from "@tutao/instance-pipeline"
 import { TypeModelResolver } from "../instance-pipeline/EntityFunctions"
 import { Entity, ServerModelUntypedInstance } from "../meta/EntityTypes"
+import { LoginIncompleteError } from "@tutao/rest-client/error"
 
 assertWorkerOrNode()
 

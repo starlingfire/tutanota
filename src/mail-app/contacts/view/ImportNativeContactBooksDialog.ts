@@ -1,4 +1,4 @@
-import { Dialog, DialogType } from "../../../common/gui/base/Dialog.js"
+import { Dialog, DialogType } from "../../../ui/base/Dialog.js"
 import { ContactBook } from "../../../native-bridge/common/generatedipc/ContactBook.js"
 import m, { Children } from "mithril"
 import { Checkbox } from "../../../ui/base/Checkbox.js"

@@ -10,7 +10,6 @@ import { ProgressMonitorId, ProgressMonitorInterface } from "./ProgressMonitorIn
 import { WebsocketConnectivityListener } from "./WebsocketConnectivityListener.js"
 import { LastProcessedEventBatchProvider } from "./LastProcessedEventBatchProvider.js"
 import { filterIndexMemberships } from "./GroupUtils.js"
-import { isExpectedErrorForSynchronization } from "./error/NetworkErrorUtils.js"
 import { EntityRestCache } from "./EntityRestCacheInterface.js"
 import { ISleepDetector } from "./SleepDetector.js"
 import { CryptoNetworkHelper } from "./CryptoNetworkHelper"
@@ -30,6 +29,7 @@ import { EntityUpdateData, entityUpdateToUpdateData } from "../instance-pipeline
 import { MailDetailsBlobTypeRef, MailTypeRef, PhishingMarkerWebsocketDataTypeRef, ReportedMailFieldMarker, tutanotaModelInfo } from "@tutao/entities/tutanota"
 import { TypeModelResolver } from "../instance-pipeline/EntityFunctions"
 import { Entity, ServerModelParsedInstance, ServerModelUntypedInstance } from "../meta/EntityTypes"
+import { isExpectedErrorForSynchronization } from "@tutao/rest-client/error"
 
 assertWorkerOrNode()
 

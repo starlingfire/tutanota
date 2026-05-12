@@ -7,7 +7,7 @@ import { Button, ButtonType } from "../../../../ui/base/Button.js"
 import { NewsModel } from "../NewsModel.js"
 import { showCredentialsEncryptionModeDialog } from "../../../../ui/dialogs/SelectCredentialsEncryptionModeDialog.js"
 import { CredentialsProvider } from "../../credentials/CredentialsProvider.js"
-import { Dialog } from "../../../gui/base/Dialog.js"
+import { Dialog } from "../../../../ui/base/Dialog.js"
 import { ExternalLink } from "../../../../ui/base/ExternalLink.js"
 import { isAndroidApp, isIOSApp } from "@tutao/app-env"
 

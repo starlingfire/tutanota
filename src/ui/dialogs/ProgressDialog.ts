@@ -1,6 +1,6 @@
 import m from "mithril"
 import { assertMainOrNode, isAdminClient } from "@tutao/app-env"
-import { Dialog, DialogType } from "../../common/gui/base/Dialog"
+import { Dialog, DialogType } from "../base/Dialog"
 import { DefaultAnimationTime } from "../animation/Animations"
 import type { MaybeTranslation } from "../utils/LanguageViewModel"
 import { lang } from "../utils/LanguageViewModel"

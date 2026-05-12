@@ -2,7 +2,7 @@ import { entityUpdateUtils, GENERATED_MIN_ID, isSameId, sysTypeRefs, tutanotaTyp
 import { assertNotNull, getFirstOrThrow, LazyLoaded, neverNull, promiseMap } from "@tutao/utils"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
-import { stringValidator } from "../../../common/gui/base/Dialog.js"
+import { stringValidator } from "../../../ui/base/Dialog.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import * as restError from "@tutao/rest-client/error"
 import { compareGroupInfos, getGroupInfoDisplayName } from "../../../network/GroupUtils.js"

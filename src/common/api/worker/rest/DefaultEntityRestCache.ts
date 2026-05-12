@@ -28,7 +28,6 @@ import { assertWorkerOrNode, isTest, ProgrammingError } from "@tutao/app-env"
 import { ENTITY_EVENT_BATCH_EXPIRE_MS } from "../../../../network/EventBusClient.js"
 import { OwnerEncSessionKeyProvider, PatchMerger, TypeModelResolver } from "@tutao/instance-pipeline"
 import { LastProcessedEventBatchProvider } from "../../../../network/LastProcessedEventBatchProvider.js"
-import { isExpectedErrorForSynchronization } from "../../../../network/error/NetworkErrorUtils"
 import { CacheStorage } from "../../../../local-store/CacheStorage"
 import { EntityRestCache } from "../../../../network/EntityRestCacheInterface"
 import {
@@ -62,6 +61,7 @@ import {
 	UserGroupRootTypeRef,
 } from "@tutao/entities/sys"
 import { EntityUpdateData, getLogStringForEntityEvent, isUpdateForTypeRef } from "../../../../instance-pipeline/EntityUpdateUtils"
+import { isExpectedErrorForSynchronization } from "@tutao/rest-client/error"
 
 assertWorkerOrNode()
 

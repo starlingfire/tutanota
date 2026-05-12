@@ -22,7 +22,8 @@ import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { ListFetchResult, PageSize } from "../../ui/base/ListUtils.js"
 import { ListAutoSelectBehavior } from "./DeviceConfig.js"
-import { isOfflineError } from "../../network/error/NetworkErrorUtils"
+
+import { isOfflineError } from "@tutao/rest-client/error"
 
 /**
  * Specifies methods for retrieving items, fetching items, and comparing items for a ListModel.

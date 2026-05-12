@@ -1,4 +1,4 @@
-import { Dialog, DialogType } from "../../../common/gui/base/Dialog.js"
+import { Dialog, DialogType } from "../../../ui/base/Dialog.js"
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
 import { tutanotaTypeRefs } from "../../../meta"
 import m from "mithril"

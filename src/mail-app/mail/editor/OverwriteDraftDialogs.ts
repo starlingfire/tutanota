@@ -6,7 +6,7 @@ import { theme } from "../../../ui/theme"
 import { Card } from "../../../ui/base/Card"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { Icon, IconSize } from "../../../ui/base/Icon"
-import { Dialog } from "../../../common/gui/base/Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { ButtonType } from "../../../ui/base/Button"
 import { Keys } from "@tutao/app-env"
 

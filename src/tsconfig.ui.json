@@ -16,6 +16,9 @@
 		},
 		{
 			"path": "tsconfig.meta.json"
+		},
+		{
+			"path": "tsconfig.rest-client.json"
 		}
 	]
 }

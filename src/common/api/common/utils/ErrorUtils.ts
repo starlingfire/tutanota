@@ -2,7 +2,6 @@
 
 import * as restError from "@tutao/rest-client/error"
 import { SuspensionError } from "../error/SuspensionError.js"
-import { LoginIncompleteError } from "../../../../network/error/LoginIncompleteError.js"
 import { CryptoError, SessionKeyNotFoundError } from "@tutao/crypto/error"
 import { SseError } from "../error/SseError.js"
 import { InvalidModelError, ProgrammingError } from "@tutao/app-env"
@@ -34,6 +33,7 @@ import { AppLockAuthenticationError } from "../error/AppLockAuthenticationError"
 import { MoveCycleError } from "../error/MoveCycleError"
 import { MoveToTrashError } from "../error/MoveToTrashError"
 import { MoveDestinationIsSourceError } from "../error/MoveDestinationIsSourceError"
+import { LoginIncompleteError } from "@tutao/rest-client/error"
 
 // If importing fails it is a good idea to adjust the chunking to bundle the error into common
 

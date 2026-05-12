@@ -1,4 +1,4 @@
-import { Dialog } from "../gui/base/Dialog.js"
+import { Dialog } from "../../ui/base/Dialog.js"
 import { assertMainOrNode, CancelledError, isAdminClient, isAndroidApp, isApp, isDesktop, isIOSApp, isTest, ProgrammingError } from "@tutao/app-env"
 import { assert, assertNotNull, promiseMap, sortableTimestamp } from "@tutao/utils"
 import type { NativeFileApp } from "../../native-bridge/common/FileApp.js"

@@ -21,7 +21,7 @@ import { ContactSyncResult } from "../../../native-bridge/common/generatedipc/Co
 import { assertMainOrNode, GroupType, isApp, isIOSApp, OperationType } from "@tutao/app-env"
 import { ContactStoreError } from "../../../common/api/common/error/ContactStoreError.js"
 import * as restError from "@tutao/rest-client/error"
-import { Dialog } from "../../../common/gui/base/Dialog.js"
+import { Dialog } from "../../../ui/base/Dialog.js"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog.js"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import { locator } from "../../../common/api/main/CommonLocator"

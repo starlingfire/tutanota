@@ -1,6 +1,6 @@
 import m, { Component, Vnode } from "mithril"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
-import { Dialog } from "../gui/base/Dialog.js"
+import { Dialog } from "../../ui/base/Dialog.js"
 import { DialogHeaderBarAttrs } from "../../ui/base/DialogHeaderBar.js"
 import { ButtonType } from "../../ui/base/Button.js"
 import { ClickHandler } from "../../ui/base/GuiUtils.js"

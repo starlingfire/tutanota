@@ -1,4 +1,4 @@
-import { Dialog } from "../../../common/gui/base/Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { LegacyTextField, LegacyTextFieldAttrs } from "../../../ui/base/LegacyTextField"
 import m from "mithril"
 import { tutanotaTypeRefs } from "../../../meta"
@@ -7,7 +7,8 @@ import { MailViewModel } from "./MailViewModel"
 import { ColorPickerView } from "../../../ui/base/colorPicker/ColorPickerView"
 import { showNotAvailableForFreeDialog } from "../../../common/misc/SubscriptionDialogs"
 import { UpgradePromptType } from "@tutao/app-env"
-import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
+
+import { isOfflineError } from "@tutao/rest-client/error"
 
 const LIMIT_EXCEEDED_ERROR = "limitReached"
 

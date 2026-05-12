@@ -1,4 +1,4 @@
-import { Dialog } from "../../gui/base/Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { Keys } from "@tutao/app-env"
 import { MultiPageDialog } from "../../../ui/dialogs/MultiPageDialog"
 import m from "mithril"

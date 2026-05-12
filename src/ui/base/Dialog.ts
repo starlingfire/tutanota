@@ -1,31 +1,29 @@
-import m from "mithril"
-import Mithril, { Children, Component } from "mithril"
-import type { ModalComponent } from "../../../ui/base/Modal"
-import { modal } from "../../../ui/base/Modal"
-import { alpha, AlphaEnum, AnimationPromise, animations, DefaultAnimationTime, opacity, transform, TransformEnum } from "../../../ui/animation/Animations"
-import { ease } from "../../../ui/animation/Easing"
-import type { MaybeTranslation, TranslationKey } from "../../../ui/utils/LanguageViewModel"
-import { lang } from "../../../ui/utils/LanguageViewModel"
-import type { Shortcut } from "../../../ui/utils/KeyManager"
-import { focusNext, focusPrevious, keyManager } from "../../../ui/utils/KeyManager"
-import { getElevatedBackground, theme, ThemeId } from "../../../ui/theme"
-import { px, size } from "../../../ui/size"
-import { HabReminderImage, Icons } from "../../../ui/base/icons/Icons"
-import { windowFacade } from "../../misc/WindowFacade"
-import { Button, ButtonAttrs, ButtonColor, ButtonType } from "../../../ui/base/Button.js"
-import { DialogHeaderBar, DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar"
-import { LegacyTextField, LegacyTextFieldType } from "../../../ui/base/LegacyTextField.js"
-import type { DropDownSelectorAttrs, SelectorItemList } from "../../../ui/base/DropDownSelector.js"
-import { DropDownSelector } from "../../../ui/base/DropDownSelector.js"
+import m, { Children, Component } from "mithril"
+import type { ModalComponent } from "./Modal"
+import { modal } from "./Modal"
+import { alpha, AlphaEnum, AnimationPromise, animations, DefaultAnimationTime, opacity, transform, TransformEnum } from "../animation/Animations"
+import { ease } from "../animation/Easing"
+import type { MaybeTranslation, TranslationKey } from "../utils/LanguageViewModel"
+import { lang } from "../utils/LanguageViewModel"
+import type { Shortcut } from "../utils/KeyManager"
+import { focusNext, focusPrevious, keyManager } from "../utils/KeyManager"
+import { getElevatedBackground, theme, ThemeId } from "../theme"
+import { px, size } from "../size"
+import { HabReminderImage, Icons } from "./icons/Icons"
+import { Button, ButtonAttrs, ButtonColor, ButtonType } from "./Button.js"
+import { DialogHeaderBar, DialogHeaderBarAttrs } from "./DialogHeaderBar"
+import { LegacyTextField, LegacyTextFieldType } from "./LegacyTextField.js"
+import type { DropDownSelectorAttrs, SelectorItemList } from "./DropDownSelector.js"
+import { DropDownSelector } from "./DropDownSelector.js"
 import { assertMainOrNode, DEFAULT_ERROR, Keys, TabIndex } from "@tutao/app-env"
-import { AriaWindow } from "../../../ui/AriaUtils"
-import { styles } from "../../../ui/styles"
+import { AriaWindow } from "../AriaUtils"
+import { styles } from "../styles"
 import { $Promisable, assertNotNull, getAsLazy, identity, lazy, mapLazily, MaybeLazy, newPromise, noOp, Thunk } from "@tutao/utils"
-import type { DialogInjectionRightAttrs } from "../../../ui/base/DialogInjectionRight"
-import { DialogInjectionRight } from "../../../ui/base/DialogInjectionRight"
+import type { DialogInjectionRightAttrs } from "./DialogInjectionRight"
+import { DialogInjectionRight } from "./DialogInjectionRight"
 import Stream from "mithril/stream"
-import { TextField } from "../../../ui/base/TextField"
-import { isOfflineError } from "../../../network/error/NetworkErrorUtils.js"
+import { TextField } from "./TextField"
+import { isOfflineError } from "@tutao/rest-client/error"
 
 assertMainOrNode()
 export const INPUT = "input.text, input.tutaui-text-field, textarea, div[contenteditable='true']"
@@ -708,7 +706,7 @@ export class Dialog implements ModalComponent {
 	}
 
 	static async updateReminder(allowDefer: boolean, updateConfirm: () => unknown): Promise<void> {
-		const { ImageWithOptionsDialog } = await import("../../../ui/dialogs/ImageWithOptionsDialog")
+		const { ImageWithOptionsDialog } = await import("../dialogs/ImageWithOptionsDialog")
 
 		return newPromise((resolve) => {
 			let dialog: Dialog
@@ -811,7 +809,7 @@ export class Dialog implements ModalComponent {
 	}
 
 	static async showUnsubscribeFinishedDialog(success: boolean): Promise<void> {
-		const { ImageWithOptionsDialog } = await import("../../../ui/dialogs/ImageWithOptionsDialog")
+		const { ImageWithOptionsDialog } = await import("../dialogs/ImageWithOptionsDialog")
 		return newPromise((resolve) => {
 			let dialog: Dialog
 
@@ -901,7 +899,7 @@ export class Dialog implements ModalComponent {
 
 			if (validationResult instanceof Promise) {
 				// breaking hard circular dependency
-				import("../../../ui/dialogs/ProgressDialog").then((module) => module.showProgressDialog("pleaseWait_msg", finalizer))
+				import("../dialogs/ProgressDialog").then((module) => module.showProgressDialog("pleaseWait_msg", finalizer))
 			}
 		}
 
@@ -1173,8 +1171,6 @@ export class Dialog implements ModalComponent {
 }
 
 export type stringValidator = (arg0: string) => (TranslationKey | null) | Promise<TranslationKey | null>
-windowFacade.addKeyboardSizeListener(Dialog.onKeyboardSizeChanged)
-
 function getUnsubscribeImageSuffix(themeId: string): ThemeId {
 	switch (themeId) {
 		case "light":

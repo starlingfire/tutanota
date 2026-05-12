@@ -7,7 +7,7 @@ import { getDisplayNameOfPlanType } from "./FeatureListProvider"
 import { lang, Translation } from "../../ui/utils/LanguageViewModel.js"
 import { SignupFlowStage, SignupFlowUsageTestController } from "./usagetest/UpgradeSubscriptionWizardUsageTestUtils.js"
 import { createAccount } from "./utils/PaymentUtils"
-import { Dialog } from "../gui/base/Dialog"
+import { Dialog } from "../../ui/base/Dialog"
 import { isIOSApp } from "@tutao/app-env"
 import { PlanType } from "@tutao/entities/sys"
 

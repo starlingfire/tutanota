@@ -27,11 +27,11 @@ import { moveMails } from "./MailGuiUtils"
 import { locator } from "../../../common/api/main/CommonLocator"
 import { UndoModel } from "../../UndoModel"
 import { OperationType } from "@tutao/app-env"
-import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
 import { WsConnectionState } from "../../../network/Constants"
 import { CacheMode } from "../../../network/EntityRestClient"
 import { MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
+import { isOfflineError } from "@tutao/rest-client/error"
 
 type Mail = Mail
 type MailSet = MailSet

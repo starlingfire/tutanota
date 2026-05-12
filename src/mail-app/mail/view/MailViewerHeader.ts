@@ -14,7 +14,6 @@ import { formatDateWithWeekday, formatDateWithWeekdayAndYear, formatStorageSize,
 import { Button, ButtonType } from "../../../ui/base/Button.js"
 import Badge from "../../../ui/base/Badge.js"
 import { ContentBlockingStatus, FailureBannerType, MailViewerViewModel } from "./MailViewerViewModel.js"
-import { canSeeTutaLinks } from "../../../ui/base/GuiUtils.js"
 import { assertNotNull, isEmpty, isNotNull, resolveMaybeLazy } from "@tutao/utils"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { getConfidentialIcon, getFolderIconByType } from "./MailGuiUtils.js"
@@ -36,6 +35,7 @@ import { getTimeFormatForUser } from "../../../common/api/common/utils/UserUtils
 import { LabelsPopupViewModel } from "./LabelsPopupViewModel"
 import { isAndroidApp, isDesktop, isIOSApp } from "@tutao/app-env"
 import { InboxRuleType, NewsletterBannerRule } from "@tutao/entities/tutanota"
+import { canSeeTutaLinks } from "../../../common/gui/base/TutaLinkUtils"
 
 export type MailAddressDropdownCreator = (args: {
 	mailAddress: MailAddressAndName

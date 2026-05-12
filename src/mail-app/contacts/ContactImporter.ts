@@ -1,4 +1,4 @@
-import { Dialog } from "../../common/gui/base/Dialog.js"
+import { Dialog } from "../../ui/base/Dialog.js"
 import { assertNotNull, getFirstOrThrow, ofClass, promiseMap } from "@tutao/utils"
 import { locator } from "../../common/api/main/CommonLocator.js"
 import { vCardFileToVCards, vCardListToContacts } from "./VCardImporter.js"

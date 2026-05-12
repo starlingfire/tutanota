@@ -14,7 +14,8 @@ import { Scheduler } from "../../../common/api/common/utils/Scheduler"
 import { ExportError, ExportErrorReason } from "../../../common/api/common/error/ExportError"
 import { assertMainOrNode } from "@tutao/app-env"
 import { MailModel } from "../../mail/model/MailModel"
-import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
+
+import { isOfflineError } from "@tutao/rest-client/error"
 
 assertMainOrNode()
 

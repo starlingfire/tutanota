@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import stream from "mithril/stream"
-import { Dialog, DialogType } from "../../gui/base/Dialog"
+import { Dialog, DialogType } from "../../../ui/base/Dialog"
 import type { TableLineAttrs } from "../../../ui/base/Table.js"
 import { ColumnWidth, Table } from "../../../ui/base/Table.js"
 import { assert, assertNotNull, cleanMailAddress, contains, downcast, findAndRemove, neverNull, remove } from "@tutao/utils"

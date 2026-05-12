@@ -1,4 +1,3 @@
-import type { HtmlSanitizer } from "../common/gui/utils/HtmlSanitizer"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { AppType, assertMainOrNodeBoot, isApp, isDesktop } from "@tutao/app-env"
@@ -8,9 +7,11 @@ import { BaseThemeId, theme, Theme, ThemeId, ThemePreference } from "./theme"
 import { themes } from "./builtinThemes"
 import { getWhitelabelCustomizations } from "./utils/WhitelabelUtils"
 import { getCalendarLogoSvg, getMailLogoSvg } from "./base/Logo"
-import { ThemeFacade } from "../native-bridge/common/generatedipc/ThemeFacade.js"
 import type { WhitelabelThemeGenerator } from "./WhitelabelThemeGenerator"
 import { ThemeCustomizations, UnknownThemeCustomizations, WHITELABEL_CUSTOMIZATION_VERSION } from "./WhitelabelCustomizations"
+import { DeviceUIConfigurator } from "./LanguageDropdown"
+import { HtmlSanitizerInterface } from "./utils/HtmlSanitizerInterface"
+import { ThemeFacade } from "./ThemeFacade.js"
 
 assertMainOrNodeBoot()
 
@@ -27,7 +28,7 @@ export class ThemeController {
 	constructor(
 		themeSingleton: object,
 		private readonly themeFacade: ThemeFacade,
-		private readonly htmlSanitizer: () => Promise<HtmlSanitizer>,
+		private readonly htmlSanitizer: () => Promise<HtmlSanitizerInterface>,
 		private readonly app: AppType,
 		private readonly whitelabelThemeGenerator: WhitelabelThemeGenerator,
 	) {
@@ -369,7 +370,7 @@ export class NativeThemeFacade implements ThemeFacade {
 export class WebThemeFacade implements ThemeFacade {
 	private readonly mediaQuery: MediaQueryList | undefined = window.matchMedia?.("(prefers-color-scheme: dark)")
 
-	constructor(private readonly deviceConfig: DeviceConfig) {}
+	constructor(private readonly deviceConfig: DeviceUIConfigurator) {}
 
 	async getThemePreference(): Promise<ThemeId | null> {
 		return this.deviceConfig.getTheme()

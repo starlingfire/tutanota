@@ -1,7 +1,7 @@
 import m from "mithril"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import { assertMainOrNode } from "@tutao/app-env"
-import { Dialog } from "../../gui/base/Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { ButtonType } from "../../../ui/base/Button.js"
 import type { DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar"
 import { Keys } from "@tutao/app-env"

@@ -8,10 +8,10 @@ import m, { Children, Component, Vnode } from "mithril"
 import { IconButton } from "../../../../ui/base/IconButton.js"
 import { ButtonSize } from "../../../../ui/base/ButtonSize.js"
 import { Icons } from "../../../../ui/base/icons/Icons.js"
-import { ifAllowedTutaLinks } from "../../../../ui/base/GuiUtils.js"
 import { UserController } from "../../../api/main/UserController.js"
 import { MoreInfoLink } from "../MoreInfoLink.js"
 import { isApp } from "@tutao/app-env"
+import { ifAllowedTutaLinks } from "../../../gui/base/TutaLinkUtils"
 
 export type ReferralLinkAttrs = {
 	referralLink: string

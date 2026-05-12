@@ -1,11 +1,10 @@
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
 import jsQR, { QRCode } from "jsqr"
 import { assertNotNull } from "@tutao/utils"
-import { lang } from "./utils/LanguageViewModel.js"
-import { assertMainOrNode } from "@tutao/app-env"
-import { locator } from "../common/api/main/CommonLocator.js"
-import { PermissionType } from "../native-bridge/common/generatedipc/PermissionType.js"
-import { isApp, isAppleDevice, isDesktop } from "@tutao/app-env"
+import { lang } from "../../ui/utils/LanguageViewModel.js"
+import { assertMainOrNode, isApp, isAppleDevice, isDesktop } from "@tutao/app-env"
+import { locator } from "../api/main/CommonLocator.js"
+import { PermissionType } from "../../native-bridge/common/generatedipc/PermissionType.js"
 
 assertMainOrNode()
 

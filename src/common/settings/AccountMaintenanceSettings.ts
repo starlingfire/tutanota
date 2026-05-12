@@ -17,7 +17,7 @@ import { ButtonSize } from "../../ui/base/ButtonSize.js"
 import { formatDateTime, formatDateTimeFromYesterdayOn } from "../../ui/utils/Formatter.js"
 import { Icons } from "../../ui/base/icons/Icons.js"
 import * as restError from "@tutao/rest-client/error"
-import { Dialog } from "../gui/base/Dialog.js"
+import { Dialog } from "../../ui/base/Dialog.js"
 import { locator } from "../api/main/CommonLocator.js"
 import { client } from "../../app-env/boot/ClientDetector"
 

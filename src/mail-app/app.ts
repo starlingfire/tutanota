@@ -29,13 +29,13 @@ import { TerminationViewModel } from "../common/termination/TerminationViewModel
 import { MobileWebauthnAttrs, MobileWebauthnView } from "../common/login/MobileWebauthnView.js"
 import { BrowserWebauthn } from "../common/misc/2fa/webauthn/BrowserWebauthn.js"
 import { CalendarView, CalendarViewAttrs } from "../calendar-app/calendar/view/CalendarView.js"
-import { DrawerMenuAttrs } from "../ui/nav/DrawerMenu.js"
+import { DrawerMenuAttrs } from "../common/gui/nav/DrawerMenu.js"
 import { MailView, MailViewAttrs, MailViewCache } from "./mail/view/MailView.js"
 import { ContactView, ContactViewAttrs } from "./contacts/view/ContactView.js"
 import { SettingsView } from "./settings/SettingsView.js"
 import { SearchView, SearchViewAttrs } from "./search/view/SearchView.js"
 import { TopLevelAttrs, TopLevelView } from "../ui/base/TopLevelView.js"
-import { AppHeaderAttrs } from "../ui/Header.js"
+import { AppHeaderAttrs } from "../common/gui/Header.js"
 import { CalendarViewModel } from "../calendar-app/calendar/view/CalendarViewModel.js"
 import { ExternalLoginView, ExternalLoginViewAttrs, ExternalLoginViewModel } from "./mail/view/ExternalLoginView.js"
 import { LoginController } from "../common/api/main/LoginController.js"
@@ -55,6 +55,7 @@ import { PartnerView, PartnerViewAttrs } from "../common/partner/PartnerView"
 import type { DriveFilePicker } from "../drive-app/drive/view/DriveFilePicker"
 import { CacheMode } from "../network/EntityRestClient"
 import { MainStyles } from "../ui/main-styles"
+import { ThemeId } from "../ui/theme"
 
 assertMainOrNodeBoot()
 bootFinished()

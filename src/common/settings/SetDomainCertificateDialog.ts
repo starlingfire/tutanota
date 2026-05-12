@@ -1,5 +1,5 @@
 import m from "mithril"
-import { Dialog } from "../gui/base/Dialog.js"
+import { Dialog } from "../../ui/base/Dialog.js"
 import * as restError from "@tutao/rest-client/error"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog.js"
 import { isDomainName } from "../../utils/FormatUtils.js"

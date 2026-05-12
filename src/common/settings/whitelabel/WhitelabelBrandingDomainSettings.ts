@@ -1,5 +1,5 @@
 import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
-import { Dialog } from "../../gui/base/Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
 import { neverNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"

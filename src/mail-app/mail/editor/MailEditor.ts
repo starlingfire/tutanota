@@ -9,7 +9,7 @@ import {
 	SendAtStatus,
 	SendMailModel,
 } from "../../../common/mailFunctionality/SendMailModel.js"
-import { Dialog } from "../../../common/gui/base/Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { InfoLink, lang, Translation } from "../../../ui/utils/LanguageViewModel"
 import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { checkApprovalStatus } from "../../../common/misc/LoginUtils"
@@ -82,7 +82,6 @@ import { KnowledgebaseDialogContentAttrs } from "../../knowledgebase/view/Knowle
 import { RecipientsSearchModel } from "../../../common/misc/RecipientsSearchModel.js"
 import { AttachmentBubble } from "../../../ui/AttachmentBubble.js"
 import { ContentBlockingStatus } from "../view/MailViewerViewModel.js"
-import { canSeeTutaLinks } from "../../../ui/base/GuiUtils.js"
 import { BannerButtonAttrs, InfoBanner } from "../../../ui/base/InfoBanner.js"
 import { isCustomizationEnabledForCustomer } from "../../../common/api/common/utils/CustomerUtils.js"
 import { PasswordField } from "../../../common/misc/passwords/PasswordField.js"
@@ -111,9 +110,10 @@ import { showNotAvailableForFreeDialog } from "../../../common/misc/Subscription
 import { deviceConfig } from "../../../common/misc/DeviceConfig"
 import { showInfoSnackbar } from "../../../ui/base/SnackBar"
 import { loadMailDetails } from "../view/MailViewerUtils"
-import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 import { ConversationType, ExternalImageRule, MailMethod } from "@tutao/entities/tutanota"
 import { isTutanotaFile } from "../../../entities/tutanota/Utils"
+import { isOfflineError } from "@tutao/rest-client/error"
+import { canSeeTutaLinks } from "../../../common/gui/base/TutaLinkUtils"
 
 // Interval where we save drafts locally.
 //

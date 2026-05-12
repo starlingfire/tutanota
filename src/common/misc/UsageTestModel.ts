@@ -7,7 +7,7 @@ import { DateProvider } from "../../utils/DateProvider.js"
 import { IServiceExecutor } from "../../network/ServiceRequest"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import stream from "mithril/stream"
-import { Dialog, DialogType } from "../gui/base/Dialog"
+import { Dialog, DialogType } from "../../ui/base/Dialog"
 import { DropDownSelector, SelectorItem } from "../../ui/base/DropDownSelector"
 import m, { Children } from "mithril"
 import { LoginController } from "../api/main/LoginController.js"
@@ -15,7 +15,8 @@ import { EntityClient } from "../../network/EntityClient.js"
 import { EventController } from "../api/main/EventController.js"
 import * as restError from "@tutao/rest-client/error"
 import { SuspensionBehavior } from "@tutao/rest-client/types"
-import { isOfflineError } from "../../network/error/NetworkErrorUtils"
+
+import { isOfflineError } from "@tutao/rest-client/error"
 
 const PRESELECTED_LIKERT_VALUE = null
 

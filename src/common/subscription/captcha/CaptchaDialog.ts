@@ -1,5 +1,5 @@
 import { newPromise, uint8ArrayToBase64 } from "@tutao/utils"
-import { Dialog, DialogType } from "../../gui/base/Dialog.js"
+import { Dialog, DialogType } from "../../../ui/base/Dialog.js"
 import { locator } from "../../api/main/CommonLocator.js"
 import { sysServices } from "../../../meta"
 import { DialogHeaderBar, DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar.js"

@@ -1,5 +1,5 @@
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
-import { Dialog } from "../../gui/base/Dialog.js"
+import { Dialog } from "../../../ui/base/Dialog.js"
 import { DEFAULT_FREE_MAIL_ADDRESS_SIGNUP_DOMAIN, TUTA_MAIL_ADDRESS_DOMAINS, UpgradePromptType } from "@tutao/app-env"
 import m from "mithril"
 import { SelectMailAddressForm } from "../SelectMailAddressForm.js"

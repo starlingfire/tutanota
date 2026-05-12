@@ -2,10 +2,10 @@ import type { InfoLink, TranslationKey, MaybeTranslation } from "../../ui/utils/
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 import m, { Children, Component, Vnode } from "mithril"
 import { ExpanderButton, ExpanderPanel } from "../../ui/base/Expander.js"
-import { ifAllowedTutaLinks } from "../../ui/base/GuiUtils.js"
 import type { lazy, Thunk } from "@tutao/utils"
 import Stream from "mithril/stream"
 import { locator } from "../api/main/CommonLocator.js"
+import { ifAllowedTutaLinks } from "../gui/base/TutaLinkUtils"
 
 export type SettingsExpanderAttrs = {
 	id?: string

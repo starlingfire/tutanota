@@ -5,7 +5,7 @@ import { Icons } from "../../../../ui/base/icons/Icons.js"
 import type { ModalComponent } from "../../../../ui/base/Modal.js"
 import { modal } from "../../../../ui/base/Modal.js"
 import { EventPreviewView, EventPreviewViewAttrs } from "./EventPreviewView.js"
-import { Dialog } from "../../../../common/gui/base/Dialog.js"
+import { Dialog } from "../../../../ui/base/Dialog.js"
 import { createAsyncDropdown, DROPDOWN_MARGIN, showDropdown } from "../../../../ui/base/Dropdown.js"
 import { Keys } from "@tutao/app-env"
 import type { HtmlSanitizer } from "../../../../common/gui/utils/HtmlSanitizer.js"
@@ -15,7 +15,7 @@ import { CalendarEventPreviewViewModel } from "./CalendarEventPreviewViewModel.j
 import { showDeletePopup } from "../CalendarGuiUtils.js"
 import { prepareCalendarDescription } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
 
-import { PosRect } from "../../../../native-bridge/shared/PosRect"
+import { PosRect } from "../../../../ui/utils/PosRect"
 
 /**
  * small modal displaying all relevant information about an event in a compact fashion. offers limited editing capabilities to participants in the

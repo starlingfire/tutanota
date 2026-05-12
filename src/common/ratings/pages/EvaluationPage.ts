@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { client } from "../../../app-env/boot/ClientDetector.js"
-import { Dialog } from "../../gui/base/Dialog.js"
+import { Dialog } from "../../../ui/base/Dialog.js"
 import { deviceConfig } from "../../misc/DeviceConfig.js"
 import { locator } from "../../api/main/CommonLocator.js"
 import { completeEvaluationStage, TriggerType } from "../UserSatisfactionUtils.js"

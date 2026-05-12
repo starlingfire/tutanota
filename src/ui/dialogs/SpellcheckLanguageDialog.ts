@@ -5,14 +5,14 @@ import { SettingsFacade } from "../../native-bridge/common/generatedipc/Settings
 export class SpellcheckLanguageDialog {
 	constructor(private readonly settingsFacade: SettingsFacade) {}
 
-	async showSpellcheckLanguageDialog(settingsFacade: SettingsFacade): Promise<string> {
+	async showSpellcheckLanguageDialog(): Promise<string> {
 		const { DesktopConfigKey } = await import("../../app-env/ConfigKeys")
 		const current = await this.getCurrentSpellcheckLanguage()
-		const { Dialog } = await import("../../common/gui/base/Dialog.js")
+		const { Dialog } = await import("../base/Dialog.js")
 		const items = await this.getItems()
 		// this is a language code
 		const newLang = await Dialog.showDropDownSelectionDialog("spelling_label", "language_label", null, items, current)
-		await settingsFacade.setStringConfigValue(DesktopConfigKey.spellcheck, newLang)
+		await this.settingsFacade.setStringConfigValue(DesktopConfigKey.spellcheck, newLang)
 		// return displayable language name
 		const selectedItem = items.find((i) => i.value === newLang)
 		return selectedItem ? selectedItem.name : items[0].name

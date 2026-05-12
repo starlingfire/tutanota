@@ -8,6 +8,7 @@ import { hexToRGBAString } from "./base/Color"
 import { goEuropeanBlue } from "./builtinThemes"
 import { DefaultAnimationTime } from "./animation/Animations"
 import { FontIcons } from "./base/icons/FontIcons"
+import type { ThemeController } from "./ThemeController"
 
 assertMainOrNode()
 

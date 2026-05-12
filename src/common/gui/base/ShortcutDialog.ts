@@ -1,6 +1,6 @@
 import { lang, Translation } from "../../../ui/utils/LanguageViewModel"
 import m, { Component, Vnode } from "mithril"
-import { Dialog } from "./Dialog"
+import { Dialog } from "../../../ui/base/Dialog"
 import { Keys } from "@tutao/app-env"
 import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
 import type { Shortcut } from "../../../ui/utils/KeyManager"

@@ -31,7 +31,6 @@ import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade.j
 import { assertSystemFolderOfType } from "./MailUtils.js"
 import { ProcessInboxHandler } from "./ProcessInboxHandler"
 import { BulkMailLoader, MailWithMailDetails } from "../../workerUtils/index/BulkMailLoader"
-import { isExpectedErrorForSynchronization } from "../../../network/error/NetworkErrorUtils"
 import { EntityRestClientLoadOptions } from "../../../network/EntityRestClient"
 import {
 	Mail,
@@ -51,6 +50,7 @@ import {
 import { isLabel, SimpleMoveMailTarget } from "../MailUtils"
 import { EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
 import { WebsocketCounterData } from "@tutao/entities/sys"
+import { isExpectedErrorForSynchronization } from "@tutao/rest-client/error"
 
 interface MailboxSets {
 	folders: FolderSystem

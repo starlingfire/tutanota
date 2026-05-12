@@ -5,7 +5,7 @@ import type { WizardPageAttrs, WizardPageN } from "../../../ui/base/WizardDialog
 import { createWizardDialog, emitWizardEvent, WizardEventType, wizardPageWrapper } from "../../../ui/base/WizardDialog.js"
 import { LoginController } from "../../api/main/LoginController"
 import type { NewAccountData } from "../UpgradeSubscriptionWizard"
-import { Dialog, DialogType } from "../../gui/base/Dialog"
+import { Dialog, DialogType } from "../../../ui/base/Dialog"
 import { LoginForm } from "../../../common/login/LoginForm"
 import { CredentialsSelector } from "../../../common/login/CredentialsSelector"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"

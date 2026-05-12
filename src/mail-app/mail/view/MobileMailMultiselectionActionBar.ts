@@ -6,7 +6,7 @@ import { MobileBottomActionBar } from "../../../ui/MobileBottomActionBar.js"
 import { LabelsPopupOpts, ShowMoveMailsDropdownOpts } from "./MailGuiUtils"
 import { component_size, px } from "../../../ui/size"
 
-import { PosRect } from "../../../native-bridge/shared/PosRect"
+import { PosRect } from "../../../ui/utils/PosRect"
 
 export interface MobileMailMultiselectionActionBarAttrs {
 	selectNone: () => unknown
