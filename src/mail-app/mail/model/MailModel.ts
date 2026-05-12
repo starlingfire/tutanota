@@ -15,23 +15,12 @@ import {
 	promiseMap,
 	splitInChunks,
 } from "@tutao/utils"
-import {
-	CUSTOM_MIN_ID,
-	elementIdPart,
-	entityUpdateUtils,
-	getElementId,
-	isLabel,
-	listIdPart,
-	SimpleMoveMailTarget,
-	sysTypeRefs,
-	tutanotaTypeRefs,
-} from "../../../meta"
-import { FeatureType, Mode, OperationType, TutanotaError } from "@tutao/app-env"
+import { CUSTOM_MIN_ID, elementIdPart, getElementId, listIdPart, OperationType } from "@tutao/meta"
+import { FeatureType, isBrowser, ProgrammingError, TutanotaError } from "@tutao/app-env"
 
 import m from "mithril"
 import { Notifications, NotificationType } from "../../../ui/Notifications.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
-import { ProgrammingError } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { UserError } from "../../../common/api/main/UserError.js"
 import { EventController } from "../../../common/api/main/EventController.js"
@@ -44,7 +33,24 @@ import { ProcessInboxHandler } from "./ProcessInboxHandler"
 import { BulkMailLoader, MailWithMailDetails } from "../../workerUtils/index/BulkMailLoader"
 import { isExpectedErrorForSynchronization } from "../../../network/error/NetworkErrorUtils"
 import { EntityRestClientLoadOptions } from "../../../network/EntityRestClient"
-import { MailReportType, MailSetKind, MAX_NBR_OF_MAILS_SYNC_OPERATION, ReportMovedMailsType, SystemFolderType } from "@tutao/entities/tutanota"
+import {
+	Mail,
+	MailboxGroupRoot,
+	MailboxProperties,
+	MailReportType,
+	MailSet,
+	MailSetEntryTypeRef,
+	MailSetKind,
+	MailSetTypeRef,
+	MailTypeRef,
+	MAX_NBR_OF_MAILS_SYNC_OPERATION,
+	MovedMails,
+	ReportMovedMailsType,
+	SystemFolderType,
+} from "@tutao/entities/tutanota"
+import { isLabel, SimpleMoveMailTarget } from "../MailUtils"
+import { EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
+import { WebsocketCounterData } from "@tutao/entities/sys"
 
 interface MailboxSets {
 	folders: FolderSystem
@@ -90,7 +96,7 @@ export class MailModel {
 	private readonly initListeners = lazyMemoized(() => {
 		this.eventController.addEntityListener({
 			onEntityUpdatesReceived: (updates, _) => this.entityEventsReceived(updates),
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.HIGH,
+			priority: OnEntityUpdateReceivedPriority.HIGH,
 		})
 
 		this.eventController.getCountersStream().map((update) => {
@@ -182,12 +188,12 @@ export class MailModel {
 	}
 
 	// visibleForTesting
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(MailSetTypeRef, update)) {
+			if (isUpdateForTypeRef(MailSetTypeRef, update)) {
 				await this.init()
 				m.redraw()
-			} else if (entityUpdateUtils.isUpdateForTypeRef(MailTypeRef, update) && update.operation === OperationType.CREATE) {
+			} else if (isUpdateForTypeRef(MailTypeRef, update) && update.operation === OperationType.CREATE) {
 				const mailId: IdTuple = [update.instanceListId, update.instanceId]
 				const mail = await this.loadMail(mailId)
 				if (mail == null) {
@@ -213,7 +219,7 @@ export class MailModel {
 				if (isInternalUser && mailboxDetail && folderSystem) {
 					targetFolder = await this.processInboxHandler().handleIncomingMail(mail, sourceMailFolder, mailboxDetail, folderSystem, isLeaderClient)
 				}
-				if (env.mode === Mode.Browser) {
+				if (isBrowser()) {
 					this._showNotification(targetFolder, mail)
 				}
 			}
@@ -431,7 +437,7 @@ export class MailModel {
 		}
 	}
 
-	_mailboxCountersUpdates(counters: sysTypeRefs.WebsocketCounterData) {
+	_mailboxCountersUpdates(counters: WebsocketCounterData) {
 		const normalized = this.mailboxCounters() || {}
 		const group = normalized[counters.mailGroup] || {}
 		for (const value of counters.counterValues) {

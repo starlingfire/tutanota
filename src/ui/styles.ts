@@ -1,12 +1,11 @@
 import { Cat, log, timer } from "../common/misc/Log"
 import { layout_size } from "./size"
-import { assertMainOrNodeBoot, isAdminClient } from "@tutao/app-env"
+import { assertMainOrNodeBoot, isAdminClient, isTest } from "@tutao/app-env"
 import { windowFacade } from "../common/misc/WindowFacade"
 import { theme } from "./theme"
 import { assertNotNull, neverNull } from "@tutao/utils"
-import { client } from "../app-env/boot/ClientDetector"
+import { client } from "@tutao/app-env"
 import { ThemeController } from "./ThemeController.js"
-import { Mode } from "@tutao/app-env"
 
 assertMainOrNodeBoot()
 
@@ -33,7 +32,7 @@ class Styles {
 		this.bodyWidth = neverNull(document.body).offsetWidth
 		this.bodyHeight = neverNull(document.body).offsetHeight
 
-		if (env.mode === Mode.Test) {
+		if (isTest()) {
 			this.themeColorMeta = null
 		} else {
 			this.themeColorMeta = document.createElement("meta")
@@ -124,7 +123,7 @@ class Styles {
 
 	private updateDomStyles() {
 		// This is hacking but we currently import gui stuff from a lot of tested things
-		if (env.mode === Mode.Test) {
+		if (isTest()) {
 			return
 		}
 

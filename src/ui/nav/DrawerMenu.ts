@@ -16,7 +16,7 @@ import { NewsModel } from "../../common/misc/news/NewsModel.js"
 import { DesktopSystemFacade } from "../../native-bridge/common/generatedipc/DesktopSystemFacade.js"
 import { styles } from "../styles.js"
 import { IconButton } from "../base/IconButton.js"
-import { FeatureType, isIOSApp, Mode, UpgradePromptType } from "@tutao/app-env"
+import { FeatureType, isBrowser, isIOSApp, UpgradePromptType } from "@tutao/app-env"
 
 export interface DrawerMenuAttrs {
 	logins: LoginController
@@ -149,7 +149,7 @@ export class DrawerMenu implements Component<DrawerMenuAttrs> {
 export function isPartnerEnabled(loginController: LoginController): boolean {
 	return (
 		loginController.isInternalUserLoggedIn() &&
-		env.mode === Mode.Browser &&
+		isBrowser() &&
 		loginController.isEnabled(FeatureType.SolutionPartner) &&
 		loginController.getUserController().isGlobalAdmin()
 	)

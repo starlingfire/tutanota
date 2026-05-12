@@ -3,7 +3,7 @@ import { lang } from "../../ui/utils/LanguageViewModel"
 import { PrimaryButton } from "../../ui/base/buttons/VariantButtons.js"
 import { UpdatableSettingsViewer } from "../../common/settings/Interfaces.js"
 import { mailLocator } from "../mailLocator.js"
-import { Mode } from "@tutao/app-env"
+import { isBrowser, Mode } from "@tutao/app-env"
 import { entityUpdateUtils } from "../../meta"
 
 /**
@@ -29,7 +29,7 @@ export class WebMailImportSettingsViewer implements UpdatableSettingsViewer {
 						label: "mailImportDownloadDesktopClient_label",
 						onclick: () => {
 							const desktopClientDownloadUri = "https://tuta.com#download"
-							if (env.mode === Mode.Browser) {
+							if (isBrowser()) {
 								open(desktopClientDownloadUri)
 							} else {
 								mailLocator.systemFacade.openLink(desktopClientDownloadUri)

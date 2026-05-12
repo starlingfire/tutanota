@@ -9,7 +9,7 @@ import { Button, ButtonType } from "../../ui/base/Button.js"
 import { ExpanderButton, ExpanderPanel } from "../../ui/base/Expander"
 import { downcast, ErrorInfo, errorToString, neverNull, newPromise, typedKeys, uint8ArrayToString } from "@tutao/utils"
 import { locator } from "../api/main/CommonLocator"
-import { isApp, isDesktop, Keys, Mode, PresentableKeyVerificationState } from "@tutao/app-env"
+import { isApp, isBrowser, isDesktop, Keys, Mode, PresentableKeyVerificationState } from "@tutao/app-env"
 import { copyToClipboard } from "../../ui/utils/ClipboardUtils"
 import { px } from "../../ui/size"
 import { createLogFile } from "../api/common/Logger.js"
@@ -321,7 +321,7 @@ export async function sendFeedbackMail(content: FeedbackContent): Promise<void> 
 
 async function sendToServer(error: ErrorInfo, userMessage: string | null, logs: DataFile[]) {
 	function getReportingClientType(): ErrorReportClientType {
-		if (env.mode === Mode.Browser) {
+		if (isBrowser()) {
 			return ErrorReportClientType.Browser
 		} else {
 			switch (env.platformId) {

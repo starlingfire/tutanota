@@ -1,4 +1,4 @@
-import { assertWorkerOrNode, CancelledError, isAdminClient, isBrowser, Mode, SECOND_IN_MILLIS } from "@tutao/app-env"
+import { assertWorkerOrNode, CancelledError, isAdminClient, isBrowser, isTest, SECOND_IN_MILLIS } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { type AppName, AttributeModel, GENERATED_MIN_ID, hasError, isSameTypeRef, timestampToGeneratedId, TypeRef } from "../meta"
 import { DateProvider, delay, identity, lazyAsync, Nullable, ofClass, promiseMap, randomIntFromInterval } from "@tutao/utils"
@@ -676,7 +676,7 @@ export class EventBusClient {
 
 	private eventGroups(): Id[] {
 		const user = this.loggedInUserProvider.getLoggedInUser()
-		if ((!isBrowser() && !isAdminClient()) || env.mode === Mode.Test) {
+		if ((!isBrowser() && !isAdminClient()) || isTest()) {
 			return user.memberships
 				.filter((membership) => membership.groupType !== GroupType.MailingList)
 				.concat(user.userGroup)

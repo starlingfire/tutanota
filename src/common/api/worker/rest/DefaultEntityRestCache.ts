@@ -24,7 +24,7 @@ import {
 	ValueType,
 } from "@tutao/meta"
 import { assertNotNull, downcast, getFirstOrThrow, isNotEmpty, lastThrow, lazyAsync } from "@tutao/utils"
-import { assertWorkerOrNode, Mode, ProgrammingError } from "@tutao/app-env"
+import { assertWorkerOrNode, isTest, ProgrammingError } from "@tutao/app-env"
 import { ENTITY_EVENT_BATCH_EXPIRE_MS } from "../../../../network/EventBusClient.js"
 import { OwnerEncSessionKeyProvider, PatchMerger, TypeModelResolver } from "@tutao/instance-pipeline"
 import { LastProcessedEventBatchProvider } from "../../../../network/LastProcessedEventBatchProvider.js"
@@ -785,7 +785,7 @@ export class DefaultEntityRestCache implements EntityRestCache {
 	private shouldUseCache(typeRef: TypeRef<any>, opts?: EntityRestClientLoadOptions): boolean {
 		// if the cacheStorage for some reason is not (yet) initialized we can not use the cache,
 		// but still want to be able to use the client and do a login, etc.
-		if (!(env.mode === Mode.Test) && !this.storage.isInitialized()) {
+		if (!isTest() && !this.storage.isInitialized()) {
 			return false
 		}
 

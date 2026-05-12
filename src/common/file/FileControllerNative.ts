@@ -1,5 +1,5 @@
 import { Dialog } from "../gui/base/Dialog.js"
-import { assertMainOrNode, CancelledError, isAdminClient, isAndroidApp, isApp, isDesktop, isIOSApp, Mode, ProgrammingError } from "@tutao/app-env"
+import { assertMainOrNode, CancelledError, isAdminClient, isAndroidApp, isApp, isDesktop, isIOSApp, isTest, ProgrammingError } from "@tutao/app-env"
 import { assert, assertNotNull, promiseMap, sortableTimestamp } from "@tutao/utils"
 import type { NativeFileApp } from "../../native-bridge/common/FileApp.js"
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade.js"
@@ -19,7 +19,7 @@ export class FileControllerNative extends FileController {
 		blobFacade: BlobFacade,
 		private readonly fileApp: NativeFileApp,
 	) {
-		assert(isDesktop() || isAdminClient() || isApp() || env.mode === Mode.Test, "Don't make native file controller when not in native")
+		assert(isDesktop() || isAdminClient() || isApp() || isTest(), "Don't make native file controller when not in native")
 		super(blobFacade)
 	}
 

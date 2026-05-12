@@ -31,19 +31,19 @@ import {
 	typedEntries,
 	typedValues,
 } from "@tutao/utils"
-import { DateProvider } from "../utils/DateProvider.js"
+import { DateProvider } from "@tutao/utils"
 import { TokenOrNestedTokens } from "cborg/interface"
 import { OfflineStorageMigrator } from "./OfflineStorageMigrator.js"
 import { CustomCacheHandlerMap } from "./CustomCacheHandler.js"
 import { OutOfSyncError } from "../app-env/OutOfSyncError.js"
 import { sql, SqlFragment } from "./Sql.js"
 import { ModelMapper } from "@tutao/instance-pipeline"
-import { Category, syncMetrics } from "../utils/SyncMetrics"
-import { isAdminClient, isBrowser, isDesktop, Mode } from "@tutao/app-env"
+import { Category, syncMetrics } from "@tutao/utils"
+import { isAdminClient, isBrowser, isDesktop, isTest, Mode } from "@tutao/app-env"
 import { CacheStorage, LastUpdateTime } from "./CacheStorage"
 import { FormattedQuery, OfflineStorageInitArgs, TaggedSqlValue } from "./types"
-import { BlobElementEntity, ElementEntity, Entity, ListElementEntity, ServerModelParsedInstance, SomeEntity, TypeModel } from "../meta/EntityTypes"
-import { TypeModelResolver } from "../instance-pipeline/EntityFunctions"
+import { BlobElementEntity, ElementEntity, Entity, ListElementEntity, ServerModelParsedInstance, SomeEntity, TypeModel } from "@tutao/meta"
+import { TypeModelResolver } from "@tutao/instance-pipeline"
 import { tagSqlValue, untagSqlObject, untagSqlValue } from "./SqlValue"
 import type { SqlValue } from "./types.d.ts"
 import { SqlCipherFacade } from "../native-bridge/common/generatedipc/SqlCipherFacade"
@@ -199,7 +199,7 @@ export class OfflineStorage implements CacheStorage {
 		private readonly customCacheHandler: CustomCacheHandlerMap,
 		additionalTables: Record<string, OfflineStorageTable>,
 	) {
-		assert((!isBrowser() && !isAdminClient()) || env.mode === Mode.Test, "Offline storage is not available.")
+		assert((!isBrowser() && !isAdminClient()) || isTest(), "Offline storage is not available.")
 		this.allTables = Object.freeze(Object.assign({}, additionalTables, TableDefinitions))
 	}
 

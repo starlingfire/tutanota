@@ -9,7 +9,7 @@ import {
 	isBrowser,
 	isDesktop,
 	isIOSApp,
-	Mode,
+	isTest,
 	ProgrammingError,
 } from "@tutao/app-env"
 import { EventController } from "../common/api/main/EventController.js"
@@ -1062,10 +1062,9 @@ class MailLocator implements CommonLocator {
 		}
 		const selectedThemeFacade =
 			isApp() || isDesktop() ? new NativeThemeFacade(new LazyLoaded<ThemeFacade>(async () => mailLocator.themeFacade)) : new WebThemeFacade(deviceConfig)
-		const lazySanitizer =
-			env.mode === Mode.Test
-				? () => Promise.resolve(sanitizerStub as HtmlSanitizer)
-				: () => import("../common/gui/utils/HtmlSanitizer").then(({ getHtmlSanitizer }) => getHtmlSanitizer())
+		const lazySanitizer = isTest()
+			? () => Promise.resolve(sanitizerStub as HtmlSanitizer)
+			: () => import("../common/gui/utils/HtmlSanitizer").then(({ getHtmlSanitizer }) => getHtmlSanitizer())
 
 		this.themeController = new ThemeController(theme, selectedThemeFacade, lazySanitizer, AppType.Mail, this.whitelabelThemeGenerator, this.urlPrefixes)
 
