@@ -2,25 +2,26 @@ import XRechnungUBLTemplate from "./XRechnungUBLTemplate.js"
 import InvoiceTexts from "./InvoiceTexts.js"
 import { countryUsesGerman, getInvoiceItemTypeName, InvoiceType, PaymentMethod, VatType } from "./InvoiceUtils.js"
 import { sysTypeRefs } from "@tutao/typerefs"
+import { Country, CountryType, getByAbbreviation } from "../../../../app-env/CountryList"
 
 const DE_POSTAL_CODE_REGEX = new RegExp(/\d{5}/)
 const CITY_NAME_REGEX = new RegExp(/\d{5}/)
 
+// https://docs.peppol.eu/poacc/billing/3.0/codelist/UNCL4461/
 const PaymentMethodTypeCodes: Record<PaymentMethod, NumberString> = Object.freeze({
-	[PaymentMethod.INVOICE]: "31",
-	[PaymentMethod.CREDIT_CARD]: "97",
+	[PaymentMethod.INVOICE]: "58",
+	[PaymentMethod.CREDIT_CARD]: "54",
 	[PaymentMethod.SEPA_UNUSED]: "59",
-	[PaymentMethod.PAYPAL]: "68",
+	[PaymentMethod.PAYPAL]: "48", // no actual code for Paypal, no common recommendation for a good code
 	[PaymentMethod.ACCOUNT_BALANCE]: "97",
 })
 
-const VatTypeCategoryCodes: Record<VatType, string> = Object.freeze({
-	[VatType.NO_VAT]: "E",
-	[VatType.ADD_VAT]: "S",
-	[VatType.VAT_INCLUDED_SHOWN]: "S",
-	[VatType.VAT_INCLUDED_HIDDEN]: "S",
-	[VatType.NO_VAT_CHARGE_TUTAO]: "AE",
-})
+// https://docs.peppol.eu/poacc/billing/3.0/codelist/UNCL5305
+const enum TaxCategory {
+	STANDARD_RATE = "S",
+	OUTSIDE_SCOPE_OF_TAX = "O",
+	VAT_REVERSE_CHARGE = "AE",
+}
 
 /**
  * Object for generating XRechnung invoices.
@@ -30,6 +31,7 @@ const VatTypeCategoryCodes: Record<VatType, string> = Object.freeze({
  *
  * This generator is ONLY responsible for processing the data it gets and formatting it in a way that does not change anything about it.
  * If adjustments to the data must be made prior to generation, then these should take place within the RenderInvoice service.
+ * XRechnung invoice are only valid for business customers.
  */
 export class XRechnungInvoiceGenerator {
 	private readonly languageCode: "de" | "en" = "en"
@@ -39,7 +41,6 @@ export class XRechnungInvoiceGenerator {
 	private invoice: sysTypeRefs.InvoiceDataGetOut
 	private itemIndex: number = 0
 	private discountItems: sysTypeRefs.InvoiceDataItem[] = []
-	private totalDiscountSum: number = -1
 
 	constructor(invoice: sysTypeRefs.InvoiceDataGetOut, invoiceNumber: string, customerId: string, buyerMailAddress: string) {
 		this.invoice = invoice
@@ -53,12 +54,13 @@ export class XRechnungInvoiceGenerator {
 	 * Generate the XRechnung xml file
 	 */
 	generate(): Uint8Array {
+		let taxCategory = this.getTaxCategory(this.invoice.vatType as VatType, getByAbbreviation(this.invoice.country)!)
 		let stringTemplate =
 			`<?xml version="1.0" encoding="UTF-8"?>\n` +
 			(this.invoice.invoiceType === InvoiceType.INVOICE ? XRechnungUBLTemplate.RootInvoice : XRechnungUBLTemplate.RootCreditNote)
 		stringTemplate = stringTemplate
 			.replace("{slotMain}", XRechnungUBLTemplate.Main)
-			.replace("{slotInvoiceLines}", this.resolveInvoiceLines()) // Must run first to calculate potential discounts
+			.replace("{slotInvoiceLines}", this.resolveInvoiceLines(taxCategory)) // Must run first to calculate potential discounts
 			.replace("{invoiceNumber}", this.invoiceNumber)
 			.replace("{issueDate}", formatDate(this.invoice.date))
 			.replace("{slotInvoiceType}", this.resolveInvoiceType())
@@ -67,11 +69,25 @@ export class XRechnungInvoiceGenerator {
 			.replace("{slotBuyer}", this.resolveBuyer())
 			.replace("{paymentMeansCode}", PaymentMethodTypeCodes[this.invoice.paymentMethod as PaymentMethod])
 			.replace("{slotPaymentTerms}", this.resolvePaymentTerms())
-			.replace("{slotAllowanceCharge}", this.resolveAllowanceCharge())
-			.replace("{slotTotalTax}", this.resolveTotalTax())
+			.replace("{slotAllowanceCharge}", this.resolveAllowanceCharge(taxCategory))
+			.replace("{slotTotalTax}", this.resolveTotalTax(taxCategory))
 			.replace("{slotDocumentTotals}", this.resolveDocumentsTotal())
 			.replaceAll(/^\t\t/gm, "")
 		return new TextEncoder().encode(stringTemplate)
+	}
+
+	private getTaxCategory(vatType: VatType, country: Country): TaxCategory {
+		switch (vatType) {
+			case VatType.NO_VAT: {
+				return country.t === CountryType.EU ? TaxCategory.VAT_REVERSE_CHARGE : TaxCategory.OUTSIDE_SCOPE_OF_TAX
+			}
+			case VatType.ADD_VAT:
+				return TaxCategory.STANDARD_RATE
+			case VatType.NO_VAT_CHARGE_TUTAO:
+				return TaxCategory.VAT_REVERSE_CHARGE
+			default:
+				throw Error("vat type not supported")
+		}
 	}
 
 	/**
@@ -177,13 +193,17 @@ export class XRechnungInvoiceGenerator {
 	 * vatAmount - The amount of the tax. This is equal to "taxableAmount * vatPercent"
 	 * @private
 	 */
-	private resolveAllowanceCharge(): string {
-		return XRechnungUBLTemplate.AllowanceCharge.replace("{totalDiscount}", this.calculateTotalDiscount().toFixed(2))
-			.replace("{vatType}", VatTypeCategoryCodes[this.invoice.vatType as VatType])
-			.replace("{vatPercent}", this.invoice.vatRate)
-			.replace("{slotTaxExemptionReason}", this.resolveTaxExemptionReason())
-			.replace("{taxableAmount}", this.getVatExcludedPrice(this.invoice.subTotal))
-			.replaceAll("{vatAmount}", this.invoice.vat)
+	private resolveAllowanceCharge(taxCategory: TaxCategory): string {
+		if (this.calculateTotalDiscount() !== -1) {
+			return XRechnungUBLTemplate.AllowanceCharge.replace("{totalDiscount}", this.calculateTotalDiscount().toFixed(2))
+				.replace("{vatType}", taxCategory)
+				.replace("{vatPercent}", this.invoice.vatRate)
+				.replace("{slotTaxExemptionReason}", this.resolveTaxExemptionReason(taxCategory))
+			// .replace("{taxableAmount}", this.invoice.grandTotal)
+			// .replaceAll("{vatAmount}", this.invoice.vat)
+		} else {
+			return ""
+		}
 	}
 
 	/**
@@ -194,11 +214,11 @@ export class XRechnungInvoiceGenerator {
 	 * vatAmount - The amount of the tax. This is equal to "taxableAmount * vatPercent"
 	 * @private
 	 */
-	private resolveTotalTax(): string {
-		return XRechnungUBLTemplate.TaxTotal.replace("{vatType}", VatTypeCategoryCodes[this.invoice.vatType as VatType])
+	private resolveTotalTax(taxCategory: TaxCategory): string {
+		return XRechnungUBLTemplate.TaxTotal.replace("{vatType}", taxCategory)
 			.replace("{vatPercent}", this.invoice.vatRate)
-			.replace("{slotTaxExemptionReason}", this.resolveTaxExemptionReason())
-			.replace("{taxableAmount}", this.getVatExcludedPrice(this.invoice.subTotal))
+			.replace("{slotTaxExemptionReason}", this.resolveTaxExemptionReason(taxCategory))
+			.replace("{taxableAmount}", this.invoice.grandTotal)
 			.replaceAll("{vatAmount}", this.invoice.vat)
 	}
 
@@ -206,17 +226,17 @@ export class XRechnungInvoiceGenerator {
 	 * Resolves the textual reason why taxes are exempt. Only resolved if the vat type is reverse-charge
 	 * @private
 	 */
-	private resolveTaxExemptionReason(): string {
-		// Needs fix @arm, @jug, @jop
-		if (this.invoice.vatType === VatType.NO_VAT || this.invoice.vatType === VatType.NO_VAT_CHARGE_TUTAO) {
-			return `<cbc:TaxExemptionReason>Umkehrung der Steuerschuldnerschaft</cbc:TaxExemptionReason>`
+	private resolveTaxExemptionReason(taxCategory: TaxCategory): string {
+		if (taxCategory === TaxCategory.VAT_REVERSE_CHARGE) {
+			return `<cbc:TaxExemptionReasonCode>VATEX-EU-AE</cbc:TaxExemptionReasonCode>
+<cbc:TaxExemptionReason>Steuerschuld des Leistungsempfängers (reverse charge)</cbc:TaxExemptionReason>`
 		}
 		return ""
 	}
 
 	/**
 	 * Resolves the document total slot: summarized information of the pricing
-	 * sumOfInvoiceLines - The total amount of all invoice items summed up alongside their quantity (amount): subTotal
+	 * sumOfInvoiceLines - The total amount of all invoice items summed up without discounts and without vat
 	 * invoiceExclusiveVat - The total amount of the entire invoice without vat: subTotal
 	 * invoiceInclusiveVat - The total amount of the entire invoice with vat: grandTotal
 	 * amountDueForPayment - The final amount the buyer is billed with: grandTotal
@@ -225,9 +245,9 @@ export class XRechnungInvoiceGenerator {
 	private resolveDocumentsTotal(): string {
 		return XRechnungUBLTemplate.DocumentTotals.replace(
 			"{sumOfInvoiceLines}",
-			this.getVatExcludedPrice((parseFloat(this.invoice.subTotal) + this.calculateTotalDiscount()).toFixed(2)),
+			(parseFloat(this.invoice.subTotal) + parseFloat(this.getReducedByVat(this.calculateTotalDiscount()))).toFixed(2),
 		)
-			.replace("{invoiceExclusiveVat}", this.getVatExcludedPrice(this.invoice.subTotal))
+			.replace("{invoiceExclusiveVat}", this.invoice.subTotal)
 			.replace("{invoiceInclusiveVat}", this.invoice.grandTotal)
 			.replace("{amountDueForPayment}", this.invoice.grandTotal)
 			.replace("{totalDiscount}", this.calculateTotalDiscount().toFixed(2))
@@ -237,15 +257,15 @@ export class XRechnungInvoiceGenerator {
 	 * Resolves all invoice items (invoiceLines) by iterating over every invoice item and resolving a list for it
 	 * @private
 	 */
-	private resolveInvoiceLines(): string {
+	private resolveInvoiceLines(taxCategory: TaxCategory): string {
 		let invoiceLines = ""
 		if (this.invoice.invoiceType === InvoiceType.INVOICE) {
 			for (const invoiceItem of this.invoice.items) {
-				invoiceLines += this.resolveInvoiceLine(invoiceItem)
+				invoiceLines += this.resolveInvoiceLine(invoiceItem, taxCategory)
 			}
 		} else {
 			for (const invoiceItem of this.invoice.items) {
-				invoiceLines += this.resolveCreditNoteLine(invoiceItem)
+				invoiceLines += this.resolveCreditNoteLine(invoiceItem, taxCategory)
 			}
 		}
 		return invoiceLines
@@ -264,7 +284,7 @@ export class XRechnungInvoiceGenerator {
 	 * @param invoiceItem
 	 * @private
 	 */
-	private resolveInvoiceLine(invoiceItem: sysTypeRefs.InvoiceDataItem): string {
+	private resolveInvoiceLine(invoiceItem: sysTypeRefs.InvoiceDataItem, taxCategory: TaxCategory): string {
 		this.itemIndex++
 		// If the invoice has a negative price it is some form of credit or discount.
 		// This is not the definition of an "invoice item" in the traditional sense, and therefore we treat it as a discount later applied to the whole invoice.
@@ -274,13 +294,13 @@ export class XRechnungInvoiceGenerator {
 		}
 		return XRechnungUBLTemplate.InvoiceLine.replace("{invoiceLineId}", this.itemIndex.toString())
 			.replace("{invoiceLineQuantity}", invoiceItem.amount)
-			.replace("{invoiceLineTotal}", this.getVatExcludedPrice(invoiceItem.totalPrice))
+			.replace("{invoiceLineTotal}", invoiceItem.totalPrice)
 			.replace("{invoiceLineStartDate}", formatDate(invoiceItem.startDate))
 			.replace("{invoiceLineEndDate}", formatDate(invoiceItem.endDate))
 			.replace("{invoiceLineItemName}", getInvoiceItemTypeName(invoiceItem.itemType, this.languageCode))
-			.replace("{invoiceLineItemVatType}", VatTypeCategoryCodes[this.invoice.vatType as VatType])
+			.replace("{invoiceLineItemVatType}", taxCategory)
 			.replace("{invoiceLineItemVatPercent}", this.invoice.vatRate)
-			.replace("{invoiceLineItemPrice}", this.getVatExcludedPrice(getInvoiceItemPrice(invoiceItem)))
+			.replace("{invoiceLineItemPrice}", getInvoiceItemPrice(invoiceItem))
 	}
 
 	/**
@@ -288,17 +308,17 @@ export class XRechnungInvoiceGenerator {
 	 * @param invoiceItem
 	 * @private
 	 */
-	private resolveCreditNoteLine(invoiceItem: sysTypeRefs.InvoiceDataItem): string {
+	private resolveCreditNoteLine(invoiceItem: sysTypeRefs.InvoiceDataItem, taxCategory: TaxCategory): string {
 		this.itemIndex++
 		return XRechnungUBLTemplate.CreditNoteLine.replace("{invoiceLineId}", this.itemIndex.toString())
 			.replace("{invoiceLineQuantity}", invoiceItem.amount)
-			.replace("{invoiceLineTotal}", this.getVatExcludedPrice(invoiceItem.totalPrice))
+			.replace("{invoiceLineTotal}", invoiceItem.totalPrice)
 			.replace("{invoiceLineStartDate}", formatDate(invoiceItem.startDate))
 			.replace("{invoiceLineEndDate}", formatDate(invoiceItem.endDate))
 			.replace("{invoiceLineItemName}", getInvoiceItemTypeName(invoiceItem.itemType, this.languageCode))
-			.replace("{invoiceLineItemVatType}", VatTypeCategoryCodes[this.invoice.vatType as VatType])
+			.replace("{invoiceLineItemVatType}", taxCategory)
 			.replace("{invoiceLineItemVatPercent}", this.invoice.vatRate)
-			.replace("{invoiceLineItemPrice}", this.getVatExcludedPrice(getInvoiceItemPrice(invoiceItem)))
+			.replace("{invoiceLineItemPrice}", getInvoiceItemPrice(invoiceItem))
 	}
 
 	/**
@@ -307,15 +327,12 @@ export class XRechnungInvoiceGenerator {
 	 * @private
 	 */
 	private calculateTotalDiscount(): number {
-		if (this.totalDiscountSum !== -1) {
-			return this.totalDiscountSum
-		}
-		this.totalDiscountSum = 0
+		let totalDiscountSum = 0
 		for (const discountItem of this.discountItems) {
-			this.totalDiscountSum += parseFloat(discountItem.totalPrice)
+			totalDiscountSum += parseFloat(discountItem.totalPrice)
 		}
-		this.totalDiscountSum *= -1
-		return this.totalDiscountSum
+		totalDiscountSum *= -1
+		return totalDiscountSum
 	}
 
 	/**
@@ -324,18 +341,13 @@ export class XRechnungInvoiceGenerator {
 	 * @param priceValue
 	 * @private
 	 */
-	private getVatExcludedPrice(priceValue: NumberString): NumberString {
+	private getReducedByVat(priceIncludingVat: number): NumberString {
 		switch (this.invoice.vatType) {
-			case VatType.VAT_INCLUDED_SHOWN:
-			case VatType.VAT_INCLUDED_HIDDEN: {
-				const nPriceValue = parseFloat(priceValue)
-				const nVat = parseFloat(this.invoice.vat)
-				return (nPriceValue - nVat).toFixed(2)
-			}
+			case VatType.ADD_VAT:
+				return (priceIncludingVat / (1 + parseFloat(this.invoice.vatRate) / 100)).toFixed(2)
 			default:
-				break
+				return priceIncludingVat.toFixed(2)
 		}
-		return priceValue
 	}
 }
 
