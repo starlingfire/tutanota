@@ -20,7 +20,6 @@ import { UserManagementFacade } from "../../../common/api/worker/facades/lazy/Us
 import { LoginController } from "../../../common/api/main/LoginController"
 import { isDriveEnabled } from "../../../common/api/common/drive/DriveUtils"
 import { TransferProgressDispatcher } from "../../../common/api/main/TransferProgressDispatcher"
-import { DownloadProgressInfo, TransferId, UploadProgressInfo } from "../../../common/api/common/drive/DriveTypes"
 import {
 	deduplicateItemNames,
 	FileFolderItem,
@@ -38,6 +37,7 @@ import { MoveToTrashError } from "../../../common/api/common/error/MoveToTrashEr
 import { MoveDestinationIsSourceError } from "../../../common/api/common/error/MoveDestinationIsSourceError"
 import { FileReference, isWebFile } from "../../../ui/utils/FileUtils"
 import { WebFile } from "../../../entities/tutanota/Utils"
+import { DownloadProgressInfo, TransferId, UploadProgressInfo } from "../../../entities/drive/Utils"
 
 export interface RegularFolder {
 	type: DriveFolderType.Regular

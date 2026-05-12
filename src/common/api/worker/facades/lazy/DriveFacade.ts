@@ -11,13 +11,13 @@ import { ArchiveDataType, sysTypeRefs } from "../../../../../entities/sys"
 import { driveServices, driveTypeRefs } from "../../../../../entities/drive"
 
 import { CryptoFacade } from "../../../../../base/crypto/CryptoFacade"
-import { TransferId } from "../../../common/drive/DriveTypes"
 import * as restError from "@tutao/rest-client/error"
 import { MoveCycleError } from "../../../common/error/MoveCycleError"
 import { MoveToTrashError } from "../../../common/error/MoveToTrashError"
 import { MoveDestinationIsSourceError } from "../../../common/error/MoveDestinationIsSourceError"
 import { FileReference, isWebFile } from "../../../../../ui/utils/FileUtils"
 import { WebFile } from "../../../../../entities/tutanota/Utils"
+import { TransferId } from "../../../../../entities/drive/Utils"
 
 export interface BreadcrumbEntry {
 	folderName: string

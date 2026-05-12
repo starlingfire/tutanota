@@ -58,10 +58,10 @@ import { LabelsPopupViewModel } from "./LabelsPopupViewModel"
 import m from "mithril"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel"
 import { ContactSelectionDialogAttrs } from "../../contacts/view/ContactSelectionDialog"
-import { TransferId } from "../../../common/api/common/drive/DriveTypes"
 
 import { PosRect } from "../../../native-bridge/shared/PosRect"
 import { MailReportType, MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
+import { TransferId } from "../../../entities/drive/Utils"
 
 type Mail = Mail
 type MailSet = MailSet

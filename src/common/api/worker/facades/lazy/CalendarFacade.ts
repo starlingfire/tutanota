@@ -1,17 +1,5 @@
-import { assertWorkerOrNode, DAY_IN_MILLIS, GroupType, OperationType, ProgrammingError, TutanotaError } from "@tutao/app-env"
-import {
-	AttributeModel,
-	ClientModelUntypedInstance,
-	elementIdPart,
-	getLetId,
-	getListId,
-	isSameId,
-	listIdPart,
-	sysServices,
-	sysTypeRefs,
-	tutanotaServices,
-	tutanotaTypeRefs,
-} from "../../../../../meta"
+import { assertWorkerOrNode, DAY_IN_MILLIS, ProgrammingError, TutanotaError } from "@tutao/app-env"
+import { AttributeModel, ClientModelUntypedInstance, elementIdPart, getLetId, getListId, isSameId, listIdPart, OperationType } from "@tutao/meta"
 import {
 	assertNotNull,
 	flatMap,
@@ -55,13 +43,46 @@ import type { EventAlarmsTuple } from "../../../../calendar/gui/ImportExportUtil
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { EventWrapper } from "../../../../../calendar-app/calendar/view/CalendarViewModel.js"
 import { isOfflineError } from "../../../../../network/error/NetworkErrorUtils"
+import {
+	AlarmInfo,
+	AlarmNotification,
+	AlarmNotificationTypeRef,
+	AlarmService,
+	createAlarmInfo,
+	createAlarmNotification,
+	createAlarmServicePost,
+	createCalendarEventRef,
+	createDateWrapper,
+	createNotificationSessionKey,
+	createRepeatRule,
+	createUserAlarmInfo,
+	Group,
+	GroupType,
+	PushIdentifier,
+	PushIdentifierTypeRef,
+	RepeatRule,
+	User,
+	UserAlarmInfo,
+	UserAlarmInfoTypeRef,
+} from "@tutao/entities/sys"
+import {
+	CalendarEvent,
+	CalendarEventTypeRef,
+	CalendarEventUidIndex,
+	CalendarEventUidIndexTypeRef,
+	CalendarGroupRootTypeRef,
+	CalendarRepeatRule,
+	CalendarService,
+	createCalendarDeleteIn,
+	UserSettingsGroupRootTypeRef,
+} from "@tutao/entities/tutanota"
 
 assertWorkerOrNode()
 
 type AlarmNotificationsPerEvent = {
 	event: CalendarEvent
 	alarmInfoIds: IdTuple[]
-	alarmNotifications: sysTypeRefs.AlarmNotification[]
+	alarmNotifications: AlarmNotification[]
 }
 
 /** event that is a part of an event series and references another event via its recurrenceId and uid */
@@ -209,7 +230,7 @@ export class CalendarFacade {
 		await onProgress(currentProgress)
 
 		const eventsWithAlarmsByEventListId = groupBy(eventsWithAlarms, (eventWrapper) => getListId(eventWrapper.event))
-		let collectedAlarmNotifications: sysTypeRefs.AlarmNotification[] = []
+		let collectedAlarmNotifications: AlarmNotification[] = []
 		//we have different lists for short and long events so this is 1 or 2
 		const size = eventsWithAlarmsByEventListId.size
 		let failed = 0
@@ -236,7 +257,7 @@ export class CalendarFacade {
 		}
 
 		const pushIdentifierList = await this.cachingEntityClient.loadAll(
-			sysTypeRefs.PushIdentifierTypeRef,
+			PushIdentifierTypeRef,
 			neverNull(this.userFacade.getLoggedInUser().pushIdentifierList).list,
 		)
 
@@ -361,7 +382,7 @@ export class CalendarFacade {
 
 		if (alarmNotifications.length > 0) {
 			const pushIdentifierList = await this.cachingEntityClient.loadAll(
-				sysTypeRefs.PushIdentifierTypeRef,
+				PushIdentifierTypeRef,
 				neverNull(this.userFacade.getLoggedInUser().pushIdentifierList).list,
 			)
 			await this.sendAlarmNotifications(alarmNotifications, pushIdentifierList)
@@ -378,15 +399,15 @@ export class CalendarFacade {
 		return generateCalendarInstancesInRange(progenitors, range)
 	}
 
-	async addCalendar(name: string): Promise<{ user: sysTypeRefs.User; group: sysTypeRefs.Group }> {
+	async addCalendar(name: string): Promise<{ user: User; group: Group }> {
 		return await this.groupManagementFacade.createCalendar(name)
 	}
 
 	async deleteCalendar(groupRootId: Id): Promise<void> {
-		await this.serviceExecutor.delete(tutanotaServices.CalendarService, createCalendarDeleteIn({ groupRootId }))
+		await this.serviceExecutor.delete(CalendarService, createCalendarDeleteIn({ groupRootId }))
 	}
 
-	async scheduleAlarmsForNewDevice(pushIdentifier: sysTypeRefs.PushIdentifier): Promise<void> {
+	async scheduleAlarmsForNewDevice(pushIdentifier: PushIdentifier): Promise<void> {
 		const user = this.userFacade.getLoggedInUser()
 
 		const eventsWithAlarmInfos = await this.loadAlarmEvents()
@@ -400,7 +421,7 @@ export class CalendarFacade {
 		const encryptedNotificationsWireFormat = JSON.stringify(
 			await Promise.all(
 				alarmNotifications.map(async (an) => {
-					const untypedInstance = await this.instancePipeline.mapAndEncrypt(sysTypeRefs.AlarmNotificationTypeRef, an, sessionKey)
+					const untypedInstance = await this.instancePipeline.mapAndEncrypt(AlarmNotificationTypeRef, an, sessionKey)
 					return AttributeModel.removeNetworkDebuggingInfoIfNeeded<ClientModelUntypedInstance>(untypedInstance)
 				}),
 			),
@@ -421,7 +442,7 @@ export class CalendarFacade {
 			return []
 		}
 
-		const userAlarmInfos = await this.cachingEntityClient.loadAll(sysTypeRefs.UserAlarmInfoTypeRef, alarmInfoList.alarms)
+		const userAlarmInfos = await this.cachingEntityClient.loadAll(UserAlarmInfoTypeRef, alarmInfoList.alarms)
 		// Group referenced event ids by list id so we can load events of one list in one request.
 		const listIdToElementIds = groupByAndMapUniquely(
 			userAlarmInfos,
@@ -508,18 +529,15 @@ export class CalendarFacade {
 		return null
 	}
 
-	private async sendAlarmNotifications(
-		alarmNotifications: Array<sysTypeRefs.AlarmNotification>,
-		pushIdentifierList: Array<sysTypeRefs.PushIdentifier>,
-	): Promise<void> {
+	private async sendAlarmNotifications(alarmNotifications: Array<AlarmNotification>, pushIdentifierList: Array<PushIdentifier>): Promise<void> {
 		const notificationSessionKey = aes256RandomKey()
 		return this.encryptNotificationKeyForDevices(notificationSessionKey, alarmNotifications, pushIdentifierList).then(async () => {
-			const requestEntity = sysTypeRefs.createAlarmServicePost({
+			const requestEntity = createAlarmServicePost({
 				alarmNotifications,
 				userAlarmInfoData: [],
 			})
 			try {
-				await this.serviceExecutor.post(sysServices.AlarmService, requestEntity, { sessionKey: notificationSessionKey })
+				await this.serviceExecutor.post(AlarmService, requestEntity, { sessionKey: notificationSessionKey })
 			} catch (e) {
 				if (e instanceof restError.TooManyRequestsError) {
 					return this.infoMessageHandler.onInfoMessage({
@@ -535,8 +553,8 @@ export class CalendarFacade {
 
 	private async encryptNotificationKeyForDevices(
 		notificationSessionKey: AesKey,
-		alarmNotifications: Array<sysTypeRefs.AlarmNotification>,
-		pushIdentifierList: Array<sysTypeRefs.PushIdentifier>,
+		alarmNotifications: Array<AlarmNotification>,
+		pushIdentifierList: Array<PushIdentifier>,
 	): Promise<void> {
 		// PushID SK ->* Notification SK -> alarm fields
 		const maybeEncSessionKeys = await promiseMap(pushIdentifierList, async (identifier) => {
@@ -555,7 +573,7 @@ export class CalendarFacade {
 
 		for (let notification of alarmNotifications) {
 			notification.notificationSessionKeys = encSessionKeys.map((esk) => {
-				return sysTypeRefs.createNotificationSessionKey({
+				return createNotificationSessionKey({
 					pushIdentifier: esk.identifierId,
 					pushIdentifierSessionEncSessionKey: esk.pushIdentifierSessionEncSessionKey,
 				})
@@ -564,7 +582,7 @@ export class CalendarFacade {
 	}
 
 	private async saveMultipleAlarms(
-		user: sysTypeRefs.User,
+		user: User,
 		eventsWrapper: Array<{
 			event: CalendarEvent
 			alarms: ReadonlyArray<AlarmInfoTemplate>
@@ -573,8 +591,8 @@ export class CalendarFacade {
 		const userAlarmInfosAndNotificationsPerEvent: Array<{
 			event: CalendarEvent
 			userAlarmInfoAndNotification: Array<{
-				alarm: sysTypeRefs.UserAlarmInfo
-				alarmNotification: sysTypeRefs.AlarmNotification
+				alarm: UserAlarmInfo
+				alarmNotification: AlarmNotification
 			}>
 		}> = []
 		const userAlarmInfoListId = neverNull(user.alarmInfoList).alarms
@@ -582,18 +600,18 @@ export class CalendarFacade {
 
 		for (const { event, alarms } of eventsWrapper) {
 			const userAlarmInfoAndNotification: Array<{
-				alarm: sysTypeRefs.UserAlarmInfo
-				alarmNotification: sysTypeRefs.AlarmNotification
+				alarm: UserAlarmInfo
+				alarmNotification: AlarmNotification
 			}> = []
-			const calendarRef = sysTypeRefs.createCalendarEventRef({
+			const calendarRef = createCalendarEventRef({
 				listId: listIdPart(event._id),
 				elementId: elementIdPart(event._id),
 			})
 
 			for (const alarmInfo of alarms) {
-				const userAlarmInfo = sysTypeRefs.createUserAlarmInfo({
+				const userAlarmInfo = createUserAlarmInfo({
 					_ownerGroup: ownerGroup,
-					alarmInfo: sysTypeRefs.createAlarmInfo({
+					alarmInfo: createAlarmInfo({
 						alarmIdentifier: alarmInfo.alarmIdentifier,
 						trigger: alarmInfo.trigger,
 						calendarRef: calendarRef,
@@ -643,11 +661,11 @@ export class CalendarFacade {
 
 export type EventWithUserAlarmInfos = {
 	event: CalendarEvent
-	userAlarmInfos: Array<sysTypeRefs.UserAlarmInfo>
+	userAlarmInfos: Array<UserAlarmInfo>
 }
 
-function createAlarmNotificationForEvent(event: CalendarEvent, alarmInfo: sysTypeRefs.AlarmInfo, userId: Id): sysTypeRefs.AlarmNotification {
-	return sysTypeRefs.createAlarmNotification({
+function createAlarmNotificationForEvent(event: CalendarEvent, alarmInfo: AlarmInfo, userId: Id): AlarmNotification {
+	return createAlarmNotification({
 		alarmInfo: createAlarmInfoForAlarmInfo(alarmInfo),
 		repeatRule: event.repeatRule && createRepeatRuleForCalendarRepeatRule(event.repeatRule),
 		notificationSessionKeys: [],
@@ -659,31 +677,31 @@ function createAlarmNotificationForEvent(event: CalendarEvent, alarmInfo: sysTyp
 	})
 }
 
-function createAlarmInfoForAlarmInfo(alarmInfo: sysTypeRefs.AlarmInfo): sysTypeRefs.AlarmInfo {
-	const calendarRef = sysTypeRefs.createCalendarEventRef({
+function createAlarmInfoForAlarmInfo(alarmInfo: AlarmInfo): AlarmInfo {
+	const calendarRef = createCalendarEventRef({
 		elementId: alarmInfo.calendarRef.elementId,
 		listId: alarmInfo.calendarRef.listId,
 	})
-	return sysTypeRefs.createAlarmInfo({
+	return createAlarmInfo({
 		alarmIdentifier: alarmInfo.alarmIdentifier,
 		trigger: alarmInfo.trigger,
 		calendarRef,
 	})
 }
 
-function createRepeatRuleForCalendarRepeatRule(calendarRepeatRule: CalendarRepeatRule): sysTypeRefs.RepeatRule {
-	return sysTypeRefs.createRepeatRule({
+function createRepeatRuleForCalendarRepeatRule(calendarRepeatRule: CalendarRepeatRule): RepeatRule {
+	return createRepeatRule({
 		endType: calendarRepeatRule.endType,
 		endValue: calendarRepeatRule.endValue,
 		frequency: calendarRepeatRule.frequency,
 		interval: calendarRepeatRule.interval,
 		timeZone: calendarRepeatRule.timeZone,
-		excludedDates: calendarRepeatRule.excludedDates.map(({ date }) => sysTypeRefs.createDateWrapper({ date })),
+		excludedDates: calendarRepeatRule.excludedDates.map(({ date }) => createDateWrapper({ date })),
 		advancedRules: calendarRepeatRule.advancedRules,
 	})
 }
 
-function getEventIdFromUserAlarmInfo(userAlarmInfo: sysTypeRefs.UserAlarmInfo): IdTuple {
+function getEventIdFromUserAlarmInfo(userAlarmInfo: UserAlarmInfo): IdTuple {
 	return [userAlarmInfo.alarmInfo.calendarRef.listId, userAlarmInfo.alarmInfo.calendarRef.elementId]
 }
 
@@ -728,4 +746,4 @@ export const enum CachingMode {
 	Bypass,
 }
 
-export type AlarmInfoTemplate = Pick<sysTypeRefs.AlarmInfo, "alarmIdentifier" | "trigger">
+export type AlarmInfoTemplate = Pick<AlarmInfo, "alarmIdentifier" | "trigger">

@@ -13,10 +13,10 @@ import { CryptoError } from "@tutao/crypto/error"
 import { locator } from "../api/main/CommonLocator.js"
 import { PermissionError } from "../api/common/error/PermissionError.js"
 import { FileNotFoundError } from "../api/common/error/FileNotFoundError.js"
-import { TransferId } from "../api/common/drive/DriveTypes"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 import { ArchiveDataType } from "@tutao/entities/sys"
 import { WebFile } from "../../entities/tutanota/Utils"
+import { TransferId } from "../../entities/drive/Utils"
 
 assertMainOrNode()
 

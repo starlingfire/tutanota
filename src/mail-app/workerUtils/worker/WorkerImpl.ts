@@ -26,7 +26,7 @@ import { BlobFacade } from "../../../common/api/worker/facades/lazy/BlobFacade.j
 import { BlobAccessTokenFacade } from "../../../network/BlobAccessTokenFacade.js"
 import { EntropyFacade } from "../../../base/facades/EntropyFacade.js"
 import { WorkerFacade } from "../../../common/api/worker/facades/WorkerFacade.js"
-import { WebWorkerTransport } from "../../../common/api/common/threading/WebTransport.js"
+import { WebWorkerTransport } from "../../../native-bridge/common/threading/WebTransport.js"
 import { ContactFacade } from "../../../common/api/worker/facades/lazy/ContactFacade.js"
 import { RecoverCodeFacade } from "../../../base/facades/lazy/RecoverCodeFacade.js"
 import { CacheManagementFacade } from "../../../common/api/worker/facades/lazy/CacheManagementFacade.js"

@@ -1,6 +1,5 @@
 import { DbFacade } from "../../search/DbFacade.js"
 import { assertNotNull, concat, downcast, LazyLoaded, Nullable, stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
-import { OperationType } from "@tutao/app-env"
 import {
 	_encryptKeyWithVersionedKey,
 	Aes128Key,
@@ -31,9 +30,11 @@ import { KeyLoaderFacade } from "../../../../../base/crypto/KeyLoaderFacade.js"
 import { AutosaveFacade, decodeLocalAutosavedDraftData, encodeLocalAutosavedDraftData, LOCAL_DRAFT_KEY, LocalAutosavedDraftData } from "./AutosaveFacade"
 import { decodeSpamClassificationModel, encodeSpamClassificationModel, SpamClassifierStorageFacade } from "./SpamClassifierStorageFacade"
 import { SpamClassificationModel } from "../../../../../mail-app/workerUtils/spamClassification/SpamClassifier.js"
-import { entityUpdateUtils, sysTypeRefs } from "../../../../../meta"
 import { b64UserIdHash } from "../../utils/DbUtils"
 import { ExternalImageRule, NewsletterBannerRule } from "@tutao/entities/tutanota"
+import { User, UserTypeRef } from "@tutao/entities/sys"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../../../../instance-pipeline/EntityUpdateUtils"
+import { OperationType } from "@tutao/meta"
 
 const VERSION: number = 5
 const DB_KEY_PREFIX: string = "ConfigStorage"
@@ -74,7 +75,7 @@ export class ConfigurationDatabase implements AutosaveFacade, SpamClassifierStor
 	constructor(
 		private readonly keyLoaderFacade: KeyLoaderFacade,
 		userFacade: UserFacade,
-		dbLoadFn: (arg0: sysTypeRefs.User, arg1: KeyLoaderFacade) => Promise<ConfigDb> = (user: sysTypeRefs.User, keyLoaderFacade: KeyLoaderFacade) =>
+		dbLoadFn: (arg0: User, arg1: KeyLoaderFacade) => Promise<ConfigDb> = (user: User, keyLoaderFacade: KeyLoaderFacade) =>
 			this.loadConfigDb(user, keyLoaderFacade),
 	) {
 		this.db = new LazyLoaded(() => {
@@ -271,7 +272,7 @@ export class ConfigurationDatabase implements AutosaveFacade, SpamClassifierStor
 		return rule
 	}
 
-	async loadConfigDb(user: sysTypeRefs.User, keyLoaderFacade: KeyLoaderFacade): Promise<ConfigDb> {
+	async loadConfigDb(user: User, keyLoaderFacade: KeyLoaderFacade): Promise<ConfigDb> {
 		const id = this.getDbId(user._id)
 		const db = new DbFacade(VERSION, async (event, db, dbFacade) => {
 			if (event.oldVersion === 0) {
@@ -322,9 +323,9 @@ export class ConfigurationDatabase implements AutosaveFacade, SpamClassifierStor
 		}
 	}
 
-	async onEntityEventsReceived(events: readonly entityUpdateUtils.EntityUpdateData[], _batchId: Id, _groupId: Id): Promise<any> {
+	async onEntityEventsReceived(events: readonly EntityUpdateData[], _batchId: Id, _groupId: Id): Promise<any> {
 		for (const event of events) {
-			if (!(event.operation === OperationType.UPDATE && entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.UserTypeRef, event))) {
+			if (!(event.operation === OperationType.UPDATE && isUpdateForTypeRef(UserTypeRef, event))) {
 				continue
 			}
 			const configDb = await this.db.getAsync()

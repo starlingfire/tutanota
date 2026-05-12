@@ -15,7 +15,7 @@ import { parentPort, workerData } from "node:worker_threads"
 import { DesktopSqlCipher } from "./db/DesktopSqlCipher.js"
 import { MessageDispatcher } from "../../native-bridge/shared/MessageDispatcher.js"
 import { Command, Request } from "../../native-bridge/shared/MessageTypes"
-import { NodeWorkerTransport } from "../api/common/threading/NodeWorkerTransport.js"
+import { NodeWorkerTransport } from "../../native-bridge/common/threading/NodeWorkerTransport.js"
 import { objToError } from "../api/common/utils/ErrorUtils"
 import { SqlCipherFacade } from "../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 

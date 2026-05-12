@@ -1,9 +1,9 @@
-import { tutanotaTypeRefs } from "../../../../meta"
-import { stringToCustomId } from "@tutao/utils"
-import { StrippedEntity } from "../../../../meta"
+import { cleanMailAddress, stringToCustomId } from "@tutao/utils"
 import type { AlarmInterval } from "../../../calendar/date/CalendarUtils.js"
 import { IcsCalendarEvent, StrippedCalendarEventAttendee } from "../../../calendar/gui/ImportExportUtils"
 import { DAY_IN_MILLIS } from "@tutao/app-env"
+import { CalendarEvent } from "@tutao/entities/tutanota"
+import { StrippedEntity } from "@tutao/meta"
 
 export type CalendarEventTimes = Pick<CalendarEvent, "startTime" | "endTime">
 

@@ -1,8 +1,8 @@
-import { tutanotaTypeRefs } from "../../../../../meta"
 import { EntityClient } from "../../../../../network/EntityClient.js"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { SetupMultipleError } from "../../../../../network/error/SetupMultipleError.js"
 import { ImportError } from "../../../common/error/ImportError.js"
+import { Contact } from "@tutao/entities/tutanota"
 
 assertWorkerOrNode()
 

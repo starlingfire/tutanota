@@ -1,9 +1,9 @@
-import { isSameTypeRef, TypeRef } from "../../../../meta"
+import { isSameTypeRef, TypeRef } from "@tutao/meta"
 import type { IndexUpdate, SearchIndexMetadataEntry, SearchRestriction } from "../../worker/search/SearchTypes"
-import { FULL_INDEXED_TIMESTAMP, NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"
-import type { TypeModel } from "../../../../meta"
-import { sysTypeRefs, tutanotaTypeModels, tutanotaTypeRefs } from "../../../../meta"
-import { GroupType, isTest } from "@tutao/app-env"
+import { FULL_INDEXED_TIMESTAMP, isTest, NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"
+import { GroupMembership, GroupType, User } from "@tutao/entities/sys"
+import { ContactTypeRef, MailTypeRef, tutanotaTypeModels } from "@tutao/entities/tutanota"
+import { TypeModel } from "../../../../meta/EntityTypes"
 
 export type TypeInfo = {
 	appId: number
@@ -58,15 +58,15 @@ export function typeRefToTypeInfo(typeRef: TypeRef<any>): TypeInfo {
 	return typeInfo
 }
 
-export function userIsGlobalAdmin(user: sysTypeRefs.User): boolean {
+export function userIsGlobalAdmin(user: User): boolean {
 	return user.memberships.some((m) => m.groupType === GroupType.Admin)
 }
 
-export function filterIndexMemberships(user: sysTypeRefs.User): sysTypeRefs.GroupMembership[] {
+export function filterIndexMemberships(user: User): GroupMembership[] {
 	return user.memberships.filter(({ groupType }) => groupType === GroupType.Mail || groupType === GroupType.Contact)
 }
 
-export function filterMailMemberships(user: sysTypeRefs.User): sysTypeRefs.GroupMembership[] {
+export function filterMailMemberships(user: User): GroupMembership[] {
 	return user.memberships.filter((m) => m.groupType === GroupType.Mail)
 }
 

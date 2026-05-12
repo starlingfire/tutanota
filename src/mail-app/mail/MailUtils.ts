@@ -2,7 +2,7 @@ import * as tutanotaTypeRefs from "../../entities/tutanota/TypeRefs"
 import { Const, FREE_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS, PAID_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS } from "@tutao/app-env"
 import { downcast } from "@tutao/utils"
 import * as sysTypeRefs from "../../entities/sys/TypeRefs"
-import { getAsEnumValue } from "../../meta/TypeRefUtils"
+import { getAsEnumValue } from "@tutao/meta"
 import { MailSetKind, SpamRuleFieldType, SpamRuleType, SYSTEM_FOLDERS } from "@tutao/entities/tutanota"
 import { AccountType } from "@tutao/entities/sys"
 

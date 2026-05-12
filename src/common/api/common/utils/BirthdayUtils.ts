@@ -1,6 +1,6 @@
-import { tutanotaTypeRefs } from "../../../../meta"
 import { formatSortableDate } from "@tutao/utils"
 import { ParsingError } from "../error/ParsingError"
+import { Birthday, createBirthday } from "@tutao/entities/tutanota"
 
 /**
  * Converts the birthday object to iso Date format (yyyy-mm-dd) or iso Date without year (--mm-dd)

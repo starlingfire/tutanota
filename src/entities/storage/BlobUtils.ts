@@ -1,6 +1,5 @@
-import { type ListElementEntity, type SomeEntity } from "../../meta/EntityTypes.js"
-import { elementIdPart, listIdPart } from "../../meta/EntityUtils.js"
-import { Blob } from "../sys"
+import { elementIdPart, type ListElementEntity, listIdPart, type SomeEntity } from "@tutao/meta"
+import { Blob } from "@tutao/entities/sys"
 
 /**
  * Common interface for instances that are referencing blobs. Main purpose is to have a proper way to access the attribute for the Blob aggregated type

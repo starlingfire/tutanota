@@ -23,8 +23,8 @@ import { FileReference } from "../../../../../src/ui/utils/FileUtils.js"
 import { BlobAccessTokenFacade } from "../../../../../src/network/BlobAccessTokenFacade.js"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver, withOverriddenEnv } from "../../../TestUtils.js"
 import { InstancePipeline } from "@tutao/instance-pipeline"
-import { TransferId } from "../../../../../src/common/api/common/drive/DriveTypes"
 import { ArchiveDataType } from "../../../../../src/entities/sys"
+import { TransferId } from "../../../../../src/entities/drive/Utils"
 
 const { anything, captor } = matchers
 

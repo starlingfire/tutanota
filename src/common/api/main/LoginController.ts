@@ -1,10 +1,10 @@
 import type { DeferredObject, lazy, lazyAsync } from "@tutao/utils"
 import { assertNotNull, defer } from "@tutao/utils"
-import { assertMainOrNodeBoot, ExternalUserKeyDeriver, FeatureType, InvalidModelError, isAdminClient, Mode, SessionType } from "@tutao/app-env"
+import { assertMainOrNodeBoot, FeatureType, InvalidModelError, isAdminClient, SessionType } from "@tutao/app-env"
 import type { UserController, UserControllerInitData } from "./UserController"
 import { getWhitelabelCustomizations } from "../../../ui/utils/WhitelabelUtils.js"
 import * as restError from "@tutao/rest-client/error"
-import { client } from "../../../app-env/boot/ClientDetector"
+import { client } from "@tutao/app-env"
 import type { LoginFacade, NewSessionData } from "../../../base/facades/LoginFacade"
 import { ResumeSessionErrorReason } from "../../../base/facades/LoginFacade"
 import { LoggedInEvent } from "../../../native-bridge/common/PostLoginAction.js"
@@ -13,7 +13,7 @@ import { PageContextLoginListener } from "./PageContextLoginListener.js"
 import { CustomerFacade } from "../worker/facades/lazy/CustomerFacade"
 import { CacheMode } from "../../../network/EntityRestClient"
 import { Credentials } from "@tutao/network/types"
-import { KdfType } from "@tutao/crypto"
+import { ExternalUserKeyDeriver, KdfType } from "../../../base/crypto/Constants"
 
 assertMainOrNodeBoot()
 

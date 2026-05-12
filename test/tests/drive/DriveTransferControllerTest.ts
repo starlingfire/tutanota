@@ -6,12 +6,12 @@ import { FileController } from "../../../src/common/file/FileController"
 import { defer, DeferredObject } from "@tutao/utils"
 import { matchers, object, when } from "testdouble"
 import { createTestEntity, SchedulerMock } from "../TestUtils"
-import { TransferId } from "../../../src/common/api/common/drive/DriveTypes"
 import { driveTypeRefs } from "../../../src/meta"
 import { CancelledError } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { ArchiveDataType } from "../../../src/entities/sys"
 import { WebFile } from "../../../src/entities/tutanota/Utils"
+import { TransferId } from "../../../src/entities/drive/Utils"
 
 o.spec("DriveTransferController", function () {
 	let transferController: DriveTransferController

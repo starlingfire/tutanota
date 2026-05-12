@@ -1,4 +1,4 @@
-import { Mail, Body } from "../../../entities/tutanota/TypeRefs"
+import { Mail, Body } from "@tutao/entities/tutanota"
 
 export interface MailAddressAndName {
 	name: string

@@ -10,8 +10,8 @@ import { FileControllerNative } from "../../../src/common/file/FileControllerNat
 import { FileControllerBrowser } from "../../../src/common/file/FileControllerBrowser.js"
 import * as restError from "@tutao/rest-client/error"
 import { createTestEntity, withOverriddenEnv } from "../TestUtils.js"
-import { TransferId } from "../../../src/common/api/common/drive/DriveTypes"
 import { ArchiveDataType } from "../../../src/entities/sys"
+import { TransferId } from "../../../src/entities/drive/Utils"
 
 const { anything, argThat } = matchers
 
