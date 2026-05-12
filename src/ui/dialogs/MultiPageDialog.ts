@@ -1,5 +1,5 @@
 import { noOp } from "@tutao/utils"
-import { Dialog } from "../base/Dialog.js"
+import { Dialog } from "../../common/gui/base/Dialog.js"
 import { ButtonAttrs } from "../base/Button.js"
 import stream from "mithril/stream"
 import { theme } from "../theme.js"

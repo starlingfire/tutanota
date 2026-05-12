@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "../../ui/base/Dialog"
+import { Dialog } from "../../common/gui/base/Dialog"
 import { tutanotaTypeRefs } from "../../meta"
 import { LegacyTextField } from "../../ui/base/LegacyTextField.js"
 import { lang } from "../../ui/utils/LanguageViewModel"

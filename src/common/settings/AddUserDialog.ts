@@ -1,7 +1,7 @@
 import m from "mithril"
 import { lang, MaybeTranslation, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import { assertMainOrNode, UpgradePromptType } from "@tutao/app-env"
-import { Dialog } from "../../ui/base/Dialog.js"
+import { Dialog } from "../gui/base/Dialog.js"
 import { PasswordForm, PasswordModel } from "./PasswordForm.js"
 import { SelectMailAddressForm } from "./SelectMailAddressForm.js"
 import { assertNotNull, getFirstOrThrow, ofClass } from "@tutao/utils"

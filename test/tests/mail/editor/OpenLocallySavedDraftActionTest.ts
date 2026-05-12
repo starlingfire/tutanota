@@ -6,7 +6,7 @@ import { EntityClient } from "../../../../src/network/EntityClient"
 import { MailViewerViewModel } from "../../../../src/mail-app/mail/view/MailViewerViewModel"
 import { tutanotaTypeRefs } from "../../../../src/meta"
 import { CreateMailViewerOptions } from "../../../../src/mail-app/mail/view/MailViewer"
-import type { Dialog } from "../../../../src/ui/base/Dialog"
+import type { Dialog } from "../../../../src/common/gui/base/Dialog"
 import { AutosaveFacade, LocalAutosavedDraftData } from "../../../../src/common/api/worker/facades/lazy/AutosaveFacade"
 
 o.spec("OpenLocallySavedDraftAction", () => {

@@ -1,6 +1,6 @@
 import m, { Children } from "mithril"
 import { assertMainOrNode, GroupType, OperationType, UnsubscribeFailureReason } from "@tutao/app-env"
-import { Dialog } from "../../ui/base/Dialog.js"
+import { Dialog } from "../gui/base/Dialog.js"
 import { formatDateWithMonth, formatStorageSize } from "../../ui/utils/Formatter.js"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { entityUpdateUtils, isSameId, sysTypeRefs } from "../../meta"

@@ -3,7 +3,7 @@ import { AppLockMethod } from "../../../native-bridge/common/generatedipc/AppLoc
 import { MobileSystemFacade } from "../../../native-bridge/common/generatedipc/MobileSystemFacade.js"
 import { NativeCredentialsFacade } from "../../../native-bridge/common/generatedipc/NativeCredentialsFacade.js"
 import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/PersistedCredentials.js"
-import { Dialog } from "../../../ui/base/Dialog.js"
+import { Dialog } from "../../gui/base/Dialog.js"
 import { base64ToUint8Array, mapNullable } from "@tutao/utils"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { CredentialEncryptionMode } from "@tutao/app-env"

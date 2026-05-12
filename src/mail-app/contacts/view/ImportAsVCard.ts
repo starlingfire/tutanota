@@ -2,7 +2,7 @@ import { showFileChooser, showNativeFilePicker } from "../../../common/file/File
 import { utf8Uint8ArrayToString } from "@tutao/utils"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
-import { Dialog } from "../../../ui/base/Dialog.js"
+import { Dialog } from "../../../common/gui/base/Dialog.js"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel.js"
 import { tutanotaTypeRefs } from "../../../meta"
 import { exportContacts } from "../VCardExporter.js"

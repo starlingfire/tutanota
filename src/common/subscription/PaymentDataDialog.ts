@@ -1,6 +1,6 @@
 import m, { Children } from "mithril"
 import stream from "mithril/stream"
-import { Dialog } from "../../ui/base/Dialog"
+import { Dialog } from "../gui/base/Dialog"
 import { countryList } from "@tutao/app-env"
 import { updatePaymentData } from "./InvoiceAndPaymentDataPage"
 import { px } from "../../ui/size"

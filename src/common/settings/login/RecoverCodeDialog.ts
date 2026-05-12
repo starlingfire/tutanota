@@ -1,6 +1,6 @@
 import type { QRCode } from "jsqr"
 import { InfoLink, lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
-import { Dialog, DialogType } from "../../../ui/base/Dialog.js"
+import { Dialog, DialogType } from "../../gui/base/Dialog.js"
 import { assertNotNull, newPromise, noOp, ofClass } from "@tutao/utils"
 import m, { Child, Children, Component, Vnode } from "mithril"
 import { assertMainOrNode, GroupType, isApp } from "@tutao/app-env"

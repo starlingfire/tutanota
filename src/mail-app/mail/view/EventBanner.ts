@@ -6,7 +6,7 @@ import { CalendarEventsRepository } from "../../../common/calendar/date/Calendar
 import { tutanotaTypeRefs } from "../../../meta"
 import { findAttendeeInAddresses } from "../../../common/api/common/utils/CommonCalendarUtils"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../../common/gui/base/Dialog"
 import { locator } from "../../../common/api/main/CommonLocator"
 import type { EventBannerImpl, EventBannerImplAttrs } from "../../gui/date/EventBannerImpl"
 import { EventBannerSkeleton } from "../../gui/EventBannerSkeleton"

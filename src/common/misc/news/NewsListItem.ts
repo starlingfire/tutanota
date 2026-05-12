@@ -1,6 +1,6 @@
 import { Children } from "mithril"
 import { tutanotaTypeRefs } from "../../../meta"
-import { Dialog } from "../../../ui/base/Dialog.js"
+import { Dialog } from "../../gui/base/Dialog.js"
 
 /**
  * News items must implement this interface to be rendered.

@@ -1,4 +1,4 @@
-import { Dialog } from "../../ui/base/Dialog.js"
+import { Dialog } from "../gui/base/Dialog.js"
 import { createReferencingInstance, DataFile, FileReference, tutanotaTypeRefs } from "../../meta"
 import { assertMainOrNode, isAdminClient, isAndroidApp, isApp, isDesktop, isIOSApp, Mode, ProgrammingError } from "@tutao/app-env"
 import { assert, assertNotNull, promiseMap, sortableTimestamp } from "@tutao/utils"

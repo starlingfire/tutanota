@@ -26,7 +26,7 @@ import { SubscriptionViewer } from "../../../common/subscription/SubscriptionVie
 import { PaymentViewer } from "../../../common/subscription/PaymentViewer.js"
 import { ReferralSettingsViewer } from "../../../common/settings/ReferralSettingsViewer.js"
 import { NavButtonAttrs, NavButtonColor } from "../../../ui/base/NavButton.js"
-import { Dialog } from "../../../ui/base/Dialog.js"
+import { Dialog } from "../../../common/gui/base/Dialog.js"
 import { AboutDialog } from "../../../common/settings/AboutDialog.js"
 import { CalendarSettingsViewAttrs, UpdatableSettingsDetailsViewer, UpdatableSettingsViewer } from "../../../common/settings/Interfaces.js"
 import { NotificationSettingsViewer } from "./NotificationSettingsViewer.js"

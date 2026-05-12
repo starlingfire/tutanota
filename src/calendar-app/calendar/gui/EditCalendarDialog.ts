@@ -1,4 +1,4 @@
-import { Dialog } from "../../../ui/base/Dialog.js"
+import { Dialog } from "../../../common/gui/base/Dialog.js"
 import m, { Children } from "mithril"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"

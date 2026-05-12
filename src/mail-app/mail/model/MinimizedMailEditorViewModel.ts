@@ -1,4 +1,4 @@
-import type { Dialog } from "../../../ui/base/Dialog"
+import type { Dialog } from "../../../common/gui/base/Dialog"
 import type { SendMailModel } from "../../../common/mailFunctionality/SendMailModel.js"
 import { lastThrow, remove } from "@tutao/utils"
 import { tutanotaTypeRefs } from "../../../meta"

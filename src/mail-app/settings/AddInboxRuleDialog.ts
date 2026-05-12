@@ -1,5 +1,5 @@
 import m from "mithril"
-import { Dialog } from "../../ui/base/Dialog"
+import { Dialog } from "../../common/gui/base/Dialog"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { assertMainOrNode, UpgradePromptType } from "@tutao/app-env"
 import { isDomainName, isMailAddress, isRegularExpression } from "../../utils/FormatUtils"

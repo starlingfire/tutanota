@@ -10,11 +10,11 @@ import { BannerButton, BannerButtonAttrs } from "../../../../ui/base/buttons/Ban
 import { pureComponent } from "../../../../ui/base/PureComponent.js"
 import { formatEventDuration } from "../CalendarGuiUtils.js"
 import { getLocationUrl } from "./EventPreviewView.js"
-import { getContactTitle } from "../../../../ui/base/GuiUtils.js"
 import { isoDateToBirthday } from "../../../../common/api/common/utils/BirthdayUtils.js"
 import { createDropdown } from "../../../../ui/base/Dropdown.js"
 import { writeMail } from "../../../../mail-app/contacts/view/ContactView.js"
 import { client } from "../../../../app-env/boot/ClientDetector.js"
+import { getContactTitle } from "../../../../common/contactsFunctionality/ContactUtils"
 
 export type ContactPreviewViewAttrs = {
 	event: tutanotaTypeRefs.CalendarEvent

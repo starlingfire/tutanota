@@ -1,5 +1,5 @@
 import m, { Component } from "mithril"
-import { Dialog, DialogType } from "../../../../ui/base/Dialog.js"
+import { Dialog, DialogType } from "../../../../common/gui/base/Dialog.js"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { DatePicker } from "./DatePicker.js"
 import { px, size } from "../../../../ui/size.js"

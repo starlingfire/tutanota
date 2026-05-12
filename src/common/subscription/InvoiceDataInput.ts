@@ -3,7 +3,6 @@ import type { TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { countryList } from "@tutao/app-env"
 import { HtmlEditor, HtmlEditorMode } from "../../ui/editor/HtmlEditor"
-import { renderCountryDropdown } from "../../ui/base/GuiUtils"
 import { LegacyTextField } from "../../ui/base/LegacyTextField.js"
 import type { InvoiceData } from "@tutao/app-env"
 import Stream from "mithril/stream"
@@ -11,6 +10,7 @@ import stream from "mithril/stream"
 import { locator } from "../api/main/CommonLocator"
 import { sysServices } from "../../meta"
 import { sysTypeRefs } from "../../meta"
+import { renderCountryDropdown } from "../gui/CountryDropdown"
 
 export enum InvoiceDataInputLocation {
 	InWizard = 0,

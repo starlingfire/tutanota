@@ -1,6 +1,6 @@
 import m from "mithril"
 import { entityUpdateUtils, isSameId, sysTypeRefs } from "../../../meta"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../gui/base/Dialog"
 import { assertMainOrNode, OperationType, SessionState } from "@tutao/app-env"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import { neverNull } from "@tutao/utils"

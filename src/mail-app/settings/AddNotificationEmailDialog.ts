@@ -1,5 +1,5 @@
 import { showNotAvailableForFreeDialog } from "../../common/misc/SubscriptionDialogs.js"
-import { Dialog } from "../../ui/base/Dialog.js"
+import { Dialog } from "../../common/gui/base/Dialog.js"
 import { lang, type TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import m from "mithril"
 import { LegacyTextField, LegacyTextFieldType } from "../../ui/base/LegacyTextField.js"

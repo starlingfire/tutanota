@@ -1,5 +1,5 @@
 import m, { ChildArray, Children } from "mithril"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../../common/gui/base/Dialog"
 import { windowFacade } from "../../../common/misc/WindowFacade"
 import { Icons } from "../../../ui/base/icons/Icons"
 import { ContactMergeAction, Keys } from "@tutao/app-env"

@@ -1,4 +1,4 @@
-import { Dialog, DialogType } from "../../../ui/base/Dialog"
+import { Dialog, DialogType } from "../../../common/gui/base/Dialog"
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
 import { theme } from "../../../ui/theme"
 import { DriveBreadcrumbs, DriveBreadcrumbsAttrs } from "./DriveBreadcrumbs"

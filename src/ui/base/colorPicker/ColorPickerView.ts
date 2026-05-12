@@ -25,6 +25,10 @@ export type ColorPickerViewAttrs = {
 	 * */
 	value: string
 	/**
+	 * window.tutao.appState.prefixWithoutFile
+	 */
+	prefixWithoutFile: string
+	/**
 	 * Called whenever the selected color changes
 	 */
 	onselect: (color: string) => void
@@ -44,7 +48,7 @@ export class ColorPickerView implements Component<ColorPickerViewAttrs> {
 	private hueWindowDom: HTMLElement | null = null
 
 	constructor(vnode: Vnode<ColorPickerViewAttrs>) {
-		const { value: selectedColor, onselect } = vnode.attrs
+		const { value: selectedColor, onselect, prefixWithoutFile } = vnode.attrs
 
 		if (selectedColor) {
 			const { h, s, l } = hexToHSL(selectedColor)
@@ -71,7 +75,7 @@ export class ColorPickerView implements Component<ColorPickerViewAttrs> {
 		const attrs = vnode.attrs
 
 		return m(".color-picker", [
-			this.renderHuePicker(attrs.onselect),
+			this.renderHuePicker(attrs.onselect, attrs.prefixWithoutFile),
 			m(
 				".flex.wrap.full-width.items-center.justify-between.p0.plr-4",
 				{
@@ -258,7 +262,7 @@ export class ColorPickerView implements Component<ColorPickerViewAttrs> {
 		)
 	}
 
-	private renderHuePicker(onselect: ColorPickerViewAttrs["onselect"]): Children {
+	private renderHuePicker(onselect: ColorPickerViewAttrs["onselect"], prefixWithoutFile: string): Children {
 		const a11yHueShiftStep = 5
 
 		return m(
@@ -330,7 +334,7 @@ export class ColorPickerView implements Component<ColorPickerViewAttrs> {
 						},
 					},
 					m("img.block.full-width", {
-						src: `${window.tutao.appState.prefixWithoutFile}/images/color-hue-picker/hue-gradient-${isDarkTheme() ? "dark" : "light"}.png`,
+						src: `${prefixWithoutFile}/images/color-hue-picker/hue-gradient-${isDarkTheme() ? "dark" : "light"}.png`,
 						alt: "",
 						draggable: false,
 						style: {

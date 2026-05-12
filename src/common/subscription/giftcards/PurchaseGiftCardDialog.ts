@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../gui/base/Dialog"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
 import { locator } from "../../api/main/CommonLocator"
 import { BOX_MARGIN, BuyOptionBox } from "../BuyOptionBox"

@@ -1,5 +1,5 @@
 import type { LoginController } from "../api/main/LoginController"
-import { Dialog } from "../../ui/base/Dialog"
+import { Dialog } from "../gui/base/Dialog"
 import { generatedIdToTimestamp, getCustomerApprovalStatus, sysTypeRefs } from "../../meta"
 import { lang, LanguageCode, languageCodeToTag, LanguageNames, MaybeTranslation } from "../../ui/utils/LanguageViewModel"
 import * as restError from "@tutao/rest-client/error"

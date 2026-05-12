@@ -1,5 +1,5 @@
 import * as restError from "@tutao/rest-client/error"
-import { Dialog } from "../../ui/base/Dialog"
+import { Dialog } from "../gui/base/Dialog"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { assertMainOrNode, CancelledError, InvalidModelError, isAdminClient, isBrowser, isDesktop } from "@tutao/app-env"
 import { assertNotNull, newPromise, noOp } from "@tutao/utils"

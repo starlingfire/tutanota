@@ -6,7 +6,7 @@
  * and which methods to call to save the changes.
  */
 
-import { Dialog } from "../../../../ui/base/Dialog.js"
+import { Dialog } from "../../../../common/gui/base/Dialog.js"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { ButtonAttrs, ButtonType } from "../../../../ui/base/Button.js"
 import { Keys, UpgradePromptType } from "@tutao/app-env"

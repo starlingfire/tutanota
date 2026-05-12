@@ -1,5 +1,5 @@
 import { lang } from "../../../ui/utils/LanguageViewModel"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../gui/base/Dialog"
 import { assertNotNull, contains, downcast, uint8ArrayToBase64, utf8Uint8ArrayToString } from "@tutao/utils"
 import { Icons } from "../../../ui/base/icons/Icons.js"
 import { ALLOWED_IMAGE_FORMATS, MAX_LOGO_SIZE } from "@tutao/app-env"

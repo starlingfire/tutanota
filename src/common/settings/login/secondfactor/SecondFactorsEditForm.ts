@@ -18,7 +18,7 @@ import { MoreInfoLink } from "../../../misc/news/MoreInfoLink.js"
 import { showRequestPasswordDialog } from "../../../misc/passwords/PasswordRequestDialog"
 import { LoginFacade } from "../../../../base/facades/LoginFacade"
 import { showProgressDialog } from "../../../../ui/dialogs/ProgressDialog"
-import { Dialog } from "../../../../ui/base/Dialog"
+import { Dialog } from "../../../gui/base/Dialog"
 import { assertEnumValue, entityUpdateUtils, sysTypeRefs } from "../../../../meta"
 
 assertMainOrNode()

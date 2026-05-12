@@ -1,5 +1,5 @@
 import m, { ChildArray, Children } from "mithril"
-import { Dialog } from "../../../ui/base/Dialog.js"
+import { Dialog } from "../../gui/base/Dialog.js"
 import { formatDateWithMonth, formatStorageSize } from "../../../ui/utils/Formatter.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { getFirstOrThrow, neverNull } from "@tutao/utils"

@@ -4,7 +4,7 @@ import { NewsListItem } from "./NewsListItem.js"
 import ColumnEmptyMessageBox from "../../../ui/base/ColumnEmptyMessageBox.js"
 import { theme } from "../../../ui/theme.js"
 import { Icons } from "../../../ui/base/icons/Icons.js"
-import { Dialog } from "../../../ui/base/Dialog.js"
+import { Dialog } from "../../gui/base/Dialog.js"
 
 export interface NewsListAttrs {
 	liveNewsListItems: Record<string, NewsListItem>

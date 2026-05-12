@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "../../../ui/base/Dialog.js"
+import { Dialog } from "../../gui/base/Dialog.js"
 import { SectionButton } from "../../../ui/base/buttons/SectionButton.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { UserSatisfactionDialogPage } from "../UserSatisfactionDialog.js"

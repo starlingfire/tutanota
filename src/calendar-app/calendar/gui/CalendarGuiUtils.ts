@@ -3,7 +3,7 @@ import type { TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { ButtonType } from "../../../ui/base/Button.js"
 import { Icons } from "../../../ui/base/icons/Icons.js"
-import { Dialog } from "../../../ui/base/Dialog.js"
+import { Dialog } from "../../../common/gui/base/Dialog.js"
 import type { MousePosAndBounds } from "../../../ui/base/GuiUtils.js"
 import { Time } from "../../../common/calendar/date/Time.js"
 import {

@@ -1,4 +1,4 @@
-import { Dialog, DialogType } from "../base/Dialog"
+import { Dialog, DialogType } from "../../common/gui/base/Dialog"
 import type { CredentialsProvider } from "../../common/misc/credentials/CredentialsProvider.js"
 import m, { Children, Component, Vnode } from "mithril"
 import { lang, TranslationKey } from "../utils/LanguageViewModel"

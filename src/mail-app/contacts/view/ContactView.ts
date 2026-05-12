@@ -12,7 +12,7 @@ import { assertMainOrNode, ContactMergeAction, isApp, Keys, UpgradePromptType } 
 import type { Shortcut } from "../../../ui/utils/KeyManager"
 import { keyManager } from "../../../ui/utils/KeyManager"
 import { Icons } from "../../../ui/base/icons/Icons"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../../common/gui/base/Dialog"
 import * as restError from "@tutao/rest-client/error"
 import { getContactSelectionMessage, MultiContactViewer } from "./MultiContactViewer"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"

@@ -1,4 +1,4 @@
-import { Dialog, DialogType } from "../../ui/base/Dialog.js"
+import { Dialog, DialogType } from "../gui/base/Dialog.js"
 import { InfoLink, lang } from "../../ui/utils/LanguageViewModel.js"
 import { assertNotNull, defer } from "@tutao/utils"
 import m from "mithril"

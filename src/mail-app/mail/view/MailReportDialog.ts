@@ -3,7 +3,7 @@ import { Checkbox } from "../../../ui/base/Checkbox.js"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import m from "mithril"
 import { ButtonAttrs, ButtonType } from "../../../ui/base/Button.js"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../../common/gui/base/Dialog"
 import type { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { MailModel } from "../model/MailModel.js"
 

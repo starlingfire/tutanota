@@ -1,22 +1,16 @@
-import { countryList } from "@tutao/app-env"
 import type { InfoLink, MaybeTranslation, TranslationKey } from "../utils/LanguageViewModel"
-import { lang } from "../utils/LanguageViewModel"
 import { ButtonColor } from "./Button.js"
 import { Icons } from "./icons/Icons"
 import { createAsyncDropdown, DomRectReadOnlyPolyfilled, DropdownChildAttrs } from "./Dropdown.js"
 import type { $Promisable, lazy, MaybeLazy } from "@tutao/utils"
-import { assertNotNull, lazyMemoized, resolveMaybeLazy } from "@tutao/utils"
-import { Dialog } from "./Dialog"
+import { assertNotNull, resolveMaybeLazy } from "@tutao/utils"
+import { Dialog } from "../../common/gui/base/Dialog"
 import { ProgrammingError } from "@tutao/app-env"
 import m, { Children } from "mithril"
-import { DropDownSelector } from "./DropDownSelector.js"
 import { IconButtonAttrs } from "./IconButton.js"
 import { LoginController } from "../../common/api/main/LoginController.js"
 import { client } from "../../app-env/boot/ClientDetector.js"
-import { tutanotaTypeRefs } from "../../../meta"
 import { isColorLight, isValidCSSHexColor } from "./Color.js"
-import { DropDownSelectorNew, DropDownSelectorNewAttrs } from "./DropDownSelectorNew"
-import { theme } from "../theme"
 import { size } from "../size"
 
 import { PosRect } from "../../native-bridge/shared/PosRect"
@@ -53,49 +47,6 @@ export type DropHandler = (dropData: DropData) => void
 // not all browsers have the actual button as e.currentTarget, but all of them send it as a second argument (see https://github.com/tutao/tutanota/issues/1110)
 export type ClickHandler = (event: MouseEvent, dom: HTMLElement) => void
 export type KeyboardHandler = (event: KeyboardEvent, dom: HTMLElement) => void
-
-// lazy because of global dependencies
-const dropdownCountries = lazyMemoized(() => countryList.Countries.map((c) => ({ value: c, name: c.n })))
-
-export function renderCountryDropdown(params: {
-	selectedCountry: countryList.Country | null
-	onSelectionChanged: (country: countryList.Country) => void
-	helpLabel?: lazy<string>
-	label?: MaybeTranslation
-}): Children {
-	return m(DropDownSelector, {
-		label: params.label ?? "invoiceCountry_label",
-		helpLabel: params.helpLabel,
-		items: [...dropdownCountries(), { value: null, name: lang.get("choose_label"), selectable: false }],
-		selectedValue: params.selectedCountry,
-		selectionChangedHandler: params.onSelectionChanged,
-	})
-}
-
-export function renderCountryDropdownNew(params: {
-	selectedCountry: countryList.Country | null
-	onSelectionChanged: (country: countryList.Country | null) => void
-	helpLabel?: lazy<string>
-	label?: MaybeTranslation
-}): Children {
-	return m(DropDownSelectorNew, {
-		label: params.label ?? "invoiceCountry_label",
-		helpLabel: params.helpLabel,
-		items: [
-			...dropdownCountries(),
-			{
-				value: null,
-				name: "",
-			},
-		],
-		selectedValue: params.selectedCountry,
-		selectionChangedHandler: params.onSelectionChanged,
-		icon: {
-			icon: Icons.PlaceFilled,
-			color: theme.on_surface_variant,
-		},
-	} satisfies DropDownSelectorNewAttrs<countryList.Country | null>)
-}
 
 export function createMoreActionButtonAttrs(
 	lazyChildren: MaybeLazy<$Promisable<ReadonlyArray<DropdownChildAttrs | null>>>,
@@ -285,14 +236,6 @@ export function getIfLargeScroll(oldPosition: number | null, newPosition: number
 	if (oldPosition === null || newPosition === null) return false
 	const difference = Math.abs(oldPosition - newPosition)
 	return difference > 10
-}
-
-export function getContactTitle(contact: tutanotaTypeRefs.Contact) {
-	const title = contact.title ? `${contact.title} ` : ""
-	const middleName = contact.middleName != null ? ` ${contact.middleName} ` : " "
-	const fullName = `${contact.firstName}${middleName}${contact.lastName} `
-	const suffix = contact.nameSuffix ?? ""
-	return (title + fullName + suffix).trim()
 }
 
 /**

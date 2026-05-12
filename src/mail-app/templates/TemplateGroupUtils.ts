@@ -2,7 +2,7 @@ import { tutanotaTypeRefs } from "../../meta"
 import { showPlanUpgradeRequiredDialog } from "../../common/misc/SubscriptionDialogs"
 import { locator } from "../../common/api/main/CommonLocator"
 import { FeatureType, UpgradePromptType } from "@tutao/app-env"
-import { Dialog } from "../../ui/base/Dialog.js"
+import { Dialog } from "../../common/gui/base/Dialog.js"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { isCustomizationEnabledForCustomer } from "../../common/api/common/utils/CustomerUtils.js"
 

@@ -1,30 +1,31 @@
-import m, { Children, Component } from "mithril"
-import type { ModalComponent } from "./Modal"
-import { modal } from "./Modal"
-import { alpha, AlphaEnum, AnimationPromise, animations, DefaultAnimationTime, opacity, transform, TransformEnum } from "../animation/Animations"
-import { ease } from "../animation/Easing"
-import type { MaybeTranslation, TranslationKey } from "../utils/LanguageViewModel"
-import { lang } from "../utils/LanguageViewModel"
-import type { Shortcut } from "../utils/KeyManager"
-import { focusNext, focusPrevious, keyManager } from "../utils/KeyManager"
-import { getElevatedBackground, theme, ThemeId } from "../theme"
-import { px, size } from "../size"
-import { HabReminderImage, Icons } from "./icons/Icons"
-import { windowFacade } from "../../common/misc/WindowFacade"
-import { Button, ButtonAttrs, ButtonColor, ButtonType } from "./Button.js"
-import { DialogHeaderBar, DialogHeaderBarAttrs } from "./DialogHeaderBar"
-import { LegacyTextField, LegacyTextFieldType } from "./LegacyTextField.js"
-import type { DropDownSelectorAttrs, SelectorItemList } from "./DropDownSelector.js"
-import { DropDownSelector } from "./DropDownSelector.js"
+import m from "mithril"
+import Mithril, { Children, Component } from "mithril"
+import type { ModalComponent } from "../../../ui/base/Modal"
+import { modal } from "../../../ui/base/Modal"
+import { alpha, AlphaEnum, AnimationPromise, animations, DefaultAnimationTime, opacity, transform, TransformEnum } from "../../../ui/animation/Animations"
+import { ease } from "../../../ui/animation/Easing"
+import type { MaybeTranslation, TranslationKey } from "../../../ui/utils/LanguageViewModel"
+import { lang } from "../../../ui/utils/LanguageViewModel"
+import type { Shortcut } from "../../../ui/utils/KeyManager"
+import { focusNext, focusPrevious, keyManager } from "../../../ui/utils/KeyManager"
+import { getElevatedBackground, theme, ThemeId } from "../../../ui/theme"
+import { px, size } from "../../../ui/size"
+import { HabReminderImage, Icons } from "../../../ui/base/icons/Icons"
+import { windowFacade } from "../../misc/WindowFacade"
+import { Button, ButtonAttrs, ButtonColor, ButtonType } from "../../../ui/base/Button.js"
+import { DialogHeaderBar, DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar"
+import { LegacyTextField, LegacyTextFieldType } from "../../../ui/base/LegacyTextField.js"
+import type { DropDownSelectorAttrs, SelectorItemList } from "../../../ui/base/DropDownSelector.js"
+import { DropDownSelector } from "../../../ui/base/DropDownSelector.js"
 import { assertMainOrNode, DEFAULT_ERROR, Keys, TabIndex } from "@tutao/app-env"
-import { AriaWindow } from "../AriaUtils"
-import { styles } from "../styles"
+import { AriaWindow } from "../../../ui/AriaUtils"
+import { styles } from "../../../ui/styles"
 import { $Promisable, assertNotNull, getAsLazy, identity, lazy, mapLazily, MaybeLazy, newPromise, noOp, Thunk } from "@tutao/utils"
-import type { DialogInjectionRightAttrs } from "./DialogInjectionRight"
-import { DialogInjectionRight } from "./DialogInjectionRight"
+import type { DialogInjectionRightAttrs } from "../../../ui/base/DialogInjectionRight"
+import { DialogInjectionRight } from "../../../ui/base/DialogInjectionRight"
 import Stream from "mithril/stream"
-import { TextField } from "./TextField"
-import { isOfflineError } from "../../network/error/NetworkErrorUtils.js"
+import { TextField } from "../../../ui/base/TextField"
+import { isOfflineError } from "../../../network/error/NetworkErrorUtils.js"
 
 assertMainOrNode()
 export const INPUT = "input.text, input.tutaui-text-field, textarea, div[contenteditable='true']"
@@ -77,11 +78,17 @@ export interface TextInputDialogParams {
 	selectionRange?: [number, number]
 }
 
+/**
+ * TODO (modularization)
+ * Stop using it statically and rather have a DialogFactory that is stored on locator.
+ * Remove references to WindowFacade afterwards and inject.
+ *
+ * move to ui/base/
+ */
 export class Dialog implements ModalComponent {
 	private static keyboardHeight: number = 0
 	private domDialog: HTMLElement | null = null
 	private _shortcuts: Shortcut[]
-	view: ModalComponent["view"]
 	visible: boolean
 	private focusOnLoadFunction: (dom: HTMLElement) => void
 	private wasFocusOnLoadCalled: boolean
@@ -89,7 +96,10 @@ export class Dialog implements ModalComponent {
 	private focusedBeforeShown: HTMLElement | null = null
 	private injectionRightAttrs: DialogInjectionRightAttrs<any> | null = null
 
-	constructor(dialogType: DialogType, childComponent: Component | Class<Component>) {
+	constructor(
+		private dialogType: DialogType,
+		private childComponent: Component | Class<Component>,
+	) {
 		this.visible = false
 
 		this.focusOnLoadFunction = () => this.defaultFocusOnLoad(assertNotNull(this.domDialog))
@@ -109,94 +119,93 @@ export class Dialog implements ModalComponent {
 				help: "selectNext_action",
 			},
 		]
-
-		this.view = (): Children => {
-			const marginPx = px(size.spacing_12)
-			const isEditLarge = dialogType === DialogType.EditLarge
-			const sidesMargin = styles.isSingleColumnLayout() && isEditLarge ? "4px" : marginPx
-			return m(
-				this.getDialogWrapperClasses(dialogType),
+	}
+	view(): Children {
+		const marginPx = px(size.spacing_12)
+		const isEditLarge = this.dialogType === DialogType.EditLarge
+		const sidesMargin = styles.isSingleColumnLayout() && isEditLarge ? "4px" : marginPx
+		return m(
+			this.getDialogWrapperClasses(this.dialogType),
+			{
+				style: {
+					paddingTop: "env(safe-area-inset-top)",
+					paddingLeft: "env(safe-area-inset-left)",
+					paddingRight: "env(safe-area-inset-right)",
+				},
+			},
+			/** controls vertical alignment
+			 * we need overflow-hidden (actually resulting in min-height: 0 instead of auto)
+			 * here because otherwise the content of the dialog may make this wrapper grow bigger outside
+			 * the window on some browsers, e.g. upgrade reminder on Firefox mobile */
+			m(
+				".flex.justify-center.align-self-stretch.rel.overflow-hidden" + (isEditLarge ? ".flex-grow" : ".transition-margin"),
 				{
+					// controls horizontal alignment
 					style: {
-						paddingTop: "env(safe-area-inset-top)",
-						paddingLeft: "env(safe-area-inset-left)",
-						paddingRight: "env(safe-area-inset-right)",
+						marginTop: marginPx,
+						marginLeft: sidesMargin,
+						marginRight: sidesMargin,
+						"margin-bottom": Dialog.keyboardHeight > 0 ? px(Dialog.keyboardHeight) : isEditLarge ? 0 : marginPx,
 					},
 				},
-				/** controls vertical alignment
-				 * we need overflow-hidden (actually resulting in min-height: 0 instead of auto)
-				 * here because otherwise the content of the dialog may make this wrapper grow bigger outside
-				 * the window on some browsers, e.g. upgrade reminder on Firefox mobile */
-				m(
-					".flex.justify-center.align-self-stretch.rel.overflow-hidden" + (isEditLarge ? ".flex-grow" : ".transition-margin"),
-					{
-						// controls horizontal alignment
-						style: {
-							marginTop: marginPx,
-							marginLeft: sidesMargin,
-							marginRight: sidesMargin,
-							"margin-bottom": Dialog.keyboardHeight > 0 ? px(Dialog.keyboardHeight) : isEditLarge ? 0 : marginPx,
-						},
-					},
-					[
-						m(
-							this.getDialogStyle(dialogType),
-							{
-								role: AriaWindow.Dialog,
-								"aria-modal": "true",
-								"aria-labelledby": "dialog-title",
-								"aria-describedby": "dialog-message",
-								onclick: (e: MouseEvent) => e.stopPropagation(),
-								// do not propagate clicks on the dialog as the Modal expects all propagated clicks to be clicks on the background
-								oncreate: (vnode) => {
-									this.domDialog = vnode.dom as HTMLElement
-									let animation: AnimationPromise | null = null
+				[
+					m(
+						this.getDialogStyle(this.dialogType),
+						{
+							role: AriaWindow.Dialog,
+							"aria-modal": "true",
+							"aria-labelledby": "dialog-title",
+							"aria-describedby": "dialog-message",
+							onclick: (e: MouseEvent) => e.stopPropagation(),
+							// do not propagate clicks on the dialog as the Modal expects all propagated clicks to be clicks on the background
+							oncreate: (vnode) => {
+								this.domDialog = vnode.dom as HTMLElement
+								let animation: AnimationPromise | null = null
 
-									if (isEditLarge) {
-										this.domDialog.style.transform = `translateY(${window.innerHeight}px)`
-										animation = animations.add(this.domDialog, transform(TransformEnum.TranslateY, window.innerHeight, 0))
-									} else {
-										const bgcolor = getElevatedBackground()
-										const children = Array.from(this.domDialog.children) as Array<HTMLElement>
-										for (let child of children) {
-											child.style.opacity = "0"
-										}
-										this.domDialog.style.backgroundColor = `rgba(0, 0, 0, 0)`
-										animation = Promise.all([
-											animations.add(this.domDialog, alpha(AlphaEnum.BackgroundColor, bgcolor, 0, 1)),
-											animations.add(children, opacity(0, 1, true), {
-												delay: DefaultAnimationTime / 2,
-											}),
-										])
+								if (isEditLarge) {
+									this.domDialog.style.transform = `translateY(${window.innerHeight}px)`
+									animation = animations.add(this.domDialog, transform(TransformEnum.TranslateY, window.innerHeight, 0))
+								} else {
+									const bgcolor = getElevatedBackground()
+									const children = Array.from(this.domDialog.children) as Array<HTMLElement>
+									for (let child of children) {
+										child.style.opacity = "0"
 									}
+									this.domDialog.style.backgroundColor = `rgba(0, 0, 0, 0)`
+									animation = Promise.all([
+										animations.add(this.domDialog, alpha(AlphaEnum.BackgroundColor, bgcolor, 0, 1)),
+										animations.add(children, opacity(0, 1, true), {
+											delay: DefaultAnimationTime / 2,
+										}),
+									])
+								}
 
-									// select first input field. blur first to avoid that users can enter text in the previously focused element while the animation is running
-									window.requestAnimationFrame(() => {
-										const activeElement = document.activeElement as HTMLElement | null
-										if (activeElement && typeof activeElement.blur === "function") {
-											activeElement.blur()
-										}
-									})
-									animation.then(() => {
-										this.focusOnLoadFunction(assertNotNull(this.domDialog))
+								// select first input field. blur first to avoid that users can enter text in the previously focused element while the animation is running
+								window.requestAnimationFrame(() => {
+									const activeElement = document.activeElement as HTMLElement | null
+									if (activeElement && typeof activeElement.blur === "function") {
+										activeElement.blur()
+									}
+								})
+								animation.then(() => {
+									this.focusOnLoadFunction(assertNotNull(this.domDialog))
 
-										this.wasFocusOnLoadCalled = true
+									this.wasFocusOnLoadCalled = true
 
-										// Fall back to the CSS classes after completing the opening animation.
-										// Because `bgcolor` is only calculated on create and not on theme change.
-										if (this.domDialog != null && !isEditLarge) {
-											this.domDialog.style.removeProperty("background-color")
-										}
-									})
-								},
+									// Fall back to the CSS classes after completing the opening animation.
+									// Because `bgcolor` is only calculated on create and not on theme change.
+									if (this.domDialog != null && !isEditLarge) {
+										this.domDialog.style.removeProperty("background-color")
+									}
+								})
 							},
-							m(childComponent),
-						),
-						this.injectionRightAttrs ? m(DialogInjectionRight, this.injectionRightAttrs) : null,
-					],
-				),
-			)
-		}
+						},
+						m(this.childComponent),
+					),
+					this.injectionRightAttrs ? m(DialogInjectionRight, this.injectionRightAttrs) : null,
+				],
+			),
+		)
 	}
 
 	setInjectionRight(injectionRightAttrs: DialogInjectionRightAttrs<any>) {
@@ -699,7 +708,7 @@ export class Dialog implements ModalComponent {
 	}
 
 	static async updateReminder(allowDefer: boolean, updateConfirm: () => unknown): Promise<void> {
-		const { ImageWithOptionsDialog } = await import("../dialogs/ImageWithOptionsDialog")
+		const { ImageWithOptionsDialog } = await import("../../../ui/dialogs/ImageWithOptionsDialog")
 
 		return newPromise((resolve) => {
 			let dialog: Dialog
@@ -802,7 +811,7 @@ export class Dialog implements ModalComponent {
 	}
 
 	static async showUnsubscribeFinishedDialog(success: boolean): Promise<void> {
-		const { ImageWithOptionsDialog } = await import("../dialogs/ImageWithOptionsDialog")
+		const { ImageWithOptionsDialog } = await import("../../../ui/dialogs/ImageWithOptionsDialog")
 		return newPromise((resolve) => {
 			let dialog: Dialog
 
@@ -892,7 +901,7 @@ export class Dialog implements ModalComponent {
 
 			if (validationResult instanceof Promise) {
 				// breaking hard circular dependency
-				import("../dialogs/ProgressDialog").then((module) => module.showProgressDialog("pleaseWait_msg", finalizer))
+				import("../../../ui/dialogs/ProgressDialog").then((module) => module.showProgressDialog("pleaseWait_msg", finalizer))
 			}
 		}
 

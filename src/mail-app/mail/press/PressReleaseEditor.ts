@@ -1,7 +1,7 @@
 import m, { Children, Component, Vnode } from "mithril"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
-import { Dialog, DialogType } from "../../../ui/base/Dialog"
+import { Dialog, DialogType } from "../../../common/gui/base/Dialog"
 import { ButtonType } from "../../../ui/base/Button.js"
 import { isMailAddress } from "../../../utils/FormatUtils"
 import { UserError } from "../../../common/api/main/UserError"

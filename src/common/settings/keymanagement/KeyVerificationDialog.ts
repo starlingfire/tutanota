@@ -1,4 +1,4 @@
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../gui/base/Dialog"
 import { IdentityKeySourceOfTrust, IdentityKeyVerificationMethod, Keys } from "@tutao/app-env"
 import { KeyVerificationFacade } from "../../../base/facades/lazy/KeyVerificationFacade"
 import { MobileSystemFacade } from "../../../native-bridge/common/generatedipc/MobileSystemFacade.js"

@@ -1,5 +1,5 @@
 import m from "mithril"
-import { Dialog, DialogType } from "../../ui/base/Dialog"
+import { Dialog, DialogType } from "../gui/base/Dialog"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { assertMainOrNode } from "@tutao/app-env"
 import { formatDate } from "../../ui/utils/Formatter"

@@ -12,14 +12,13 @@ import {
 	getContactRelationshipTypeToLabel,
 	getContactSocialTypeLabel,
 } from "./ContactGuiUtils"
-import { formatContactDate, getMessengerHandleUrl, getSocialUrl, getWebsiteUrl } from "../../../common/contactsFunctionality/ContactUtils.js"
+import { formatContactDate, getContactTitle, getMessengerHandleUrl, getSocialUrl, getWebsiteUrl } from "../../../common/contactsFunctionality/ContactUtils.js"
 import { assertMainOrNode } from "@tutao/app-env"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { ButtonSize } from "../../../ui/base/ButtonSize.js"
 import { attachDropdown } from "../../../ui/base/Dropdown.js"
 import type { AllIcons } from "../../../ui/base/Icon.js"
 
-import { getContactTitle } from "../../../ui/base/GuiUtils.js"
 import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
 import { highlightTextInQueryAsChildren } from "../../../ui/TextHighlightViewUtils"
 import { getContactSocialType, getCustomDateType, getRelationshipType, PartialRecipient, tutanotaTypeRefs } from "../../../meta"

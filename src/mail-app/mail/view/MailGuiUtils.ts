@@ -1,7 +1,7 @@
 import type { MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { DataFile, elementIdPart, getIdOfInstance, getIds, getMailFolderType, isSameId, SimpleMoveMailTarget, tutanotaTypeRefs } from "../../../meta"
 import * as restError from "@tutao/rest-client/error"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../../common/gui/base/Dialog"
 import { AllIcons } from "../../../ui/base/Icon"
 import { Icons } from "../../../ui/base/icons/Icons"
 import {

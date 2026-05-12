@@ -1,5 +1,5 @@
 import m from "mithril"
-import { Dialog } from "../../ui/base/Dialog"
+import { Dialog } from "../gui/base/Dialog"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { ButtonType } from "../../ui/base/Button.js"
 import { getPaymentMethodType, PlanTypeToName, sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../meta"

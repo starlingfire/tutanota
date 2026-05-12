@@ -2,7 +2,7 @@ import { createWizardDialog, wizardPageWrapper } from "../../ui/base/WizardDialo
 import { LeavingUserSurveyCategoryPage, LeavingUserSurveyPageAttrs } from "./LeavingUserSurveyCategoryPage.js"
 import { defer } from "@tutao/utils"
 import { LeavingUserSurveyReasonPage } from "./LeavingUserSurveyReasonPage.js"
-import { DialogType } from "../../ui/base/Dialog.js"
+import { DialogType } from "../gui/base/Dialog.js"
 
 export type LeavingUserSurveyData = {
 	category: NumberString | null

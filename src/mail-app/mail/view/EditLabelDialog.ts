@@ -1,4 +1,4 @@
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../../common/gui/base/Dialog"
 import { LegacyTextField, LegacyTextFieldAttrs } from "../../../ui/base/LegacyTextField"
 import m from "mithril"
 import { tutanotaTypeRefs } from "../../../meta"

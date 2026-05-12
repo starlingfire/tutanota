@@ -17,7 +17,7 @@ import { asPaymentInterval, PaymentInterval, PriceAndConfigProvider, Subscriptio
 import { formatNameAndAddress } from "../api/common/utils/CommonFormatter.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { MobilePaymentSubscriptionOwnership } from "../../native-bridge/common/generatedipc/MobilePaymentSubscriptionOwnership.js"
-import { DialogType } from "../../ui/base/Dialog.js"
+import { DialogType } from "../gui/base/Dialog.js"
 import { SubscriptionPage, SubscriptionPageAttrs } from "./SubscriptionPage.js"
 import { styles } from "../../ui/styles.js"
 import { stringToSubscriptionType } from "../misc/LoginUtils.js"

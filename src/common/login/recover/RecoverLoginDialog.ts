@@ -8,7 +8,7 @@ import { Autocomplete, LegacyTextField, LegacyTextFieldType } from "../../../ui/
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { PasswordForm, PasswordModel } from "../../settings/PasswordForm.js"
 import { Icons } from "../../../ui/base/icons/Icons"
-import { Dialog, DialogType } from "../../../ui/base/Dialog"
+import { Dialog, DialogType } from "../../gui/base/Dialog"
 import { client } from "../../../app-env/boot/ClientDetector.js"
 import { CancelledError } from "@tutao/app-env"
 import { locator } from "../../api/main/CommonLocator"

@@ -1,7 +1,7 @@
 import stream from "mithril/stream"
 import { LegacyTextField, LegacyTextFieldType } from "../../ui/base/LegacyTextField.js"
 import { lang } from "../../ui/utils/LanguageViewModel"
-import { Dialog, DialogType } from "../../ui/base/Dialog"
+import { Dialog, DialogType } from "../gui/base/Dialog"
 import * as notificationOverlay from "../../ui/base/NotificationOverlay"
 import m from "mithril"
 import { Checkbox } from "../../ui/base/Checkbox.js"

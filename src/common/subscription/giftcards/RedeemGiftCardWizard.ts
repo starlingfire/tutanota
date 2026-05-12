@@ -5,7 +5,7 @@ import type { WizardPageAttrs, WizardPageN } from "../../../ui/base/WizardDialog
 import { createWizardDialog, emitWizardEvent, WizardEventType, wizardPageWrapper } from "../../../ui/base/WizardDialog.js"
 import { LoginController } from "../../api/main/LoginController"
 import type { NewAccountData } from "../UpgradeSubscriptionWizard"
-import { Dialog, DialogType } from "../../../ui/base/Dialog"
+import { Dialog, DialogType } from "../../gui/base/Dialog"
 import { LoginForm } from "../../../common/login/LoginForm"
 import { CredentialsSelector } from "../../../common/login/CredentialsSelector"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
@@ -28,7 +28,6 @@ import * as restError from "@tutao/rest-client/error"
 import { GiftCardFacade } from "../../api/worker/facades/lazy/GiftCardFacade.js"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { countryList } from "@tutao/app-env"
-import { renderCountryDropdown } from "../../../ui/base/GuiUtils.js"
 import { UpgradePriceType } from "../FeatureListProvider"
 import { SecondFactorHandler } from "../../misc/2fa/SecondFactorHandler.js"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
@@ -36,6 +35,7 @@ import { CredentialsInfo } from "../../../native-bridge/common/generatedipc/Cred
 import { signup } from "../utils/PaymentUtils"
 import { MessageBanner } from "../../../ui/base/MessageBanner"
 import { PaymentMethodType, PlanType } from "@tutao/entities/sys"
+import { renderCountryDropdown } from "../../gui/CountryDropdown"
 
 const enum GetCredentialsMethod {
 	Login,

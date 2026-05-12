@@ -51,7 +51,7 @@ import { styles } from "../../ui/styles.js"
 import { MobileHeader } from "../../ui/MobileHeader.js"
 import { isCustomizationEnabledForCustomer } from "../../common/api/common/utils/CustomerUtils.js"
 
-import { Dialog } from "../../ui/base/Dialog.js"
+import { Dialog } from "../../common/gui/base/Dialog.js"
 import { AboutDialog } from "../../common/settings/AboutDialog.js"
 import { loadTemplateGroupInstances } from "../templates/model/TemplatePopupModel.js"
 import { TemplateListView } from "./TemplateListView.js"

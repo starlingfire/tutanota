@@ -1,7 +1,7 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { assertNotNull, filterInt, incrementDate, newPromise, ofClass } from "@tutao/utils"
 import { LegacyTextField, LegacyTextFieldType } from "../../ui/base/LegacyTextField.js"
-import { Dialog, DialogType } from "../../ui/base/Dialog.js"
+import { Dialog, DialogType } from "../gui/base/Dialog.js"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import { assertMainOrNode, FeatureType } from "@tutao/app-env"
 import { formatDate } from "../../ui/utils/Formatter.js"

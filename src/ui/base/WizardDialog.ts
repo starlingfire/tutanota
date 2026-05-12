@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
-import { Dialog, DialogType } from "./Dialog"
+import { Dialog, DialogType } from "../../common/gui/base/Dialog"
 import type { ButtonAttrs } from "./Button.js"
 import { ButtonType } from "./Button.js"
 import { Icons } from "./icons/Icons"

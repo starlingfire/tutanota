@@ -8,7 +8,7 @@ import { Autocomplete, LegacyTextField } from "../../../../ui/base/LegacyTextFie
 import m, { Children } from "mithril"
 import { copyToClipboard } from "../../../../ui/utils/ClipboardUtils.js"
 import { Icons } from "../../../../ui/base/icons/Icons.js"
-import { Dialog } from "../../../../ui/base/Dialog.js"
+import { Dialog } from "../../../gui/base/Dialog.js"
 import { Icon, IconSize, progressIcon } from "../../../../ui/base/Icon.js"
 import { theme } from "../../../../ui/theme.js"
 import { assertNotNull, LazyLoaded } from "@tutao/utils"

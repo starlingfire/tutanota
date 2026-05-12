@@ -9,7 +9,7 @@ import {
 	SendAtStatus,
 	SendMailModel,
 } from "../../../common/mailFunctionality/SendMailModel.js"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../../common/gui/base/Dialog"
 import { InfoLink, lang, Translation } from "../../../ui/utils/LanguageViewModel"
 import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { checkApprovalStatus } from "../../../common/misc/LoginUtils"

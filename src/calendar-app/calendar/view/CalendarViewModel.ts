@@ -63,7 +63,7 @@ import { getEnabledMailAddressesWithUser } from "../../../common/mailFunctionali
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { CalendarContactPreviewViewModel } from "../gui/eventpopup/CalendarContactPreviewViewModel.js"
-import { Dialog } from "../../../ui/base/Dialog.js"
+import { Dialog } from "../../../common/gui/base/Dialog.js"
 import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
 import { GroupNameData, GroupSettingsModel } from "../../../common/sharing/model/GroupSettingsModel"
 import { EventEditorDialog } from "../gui/eventeditor-view/CalendarEventEditDialog.js"

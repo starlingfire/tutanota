@@ -1,7 +1,7 @@
 import { isApp, isBrowser, isDesktop, Keys } from "@tutao/app-env"
 import { $Promisable, assertNotNull, groupByAndMap, isEmpty, neverNull, promiseMap } from "@tutao/utils"
 import { InfoLink, lang, TranslationKey } from "../../../ui/utils/LanguageViewModel"
-import { Dialog, DialogType } from "../../../ui/base/Dialog"
+import { Dialog, DialogType } from "../../../common/gui/base/Dialog"
 import m from "mithril"
 import { Button, ButtonType } from "../../../ui/base/Button.js"
 import { progressIcon } from "../../../ui/base/Icon.js"

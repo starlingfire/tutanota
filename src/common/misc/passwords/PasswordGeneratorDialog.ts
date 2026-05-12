@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../gui/base/Dialog"
 import { PasswordGenerator } from "./PasswordGenerator"
 import { Button, ButtonType } from "../../../ui/base/Button.js"
 import { locator } from "../../api/main/CommonLocator"

@@ -8,7 +8,7 @@ import { getElementId, getIds, isSameId, isSameTypeRef, SimpleMoveMailTarget, tu
 import { SearchListView, SearchListViewAttrs } from "./SearchListView"
 import { layout_size } from "../../../ui/size"
 import { SEARCH_MAIL_FIELDS, SearchCategoryTypes } from "../model/SearchUtils"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../../common/gui/base/Dialog"
 import { locator } from "../../../common/api/main/CommonLocator"
 import {
 	assertNotNull,

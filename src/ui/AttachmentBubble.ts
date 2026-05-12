@@ -1,12 +1,12 @@
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
-import { Attachment, hasError } from "../../meta"
+import { hasError } from "../meta"
 import { Button, ButtonType } from "./base/Button.js"
 import { Icons } from "./base/icons/Icons.js"
 import { formatStorageSize } from "./utils/Formatter.js"
 import { defer, DeferredObject, noOp, Thunk } from "@tutao/utils"
 import { modal, ModalComponent } from "./base/Modal.js"
 import { focusNext, focusPrevious, Shortcut } from "./utils/KeyManager.js"
-import { CALENDAR_MIME_TYPE, Keys, MAIL_MIME_TYPES, VCARD_MIME_TYPES } from "@tutao/app-env"
+import { Keys } from "@tutao/app-env"
 import { px } from "./size.js"
 import { AllIcons, Icon } from "./base/Icon.js"
 import { theme } from "./theme.js"
@@ -14,11 +14,11 @@ import { animations, height, opacity, transform, TransformEnum, width } from "./
 import { ease } from "./animation/Easing.js"
 import { getFileBaseName, getFileExtension } from "./utils/FileUtils.js"
 import { getSafeAreaInsetBottom } from "./HtmlUtils.js"
-import { hasError } from "../../meta"
 import { BubbleButton, bubbleButtonHeight, bubbleButtonPadding } from "./base/buttons/BubbleButton.js"
 import { lang } from "./utils/LanguageViewModel.js"
 import { PosRect } from "../native-bridge/shared/PosRect"
-import { isTutanotaFile } from "../entities/tutanota/Utils"
+import { Attachment, isTutanotaFile } from "../entities/tutanota/Utils"
+import { CALENDAR_MIME_TYPE, MAIL_MIME_TYPES, VCARD_MIME_TYPES } from "../base/utils_todo_move_elsewhere/FileConstants"
 
 export enum AttachmentType {
 	GENERIC,

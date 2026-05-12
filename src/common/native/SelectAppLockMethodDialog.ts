@@ -1,4 +1,4 @@
-import { Dialog, DialogType } from "../../ui/base/Dialog.js"
+import { Dialog, DialogType } from "../gui/base/Dialog.js"
 import m, { Children, Component, Vnode } from "mithril"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import type { RadioSelectorAttrs } from "../../ui/base/RadioSelector.js"

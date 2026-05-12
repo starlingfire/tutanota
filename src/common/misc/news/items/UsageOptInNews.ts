@@ -1,7 +1,7 @@
 import { NewsListItem } from "../NewsListItem.js"
 import m, { Children } from "mithril"
 import { InfoLink, lang } from "../../../../ui/utils/LanguageViewModel.js"
-import { Dialog } from "../../../../ui/base/Dialog.js"
+import { Dialog } from "../../../gui/base/Dialog.js"
 import { Button, ButtonAttrs, ButtonType } from "../../../../ui/base/Button.js"
 import { NewsModel } from "../NewsModel.js"
 import { UsageTestModel } from "../../UsageTestModel.js"

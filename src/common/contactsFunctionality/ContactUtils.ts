@@ -13,6 +13,7 @@ import { StructuredRelationship } from "../../native-bridge/common/generatedipc/
 import { StructuredWebsite } from "../../native-bridge/common/generatedipc/StructuredWebsite.js"
 import { parseUrl } from "@tutao/utils"
 import {
+	Contact,
 	ContactAddressType,
 	ContactCustomDateType,
 	ContactMessengerHandleType,
@@ -203,4 +204,11 @@ export function validateBirthdayOfContact(contact: StructuredContact) {
 	} else {
 		return null
 	}
+}
+export function getContactTitle(contact: Contact) {
+	const title = contact.title ? `${contact.title} ` : ""
+	const middleName = contact.middleName != null ? ` ${contact.middleName} ` : " "
+	const fullName = `${contact.firstName}${middleName}${contact.lastName} `
+	const suffix = contact.nameSuffix ?? ""
+	return (title + fullName + suffix).trim()
 }

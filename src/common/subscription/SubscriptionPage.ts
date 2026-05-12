@@ -6,7 +6,7 @@ import { SubscriptionParameters, UpgradeSubscriptionData } from "./UpgradeSubscr
 import { SubscriptionActionButtons } from "./SubscriptionSelector"
 import { Button, ButtonAttrs, ButtonType } from "../../ui/base/Button.js"
 import { getCurrentPaymentInterval, shouldHideBusinessPlans, shouldShowApplePrices, UpgradeType } from "./utils/SubscriptionUtils"
-import { Dialog, DialogType } from "../../ui/base/Dialog"
+import { Dialog, DialogType } from "../gui/base/Dialog"
 import type { WizardPageAttrs, WizardPageN } from "../../ui/base/WizardDialog.js"
 import { emitWizardEvent, WizardEventType } from "../../ui/base/WizardDialog.js"
 import { DefaultAnimationTime } from "../../ui/animation/Animations"

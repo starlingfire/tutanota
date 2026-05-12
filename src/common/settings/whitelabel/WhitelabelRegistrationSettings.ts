@@ -1,7 +1,7 @@
 import m, { Children, Component, Vnode } from "mithril"
 import type { SelectorItemList } from "../../../ui/base/DropDownSelector.js"
 import { DropDownSelector } from "../../../ui/base/DropDownSelector.js"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../gui/base/Dialog"
 import { Icons } from "../../../ui/base/icons/Icons"
 import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
 import { IconButton } from "../../../ui/base/IconButton.js"

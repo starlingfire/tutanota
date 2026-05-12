@@ -8,7 +8,7 @@ import { DropdownChildAttrs } from "./base/Dropdown.js"
 import { Recipient } from "../meta"
 import { RecipientsSearchModel } from "../common/misc/RecipientsSearchModel.js"
 import { getFirstOrThrow, lazy } from "@tutao/utils"
-import { Dialog } from "./base/Dialog.js"
+import { Dialog } from "../common/gui/base/Dialog.js"
 import { SearchDropDown } from "./SearchDropDown.js"
 import { Icons } from "./base/icons/Icons.js"
 import { theme } from "./theme.js"
@@ -111,7 +111,7 @@ export class MailRecipientsTextField implements ClassComponent<MailRecipientsTex
 			},
 			onClick: (recipient: ResolvableRecipient) => {
 				if (recipient.verificationState === PresentableKeyVerificationState.ALERT) {
-					import("./settings/KeyVerificationRecoveryDialog.js").then(
+					import("../common/settings/keymanagement/KeyVerificationRecoveryDialog.js").then(
 						async ({ SenderKeyVerificationRecoveryDialogPages, showSenderKeyVerificationRecoveryDialog }) =>
 							showSenderKeyVerificationRecoveryDialog(await recipient.resolve(), SenderKeyVerificationRecoveryDialogPages.INFO),
 					)

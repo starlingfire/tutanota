@@ -15,7 +15,7 @@ import { locator } from "../../../../common/api/main/CommonLocator.js"
 import { listIdPart } from "../../../../meta"
 import { stringToBase64 } from "@tutao/utils"
 import { calendarLocator } from "../../../calendarLocator.js"
-import { Dialog } from "../../../../ui/base/Dialog.js"
+import { Dialog } from "../../../../common/gui/base/Dialog.js"
 
 import { PosRect } from "../../../../native-bridge/shared/PosRect"
 

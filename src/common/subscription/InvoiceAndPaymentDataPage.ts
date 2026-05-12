@@ -1,5 +1,5 @@
 import m, { Children, Vnode, VnodeDOM } from "mithril"
-import { Dialog, DialogType } from "../../ui/base/Dialog"
+import { Dialog, DialogType } from "../gui/base/Dialog"
 import { lang, type TranslationKey } from "../../ui/utils/LanguageViewModel"
 import type { UpgradeSubscriptionData } from "./UpgradeSubscriptionWizard"
 import { InvoiceDataInput, InvoiceDataInputLocation } from "./InvoiceDataInput"

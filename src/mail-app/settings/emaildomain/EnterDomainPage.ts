@@ -1,7 +1,7 @@
 import m, { Children, Vnode, VnodeDOM } from "mithril"
 import { Autocapitalize, LegacyTextField } from "../../../ui/base/LegacyTextField.js"
 import { isDomainName } from "../../../utils/FormatUtils"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../../common/gui/base/Dialog"
 import type { AddDomainData } from "./AddDomainWizard"
 import type { TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import { lang } from "../../../ui/utils/LanguageViewModel"

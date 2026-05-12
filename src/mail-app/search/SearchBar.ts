@@ -8,7 +8,7 @@ import { assertIsEntity, getElementId, isSameTypeRef, ListElementEntity, sysType
 import type { Shortcut } from "../../ui/utils/KeyManager"
 import { isKeyPressed, keyManager } from "../../ui/utils/KeyManager"
 import { encodeCalendarSearchKey, getRestriction, hasMoreResults } from "./model/SearchUtils"
-import { Dialog } from "../../ui/base/Dialog"
+import { Dialog } from "../../common/gui/base/Dialog"
 import { assertMainOrNode, FULL_INDEXED_TIMESTAMP, isApp, Keys, ProgrammingError } from "@tutao/app-env"
 import { styles } from "../../ui/styles"
 import { client } from "../../app-env/boot/ClientDetector"

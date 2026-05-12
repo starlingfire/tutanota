@@ -8,7 +8,7 @@ export class SpellcheckLanguageDialog {
 	async showSpellcheckLanguageDialog(settingsFacade: SettingsFacade): Promise<string> {
 		const { DesktopConfigKey } = await import("../../app-env/ConfigKeys")
 		const current = await this.getCurrentSpellcheckLanguage()
-		const { Dialog } = await import("../base/Dialog.js")
+		const { Dialog } = await import("../../common/gui/base/Dialog.js")
 		const items = await this.getItems()
 		// this is a language code
 		const newLang = await Dialog.showDropDownSelectionDialog("spelling_label", "language_label", null, items, current)

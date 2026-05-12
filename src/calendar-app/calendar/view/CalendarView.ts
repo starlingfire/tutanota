@@ -27,7 +27,7 @@ import { CalendarAgendaView, CalendarAgendaViewAttrs } from "./CalendarAgendaVie
 import { type CalendarProperties, handleUrlSubscription, showCreateEditCalendarDialog, showEditBirthdayCalendarDialog } from "../gui/EditCalendarDialog.js"
 import { styles } from "../../../ui/styles"
 import { CalendarTimeBasedView, CalendarTimeBasedViewAttrs } from "./CalendarTimeBasedView"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "../../../common/gui/base/Dialog"
 import { component_size, layout_size } from "../../../ui/size"
 import { FolderColumnView } from "../../../ui/FolderColumnView.js"
 import { deviceConfig } from "../../../common/misc/DeviceConfig"

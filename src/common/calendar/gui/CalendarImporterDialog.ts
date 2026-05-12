@@ -2,7 +2,7 @@ import { convertToDataFile, elementIdPart, isSameId, listIdPart, sysTypeRefs, tu
 import { showFileChooser, showNativeFilePicker } from "../../file/FileController.js"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog.js"
 import { ParserError } from "../../misc/parsing/ParserCombinator.js"
-import { Dialog } from "../../../ui/base/Dialog.js"
+import { Dialog } from "../../gui/base/Dialog.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { serializeCalendar } from "../../../calendar-app/calendar/export/CalendarExporter.js"
 import { parseCalendarFile, showEventsImportDialog } from "./CalendarImporter.js"
