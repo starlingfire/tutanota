@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { TutaNotificationHandler } from "../../../../src/common/desktop/sse/TutaNotificationHandler.js"
+import TutaNotificationHandler from "../../../../src/common/desktop/sse/TutaNotificationHandler.js"
 import { WindowManager } from "../../../../src/common/desktop/DesktopWindowManager.js"
 import { CredentialEncryptionMode } from "../../../../src/native-bridge/common/generatedipc/CredentialEncryptionMode.js"
 import { ExtendedNotificationMode } from "../../../../src/native-bridge/common/generatedipc/ExtendedNotificationMode.js"

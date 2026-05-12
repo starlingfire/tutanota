@@ -1,5 +1,4 @@
 import { Request } from "../../../native-bridge/shared/MessageTypes"
-import { TaggedSqlValue } from "../../../meta"
 import { Worker } from "node:worker_threads"
 import { MessageDispatcher } from "../../../native-bridge/shared/MessageDispatcher.js"
 import { SqlCipherCommandNames, WorkerLogCommandNames } from "../sqlworker.js"
@@ -7,6 +6,7 @@ import { NodeWorkerTransport } from "../../../native-bridge/common/threading/Nod
 import { createRequire } from "node:module"
 import { objToError } from "../../api/common/utils/ErrorUtils"
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { TaggedSqlValue } from "../../../local-store/types"
 
 const TAG = "[WorkerSqlCipher]"
 

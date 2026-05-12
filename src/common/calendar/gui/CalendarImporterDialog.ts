@@ -1,4 +1,4 @@
-import { convertToDataFile, elementIdPart, isSameId, listIdPart, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
+import { elementIdPart, isSameId, listIdPart } from "@tutao/meta"
 import { showFileChooser, showNativeFilePicker } from "../../file/FileController.js"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog.js"
 import { ParserError } from "../../misc/parsing/ParserCombinator.js"
@@ -15,6 +15,9 @@ import { EventAlarmsTuple, EventImportRejectionReason, ParsedEvent, sortOutParse
 import { CalendarInfoBase } from "../../../calendar-app/calendar/model/CalendarModel"
 import { isApp } from "@tutao/app-env"
 import { CALENDAR_MIME_TYPE } from "../../../base/utils_todo_move_elsewhere/FileConstants"
+import { CalendarEvent, CalendarEventTypeRef, CalendarGroupRoot, createFile } from "@tutao/entities/tutanota"
+import { convertToDataFile } from "../../api/worker/utils/DataFile"
+import { UserAlarmInfo, UserAlarmInfoTypeRef } from "@tutao/entities/sys"
 
 /**
  * show an error dialog detailing the reason and amount for events that failed to import
@@ -119,7 +122,7 @@ export async function exportCalendar(calendarName: string, groupRoot: CalendarGr
 			const eventsWithAlarms = await promiseMap(allEvents, async (event: CalendarEvent) => {
 				const thisUserAlarms = event.alarmInfos.filter((alarmInfoId) => isSameId(userAlarmInfos, listIdPart(alarmInfoId)))
 				if (thisUserAlarms.length === 0) return { event, alarms: [] }
-				const alarms = await locator.entityClient.loadMultiple(sysTypeRefs.UserAlarmInfoTypeRef, userAlarmInfos, thisUserAlarms.map(elementIdPart))
+				const alarms = await locator.entityClient.loadMultiple(UserAlarmInfoTypeRef, userAlarmInfos, thisUserAlarms.map(elementIdPart))
 				return { event, alarms }
 			})
 			return await exportCalendarEvents(calendarName, eventsWithAlarms, now, zone)
@@ -131,7 +134,7 @@ function exportCalendarEvents(
 	calendarName: string,
 	events: Array<{
 		event: CalendarEvent
-		alarms: Array<sysTypeRefs.UserAlarmInfo>
+		alarms: Array<UserAlarmInfo>
 	}>,
 	now: Date,
 	zone: string,

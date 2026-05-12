@@ -1,15 +1,15 @@
 import * as restError from "@tutao/rest-client/error"
 import { ProgressMonitorDelegate } from "./ProgressMonitorDelegate.js"
-import { purgeSyncMetrics, syncMetrics } from "../../../utils/SyncMetrics"
-import { entityUpdateUtils } from "../../../meta"
+import { purgeSyncMetrics, syncMetrics } from "@tutao/utils"
+import { EntityUpdateData, getLogStringForEntityEvent } from "../../../instance-pipeline/EntityUpdateUtils"
 
 export type QueuedBatch = {
-	events: readonly entityUpdateUtils.EntityUpdateData[]
+	events: readonly EntityUpdateData[]
 	groupId: Id
 	batchId: Id
 }
 
-type WritableQueuedBatch = QueuedBatch & { events: entityUpdateUtils.EntityUpdateData[] }
+type WritableQueuedBatch = QueuedBatch & { events: EntityUpdateData[] }
 
 type QueueAction = (nextElement: QueuedBatch) => Promise<void>
 
@@ -50,7 +50,7 @@ export class EventQueue {
 	/**
 	 * @return whether the batch was added (not optimized away)
 	 */
-	add(batchId: Id, groupId: Id, newEvents: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): boolean {
+	add(batchId: Id, groupId: Id, newEvents: ReadonlyArray<EntityUpdateData>): boolean {
 		const newBatch: WritableQueuedBatch = {
 			events: [],
 			groupId,
@@ -104,8 +104,8 @@ export class EventQueue {
 						"EventQueue",
 						this.tag,
 						"error",
-						next.events.map(function (event: entityUpdateUtils.EntityUpdateData): string {
-							return entityUpdateUtils.getLogStringForEntityEvent(event)
+						next.events.map(function (event: EntityUpdateData): string {
+							return getLogStringForEntityEvent(event)
 						}),
 						e,
 					)
@@ -116,8 +116,8 @@ export class EventQueue {
 						console.error(
 							"Uncaught EventQueue error!",
 							e,
-							next.events.map(function (event: entityUpdateUtils.EntityUpdateData): string {
-								return entityUpdateUtils.getLogStringForEntityEvent(event)
+							next.events.map(function (event: EntityUpdateData): string {
+								return getLogStringForEntityEvent(event)
 							}),
 						)
 					}

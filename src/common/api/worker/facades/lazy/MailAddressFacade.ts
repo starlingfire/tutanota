@@ -1,14 +1,38 @@
-import { sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../../../../meta"
 import { assertWorkerOrNode, ProgrammingError } from "@tutao/app-env"
 import { IServiceExecutor } from "../../../../../network/ServiceRequest.js"
 import { UserFacade } from "../../../../../base/facades/UserFacade.js"
 import { EntityClient } from "../../../../../network/EntityClient.js"
-import { assertNotNull, delay, findAndRemove, getFirstOrThrow, KeyVersion, ofClass } from "@tutao/utils"
+import { assertNotNull, DateProvider, delay, findAndRemove, getFirstOrThrow, KeyVersion, ofClass } from "@tutao/utils"
 import { getEnabledMailAddressesForGroupInfo } from "../../../../../network/GroupUtils.js"
 import * as restError from "@tutao/rest-client/error"
 import { AdminKeyLoaderFacade } from "../../../../../base/crypto/AdminKeyLoaderFacade"
-import { DateProvider } from "../../../../../utils/DateProvider"
 import { VersionedKey } from "@tutao/crypto"
+import {
+	ChangePrimaryAddressService,
+	createChangePrimaryAddressServicePutIn,
+	createMailAddressProperties,
+	createMailboxProperties,
+	MailboxGroupRoot,
+	MailboxGroupRootTypeRef,
+	MailboxProperties,
+	MailboxPropertiesTypeRef,
+} from "@tutao/entities/tutanota"
+import {
+	createDomainMailAddressAvailabilityData,
+	createMailAddressAliasGetIn,
+	createMailAddressAliasServiceData,
+	createMailAddressAliasServiceDataDelete,
+	createMultipleMailAddressAvailabilityData,
+	createStringWrapper,
+	DomainMailAddressAvailabilityService,
+	GroupInfo,
+	GroupInfoTypeRef,
+	GroupTypeRef,
+	MailAddressAliasService,
+	MailAddressAliasServiceReturn,
+	MultipleMailAddressAvailabilityService,
+	UserTypeRef,
+} from "@tutao/entities/sys"
 
 assertWorkerOrNode()
 
@@ -119,9 +143,9 @@ export class MailAddressFacade {
 	/**
 	 * For legacy accounts the given userGroupId is ignored since the alias counters are for the customer
 	 */
-	getAliasCounters(userGroupId: Id): Promise<sysTypeRefs.MailAddressAliasServiceReturn> {
-		const data = sysTypeRefs.createMailAddressAliasGetIn({ targetGroup: userGroupId })
-		return this.serviceExecutor.get(sysServices.MailAddressAliasService, data)
+	getAliasCounters(userGroupId: Id): Promise<MailAddressAliasServiceReturn> {
+		const data = createMailAddressAliasGetIn({ targetGroup: userGroupId })
+		return this.serviceExecutor.get(MailAddressAliasService, data)
 	}
 
 	/**
@@ -130,22 +154,22 @@ export class MailAddressFacade {
 	 */
 	async isMailAddressAvailable(mailAddress: string, signupToken?: string): Promise<boolean> {
 		if (this.userFacade.isFullyLoggedIn()) {
-			const data = sysTypeRefs.createDomainMailAddressAvailabilityData({ mailAddress })
+			const data = createDomainMailAddressAvailabilityData({ mailAddress })
 			if (!(await this.availabilityBucket.nextToken())) {
 				// another check came in while we were waiting
 				return false
 			}
-			const availability = await this.serviceExecutor.get(sysServices.DomainMailAddressAvailabilityService, data)
+			const availability = await this.serviceExecutor.get(DomainMailAddressAvailabilityService, data)
 			return availability.available
 		} else if (signupToken != null) {
-			const data = sysTypeRefs.createMultipleMailAddressAvailabilityData({
+			const data = createMultipleMailAddressAvailabilityData({
 				signupToken,
-				mailAddresses: [sysTypeRefs.createStringWrapper({ value: mailAddress })],
+				mailAddresses: [createStringWrapper({ value: mailAddress })],
 			})
 			if (!(await this.availabilityBucket.nextToken())) {
 				return false
 			}
-			const result = await this.serviceExecutor.get(sysServices.MultipleMailAddressAvailabilityService, data)
+			const result = await this.serviceExecutor.get(MultipleMailAddressAvailabilityService, data)
 			return getFirstOrThrow(result.availabilities).available
 		} else {
 			throw new ProgrammingError("tried to get mail address availability while not fully logged in without a signup token")
@@ -159,11 +183,11 @@ export class MailAddressFacade {
 	 * Can only be done by an admin.
 	 */
 	async addMailAlias(targetGroupId: Id, alias: string): Promise<void> {
-		const data = sysTypeRefs.createMailAddressAliasServiceData({
+		const data = createMailAddressAliasServiceData({
 			group: targetGroupId,
 			mailAddress: alias,
 		})
-		await this.serviceExecutor.post(sysServices.MailAddressAliasService, data)
+		await this.serviceExecutor.post(MailAddressAliasService, data)
 	}
 
 	/**
@@ -175,12 +199,12 @@ export class MailAddressFacade {
 	 * Can only be done by an admin.
 	 */
 	async setMailAliasStatus(targetGroupId: Id, alias: string, restore: boolean): Promise<void> {
-		const deleteData = sysTypeRefs.createMailAddressAliasServiceDataDelete({
+		const deleteData = createMailAddressAliasServiceDataDelete({
 			mailAddress: alias,
 			restore,
 			group: targetGroupId,
 		})
-		await this.serviceExecutor.delete(sysServices.MailAddressAliasService, deleteData)
+		await this.serviceExecutor.delete(MailAddressAliasService, deleteData)
 	}
 
 	async setPrimaryMailAddress(userId: Id, address: string): Promise<void> {
@@ -188,7 +212,7 @@ export class MailAddressFacade {
 			address,
 			user: userId,
 		})
-		await this.serviceExecutor.put(tutanotaServices.ChangePrimaryAddressService, data)
+		await this.serviceExecutor.put(ChangePrimaryAddressService, data)
 	}
 
 	/**
@@ -271,14 +295,14 @@ export class MailAddressFacade {
 		return this.updateMailboxProperties(mailboxProperties, viaUser)
 	}
 
-	private async loadUserGroupInfo(userId: Id): Promise<sysTypeRefs.GroupInfo> {
-		const user = await this.nonCachingEntityClient.load(sysTypeRefs.UserTypeRef, userId)
-		return await this.nonCachingEntityClient.load(sysTypeRefs.GroupInfoTypeRef, user.userGroup.groupInfo)
+	private async loadUserGroupInfo(userId: Id): Promise<GroupInfo> {
+		const user = await this.nonCachingEntityClient.load(UserTypeRef, userId)
+		return await this.nonCachingEntityClient.load(GroupInfoTypeRef, user.userGroup.groupInfo)
 	}
 
-	private async loadMailGroupInfo(groupId: Id): Promise<sysTypeRefs.GroupInfo> {
-		const group = await this.nonCachingEntityClient.load(sysTypeRefs.GroupTypeRef, groupId)
-		return await this.nonCachingEntityClient.load(sysTypeRefs.GroupInfoTypeRef, group.groupInfo)
+	private async loadMailGroupInfo(groupId: Id): Promise<GroupInfo> {
+		const group = await this.nonCachingEntityClient.load(GroupTypeRef, groupId)
+		return await this.nonCachingEntityClient.load(GroupInfoTypeRef, group.groupInfo)
 	}
 
 	private async createMailboxProperties(mailboxGroupRoot: MailboxGroupRoot, groupKey: VersionedKey): Promise<Id> {

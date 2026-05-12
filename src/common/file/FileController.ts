@@ -1,12 +1,8 @@
 import { Dialog } from "../gui/base/Dialog.js"
-import { convertToDataFile, createDataFile, createReferencingInstance, DataFile, DownloadableFileEntity, FileReference } from "../../meta"
-import { assertMainOrNode, isApp } from "@tutao/app-env"
+import { assertMainOrNode, BrowserType, client, isApp } from "@tutao/app-env"
 import { assertNotNull, filterInt, neverNull, newPromise, promiseMap } from "@tutao/utils"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
-import { BrowserType } from "../../app-env/boot/ClientConstants.js"
-import { client } from "../../app-env/boot/ClientDetector.js"
 import { deduplicateFilenames, sanitizeFilename } from "../../ui/utils/FileUtils"
-
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade.js"
 import * as restError from "@tutao/rest-client/error"
 import { CryptoError } from "@tutao/crypto/error"
@@ -15,8 +11,10 @@ import { PermissionError } from "../api/common/error/PermissionError.js"
 import { FileNotFoundError } from "../api/common/error/FileNotFoundError.js"
 import { isOfflineError } from "../../network/error/NetworkErrorUtils"
 import { ArchiveDataType } from "@tutao/entities/sys"
-import { WebFile } from "../../entities/tutanota/Utils"
-import { TransferId } from "../../entities/drive/Utils"
+import { DataFile, FileReference, WebFile } from "@tutao/entities/tutanota"
+import { TransferId } from "@tutao/entities/drive"
+import { convertToDataFile, createDataFile } from "../api/worker/utils/DataFile"
+import { createReferencingInstance, DownloadableFileEntity } from "@tutao/entities/storage"
 
 assertMainOrNode()
 

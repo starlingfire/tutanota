@@ -1,5 +1,5 @@
-import { DownloadableFileEntity } from "../../../../entities/storage/BlobUtils"
-import { DataFile } from "../../../../entities/tutanota/MailBundle"
+import { DownloadableFileEntity } from "@tutao/entities/storage"
+import { DataFile } from "@tutao/entities/tutanota"
 
 export function createDataFile(name: string, mimeType: string, data: Uint8Array, cid?: string): DataFile {
 	return {

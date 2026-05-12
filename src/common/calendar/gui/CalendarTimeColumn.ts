@@ -8,7 +8,7 @@ import { styles } from "../../../ui/styles"
 import { CalendarTimeCell, CalendarTimeCellAttrs, CellActionHandler } from "./CalendarTimeCell"
 import { TimeBadge, TimeBadgeAttrs, TimeBadgeVarient } from "./TimeBadge"
 import { TimeIndicator } from "./TimeIndicator"
-import { clone } from "../../../meta"
+import { clone } from "@tutao/meta"
 
 export interface CalendarTimeColumnAttrs {
 	intervals: Array<Time>

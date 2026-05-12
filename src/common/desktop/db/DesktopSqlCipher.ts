@@ -4,7 +4,8 @@ import { CryptoError } from "@tutao/crypto/error"
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { OfflineDbClosedError } from "../../api/common/error/OfflineDbClosedError.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { TaggedSqlValue, tagSqlObject, untagSqlValue } from "../../../meta"
+import { TaggedSqlValue } from "../../../local-store/types"
+import { tagSqlObject, untagSqlValue } from "../../../local-store/SqlValue"
 
 export class DesktopSqlCipher implements SqlCipherFacade {
 	private _db: Database | null = null

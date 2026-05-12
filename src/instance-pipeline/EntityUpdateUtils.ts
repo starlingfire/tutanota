@@ -1,8 +1,17 @@
-import { BlobElementEntity, ListElementEntity, OperationType, ServerModelParsedInstance, SomeEntity } from "../meta/EntityTypes.js"
+import {
+	AppName,
+	BlobElementEntity,
+	getTypeString,
+	isSameId,
+	isSameTypeRef,
+	ListElementEntity,
+	OperationType,
+	ServerModelParsedInstance,
+	SomeEntity,
+	TypeRef,
+} from "@tutao/meta"
 import { Nullable } from "@tutao/utils"
-import { isSameId } from "../meta/EntityUtils.js"
-import { AppName, getTypeString, isSameTypeRef, TypeRef } from "../meta/TypeRef.js"
-import { EntityUpdate, Patch } from "../entities/sys/TypeRefs"
+import { EntityUpdate, Patch } from "@tutao/entities/sys"
 
 /**
  * A type similar to {@link EntityUpdate} but mapped to make it easier to work with.

@@ -1,7 +1,6 @@
 import { IndexerCore } from "../../../mail-app/workerUtils/index/IndexerCore"
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { sql } from "../../../local-store/Sql"
-import { TaggedSqlValue } from "../../../meta"
 import { lazyAsync, noOp } from "@tutao/utils"
 import { EphemeralCacheStorage } from "./rest/EphemeralCacheStorage"
 import { IndexingNotSupportedError } from "../common/error/IndexingNotSupportedError"
@@ -9,6 +8,7 @@ import { InvalidDatabaseStateError } from "../common/error/InvalidDatabaseStateE
 import { MailIndexer } from "../../../mail-app/workerUtils/index/MailIndexer"
 import { OfflineDbClosedError } from "../common/error/OfflineDbClosedError"
 import { LastProcessedEventBatchProvider } from "../../../network/LastProcessedEventBatchProvider"
+import { TaggedSqlValue } from "../../../local-store/types"
 
 export class IndexedDbLastProcessedEventBatchStorageFacade implements LastProcessedEventBatchProvider {
 	constructor(

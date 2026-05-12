@@ -1,5 +1,5 @@
 import { assertMainOrNode, ShareCapability } from "@tutao/app-env"
-import { elementIdPart, entityUpdateUtils, getEtId, listIdPart, sortCompareById, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
+import { elementIdPart, getEtId, listIdPart, sortCompareById } from "../../meta"
 import { assertNotNull, cleanMailAddress, first, getFirstOrThrow, isNotNull, LazyLoaded, ofClass, promiseMap } from "@tutao/utils"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
@@ -11,13 +11,24 @@ import { DbError } from "../api/common/error/DbError.js"
 import * as restError from "@tutao/rest-client/error"
 
 import { ContactSearchFacade } from "../../mail-app/workerUtils/index/ContactSearchFacade"
+import {
+	Contact,
+	ContactList,
+	ContactListGroupRoot,
+	ContactListGroupRootTypeRef,
+	ContactListTypeRef,
+	ContactTypeRef,
+	UserSettingsGroupRootTypeRef,
+} from "@tutao/entities/tutanota"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../instance-pipeline/EntityUpdateUtils"
+import { Group, GroupInfo, GroupInfoTypeRef, GroupMembership, GroupTypeRef } from "@tutao/entities/sys"
 
 assertMainOrNode()
 
 export type ContactListInfo = {
 	name: string
-	groupInfo: sysTypeRefs.GroupInfo
-	group: sysTypeRefs.Group
+	groupInfo: GroupInfo
+	group: Group
 	groupRoot: ContactListGroupRoot
 	isOwner: boolean
 	canEdit: boolean
@@ -157,9 +168,7 @@ export class ContactModel {
 		const contactListMemberships = userController.getContactListMemberships()
 		const contactListInfo = (
 			await promiseMap(
-				await promiseMap(contactListMemberships, (rlm: sysTypeRefs.GroupMembership) =>
-					this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, rlm.groupInfo),
-				),
+				await promiseMap(contactListMemberships, (rlm: GroupMembership) => this.entityClient.load(GroupInfoTypeRef, rlm.groupInfo)),
 				// need to catch both NotFoundError and NotAuthorizedError, as we might still have a membership for a short time
 				// when the group root is already deleted, or we deleted our membership
 				(groupInfo) =>
@@ -172,8 +181,8 @@ export class ContactModel {
 		this.contactListInfo(contactListInfo)
 	}
 
-	private async getContactListInfo(groupInfo: sysTypeRefs.GroupInfo): Promise<ContactListInfo> {
-		const group = await this.entityClient.load(sysTypeRefs.GroupTypeRef, groupInfo.group)
+	private async getContactListInfo(groupInfo: GroupInfo): Promise<ContactListInfo> {
+		const group = await this.entityClient.load(GroupTypeRef, groupInfo.group)
 		const groupRoot = await this.entityClient.load(ContactListGroupRootTypeRef, groupInfo.group)
 		const userController = this.loginController.getUserController()
 		const { getSharedGroupName } = await import("../sharing/GroupUtils.js")
@@ -189,19 +198,19 @@ export class ContactModel {
 		}
 	}
 
-	private readonly entityEventsReceived: entityUpdateUtils.EntityEventsListener = {
-		onEntityUpdatesReceived: async (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: Id): Promise<void> => {
+	private readonly entityEventsReceived: EntityEventsListener = {
+		onEntityUpdatesReceived: async (updates: ReadonlyArray<EntityUpdateData>, eventOwnerGroupId: Id): Promise<void> => {
 			for (const update of updates) {
 				if (
 					this.loginController.getUserController().isUpdateForLoggedInUserInstance(update, eventOwnerGroupId) ||
-					entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update) ||
-					entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.GroupInfoTypeRef, update)
+					isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update) ||
+					isUpdateForTypeRef(GroupInfoTypeRef, update)
 				) {
 					await this.loadContactLists()
 				}
 			}
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 }
 

@@ -1,24 +1,24 @@
 import { CustomCacheHandler } from "../../../../../local-store/CustomCacheHandler"
-import { isSameId, sysTypeRefs } from "../../../../../meta"
+import { isSameId } from "@tutao/meta"
 import { difference } from "@tutao/utils"
 import { SpamClassifierStorageFacade } from "../../facades/lazy/SpamClassifierStorageFacade"
-import { GroupType } from "@tutao/app-env"
 import { CacheStorage } from "../../../../../local-store/CacheStorage"
+import { GroupType, User, UserTypeRef } from "@tutao/entities/sys"
 
 /**
  * Handles tracking dropped memberships for users by clearing entities the user no longer has access to.
  */
-export class CustomUserCacheHandler implements CustomCacheHandler<sysTypeRefs.User> {
+export class CustomUserCacheHandler implements CustomCacheHandler<User> {
 	constructor(
 		private readonly storage: CacheStorage,
 		private readonly spamClassifierStorageFacade?: SpamClassifierStorageFacade,
 	) {}
 
-	async onBeforeCacheUpdate(newUser: sysTypeRefs.User) {
+	async onBeforeCacheUpdate(newUser: User) {
 		const id = newUser._id
 		const currentId = this.storage.getUserId()
 		if (isSameId(currentId, id)) {
-			const oldUser = await this.storage.get(sysTypeRefs.UserTypeRef, null, id)
+			const oldUser = await this.storage.get(UserTypeRef, null, id)
 			if (oldUser == null) {
 				return
 			}

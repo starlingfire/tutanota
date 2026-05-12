@@ -1,9 +1,9 @@
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
-import { TaggedSqlValue } from "../../../meta"
 import { ProgrammingError } from "@tutao/app-env"
 import { log } from "../DesktopLog.js"
 import { OfflineDbClosedError } from "../../api/common/error/OfflineDbClosedError.js"
 import { OfflineDbRefCounter } from "./OfflineDbRefCounter.js"
+import { TaggedSqlValue } from "../../../local-store/types"
 
 const TAG = "[PerWindowSqlCipherFacade]"
 

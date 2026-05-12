@@ -3,10 +3,11 @@ import { Database } from "@signalapp/sqlcipher"
 import fs from "node:fs"
 import { OfflineDbClosedError } from "../../api/common/error/OfflineDbClosedError.js"
 import { CryptoError } from "@tutao/crypto/error"
-import { SqlValue } from "../../../meta"
-import { CredentialEncryptionMode, CredentialType } from "@tutao/app-env"
+import { CredentialEncryptionMode } from "@tutao/app-env"
 import { UntaggedQuery, usql } from "../../../local-store/Sql.js"
 import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/PersistedCredentials.js"
+import { CredentialType } from "@tutao/network/types"
+import { SqlValue } from "../../../local-store/types"
 
 const TableDefinitions = Object.freeze({
 	meta: "key TEXT NOT NULL, value",

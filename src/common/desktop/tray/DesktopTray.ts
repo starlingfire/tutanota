@@ -6,7 +6,7 @@ import type { DesktopNotifier } from "../notifications/DesktopNotifier"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import { MacTray } from "./MacTray"
 import { NonMacTray } from "./NonMacTray"
-import { BuildConfigKey, DesktopConfigKey } from "../../../app-env/ConfigKeys"
+import { BuildConfigKey, DesktopConfigKey } from "@tutao/app-env"
 import { log } from "../DesktopLog.js"
 
 export interface PlatformTray {

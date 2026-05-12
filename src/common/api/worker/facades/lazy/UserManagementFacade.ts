@@ -1,5 +1,4 @@
-import { assertWorkerOrNode, Const, GroupType } from "@tutao/app-env"
-import { sysServices, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../../../../meta"
+import { assertWorkerOrNode, Const } from "@tutao/app-env"
 import { freshVersioned, getFirstOrThrow, neverNull } from "@tutao/utils"
 import type { GroupManagementFacade } from "../../../../../base/facades/lazy/GroupManagementFacade.js"
 import { LoginFacade } from "../../../../../base/facades/LoginFacade.js"
@@ -11,7 +10,6 @@ import {
 	aes256RandomKey,
 	AesKey,
 	createAuthVerifier,
-	DEFAULT_KDF_TYPE,
 	encryptKey,
 	generateRandomSalt,
 	random,
@@ -26,6 +24,9 @@ import { RecoverCodeFacade, RecoverData } from "../../../../../base/facades/lazy
 import { AdminKeyLoaderFacade } from "../../../../../base/crypto/AdminKeyLoaderFacade"
 import { IdentityKeyCreator } from "../../../../../base/crypto/IdentityKeyCreator"
 import { CounterType } from "@tutao/entities/monitor"
+import { createResetPasswordPostIn, createUserDataDelete, GroupType, ResetPasswordService, User, UserService } from "@tutao/entities/sys"
+import { createUserAccountCreateData, createUserAccountUserData, UserAccountService, UserAccountUserData } from "@tutao/entities/tutanota"
+import { DEFAULT_KDF_TYPE } from "../../../../../base/crypto/Constants"
 
 assertWorkerOrNode()
 
@@ -44,14 +45,14 @@ export class UserManagementFacade {
 		private readonly identityKeyCreator: IdentityKeyCreator,
 	) {}
 
-	async changeUserPassword(user: sysTypeRefs.User, newPassword: string): Promise<void> {
+	async changeUserPassword(user: User, newPassword: string): Promise<void> {
 		const userGroupKey = await this.adminKeyLoaderFacade.getCurrentGroupKeyViaAdminEncGKey(user.userGroup.group)
 		const salt = generateRandomSalt()
 		const kdfType = DEFAULT_KDF_TYPE
 		const passwordKey = await this.loginFacade.deriveUserPassphraseKey({ kdfType, passphrase: newPassword, salt })
 		const pwEncUserGroupKey = encryptKey(passwordKey, userGroupKey.object)
 		const passwordVerifier = createAuthVerifier(passwordKey)
-		const data = sysTypeRefs.createResetPasswordPostIn({
+		const data = createResetPasswordPostIn({
 			user: user._id,
 			salt,
 			verifier: passwordVerifier,
@@ -59,10 +60,10 @@ export class UserManagementFacade {
 			kdfVersion: kdfType,
 			userGroupKeyVersion: String(userGroupKey.version),
 		})
-		await this.serviceExecutor.post(sysServices.ResetPasswordService, data)
+		await this.serviceExecutor.post(ResetPasswordService, data)
 	}
 
-	async changeAdminFlag(user: sysTypeRefs.User, admin: boolean): Promise<void> {
+	async changeAdminFlag(user: User, admin: boolean): Promise<void> {
 		const adminGroupId = this.userFacade.getGroupId(GroupType.Admin)
 
 		if (admin) {
@@ -72,18 +73,18 @@ export class UserManagementFacade {
 		}
 	}
 
-	async readUsedUserStorage(user: sysTypeRefs.User): Promise<number> {
+	async readUsedUserStorage(user: User): Promise<number> {
 		const counterValue = await this.counters.readCounterValue(CounterType.UserStorageLegacy, neverNull(user.customer), user.userGroup.group)
 		return Number(counterValue)
 	}
 
-	async deleteUser(user: sysTypeRefs.User, restore: boolean): Promise<void> {
-		const data = sysTypeRefs.createUserDataDelete({
+	async deleteUser(user: User, restore: boolean): Promise<void> {
+		const data = createUserDataDelete({
 			user: user._id,
 			restore,
 			date: Const.CURRENT_DATE,
 		})
-		await this.serviceExecutor.delete(sysServices.UserService, data)
+		await this.serviceExecutor.delete(UserService, data)
 	}
 
 	async createUser(
@@ -127,7 +128,7 @@ export class UserManagementFacade {
 				this.recoverCodeFacade.generateRecoveryCode(userGroupKey),
 			),
 		})
-		const { userGroup } = await this.serviceExecutor.post(tutanotaServices.UserAccountService, data)
+		const { userGroup } = await this.serviceExecutor.post(UserAccountService, data)
 
 		await this.identityKeyCreator.createIdentityKeyPair(
 			userGroup,

@@ -1,41 +1,18 @@
 import type { CryptoFacade } from "../../../../../base/crypto/CryptoFacade.js"
 import {
 	containsId,
-	DataFile,
 	elementIdPart,
 	Entity,
-	entityUpdateUtils,
-	FileReference,
 	getElementId,
 	getLetId,
 	getListId,
 	isSameId,
 	isSameTypeRef,
 	listIdPart,
-	monitorServices,
-	monitorTypeRefs,
-	PartialRecipient,
-	Recipient,
-	RecipientList,
-	RecipientType,
-	SimpleMoveMailTarget,
-	StrippedEntity,
-	sysTypeRefs,
-	tutanotaServices,
-	tutanotaTypeRefs,
-} from "../../../../../meta"
-import {
-	assertWorkerOrNode,
-	CryptoProtocolVersion,
-	EncryptionAuthStatus,
-	GroupType,
-	isApp,
-	isDesktop,
-	MailAuthenticationStatus,
 	OperationType,
-	ProgrammingError,
-	PublicKeyIdentifierType,
-} from "@tutao/app-env"
+	StrippedEntity,
+} from "@tutao/meta"
+import { assertWorkerOrNode, CryptoProtocolVersion, EncryptionAuthStatus, isApp, isDesktop, MailAuthenticationStatus, ProgrammingError } from "@tutao/app-env"
 import {
 	Aes128Key,
 	aes256RandomKey,
@@ -45,12 +22,11 @@ import {
 	cryptoUtils,
 	CryptoWrapper,
 	decryptKey,
-	DEFAULT_KDF_TYPE,
 	encryptKey,
 	generateRandomSalt,
-	KdfType,
 	keyToUint8Array,
 	murmurHash,
+	PublicKeyIdentifierType,
 	random,
 	sha256Hash,
 	VersionedKey,
@@ -93,19 +69,113 @@ import { VerifiedPublicEncryptionKey } from "../../../../../base/facades/lazy/Ke
 import { UnencryptedProcessInboxDatum } from "../../../../../mail-app/mail/model/ProcessInboxHandler"
 import { UnencryptedPopulateClientSpamTrainingDatum } from "../../../../../mail-app/workerUtils/spamClassification/SpamClassifierDataDealer"
 import { createSpamMailDatum, SpamMailProcessor } from "../../../common/utils/spamClassificationUtils/SpamMailProcessor"
-import { ArchiveDataType, SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/entities/sys"
-import { CounterType } from "@tutao/entities/monitor"
 import {
+	ArchiveDataType,
+	BlobReferenceTokenWrapper,
+	createGeneratedIdWrapper,
+	ExternalUserReference,
+	ExternalUserReferenceTypeRef,
+	GroupInfoTypeRef,
+	GroupRootTypeRef,
+	GroupType,
+	GroupTypeRef,
+	InstanceSessionKey,
+	SYSTEM_GROUP_MAIL_ADDRESS,
+	User,
+	UserTypeRef,
+} from "@tutao/entities/sys"
+import { CounterService, CounterType, createWriteCounterData } from "@tutao/entities/monitor"
+import {
+	ApplyLabelService,
+	Contact,
 	ConversationType,
+	createApplyLabelServicePostIn,
+	createAttachmentKeyData,
+	createCreateExternalUserGroupData,
+	createCreateMailFolderData,
+	createDeleteMailData,
+	createDeleteMailFolderData,
+	createDraftAttachment,
+	createDraftCreateData,
+	createDraftData,
+	createDraftRecipient,
+	createDraftUpdateData,
+	createEncryptedMailAddress,
+	createExternalUserData,
+	createListUnsubscribeData,
+	createManageLabelServiceDeleteIn,
+	createManageLabelServiceLabelData,
+	createManageLabelServicePostIn,
+	createMoveMailData,
+	createNewDraftAttachment,
+	createPopulateClientSpamTrainingDataPostIn,
+	createPopulateClientSpamTrainingDatum,
+	createProcessInboxDatum,
+	createProcessInboxPostIn,
+	createReportMailPostData,
+	createResolveConversationsServiceGetIn,
+	createSecureExternalRecipientKeyData,
+	createSendDraftData,
+	createSendDraftDeleteIn,
+	createSendDraftParameters,
+	createSimpleMoveMailPostIn,
+	createUnreadMailStatePostIn,
+	createUpdateMailFolderData,
+	DataFile,
+	DraftAttachment,
+	DraftRecipient,
+	DraftService,
+	EncryptedMailAddress,
+	ExternalUserService,
+	File,
+	FileReference,
+	FileTypeRef,
+	InternalRecipientKeyData,
+	InternalRecipientKeyDataTypeRef,
+	isDataFile,
+	isFileReference,
+	ListUnsubscribeService,
+	Mail,
+	MailDetails,
+	MailDetailsBlobTypeRef,
+	MailDetailsDraftTypeRef,
+	MailFolderService,
 	MailMethod,
 	MailReportType,
+	MailService,
+	MailSet,
 	MailSetKind,
+	MailTypeRef,
+	ManageLabelService,
 	MAX_NBR_OF_CONVERSATIONS,
 	MAX_NBR_OF_MAILS_SYNC_OPERATION,
+	MovedMails,
+	MoveMailService,
+	PartialRecipient,
 	PhishingMarkerStatus,
+	PopulateClientSpamTrainingDataService,
+	PopulateClientSpamTrainingDatum,
+	ProcessInboxDatum,
+	ProcessInboxService,
+	Recipient,
+	RecipientList,
+	RecipientType,
+	ReportedMailFieldMarker,
 	ReportedMailFieldType,
+	ReportMailService,
+	ResolveConversationsService,
+	SendDraftParameters,
+	SendDraftReturn,
+	SendDraftService,
+	SimpleMoveMailService,
+	SymEncInternalRecipientKeyData,
+	SymEncInternalRecipientKeyDataTypeRef,
+	TutanotaPropertiesTypeRef,
+	UnreadMailStateService,
 } from "@tutao/entities/tutanota"
-import { isDataFile, isFileReference } from "../../../../../entities/tutanota/Utils"
+import { DEFAULT_KDF_TYPE, KdfType } from "../../../../../base/crypto/Constants.js"
+import { SimpleMoveMailTarget } from "../../../../../mail-app/mail/MailUtils"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../../../../instance-pipeline/EntityUpdateUtils"
 
 assertWorkerOrNode()
 type Attachments = ReadonlyArray<File | DataFile | FileReference>
@@ -170,7 +240,7 @@ export class MailFacade {
 			ownerGroup: ownerGroupId,
 			ownerKeyVersion: ownerEncSessionKey.encryptingKeyVersion.toString(),
 		})
-		await this.serviceExecutor.post(tutanotaServices.MailFolderService, newFolder, { sessionKey: sk })
+		await this.serviceExecutor.post(MailFolderService, newFolder, { sessionKey: sk })
 	}
 
 	/**
@@ -208,7 +278,7 @@ export class MailFacade {
 				folder: folder._id,
 				newParent: newParent,
 			})
-			await this.serviceExecutor.put(tutanotaServices.MailFolderService, updateFolder)
+			await this.serviceExecutor.put(MailFolderService, updateFolder)
 		}
 	}
 
@@ -264,7 +334,7 @@ export class MailFacade {
 			}),
 			ownerKeyVersion: ownerEncSessionKey.encryptingKeyVersion.toString(),
 		})
-		const createDraftReturn = await this.serviceExecutor.post(tutanotaServices.DraftService, service, { sessionKey: sk })
+		const createDraftReturn = await this.serviceExecutor.post(DraftService, service, { sessionKey: sk })
 		return this.entityClient.load(MailTypeRef, createDraftReturn.draft)
 	}
 
@@ -333,7 +403,7 @@ export class MailFacade {
 		this.deferredDraftUpdate = defer()
 		// use a local reference here because this._deferredDraftUpdate is set to null when the event is received async
 		const deferredUpdatePromiseWrapper = this.deferredDraftUpdate
-		await this.serviceExecutor.put(tutanotaServices.DraftService, service, { sessionKey: sk })
+		await this.serviceExecutor.put(DraftService, service, { sessionKey: sk })
 		return deferredUpdatePromiseWrapper.promise
 	}
 
@@ -352,7 +422,7 @@ export class MailFacade {
 			const mailChunks = splitInChunks(MAX_NBR_OF_MAILS_SYNC_OPERATION, mailsInList)
 			for (const mails of mailChunks) {
 				const moveMailPostOut = await this.serviceExecutor.post(
-					tutanotaServices.MoveMailService,
+					MoveMailService,
 					createMoveMailData({
 						mails,
 						excludeMailSet,
@@ -375,7 +445,7 @@ export class MailFacade {
 		const movedMails: MovedMails[] = []
 		for (const mails of mailChunks) {
 			const simpleMove = await this.serviceExecutor.post(
-				tutanotaServices.SimpleMoveMailService,
+				SimpleMoveMailService,
 				createSimpleMoveMailPostIn({
 					mails,
 					destinationSetType: targetFolderKind,
@@ -394,7 +464,7 @@ export class MailFacade {
 			mailSessionKey: keyToUint8Array(mailSessionKey),
 			reportType,
 		})
-		await this.serviceExecutor.post(tutanotaServices.ReportMailService, postData)
+		await this.serviceExecutor.post(ReportMailService, postData)
 	}
 
 	async deleteMails(mails: readonly IdTuple[], filterMailSet: IdTuple | null): Promise<void> {
@@ -411,7 +481,7 @@ export class MailFacade {
 					mails: mailChunk,
 					folder: filterMailSet,
 				})
-				await this.serviceExecutor.delete(tutanotaServices.MailService, deleteMailData)
+				await this.serviceExecutor.delete(MailService, deleteMailData)
 			}
 		}
 	}
@@ -458,7 +528,7 @@ export class MailFacade {
 			if (isDataFile(providedFile)) {
 				// user added attachment
 				const fileSessionKey = aes256RandomKey()
-				let referenceTokens: Array<sysTypeRefs.BlobReferenceTokenWrapper>
+				let referenceTokens: Array<BlobReferenceTokenWrapper>
 				const transferId = await this.blobFacade.generateTransferId()
 				if (isApp() || isDesktop()) {
 					const { location } = await this.fileApp.writeDataFile(providedFile)
@@ -519,7 +589,7 @@ export class MailFacade {
 	}
 
 	private createAndEncryptDraftAttachment(
-		referenceTokens: sysTypeRefs.BlobReferenceTokenWrapper[],
+		referenceTokens: BlobReferenceTokenWrapper[],
 		fileSessionKey: AesKey,
 		providedFile: DataFile | FileReference,
 		mailGroupKey: VersionedKey,
@@ -608,12 +678,12 @@ export class MailFacade {
 			allowUndo,
 		})
 
-		return await this.serviceExecutor.post(tutanotaServices.SendDraftService, sendDraftData)
+		return await this.serviceExecutor.post(SendDraftService, sendDraftData)
 	}
 
 	async unscheduleMail(mail: IdTuple) {
 		await this.serviceExecutor.delete(
-			tutanotaServices.SendDraftService,
+			SendDraftService,
 			createSendDraftDeleteIn({
 				mail,
 				sendJob: null,
@@ -623,7 +693,7 @@ export class MailFacade {
 
 	async undoSendMail(mail: IdTuple, sendJob: IdTuple) {
 		await this.serviceExecutor.delete(
-			tutanotaServices.SendDraftService,
+			SendDraftService,
 			createSendDraftDeleteIn({
 				mail,
 				sendJob,
@@ -722,18 +792,18 @@ export class MailFacade {
 			folders: [id],
 		})
 		// TODO make DeleteMailFolderData unencrypted in next model version
-		await this.serviceExecutor.delete(tutanotaServices.MailFolderService, deleteMailFolderData, { sessionKey: "dummy" as any })
+		await this.serviceExecutor.delete(MailFolderService, deleteMailFolderData, { sessionKey: "dummy" as any })
 	}
 
 	async fixupCounterForFolder(groupId: Id, folder: MailSet, unreadMails: number): Promise<void> {
 		const counterId = getElementId(folder)
-		const data = monitorTypeRefs.createWriteCounterData({
+		const data = createWriteCounterData({
 			counterType: CounterType.UnreadMails,
 			row: groupId,
 			column: counterId,
 			value: String(unreadMails),
 		})
-		await this.serviceExecutor.post(monitorServices.CounterService, data)
+		await this.serviceExecutor.post(CounterService, data)
 	}
 
 	_checkFieldForPhishing(type: ReportedMailFieldType, value: string): boolean {
@@ -848,13 +918,13 @@ export class MailFacade {
 		externalUserPwKey: AesKey,
 		verifier: Uint8Array,
 	): Promise<{ currentExternalUserGroupKey: VersionedKey; currentExternalMailGroupKey: VersionedKey }> {
-		const groupRoot = await this.entityClient.loadRoot(sysTypeRefs.GroupRootTypeRef, this.userFacade.getUserGroupId())
+		const groupRoot = await this.entityClient.loadRoot(GroupRootTypeRef, this.userFacade.getUserGroupId())
 		const cleanedMailAddress = recipientMailAddress.trim().toLocaleLowerCase()
 		const mailAddressId = stringToCustomId(cleanedMailAddress)
 
-		let externalUserReference: sysTypeRefs.ExternalUserReference
+		let externalUserReference: ExternalUserReference
 		try {
-			externalUserReference = await this.entityClient.load(sysTypeRefs.ExternalUserReferenceTypeRef, [groupRoot.externalUserReferences, mailAddressId])
+			externalUserReference = await this.entityClient.load(ExternalUserReferenceTypeRef, [groupRoot.externalUserReferences, mailAddressId])
 		} catch (e) {
 			if (e instanceof restError.NotFoundError) {
 				return this.createExternalUser(cleanedMailAddress, externalUserKdfType, externalUserPwKey, verifier)
@@ -862,15 +932,15 @@ export class MailFacade {
 			throw e
 		}
 
-		const externalUser = await this.entityClient.load(sysTypeRefs.UserTypeRef, externalUserReference.user)
+		const externalUser = await this.entityClient.load(UserTypeRef, externalUserReference.user)
 		const externalUserGroupId = externalUserReference.userGroup
 		const externalMailGroupId = assertNotNull(
 			externalUser.memberships.find((m) => m.groupType === GroupType.Mail),
 			"no mail group membership on external user",
 		).group
 
-		const externalMailGroup = await this.entityClient.load(sysTypeRefs.GroupTypeRef, externalMailGroupId)
-		const externalUserGroup = await this.entityClient.load(sysTypeRefs.GroupTypeRef, externalUserGroupId)
+		const externalMailGroup = await this.entityClient.load(GroupTypeRef, externalMailGroupId)
+		const externalUserGroup = await this.entityClient.load(GroupTypeRef, externalUserGroupId)
 		const requiredInternalUserGroupKeyVersion = cryptoUtils.parseKeyVersion(externalUserGroup.adminGroupKeyVersion ?? "0")
 		const requiredExternalUserGroupKeyVersion = cryptoUtils.parseKeyVersion(externalMailGroup.adminGroupKeyVersion ?? "0")
 		const internalUserEncExternalUserKey = assertNotNull(externalUserGroup.adminGroupEncGKey, "no adminGroupEncGKey on external user group")
@@ -905,13 +975,13 @@ export class MailFacade {
 			.catch(ofClass(restError.NotFoundError, () => null))
 	}
 
-	entityEventsReceived(data: readonly entityUpdateUtils.EntityUpdateData[]): Promise<void> {
+	entityEventsReceived(data: readonly EntityUpdateData[]): Promise<void> {
 		return promiseMap(data, (update) => {
 			if (
 				this.deferredDraftUpdate != null &&
 				this.deferredDraftId != null &&
 				update.operation === OperationType.UPDATE &&
-				entityUpdateUtils.isUpdateForTypeRef(MailTypeRef, update) &&
+				isUpdateForTypeRef(MailTypeRef, update) &&
 				isSameId(this.deferredDraftId, [update.instanceListId, update.instanceId])
 			) {
 				return this.entityClient
@@ -999,23 +1069,23 @@ export class MailFacade {
 			internalMailEncMailGroupInfoSessionKey: internalMailEncMailGroupInfoSessionKey.key,
 			internalMailGroupKeyVersion: internalMailGroupKey.version.toString(),
 		})
-		await this.serviceExecutor.post(tutanotaServices.ExternalUserService, externalUserData)
+		await this.serviceExecutor.post(ExternalUserService, externalUserData)
 		return {
 			currentExternalUserGroupKey,
 			currentExternalMailGroupKey,
 		}
 	}
 
-	_getMailGroupIdForMailAddress(user: sysTypeRefs.User, mailAddress: string): Promise<Id> {
+	_getMailGroupIdForMailAddress(user: User, mailAddress: string): Promise<Id> {
 		return promiseFilter(getUserGroupMemberships(user, GroupType.Mail), (groupMembership) => {
-			return this.entityClient.load(sysTypeRefs.GroupTypeRef, groupMembership.group).then((mailGroup) => {
+			return this.entityClient.load(GroupTypeRef, groupMembership.group).then((mailGroup) => {
 				if (mailGroup.user == null) {
 					return this.entityClient
-						.load(sysTypeRefs.GroupInfoTypeRef, groupMembership.groupInfo)
+						.load(GroupInfoTypeRef, groupMembership.groupInfo)
 						.then((mailGroupInfo) => isAliasEnabledForGroupInfo(mailGroupInfo, mailAddress))
 				} else if (isSameId(mailGroup.user, user._id)) {
 					return this.entityClient
-						.load(sysTypeRefs.GroupInfoTypeRef, user.userGroup.groupInfo)
+						.load(GroupInfoTypeRef, user.userGroup.groupInfo)
 						.then((userGroupInfo) => isAliasEnabledForGroupInfo(userGroupInfo, mailAddress))
 				} else {
 					// not supported
@@ -1037,12 +1107,12 @@ export class MailFacade {
 	 *
 	 * @return main user address, all enabled aliases and shared mailbox address
 	 */
-	async getAllMailAddressesForUser(user: sysTypeRefs.User): Promise<string[]> {
-		const userGroupInfo = await this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, user.userGroup.groupInfo)
+	async getAllMailAddressesForUser(user: User): Promise<string[]> {
+		const userGroupInfo = await this.entityClient.load(GroupInfoTypeRef, user.userGroup.groupInfo)
 		const mailAddressesForUserGroup = getEnabledMailAddressesForGroupInfo(userGroupInfo)
 
 		const mailAddressesForMailGroups = await promiseMap(getUserGroupMemberships(user, GroupType.Mail), async (groupMembership) => {
-			const mailGroupInfo = await this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, groupMembership.groupInfo)
+			const mailGroupInfo = await this.entityClient.load(GroupInfoTypeRef, groupMembership.groupInfo)
 			return getEnabledMailAddressesForGroupInfo(mailGroupInfo)
 		})
 		const allMailAddressesForMailGroups = flatMap(mailAddressesForMailGroups, (mailAddresses) => mailAddresses)
@@ -1055,7 +1125,7 @@ export class MailFacade {
 			folder: folderId,
 			mails: [],
 		})
-		await this.serviceExecutor.delete(tutanotaServices.MailService, deleteMailData)
+		await this.serviceExecutor.delete(MailService, deleteMailData)
 	}
 
 	async unsubscribe(mailId: IdTuple, postUrl: string) {
@@ -1063,7 +1133,7 @@ export class MailFacade {
 			mail: mailId,
 			postLink: postUrl,
 		})
-		await this.serviceExecutor.post(tutanotaServices.ListUnsubscribeService, postData)
+		await this.serviceExecutor.post(ListUnsubscribeService, postData)
 	}
 
 	async loadAttachments(mail: Mail): Promise<File[]> {
@@ -1143,7 +1213,7 @@ export class MailFacade {
 		const ownerEncSessionKey = this.cryptoWrapper.encryptKeyWithVersionedKey(mailGroupKey, sk)
 
 		await this.serviceExecutor.post(
-			tutanotaServices.ManageLabelService,
+			ManageLabelService,
 			createManageLabelServicePostIn({
 				ownerGroup: mailGroupId,
 				ownerEncSessionKey: ownerEncSessionKey.key,
@@ -1175,7 +1245,7 @@ export class MailFacade {
 
 	async deleteLabel(label: MailSet) {
 		await this.serviceExecutor.delete(
-			tutanotaServices.ManageLabelService,
+			ManageLabelService,
 			createManageLabelServiceDeleteIn({
 				label: label._id,
 			}),
@@ -1188,7 +1258,7 @@ export class MailFacade {
 			addedLabels: addedLabels.map((label) => label._id),
 			removedLabels: removedLabels.map((label) => label._id),
 		})
-		await this.serviceExecutor.post(tutanotaServices.ApplyLabelService, postIn)
+		await this.serviceExecutor.post(ApplyLabelService, postIn)
 	}
 
 	/**
@@ -1201,7 +1271,7 @@ export class MailFacade {
 			splitInChunks(MAX_NBR_OF_MAILS_SYNC_OPERATION, mails),
 			async (mails) =>
 				this.serviceExecutor.post(
-					tutanotaServices.UnreadMailStateService,
+					UnreadMailStateService,
 					createUnreadMailStatePostIn({
 						unread,
 						mails,
@@ -1243,7 +1313,7 @@ export class MailFacade {
 			splitInChunks(MAX_NBR_OF_MAILS_SYNC_OPERATION, processInboxData),
 			async (inboxData) =>
 				this.serviceExecutor.post(
-					tutanotaServices.ProcessInboxService,
+					ProcessInboxService,
 					createProcessInboxPostIn({
 						mailOwnerGroup: mailGroupId,
 						processInboxData: inboxData,
@@ -1290,7 +1360,7 @@ export class MailFacade {
 			splitInChunks(MAX_NBR_OF_MAILS_SYNC_OPERATION, populateClientSpamTrainingData),
 			async (clientSpamTrainingData) =>
 				this.serviceExecutor.post(
-					tutanotaServices.PopulateClientSpamTrainingDataService,
+					PopulateClientSpamTrainingDataService,
 					createPopulateClientSpamTrainingDataPostIn({
 						mailOwnerGroup: mailGroupId,
 						populateClientSpamTrainingData: clientSpamTrainingData,
@@ -1313,9 +1383,9 @@ export class MailFacade {
 			splitInChunks(MAX_NBR_OF_CONVERSATIONS, conversationListIds),
 			async (conversationListIds) =>
 				this.serviceExecutor.get(
-					tutanotaServices.ResolveConversationsService,
+					ResolveConversationsService,
 					createResolveConversationsServiceGetIn({
-						conversationLists: conversationListIds.map((id) => sysTypeRefs.createGeneratedIdWrapper({ value: id })),
+						conversationLists: conversationListIds.map((id) => createGeneratedIdWrapper({ value: id })),
 					}),
 				),
 			{ concurrency: 2 },
@@ -1341,7 +1411,7 @@ export class MailFacade {
 		//
 		// Since we might be downloading many attachments at once we put all the keys encrypted with the bucket key
 		// into the big map so that when it's time to decrypt the attachment we can just use it.
-		const sessionKeys: Map<Id, sysTypeRefs.InstanceSessionKey> = new Map()
+		const sessionKeys: Map<Id, InstanceSessionKey> = new Map()
 
 		for (const mail of mails) {
 			if (mail.bucketKey != null) {

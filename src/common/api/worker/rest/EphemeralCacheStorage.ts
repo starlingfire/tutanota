@@ -13,7 +13,6 @@ import {
 	ListElementEntity,
 	parseTypeString,
 	ServerModelParsedInstance,
-	ServerTypeModelResolver,
 	SomeEntity,
 	Type as TypeId,
 	TypeModel,
@@ -22,7 +21,7 @@ import {
 import { assertNotNull, filterNull, getFromMap, Nullable, remove } from "@tutao/utils"
 import { CustomCacheHandlerMap } from "../../../../local-store/CustomCacheHandler.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { ModelMapper } from "@tutao/instance-pipeline"
+import { ModelMapper, ServerTypeModelResolver } from "@tutao/instance-pipeline"
 import type { SpamClassificationModel } from "../../../../mail-app/workerUtils/spamClassification/SpamClassifier"
 import { CacheStorage, LastUpdateTime } from "../../../../local-store/CacheStorage"
 import { EphemeralStorageInitArgs } from "../../../../local-store/types"

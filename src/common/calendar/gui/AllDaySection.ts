@@ -1,7 +1,6 @@
 import m, { ClassComponent, Vnode } from "mithril"
 import { EventWrapper } from "../../../calendar-app/calendar/view/CalendarViewModel"
 import { ColumnBounds, DEFAULT_EVENT_COLUMN_SPAN_SIZE, SUBROWS_PER_INTERVAL } from "./CalendarTimeGrid"
-import { tutanotaTypeRefs } from "../../../meta"
 import { downcast, getFirstOrThrow } from "@tutao/utils"
 import {
 	CalendarEventBubble,
@@ -17,6 +16,7 @@ import { isAllDayEvent } from "../../api/common/utils/CommonCalendarUtils"
 import { Time } from "../date/Time"
 import { DefaultAnimationTime } from "../../../ui/animation/Animations"
 import { layout_size, px, size } from "../../../ui/size"
+import { CalendarEvent } from "@tutao/entities/tutanota"
 
 /**
  * Internal data structure tracking events within a single row.

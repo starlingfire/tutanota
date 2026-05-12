@@ -1,10 +1,24 @@
-import { tutanotaTypeRefs, Stripped, StrippedEntity, sysTypeRefs } from "../../../meta"
+import { Stripped, StrippedEntity } from "@tutao/meta"
 import { AlarmInfoTemplate } from "../../api/worker/facades/lazy/CalendarFacade.js"
 import { assignEventId, CalendarEventValidity, checkEventValidity, getTimeZone } from "../date/CalendarUtils.js"
 import { assertValidURL, deepEqual, getFromMap, groupBy, insertIntoSortedArray } from "@tutao/utils"
 import { generateEventElementId } from "../../api/common/utils/CommonCalendarUtils.js"
 import { parseCalendarEvents, parseICalendar } from "../../../calendar-app/calendar/export/CalendarParser.js"
 import { lang, type TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
+import {
+	AdvancedRepeatRule,
+	CalendarEvent,
+	CalendarEventAttendee,
+	CalendarGroupRoot,
+	CalendarRepeatRule,
+	createAdvancedRepeatRule,
+	createCalendarEvent,
+	createCalendarEventAttendee,
+	createCalendarRepeatRule,
+	createEncryptedMailAddress,
+	EncryptedMailAddress,
+} from "@tutao/entities/tutanota"
+import { createDateWrapper, DateWrapper } from "@tutao/entities/sys"
 
 export enum EventImportRejectionReason {
 	Pre1970,
@@ -52,7 +66,7 @@ export type StrippedCalendarEventAttendee = Stripped<
 
 export type StrippedRepeatRule = Stripped<
 	Omit<CalendarRepeatRule, "excludedDates" | "advancedRules"> & {
-		excludedDates: Stripped<sysTypeRefs.DateWrapper>[]
+		excludedDates: Stripped<DateWrapper>[]
 		advancedRules: Stripped<AdvancedRepeatRule>[]
 	}
 >
@@ -162,7 +176,7 @@ export function sortOutParsedEvents(
 			const calendarEvent = makeCalendarEventFromIcsCalendarEvent(icsCalendarEvent)
 			if (progenitor?.event.repeatRule != null && calendarEvent.recurrenceId != null) {
 				insertIntoSortedArray(
-					sysTypeRefs.createDateWrapper({ date: calendarEvent.recurrenceId }),
+					createDateWrapper({ date: calendarEvent.recurrenceId }),
 					progenitor.event.repeatRule.excludedDates,
 					(left, right) => left.date.getTime() - right.date.getTime(),
 					() => true,
@@ -219,7 +233,7 @@ function treatProgenitorExcludedDates(alteredInstance: CalendarEvent, events: Ca
 	}
 
 	const event = events.find((ev) => ev.uid === alteredInstance.uid && ev.repeatRule != null && ev.recurrenceId == null)
-	event?.repeatRule?.excludedDates.push(sysTypeRefs.createDateWrapper({ date: alteredInstance.recurrenceId }))
+	event?.repeatRule?.excludedDates.push(createDateWrapper({ date: alteredInstance.recurrenceId }))
 }
 
 /** importer internals exported for testing */
@@ -343,8 +357,8 @@ export function fromStrippedRepeatRule(repeatRule: StrippedRepeatRule): Stripped
 		endValue: repeatRule.endValue,
 		interval: repeatRule.interval,
 		timeZone: repeatRule.timeZone,
-		excludedDates: repeatRule.excludedDates.map(function (values: StrippedEntity<sysTypeRefs.DateWrapper>): sysTypeRefs.DateWrapper {
-			return sysTypeRefs.createDateWrapper(values)
+		excludedDates: repeatRule.excludedDates.map(function (values: StrippedEntity<DateWrapper>): DateWrapper {
+			return createDateWrapper(values)
 		}),
 		advancedRules: repeatRule.advancedRules.map(function (values): AdvancedRepeatRule {
 			return createAdvancedRepeatRule(values)

@@ -4,10 +4,10 @@ import { DialogHeaderBar } from "../../../ui/base/DialogHeaderBar.js"
 import { ButtonType } from "../../../ui/base/Button.js"
 import m from "mithril"
 import { DropDownSelector, DropDownSelectorAttrs } from "../../../ui/base/DropDownSelector.js"
-import { tutanotaTypeRefs } from "../../../meta"
 import { IndentedFolder } from "../../api/common/mail/FolderSystem"
 import { repeat } from "@tutao/utils"
 import { Icons } from "../../../ui/base/icons/Icons"
+import { MailSet } from "@tutao/entities/tutanota"
 
 /**
  * Shows a dialog with the users mailSets that are able to import mails.

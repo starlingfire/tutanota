@@ -1,5 +1,6 @@
 import {
 	assert,
+	DateProvider,
 	decodeBase64,
 	deepEqual,
 	downcast,
@@ -21,11 +22,10 @@ import {
 } from "@tutao/utils"
 import { BIRTHDAY_CALENDAR_BASE_ID, EndType, EventTextTimeOption, RepeatPeriod } from "@tutao/app-env"
 import { DateTime, DurationLikeObject, FixedOffsetZone, IANAZone, MonthNumbers, WeekdayNumbers } from "luxon"
-import { clone, isSameId, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
+import { clone, isSameId, StrippedEntity, sysTypeRefs } from "@tutao/meta"
 import { CalendarEventTimes, DAYS_SHIFTED_MS, generateEventElementId, isAllDayEvent, isAllDayEventByTimes } from "../../api/common/utils/CommonCalendarUtils"
 import { Time } from "./Time.js"
 import { CalendarInfo } from "../../../calendar-app/calendar/model/CalendarModel"
-import { DateProvider } from "../../../utils/DateProvider"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { CalendarEventUidIndexEntry } from "../../api/worker/facades/lazy/CalendarFacade.js"
 import { ParserError } from "../../misc/parsing/ParserCombinator.js"

@@ -1,13 +1,32 @@
 import { assertNotNull, findLastIndex, groupBy, groupByAndMap, isEmpty, last, lastThrow, neverNull, promiseMap, splitInChunks } from "@tutao/utils"
 import { EntityClient } from "../../../network/EntityClient.js"
-import { constructMailSetEntryId, deconstructMailSetEntryId, elementIdPart, GENERATED_MAX_ID, getElementId, isSameId, listIdPart } from "../../../meta"
-import { tutanotaTypeRefs, TypeRef } from "../../../meta"
-import { SomeEntity } from "../../../meta"
+import {
+	constructMailSetEntryId,
+	deconstructMailSetEntryId,
+	elementIdPart,
+	GENERATED_MAX_ID,
+	getElementId,
+	isSameId,
+	listIdPart,
+	SomeEntity,
+	TypeRef,
+} from "@tutao/meta"
 import { cryptoUtils } from "@tutao/crypto"
 import { ProgrammingError } from "@tutao/app-env"
 import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade"
 import { OwnerEncSessionKeyProvider } from "@tutao/instance-pipeline"
 import { CacheMode, EntityRestClientLoadOptions } from "../../../network/EntityRestClient"
+import {
+	File,
+	FileTypeRef,
+	Mail,
+	MailDetails,
+	MailDetailsBlobTypeRef,
+	MailDetailsDraftTypeRef,
+	MailSetEntry,
+	MailSetEntryTypeRef,
+	MailTypeRef,
+} from "@tutao/entities/tutanota"
 
 export const ENTITY_INDEXER_CHUNK = 20
 export const MAIL_INDEXER_CHUNK = 100

@@ -8,14 +8,14 @@ import {
 	getElementId,
 	LOAD_MULTIPLE_LIMIT,
 	ServerModelParsedInstance,
-	tutanotaTypeRefs,
 	TypeModel,
-	TypeModelResolver,
-} from "../../../../../meta"
+} from "@tutao/meta"
 import { Range } from "../../../../../local-store/OfflineStorage.js"
 import { ProgrammingError } from "@tutao/app-env"
 import { CacheStorage } from "../../../../../local-store/CacheStorage"
 import { EntityRestClient } from "../../../../../network/EntityRestClient"
+import { CalendarEvent, CalendarEventTypeRef } from "@tutao/entities/tutanota"
+import { TypeModelResolver } from "@tutao/instance-pipeline"
 
 /**
  * implements range loading in JS because the custom Ids of calendar events prevent us from doing

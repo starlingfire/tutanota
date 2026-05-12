@@ -1,5 +1,5 @@
 import { DAY_IN_MILLIS } from "./TimeConstants.js"
-import { isAdminClient, isApp, isDesktop } from "./index"
+import { isAdminClient, isApp, isDesktop } from "./Env"
 
 export type Country = any
 

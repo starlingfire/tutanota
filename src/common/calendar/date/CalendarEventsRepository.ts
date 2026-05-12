@@ -16,12 +16,12 @@ import {
 	isBirthdayEvent,
 	isLongEvent,
 } from "./CalendarUtils.js"
-import { elementIdPart, entityUpdateUtils, getElementId, getListId, isSameId, listIdPart, tutanotaTypeRefs } from "../../../meta"
+import { elementIdPart, getElementId, getListId, isSameId, listIdPart, OperationType } from "@tutao/meta"
 import { DateTime } from "luxon"
 import { CalendarFacade } from "../../api/worker/facades/lazy/CalendarFacade.js"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { deepEqual, findAllAndRemove, isNotEmpty, mapAndFilterNull, stringToBase64 } from "@tutao/utils"
-import { BIRTHDAY_CALENDAR_BASE_ID, DEFAULT_BIRTHDAY_CALENDAR_COLOR, DEFAULT_CALENDAR_COLOR, OperationType, RepeatPeriod } from "@tutao/app-env"
+import { BIRTHDAY_CALENDAR_BASE_ID, DEFAULT_BIRTHDAY_CALENDAR_COLOR, DEFAULT_CALENDAR_COLOR, RepeatPeriod } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { EventController } from "../../api/main/EventController.js"
 
@@ -31,6 +31,17 @@ import { LoginController } from "../../api/main/LoginController.js"
 import { isoDateToBirthday } from "../../api/common/utils/BirthdayUtils.js"
 import { EventWrapper } from "../../../calendar-app/calendar/view/CalendarViewModel.js"
 import { ProgressMonitorInterface } from "../../../network/ProgressMonitorInterface"
+import {
+	Birthday,
+	CalendarEvent,
+	CalendarEventTypeRef,
+	Contact,
+	ContactTypeRef,
+	createCalendarEvent,
+	UserSettingsGroupRoot,
+	UserSettingsGroupRootTypeRef,
+} from "@tutao/entities/tutanota"
+import { EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
 
 const LIMIT_PAST_EVENTS_YEARS = 100
 
@@ -74,7 +85,7 @@ export class CalendarEventsRepository {
 	) {
 		eventController.addEntityListener({
 			onEntityUpdatesReceived: (updates, eventOwnerGroupId) => this.entityEventsReceived(updates, eventOwnerGroupId),
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		})
 		this.calendarMemberships = this.logins
 			.getUserController()
@@ -309,21 +320,21 @@ export class CalendarEventsRepository {
 		this.replaceEvents(newMap)
 	}
 
-	private async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: string) {
+	private async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>, eventOwnerGroupId: string) {
 		const calendarInfos = await this.calendarModel.getCalendarInfos()
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(CalendarEventTypeRef, update)) {
+			if (isUpdateForTypeRef(CalendarEventTypeRef, update)) {
 				await this.handleCalendarEventUpdate(update, eventOwnerGroupId, calendarInfos)
 			} else if (this.logins.getUserController().isUpdateForLoggedInUserInstance(update, eventOwnerGroupId)) {
 				// Possible accepting/leaving a shared calendar, check if memberships has changed
 				await this.handleMembershipChanges()
-			} else if (entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)) {
+			} else if (isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)) {
 				await this.handleCalendarGroupSettingsUpdate(update, calendarInfos)
 			}
 		}
 	}
 
-	private async handleCalendarGroupSettingsUpdate(update: entityUpdateUtils.EntityUpdateData, calendarInfos: ReadonlyMap<Id, CalendarInfo>) {
+	private async handleCalendarGroupSettingsUpdate(update: EntityUpdateData, calendarInfos: ReadonlyMap<Id, CalendarInfo>) {
 		const userSettingsGroupRoot = await this.entityClient.load(UserSettingsGroupRootTypeRef, update.instanceId)
 		//get all loaded events and update them with new event wrappers that have the new color passed in
 		const newDayToEventsMap = new Map<number, ReadonlyArray<EventWrapper>>()
@@ -359,11 +370,7 @@ export class CalendarEventsRepository {
 		return newEventWrapper
 	}
 
-	private async handleCalendarEventUpdate(
-		update: entityUpdateUtils.EntityUpdateData,
-		eventOwnerGroupId: string,
-		calendarInfos: ReadonlyMap<Id, CalendarInfo>,
-	) {
+	private async handleCalendarEventUpdate(update: EntityUpdateData, eventOwnerGroupId: string, calendarInfos: ReadonlyMap<Id, CalendarInfo>) {
 		if (update.operation === OperationType.CREATE || update.operation === OperationType.UPDATE) {
 			try {
 				const event = await this.entityClient.load(CalendarEventTypeRef, [update.instanceListId!, update.instanceId])

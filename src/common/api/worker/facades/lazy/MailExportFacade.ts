@@ -1,12 +1,3 @@
-import {
-	convertToDataFile,
-	createReferencingInstance,
-	DataFile,
-	elementIdPart,
-	storageTypeRefs as storageTypeRefs,
-	sysTypeRefs,
-	tutanotaTypeRefs,
-} from "../../../../../meta"
 import { assertWorkerOrNode } from "@tutao/app-env"
 import { BulkMailLoader, MailWithMailDetails } from "../../../../../mail-app/workerUtils/index/BulkMailLoader.js"
 import { BlobFacade } from "./BlobFacade.js"
@@ -16,7 +7,12 @@ import { assertNotNull, isNotNull } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { BlobAccessTokenFacade } from "../../../../../network/BlobAccessTokenFacade"
 import { SuspensionBehavior } from "@tutao/rest-client/types"
-import { ArchiveDataType } from "@tutao/entities/sys"
+import { ArchiveDataType, Group } from "@tutao/entities/sys"
+import { File } from "@tutao/entities/tutanota"
+import { DataFile, Mail } from "@tutao/entities/tutanota"
+import { BlobServerUrl, createReferencingInstance } from "@tutao/entities/storage"
+import { elementIdPart } from "@tutao/meta"
+import { convertToDataFile } from "../../utils/DataFile"
 
 assertWorkerOrNode()
 
@@ -42,7 +38,7 @@ export class MailExportFacade {
 	/**
 	 * Returns a list of servers that can be used to request data from.
 	 */
-	async getExportServers(group: sysTypeRefs.Group): Promise<storageTypeRefs.BlobServerUrl[]> {
+	async getExportServers(group: Group): Promise<BlobServerUrl[]> {
 		const blobServerAccessInfo = await this.blobAccessTokenFacade.requestWriteToken(ArchiveDataType.Attachments, group._id)
 		return blobServerAccessInfo.servers
 	}
