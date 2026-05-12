@@ -1,4 +1,4 @@
-import { client } from "../app-env/boot/ClientDetector.js"
+import { client } from "@tutao/app-env"
 import m from "mithril"
 import Mithril, { Children, ClassComponent, Component, RouteDefs, RouteResolver, Vnode, VnodeDOM } from "mithril"
 import { lang, languageCodeToTag, languages } from "../ui/utils/LanguageViewModel.js"

@@ -1,10 +1,10 @@
 import { ContactSearchFacade } from "./ContactSearchFacade"
 import { IndexedDbSearchFacade } from "./IndexedDbSearchFacade"
-import { tutanotaTypeRefs } from "../../../meta"
-import { ClientTypeModelResolver } from "../../../meta"
 import { lazy, lazyMemoized, typedValues } from "@tutao/utils"
 import type { SearchRestriction } from "../../../common/api/worker/search/SearchTypes"
 import { ProgrammingError } from "@tutao/app-env"
+import { ClientTypeModelResolver } from "@tutao/instance-pipeline"
+import { ContactTypeRef } from "@tutao/entities/tutanota"
 
 /**
  * IndexedDB-based search facade

@@ -1,25 +1,26 @@
 import { assertNotNull, groupByAndMap } from "@tutao/utils"
-import {
-	constructMailSetEntryId,
-	elementIdPart,
-	firstBiggerThanSecondCustomId,
-	GENERATED_MAX_ID,
-	getElementId,
-	getOfflineStorageDefaultTimeRangeDays,
-	listIdPart,
-	sysTypeRefs,
-	tutanotaTypeRefs,
-} from "../../../meta"
+import { constructMailSetEntryId, elementIdPart, firstBiggerThanSecondCustomId, GENERATED_MAX_ID, getElementId, listIdPart } from "@tutao/meta"
 import { OfflineStorage, OfflineStorageCleaner } from "../../../local-store/OfflineStorage.js"
 import { daysToMillis } from "@tutao/app-env"
-import { AccountType } from "@tutao/entities/sys"
+import { AccountType, UserTypeRef } from "@tutao/entities/sys"
+import { getOfflineStorageDefaultTimeRangeDays } from "../../mail/MailUtils"
+import {
+	FileTypeRef,
+	Mail,
+	MailBoxTypeRef,
+	MailDetailsBlobTypeRef,
+	MailDetailsDraftTypeRef,
+	MailSetEntryTypeRef,
+	MailSetTypeRef,
+	MailTypeRef,
+} from "@tutao/entities/tutanota"
 
 export class MailOfflineCleaner implements OfflineStorageCleaner {
 	private cutOffId: Id | null = null
 
 	private async calculateCutOffId(offlineStorage: OfflineStorage, userId: string, timeRangeDate: Date | null, now: number): Promise<Id> {
 		if (!this.cutOffId) {
-			const accountType = assertNotNull(await offlineStorage.get(sysTypeRefs.UserTypeRef, null, userId)).accountType as AccountType
+			const accountType = assertNotNull(await offlineStorage.get(UserTypeRef, null, userId)).accountType as AccountType
 			// Free users always have default time range regardless of what is stored
 			const cutoffDate =
 				accountType !== AccountType.FREE && timeRangeDate != null

@@ -1,6 +1,6 @@
 import { ContactSearchFacade } from "./ContactSearchFacade"
 import { OfflineStorageSearchFacade } from "./OfflineStorageSearchFacade"
-import { tutanotaTypeRefs } from "../../../meta"
+import { ContactTypeRef } from "@tutao/entities/tutanota"
 
 /**
  * SQLite-based contact search

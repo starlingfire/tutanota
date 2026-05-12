@@ -1,17 +1,15 @@
-import type { TypeModel } from "../../../meta"
+import type { TypeModel } from "@tutao/meta"
 import {
 	AssociationType,
 	Cardinality,
-	ClientTypeModelResolver,
 	compareNewestFirst,
 	elementIdPart,
 	firstBiggerThanSecond,
 	isSameTypeRef,
 	timestampToGeneratedId,
-	tutanotaTypeRefs,
 	TypeRef,
 	ValueType,
-} from "../../../meta"
+} from "@tutao/meta"
 import { DbTransaction } from "../../../common/api/worker/search/DbFacade.js"
 import {
 	arrayHashSigned,
@@ -59,7 +57,7 @@ import { MailIndexer } from "./MailIndexer.js"
 import { SuggestionFacade } from "./SuggestionFacade.js"
 import * as restError from "@tutao/rest-client/error"
 import { iterateBinaryBlocks } from "../../../common/api/worker/search/SearchIndexEncoding.js"
-import type { BrowserData } from "../../../app-env/boot/ClientConstants.js"
+import type { BrowserData } from "@tutao/app-env"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { UserFacade } from "../../../base/facades/UserFacade.js"
 import { ElementDataOS, SearchIndexMetaDataOS, SearchIndexOS, SearchIndexWordsIndex } from "../../../common/api/worker/search/IndexTables.js"
@@ -67,6 +65,8 @@ import { EncryptedDbWrapper } from "../../../common/api/worker/search/EncryptedD
 import { SearchFacade } from "./SearchFacade"
 import { SearchToken, splitQuery } from "../../../ui/utils/QueryTokenUtils"
 import { decryptMetaData, decryptSearchIndexEntry, encryptIndexKeyBase64 } from "../../../common/api/worker/search/IndexEncryptionUtils"
+import { Contact, ContactTypeRef, MailTypeRef } from "@tutao/entities/tutanota"
+import { ClientTypeModelResolver } from "@tutao/instance-pipeline"
 
 type RowsToReadForIndexKey = {
 	indexKey: string

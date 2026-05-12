@@ -1,6 +1,6 @@
 import { OfflineStoragePersistence } from "./OfflineStoragePersistence"
 import { GroupTimestamps, MailIndexerBackend, MailWithDetailsAndAttachments } from "./MailIndexerBackend"
-import { tutanotaTypeRefs } from "../../../meta"
+import { Mail } from "@tutao/entities/tutanota"
 
 export class OfflineStorageMailIndexerBackend implements MailIndexerBackend {
 	constructor(private readonly persistence: OfflineStoragePersistence) {}

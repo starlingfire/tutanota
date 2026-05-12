@@ -1,7 +1,7 @@
 import { ContactIndexerBackend } from "./ContactIndexerBackend"
-import { tutanotaTypeRefs } from "../../../meta"
 import { OfflineStoragePersistence } from "./OfflineStoragePersistence"
 import { EntityClient } from "../../../network/EntityClient"
+import { Contact, ContactList, ContactTypeRef } from "@tutao/entities/tutanota"
 
 export class OfflineStorageContactIndexerBackend implements ContactIndexerBackend {
 	constructor(

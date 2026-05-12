@@ -1,18 +1,6 @@
-import { CancelledError, DAY_IN_MILLIS, FULL_INDEXED_TIMESTAMP, NOTHING_INDEXED_TIMESTAMP, OperationType } from "@tutao/app-env"
+import { CancelledError, DAY_IN_MILLIS, FULL_INDEXED_TIMESTAMP, NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import { assertNotNull, clamp, defer, DeferredObject, findAllAndRemove, first, isEmpty, isNotEmpty, isNotNull, newPromise, promiseMap } from "@tutao/utils"
-import {
-	deconstructMailSetEntryId,
-	elementIdPart,
-	entityUpdateUtils,
-	getElementId,
-	getListId,
-	hasError,
-	isFolder,
-	isSameId,
-	listIdPart,
-	sysTypeRefs,
-	tutanotaTypeRefs,
-} from "../../../meta"
+import { deconstructMailSetEntryId, elementIdPart, getElementId, getListId, hasError, isSameId, listIdPart, OperationType } from "@tutao/meta"
 import * as restError from "@tutao/rest-client/error"
 import { filterMailMemberships } from "../../../common/api/common/utils/IndexUtils.js"
 import { IndexingErrorReason, SearchIndexStateInfo } from "../../../common/api/worker/search/SearchTypes.js"
@@ -25,7 +13,27 @@ import { BulkMailLoader, MAIL_INDEXER_CHUNK } from "./BulkMailLoader.js"
 import { cryptoUtils } from "@tutao/crypto"
 import { MailIndexerBackend, MailWithDetailsAndAttachments } from "./MailIndexerBackend"
 import { ProgressMonitor } from "../../../network/ProgressMonitorInterface"
-import { ImportStatus, MailSetKind } from "@tutao/entities/tutanota"
+import {
+	File,
+	ImportedMailTypeRef,
+	ImportMailStateTypeRef,
+	ImportStatus,
+	Mail,
+	MailBox,
+	MailboxGroupRootTypeRef,
+	MailBoxTypeRef,
+	MailDetails,
+	MailDetailsBlobTypeRef,
+	MailDetailsDraftTypeRef,
+	MailSetEntry,
+	MailSetEntryTypeRef,
+	MailSetKind,
+	MailSetTypeRef,
+	MailTypeRef,
+} from "@tutao/entities/tutanota"
+import { User } from "@tutao/entities/sys"
+import { isFolder } from "../../mail/MailUtils"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../../instance-pipeline/EntityUpdateUtils"
 
 export const INITIAL_MAIL_INDEX_INTERVAL_DAYS = 28
 const MAIL_INDEX_BATCH_INTERVAL = DAY_IN_MILLIS // one day
@@ -83,7 +91,7 @@ export class MailIndexer {
 		this._dateProvider = dateProvider
 	}
 
-	async init(user: sysTypeRefs.User): Promise<void> {
+	async init(user: User): Promise<void> {
 		this._backend = this.backendFactory(user._id)
 		this._mailIndexingEnabled = await this.backend.isMailIndexingEnabled()
 		await this.updateCurrentIndexTimestamp(user)
@@ -204,7 +212,7 @@ export class MailIndexer {
 		this.abortController.abort(MailIndexingAbortReason.Restarting)
 	}
 
-	async doInitialMailIndexing(user: sysTypeRefs.User): Promise<void> {
+	async doInitialMailIndexing(user: User): Promise<void> {
 		// create index in background, termination is handled in Indexer.enableMailIndexing
 		const oldestTimestamp = this._dateProvider.getStartOfDayShiftedBy(-INITIAL_MAIL_INDEX_INTERVAL_DAYS).getTime()
 		// We don't have to disable mail indexing when it's stopped now
@@ -223,7 +231,7 @@ export class MailIndexer {
 	 * Indexes all mailboxes of the given user up to the endIndexTimestamp if mail indexing is enabled.
 	 * If the mailboxes are already fully indexed, they are not indexed again.
 	 */
-	async indexMailboxes(user: sysTypeRefs.User, oldestTimestamp: number): Promise<void> {
+	async indexMailboxes(user: User, oldestTimestamp: number): Promise<void> {
 		await this.initialized.promise
 
 		if (!this._mailIndexingEnabled) {
@@ -287,7 +295,7 @@ export class MailIndexer {
 	 * Extend mail index if not indexed this range yet.
 	 * newOldestTimestamp should be aligned to the start of the day up until which you want to index, we don't do rounding inside here.
 	 */
-	async extendIndexIfNeeded(user: sysTypeRefs.User, newOldestTimestamp: number): Promise<void> {
+	async extendIndexIfNeeded(user: User, newOldestTimestamp: number): Promise<void> {
 		if (this.currentIndexTimestamp > FULL_INDEXED_TIMESTAMP && this.currentIndexTimestamp > newOldestTimestamp) {
 			await this.mailboxIndexingPromise.promise.then(() => this.indexMailboxes(user, newOldestTimestamp))
 		}
@@ -303,7 +311,7 @@ export class MailIndexer {
 	 * @param user User to update
 	 * @param newTimestamp Timestamp to use
 	 */
-	async resizeMailIndex(user: sysTypeRefs.User, newTimestamp: number): Promise<void> {
+	async resizeMailIndex(user: User, newTimestamp: number): Promise<void> {
 		if (this.currentIndexTimestamp > newTimestamp) {
 			await this.extendIndexIfNeeded(user, newTimestamp)
 		} else if (this.currentIndexTimestamp < newTimestamp) {
@@ -354,7 +362,7 @@ export class MailIndexer {
 		progress: ProgressMonitor,
 		indexLoader: BulkMailLoader,
 		update: (info?: Partial<SearchIndexStateInfo>) => SearchIndexStateInfo,
-		user: sysTypeRefs.User,
+		user: User,
 	): Promise<void> {
 		const mailboxesToWrite = mailboxIndexDatas.filter((mboxData) => rangeEnd < mboxData.newestTimestamp)
 		if (isEmpty(mailboxesToWrite)) {
@@ -380,7 +388,7 @@ export class MailIndexer {
 		progress: ProgressMonitor,
 		indexLoader: BulkMailLoader,
 		update: (info?: Partial<SearchIndexStateInfo>) => SearchIndexStateInfo,
-		user: sysTypeRefs.User,
+		user: User,
 	): Promise<{ batchEnd: number; done: boolean }> {
 		const mailSetEntriesToProcess: MailSetEntry[] = []
 		let batchStart = rangeStart
@@ -495,7 +503,7 @@ export class MailIndexer {
 		}
 	}
 
-	async updateCurrentIndexTimestamp(user: sysTypeRefs.User): Promise<void> {
+	async updateCurrentIndexTimestamp(user: User): Promise<void> {
 		const backend = assertNotNull(this._backend, "not initialized")
 		const mailMemberships = filterMailMemberships(user).map((ship) => ship.group)
 		const timestamps = await backend.getCurrentIndexTimestamps(mailMemberships)
@@ -579,12 +587,12 @@ export class MailIndexer {
 	/**
 	 * Prepare IndexUpdate in response to the new entity events.
 	 */
-	async processEntityEvents(events: readonly entityUpdateUtils.EntityUpdateData[], _groupId: Id, _batchId: Id): Promise<void> {
+	async processEntityEvents(events: readonly EntityUpdateData[], _groupId: Id, _batchId: Id): Promise<void> {
 		await this.initialized.promise
 		if (!this._mailIndexingEnabled) return
 
 		for (const event of events) {
-			if (entityUpdateUtils.isUpdateForTypeRef(ImportMailStateTypeRef, event)) {
+			if (isUpdateForTypeRef(ImportMailStateTypeRef, event)) {
 				await this.processImportStateEntityEvents(event.operation, [event.instanceListId, event.instanceId])
 			}
 		}
@@ -653,7 +661,7 @@ export class MailIndexer {
 		return assertNotNull(this._backend)
 	}
 
-	async rebuildIndex(user: sysTypeRefs.User) {
+	async rebuildIndex(user: User) {
 		if (!this._mailIndexingEnabled) {
 			return
 		}

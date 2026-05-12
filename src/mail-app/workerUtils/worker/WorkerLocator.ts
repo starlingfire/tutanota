@@ -9,6 +9,7 @@ import type { CustomerFacade } from "../../../common/api/worker/facades/lazy/Cus
 import type { CounterFacade } from "../../../network/CounterFacade.js"
 import { EventBusClient } from "../../../network/EventBusClient.js"
 import { ProgressMonitorDelegate } from "../../../common/api/worker/ProgressMonitorDelegate.js"
+import type { BrowserData } from "@tutao/app-env"
 import {
 	assertWorkerOrNode,
 	Const,
@@ -24,7 +25,6 @@ import {
 } from "@tutao/app-env"
 import { CalendarEventTypeRef, ContactTypeRef, MailTypeRef } from "@tutao/entities/tutanota"
 import { Challenge, UserTypeRef } from "@tutao/entities/sys"
-import type { BrowserData } from "../../../app-env/boot/ClientConstants.js"
 import type { CalendarFacade } from "../../../common/api/worker/facades/lazy/CalendarFacade.js"
 import type { ShareFacade } from "../../../base/facades/lazy/ShareFacade.js"
 import { RestClient, restError, restSuspension as susHandler } from "@tutao/rest-client"
@@ -67,7 +67,15 @@ import { PdfWriter } from "../../../common/api/worker/pdf/PdfWriter.js"
 import { ContactFacade } from "../../../common/api/worker/facades/lazy/ContactFacade.js"
 import { KeyLoaderFacade } from "../../../base/crypto/KeyLoaderFacade.js"
 import { KeyRotationFacade } from "../../../base/crypto/KeyRotationFacade.js"
-import { ApplicationTypesFacade, InstancePipeline, PatchMerger, UpdateAppTypesHashMiddleware } from "@tutao/instance-pipeline"
+import {
+	ApplicationTypesFacade,
+	ClientModelInfo,
+	InstancePipeline,
+	PatchMerger,
+	ServerModelInfo,
+	TypeModelResolver,
+	UpdateAppTypesHashMiddleware,
+} from "@tutao/instance-pipeline"
 import { RecoverCodeFacade } from "../../../base/facades/lazy/RecoverCodeFacade.js"
 import { CacheManagementFacade } from "../../../common/api/worker/facades/lazy/CacheManagementFacade.js"
 import { MailOfflineCleaner } from "../offline/MailOfflineCleaner.js"
@@ -125,7 +133,6 @@ import { offline9 } from "../../migrations/offline-v9"
 import { offline10 } from "../../migrations/offline-v10"
 import { offline11 } from "../../migrations/offline-v11"
 import { offline12 } from "../../migrations/offline-v12"
-import { ClientModelInfo, ServerModelInfo, TypeModelResolver } from "../../../instance-pipeline/EntityFunctions"
 import { EntityRestInterface } from "../../../network/EntityRestCacheInterface"
 
 assertWorkerOrNode()

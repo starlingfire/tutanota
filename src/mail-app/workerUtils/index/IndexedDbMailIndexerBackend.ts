@@ -1,15 +1,22 @@
 import { IndexerCore } from "./IndexerCore"
 import { assertNotNull } from "@tutao/utils"
-import { tutanotaTypeRefs } from "../../../meta"
-import { elementIdPart, getElementId, LEGACY_BCC_RECIPIENTS_ID, LEGACY_BODY_ID, LEGACY_CC_RECIPIENTS_ID, LEGACY_TO_RECIPIENTS_ID } from "../../../meta"
+import {
+	AttributeModel,
+	elementIdPart,
+	getElementId,
+	LEGACY_BCC_RECIPIENTS_ID,
+	LEGACY_BODY_ID,
+	LEGACY_CC_RECIPIENTS_ID,
+	LEGACY_TO_RECIPIENTS_ID,
+} from "@tutao/meta"
 import { Metadata } from "../../../common/api/worker/search/IndexTables"
 import { IndexUpdate, SearchIndexEntry } from "../../../common/api/worker/search/SearchTypes"
 import { _createNewIndexUpdate, getPerformanceTimestamp, htmlToText, typeRefToTypeInfo } from "../../../common/api/common/utils/IndexUtils"
 import { getDisplayedSender, getMailBodyText, MailAddressAndName } from "../../../common/api/common/CommonMailUtils"
 import { GroupTimestamps, MailIndexerBackend, MailWithDetailsAndAttachments } from "./MailIndexerBackend"
-import { ClientTypeModelResolver } from "../../../meta"
-import { AttributeModel } from "../../../meta"
 import { ProgrammingError } from "@tutao/app-env"
+import { ClientTypeModelResolver } from "@tutao/instance-pipeline"
+import { Mail, MailDetails, MailTypeRef } from "@tutao/entities/tutanota"
 
 export class IndexedDbMailIndexerBackend implements MailIndexerBackend {
 	constructor(

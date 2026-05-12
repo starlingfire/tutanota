@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "../../../meta"
+import { Contact, ContactList } from "@tutao/entities/tutanota"
 
 /**
  * Indexer backend for the contact list on the user.

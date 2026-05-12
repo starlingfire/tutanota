@@ -1,5 +1,5 @@
 import { ContactIndexerBackend } from "./ContactIndexerBackend"
-import { AttributeModel, ClientTypeModelResolver, elementIdPart, getElementId, tutanotaTypeRefs } from "../../../meta"
+import { AttributeModel, elementIdPart, getElementId } from "@tutao/meta"
 import { IndexerCore } from "./IndexerCore"
 import type { SearchIndexEntry } from "../../../common/api/worker/search/SearchTypes"
 import { EntityClient } from "../../../network/EntityClient"
@@ -8,6 +8,8 @@ import { assertNotNull, neverNull, tokenize } from "@tutao/utils"
 import { _createNewIndexUpdate, typeRefToTypeInfo } from "../../../common/api/common/utils/IndexUtils"
 import { FULL_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
+import { Contact, ContactList, ContactTypeRef } from "@tutao/entities/tutanota"
+import { ClientTypeModelResolver } from "@tutao/instance-pipeline"
 
 export class IndexedDbContactIndexerBackend implements ContactIndexerBackend {
 	private _core: IndexerCore

@@ -1,9 +1,10 @@
-import { collapseId, entityUpdateUtils, tutanotaTypeRefs } from "../../../meta"
+import { collapseId, OperationType } from "../../../meta"
 import { lazyMemoized } from "@tutao/utils"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { ContactIndexerBackend } from "./ContactIndexerBackend"
 import { UserFacade } from "../../../base/facades/UserFacade"
-import { OperationType } from "@tutao/app-env"
+import { ContactListTypeRef, ContactTypeRef } from "@tutao/entities/tutanota"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../../instance-pipeline/EntityUpdateUtils"
 
 export class ContactIndexer {
 	constructor(
@@ -27,9 +28,9 @@ export class ContactIndexer {
 		await this.backend.indexContactList(await this.userContactList())
 	}
 
-	async processEntityEvents(events: readonly entityUpdateUtils.EntityUpdateData[], _groupId: Id, _batchId: Id): Promise<void> {
+	async processEntityEvents(events: readonly EntityUpdateData[], _groupId: Id, _batchId: Id): Promise<void> {
 		for (const event of events) {
-			if (!entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, event)) {
+			if (!isUpdateForTypeRef(ContactTypeRef, event)) {
 				continue
 			}
 			const contactId = collapseId(event.instanceListId, event.instanceId) as IdTuple

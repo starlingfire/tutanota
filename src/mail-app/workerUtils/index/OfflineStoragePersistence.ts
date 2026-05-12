@@ -1,14 +1,15 @@
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
 import { sql } from "../../../local-store/Sql"
-import { SqlValue, untagSqlObject, untagSqlValue } from "../../../local-store/SqlValue"
+import { untagSqlObject, untagSqlValue } from "../../../local-store/SqlValue"
 import { NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import { MailWithDetailsAndAttachments } from "./MailIndexerBackend"
-import { getTypeString, TypeRef } from "../../../meta"
-import { elementIdPart, ListElementEntity, listIdPart, tutanotaTypeRefs } from "../../../meta"
+import { elementIdPart, getTypeString, ListElementEntity, listIdPart, TypeRef } from "@tutao/meta"
 import { htmlToText } from "../../../common/api/common/utils/IndexUtils"
 import { getMailBodyText } from "../../../common/api/common/CommonMailUtils"
 import type { OfflineStorageTable } from "../../../local-store/OfflineStorage"
-import { GroupType } from "@tutao/app-env"
+import { GroupType } from "@tutao/entities/sys"
+import { Contact, ContactTypeRef, Mail, MailAddress, MailTypeRef } from "@tutao/entities/tutanota"
+import { SqlValue } from "../../../local-store/types"
 
 export const SearchTableDefinitions: Record<string, OfflineStorageTable> = Object.freeze({
 	search_group_data: {
