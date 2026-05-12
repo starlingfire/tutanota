@@ -8,7 +8,7 @@ import { last } from "@tutao/utils"
 import { MobileFacade } from "../../native-bridge/common/generatedipc/MobileFacade.js"
 import { styles } from "../../ui/styles"
 import { WebsocketConnectivityModel } from "../misc/WebsocketConnectivityModel.js"
-import { TopLevelView } from "../../TopLevelView.js"
+import { TopLevelView } from "../../ui/base/TopLevelView.js"
 import stream from "mithril/stream"
 import { CloseEventBusOption } from "../../network/Constants"
 

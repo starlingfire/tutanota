@@ -4,7 +4,7 @@ import { mapLazily, NBSP } from "@tutao/utils"
 import { ListState, MultiselectMode } from "./List.js"
 import { Children } from "mithril"
 import { ListElementListModel } from "../../common/misc/ListElementListModel"
-import { SearchToken, splitTextForHighlighting } from "../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken, splitTextForHighlighting } from "../utils/QueryTokenUtils"
 import { isBrowser } from "@tutao/app-env"
 import { ListElement } from "@tutao/meta"
 

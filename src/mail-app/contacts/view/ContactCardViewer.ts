@@ -2,7 +2,7 @@ import m, { Children, Component, Vnode } from "mithril"
 import { theme } from "../../../ui/theme.js"
 import { ContactViewer } from "./ContactViewer.js"
 import { responsiveCardHMargin } from "../../../ui/cards.js"
-import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken } from "../../../ui/utils/QueryTokenUtils"
 import { Contact } from "@tutao/entities/tutanota"
 
 import { PartialRecipient } from "../../../entities/tutanota/Utils"

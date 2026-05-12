@@ -31,7 +31,7 @@ import { responsiveCardHMargin, responsiveCardHPadding } from "../../../ui/cards
 import { Dialog } from "../../../common/gui/base/Dialog.js"
 import { createNewContact, isTutaTeamMail } from "../../../common/mailFunctionality/SharedMailUtils.js"
 import { getExistingRuleForType } from "../model/MailUtils.js"
-import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken } from "../../../ui/utils/QueryTokenUtils"
 import { highlightTextInQueryAsChildren } from "../../../ui/TextHighlightViewUtils"
 import { windowSizeListener } from "../../../ui/utils/WindowUtils"
 import { InboxRuleType, MailSetKind, SpamRuleFieldType, SpamRuleType } from "@tutao/entities/tutanota"

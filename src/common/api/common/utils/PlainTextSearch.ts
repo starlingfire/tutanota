@@ -1,4 +1,4 @@
-import { escapeRegExp } from "./QueryTokenUtils"
+import { escapeRegExp } from "../../../../ui/utils/QueryTokenUtils"
 
 type SearchMatch<T> = {
 	entry: T

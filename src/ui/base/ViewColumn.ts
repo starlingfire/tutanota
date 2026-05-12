@@ -1,6 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { AriaLandmarks, landmarkAttrs } from "../AriaUtils"
-import { LayerType } from "../../RootView"
+import { LayerType } from "./RootView"
 import { lazy, MaybeLazy, resolveMaybeLazy } from "@tutao/utils"
 import { assertMainOrNode } from "@tutao/app-env"
 import { lang, MaybeTranslation } from "../utils/LanguageViewModel.js"

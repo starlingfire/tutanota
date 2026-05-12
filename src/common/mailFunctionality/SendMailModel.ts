@@ -1223,7 +1223,7 @@ export class SendMailModel {
 	private async getSanitizedBody(): Promise<string> {
 		const unsanitized_body = this.getBody()
 
-		const { getHtmlSanitizer } = await import("../../ui/utils/HtmlSanitizer.js")
+		const { getHtmlSanitizer } = await import("../gui/utils/HtmlSanitizer.js")
 		return getHtmlSanitizer().sanitizeHTML(unsanitized_body, {
 			// store the draft always with external links preserved. this reverts
 			// the draft-src and draft-srcset attribute stow.

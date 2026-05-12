@@ -1,5 +1,5 @@
 import { Children, Component } from "mithril"
-import { TopLevelAttrs } from "../../TopLevelView.js"
+import { TopLevelAttrs } from "../../ui/base/TopLevelView.js"
 import { DrawerMenuAttrs } from "../../ui/nav/DrawerMenu.js"
 import { AppHeaderAttrs } from "../../ui/Header.js"
 import { LoginController } from "../api/main/LoginController.js"

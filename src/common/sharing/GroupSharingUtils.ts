@@ -81,7 +81,7 @@ export function sendRejectNotificationEmail(invitation: sysTypeRefs.ReceivedGrou
 }
 
 function _sendNotificationEmail(recipients: Recipients, subject: string, body: string, senderMailAddress: string) {
-	import("../../ui/utils/HtmlSanitizer").then(({ getHtmlSanitizer }) => {
+	import("../gui/utils/HtmlSanitizer").then(({ getHtmlSanitizer }) => {
 		const sanitizedBody = getHtmlSanitizer().sanitizeHTML(body, {
 			blockExternalContent: false,
 			allowRelativeLinks: false,

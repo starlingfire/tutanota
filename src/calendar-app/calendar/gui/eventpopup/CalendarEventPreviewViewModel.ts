@@ -15,7 +15,7 @@ import { CalendarEventUidIndexEntry } from "../../../../common/api/worker/facade
 import { EventEditorDialog } from "../eventeditor-view/CalendarEventEditDialog.js"
 import { convertTextToHtml } from "../../../../ui/utils/Formatter.js"
 import { prepareCalendarDescription } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
-import { SearchToken } from "../../../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken } from "../../../../ui/utils/QueryTokenUtils"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { EventWrapper } from "../../view/CalendarViewModel"
 import { CalendarInviteHandler } from "../../view/CalendarInvites"
@@ -374,7 +374,7 @@ export class CalendarEventPreviewViewModel {
 	}
 
 	async sanitizeDescription(): Promise<void> {
-		const { getHtmlSanitizer } = await import("../../../../ui/utils/HtmlSanitizer.js")
+		const { getHtmlSanitizer } = await import("../../../../common/gui/utils/HtmlSanitizer.js")
 		this.sanitizedDescription = prepareCalendarDescription(
 			this.calendarEvent.description,
 			(s) =>

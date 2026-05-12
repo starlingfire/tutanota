@@ -6,7 +6,7 @@ import { isKeyPressed } from "../../../ui/utils/KeyManager"
 import { tutanotaTypeRefs } from "../../../meta"
 import { TEMPLATE_POPUP_HEIGHT } from "./TemplateConstants.js"
 import { memoized } from "@tutao/utils"
-import { getHtmlSanitizer, HtmlSanitizer } from "../../../ui/utils/HtmlSanitizer.js"
+import { getHtmlSanitizer, HtmlSanitizer } from "../../../common/gui/utils/HtmlSanitizer.js"
 import { theme } from "../../../ui/theme.js"
 
 /**

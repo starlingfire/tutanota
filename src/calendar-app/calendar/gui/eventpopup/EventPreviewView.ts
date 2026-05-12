@@ -23,7 +23,7 @@ import { showPlanUpgradeRequiredDialog } from "../../../../common/misc/Subscript
 import { ExternalLink } from "../../../../ui/base/ExternalLink.js"
 import { calendarAttendeeStatusSymbol, formatEventDuration, getDisplayEventTitle, repeatRuleOptions } from "../CalendarGuiUtils.js"
 import { font_size, px, size } from "../../../../ui/size.js"
-import { SearchToken } from "../../../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken } from "../../../../ui/utils/QueryTokenUtils"
 import { highlightTextInQueryAsChildren } from "../../../../ui/TextHighlightViewUtils"
 import { ExpandableTextArea, ExpandableTextAreaAttrs } from "../../../../ui/base/ExpandableTextArea.js"
 import { sysTypeRefs } from "../../../../meta"

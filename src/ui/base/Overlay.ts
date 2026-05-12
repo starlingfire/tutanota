@@ -1,5 +1,5 @@
 import m, { Children, Component, VnodeDOM } from "mithril"
-import { LayerType } from "../../RootView"
+import { LayerType } from "./RootView"
 import { lazy, makeSingleUse, newPromise } from "@tutao/utils"
 import { assertMainOrNodeBoot } from "@tutao/app-env"
 import { component_size, px } from "../size.js"

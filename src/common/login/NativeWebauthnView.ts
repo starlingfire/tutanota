@@ -7,7 +7,7 @@ import { progressIcon } from "../../ui/base/Icon.js"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { ButtonType } from "../../ui/base/Button.js"
 import { BrowserWebauthn } from "../misc/2fa/webauthn/BrowserWebauthn.js"
-import { TopLevelView } from "../../TopLevelView.js"
+import { TopLevelView } from "../../ui/base/TopLevelView.js"
 
 /**
  * This is a special view which is not used by the web client

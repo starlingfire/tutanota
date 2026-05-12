@@ -65,7 +65,7 @@ import { UserFacade } from "../../../base/facades/UserFacade.js"
 import { ElementDataOS, SearchIndexMetaDataOS, SearchIndexOS, SearchIndexWordsIndex } from "../../../common/api/worker/search/IndexTables.js"
 import { EncryptedDbWrapper } from "../../../common/api/worker/search/EncryptedDbWrapper"
 import { SearchFacade } from "./SearchFacade"
-import { SearchToken, splitQuery } from "../../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken, splitQuery } from "../../../ui/utils/QueryTokenUtils"
 import { decryptMetaData, decryptSearchIndexEntry, encryptIndexKeyBase64 } from "../../../common/api/worker/search/IndexEncryptionUtils"
 
 type RowsToReadForIndexKey = {

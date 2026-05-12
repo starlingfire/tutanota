@@ -12,7 +12,7 @@ import { locator } from "../../common/api/main/CommonLocator"
 import { EntityClient } from "../../network/EntityClient"
 import { TEMPLATE_SHORTCUT_PREFIX } from "../templates/model/TemplatePopupModel"
 import { ActionBar } from "../../ui/base/ActionBar.js"
-import { getHtmlSanitizer } from "../../ui/utils/HtmlSanitizer.js"
+import { getHtmlSanitizer } from "../../common/gui/utils/HtmlSanitizer.js"
 import { UpdatableSettingsDetailsViewer } from "../../common/settings/Interfaces.js"
 
 export class TemplateDetailsViewer implements UpdatableSettingsDetailsViewer {

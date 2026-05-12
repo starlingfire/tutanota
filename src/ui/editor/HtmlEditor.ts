@@ -7,7 +7,7 @@ import { px } from "../size"
 import { assertNotNull } from "@tutao/utils"
 import { DropDownSelector } from "../base/DropDownSelector.js"
 import { RichTextToolbar, RichTextToolbarAttrs } from "../base/RichTextToolbar.js"
-import { HtmlSanitizerInterface } from "./HtmlSanitizerInterface"
+import { HtmlSanitizerInterface } from "../utils/HtmlSanitizerInterface"
 
 export enum HtmlEditorMode {
 	HTML = "html",

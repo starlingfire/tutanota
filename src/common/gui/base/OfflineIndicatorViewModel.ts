@@ -9,6 +9,8 @@ import { styles } from "../../../ui/styles.js"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
 import { WsConnectionState } from "../../../network/Constants"
 
+import { IOfflineIndicatorViewModel } from "../../../ui/IOfflineIndicatorViewModel"
+
 /**
  * the offline indicator must take into account information
  * from multiple different sources:
@@ -21,7 +23,7 @@ import { WsConnectionState } from "../../../network/Constants"
  * previous updates from these information sources
  * is maintained in this class
  */
-export class OfflineIndicatorViewModel {
+export class OfflineIndicatorViewModel implements IOfflineIndicatorViewModel {
 	private lastProgress: number = PROGRESS_DONE
 	private lastWsState: WsConnectionState = WsConnectionState.connecting
 	private lastUpdate: Date | null = null

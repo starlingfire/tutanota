@@ -5,7 +5,7 @@ import type { Shortcut } from "../utils/KeyManager"
 import { keyManager } from "../utils/KeyManager"
 import { windowFacade } from "../../common/misc/WindowFacade"
 import { insideRect, lastIndex, remove } from "@tutao/utils"
-import { LayerType } from "../../RootView"
+import { LayerType } from "./RootView"
 import { assertMainOrNodeBoot } from "@tutao/app-env"
 
 assertMainOrNodeBoot()

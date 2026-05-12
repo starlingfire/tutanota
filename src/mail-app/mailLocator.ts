@@ -1,8 +1,8 @@
 import {
+	AppType,
 	assertMainOrNode,
 	Const,
 	FeatureType,
-	GroupType,
 	isAdminClient,
 	isAndroidApp,
 	isApp,
@@ -26,7 +26,7 @@ import { SecondFactorHandler } from "../common/misc/2fa/SecondFactorHandler.js"
 import { WebauthnClient } from "../common/misc/2fa/webauthn/WebauthnClient.js"
 import { LoginFacade } from "../base/facades/LoginFacade.js"
 import { LoginController } from "../common/api/main/LoginController.js"
-import { AppHeaderAttrs, Header } from "../ui/Header.js"
+import { AppHeaderAttrs } from "../ui/Header.js"
 import { CustomerFacade } from "../common/api/worker/facades/lazy/CustomerFacade.js"
 import { GiftCardFacade } from "../common/api/worker/facades/lazy/GiftCardFacade.js"
 import { GroupManagementFacade } from "../base/facades/lazy/GroupManagementFacade.js"
@@ -70,7 +70,6 @@ import { EntropyFacade } from "../base/facades/EntropyFacade.js"
 import { assert, assertNotNull, defer, DeferredObject, lazy, lazyAsync, LazyLoaded, lazyMemoized, noOp } from "@tutao/utils"
 import { RecipientsModel } from "../common/api/main/RecipientsModel.js"
 import { NoZoneDateProvider } from "../common/api/common/utils/NoZoneDateProvider.js"
-import { ClientModelInfo, ClientTypeModelResolver, tutanotaTypeRefs } from "../meta"
 import { SendMailModel } from "../common/mailFunctionality/SendMailModel.js"
 import { OfflineIndicatorViewModel } from "../common/gui/base/OfflineIndicatorViewModel.js"
 import { Router, ScopedRouter, ThrottledRouter } from "../ui/ScopedRouter.js"
@@ -92,7 +91,7 @@ import { CreateMailViewerOptions } from "./mail/view/MailViewer.js"
 import { MailViewerViewModel } from "./mail/view/MailViewerViewModel.js"
 import { ExternalLoginViewModel } from "./mail/view/ExternalLoginView.js"
 import { MailAddressNameChanger, MailAddressTableModel, UserInfo } from "../common/settings/mailaddress/MailAddressTableModel.js"
-import { DrawerMenuAttrs } from "../ui/nav/DrawerMenu.js"
+import { DrawerMenuAttrs, isPartnerEnabled } from "../ui/nav/DrawerMenu.js"
 import { DomainConfigProvider } from "../common/api/common/DomainConfigProvider.js"
 import { CredentialRemovalHandler } from "../common/login/CredentialRemovalHandler.js"
 import { LoginViewModel } from "../common/login/LoginViewModel.js"
@@ -113,7 +112,7 @@ import { PostLoginActions } from "../common/login/PostLoginActions.js"
 import { CredentialFormatMigrator } from "../common/misc/credentials/CredentialFormatMigrator.js"
 import { AddNotificationEmailDialog } from "./settings/AddNotificationEmailDialog.js"
 import { NativeThemeFacade, ThemeController, WebThemeFacade } from "../ui/ThemeController.js"
-import { HtmlSanitizer } from "../ui/utils/HtmlSanitizer.js"
+import { HtmlSanitizer } from "../common/gui/utils/HtmlSanitizer.js"
 import { theme } from "../ui/theme.js"
 import { SearchIndexStateInfo } from "../common/api/worker/search/SearchTypes.js"
 import { MAIL_PREFIX } from "../ui/utils/RouteChange.js"
@@ -136,7 +135,7 @@ import { Indexer } from "./workerUtils/index/Indexer"
 import { SearchFacade } from "./workerUtils/index/SearchFacade"
 import { getEventWithDefaultTimes, setNextHalfHour } from "../common/api/common/utils/CommonCalendarUtils.js"
 import { OfflineStorageSettingsModel } from "../common/offline/OfflineStorageSettingsModel"
-import { SearchToken } from "../common/api/common/utils/QueryTokenUtils"
+import { SearchToken } from "../ui/utils/QueryTokenUtils"
 import type { ContactSearchFacade } from "./workerUtils/index/ContactSearchFacade"
 import PublicEncryptionKeyProvider from "../base/crypto/PublicEncryptionKeyProvider"
 import { IdentityKeyCreator } from "../base/crypto/IdentityKeyCreator"
@@ -164,12 +163,16 @@ import { NativeInterfaceMain } from "../common/native/NativeInterfaceMain"
 import { NativePushServiceApp } from "../common/native/NativePushServiceApp"
 import { DriveFilePicker } from "../drive-app/drive/view/DriveFilePicker"
 import { ExposedCacheStorage } from "../local-store/CacheStorage"
-import { AppType } from "@tutao/app-env"
 import { CALENDAR_MIME_TYPE, MAIL_MIME_TYPES, VCARD_MIME_TYPES } from "../base/utils_todo_move_elsewhere/FileConstants"
+import { UrlPrefixes } from "../common/misc/UrlPrefixes"
+import { CalendarEvent, CalendarEventAttendee, Contact, Header, Mail, MailboxProperties } from "@tutao/entities/tutanota"
+import { GroupType } from "@tutao/entities/sys"
+import { ClientModelInfo, ClientTypeModelResolver } from "../instance-pipeline/EntityFunctions"
 
 assertMainOrNode()
 
 class MailLocator implements CommonLocator {
+	private urlPrefixes!: UrlPrefixes
 	eventController!: EventController
 	search!: SearchModel
 	mailboxModel!: MailboxModel
@@ -685,6 +688,7 @@ class MailLocator implements CommonLocator {
 			logins: this.logins,
 			newsModel: this.newsModel,
 			desktopSystemFacade: this.desktopSystemFacade,
+			isPartnerEnabled: isPartnerEnabled(this.logins),
 		})
 	}
 
@@ -761,10 +765,11 @@ class MailLocator implements CommonLocator {
 		this._workerDeferred = defer()
 	}
 
-	async init(): Promise<void> {
+	async init(urlPrefixes: Readonly<UrlPrefixes>): Promise<void> {
 		// Split init in two separate parts: creating modules and causing side effects.
 		// We would like to do both on normal init but on HMR we just want to replace modules without a new worker. If we create a new
 		// worker we end up losing state on the worker side (including our session).
+		this.urlPrefixes = urlPrefixes
 		this.worker = bootstrapWorker(this)
 		await this._createInstances()
 		this._entropyCollector = new EntropyCollector(this.entropyFacade, await this.scheduler(), window)
@@ -1060,9 +1065,9 @@ class MailLocator implements CommonLocator {
 		const lazySanitizer =
 			env.mode === Mode.Test
 				? () => Promise.resolve(sanitizerStub as HtmlSanitizer)
-				: () => import("../ui/utils/HtmlSanitizer").then(({ getHtmlSanitizer }) => getHtmlSanitizer())
+				: () => import("../common/gui/utils/HtmlSanitizer").then(({ getHtmlSanitizer }) => getHtmlSanitizer())
 
-		this.themeController = new ThemeController(theme, selectedThemeFacade, lazySanitizer, AppType.Mail, this.whitelabelThemeGenerator)
+		this.themeController = new ThemeController(theme, selectedThemeFacade, lazySanitizer, AppType.Mail, this.whitelabelThemeGenerator, this.urlPrefixes)
 
 		// For native targets WebCommonNativeFacade notifies themeController because Android and Desktop do not seem to work reliably via media queries
 		if (selectedThemeFacade instanceof WebThemeFacade) {
@@ -1295,7 +1300,7 @@ class MailLocator implements CommonLocator {
 	}
 
 	readonly mailExportController: () => Promise<MailExportController> = lazyMemoized(async () => {
-		const { getHtmlSanitizer } = await import("../ui/utils/HtmlSanitizer")
+		const { getHtmlSanitizer } = await import("../common/gui/utils/HtmlSanitizer")
 		const { MailExportController } = await import("./native/main/MailExportController.js")
 		return new MailExportController(
 			this.mailExportFacade,

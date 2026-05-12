@@ -109,13 +109,13 @@ export class MainStyles {
 				},
 				"@font-face": {
 					"font-family": "'Ionicons'",
-					src: `url('${window.tutao.appState.prefixWithoutFile}/images/font.ttf') format('truetype')`,
+					src: `url('${themeController.urlPrefixes.prefixWithoutFile}/images/font.ttf') format('truetype')`,
 					"font-weight": "normal",
 					"font-style": "normal",
 				},
 				" @font-face": {
 					"font-family": "'MDIO'",
-					src: `url('${window.tutao.appState.prefixWithoutFile}/images/MDIO-Semibold.woff2') format('woff2')`,
+					src: `url('${themeController.urlPrefixes.prefixWithoutFile}/images/MDIO-Semibold.woff2') format('woff2')`,
 					"font-style": "normal",
 					"font-weight": 600,
 					"font-display": "block",

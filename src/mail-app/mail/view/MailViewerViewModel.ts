@@ -53,7 +53,7 @@ import { MailModel, MoveMode } from "../model/MailModel.js"
 import { isNoReplyTeamAddress, isSystemNotification, loadMailDetails } from "./MailViewerUtils.js"
 import { assertSystemFolderOfType, getFolderName, getPathToFolderString, loadMailHeaders } from "../model/MailUtils.js"
 import { isDraft, isEditableDraft, isMailDeletable, isMailMovable, isMailScheduled } from "../model/MailChecks"
-import type { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
+import type { SearchToken } from "../../../ui/utils/QueryTokenUtils"
 import { CalendarEventsRepository } from "../../../common/calendar/date/CalendarEventsRepository.js"
 import { mailLocator } from "../../mailLocator.js"
 import { UndoModel } from "../../UndoModel"
@@ -62,7 +62,7 @@ import { TransferProgressDispatcher } from "../../../common/api/main/TransferPro
 import { locator } from "../../../common/api/main/CommonLocator"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 import { CALENDAR_MIME_TYPE } from "../../../base/utils_todo_move_elsewhere/FileConstants"
-import { SanitizedFragment } from "../../../ui/editor/HtmlSanitizerInterface"
+import { SanitizedFragment } from "../../../ui/utils/HtmlSanitizerInterface"
 import { ArchiveDataType } from "@tutao/entities/sys"
 import {
 	ConversationType,
@@ -1212,7 +1212,7 @@ export class MailViewerViewModel {
 	}
 
 	private async sanitizeMailBody(mail: Mail, blockExternalContent: boolean): Promise<SanitizedFragment> {
-		const { getHtmlSanitizer } = await import("../../../ui/utils/HtmlSanitizer")
+		const { getHtmlSanitizer } = await import("../../../common/gui/utils/HtmlSanitizer")
 		const rawBody = this.getMailBody()
 		const urlified = await this.workerFacade.urlify(rawBody).catch((e) => {
 			console.warn("Failed to urlify mail body!", e)

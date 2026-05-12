@@ -1,6 +1,5 @@
 import { assertMainOrNodeBoot } from "@tutao/app-env"
 import { mapNullable } from "@tutao/utils"
-import { sysTypeRefs } from "@tutao/meta"
 import { UnknownThemeCustomizations, WhitelabelCustomizations } from "../WhitelabelCustomizations"
 
 assertMainOrNodeBoot()
@@ -14,7 +13,10 @@ export function getWhitelabelCustomizations(window: Window): WhitelabelCustomiza
 	return window.whitelabelCustomizations
 }
 
-export function getThemeCustomizations(whitelabelConfig: sysTypeRefs.WhitelabelConfig): UnknownThemeCustomizations {
+type WhitelabelConfigTheme = {
+	jsonTheme: string
+}
+export function getThemeCustomizations(whitelabelConfig: WhitelabelConfigTheme): UnknownThemeCustomizations {
 	return JSON.parse(whitelabelConfig.jsonTheme, (k, v) => (k === "__proto__" ? undefined : v))
 }
 export function getWhitelabelRegistrationDomains(): string[] {

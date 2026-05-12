@@ -19,7 +19,7 @@ import { ButtonSize } from "../../../ui/base/ButtonSize.js"
 import { attachDropdown } from "../../../ui/base/Dropdown.js"
 import type { AllIcons } from "../../../ui/base/Icon.js"
 
-import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken } from "../../../ui/utils/QueryTokenUtils"
 import { highlightTextInQueryAsChildren } from "../../../ui/TextHighlightViewUtils"
 import {
 	Contact,

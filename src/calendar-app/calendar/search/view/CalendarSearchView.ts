@@ -1,4 +1,4 @@
-import { TopLevelAttrs, TopLevelView } from "../../../../TopLevelView.js"
+import { TopLevelAttrs, TopLevelView } from "../../../../ui/base/TopLevelView.js"
 import { AppHeaderAttrs, Header } from "../../../../ui/Header.js"
 import { CalendarSearchViewModel, PaidFunctionResult } from "./CalendarSearchViewModel.js"
 import { BaseTopLevelView } from "../../../../ui/BaseTopLevelView.js"

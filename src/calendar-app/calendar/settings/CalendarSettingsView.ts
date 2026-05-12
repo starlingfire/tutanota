@@ -2,7 +2,7 @@ import m, { Children, Vnode, VnodeDOM } from "mithril"
 import stream from "mithril/stream"
 import { assertMainOrNode, GroupType, isApp, isIOSApp } from "@tutao/app-env"
 
-import { TopLevelView } from "../../../TopLevelView.js"
+import { TopLevelView } from "../../../ui/base/TopLevelView.js"
 import { Header } from "../../../ui/Header.js"
 import { LoginController } from "../../../common/api/main/LoginController.js"
 import { BaseTopLevelView } from "../../../ui/BaseTopLevelView.js"

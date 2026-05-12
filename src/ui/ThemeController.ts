@@ -1,5 +1,5 @@
 import { DeviceConfig } from "../common/misc/DeviceConfig"
-import type { HtmlSanitizer } from "./utils/HtmlSanitizer"
+import type { HtmlSanitizer } from "../common/gui/utils/HtmlSanitizer"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { assertMainOrNodeBoot } from "@tutao/app-env"
@@ -14,6 +14,7 @@ import type { WhitelabelThemeGenerator } from "./WhitelabelThemeGenerator"
 import { isApp, isDesktop } from "@tutao/app-env"
 import { AppType } from "@tutao/app-env"
 import { ThemeCustomizations, UnknownThemeCustomizations, WHITELABEL_CUSTOMIZATION_VERSION } from "./WhitelabelCustomizations"
+import { UrlPrefixes } from "../common/misc/UrlPrefixes"
 
 assertMainOrNodeBoot()
 
@@ -33,6 +34,7 @@ export class ThemeController {
 		private readonly htmlSanitizer: () => Promise<HtmlSanitizer>,
 		private readonly app: AppType,
 		private readonly whitelabelThemeGenerator: WhitelabelThemeGenerator,
+		readonly urlPrefixes: UrlPrefixes,
 	) {
 		// this will be overwritten quickly
 		this._themeId = defaultThemeId

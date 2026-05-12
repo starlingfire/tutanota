@@ -9,7 +9,7 @@ import { assertNotNull, first, isEmpty, last, splitArrayAt } from "@tutao/utils"
 import { isSameId, isSameTypeRef, tutanotaTypeRefs } from "../../../meta"
 import { FULL_INDEXED_TIMESTAMP, NOTHING_INDEXED_TIMESTAMP, ProgrammingError } from "@tutao/app-env"
 import { ContactIndexer } from "./ContactIndexer"
-import { SearchToken, splitQuery } from "../../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken, splitQuery } from "../../../ui/utils/QueryTokenUtils"
 
 /**
  * Handles preparing and running SQLite+FTS5 search queries

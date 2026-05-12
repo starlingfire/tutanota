@@ -17,7 +17,7 @@ import type { CredentialsProvider } from "../../../common/misc/credentials/Crede
 import { credentialsToUnencrypted } from "../../../common/misc/credentials/Credentials.js"
 import { SessionType } from "../../../app-env/SessionType.js"
 import { ResumeSessionErrorReason } from "../../../base/facades/LoginFacade.js"
-import { TopLevelAttrs, TopLevelView } from "../../../TopLevelView.js"
+import { TopLevelAttrs, TopLevelView } from "../../../ui/base/TopLevelView.js"
 import { BaseTopLevelView } from "../../../ui/BaseTopLevelView.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import { LoginScreenHeader } from "../../../ui/LoginScreenHeader.js"

@@ -1,13 +1,13 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { SingleLineTextField } from "./base/SingleLineTextField.js"
-import { LegacyTextFieldType } from "./base/LegacyTextField.js"
-import { IconButton } from "./base/IconButton.js"
-import { ButtonSize } from "./base/ButtonSize.js"
-import { Icons } from "./base/icons/Icons.js"
-import { theme } from "./theme.js"
-import { scaleToVisualPasswordStrength } from "../common/misc/passwords/PasswordUtils.js"
-import { px, size } from "./size.js"
-import { lang } from "./utils/LanguageViewModel.js"
+import { SingleLineTextField } from "../../../ui/base/SingleLineTextField.js"
+import { LegacyTextFieldType } from "../../../ui/base/LegacyTextField.js"
+import { IconButton } from "../../../ui/base/IconButton.js"
+import { ButtonSize } from "../../../ui/base/ButtonSize.js"
+import { Icons } from "../../../ui/base/icons/Icons.js"
+import { theme } from "../../../ui/theme.js"
+import { scaleToVisualPasswordStrength } from "./PasswordUtils.js"
+import { px, size } from "../../../ui/size.js"
+import { lang } from "../../../ui/utils/LanguageViewModel.js"
 
 export interface PasswordInputAttributes {
 	ariaLabel: string

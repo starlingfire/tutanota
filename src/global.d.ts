@@ -6,11 +6,11 @@ import { Logger } from "./api/common/Logger"
 import Mithril from "mithril"
 import { LanguageViewModel } from "./misc/LanguageViewModel"
 import { ClientDetector } from "./misc/ClientDetector"
-import { RootView } from "./RootView"
+import { RootView } from "./ui/base/RootView"
 import { ICommonLocator } from "./api/main/CommonLocator"
 import { WhitelabelCustomizations } from "./misc/WhitelabelUtils"
 import { WorkerLocatorType } from "./api/worker/WorkerLocator"
-import { TopLevelView } from "./TopLevelView.js"
+import { TopLevelView } from "./ui/base/TopLevelView.js"
 
 export { NativeApp } from "../types/globals"
 

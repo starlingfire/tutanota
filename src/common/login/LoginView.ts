@@ -15,7 +15,7 @@ import { createAsyncDropdown, DropdownButtonAttrs } from "../../ui/base/Dropdown
 import type { ClickHandler } from "../../ui/base/GuiUtils"
 import { IconButton } from "../../ui/base/IconButton.js"
 import { BaseTopLevelView } from "../../ui/BaseTopLevelView.js"
-import { TopLevelAttrs, TopLevelView } from "../../TopLevelView.js"
+import { TopLevelAttrs, TopLevelView } from "../../ui/base/TopLevelView.js"
 import { LoginScreenHeader } from "../../ui/LoginScreenHeader.js"
 import { styles } from "../../ui/styles.js"
 import { locator } from "../api/main/CommonLocator.js"

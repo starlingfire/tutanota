@@ -1,4 +1,4 @@
-import { TopLevelAttrs, TopLevelView } from "../../../TopLevelView"
+import { TopLevelAttrs, TopLevelView } from "../../../ui/base/TopLevelView"
 import { DrawerMenuAttrs } from "../../../ui/nav/DrawerMenu"
 import { AppHeaderAttrs, Header, HeaderAttrs } from "../../../ui/Header"
 import m, { Children, Vnode } from "mithril"

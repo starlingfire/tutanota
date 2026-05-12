@@ -1,5 +1,5 @@
 import m, { Children } from "mithril"
-import { SearchToken, splitTextForHighlighting } from "../common/api/common/utils/QueryTokenUtils"
+import { SearchToken, splitTextForHighlighting } from "./utils/QueryTokenUtils"
 
 /**
  * Process {@param text} highlighting {@param query} occurrences.

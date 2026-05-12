@@ -12,7 +12,7 @@ import { NBSP, noOp } from "@tutao/utils"
 import m, { Children } from "mithril"
 import { component_size, px, size } from "../../../ui/size.js"
 import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../../ui/base/ListUtils.js"
-import { splitTextForHighlighting, SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
+import { splitTextForHighlighting, SearchToken } from "../../../ui/utils/QueryTokenUtils"
 
 export const shiftByForCheckbox = px(component_size.checkbox_size + size.spacing_12)
 export const translateXShow = `translateX(${shiftByForCheckbox})`

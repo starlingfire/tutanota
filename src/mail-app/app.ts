@@ -2,14 +2,26 @@ import { client } from "../app-env/boot/ClientDetector.js"
 import m from "mithril"
 import Mithril, { Children, ClassComponent, Component, RouteDefs, RouteResolver, Vnode, VnodeDOM } from "mithril"
 import { lang, languageCodeToTag, languages } from "../ui/utils/LanguageViewModel.js"
-import { root } from "../RootView.js"
+import { root } from "../ui/base/RootView.js"
 import { assertNotNull, isSessionStorageAvailable, neverNull } from "@tutao/utils"
 import { windowFacade } from "../common/misc/WindowFacade.js"
 import { styles } from "../ui/styles.js"
 import { deviceConfig } from "../common/misc/DeviceConfig.js"
 import { Logger, replaceNativeLogger } from "../common/api/common/Logger.js"
 import { applicationPaths } from "./ApplicationPaths.js"
-import { isAdminClient, ProgrammingError } from "@tutao/app-env"
+import {
+	AppType,
+	assertMainOrNodeBoot,
+	bootFinished,
+	FeatureType,
+	isAdminClient,
+	isApp,
+	isBrowser,
+	isDesktop,
+	isIOSApp,
+	ProgrammingError,
+	SessionType,
+} from "@tutao/app-env"
 import { LoginView, LoginViewAttrs } from "../common/login/LoginView.js"
 import { LoginViewModel } from "../common/login/LoginViewModel.js"
 import { TerminationView, TerminationViewAttrs } from "../common/termination/TerminationView.js"
@@ -22,7 +34,7 @@ import { MailView, MailViewAttrs, MailViewCache } from "./mail/view/MailView.js"
 import { ContactView, ContactViewAttrs } from "./contacts/view/ContactView.js"
 import { SettingsView } from "./settings/SettingsView.js"
 import { SearchView, SearchViewAttrs } from "./search/view/SearchView.js"
-import { TopLevelAttrs, TopLevelView } from "../TopLevelView.js"
+import { TopLevelAttrs, TopLevelView } from "../ui/base/TopLevelView.js"
 import { AppHeaderAttrs } from "../ui/Header.js"
 import { CalendarViewModel } from "../calendar-app/calendar/view/CalendarViewModel.js"
 import { ExternalLoginView, ExternalLoginViewAttrs, ExternalLoginViewModel } from "./mail/view/ExternalLoginView.js"
@@ -31,22 +43,18 @@ import { MailViewModel } from "./mail/view/MailViewModel.js"
 import { SearchViewModel } from "./search/view/SearchViewModel.js"
 import { ContactViewModel } from "./contacts/view/ContactViewModel.js"
 import { ContactListViewModel } from "./contacts/view/ContactListViewModel.js"
-import { assertMainOrNodeBoot, bootFinished } from "@tutao/app-env"
 import { SettingsViewAttrs } from "../common/settings/Interfaces.js"
 import { disableErrorHandlingDuringLogout, handleUncaughtError } from "../common/misc/ErrorHandler.js"
 import { ContactModel } from "../common/contactsFunctionality/ContactModel.js"
-import { SessionType } from "@tutao/app-env"
 import { UndoModel } from "./UndoModel"
-import { FeatureType } from "@tutao/app-env"
 import { CommonLocator } from "../common/api/main/CommonLocator"
 import { SignupView, SignupViewAttrs, SignupViewModel } from "../common/signup/SignupView"
 import { DriveView, DriveViewAttrs } from "../drive-app/drive/view/DriveView"
 import { DriveViewModel } from "../drive-app/drive/view/DriveViewModel"
 import { PartnerView, PartnerViewAttrs } from "../common/partner/PartnerView"
-import { isApp, isBrowser, isDesktop, isIOSApp } from "@tutao/app-env"
-import { AppType } from "@tutao/app-env"
 import type { DriveFilePicker } from "../drive-app/drive/view/DriveFilePicker"
 import { CacheMode } from "../network/EntityRestClient"
+import { extractPathPrefixes } from "../common/misc/UrlPrefixes"
 
 assertMainOrNodeBoot()
 bootFinished()
@@ -123,7 +131,7 @@ import("../ui/translations/en.js")
 		// do this after lang initialized
 		const { initCommonLocator } = await import("../common/api/main/CommonLocator.js")
 		const { mailLocator } = await import("./mailLocator.js")
-		await mailLocator.init()
+		await mailLocator.init(urlPrefixes)
 
 		initCommonLocator(mailLocator)
 
@@ -985,12 +993,6 @@ function assignEnvPlatformId(urlQueryParams: Mithril.Params) {
 			throw new ProgrammingError(`Invalid platform id: ${String(platformId)}`)
 		}
 	}
-}
-
-function extractPathPrefixes(): Readonly<{ prefix: string; prefixWithoutFile: string }> {
-	const prefix = location.pathname.endsWith("/") ? location.pathname.substring(0, location.pathname.length - 1) : location.pathname
-	const prefixWithoutFile = prefix.includes(".") ? prefix.substring(0, prefix.lastIndexOf("/")) : prefix
-	return Object.freeze({ prefix, prefixWithoutFile })
 }
 
 function getStartUrl(urlQueryParams: Mithril.Params): string {

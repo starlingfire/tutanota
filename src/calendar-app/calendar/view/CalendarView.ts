@@ -36,7 +36,7 @@ import { showNotAvailableForFreeDialog, showPlanUpgradeRequiredDialog } from "..
 import { getSharedGroupName, hasCapabilityOnGroup, loadGroupMembers } from "../../../common/sharing/GroupUtils"
 import { GroupInvitationFolderRow } from "../../../common/sharing/view/GroupInvitationFolderRow"
 import { SidebarSection } from "../../../ui/SidebarSection"
-import { HtmlSanitizer } from "../../../ui/utils/HtmlSanitizer"
+import { HtmlSanitizer } from "../../../common/gui/utils/HtmlSanitizer"
 import { ProgrammingError } from "@tutao/app-env"
 import { calendarNavConfiguration, daysHaveEvents, shouldDefaultToAmPmTimeFormat, showDeletePopup } from "../gui/CalendarGuiUtils.js"
 import { CalendarEventBubbleKeyDownHandler, CalendarPreviewModels, CalendarViewModel, MouseOrPointerEvent, ScrollByListener } from "./CalendarViewModel"
@@ -49,7 +49,7 @@ import { createDropdown, DropdownChildAttrs } from "../../../ui/base/Dropdown.js
 import { ButtonSize } from "../../../ui/base/ButtonSize.js"
 import { DrawerMenuAttrs } from "../../../ui/nav/DrawerMenu.js"
 import { BaseTopLevelView } from "../../../ui/BaseTopLevelView.js"
-import { TopLevelAttrs, TopLevelView } from "../../../TopLevelView.js"
+import { TopLevelAttrs, TopLevelView } from "../../../ui/base/TopLevelView.js"
 import { CalendarViewType, getEventWithDefaultTimes, serializeAlarmInterval, setNextHalfHour } from "../../../common/api/common/utils/CommonCalendarUtils.js"
 import { BackgroundColumnLayout } from "../../../ui/BackgroundColumnLayout.js"
 import { theme } from "../../../ui/theme.js"
@@ -119,7 +119,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 
 		this.viewModel = attrs.calendarViewModel
 		this.currentViewType = deviceConfig.getDefaultCalendarView(userId) || CalendarViewType.MONTH
-		this.htmlSanitizer = import("../../../ui/utils/HtmlSanitizer").then((m) => m.getHtmlSanitizer())
+		this.htmlSanitizer = import("../../../common/gui/utils/HtmlSanitizer").then((m) => m.getHtmlSanitizer())
 		this.sidebarColumn = new ViewColumn(
 			{
 				view: () =>

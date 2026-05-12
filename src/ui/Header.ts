@@ -4,20 +4,20 @@ import { isSelectedPrefix, NavButton, NavButtonColor } from "./base/NavButton.js
 import { assertMainOrNode, FeatureType } from "@tutao/app-env"
 import { CALENDAR_PREFIX, CONTACTLIST_PREFIX, CONTACTS_PREFIX, DRIVE_PREFIX, MAIL_PREFIX } from "./utils/RouteChange.js"
 import { OfflineIndicator } from "./base/OfflineIndicator.js"
-import { OfflineIndicatorViewModel } from "../common/gui/base/OfflineIndicatorViewModel.js"
 import { NewsModel } from "../common/misc/news/NewsModel.js"
 import { locator } from "../common/api/main/CommonLocator.js"
 import { ProgressBar } from "./base/ProgressBar.js"
 import { DesktopBaseHeader } from "./base/DesktopBaseHeader.js"
 import { layout_size } from "./size"
 import { Icons } from "./base/icons/Icons"
+import { IOfflineIndicatorViewModel } from "./IOfflineIndicatorViewModel"
 
 assertMainOrNode()
 
 /** Attrs that are used by different header components in the app.  */
 export interface AppHeaderAttrs {
 	newsModel: NewsModel
-	offlineIndicatorModel: OfflineIndicatorViewModel
+	offlineIndicatorModel: IOfflineIndicatorViewModel
 }
 
 export interface HeaderAttrs extends AppHeaderAttrs {

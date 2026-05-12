@@ -10,7 +10,7 @@ import { DefaultAnimationTime } from "../../../ui/animation/Animations.js"
 
 import { formatEventDuration, getEventColor } from "./CalendarGuiUtils.js"
 import { GroupColors } from "../view/CalendarView.js"
-import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken } from "../../../ui/utils/QueryTokenUtils"
 import { CalendarInfoBase } from "../model/CalendarModel"
 
 type CalendarEvent = CalendarEvent

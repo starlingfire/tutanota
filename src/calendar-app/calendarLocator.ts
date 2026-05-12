@@ -105,7 +105,7 @@ import { isCustomizationEnabledForCustomer } from "../common/api/common/utils/Cu
 import { PostLoginActions } from "../common/login/PostLoginActions.js"
 import { CredentialFormatMigrator } from "../common/misc/credentials/CredentialFormatMigrator.js"
 import { NativeThemeFacade, ThemeController, WebThemeFacade } from "../ui/ThemeController.js"
-import type { HtmlSanitizer } from "../ui/utils/HtmlSanitizer.js"
+import type { HtmlSanitizer } from "../common/gui/utils/HtmlSanitizer.js"
 import { theme } from "../ui/theme.js"
 import { CalendarSearchModel } from "./calendar/search/model/CalendarSearchModel.js"
 import { SearchIndexStateInfo } from "../common/api/worker/search/SearchTypes.js"
@@ -117,7 +117,7 @@ import { KeyVerificationFacade } from "../base/facades/lazy/KeyVerificationFacad
 import { getEventWithDefaultTimes, setNextHalfHour } from "../common/api/common/utils/CommonCalendarUtils.js"
 import PublicEncryptionKeyProvider from "../base/crypto/PublicEncryptionKeyProvider"
 import { CommonLocator } from "../common/api/main/CommonLocator"
-import { SearchToken } from "../common/api/common/utils/QueryTokenUtils"
+import { SearchToken } from "../ui/utils/QueryTokenUtils"
 import { GroupSettingsModel } from "../common/sharing/model/GroupSettingsModel"
 import { IdentityKeyCreator } from "../base/crypto/IdentityKeyCreator"
 import { PublicIdentityKeyProvider } from "../base/crypto/PublicIdentityKeyProvider"
@@ -818,7 +818,7 @@ class CalendarLocator implements CommonLocator {
 		const lazySanitizer =
 			env.mode === Mode.Test
 				? () => Promise.resolve(sanitizerStub as HtmlSanitizer)
-				: () => import("../ui/utils/HtmlSanitizer").then(({ getHtmlSanitizer }) => getHtmlSanitizer())
+				: () => import("../common/gui/utils/HtmlSanitizer").then(({ getHtmlSanitizer }) => getHtmlSanitizer())
 
 		this.themeController = new ThemeController(theme, selectedThemeFacade, lazySanitizer, AppType.Calendar, this.whitelabelThemeGenerator)
 

@@ -15,7 +15,7 @@ import { debounce, downcast, memoized, mod } from "@tutao/utils"
 import { BrowserType } from "../../../app-env/boot/ClientConstants"
 import { hasMoreResults } from "./model/CalendarSearchModel.js"
 import type { SearchRestriction, SearchResult } from "../../../common/api/worker/search/SearchTypes"
-import { LayerType } from "../../../RootView"
+import { LayerType } from "../../../ui/base/RootView"
 import { BaseSearchBar, BaseSearchBarAttrs } from "../../../ui/base/BaseSearchBar.js"
 import { generateCalendarInstancesInRange, isBirthdayCalendar, retrieveBirthdayEventsForUser } from "../../../common/calendar/date/CalendarUtils.js"
 

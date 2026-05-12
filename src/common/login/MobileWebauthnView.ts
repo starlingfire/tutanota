@@ -9,7 +9,7 @@ import { BrowserWebauthn } from "../misc/2fa/webauthn/BrowserWebauthn.js"
 import { WebAuthnSignChallenge } from "../../native-bridge/common/generatedipc/WebAuthnSignChallenge.js"
 import { stringToBase64 } from "@tutao/utils"
 import { WebAuthnRegistrationChallenge } from "../../native-bridge/common/generatedipc/WebAuthnRegistrationChallenge.js"
-import { TopLevelAttrs, TopLevelView } from "../../TopLevelView.js"
+import { TopLevelAttrs, TopLevelView } from "../../ui/base/TopLevelView.js"
 
 export interface MobileWebauthnAttrs extends TopLevelAttrs {
 	browserWebauthn: BrowserWebauthn

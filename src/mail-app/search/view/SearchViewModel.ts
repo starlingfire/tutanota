@@ -77,7 +77,7 @@ import { client } from "../../../app-env/boot/ClientDetector"
 import { OfflineStorageSettingsModel } from "../../../common/offline/OfflineStorageSettingsModel"
 import { getStartOfTheWeekOffsetForUser } from "../../../common/misc/weekOffset"
 import { Indexer } from "../../workerUtils/index/Indexer"
-import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
+import { SearchToken } from "../../../ui/utils/QueryTokenUtils"
 import { isMailDeletable } from "../../mail/model/MailChecks"
 import { MailSetKind } from "@tutao/entities/tutanota"
 
