@@ -15,7 +15,7 @@ import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
 
 export type EventBannerAttrs = {
 	iCalContents: ParsedIcalFileContent
-	mail: tutanotaTypeRefs.Mail
+	mail: Mail
 	recipient: string
 	eventsRepository: CalendarEventsRepository
 	groupColors: Map<Id, string>
@@ -59,7 +59,7 @@ export function sendResponse(
 	event: IcsCalendarEvent,
 	recipient: string,
 	status: CalendarAttendeeStatus,
-	previousMail: tutanotaTypeRefs.Mail,
+	previousMail: Mail,
 	comment?: string,
 ): Promise<boolean> {
 	return showProgressDialog(

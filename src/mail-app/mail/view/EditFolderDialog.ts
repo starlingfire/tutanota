@@ -16,7 +16,7 @@ import { isSpamOrTrashFolder } from "../model/MailChecks.js"
 import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 import { MailReportType, MailSetKind } from "@tutao/entities/tutanota"
 
-type MailSet = tutanotaTypeRefs.MailSet
+type MailSet = MailSet
 /**
  * Dialog for Edit and Add folder are the same.
  * @param editedFolder if this is null, a folder is being added, otherwise a folder is being edited
@@ -59,7 +59,7 @@ export async function showEditFolderDialog(mailBoxDetail: MailboxDetail, editedF
 	]
 
 	async function getMailIdsGroupedByListId(folder: MailSet): Promise<Map<Id, Id[]>> {
-		const mailSetEntries = await locator.entityClient.loadAll(tutanotaTypeRefs.MailSetEntryTypeRef, folder.entries)
+		const mailSetEntries = await locator.entityClient.loadAll(MailSetEntryTypeRef, folder.entries)
 		return groupByAndMap(
 			mailSetEntries,
 			(mse) => listIdPart(mse.mail),
@@ -67,10 +67,10 @@ export async function showEditFolderDialog(mailBoxDetail: MailboxDetail, editedF
 		)
 	}
 
-	async function loadAllMailsOfFolder(folder: MailSet, reportableMails: Array<tutanotaTypeRefs.Mail>) {
+	async function loadAllMailsOfFolder(folder: MailSet, reportableMails: Array<Mail>) {
 		const mailIdsPerBag = await getMailIdsGroupedByListId(folder)
 		for (const [mailListId, mailIds] of mailIdsPerBag) {
-			reportableMails.push(...(await locator.entityClient.loadMultiple(tutanotaTypeRefs.MailTypeRef, mailListId, mailIds)))
+			reportableMails.push(...(await locator.entityClient.loadMultiple(MailTypeRef, mailListId, mailIds)))
 		}
 	}
 
@@ -110,7 +110,7 @@ export async function showEditFolderDialog(mailBoxDetail: MailboxDetail, editedF
 
 					// get mails to report before moving to mail model
 					const descendants = folders.getDescendantFoldersOfParent(editedFolder._id).sort((l: IndentedFolder, r: IndentedFolder) => r.level - l.level)
-					let reportableMails: Array<tutanotaTypeRefs.Mail> = []
+					let reportableMails: Array<Mail> = []
 					await loadAllMailsOfFolder(editedFolder, reportableMails)
 					for (const descendant of descendants) {
 						await loadAllMailsOfFolder(descendant.folder, reportableMails)

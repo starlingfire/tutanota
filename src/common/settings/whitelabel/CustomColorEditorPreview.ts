@@ -98,9 +98,9 @@ export class CustomColorEditorPreview implements Component {
 			clientSpamClassifierResult: null,
 			processNeeded: true,
 			serverClassificationData: "0,1",
-		} satisfies Partial<tutanotaTypeRefs.Mail>
-		const mail = tutanotaTypeRefs.createMail({
-			sender: tutanotaTypeRefs.createMailAddress({
+		} satisfies Partial<Mail>
+		const mail = createMail({
+			sender: createMailAddress({
 				address: "m.mustermann@example.com",
 				name: "Max Mustermann",
 				contact: null,
@@ -112,8 +112,8 @@ export class CustomColorEditorPreview implements Component {
 			sendAt: null,
 			...mailTemplate,
 		})
-		const mail2 = tutanotaTypeRefs.createMail({
-			sender: tutanotaTypeRefs.createMailAddress({
+		const mail2 = createMail({
+			sender: createMailAddress({
 				address: "m.mustermann@example.com",
 				name: "Max Mustermann",
 				contact: null,

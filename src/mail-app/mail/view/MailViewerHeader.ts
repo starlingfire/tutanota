@@ -55,7 +55,7 @@ export interface MailViewerHeaderAttrs {
 	viewModel: MailViewerViewModel
 	createMailAddressContextButtons: MailAddressDropdownCreator
 	isPrimary: boolean
-	importFile: (file: tutanotaTypeRefs.File) => void
+	importFile: (file: File) => void
 	actions: MailHeaderActions
 	moreActions: MailViewerMoreActions
 }
@@ -581,7 +581,7 @@ export class MailViewerHeader implements Component<MailViewerHeaderAttrs> {
 		])
 	}
 
-	private renderAttachments(viewModel: MailViewerViewModel, importFile: (file: tutanotaTypeRefs.File) => void): Children {
+	private renderAttachments(viewModel: MailViewerViewModel, importFile: (file: File) => void): Children {
 		// Show a loading symbol if we are loading attachments
 		if (viewModel.isLoadingAttachments() && !viewModel.isConnectionLost()) {
 			return m(".flex." + responsiveCardHMargin(), [
@@ -658,11 +658,7 @@ export class MailViewerHeader implements Component<MailViewerHeaderAttrs> {
 		}
 	}
 
-	private renderAttachmentContainer(
-		viewModel: MailViewerViewModel,
-		attachments: tutanotaTypeRefs.File[],
-		importFile: (file: tutanotaTypeRefs.File) => void,
-	): Children {
+	private renderAttachmentContainer(viewModel: MailViewerViewModel, attachments: File[], importFile: (file: File) => void): Children {
 		return attachments.map((attachment) => {
 			const attachmentType = getAttachmentType(attachment.mimeType ?? "")
 			return m(AttachmentBubble, {

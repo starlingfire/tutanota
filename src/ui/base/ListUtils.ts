@@ -1,4 +1,3 @@
-import { ListElement } from "../../../meta"
 import { Shortcut } from "../utils/KeyManager.js"
 import { Keys } from "@tutao/app-env"
 import { mapLazily, NBSP } from "@tutao/utils"
@@ -7,6 +6,7 @@ import { Children } from "mithril"
 import { ListElementListModel } from "../../common/misc/ListElementListModel"
 import { SearchToken, splitTextForHighlighting } from "../../common/api/common/utils/QueryTokenUtils"
 import { isBrowser } from "@tutao/app-env"
+import { ListElement } from "@tutao/meta"
 
 export const ACTION_DISTANCE = 150
 export const PageSize = 100

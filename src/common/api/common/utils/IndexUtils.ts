@@ -11,14 +11,14 @@ export type TypeInfo = {
 	attributeIds: number[]
 }
 
-const MailTypeId = tutanotaTypeRefs.MailTypeRef.typeId
-const ContactTypeId = tutanotaTypeRefs.ContactTypeRef.typeId
+const MailTypeId = MailTypeRef.typeId
+const ContactTypeId = ContactTypeRef.typeId
 const typeInfos: Map<string, Map<number, any>> = new Map([
 	[
 		"tutanota",
 		new Map([
 			[
-				tutanotaTypeRefs.MailTypeRef.typeId,
+				MailTypeRef.typeId,
 				{
 					appId: 1,
 					typeId: MailTypeId,
@@ -26,7 +26,7 @@ const typeInfos: Map<string, Map<number, any>> = new Map([
 				},
 			],
 			[
-				tutanotaTypeRefs.ContactTypeRef.typeId,
+				ContactTypeRef.typeId,
 				{
 					appId: 1,
 					typeId: ContactTypeId,
@@ -289,7 +289,7 @@ export function shouldMeasure(): boolean {
 export function getSearchEndTimestamp(currentMailIndexTimestamp: number, restriction: SearchRestriction): number {
 	if (restriction.end) {
 		return restriction.end
-	} else if (isSameTypeRef(tutanotaTypeRefs.MailTypeRef, restriction.type)) {
+	} else if (isSameTypeRef(MailTypeRef, restriction.type)) {
 		return currentMailIndexTimestamp === NOTHING_INDEXED_TIMESTAMP ? Date.now() : currentMailIndexTimestamp
 	} else {
 		return FULL_INDEXED_TIMESTAMP

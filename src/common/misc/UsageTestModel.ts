@@ -172,7 +172,7 @@ export class UsageTestModel implements PingAdapter {
 			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerPropertiesTypeRef, update)) {
 				await this.loginController.waitForFullLogin()
 				await this.updateCustomerProperties()
-			} else if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, update)) {
+			} else if (entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)) {
 				await this.loginController.waitForFullLogin()
 				const updatedOptInDecision = this.loginController.getUserController().userSettingsGroupRoot.usageDataOptedIn
 
@@ -244,7 +244,7 @@ export class UsageTestModel implements PingAdapter {
 	 * Immediately refetches the user's active usage tests if they opted in.
 	 */
 	public async setOptInDecision(decision: boolean) {
-		const userSettingsGroupRoot = tutanotaTypeRefs.createUserSettingsGroupRoot(this.loginController.getUserController().userSettingsGroupRoot)
+		const userSettingsGroupRoot = createUserSettingsGroupRoot(this.loginController.getUserController().userSettingsGroupRoot)
 		userSettingsGroupRoot.usageDataOptedIn = decision
 
 		await this.entityClient.update(userSettingsGroupRoot)
@@ -327,7 +327,7 @@ export class UsageTestModel implements PingAdapter {
 				console.log("rate-limit for new assignments reached, disabling tests")
 				return []
 			} else if (isOfflineError(e)) {
-				console.log("local-store, disabling tests")
+				console.log("offline, disabling tests")
 				return []
 			}
 
@@ -457,7 +457,7 @@ export class UsageTestModel implements PingAdapter {
 				test.active = false
 				console.log(`Tried to send ping. Setting test '${test.testName}' inactive because it is misconfigured`, e)
 			} else if (isOfflineError(e)) {
-				console.log("Tried to send ping, but we are local-store", e)
+				console.log("Tried to send ping, but we are offline", e)
 			} else {
 				throw e
 			}

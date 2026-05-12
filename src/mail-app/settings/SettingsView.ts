@@ -623,7 +623,7 @@ export class SettingsView extends BaseTopLevelView implements TopLevelView<Setti
 				"pleaseWait_msg",
 				locator.serviceExecutor.delete(
 					tutanotaServices.TemplateGroupService,
-					tutanotaTypeRefs.createUserAreaGroupDeleteData({
+					createUserAreaGroupDeleteData({
 						group: templateInfo.groupInfo.group,
 					}),
 				),
@@ -800,7 +800,7 @@ export class SettingsView extends BaseTopLevelView implements TopLevelView<Setti
 				await this._customDomains.getAsync()
 				m.redraw()
 			} else if (
-				entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, update) ||
+				entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update) ||
 				entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.GroupInfoTypeRef, update)
 			) {
 				await this.reloadTemplateData()

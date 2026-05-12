@@ -37,14 +37,14 @@ export async function getMailExportMode(): Promise<MailExportMode> {
  * was instructed to open the new zip File containing the exported files
  */
 export async function exportMails(
-	mails: ReadonlyArray<tutanotaTypeRefs.Mail>,
+	mails: ReadonlyArray<Mail>,
 	mailFacade: MailFacade,
 	entityClient: EntityClient,
 	fileController: FileController,
 	cryptoFacade: CryptoFacade,
 	operationId?: OperationId,
 	signal?: AbortSignal,
-): Promise<{ failed: tutanotaTypeRefs.Mail[] }> {
+): Promise<{ failed: Mail[] }> {
 	let cancelled = false
 
 	const onAbort = () => {
@@ -57,7 +57,7 @@ export async function exportMails(
 		// total effort would be (mailsToBundle * 2) + filesToGenerate
 		const totalMails = mails.length * 3
 		let doneMails = 0
-		const errorMails: tutanotaTypeRefs.Mail[] = []
+		const errorMails: Mail[] = []
 
 		signal?.addEventListener("abort", onAbort)
 		const updateProgress =
@@ -74,7 +74,7 @@ export async function exportMails(
 
 		const { getHtmlSanitizer } = await import("../../../ui/utils/HtmlSanitizer")
 		const htmlSanitizer = getHtmlSanitizer()
-		const mailChunks = splitInChunks<tutanotaTypeRefs.Mail>(EXPORT_CHUNK_SIZE, mails)
+		const mailChunks = splitInChunks<Mail>(EXPORT_CHUNK_SIZE, mails)
 		for (const [index, mailsChunk] of mailChunks.entries()) {
 			const downloadPromise = promiseMap(mailsChunk, async (mail) => {
 				checkAbortSignal()

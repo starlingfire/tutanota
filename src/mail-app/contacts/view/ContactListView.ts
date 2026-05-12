@@ -20,7 +20,7 @@ export interface ContactListViewAttrs {
 	contactViewModel: ContactViewModel
 }
 
-type Contact = tutanotaTypeRefs.Contact
+type Contact = Contact
 
 export class ContactListView implements ClassComponent<ContactListViewAttrs> {
 	private contactViewModel: ContactViewModel | null = null

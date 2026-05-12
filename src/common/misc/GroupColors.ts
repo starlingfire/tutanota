@@ -3,7 +3,7 @@ import { tutanotaTypeRefs } from "../../meta"
 import { isValidSolidColorCode } from "../../ui/base/Color"
 import { BIRTHDAY_CALENDAR_BASE_ID, DEFAULT_BIRTHDAY_CALENDAR_COLOR, DEFAULT_CALENDAR_COLOR } from "@tutao/app-env"
 
-export const getGroupColors = memoized((userId: Id, userSettingsGroupRoot: tutanotaTypeRefs.UserSettingsGroupRoot) => {
+export const getGroupColors = memoized((userId: Id, userSettingsGroupRoot: UserSettingsGroupRoot) => {
 	const calendarColors: Map<string, string> = userSettingsGroupRoot.groupSettings.reduce((acc, { group, color }) => {
 		if (!isValidSolidColorCode("#" + color)) {
 			color = DEFAULT_CALENDAR_COLOR

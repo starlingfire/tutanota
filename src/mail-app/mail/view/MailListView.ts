@@ -36,7 +36,7 @@ import { MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 
-type Mail = tutanotaTypeRefs.Mail
+type Mail = Mail
 export interface MailListViewAttrs {
 	// We would like to not get and hold to the whole MailView eventually
 	// but for that we need to rewrite the List

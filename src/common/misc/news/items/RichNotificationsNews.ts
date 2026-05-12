@@ -18,7 +18,7 @@ export class RichNotificationsNews implements NewsListItem {
 		private readonly pushApp: NativePushServiceApp | null,
 	) {}
 
-	async isShown(_newsId: tutanotaTypeRefs.NewsId): Promise<boolean> {
+	async isShown(_newsId: NewsId): Promise<boolean> {
 		return (
 			isApp() &&
 			this.pushApp != null &&
@@ -26,7 +26,7 @@ export class RichNotificationsNews implements NewsListItem {
 		)
 	}
 
-	render(newsId: tutanotaTypeRefs.NewsId): Children {
+	render(newsId: NewsId): Children {
 		// if we got here then we must have it
 		const pushApp = assertNotNull(this.pushApp)
 		return m(".full-width", [
@@ -53,7 +53,7 @@ export class RichNotificationsNews implements NewsListItem {
 		])
 	}
 
-	private async acknowledge(newsId: tutanotaTypeRefs.NewsId) {
+	private async acknowledge(newsId: NewsId) {
 		await this.newsModel.acknowledgeNews(newsId.newsItemId)
 		m.redraw()
 	}

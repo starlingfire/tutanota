@@ -1,16 +1,16 @@
-import { PROGRESS_DONE } from "./ProgressBar.js"
+import { PROGRESS_DONE } from "../../../ui/base/ProgressBar.js"
 import Stream from "mithril/stream"
-import { PageContextLoginListener } from "../../common/api/main/PageContextLoginListener.js"
-import { LoginController } from "../../common/api/main/LoginController.js"
-import { OfflineIndicatorAttrs, OfflineIndicatorState } from "./OfflineIndicator.js"
-import { WebsocketConnectivityModel } from "../../common/misc/WebsocketConnectivityModel.js"
-import { ProgressTracker } from "../../common/api/main/ProgressTracker.js"
-import { styles } from "../styles.js"
-import { ExposedCacheStorage } from "../../local-store/CacheStorage"
-import { WsConnectionState } from "../../network/Constants"
+import { PageContextLoginListener } from "../../api/main/PageContextLoginListener.js"
+import { LoginController } from "../../api/main/LoginController.js"
+import { OfflineIndicatorAttrs, OfflineIndicatorState } from "../../../ui/base/OfflineIndicator.js"
+import { WebsocketConnectivityModel } from "../../misc/WebsocketConnectivityModel.js"
+import { ProgressTracker } from "../../api/main/ProgressTracker.js"
+import { styles } from "../../../ui/styles.js"
+import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
+import { WsConnectionState } from "../../../network/Constants"
 
 /**
- * the local-store indicator must take into account information
+ * the offline indicator must take into account information
  * from multiple different sources:
  * * ws connection state (connected, not connected) from the worker
  * * login state (logged out, partial login, full login)
@@ -110,7 +110,7 @@ export class OfflineIndicatorViewModel {
 			}
 		} else {
 			// either not fully logged in or the websocket was not connected before
-			// in cases where the indicator is visible, this is just local-store login.
+			// in cases where the indicator is visible, this is just offline login.
 			if (this.loginListener.getFullLoginFailed()) {
 				return {
 					state: OfflineIndicatorState.Offline,

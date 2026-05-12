@@ -26,7 +26,7 @@ export class NewPlansNews implements NewsListItem {
 		return !(await this.userController.isNewPaidPlan())
 	}
 
-	render(newsId: tutanotaTypeRefs.NewsId): Children {
+	render(newsId: NewsId): Children {
 		const lnk = InfoLink.Privacy
 
 		const acknowledgeAction = () => {

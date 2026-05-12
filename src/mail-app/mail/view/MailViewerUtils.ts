@@ -94,7 +94,7 @@ export async function showHeaderDialog(headersPromise: Promise<string | null>) {
 		.show()
 }
 
-export async function loadMailDetails(mailFacade: MailFacade, mail: tutanotaTypeRefs.Mail): Promise<tutanotaTypeRefs.MailDetails> {
+export async function loadMailDetails(mailFacade: MailFacade, mail: Mail): Promise<MailDetails> {
 	if (isDraft(mail)) {
 		const detailsDraftId = assertNotNull(mail.mailDetailsDraft)
 		return mailFacade.loadMailDetailsDraft(mail)
@@ -123,9 +123,9 @@ export async function createEditDraftDialog(viewModel: MailViewerViewModel, loca
 					return null
 				}
 
-				let conversationEntry: tutanotaTypeRefs.ConversationEntry
+				let conversationEntry: ConversationEntry
 				try {
-					conversationEntry = await locator.entityClient.load(tutanotaTypeRefs.ConversationEntryTypeRef, viewModel.mail.conversationEntry)
+					conversationEntry = await locator.entityClient.load(ConversationEntryTypeRef, viewModel.mail.conversationEntry)
 				} catch (e) {
 					if (e instanceof restError.NotFoundError) {
 						// draft was likely deleted
@@ -219,7 +219,7 @@ async function doExport(
 	numberOfMailsStream(mailIdsToLoad.length)
 	const mailIdsPerList = groupByAndMap(mailIdsToLoad, listIdPart, elementIdPart)
 	const mails = (
-		await promiseMap(mailIdsPerList, ([listId, elementIds]) => locator.entityClient.loadMultiple(tutanotaTypeRefs.MailTypeRef, listId, elementIds), {
+		await promiseMap(mailIdsPerList, ([listId, elementIds]) => locator.entityClient.loadMultiple(MailTypeRef, listId, elementIds), {
 			concurrency: 2,
 		})
 	).flat()
@@ -228,7 +228,7 @@ async function doExport(
 		.finally(operation.done)
 }
 
-function handleExportEmailsResult(mailList: tutanotaTypeRefs.Mail[]) {
+function handleExportEmailsResult(mailList: Mail[]) {
 	if (mailList && mailList.length > 0) {
 		const lines = mailList.map((mail) => ({
 			cells: [mail.sender.address, mail.subject],
@@ -623,7 +623,7 @@ export function isNoReplyTeamAddress(address: string): boolean {
 /**
  * Is this a system notification?
  */
-export function isSystemNotification(mail: tutanotaTypeRefs.Mail): boolean {
+export function isSystemNotification(mail: Mail): boolean {
 	const { confidential, sender, state } = mail
 	return (
 		state === MailState.RECEIVED &&
@@ -636,7 +636,7 @@ export function isSystemNotification(mail: tutanotaTypeRefs.Mail): boolean {
 	)
 }
 
-export function getRecipientHeading(mail: tutanotaTypeRefs.Mail, preferNameOnly: boolean) {
+export function getRecipientHeading(mail: Mail, preferNameOnly: boolean) {
 	let recipientCount = parseInt(mail.recipientCount)
 	if (recipientCount > 0) {
 		let recipient = neverNull(mail.firstRecipient)
@@ -679,7 +679,7 @@ function getUnsubscribeDialogAttrForUnsubscribeType(unsubscribeType: Unsubscribe
 	}
 }
 
-export function getSenderOrRecipientHeading(mail: tutanotaTypeRefs.Mail, preferNameOnly: boolean): string {
+export function getSenderOrRecipientHeading(mail: Mail, preferNameOnly: boolean): string {
 	if (isSystemNotification(mail)) {
 		return ""
 	} else if (mail.state === MailState.RECEIVED) {
@@ -696,7 +696,7 @@ export enum MailFilterType {
 	WithAttachments,
 }
 
-export function getMailFilterForType(filter: MailFilterType): ListFilter<tutanotaTypeRefs.Mail> {
+export function getMailFilterForType(filter: MailFilterType): ListFilter<Mail> {
 	switch (filter) {
 		case MailFilterType.Read:
 			return (mail) => !mail.unread

@@ -105,7 +105,7 @@ export class SearchModel {
 			}
 			this.result(result)
 			this.lastSearchPromise = Promise.resolve(result)
-		} else if (isSameTypeRef(tutanotaTypeRefs.CalendarEventTypeRef, restriction.type)) {
+		} else if (isSameTypeRef(CalendarEventTypeRef, restriction.type)) {
 			// we interpret restriction.start as the start of the first day of the first month we want to search
 			// restriction.end is the end of the last day of the last month we want to search
 			let currentDate = new Date(assertNotNull(restriction.start))
@@ -168,7 +168,7 @@ export class SearchModel {
 				return this.lastSearchPromise
 			}
 
-			const followCommonRestrictions = (key: string, event: tutanotaTypeRefs.CalendarEvent) => {
+			const followCommonRestrictions = (key: string, event: CalendarEvent) => {
 				if (alreadyAdded.has(key)) {
 					// we only need the first event in the series, the view will load & then generate
 					// the series for the searched time range.
@@ -278,7 +278,7 @@ export class SearchModel {
 
 			this.result(calendarResult)
 			this.lastSearchPromise = Promise.resolve(calendarResult)
-		} else if (isSameTypeRef(tutanotaTypeRefs.MailTypeRef, restriction.type)) {
+		} else if (isSameTypeRef(MailTypeRef, restriction.type)) {
 			// we set search end when null to be able to tell when the same search is extended
 			const indexState = this.indexState()
 
@@ -290,7 +290,7 @@ export class SearchModel {
 			}
 
 			// We modify the query because we need SearchFacade to not give us mails older than the current
-			// timestamp, as the local-store cleaner may not have purged all emails yet.
+			// timestamp, as the offline cleaner may not have purged all emails yet.
 			//
 			// We can only be certain about mails up to currentTimestamp.
 			const truncatedRestriction = { ...restriction, end: Math.max(currentTimestamp, restriction.end) }
@@ -310,7 +310,7 @@ export class SearchModel {
 						throw e
 					}),
 				)
-		} else if (isSameTypeRef(tutanotaTypeRefs.ContactTypeRef, restriction.type)) {
+		} else if (isSameTypeRef(ContactTypeRef, restriction.type)) {
 			// contacts are assumed to be fully indexed, thus restriction dates are meaningless here
 			this.lastSearchPromise = this._searchFacade
 				.search(query, restriction, minSuggestionCount, maxResults ?? undefined)
@@ -383,7 +383,7 @@ export class SearchModel {
 	}
 
 	private isSearchResultExtendableForType(type: SearchRestriction["type"]): boolean {
-		return isSameTypeRef(tutanotaTypeRefs.MailTypeRef, type)
+		return isSameTypeRef(MailTypeRef, type)
 	}
 
 	isSameSearchWithExtendedRange(query: string, restriction: SearchRestriction): boolean {

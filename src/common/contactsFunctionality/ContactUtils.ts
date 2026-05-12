@@ -1,5 +1,4 @@
 import { assertMainOrNode } from "@tutao/app-env"
-import { tutanotaTypeRefs } from "../../meta"
 import { formatDate } from "../../ui/utils/Formatter.js"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { isoDateToBirthday } from "../api/common/utils/BirthdayUtils.js"
@@ -13,19 +12,27 @@ import { StructuredRelationship } from "../../native-bridge/common/generatedipc/
 import { StructuredWebsite } from "../../native-bridge/common/generatedipc/StructuredWebsite.js"
 import { parseUrl } from "@tutao/utils"
 import {
+	Birthday,
 	Contact,
+	ContactAddress,
 	ContactAddressType,
+	ContactCustomDate,
 	ContactCustomDateType,
+	ContactMailAddress,
+	ContactMessengerHandle,
 	ContactMessengerHandleType,
+	ContactPhoneNumber,
 	ContactPhoneNumberType,
+	ContactRelationship,
 	ContactRelationshipType,
+	ContactSocialId,
 	ContactSocialType,
+	ContactWebsite,
 	ContactWebsiteType,
 } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 
-type Contact = tutanotaTypeRefs.Contact
 export type ContactNames = Pick<Contact, "nickname" | "firstName" | "lastName">
 
 export function getContactDisplayName(contact: ContactNames): string {
@@ -46,7 +53,7 @@ export function getContactListName(contact: Contact): string {
 	return name
 }
 
-export function formatBirthdayNumeric(birthday: tutanotaTypeRefs.Birthday): string {
+export function formatBirthdayNumeric(birthday: Birthday): string {
 	if (birthday.year) {
 		return formatDate(new Date(Number(birthday.year), Number(birthday.month) - 1, Number(birthday.day)))
 	} else {
@@ -72,7 +79,7 @@ export function formatContactDate(isoDate: string | null): string {
 	return ""
 }
 
-export function getSocialUrl(contactId: tutanotaTypeRefs.ContactSocialId): string | null {
+export function getSocialUrl(contactId: ContactSocialId): string | null {
 	if (parseUrl(contactId.socialId) != null) {
 		// already a valid URL
 		return contactId.socialId
@@ -121,7 +128,7 @@ export function getWebsiteUrl(websiteUrl: string): string {
 	return `${http}${worldwidew}${websiteUrl}`.trim()
 }
 
-export function getMessengerHandleUrl(handle: tutanotaTypeRefs.ContactMessengerHandle): string {
+export function getMessengerHandleUrl(handle: ContactMessengerHandle): string {
 	const replaceNumberExp = new RegExp(/[^0-9+]/g)
 	switch (handle.type) {
 		case ContactMessengerHandleType.SIGNAL:
@@ -137,7 +144,7 @@ export function getMessengerHandleUrl(handle: tutanotaTypeRefs.ContactMessengerH
 	}
 }
 
-export function extractStructuredMailAddresses(addresses: tutanotaTypeRefs.ContactMailAddress[]): ReadonlyArray<StructuredMailAddress> {
+export function extractStructuredMailAddresses(addresses: ContactMailAddress[]): ReadonlyArray<StructuredMailAddress> {
 	return addresses.map((address) => ({
 		address: address.address,
 		type: address.type as ContactAddressType,
@@ -145,7 +152,7 @@ export function extractStructuredMailAddresses(addresses: tutanotaTypeRefs.Conta
 	}))
 }
 
-export function extractStructuredAddresses(addresses: tutanotaTypeRefs.ContactAddress[]): ReadonlyArray<StructuredAddress> {
+export function extractStructuredAddresses(addresses: ContactAddress[]): ReadonlyArray<StructuredAddress> {
 	return addresses.map((address) => ({
 		address: address.address,
 		type: address.type as ContactAddressType,
@@ -153,7 +160,7 @@ export function extractStructuredAddresses(addresses: tutanotaTypeRefs.ContactAd
 	}))
 }
 
-export function extractStructuredPhoneNumbers(numbers: tutanotaTypeRefs.ContactPhoneNumber[]): ReadonlyArray<StructuredPhoneNumber> {
+export function extractStructuredPhoneNumbers(numbers: ContactPhoneNumber[]): ReadonlyArray<StructuredPhoneNumber> {
 	return numbers.map((number) => ({
 		number: number.number,
 		type: number.type as ContactPhoneNumberType,
@@ -161,7 +168,7 @@ export function extractStructuredPhoneNumbers(numbers: tutanotaTypeRefs.ContactP
 	}))
 }
 
-export function extractStructuredCustomDates(dates: tutanotaTypeRefs.ContactCustomDate[]): ReadonlyArray<StructuredCustomDate> {
+export function extractStructuredCustomDates(dates: ContactCustomDate[]): ReadonlyArray<StructuredCustomDate> {
 	return dates.map((date) => ({
 		dateIso: date.dateIso,
 		type: date.type as ContactCustomDateType,
@@ -169,7 +176,7 @@ export function extractStructuredCustomDates(dates: tutanotaTypeRefs.ContactCust
 	}))
 }
 
-export function extractStructuredWebsites(websites: tutanotaTypeRefs.ContactWebsite[]): ReadonlyArray<StructuredWebsite> {
+export function extractStructuredWebsites(websites: ContactWebsite[]): ReadonlyArray<StructuredWebsite> {
 	return websites.map((website) => ({
 		url: website.url,
 		type: website.type as ContactWebsiteType,
@@ -177,7 +184,7 @@ export function extractStructuredWebsites(websites: tutanotaTypeRefs.ContactWebs
 	}))
 }
 
-export function extractStructuredRelationships(relationships: tutanotaTypeRefs.ContactRelationship[]): ReadonlyArray<StructuredRelationship> {
+export function extractStructuredRelationships(relationships: ContactRelationship[]): ReadonlyArray<StructuredRelationship> {
 	return relationships.map((relation) => ({
 		person: relation.person,
 		type: relation.type as ContactRelationshipType,
@@ -185,7 +192,7 @@ export function extractStructuredRelationships(relationships: tutanotaTypeRefs.C
 	}))
 }
 
-export function extractStructuredMessengerHandle(handles: tutanotaTypeRefs.ContactMessengerHandle[]): ReadonlyArray<StructuredMessengerHandle> {
+export function extractStructuredMessengerHandle(handles: ContactMessengerHandle[]): ReadonlyArray<StructuredMessengerHandle> {
 	return handles.map((handle) => ({
 		type: handle.type as ContactMessengerHandleType,
 		customTypeName: handle.customTypeName,

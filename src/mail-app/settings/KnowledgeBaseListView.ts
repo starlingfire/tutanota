@@ -29,7 +29,7 @@ import { UpdatableSettingsDetailsViewer, UpdatableSettingsViewer } from "../../c
 
 assertMainOrNode()
 
-type KnowledgeBaseEntry = tutanotaTypeRefs.KnowledgeBaseEntry
+type KnowledgeBaseEntry = KnowledgeBaseEntry
 /**
  *  List that is rendered within the knowledgeBase Settings
  */
@@ -54,7 +54,7 @@ export class KnowledgeBaseListView implements UpdatableSettingsViewer {
 	constructor(
 		private readonly entityClient: EntityClient,
 		private readonly logins: LoginController,
-		private readonly templateGroupRoot: tutanotaTypeRefs.TemplateGroupRoot,
+		private readonly templateGroupRoot: TemplateGroupRoot,
 		private readonly templateGroup: sysTypeRefs.Group,
 		private readonly updateDetailsViewer: (viewer: KnowledgeBaseSettingsDetailsViewer | null) => unknown,
 		private readonly focusDetailsViewer: () => unknown,
@@ -86,11 +86,11 @@ export class KnowledgeBaseListView implements UpdatableSettingsViewer {
 			},
 			fetch: async (_lastFetchedEntity, _count) => {
 				// load all entries at once to apply custom sort order
-				const allEntries = await this.entityClient.loadAll(tutanotaTypeRefs.KnowledgeBaseEntryTypeRef, this.getListId())
+				const allEntries = await this.entityClient.loadAll(KnowledgeBaseEntryTypeRef, this.getListId())
 				return { items: allEntries, complete: true }
 			},
 			loadSingle: (_listId: Id, elementId: Id) => {
-				return this.entityClient.load<KnowledgeBaseEntry>(tutanotaTypeRefs.KnowledgeBaseEntryTypeRef, [this.getListId(), elementId])
+				return this.entityClient.load<KnowledgeBaseEntry>(KnowledgeBaseEntryTypeRef, [this.getListId(), elementId])
 			},
 			autoSelectBehavior: () => ListAutoSelectBehavior.OLDER,
 		})
@@ -162,7 +162,7 @@ export class KnowledgeBaseListView implements UpdatableSettingsViewer {
 
 	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<any> {
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.KnowledgeBaseEntryTypeRef, update) && isSameId(this.getListId(), update.instanceListId)) {
+			if (entityUpdateUtils.isUpdateForTypeRef(KnowledgeBaseEntryTypeRef, update) && isSameId(this.getListId(), update.instanceListId)) {
 				await this.listModel.entityEventReceived(update.instanceListId, update.instanceId, update.operation)
 			}
 		}

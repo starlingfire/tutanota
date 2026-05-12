@@ -14,7 +14,7 @@ import { Icons } from "../../../ui/base/icons/Icons"
  * @param indentedFolders List of user's mailSets
  * @param okAction
  */
-export function folderSelectionDialog(indentedFolders: IndentedFolder[], okAction: (dialog: Dialog, selectedMailFolder: tutanotaTypeRefs.MailSet) => unknown) {
+export function folderSelectionDialog(indentedFolders: IndentedFolder[], okAction: (dialog: Dialog, selectedMailFolder: MailSet) => unknown) {
 	let selectedIndentedFolder = indentedFolders[0]
 
 	const dialog = new Dialog(DialogType.EditSmall, {
@@ -54,7 +54,7 @@ export function folderSelectionDialog(indentedFolders: IndentedFolder[], okActio
 					selectedValue: selectedIndentedFolder.folder,
 					selectionChangedHandler: (v) => (selectedIndentedFolder.folder = v),
 					icon: Icons.ArrowDown,
-				} satisfies DropDownSelectorAttrs<tutanotaTypeRefs.MailSet>),
+				} satisfies DropDownSelectorAttrs<MailSet>),
 			]),
 		],
 	}).show()

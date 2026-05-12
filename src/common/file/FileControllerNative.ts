@@ -62,7 +62,7 @@ export class FileControllerNative extends FileController {
 	}
 
 	/** Public for testing */
-	async downloadAndDecrypt(tutanotaFile: tutanotaTypeRefs.File, transferId: TransferId, archiveType: ArchiveDataType): Promise<FileReference> {
+	async downloadAndDecrypt(tutanotaFile: File, transferId: TransferId, archiveType: ArchiveDataType): Promise<FileReference> {
 		return await this.blobFacade.downloadAndDecryptNative(
 			archiveType,
 			createReferencingInstance(tutanotaFile),

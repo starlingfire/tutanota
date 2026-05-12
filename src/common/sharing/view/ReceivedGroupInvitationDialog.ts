@@ -51,14 +51,12 @@ export function showGroupInvitationDialog(invitation: sysTypeRefs.ReceivedGroupI
 						existingGroupSettings.color = newColor
 						existingGroupSettings.name = newName
 					} else {
-						const groupSettings = tutanotaTypeRefs.createGroupSettings({
+						const groupSettings = createGroupSettings({
 							group: invitation.sharedGroup,
 							color: newColor,
 							// If the receiving user does not set a custom name, the name from groupInfo will be used
 							name: newName !== groupName ? newName : null,
-							defaultAlarmsList: alarmsStream().map((alarm) =>
-								tutanotaTypeRefs.createDefaultAlarmInfo({ trigger: serializeAlarmInterval(alarm) }),
-							),
+							defaultAlarmsList: alarmsStream().map((alarm) => createDefaultAlarmInfo({ trigger: serializeAlarmInterval(alarm) })),
 							sourceUrl: null,
 						})
 						userSettingsGroupRoot.groupSettings.push(groupSettings)

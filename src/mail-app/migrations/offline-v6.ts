@@ -3,7 +3,7 @@ import { OfflineMigration } from "../../local-store/OfflineStorageMigrator.js"
 import { isAdminClient, isBrowser } from "@tutao/app-env"
 
 /**
- * indexedDB index is no longer needed once migrated to local-store storage index
+ * indexedDB index is no longer needed once migrated to offline storage index
  */
 export class offline6 implements OfflineMigration {
 	readonly version: number = 6

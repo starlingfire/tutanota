@@ -21,44 +21,38 @@ import { EntityRestClient } from "../../../../../network/EntityRestClient"
  * implements range loading in JS because the custom Ids of calendar events prevent us from doing
  * this effectively in the database.
  */
-export class CustomCalendarEventCacheHandler implements CustomCacheHandler<tutanotaTypeRefs.CalendarEvent> {
+export class CustomCalendarEventCacheHandler implements CustomCacheHandler<CalendarEvent> {
 	constructor(
 		private readonly entityRestClient: EntityRestClient,
 		private readonly typeModelResolver: TypeModelResolver,
 	) {}
 
-	async loadRange(storage: CacheStorage, listId: Id, start: Id, count: number, reverse: boolean): Promise<tutanotaTypeRefs.CalendarEvent[]> {
-		const range = await storage.getRangeForList(tutanotaTypeRefs.CalendarEventTypeRef, listId)
-		const typeModel = await this.typeModelResolver.resolveServerTypeReference(tutanotaTypeRefs.CalendarEventTypeRef)
+	async loadRange(storage: CacheStorage, listId: Id, start: Id, count: number, reverse: boolean): Promise<CalendarEvent[]> {
+		const range = await storage.getRangeForList(CalendarEventTypeRef, listId)
+		const typeModel = await this.typeModelResolver.resolveServerTypeReference(CalendarEventTypeRef)
 
-		// if local-store db for this list is empty load from server
+		// if offline db for this list is empty load from server
 		let rawList: Array<ServerModelParsedInstance> = []
 		if (range == null) {
 			let chunk: Array<ServerModelParsedInstance> = []
 			let currentMinId = CUSTOM_MIN_ID
 			while (true) {
-				chunk = await this.entityRestClient.loadParsedInstancesRange(
-					tutanotaTypeRefs.CalendarEventTypeRef,
-					listId,
-					currentMinId,
-					LOAD_MULTIPLE_LIMIT,
-					false,
-				)
+				chunk = await this.entityRestClient.loadParsedInstancesRange(CalendarEventTypeRef, listId, currentMinId, LOAD_MULTIPLE_LIMIT, false)
 				rawList.push(...chunk)
 				if (chunk.length < LOAD_MULTIPLE_LIMIT) break
 				const lastEvent = chunk[chunk.length - 1]
 				currentMinId = eventElementId(typeModel, lastEvent)
 			}
-			await storage.putMultiple(tutanotaTypeRefs.CalendarEventTypeRef, rawList)
+			await storage.putMultiple(CalendarEventTypeRef, rawList)
 
 			// we have all events now
-			await storage.setNewRangeForList(tutanotaTypeRefs.CalendarEventTypeRef, listId, CUSTOM_MIN_ID, CUSTOM_MAX_ID)
+			await storage.setNewRangeForList(CalendarEventTypeRef, listId, CUSTOM_MIN_ID, CUSTOM_MAX_ID)
 		} else {
 			this.assertCorrectRange(range)
-			rawList = await storage.getWholeListParsed(tutanotaTypeRefs.CalendarEventTypeRef, listId)
+			rawList = await storage.getWholeListParsed(CalendarEventTypeRef, listId)
 			console.log(`CalendarEvent list ${listId} has ${rawList.length} events`)
 		}
-		const unsortedList = await this.entityRestClient.mapInstancesToEntity(tutanotaTypeRefs.CalendarEventTypeRef, rawList)
+		const unsortedList = await this.entityRestClient.mapInstancesToEntity(CalendarEventTypeRef, rawList)
 
 		const sortedList = reverse
 			? unsortedList
@@ -77,7 +71,7 @@ export class CustomCalendarEventCacheHandler implements CustomCacheHandler<tutan
 	}
 
 	async getElementIdsInCacheRange(storage: CacheStorage, listId: Id, ids: Array<Id>): Promise<Array<Id>> {
-		const range = await storage.getRangeForList(tutanotaTypeRefs.CalendarEventTypeRef, listId)
+		const range = await storage.getRangeForList(CalendarEventTypeRef, listId)
 		if (range) {
 			this.assertCorrectRange(range)
 			// assume none of the given Ids are already cached to make sure they are loaded now

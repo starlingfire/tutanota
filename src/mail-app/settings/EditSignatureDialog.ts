@@ -16,7 +16,7 @@ assertMainOrNode()
 // signatures can become large, for example if they include a base64 embedded image. we ask for confirmation in such cases
 const RECOMMENDED_SIGNATURE_SIZE_LIMIT = 15 * 1024
 
-export function show(props: tutanotaTypeRefs.TutanotaProperties) {
+export function show(props: TutanotaProperties) {
 	import("../mail/signature/Signature").then(({ getDefaultSignature }) => {
 		const defaultSignature = getDefaultSignature()
 		let currentCustomSignature = locator.logins.getUserController().props.customEmailSignature
@@ -125,7 +125,7 @@ export function show(props: tutanotaTypeRefs.TutanotaProperties) {
 	})
 }
 
-export function getSignatureTypes(props: tutanotaTypeRefs.TutanotaProperties): {
+export function getSignatureTypes(props: TutanotaProperties): {
 	name: string
 	value: string
 }[] {
@@ -160,7 +160,7 @@ function getSignature(type: string, defaultSignature: string, currentCustomSigna
 	}
 }
 
-export function getSignatureType(props: tutanotaTypeRefs.TutanotaProperties): {
+export function getSignatureType(props: TutanotaProperties): {
 	name: string
 	value: string
 } {

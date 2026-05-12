@@ -36,8 +36,8 @@ export class CachePostLoginAction implements PostLoginAction {
 
 		await promiseMap(calendarInfos.values(), async ({ groupRoot }) => {
 			await Promise.all([
-				this.entityClient.loadAll(tutanotaTypeRefs.CalendarEventTypeRef, groupRoot.longEvents, CUSTOM_MIN_ID).then(() => progressMonitor.workDone(1)),
-				this.entityClient.loadAll(tutanotaTypeRefs.CalendarEventTypeRef, groupRoot.shortEvents, CUSTOM_MIN_ID).then(() => progressMonitor.workDone(1)),
+				this.entityClient.loadAll(CalendarEventTypeRef, groupRoot.longEvents, CUSTOM_MIN_ID).then(() => progressMonitor.workDone(1)),
+				this.entityClient.loadAll(CalendarEventTypeRef, groupRoot.shortEvents, CUSTOM_MIN_ID).then(() => progressMonitor.workDone(1)),
 			])
 		})
 		progressMonitor.completed()
@@ -49,7 +49,7 @@ export class CachePostLoginAction implements PostLoginAction {
 				onSyncDone: async () => {
 					if (this.offlineStorageSettings !== null) {
 						await this.offlineStorageSettings.init()
-						// Clear the excluded data (i.e. trash and spam lists, old data) in the local-store storage.
+						// Clear the excluded data (i.e. trash and spam lists, old data) in the offline storage.
 						await this.cacheStorage.clearExcludedData(this.offlineStorageSettings.getTimeRange())
 					}
 				},

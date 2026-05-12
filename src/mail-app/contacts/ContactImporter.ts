@@ -64,9 +64,9 @@ export class ContactImporter {
 		return combinedVCardData.filter((vCard) => vCard != null) as string[]
 	}
 
-	async importContacts(selectedContacts: readonly tutanotaTypeRefs.Contact[], contactListId: string) {
+	async importContacts(selectedContacts: readonly Contact[], contactListId: string) {
 		//loading all contacts to avoid duplicating contacts while importing
-		const allContacts = await locator.entityClient.loadAll(tutanotaTypeRefs.ContactTypeRef, contactListId)
+		const allContacts = await locator.entityClient.loadAll(ContactTypeRef, contactListId)
 
 		const deDuplicatedContacts = this.getDeDuplicatedContacts(allContacts, selectedContacts)
 
@@ -157,11 +157,7 @@ export class ContactImporter {
 		})
 	}
 
-	private async onContactImportConfirmed(
-		contactListId: string | null,
-		selectedContacts: tutanotaTypeRefs.Contact[],
-		allImportableContacts: Map<tutanotaTypeRefs.Contact, StructuredContact>,
-	) {
+	private async onContactImportConfirmed(contactListId: string | null, selectedContacts: Contact[], allImportableContacts: Map<Contact, StructuredContact>) {
 		const importer = await mailLocator.contactImporter()
 		const mobileContactsFacade = assertNotNull(this.mobileContactsFacade)
 		const nativeContactSyncManager = assertNotNull(this.nativeContactSyncManager)
@@ -186,10 +182,7 @@ export class ContactImporter {
 		}
 	}
 
-	getDeDuplicatedContacts(
-		allContacts: readonly tutanotaTypeRefs.Contact[],
-		selectedContacts: readonly tutanotaTypeRefs.Contact[],
-	): tutanotaTypeRefs.Contact[] {
+	getDeDuplicatedContacts(allContacts: readonly Contact[], selectedContacts: readonly Contact[]): Contact[] {
 		return selectedContacts.filter(
 			(selectedContact) =>
 				!allContacts.some((serverContact) => _compareContactsForMerge(serverContact, selectedContact) === ContactComparisonResult.Equal),
@@ -210,8 +203,8 @@ export class ContactImporter {
 		}
 	}
 
-	private contactFromStructuredContact(ownerGroupId: Id, contact: StructuredContact, index: number): tutanotaTypeRefs.Contact {
-		return tutanotaTypeRefs.createContact({
+	private contactFromStructuredContact(ownerGroupId: Id, contact: StructuredContact, index: number): Contact {
+		return createContact({
 			_id: ["dummyContactListId", "dummyContactElementId" + index],
 			_ownerGroup: ownerGroupId,
 			nickname: contact.nickname,
@@ -219,21 +212,21 @@ export class ContactImporter {
 			lastName: contact.lastName,
 			company: contact.company,
 			addresses: contact.addresses.map((address) =>
-				tutanotaTypeRefs.createContactAddress({
+				createContactAddress({
 					type: address.type,
 					address: address.address,
 					customTypeName: address.customTypeName,
 				}),
 			),
 			mailAddresses: contact.mailAddresses.map((address) =>
-				tutanotaTypeRefs.createContactMailAddress({
+				createContactMailAddress({
 					type: address.type,
 					address: address.address,
 					customTypeName: address.customTypeName,
 				}),
 			),
 			phoneNumbers: contact.phoneNumbers.map((number) =>
-				tutanotaTypeRefs.createContactPhoneNumber({
+				createContactPhoneNumber({
 					type: number.type,
 					number: number.number,
 					customTypeName: number.customTypeName,
@@ -246,16 +239,16 @@ export class ContactImporter {
 			socialIds: [],
 			birthdayIso: this.validateBirthdayOfContact(contact),
 			pronouns: [],
-			customDate: contact.customDate.map((date) => tutanotaTypeRefs.createContactCustomDate(date)),
+			customDate: contact.customDate.map((date) => createContactCustomDate(date)),
 			department: contact.department,
-			messengerHandles: contact.messengerHandles.map((handle) => tutanotaTypeRefs.createContactMessengerHandle(handle)),
+			messengerHandles: contact.messengerHandles.map((handle) => createContactMessengerHandle(handle)),
 			middleName: contact.middleName,
 			nameSuffix: contact.nameSuffix,
 			phoneticFirst: contact.phoneticFirst,
 			phoneticLast: contact.phoneticLast,
 			phoneticMiddle: contact.phoneticMiddle,
-			relationships: contact.relationships.map((relation) => tutanotaTypeRefs.createContactRelationship(relation)),
-			websites: contact.websites.map((website) => tutanotaTypeRefs.createContactWebsite(website)),
+			relationships: contact.relationships.map((relation) => createContactRelationship(relation)),
+			websites: contact.websites.map((website) => createContactWebsite(website)),
 			comment: contact.notes,
 			title: contact.title ?? "",
 			role: contact.role,

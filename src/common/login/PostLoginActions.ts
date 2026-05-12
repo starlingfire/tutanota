@@ -80,7 +80,7 @@ export class PostLoginActions implements PostLoginAction {
 			}
 		})
 		windowFacade.addOfflineListener(() => {
-			console.log(new Date().toISOString(), "local-store - pause event bus")
+			console.log(new Date().toISOString(), "offline - pause event bus")
 			this.connectivityModel.close(CloseEventBusOption.Pause)
 		})
 
@@ -167,7 +167,7 @@ export class PostLoginActions implements PostLoginAction {
 		}
 
 		if (this.logins.isGlobalAdminUserLoggedIn() && !isAdminClient()) {
-			const receiveInfoData = tutanotaTypeRefs.createReceiveInfoServiceData({
+			const receiveInfoData = createReceiveInfoServiceData({
 				language: lang.code,
 			})
 			const receiveInfoServicePostOut = await locator.serviceExecutor.post(tutanotaServices.ReceiveInfoService, receiveInfoData)
@@ -198,7 +198,7 @@ export class PostLoginActions implements PostLoginAction {
 		}
 	}
 
-	private deactivateOutOfOfficeNotification(notification: tutanotaTypeRefs.OutOfOfficeNotification): Promise<void> {
+	private deactivateOutOfOfficeNotification(notification: OutOfOfficeNotification): Promise<void> {
 		notification.enabled = false
 		return this.entityClient.update(notification)
 	}

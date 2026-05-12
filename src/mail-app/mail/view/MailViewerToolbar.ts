@@ -14,7 +14,7 @@ import { PosRect } from "../../../native-bridge/shared/PosRect"
 	note that mailViewerViewModel has a mailModel, so you do not need to pass both if you pass a mailViewerViewModel
  */
 export interface MailViewerToolbarAttrs {
-	selectedMails: readonly tutanotaTypeRefs.Mail[]
+	selectedMails: readonly Mail[]
 	selectNone?: () => void
 	trashMailsAction: (() => void) | null
 	deleteMailAction: (() => void) | null

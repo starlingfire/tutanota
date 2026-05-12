@@ -68,7 +68,7 @@ export async function reportMailsAutomatically(
 	mailReportType: MailReportType,
 	mailboxModel: MailboxModel,
 	mailModel: MailModel,
-	mails: () => Promise<ReadonlyArray<tutanotaTypeRefs.Mail>>,
+	mails: () => Promise<ReadonlyArray<Mail>>,
 ): Promise<void> {
 	const shouldReportMails = await getReportConfirmation(mailReportType, mailboxModel, mailModel)
 	if (shouldReportMails) {

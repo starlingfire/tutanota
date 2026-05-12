@@ -74,11 +74,11 @@ export class SearchBarOverlay implements Component<SearchBarOverlayAttrs> {
 
 		if (!type) {
 			return this.renderShowMoreAction(downcast(result))
-		} else if (isSameTypeRef(tutanotaTypeRefs.MailTypeRef, type)) {
+		} else if (isSameTypeRef(MailTypeRef, type)) {
 			return this.renderMailResult(downcast(result), state)
-		} else if (isSameTypeRef(tutanotaTypeRefs.ContactTypeRef, type)) {
+		} else if (isSameTypeRef(ContactTypeRef, type)) {
 			return this.renderContactResult(downcast(result))
-		} else if (isSameTypeRef(tutanotaTypeRefs.CalendarEventTypeRef, type)) {
+		} else if (isSameTypeRef(CalendarEventTypeRef, type)) {
 			return this.renderCalendarEventResult(downcast(result))
 		} else {
 			return []
@@ -114,7 +114,7 @@ export class SearchBarOverlay implements Component<SearchBarOverlayAttrs> {
 			: m("li.plr-24.pt-8.pb-8.items-center.flex-center", m(".flex-center", infoText))
 	}
 
-	private renderContactResult(contact: tutanotaTypeRefs.Contact): Children {
+	private renderContactResult(contact: Contact): Children {
 		return [
 			m(".top.flex-space-between", m(".name", getContactListName(contact))),
 			m(
@@ -124,14 +124,14 @@ export class SearchBarOverlay implements Component<SearchBarOverlayAttrs> {
 		]
 	}
 
-	private renderCalendarEventResult(event: tutanotaTypeRefs.CalendarEvent): Children {
+	private renderCalendarEventResult(event: CalendarEvent): Children {
 		return [
 			m(".top.flex-space-between", m(".name.text-ellipsis", { title: event.summary }, event.summary)),
 			m(".bottom.flex-space-between", m("small.mail-address", formatEventDuration(event, getTimeZone(), false))),
 		]
 	}
 
-	private renderMailResult(mail: tutanotaTypeRefs.Mail, state: SearchBarState): Children {
+	private renderMailResult(mail: Mail, state: SearchBarState): Children {
 		return [
 			m(".top.flex-space-between.badge-line-height", [
 				isTutaTeamMail(mail)

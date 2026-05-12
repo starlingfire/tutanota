@@ -17,8 +17,8 @@ import { client } from "../../../../app-env/boot/ClientDetector.js"
 import { getContactTitle } from "../../../../common/contactsFunctionality/ContactUtils"
 
 export type ContactPreviewViewAttrs = {
-	event: tutanotaTypeRefs.CalendarEvent
-	contact: tutanotaTypeRefs.Contact
+	event: CalendarEvent
+	contact: Contact
 }
 
 export class ContactPreviewView implements Component<ContactPreviewViewAttrs> {
@@ -70,7 +70,7 @@ export class ContactPreviewView implements Component<ContactPreviewViewAttrs> {
 		})
 	}
 
-	private renderActions(contact: tutanotaTypeRefs.Contact): Children {
+	private renderActions(contact: Contact): Children {
 		return m(".flex.pb-8", m(ActionButtons, contact))
 	}
 }
@@ -82,7 +82,7 @@ export function simulateMailToClick(mailAddress: string) {
 	anchorElement.click()
 }
 
-const ActionButtons = pureComponent((contact: tutanotaTypeRefs.Contact) => {
+const ActionButtons = pureComponent((contact: Contact) => {
 	interface ButtonColors {
 		borderColor: string
 		color: string

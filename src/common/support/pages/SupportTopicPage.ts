@@ -105,7 +105,7 @@ export class SupportTopicPage implements Component<Props> {
 		)
 	}
 
-	renderFastTrackButtonIfNeeded(topic: tutanotaTypeRefs.SupportTopic, approvalStatus: ApprovalStatus): Children {
+	renderFastTrackButtonIfNeeded(topic: SupportTopic, approvalStatus: ApprovalStatus): Children {
 		if (approvalStatus !== ApprovalStatus.DELAYED) {
 			return null
 		} else {

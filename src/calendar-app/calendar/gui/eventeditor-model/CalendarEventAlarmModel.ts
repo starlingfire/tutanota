@@ -108,7 +108,7 @@ export class CalendarEventAlarmModel {
 	 * @example
 	 * await myEventAlarmModel.removeCalendarDefaultAlarms('calendar123', allGroupSettings)
 	 */
-	async removeCalendarDefaultAlarms(calendarId: Id | null, groupSettings: tutanotaTypeRefs.GroupSettings[]) {
+	async removeCalendarDefaultAlarms(calendarId: Id | null, groupSettings: GroupSettings[]) {
 		if (!calendarId || isEmpty(this._alarms)) {
 			return
 		}

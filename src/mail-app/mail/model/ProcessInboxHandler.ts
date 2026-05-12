@@ -14,7 +14,7 @@ import { MailSetKind } from "@tutao/entities/tutanota"
 assertMainOrNode()
 
 export type UnencryptedProcessInboxDatum = Omit<
-	StrippedEntity<tutanotaTypeRefs.ProcessInboxDatum>,
+	StrippedEntity<ProcessInboxDatum>,
 	"encVectorLegacy" | "encVectorWithServerClassifiers" | "ownerEncVectorSessionKey"
 > & {
 	vectorLegacy: Uint8Array
@@ -63,12 +63,12 @@ export class ProcessInboxHandler {
 	sendProcessInboxServiceRequest: (mailFacade: MailFacade) => Promise<void>
 
 	public async handleIncomingMail(
-		mail: tutanotaTypeRefs.Mail,
-		sourceFolder: tutanotaTypeRefs.MailSet,
+		mail: Mail,
+		sourceFolder: MailSet,
 		mailboxDetail: MailboxDetail,
 		folderSystem: FolderSystem,
 		isLeaderClient: boolean,
-	): Promise<tutanotaTypeRefs.MailSet> {
+	): Promise<MailSet> {
 		await this.logins.loadCustomizations()
 		if (!mail.processNeeded) {
 			return sourceFolder
@@ -86,7 +86,7 @@ export class ProcessInboxHandler {
 		const mailDetails = await this.mailFacade.loadMailDetailsBlob(mail)
 
 		let finalProcessInboxDatum: Nullable<UnencryptedProcessInboxDatum> = null
-		let moveToFolder: tutanotaTypeRefs.MailSet = sourceFolder
+		let moveToFolder: MailSet = sourceFolder
 
 		// We process rules which are excluded from spam list first and if none apply then we run spam prediction.
 		const result = await this.inboxRuleHandler()?.findAndApplyRulesExcludedFromSpamFilter(mailboxDetail, mail, sourceFolder)
@@ -144,16 +144,12 @@ export class ProcessInboxHandler {
 		return moveToFolder
 	}
 
-	public async processInboxRulesOnly(
-		mail: tutanotaTypeRefs.Mail,
-		sourceFolder: tutanotaTypeRefs.MailSet,
-		mailboxDetail: MailboxDetail,
-	): Promise<tutanotaTypeRefs.MailSet> {
+	public async processInboxRulesOnly(mail: Mail, sourceFolder: MailSet, mailboxDetail: MailboxDetail): Promise<MailSet> {
 		// These should be in process by the regular handler and be eventually processed
 		if (mail.processNeeded) {
 			return sourceFolder
 		}
-		let moveToFolder: tutanotaTypeRefs.MailSet = sourceFolder
+		let moveToFolder: MailSet = sourceFolder
 
 		// process excluded rules first and then regular ones.
 		const result = await this.inboxRuleHandler()?.findAndApplyMatchingRule(mailboxDetail, mail, sourceFolder, InboxRulesApplicationType.All, true)

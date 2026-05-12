@@ -20,7 +20,7 @@ export function getDefaultSignature(): string {
 	)
 }
 
-export function getEmailSignature(tutanotaProperties: tutanotaTypeRefs.TutanotaProperties): string {
+export function getEmailSignature(tutanotaProperties: TutanotaProperties): string {
 	// provide the user signature, even for shared mail groups
 	const type = tutanotaProperties.emailSignatureType
 
@@ -33,7 +33,7 @@ export function getEmailSignature(tutanotaProperties: tutanotaTypeRefs.TutanotaP
 	}
 }
 
-export function appendEmailSignature(body: string, properties: tutanotaTypeRefs.TutanotaProperties): string {
+export function appendEmailSignature(body: string, properties: TutanotaProperties): string {
 	const signature = getEmailSignature(properties)
 
 	if (signature) {

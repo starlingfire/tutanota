@@ -21,7 +21,7 @@ export class TemplateDetailsViewer implements UpdatableSettingsDetailsViewer {
 	private readonly sanitizedContents: Array<{ text: string; languageCodeTextId: TranslationKey }>
 
 	constructor(
-		private readonly template: tutanotaTypeRefs.EmailTemplate,
+		private readonly template: EmailTemplate,
 		private readonly entityClient: EntityClient,
 		readonly isReadOnly: lazy<boolean>,
 	) {
@@ -81,10 +81,7 @@ export class TemplateDetailsViewer implements UpdatableSettingsDetailsViewer {
 
 	private async editTemplate() {
 		const { template } = this
-		const groupRoot = await locator.entityClient.load(
-			tutanotaTypeRefs.TemplateGroupRootTypeRef,
-			assertNotNull(template._ownerGroup, "template without ownerGroup!"),
-		)
+		const groupRoot = await locator.entityClient.load(TemplateGroupRootTypeRef, assertNotNull(template._ownerGroup, "template without ownerGroup!"))
 		showTemplateEditor(template, groupRoot)
 	}
 

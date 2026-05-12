@@ -137,15 +137,14 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 	private readonly startOfTheWeekOffset: number
 	private readonly undoModel: UndoModel
 
-	private getSanitizedPreviewData: (event: tutanotaTypeRefs.CalendarEvent) => LazyLoaded<CalendarEventPreviewViewModel> = memoized(
-		(event: tutanotaTypeRefs.CalendarEvent) =>
-			new LazyLoaded(async () => {
-				const calendars = await this.searchViewModel.getAvailableCalendars(false)
-				const calendarInfosMap = new Map(calendars.map((calendarInfo) => [calendarInfo.id, calendarInfo as CalendarInfo]))
-				const eventPreviewModel = await locator.calendarEventPreviewModel(event, calendarInfosMap, this.searchViewModel.getHighlightedStrings())
-				eventPreviewModel.sanitizeDescription().then(() => m.redraw())
-				return eventPreviewModel
-			}).load(),
+	private getSanitizedPreviewData: (event: CalendarEvent) => LazyLoaded<CalendarEventPreviewViewModel> = memoized((event: CalendarEvent) =>
+		new LazyLoaded(async () => {
+			const calendars = await this.searchViewModel.getAvailableCalendars(false)
+			const calendarInfosMap = new Map(calendars.map((calendarInfo) => [calendarInfo.id, calendarInfo as CalendarInfo]))
+			const eventPreviewModel = await locator.calendarEventPreviewModel(event, calendarInfosMap, this.searchViewModel.getHighlightedStrings())
+			eventPreviewModel.sanitizeDescription().then(() => m.redraw())
+			return eventPreviewModel
+		}).load(),
 	)
 
 	private getContactPreviewData = memoized((id: string) =>
@@ -241,7 +240,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 					currentType: this.searchViewModel.searchedType,
 					onSingleSelection: (item) => {
 						this.viewSlider.focus(this.resultDetailsColumn)
-						if (isSameTypeRef(item.entry._type, tutanotaTypeRefs.MailTypeRef)) {
+						if (isSameTypeRef(item.entry._type, MailTypeRef)) {
 							// Make sure that we mark mail as read if you select the mail again, even if it was selected before.
 							// Do it in the next even loop to not rely on what is called first, listModel or us. ListModel changes are
 							// sync so this should be enough.
@@ -511,7 +510,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 	private renderMobileListActionsHeader(header: AppHeaderAttrs): Children {
 		const rightActions: Children[] = []
 
-		if (!isSameTypeRef(this.searchViewModel.searchedType, tutanotaTypeRefs.CalendarEventTypeRef)) {
+		if (!isSameTypeRef(this.searchViewModel.searchedType, CalendarEventTypeRef)) {
 			rightActions.push(
 				m(EnterMultiselectIconButton, {
 					clickAction: () => {
@@ -529,11 +528,11 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 							title: "back_action",
 							icon: Icons.ChevronLeft,
 							click: () => {
-								if (isSameTypeRef(this.searchViewModel.searchedType, tutanotaTypeRefs.MailTypeRef)) {
+								if (isSameTypeRef(this.searchViewModel.searchedType, MailTypeRef)) {
 									m.route.set(MAIL_PREFIX)
-								} else if (isSameTypeRef(this.searchViewModel.searchedType, tutanotaTypeRefs.ContactTypeRef)) {
+								} else if (isSameTypeRef(this.searchViewModel.searchedType, ContactTypeRef)) {
 									m.route.set(CONTACTS_PREFIX)
-								} else if (isSameTypeRef(this.searchViewModel.searchedType, tutanotaTypeRefs.CalendarEventTypeRef)) {
+								} else if (isSameTypeRef(this.searchViewModel.searchedType, CalendarEventTypeRef)) {
 									m.route.set(CALENDAR_PREFIX)
 								}
 							},
@@ -579,7 +578,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 
 			const actions = m(ContactViewerActions, {
 				contacts: selectedContacts,
-				onEdit: (c: tutanotaTypeRefs.Contact) => new ContactEditor(locator.entityClient, c).show(),
+				onEdit: (c: Contact) => new ContactEditor(locator.entityClient, c).show(),
 				onDelete: deleteContacts,
 				onMerge: confirmMerge,
 				onExport: exportContacts,
@@ -663,7 +662,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 								: this.searchViewModel.listModel.isLoadedCompletely() || this.searchViewModel.isIndexingMails()
 									? "none"
 									: "can_load",
-						getSelectionMessage: (selected: ReadonlyArray<tutanotaTypeRefs.Mail>) => getMailSelectionMessage(selected),
+						getSelectionMessage: (selected: ReadonlyArray<Mail>) => getMailSelectionMessage(selected),
 					}),
 				})
 			} else {
@@ -926,7 +925,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 		this.getContactPreviewData(contactId).reload().then(m.redraw)
 	}
 
-	private renderEventPreview(event: tutanotaTypeRefs.CalendarEvent): Children {
+	private renderEventPreview(event: CalendarEvent): Children {
 		if (isBirthdayEvent(event.uid)) {
 			const idParts = event._id[1].split("#")
 
@@ -943,7 +942,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 		return null
 	}
 
-	private renderContactPreview(contact: tutanotaTypeRefs.Contact): Children {
+	private renderContactPreview(contact: Contact): Children {
 		return m(
 			".fill-absolute.flex.col.overflow-y-scroll",
 			m(ContactCardViewer, {
@@ -957,7 +956,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 		)
 	}
 
-	private renderEventDetails(selectedEvent: tutanotaTypeRefs.CalendarEvent): Children {
+	private renderEventDetails(selectedEvent: CalendarEvent): Children {
 		return m(
 			".height-100p.overflow-y-scroll.mb-32.fill-absolute.pb-32",
 			m(
@@ -1090,7 +1089,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 					m(ContactViewerActions, {
 						contacts: this.searchViewModel.getSelectedContacts(),
 						onEdit: () => new ContactEditor(locator.entityClient, getFirstOrThrow(this.searchViewModel.getSelectedContacts())).show(),
-						onDelete: (contacts: tutanotaTypeRefs.Contact[]) => deleteContacts(contacts, () => this.searchViewModel.listModel.selectNone()),
+						onDelete: (contacts: Contact[]) => deleteContacts(contacts, () => this.searchViewModel.listModel.selectNone()),
 						onMerge: confirmMerge,
 						onExport: exportContacts,
 					}),
@@ -1174,11 +1173,11 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 				exec: () => {
 					const type = this.searchViewModel.searchedType
 
-					if (isSameTypeRef(type, tutanotaTypeRefs.MailTypeRef)) {
+					if (isSameTypeRef(type, MailTypeRef)) {
 						newMailEditor()
 							.then((editor) => editor?.show())
 							.catch(ofClass(PermissionError, noOp))
-					} else if (isSameTypeRef(type, tutanotaTypeRefs.ContactTypeRef)) {
+					} else if (isSameTypeRef(type, ContactTypeRef)) {
 						locator.contactModel.getContactListId().then((contactListId) => {
 							new ContactEditor(locator.entityClient, null, assertNotNull(contactListId)).show()
 						})
@@ -1257,7 +1256,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 		await this.searchViewModel.init()
 		this.searchViewModel.onNewUrl(args, requestedPath)
 		if (
-			isSameTypeRef(this.searchViewModel.searchedType, tutanotaTypeRefs.MailTypeRef) &&
+			isSameTypeRef(this.searchViewModel.searchedType, MailTypeRef) &&
 			styles.isSingleColumnLayout() &&
 			!args.id &&
 			this.viewSlider.focusedColumn === this.resultDetailsColumn
@@ -1276,7 +1275,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 	} | null {
 		if (styles.isUsingBottomNavigation()) {
 			return null
-		} else if (isSameTypeRef(typeRef, tutanotaTypeRefs.MailTypeRef) && isNewMailActionAvailable()) {
+		} else if (isSameTypeRef(typeRef, MailTypeRef) && isNewMailActionAvailable()) {
 			return {
 				click: () => {
 					newMailEditor()
@@ -1285,7 +1284,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 				},
 				label: "newMail_action",
 			}
-		} else if (isSameTypeRef(typeRef, tutanotaTypeRefs.ContactTypeRef)) {
+		} else if (isSameTypeRef(typeRef, ContactTypeRef)) {
 			return {
 				click: () => {
 					locator.contactModel.getContactListId().then((contactListId) => {
@@ -1294,7 +1293,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 				},
 				label: "newContact_action",
 			}
-		} else if (isSameTypeRef(typeRef, tutanotaTypeRefs.CalendarEventTypeRef)) {
+		} else if (isSameTypeRef(typeRef, CalendarEventTypeRef)) {
 			return {
 				click: () => {
 					this.createNewEventDialog()
@@ -1369,7 +1368,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 	}
 
 	private getDeleteAndTrashActions(): { deleteAction: (() => unknown) | null; trashAction: (() => unknown) | null } {
-		if (isSameTypeRef(this.searchViewModel.searchedType, tutanotaTypeRefs.MailTypeRef)) {
+		if (isSameTypeRef(this.searchViewModel.searchedType, MailTypeRef)) {
 			const selected = this.searchViewModel.getSelectedMails()
 			const deletable = this.searchViewModel.isPermanentDeleteAllowed()
 
@@ -1390,7 +1389,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 						: null,
 				}
 			}
-		} else if (isSameTypeRef(this.searchViewModel.searchedType, tutanotaTypeRefs.ContactTypeRef)) {
+		} else if (isSameTypeRef(this.searchViewModel.searchedType, ContactTypeRef)) {
 			const selectedContacts = this.searchViewModel.getSelectedContacts()
 			if (isNotEmpty(selectedContacts)) {
 				return { deleteAction: () => this.deleteContacts(selectedContacts), trashAction: null }
@@ -1403,7 +1402,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 		}
 	}
 
-	private deleteContacts(selected: tutanotaTypeRefs.Contact[]): void {
+	private deleteContacts(selected: Contact[]): void {
 		Dialog.confirm("deleteContacts_msg").then((confirmed) => {
 			if (confirmed) {
 				if (selected.length > 1) {

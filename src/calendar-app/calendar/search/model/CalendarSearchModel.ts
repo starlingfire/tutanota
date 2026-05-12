@@ -124,7 +124,7 @@ export class CalendarSearchModel {
 				return this.lastSearchPromise
 			}
 
-			const followCommonRestrictions = (key: string, event: tutanotaTypeRefs.CalendarEvent) => {
+			const followCommonRestrictions = (key: string, event: CalendarEvent) => {
 				if (alreadyAdded.has(key)) {
 					// we only need the first event in the series, the view will load & then generate
 					// the series for the searched time range.

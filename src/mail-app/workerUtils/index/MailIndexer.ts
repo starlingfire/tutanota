@@ -93,14 +93,14 @@ export class MailIndexer {
 	/** @private visibleForTesting */
 	async downloadNewMailData(mailId: IdTuple): Promise<MailWithDetailsAndAttachments | null> {
 		try {
-			const mail = await this.entityClient.load(tutanotaTypeRefs.MailTypeRef, mailId)
+			const mail = await this.entityClient.load(MailTypeRef, mailId)
 			// Will be always there, if it was not updated yet, it will still be set by CryptoFacade
 			const mailOwnerEncSessionKey = assertNotNull(mail._ownerEncSessionKey)
-			let mailDetails: tutanotaTypeRefs.MailDetails
+			let mailDetails: MailDetails
 			if (isDraft(mail)) {
 				const mailDetailsDraftId = assertNotNull(mail.mailDetailsDraft)
 				mailDetails = await this.entityClient
-					.loadMultiple(tutanotaTypeRefs.MailDetailsDraftTypeRef, listIdPart(mailDetailsDraftId), [elementIdPart(mailDetailsDraftId)], async () => ({
+					.loadMultiple(MailDetailsDraftTypeRef, listIdPart(mailDetailsDraftId), [elementIdPart(mailDetailsDraftId)], async () => ({
 						key: mailOwnerEncSessionKey,
 						encryptingKeyVersion: cryptoUtils.parseKeyVersion(mail._ownerKeyVersion ?? "0"),
 					}))
@@ -114,7 +114,7 @@ export class MailIndexer {
 			} else {
 				const mailDetailsBlobId = assertNotNull(mail.mailDetails)
 				mailDetails = await this.entityClient
-					.loadMultiple(tutanotaTypeRefs.MailDetailsBlobTypeRef, listIdPart(mailDetailsBlobId), [elementIdPart(mailDetailsBlobId)], async () => ({
+					.loadMultiple(MailDetailsBlobTypeRef, listIdPart(mailDetailsBlobId), [elementIdPart(mailDetailsBlobId)], async () => ({
 						key: mailOwnerEncSessionKey,
 						encryptingKeyVersion: cryptoUtils.parseKeyVersion(mail._ownerKeyVersion ?? "0"),
 					}))
@@ -147,15 +147,15 @@ export class MailIndexer {
 	}
 
 	private async getMailboxIndexDatasForGroups(mailGroups: readonly Id[], oldestTimestamp: number): Promise<MboxIndexData[]> {
-		const mailBoxes: Array<{ mbox: tutanotaTypeRefs.MailBox; newestTimestamp: number }> = []
+		const mailBoxes: Array<{ mbox: MailBox; newestTimestamp: number }> = []
 		const timestamps = await this.backend.getCurrentIndexTimestamps(mailGroups)
 
 		for (const mailGroupId of mailGroups) {
 			// group data is not available if group has been added. group will be indexed after login.
 			const groupTimestamp = timestamps.get(mailGroupId)
 			if (groupTimestamp) {
-				const mailboxGroupRoot = await this.entityClient.load(tutanotaTypeRefs.MailboxGroupRootTypeRef, mailGroupId)
-				const mailbox = await this.entityClient.load(tutanotaTypeRefs.MailBoxTypeRef, mailboxGroupRoot.mailbox)
+				const mailboxGroupRoot = await this.entityClient.load(MailboxGroupRootTypeRef, mailGroupId)
+				const mailbox = await this.entityClient.load(MailBoxTypeRef, mailboxGroupRoot.mailbox)
 				// if nothing was indexed set highest (read: later) end to be the beginning of tomorrow so that
 				// the entirety of today is included.
 				const newestTimestamp = groupTimestamp === NOTHING_INDEXED_TIMESTAMP ? this._dateProvider.getStartOfDayShiftedBy(1).getTime() : groupTimestamp
@@ -382,7 +382,7 @@ export class MailIndexer {
 		update: (info?: Partial<SearchIndexStateInfo>) => SearchIndexStateInfo,
 		user: sysTypeRefs.User,
 	): Promise<{ batchEnd: number; done: boolean }> {
-		const mailSetEntriesToProcess: tutanotaTypeRefs.MailSetEntry[] = []
+		const mailSetEntriesToProcess: MailSetEntry[] = []
 		let batchStart = rangeStart
 
 		while (batchStart > rangeEnd && !isEmpty(mailboxesToWrite)) {
@@ -391,7 +391,7 @@ export class MailIndexer {
 			const timeRange: TimeRange = [batchStart, batchEnd]
 			const finalIteration = batchEnd <= rangeEnd
 
-			const allMails: tutanotaTypeRefs.MailSetEntry[] = (
+			const allMails: MailSetEntry[] = (
 				await this.abortAware(() =>
 					promiseMap(
 						mailboxesToWrite,
@@ -467,9 +467,9 @@ export class MailIndexer {
 	}
 
 	private async processIndexMails(
-		mailSetEntries: Array<tutanotaTypeRefs.MailSetEntry>,
+		mailSetEntries: Array<MailSetEntry>,
 		indexLoader: BulkMailLoader,
-	): Promise<{ mail: tutanotaTypeRefs.Mail; mailDetails: tutanotaTypeRefs.MailDetails; attachments: tutanotaTypeRefs.File[] }[]> {
+	): Promise<{ mail: Mail; mailDetails: MailDetails; attachments: File[] }[]> {
 		this.assertNotCancelled("processIndexMails")
 		const mails = await indexLoader.loadMailsFromMultipleLists(mailSetEntries.map((entry) => entry.mail))
 		let mailsWithoutErros = mails.filter((m) => !hasError(m))
@@ -505,13 +505,13 @@ export class MailIndexer {
 	/**
 	 * Provides all mail set list ids of the given mailbox
 	 */
-	private async loadMailFolderListIds(mailbox: tutanotaTypeRefs.MailBox): Promise<Id[]> {
+	private async loadMailFolderListIds(mailbox: MailBox): Promise<Id[]> {
 		const mailSets = await this.loadMailSets(mailbox)
 		return mailSets.filter(isFolder).map((set) => set.entries)
 	}
 
-	private async loadMailSets(mailbox: tutanotaTypeRefs.MailBox) {
-		return await this.entityClient.loadAll(tutanotaTypeRefs.MailSetTypeRef, mailbox.mailSets.mailSets)
+	private async loadMailSets(mailbox: MailBox) {
+		return await this.entityClient.loadAll(MailSetTypeRef, mailbox.mailSets.mailSets)
 	}
 
 	private async processImportStateEntityEvents(operation: OperationType, importStateId: IdTuple): Promise<void> {
@@ -550,19 +550,19 @@ export class MailIndexer {
 	}
 
 	private async loadImportedMailIdsInIndexDateRange(importStateId: IdTuple): Promise<IdTuple[]> {
-		const importMailState = await this.entityClient.load(tutanotaTypeRefs.ImportMailStateTypeRef, importStateId)
+		const importMailState = await this.entityClient.load(ImportMailStateTypeRef, importStateId)
 		const status = parseInt(importMailState.status) as ImportStatus
 		if (status !== ImportStatus.Finished && status !== ImportStatus.Canceled) {
 			return []
 		}
-		const importedMailEntries = await this.entityClient.loadAll(tutanotaTypeRefs.ImportedMailTypeRef, importMailState.importedMails)
+		const importedMailEntries = await this.entityClient.loadAll(ImportedMailTypeRef, importMailState.importedMails)
 
 		if (isEmpty(importedMailEntries)) {
 			return []
 		}
 
-		const mailboxGroupRoot = await this.entityClient.load(tutanotaTypeRefs.MailboxGroupRootTypeRef, assertNotNull(importMailState._ownerGroup))
-		const mailbox = await this.entityClient.load(tutanotaTypeRefs.MailBoxTypeRef, mailboxGroupRoot.mailbox)
+		const mailboxGroupRoot = await this.entityClient.load(MailboxGroupRootTypeRef, assertNotNull(importMailState._ownerGroup))
+		const mailbox = await this.entityClient.load(MailBoxTypeRef, mailboxGroupRoot.mailbox)
 		const mailSets = await this.loadMailSets(mailbox)
 		const importedMailSet = assertNotNull(mailSets.find((mailSet) => mailSet.folderType === MailSetKind.IMPORTED))
 
@@ -572,7 +572,7 @@ export class MailIndexer {
 			.map((importedMail) => elementIdPart(importedMail.mailSetEntry))
 			.filter((importedEntry) => deconstructMailSetEntryId(importedEntry).receiveDate.getTime() >= this._currentIndexTimestamp)
 		return this.entityClient
-			.loadMultiple(tutanotaTypeRefs.MailSetEntryTypeRef, importedMailSetEntryListId, dateRangeFilteredMailSetEntryIds)
+			.loadMultiple(MailSetEntryTypeRef, importedMailSetEntryListId, dateRangeFilteredMailSetEntryIds)
 			.then((entries) => entries.map((entry) => entry.mail))
 	}
 
@@ -584,7 +584,7 @@ export class MailIndexer {
 		if (!this._mailIndexingEnabled) return
 
 		for (const event of events) {
-			if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.ImportMailStateTypeRef, event)) {
+			if (entityUpdateUtils.isUpdateForTypeRef(ImportMailStateTypeRef, event)) {
 				await this.processImportStateEntityEvents(event.operation, [event.instanceListId, event.instanceId])
 			}
 		}
@@ -608,7 +608,7 @@ export class MailIndexer {
 		await this.initialized.promise
 		if (!this._mailIndexingEnabled) return
 
-		const newMail = await this.entityClient.load(tutanotaTypeRefs.MailTypeRef, mailId)
+		const newMail = await this.entityClient.load(MailTypeRef, mailId)
 		if (!this.canIndexMail(newMail)) {
 			return
 		}
@@ -628,8 +628,8 @@ export class MailIndexer {
 		await this.initialized.promise
 		if (!this._mailIndexingEnabled) return
 
-		// If this is being called from local-store storage, then the mail is cached. Otherwise, this can throw (which should be handled by the caller)!
-		const updatedMail = await this.entityClient.load(tutanotaTypeRefs.MailTypeRef, mailId)
+		// If this is being called from offline storage, then the mail is cached. Otherwise, this can throw (which should be handled by the caller)!
+		const updatedMail = await this.entityClient.load(MailTypeRef, mailId)
 		if (!this.canIndexMail(updatedMail)) {
 			return
 		}
@@ -644,7 +644,7 @@ export class MailIndexer {
 		}
 	}
 
-	private canIndexMail(mail: tutanotaTypeRefs.Mail): boolean {
+	private canIndexMail(mail: Mail): boolean {
 		// currentIndexTimestamp should be set at this point, or else backend would still be null
 		return mail.receivedDate.getTime() >= this.currentIndexTimestamp
 	}
@@ -696,7 +696,7 @@ type TimeRange = [number, number]
 interface MailSetListData {
 	listId: Id
 	lastLoadedId: Id | null
-	loadedButUnusedEntries: tutanotaTypeRefs.MailSetEntry[]
+	loadedButUnusedEntries: MailSetEntry[]
 	loadedCompletely: boolean
 }
 

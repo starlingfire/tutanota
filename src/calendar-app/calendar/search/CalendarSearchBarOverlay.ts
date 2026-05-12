@@ -49,7 +49,7 @@ export class CalendarSearchBarOverlay implements Component<CalendarSearchBarOver
 
 		if (!type) {
 			return this.renderShowMoreAction(downcast(result))
-		} else if (isSameTypeRef(tutanotaTypeRefs.CalendarEventTypeRef, type)) {
+		} else if (isSameTypeRef(CalendarEventTypeRef, type)) {
 			return this.renderCalendarEventResult(downcast(result))
 		} else {
 			return []
@@ -85,7 +85,7 @@ export class CalendarSearchBarOverlay implements Component<CalendarSearchBarOver
 			: m("li.plr-24.pt-8.pb-8.items-center.flex-center", m(".flex-center", infoText))
 	}
 
-	private renderCalendarEventResult(event: tutanotaTypeRefs.CalendarEvent): Children {
+	private renderCalendarEventResult(event: CalendarEvent): Children {
 		return [
 			m(".top.flex-space-between", m(".name.text-ellipsis", { title: event.summary }, event.summary)),
 			m(".bottom.flex-space-between", m("small.mail-address", formatEventDuration(event, getTimeZone(), false))),

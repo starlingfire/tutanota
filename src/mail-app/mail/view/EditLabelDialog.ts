@@ -11,7 +11,7 @@ import { isOfflineError } from "../../../network/error/NetworkErrorUtils"
 
 const LIMIT_EXCEEDED_ERROR = "limitReached"
 
-export async function showEditLabelDialog(mailbox: tutanotaTypeRefs.MailBox | null, mailViewModel: MailViewModel, label: tutanotaTypeRefs.MailSet | null) {
+export async function showEditLabelDialog(mailbox: MailBox | null, mailViewModel: MailViewModel, label: MailSet | null) {
 	let name = label ? label.name : ""
 	let color = label && label.color ? label.color : ""
 

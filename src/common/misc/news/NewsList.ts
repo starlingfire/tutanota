@@ -8,7 +8,7 @@ import { Dialog } from "../../gui/base/Dialog.js"
 
 export interface NewsListAttrs {
 	liveNewsListItems: Record<string, NewsListItem>
-	liveNewsIds: tutanotaTypeRefs.NewsId[]
+	liveNewsIds: NewsId[]
 	dialog: Dialog
 }
 

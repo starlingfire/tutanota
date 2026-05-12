@@ -17,7 +17,7 @@ import { noOp } from "@tutao/utils"
 import { ListAutoSelectBehavior } from "../../../common/misc/DeviceConfig"
 import Stream from "mithril/stream"
 
-type Contact = tutanotaTypeRefs.Contact
+type Contact = Contact
 export enum ContactSelectionDialogSize {
 	Medium,
 	Large,

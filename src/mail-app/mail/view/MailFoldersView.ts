@@ -25,7 +25,7 @@ import { theme } from "../../../ui/theme.js"
 
 import { MailSetKind } from "@tutao/entities/tutanota"
 
-type MailSet = tutanotaTypeRefs.MailSet
+type MailSet = MailSet
 export interface MailFolderViewAttrs {
 	mailModel: MailModel
 	mailboxDetail: MailboxDetail

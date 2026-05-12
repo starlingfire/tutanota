@@ -158,7 +158,7 @@ export interface CommonLocator {
 
 	mailAddressTableModelForAdmin(mailGroupId: Id, userId: Id, userInfo: UserInfo): Promise<MailAddressTableModel>
 
-	sendMailModel(mailboxDetails: MailboxDetail, mailboxProperties: tutanotaTypeRefs.MailboxProperties): Promise<SendMailModel>
+	sendMailModel(mailboxDetails: MailboxDetail, mailboxProperties: MailboxProperties): Promise<SendMailModel>
 
 	recipientsModel(): Promise<RecipientsModel>
 
@@ -172,23 +172,19 @@ export interface CommonLocator {
 	// calendar-related
 	calendarEventModel(
 		editMode: CalendarOperation,
-		event: Partial<tutanotaTypeRefs.CalendarEvent>,
+		event: Partial<CalendarEvent>,
 		mailboxDetail: MailboxDetail,
-		mailboxProperties: tutanotaTypeRefs.MailboxProperties,
-		responseTo: tutanotaTypeRefs.Mail | null,
+		mailboxProperties: MailboxProperties,
+		responseTo: Mail | null,
 	): Promise<CalendarEventModel | null>
 
 	calendarEventPreviewModel(
-		selectedEvent: tutanotaTypeRefs.CalendarEvent,
+		selectedEvent: CalendarEvent,
 		calendars: ReadonlyMap<string, CalendarInfo>,
 		highlightedTokens: readonly SearchToken[],
 	): Promise<CalendarEventPreviewViewModel>
 
-	calendarContactPreviewModel(
-		event: tutanotaTypeRefs.CalendarEvent,
-		contact: tutanotaTypeRefs.Contact,
-		canEdit: boolean,
-	): Promise<CalendarContactPreviewViewModel>
+	calendarContactPreviewModel(event: CalendarEvent, contact: Contact, canEdit: boolean): Promise<CalendarContactPreviewViewModel>
 
 	// native
 	native: NativeInterfaceMain

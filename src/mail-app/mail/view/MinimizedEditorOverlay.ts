@@ -33,7 +33,7 @@ export class MinimizedEditorOverlay implements Component<MinimizedEditorOverlayA
 		this._listener = {
 			onEntityUpdatesReceived: (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: Id): Promise<unknown> => {
 				return promiseMap(updates, (update) => {
-					if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.MailTypeRef, update) && update.operation === OperationType.DELETE) {
+					if (entityUpdateUtils.isUpdateForTypeRef(MailTypeRef, update) && update.operation === OperationType.DELETE) {
 						let draft = minimizedEditor.sendMailModel.getDraft()
 
 						if (draft && isSameId(draft._id, [update.instanceListId, update.instanceId])) {

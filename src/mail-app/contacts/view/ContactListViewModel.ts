@@ -19,7 +19,7 @@ import { GroupType } from "@tutao/app-env"
 export class ContactListViewModel {
 	private selectedContactList: Id | null = null
 
-	contactsForSelectedEntry: tutanotaTypeRefs.Contact[] = []
+	contactsForSelectedEntry: Contact[] = []
 	private listModelStateStream: Stream<unknown> | null = null
 	private sortedContactListInfos: Stream<ReadonlyArray<ContactListInfo>> = stream([])
 	private sortedSharedContactListInfos: Stream<ReadonlyArray<ContactListInfo>> = stream([])
@@ -72,18 +72,18 @@ export class ContactListViewModel {
 		await this.contactModel.getLoadedContactListInfos()
 	})
 
-	get listModel(): ListElementListModel<tutanotaTypeRefs.ContactListEntry> | null {
+	get listModel(): ListElementListModel<ContactListEntry> | null {
 		return this.selectedContactList ? this._listModel(this.selectedContactList) : null
 	}
 
 	private readonly _listModel = memoized((listId: Id) => {
-		const newListModel = new ListElementListModel<tutanotaTypeRefs.ContactListEntry>({
+		const newListModel = new ListElementListModel<ContactListEntry>({
 			fetch: async () => {
 				const items = await this.getRecipientsForList(listId)
 				return { items, complete: true }
 			},
 			loadSingle: async (_listId: Id, elementId: Id) => {
-				return this.entityClient.load(tutanotaTypeRefs.ContactListEntryTypeRef, [listId, elementId])
+				return this.entityClient.load(ContactListEntryTypeRef, [listId, elementId])
 			},
 			sortCompare: (rl1, rl2) => rl1.emailAddress.localeCompare(rl2.emailAddress),
 			autoSelectBehavior: () => ListAutoSelectBehavior.OLDER,
@@ -160,17 +160,17 @@ export class ContactListViewModel {
 
 	async addContactList(name: string, recipients: string[]) {
 		const newGroup = await this.groupManagementFacade.createContactListGroup(name)
-		const newContactList = await this.entityClient.load(tutanotaTypeRefs.ContactListGroupRootTypeRef, newGroup._id)
+		const newContactList = await this.entityClient.load(ContactListGroupRootTypeRef, newGroup._id)
 
 		this.addRecipientstoContactList(recipients, newContactList)
 	}
 
-	async addRecipientstoContactList(addresses: string[], contactListGroupRoot: tutanotaTypeRefs.ContactListGroupRoot) {
+	async addRecipientstoContactList(addresses: string[], contactListGroupRoot: ContactListGroupRoot) {
 		const currentRecipients = await this.getRecipientsForList(contactListGroupRoot.entries)
 		const listAddresses = currentRecipients.map((entry) => entry.emailAddress)
 		for (const address of addresses) {
 			if (!listAddresses.includes(address)) {
-				const recipient = tutanotaTypeRefs.createContactListEntry({
+				const recipient = createContactListEntry({
 					_ownerGroup: contactListGroupRoot._id,
 					emailAddress: address,
 				})
@@ -180,7 +180,7 @@ export class ContactListViewModel {
 		}
 	}
 
-	addEntryOnList(recipientsId: Id, recipient: tutanotaTypeRefs.ContactListEntry) {
+	addEntryOnList(recipientsId: Id, recipient: ContactListEntry) {
 		this.entityClient.setup(recipientsId, recipient)
 	}
 
@@ -188,12 +188,9 @@ export class ContactListViewModel {
 		onEntityUpdatesReceived: async (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> => {
 			for (const update of updates) {
 				if (this.selectedContactList) {
-					if (
-						entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.ContactListEntryTypeRef, update) &&
-						isSameId(this.selectedContactList, update.instanceListId)
-					) {
+					if (entityUpdateUtils.isUpdateForTypeRef(ContactListEntryTypeRef, update) && isSameId(this.selectedContactList, update.instanceListId)) {
 						await this.listModel?.entityEventReceived(update.instanceListId, update.instanceId, update.operation)
-					} else if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.ContactTypeRef, update)) {
+					} else if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update)) {
 						this.getContactsForSelectedContactListEntry()
 					}
 				}
@@ -223,19 +220,19 @@ export class ContactListViewModel {
 		return this.selectedContactList ? this.getContactListInfoForEntryListId(this.selectedContactList) : null
 	}
 
-	getSelectedContactListEntries(): tutanotaTypeRefs.ContactListEntry[] | undefined {
+	getSelectedContactListEntries(): ContactListEntry[] | undefined {
 		return this.listModel?.getSelectedAsArray()
 	}
 
-	async getRecipientsForList(listId: Id): Promise<tutanotaTypeRefs.ContactListEntry[]> {
-		return await this.entityClient.loadAll(tutanotaTypeRefs.ContactListEntryTypeRef, listId)
+	async getRecipientsForList(listId: Id): Promise<ContactListEntry[]> {
+		return await this.entityClient.loadAll(ContactListEntryTypeRef, listId)
 	}
 
 	deleteContactList(contactList: ContactListInfo) {
 		this.groupManagementFacade.deleteContactListGroup(contactList.groupRoot)
 	}
 
-	async deleteContactListEntries(recipients: tutanotaTypeRefs.ContactListEntry[]) {
+	async deleteContactListEntries(recipients: ContactListEntry[]) {
 		for (const recipient of recipients) {
 			await this.entityClient.erase(recipient)
 		}

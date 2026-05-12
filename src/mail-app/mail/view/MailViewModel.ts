@@ -33,8 +33,8 @@ import { WsConnectionState } from "../../../network/Constants"
 import { CacheMode } from "../../../network/EntityRestClient"
 import { MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
 
-type Mail = tutanotaTypeRefs.Mail
-type MailSet = tutanotaTypeRefs.MailSet
+type Mail = Mail
+type MailSet = MailSet
 
 export interface MailOpenedListener {
 	onEmailOpened(mail: Mail): unknown
@@ -58,7 +58,7 @@ const SYNC_RELOAD_DEBOUNCE_MS = 1000
 /** ViewModel for the overall mail view. */
 export class MailViewModel {
 	/** Beware: this can be a label. */
-	private _folder: tutanotaTypeRefs.MailSet | null = null
+	private _folder: MailSet | null = null
 	private _listModel: MailSetListModel | null = null
 	/** id of the mail requested to be displayed, independent of the list state. */
 	private stickyMailId: IdTuple | null = null
@@ -255,7 +255,7 @@ export class MailViewModel {
 		}
 
 		// Load the cached mail, if available, to display it sooner
-		const cached = await this.cacheStorage.get(tutanotaTypeRefs.MailTypeRef, listId, mailId)
+		const cached = await this.cacheStorage.get(MailTypeRef, listId, mailId)
 		if (this.didStickyMailChange(expectedStickyMailId, "after loading mail from cache")) {
 			return
 		} else if (cached) {
@@ -266,7 +266,7 @@ export class MailViewModel {
 
 		let mail: Mail | null
 		try {
-			mail = await this.entityClient.load(tutanotaTypeRefs.MailTypeRef, [listId, mailId], { cacheMode: CacheMode.WriteOnly })
+			mail = await this.entityClient.load(MailTypeRef, [listId, mailId], { cacheMode: CacheMode.WriteOnly })
 		} catch (e) {
 			if (isOfflineError(e)) {
 				return
@@ -699,20 +699,17 @@ export class MailViewModel {
 		}
 
 		for (const update of updates) {
-			if (update.operation === OperationType.CREATE && entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.ImportMailStateTypeRef, update)) {
+			if (update.operation === OperationType.CREATE && entityUpdateUtils.isUpdateForTypeRef(ImportMailStateTypeRef, update)) {
 				await this.deleteMailSetEntryRangeForImportTargetFolder(update)
 			} else if (update.operation === OperationType.UPDATE) {
-				if (
-					entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.MailTypeRef, update) &&
-					isSameId(this.stickyMailId, [update.instanceListId, update.instanceId])
-				) {
+				if (entityUpdateUtils.isUpdateForTypeRef(MailTypeRef, update) && isSameId(this.stickyMailId, [update.instanceListId, update.instanceId])) {
 					const mailId: IdTuple = [update.instanceListId, update.instanceId]
-					const mail = await this.entityClient.load(tutanotaTypeRefs.MailTypeRef, mailId)
+					const mail = await this.entityClient.load(MailTypeRef, mailId)
 					const folderForMail = this.mailModel.getMailFolderForMail(mail)
 					if (folderForMail && !this.didStickyMailChange(mailId, "after loading mail from cache on entity update")) {
 						this.setListId(folderForMail)
 					}
-				} else if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.ImportMailStateTypeRef, update)) {
+				} else if (entityUpdateUtils.isUpdateForTypeRef(ImportMailStateTypeRef, update)) {
 					await this.deleteMailSetEntryRangeForImportTargetFolder(update)
 				}
 			}
@@ -740,11 +737,11 @@ export class MailViewModel {
 		// This makes sure, that we keep already downloaded MailSetEntries in cache, but still show all mails inside the targetFolder correctly.
 		// The MailIndexer is downloading the MailSetEntries and Mails corresponding to this import in background
 		// and ensures that all imported mails are searchable immediately.
-		const importMailState = await this.entityClient.load(tutanotaTypeRefs.ImportMailStateTypeRef, [update.instanceListId!, update.instanceId])
+		const importMailState = await this.entityClient.load(ImportMailStateTypeRef, [update.instanceListId!, update.instanceId])
 		const targetFolder = await this.mailModel.getMailSetById(elementIdPart(importMailState.targetFolder))
 		if (targetFolder) {
 			const targetFolderEntriesListId = targetFolder.entries
-			await this.cacheStorage.deleteRange(tutanotaTypeRefs.MailSetEntryTypeRef, targetFolderEntriesListId)
+			await this.cacheStorage.deleteRange(MailSetEntryTypeRef, targetFolderEntriesListId)
 
 			const selectedMailSet = this.getFolder()
 			if (selectedMailSet && isSameId(selectedMailSet._id, targetFolder._id)) {
@@ -884,7 +881,7 @@ export class MailViewModel {
 		this.listModel?.onSingleExclusiveSelection(mail)
 	}
 
-	async createLabel(mailbox: tutanotaTypeRefs.MailBox, labelData: { name: string; color: string }) {
+	async createLabel(mailbox: MailBox, labelData: { name: string; color: string }) {
 		await this.mailModel.createLabel(assertNotNull(mailbox._ownerGroup), labelData)
 	}
 

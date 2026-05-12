@@ -364,7 +364,7 @@ export class LoginSettingsViewer implements UpdatableSettingsViewer {
 				await this._updateSessions()
 			} else if (
 				entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerPropertiesTypeRef, update) ||
-				entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, update)
+				entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)
 			) {
 				m.redraw()
 			}

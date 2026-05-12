@@ -32,7 +32,7 @@ import { TEMPLATE_LIST_ENTRY_WIDTH, TEMPLATE_POPUP_HEIGHT, TEMPLATE_POPUP_TWO_CO
 import { PosRect } from "../../../native-bridge/shared/PosRect"
 import { windowSizeListener } from "../../../ui/utils/WindowUtils"
 
-type EmailTemplate = tutanotaTypeRefs.EmailTemplate
+type EmailTemplate = EmailTemplate
 
 /**
  *    Creates a Modal/Popup that allows user to paste templates directly into the MailEditor.
@@ -359,7 +359,7 @@ export class TemplatePopup implements ModalComponent {
 							title: "editTemplate_action",
 							click: () =>
 								locator.entityClient
-									.load(tutanotaTypeRefs.TemplateGroupRootTypeRef, neverNull(selectedTemplate._ownerGroup))
+									.load(TemplateGroupRootTypeRef, neverNull(selectedTemplate._ownerGroup))
 									.then((groupRoot) => this.showTemplateEditor(selectedTemplate, groupRoot)),
 							icon: Icons.PenFilled,
 							colors: ButtonColor.DrawerNav,
@@ -472,7 +472,7 @@ export class TemplatePopup implements ModalComponent {
 		return this.focusedBeforeShown
 	}
 
-	showTemplateEditor(templateToEdit: EmailTemplate | null, groupRoot: tutanotaTypeRefs.TemplateGroupRoot) {
+	showTemplateEditor(templateToEdit: EmailTemplate | null, groupRoot: TemplateGroupRoot) {
 		import("../../settings/TemplateEditor.js").then((editor) => {
 			editor.showTemplateEditor(templateToEdit, groupRoot)
 		})

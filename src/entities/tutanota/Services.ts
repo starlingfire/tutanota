@@ -3,7 +3,7 @@ export const ApplyLabelService = Object.freeze({
 	app: "tutanota",
 	name: "ApplyLabelService",
 	get: null,
-	post: { data: tutanotaTypeRefs.ApplyLabelServicePostInTypeRef, return: null },
+	post: { data: ApplyLabelServicePostInTypeRef, return: null },
 	put: null,
 	delete: null,
 } as const)
@@ -12,9 +12,9 @@ export const CalendarService = Object.freeze({
 	app: "tutanota",
 	name: "CalendarService",
 	get: null,
-	post: { data: tutanotaTypeRefs.UserAreaGroupPostDataTypeRef, return: tutanotaTypeRefs.CreateGroupPostReturnTypeRef },
+	post: { data: UserAreaGroupPostDataTypeRef, return: CreateGroupPostReturnTypeRef },
 	put: null,
-	delete: { data: tutanotaTypeRefs.CalendarDeleteInTypeRef, return: null },
+	delete: { data: CalendarDeleteInTypeRef, return: null },
 } as const)
 
 export const ChangePrimaryAddressService = Object.freeze({
@@ -22,7 +22,7 @@ export const ChangePrimaryAddressService = Object.freeze({
 	name: "ChangePrimaryAddressService",
 	get: null,
 	post: null,
-	put: { data: tutanotaTypeRefs.ChangePrimaryAddressServicePutInTypeRef, return: null },
+	put: { data: ChangePrimaryAddressServicePutInTypeRef, return: null },
 	delete: null,
 } as const)
 
@@ -30,7 +30,7 @@ export const ClientClassifierResultService = Object.freeze({
 	app: "tutanota",
 	name: "ClientClassifierResultService",
 	get: null,
-	post: { data: tutanotaTypeRefs.ClientClassifierResultPostInTypeRef, return: null },
+	post: { data: ClientClassifierResultPostInTypeRef, return: null },
 	put: null,
 	delete: null,
 } as const)
@@ -39,16 +39,16 @@ export const ContactListGroupService = Object.freeze({
 	app: "tutanota",
 	name: "ContactListGroupService",
 	get: null,
-	post: { data: tutanotaTypeRefs.UserAreaGroupPostDataTypeRef, return: tutanotaTypeRefs.CreateGroupPostReturnTypeRef },
+	post: { data: UserAreaGroupPostDataTypeRef, return: CreateGroupPostReturnTypeRef },
 	put: null,
-	delete: { data: tutanotaTypeRefs.UserAreaGroupDeleteDataTypeRef, return: null },
+	delete: { data: UserAreaGroupDeleteDataTypeRef, return: null },
 } as const)
 
 export const CustomerAccountService = Object.freeze({
 	app: "tutanota",
 	name: "CustomerAccountService",
 	get: null,
-	post: { data: tutanotaTypeRefs.CustomerAccountCreateDataTypeRef, return: null },
+	post: { data: CustomerAccountCreateDataTypeRef, return: null },
 	put: null,
 	delete: null,
 } as const)
@@ -57,8 +57,8 @@ export const DraftService = Object.freeze({
 	app: "tutanota",
 	name: "DraftService",
 	get: null,
-	post: { data: tutanotaTypeRefs.DraftCreateDataTypeRef, return: tutanotaTypeRefs.DraftCreateReturnTypeRef },
-	put: { data: tutanotaTypeRefs.DraftUpdateDataTypeRef, return: tutanotaTypeRefs.DraftUpdateReturnTypeRef },
+	post: { data: DraftCreateDataTypeRef, return: DraftCreateReturnTypeRef },
+	put: { data: DraftUpdateDataTypeRef, return: DraftUpdateReturnTypeRef },
 	delete: null,
 } as const)
 
@@ -66,7 +66,7 @@ export const EncryptTutanotaPropertiesService = Object.freeze({
 	app: "tutanota",
 	name: "EncryptTutanotaPropertiesService",
 	get: null,
-	post: { data: tutanotaTypeRefs.EncryptTutanotaPropertiesDataTypeRef, return: null },
+	post: { data: EncryptTutanotaPropertiesDataTypeRef, return: null },
 	put: null,
 	delete: null,
 } as const)
@@ -76,7 +76,7 @@ export const EntropyService = Object.freeze({
 	name: "EntropyService",
 	get: null,
 	post: null,
-	put: { data: tutanotaTypeRefs.EntropyDataTypeRef, return: null },
+	put: { data: EntropyDataTypeRef, return: null },
 	delete: null,
 } as const)
 
@@ -84,7 +84,7 @@ export const ExternalUserService = Object.freeze({
 	app: "tutanota",
 	name: "ExternalUserService",
 	get: null,
-	post: { data: tutanotaTypeRefs.ExternalUserDataTypeRef, return: null },
+	post: { data: ExternalUserDataTypeRef, return: null },
 	put: null,
 	delete: null,
 } as const)
@@ -93,16 +93,16 @@ export const GroupInvitationService = Object.freeze({
 	app: "tutanota",
 	name: "GroupInvitationService",
 	get: null,
-	post: { data: tutanotaTypeRefs.GroupInvitationPostDataTypeRef, return: tutanotaTypeRefs.GroupInvitationPostReturnTypeRef },
-	put: { data: tutanotaTypeRefs.GroupInvitationPutDataTypeRef, return: null },
-	delete: { data: tutanotaTypeRefs.GroupInvitationDeleteDataTypeRef, return: null },
+	post: { data: GroupInvitationPostDataTypeRef, return: GroupInvitationPostReturnTypeRef },
+	put: { data: GroupInvitationPutDataTypeRef, return: null },
+	delete: { data: GroupInvitationDeleteDataTypeRef, return: null },
 } as const)
 
 export const ImportMailService = Object.freeze({
 	app: "tutanota",
 	name: "ImportMailService",
-	get: { data: tutanotaTypeRefs.ImportMailGetInTypeRef, return: tutanotaTypeRefs.ImportMailGetOutTypeRef },
-	post: { data: tutanotaTypeRefs.ImportMailPostInTypeRef, return: tutanotaTypeRefs.ImportMailPostOutTypeRef },
+	get: { data: ImportMailGetInTypeRef, return: ImportMailGetOutTypeRef },
+	post: { data: ImportMailPostInTypeRef, return: ImportMailPostOutTypeRef },
 	put: null,
 	delete: null,
 } as const)
@@ -111,7 +111,7 @@ export const ListUnsubscribeService = Object.freeze({
 	app: "tutanota",
 	name: "ListUnsubscribeService",
 	get: null,
-	post: { data: tutanotaTypeRefs.ListUnsubscribeDataTypeRef, return: null },
+	post: { data: ListUnsubscribeDataTypeRef, return: null },
 	put: null,
 	delete: null,
 } as const)
@@ -120,7 +120,7 @@ export const MailExportTokenService = Object.freeze({
 	app: "tutanota",
 	name: "MailExportTokenService",
 	get: null,
-	post: { data: null, return: tutanotaTypeRefs.MailExportTokenServicePostOutTypeRef },
+	post: { data: null, return: MailExportTokenServicePostOutTypeRef },
 	put: null,
 	delete: null,
 } as const)
@@ -129,18 +129,18 @@ export const MailFolderService = Object.freeze({
 	app: "tutanota",
 	name: "MailFolderService",
 	get: null,
-	post: { data: tutanotaTypeRefs.CreateMailFolderDataTypeRef, return: tutanotaTypeRefs.CreateMailFolderReturnTypeRef },
-	put: { data: tutanotaTypeRefs.UpdateMailFolderDataTypeRef, return: null },
-	delete: { data: tutanotaTypeRefs.DeleteMailFolderDataTypeRef, return: null },
+	post: { data: CreateMailFolderDataTypeRef, return: CreateMailFolderReturnTypeRef },
+	put: { data: UpdateMailFolderDataTypeRef, return: null },
+	delete: { data: DeleteMailFolderDataTypeRef, return: null },
 } as const)
 
 export const MailGroupService = Object.freeze({
 	app: "tutanota",
 	name: "MailGroupService",
 	get: null,
-	post: { data: tutanotaTypeRefs.CreateMailGroupDataTypeRef, return: tutanotaTypeRefs.MailGroupPostOutTypeRef },
+	post: { data: CreateMailGroupDataTypeRef, return: MailGroupPostOutTypeRef },
 	put: null,
-	delete: { data: tutanotaTypeRefs.DeleteGroupDataTypeRef, return: null },
+	delete: { data: DeleteGroupDataTypeRef, return: null },
 } as const)
 
 export const MailService = Object.freeze({
@@ -149,23 +149,23 @@ export const MailService = Object.freeze({
 	get: null,
 	post: null,
 	put: null,
-	delete: { data: tutanotaTypeRefs.DeleteMailDataTypeRef, return: null },
+	delete: { data: DeleteMailDataTypeRef, return: null },
 } as const)
 
 export const ManageLabelService = Object.freeze({
 	app: "tutanota",
 	name: "ManageLabelService",
 	get: null,
-	post: { data: tutanotaTypeRefs.ManageLabelServicePostInTypeRef, return: null },
+	post: { data: ManageLabelServicePostInTypeRef, return: null },
 	put: null,
-	delete: { data: tutanotaTypeRefs.ManageLabelServiceDeleteInTypeRef, return: null },
+	delete: { data: ManageLabelServiceDeleteInTypeRef, return: null },
 } as const)
 
 export const MoveMailService = Object.freeze({
 	app: "tutanota",
 	name: "MoveMailService",
 	get: null,
-	post: { data: tutanotaTypeRefs.MoveMailDataTypeRef, return: tutanotaTypeRefs.MoveMailPostOutTypeRef },
+	post: { data: MoveMailDataTypeRef, return: MoveMailPostOutTypeRef },
 	put: null,
 	delete: null,
 } as const)
@@ -173,8 +173,8 @@ export const MoveMailService = Object.freeze({
 export const NewsService = Object.freeze({
 	app: "tutanota",
 	name: "NewsService",
-	get: { data: null, return: tutanotaTypeRefs.NewsOutTypeRef },
-	post: { data: tutanotaTypeRefs.NewsInTypeRef, return: null },
+	get: { data: null, return: NewsOutTypeRef },
+	post: { data: NewsInTypeRef, return: null },
 	put: null,
 	delete: null,
 } as const)
@@ -183,7 +183,7 @@ export const PopulateClientSpamTrainingDataService = Object.freeze({
 	app: "tutanota",
 	name: "PopulateClientSpamTrainingDataService",
 	get: null,
-	post: { data: tutanotaTypeRefs.PopulateClientSpamTrainingDataPostInTypeRef, return: null },
+	post: { data: PopulateClientSpamTrainingDataPostInTypeRef, return: null },
 	put: null,
 	delete: null,
 } as const)
@@ -192,7 +192,7 @@ export const ProcessInboxService = Object.freeze({
 	app: "tutanota",
 	name: "ProcessInboxService",
 	get: null,
-	post: { data: tutanotaTypeRefs.ProcessInboxPostInTypeRef, return: null },
+	post: { data: ProcessInboxPostInTypeRef, return: null },
 	put: null,
 	delete: null,
 } as const)
@@ -201,7 +201,7 @@ export const ReceiveInfoService = Object.freeze({
 	app: "tutanota",
 	name: "ReceiveInfoService",
 	get: null,
-	post: { data: tutanotaTypeRefs.ReceiveInfoServiceDataTypeRef, return: tutanotaTypeRefs.ReceiveInfoServicePostOutTypeRef },
+	post: { data: ReceiveInfoServiceDataTypeRef, return: ReceiveInfoServicePostOutTypeRef },
 	put: null,
 	delete: null,
 } as const)
@@ -210,7 +210,7 @@ export const ReportMailService = Object.freeze({
 	app: "tutanota",
 	name: "ReportMailService",
 	get: null,
-	post: { data: tutanotaTypeRefs.ReportMailPostDataTypeRef, return: null },
+	post: { data: ReportMailPostDataTypeRef, return: null },
 	put: null,
 	delete: null,
 } as const)
@@ -218,7 +218,7 @@ export const ReportMailService = Object.freeze({
 export const ResolveConversationsService = Object.freeze({
 	app: "tutanota",
 	name: "ResolveConversationsService",
-	get: { data: tutanotaTypeRefs.ResolveConversationsServiceGetInTypeRef, return: tutanotaTypeRefs.ResolveConversationsServiceGetOutTypeRef },
+	get: { data: ResolveConversationsServiceGetInTypeRef, return: ResolveConversationsServiceGetOutTypeRef },
 	post: null,
 	put: null,
 	delete: null,
@@ -228,16 +228,16 @@ export const SendDraftService = Object.freeze({
 	app: "tutanota",
 	name: "SendDraftService",
 	get: null,
-	post: { data: tutanotaTypeRefs.SendDraftDataTypeRef, return: tutanotaTypeRefs.SendDraftReturnTypeRef },
+	post: { data: SendDraftDataTypeRef, return: SendDraftReturnTypeRef },
 	put: null,
-	delete: { data: tutanotaTypeRefs.SendDraftDeleteInTypeRef, return: null },
+	delete: { data: SendDraftDeleteInTypeRef, return: null },
 } as const)
 
 export const SimpleMoveMailService = Object.freeze({
 	app: "tutanota",
 	name: "SimpleMoveMailService",
 	get: null,
-	post: { data: tutanotaTypeRefs.SimpleMoveMailPostInTypeRef, return: tutanotaTypeRefs.MoveMailPostOutTypeRef },
+	post: { data: SimpleMoveMailPostInTypeRef, return: MoveMailPostOutTypeRef },
 	put: null,
 	delete: null,
 } as const)
@@ -246,15 +246,15 @@ export const TemplateGroupService = Object.freeze({
 	app: "tutanota",
 	name: "TemplateGroupService",
 	get: null,
-	post: { data: tutanotaTypeRefs.UserAreaGroupPostDataTypeRef, return: tutanotaTypeRefs.CreateGroupPostReturnTypeRef },
+	post: { data: UserAreaGroupPostDataTypeRef, return: CreateGroupPostReturnTypeRef },
 	put: null,
-	delete: { data: tutanotaTypeRefs.UserAreaGroupDeleteDataTypeRef, return: null },
+	delete: { data: UserAreaGroupDeleteDataTypeRef, return: null },
 } as const)
 
 export const TranslationService = Object.freeze({
 	app: "tutanota",
 	name: "TranslationService",
-	get: { data: tutanotaTypeRefs.TranslationGetInTypeRef, return: tutanotaTypeRefs.TranslationGetOutTypeRef },
+	get: { data: TranslationGetInTypeRef, return: TranslationGetOutTypeRef },
 	post: null,
 	put: null,
 	delete: null,
@@ -264,7 +264,7 @@ export const UnreadMailStateService = Object.freeze({
 	app: "tutanota",
 	name: "UnreadMailStateService",
 	get: null,
-	post: { data: tutanotaTypeRefs.UnreadMailStatePostInTypeRef, return: null },
+	post: { data: UnreadMailStatePostInTypeRef, return: null },
 	put: null,
 	delete: null,
 } as const)
@@ -273,7 +273,7 @@ export const UserAccountService = Object.freeze({
 	app: "tutanota",
 	name: "UserAccountService",
 	get: null,
-	post: { data: tutanotaTypeRefs.UserAccountCreateDataTypeRef, return: tutanotaTypeRefs.UserAccountPostOutTypeRef },
+	post: { data: UserAccountCreateDataTypeRef, return: UserAccountPostOutTypeRef },
 	put: null,
 	delete: null,
 } as const)

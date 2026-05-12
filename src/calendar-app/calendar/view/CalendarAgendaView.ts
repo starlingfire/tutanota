@@ -55,7 +55,7 @@ export type CalendarAgendaViewAttrs = {
 	onScrollPositionChange: (newPosition: number) => unknown
 	onViewChanged: (vnode: VnodeDOM) => unknown
 	onNewEvent: (date: Date | null) => unknown
-	onEditContact: (contact: tutanotaTypeRefs.Contact) => unknown
+	onEditContact: (contact: Contact) => unknown
 	onWriteMail: (recipient: PartialRecipient) => unknown
 }
 

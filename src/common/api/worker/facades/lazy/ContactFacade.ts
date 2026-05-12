@@ -9,7 +9,7 @@ assertWorkerOrNode()
 export class ContactFacade {
 	constructor(private readonly entityClient: EntityClient) {}
 
-	async importContactList(contacts: ReadonlyArray<tutanotaTypeRefs.Contact>, contactListId: Id): Promise<void> {
+	async importContactList(contacts: ReadonlyArray<Contact>, contactListId: Id): Promise<void> {
 		try {
 			await this.entityClient.setupMultipleEntities(contactListId, contacts)
 		} catch (e) {

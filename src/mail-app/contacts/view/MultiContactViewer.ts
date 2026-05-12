@@ -10,7 +10,7 @@ import { Icons } from "../../../ui/base/icons/Icons"
 assertMainOrNode()
 
 export interface MultiContactViewerAttrs {
-	selectedEntities: tutanotaTypeRefs.Contact[]
+	selectedEntities: Contact[]
 	selectNone: () => unknown
 }
 

@@ -99,14 +99,14 @@ export class GroupSettingsModel {
 		await this.entityClient.update(groupInfo)
 	}
 
-	async updateGroupSettings(groupInfo: sysTypeRefs.GroupInfo, newSettings: Partial<tutanotaTypeRefs.GroupSettings>) {
+	async updateGroupSettings(groupInfo: sysTypeRefs.GroupInfo, newSettings: Partial<GroupSettings>) {
 		const { userSettingsGroupRoot } = this.loginController.getUserController()
 		const existingGroupSettings = userSettingsGroupRoot.groupSettings.find((gc) => isSameId(gc.group, groupInfo.group)) ?? null
 
 		if (existingGroupSettings) {
 			Object.assign(existingGroupSettings, newSettings)
 		} else {
-			const newGroupSettings = tutanotaTypeRefs.createGroupSettings({
+			const newGroupSettings = createGroupSettings({
 				group: groupInfo.group,
 				color: "",
 				name: "",

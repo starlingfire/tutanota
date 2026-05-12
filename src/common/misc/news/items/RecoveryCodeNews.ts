@@ -31,12 +31,12 @@ export class RecoveryCodeNews implements NewsListItem {
 		private readonly recoverCodeFacade: RecoverCodeFacade,
 	) {}
 
-	isShown(newsId: tutanotaTypeRefs.NewsId): Promise<boolean> {
+	isShown(newsId: NewsId): Promise<boolean> {
 		const customerCreationTime = this.userController.userGroupInfo.created.getTime()
 		return Promise.resolve(this.userController.isGlobalAdmin() && Date.now() - customerCreationTime > daysToMillis(14))
 	}
 
-	render(newsId: tutanotaTypeRefs.NewsId): Children {
+	render(newsId: NewsId): Children {
 		const recoveryCode = this.recoveryCode
 		// toggle the load if it's not started yet
 		this.recoverCodeField.getAsync()
@@ -73,7 +73,7 @@ export class RecoveryCodeNews implements NewsListItem {
 		])
 	}
 
-	private renderDoneButton(newsId: tutanotaTypeRefs.NewsId) {
+	private renderDoneButton(newsId: NewsId) {
 		return m(Button, {
 			label: "done_action",
 			type: ButtonType.Secondary,
@@ -125,7 +125,7 @@ export class RecoveryCodeNews implements NewsListItem {
 		})
 	}
 
-	private confirmButton(newsId: tutanotaTypeRefs.NewsId): Children {
+	private confirmButton(newsId: NewsId): Children {
 		return m(Button, {
 			label: "paymentDataValidation_action",
 			click: async () => {

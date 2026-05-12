@@ -22,10 +22,10 @@ export async function quickCalendarActions(
 	logins: LoginController,
 	createEventModel: (
 		editMode: CalendarOperation,
-		event: Partial<tutanotaTypeRefs.CalendarEvent>,
+		event: Partial<CalendarEvent>,
 		mailboxDetail: MailboxDetail,
-		mailboxProperties: tutanotaTypeRefs.MailboxProperties,
-		responseTo: tutanotaTypeRefs.Mail | null,
+		mailboxProperties: MailboxProperties,
+		responseTo: Mail | null,
 	) => Promise<CalendarEventModel | null>,
 ): Promise<readonly QuickAction[]> {
 	const newEventAction: QuickAction = {

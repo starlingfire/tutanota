@@ -70,7 +70,7 @@ import { RecipientsModel } from "../common/api/main/RecipientsModel.js"
 import { NoZoneDateProvider } from "../common/api/common/utils/NoZoneDateProvider.js"
 import { ClientModelInfo, ClientTypeModelResolver, tutanotaTypeRefs } from "../meta"
 import { SendMailModel } from "../common/mailFunctionality/SendMailModel.js"
-import { OfflineIndicatorViewModel } from "../ui/base/OfflineIndicatorViewModel.js"
+import { OfflineIndicatorViewModel } from "../common/gui/base/OfflineIndicatorViewModel.js"
 import { Router, ScopedRouter, ThrottledRouter } from "../ui/ScopedRouter.js"
 import { DeviceConfig, deviceConfig } from "../common/misc/DeviceConfig.js"
 import { CalendarSearchViewModel } from "./calendar/search/view/CalendarSearchViewModel.js"
@@ -212,7 +212,7 @@ class CalendarLocator implements CommonLocator {
 		return new NoZoneDateProvider()
 	}
 
-	async sendMailModel(mailboxDetails: MailboxDetail, mailboxProperties: tutanotaTypeRefs.MailboxProperties): Promise<SendMailModel> {
+	async sendMailModel(mailboxDetails: MailboxDetail, mailboxProperties: MailboxProperties): Promise<SendMailModel> {
 		const factory = await this.sendMailModelSyncFactory(mailboxDetails, mailboxProperties)
 		return factory()
 	}
@@ -285,7 +285,7 @@ class CalendarLocator implements CommonLocator {
 		const timeZone = new DefaultDateProvider().timeZone()
 		return new CalendarViewModel(
 			this.logins,
-			async (mode: CalendarOperation, event: tutanotaTypeRefs.CalendarEvent) => {
+			async (mode: CalendarOperation, event: CalendarEvent) => {
 				const mailboxDetail = await this.mailboxModel.getUserMailboxDetails()
 				const mailboxProperties = await this.mailboxModel.getMailboxProperties(mailboxDetail.mailboxGroupRoot)
 				return await this.calendarEventModel(mode, event, mailboxDetail, mailboxProperties, null)
@@ -322,7 +322,7 @@ class CalendarLocator implements CommonLocator {
 	})
 
 	/** This ugly bit exists because CalendarEventWhoModel wants a sync factory. */
-	private async sendMailModelSyncFactory(mailboxDetails: MailboxDetail, mailboxProperties: tutanotaTypeRefs.MailboxProperties): Promise<() => SendMailModel> {
+	private async sendMailModelSyncFactory(mailboxDetails: MailboxDetail, mailboxProperties: MailboxProperties): Promise<() => SendMailModel> {
 		const { SendMailModel } = await import("../common/mailFunctionality/SendMailModel.js")
 		const recipientsModel = await this.recipientsModel()
 		const dateProvider = await this.noZoneDateProvider()
@@ -348,7 +348,7 @@ class CalendarLocator implements CommonLocator {
 				dateProvider,
 				mailboxProperties,
 				noOpAutosave,
-				async (mail: tutanotaTypeRefs.Mail) => {
+				async (mail: Mail) => {
 					return false
 				},
 				this.syncTracker,
@@ -358,10 +358,10 @@ class CalendarLocator implements CommonLocator {
 
 	async calendarEventModel(
 		editMode: CalendarOperation,
-		event: Partial<tutanotaTypeRefs.CalendarEvent>,
+		event: Partial<CalendarEvent>,
 		mailboxDetail: MailboxDetail,
-		mailboxProperties: tutanotaTypeRefs.MailboxProperties,
-		responseTo: tutanotaTypeRefs.Mail | null,
+		mailboxProperties: MailboxProperties,
+		responseTo: Mail | null,
 	): Promise<CalendarEventModel | null> {
 		const [{ makeCalendarEventModel }, { getTimeZone }, { calendarNotificationSender }] = await Promise.all([
 			import("./calendar/gui/eventeditor-model/CalendarEventModel.js"),
@@ -910,7 +910,7 @@ class CalendarLocator implements CommonLocator {
 	}
 
 	async calendarEventPreviewModel(
-		selectedEvent: tutanotaTypeRefs.CalendarEvent,
+		selectedEvent: CalendarEvent,
 		calendars: ReadonlyMap<string, CalendarInfo>,
 		highlightedTokens: readonly SearchToken[],
 	): Promise<CalendarEventPreviewViewModel> {
@@ -925,7 +925,7 @@ class CalendarLocator implements CommonLocator {
 		const userController = this.logins.getUserController()
 		const customer = await userController.reloadCustomer()
 		const ownMailAddresses = getEnabledMailAddressesWithUser(mailboxDetails, userController.userGroupInfo)
-		const ownAttendee: tutanotaTypeRefs.CalendarEventAttendee | null = findAttendeeInAddresses(selectedEvent.attendees, ownMailAddresses)
+		const ownAttendee: CalendarEventAttendee | null = findAttendeeInAddresses(selectedEvent.attendees, ownMailAddresses)
 		const eventType = getEventType(selectedEvent, calendars, ownMailAddresses, userController)
 		const hasBusinessFeature = isCustomizationEnabledForCustomer(customer, FeatureType.BusinessFeatureEnabled) || (await userController.isNewPaidPlan())
 		const lazyIndexEntry = async () => (selectedEvent.uid != null ? this.calendarFacade.getEventsByUid(selectedEvent.uid) : null)
@@ -936,8 +936,7 @@ class CalendarLocator implements CommonLocator {
 			hasBusinessFeature,
 			ownAttendee,
 			lazyIndexEntry,
-			async (mode: CalendarOperation, event: tutanotaTypeRefs.CalendarEvent) =>
-				this.calendarEventModel(mode, event, mailboxDetails, mailboxProperties, null),
+			async (mode: CalendarOperation, event: CalendarEvent) => this.calendarEventModel(mode, event, mailboxDetails, mailboxProperties, null),
 			this.calendarInviteHandler,
 			highlightedTokens,
 		)
@@ -949,11 +948,7 @@ class CalendarLocator implements CommonLocator {
 		return popupModel
 	}
 
-	async calendarContactPreviewModel(
-		event: tutanotaTypeRefs.CalendarEvent,
-		contact: tutanotaTypeRefs.Contact,
-		canEdit: boolean,
-	): Promise<CalendarContactPreviewViewModel> {
+	async calendarContactPreviewModel(event: CalendarEvent, contact: Contact, canEdit: boolean): Promise<CalendarContactPreviewViewModel> {
 		const { CalendarContactPreviewViewModel } = await import("./calendar/gui/eventpopup/CalendarContactPreviewViewModel.js")
 		return new CalendarContactPreviewViewModel(event, contact, canEdit)
 	}

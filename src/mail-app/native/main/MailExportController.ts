@@ -151,7 +151,7 @@ export class MailExportController {
 		await this.runExport(mailboxDetail, mailBags, mailId)
 	}
 
-	private async runExport(mailboxDetail: MailboxDetail, mailBags: tutanotaTypeRefs.MailBag[], mailId: Id) {
+	private async runExport(mailboxDetail: MailboxDetail, mailBags: MailBag[], mailId: Id) {
 		this.servers = await this.mailExportFacade.getExportServers(mailboxDetail.mailGroup)
 		for (const mailBag of mailBags) {
 			await this.exportMailBag(mailBag, mailId)
@@ -191,7 +191,7 @@ export class MailExportController {
 		}))
 	}
 
-	private async exportMailBag(mailBag: tutanotaTypeRefs.MailBag, startId: Id): Promise<void> {
+	private async exportMailBag(mailBag: MailBag, startId: Id): Promise<void> {
 		let currentStartId = startId
 		let currentMailId: IdTuple | null = null
 		const { makeMailBundle } = await import("../../mail/export/Bundler.js")

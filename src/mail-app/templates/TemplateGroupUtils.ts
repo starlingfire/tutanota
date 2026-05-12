@@ -9,7 +9,7 @@ import { isCustomizationEnabledForCustomer } from "../../common/api/common/utils
 /**
  * @return True if the group has been created.
  */
-export async function createInitialTemplateListIfAllowed(): Promise<tutanotaTypeRefs.TemplateGroupRoot | null> {
+export async function createInitialTemplateListIfAllowed(): Promise<TemplateGroupRoot | null> {
 	const userController = locator.logins.getUserController()
 	const customer = await userController.reloadCustomer()
 	const { getAvailablePlansWithTemplates } = await import("../../common/subscription/utils/SubscriptionUtils.js")
@@ -24,7 +24,7 @@ export async function createInitialTemplateListIfAllowed(): Promise<tutanotaType
 
 	if (allowed) {
 		const groupId = await locator.groupManagementFacade.createTemplateGroup("")
-		return locator.entityClient.load<tutanotaTypeRefs.TemplateGroupRoot>(tutanotaTypeRefs.TemplateGroupRootTypeRef, groupId)
+		return locator.entityClient.load<TemplateGroupRoot>(TemplateGroupRootTypeRef, groupId)
 	} else {
 		return null
 	}

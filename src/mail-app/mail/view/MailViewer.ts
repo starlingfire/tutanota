@@ -251,7 +251,7 @@ export class MailViewer implements Component<MailViewerAttrs> {
 			viewModel: this.viewModel,
 			createMailAddressContextButtons: this.createMailAddressContextButtons.bind(this),
 			isPrimary: attrs.isPrimary,
-			importFile: (file: tutanotaTypeRefs.File) => this.handleAttachmentImport(file),
+			importFile: (file: File) => this.handleAttachmentImport(file),
 			moreActions: attrs.moreActions,
 			actions: attrs.actions,
 		})
@@ -764,7 +764,7 @@ export class MailViewer implements Component<MailViewerAttrs> {
 		return false
 	}
 
-	private async handleAttachmentImport(file: tutanotaTypeRefs.File) {
+	private async handleAttachmentImport(file: File) {
 		try {
 			await this.viewModel.importAttachment(file)
 		} catch (e) {
@@ -779,7 +779,7 @@ export class MailViewer implements Component<MailViewerAttrs> {
 }
 
 export type CreateMailViewerOptions = {
-	mail: tutanotaTypeRefs.Mail
+	mail: Mail
 	showFolder: boolean
 	/** latestMail is needed when conversation actions are preformed on it */
 	loadLatestMail: boolean
@@ -791,6 +791,6 @@ export type CreateMailViewerOptions = {
  * support and invoice mails can contain links to the settings page.
  * we don't want normal mails to be able to link places in the app, though.
  * */
-function isSettingsLink(href: string, mail: tutanotaTypeRefs.Mail): boolean {
+function isSettingsLink(href: string, mail: Mail): boolean {
 	return (href.startsWith("/settings/") ?? false) && isTutaTeamMail(mail)
 }

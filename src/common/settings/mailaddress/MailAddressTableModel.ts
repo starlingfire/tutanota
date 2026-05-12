@@ -165,7 +165,7 @@ export class MailAddressTableModel {
 	private entityEventsReceived: entityUpdateUtils.EntityEventsListener = {
 		onEntityUpdatesReceived: async (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) => {
 			for (const update of updates) {
-				if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.MailboxPropertiesTypeRef, update) && update.operation === OperationType.UPDATE) {
+				if (entityUpdateUtils.isUpdateForTypeRef(MailboxPropertiesTypeRef, update) && update.operation === OperationType.UPDATE) {
 					await this.loadNames()
 				} else if (entityUpdateUtils.isUpdateFor(this.userInfo.userGroupInfo, update) && update.operation === OperationType.UPDATE) {
 					this.userInfo.userGroupInfo = await this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, this.userInfo.userGroupInfo._id)

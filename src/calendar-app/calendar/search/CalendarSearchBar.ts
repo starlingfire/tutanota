@@ -38,7 +38,7 @@ export type CalendarSearchBarAttrs = {
 }
 
 const MAX_SEARCH_PREVIEW_RESULTS = 10
-export type Entry = tutanotaTypeRefs.CalendarEvent | ShowMoreAction
+export type Entry = CalendarEvent | ShowMoreAction
 type Entries = Array<Entry>
 export type CalendarSearchBarState = {
 	query: string
@@ -293,7 +293,7 @@ export class CalendarSearchBar implements Component<CalendarSearchBarAttrs> {
 		},
 	]
 
-	private selectResult(result: tutanotaTypeRefs.CalendarEvent | ShowMoreAction | null) {
+	private selectResult(result: CalendarEvent | ShowMoreAction | null) {
 		const { query } = this.state()
 
 		if (result != null) {
@@ -322,7 +322,7 @@ export class CalendarSearchBar implements Component<CalendarSearchBarAttrs> {
 		return getRestriction(m.route.get())
 	}
 
-	private updateSearchUrl(query: string, selected?: tutanotaTypeRefs.CalendarEvent) {
+	private updateSearchUrl(query: string, selected?: CalendarEvent) {
 		searchRouter.routeTo(query, this.getRestriction(), selected && encodeCalendarSearchKey(selected))
 	}
 

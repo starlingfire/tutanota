@@ -325,7 +325,7 @@ async function runTemplateCleanupFlow(customer: sysTypeRefs.Customer) {
 				if (deletedTemplateGroups.has(group)) {
 					continue
 				}
-				await locator.serviceExecutor.delete(tutanotaServices.TemplateGroupService, tutanotaTypeRefs.createUserAreaGroupDeleteData({ group }))
+				await locator.serviceExecutor.delete(tutanotaServices.TemplateGroupService, createUserAreaGroupDeleteData({ group }))
 				deletedTemplateGroups.add(group)
 			}
 		}

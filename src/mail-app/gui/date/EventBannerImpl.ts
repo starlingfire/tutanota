@@ -42,13 +42,7 @@ import { CalendarAttendeeStatus, CalendarMethod } from "@tutao/entities/tutanota
 
 export type EventBannerImplAttrs = Omit<EventBannerAttrs, "iCalContents"> & {
 	iCalContents: ParsedIcalFileContentData
-	sendResponse: (
-		event: IcsCalendarEvent,
-		recipient: string,
-		status: CalendarAttendeeStatus,
-		previousMail: tutanotaTypeRefs.Mail,
-		comment?: string,
-	) => Promise<boolean>
+	sendResponse: (event: IcsCalendarEvent, recipient: string, status: CalendarAttendeeStatus, previousMail: Mail, comment?: string) => Promise<boolean>
 	usesAmPmTimeFormat: boolean
 }
 
@@ -79,7 +73,7 @@ export class EventBannerImpl implements ClassComponent<EventBannerImplAttrs> {
 			return m(EventBannerSkeleton)
 		}
 
-		const replyCallback = async (event: IcsCalendarEvent, recipient: string, status: CalendarAttendeeStatus, previousMail: tutanotaTypeRefs.Mail) => {
+		const replyCallback = async (event: IcsCalendarEvent, recipient: string, status: CalendarAttendeeStatus, previousMail: Mail) => {
 			const responded = await sendResponse(event, recipient, status, previousMail, this.comment)
 			if (responded) {
 				this.agenda = await loadEventsAroundInvite(eventsRepository, iCalContents, recipient, true)
@@ -315,7 +309,7 @@ export class EventBannerImpl implements ClassComponent<EventBannerImplAttrs> {
 		this.displayConflictingAgenda = !this.displayConflictingAgenda
 	}
 
-	private conflictingAgenda(agenda: InviteAgenda, event: tutanotaTypeRefs.CalendarEvent): m.Children {
+	private conflictingAgenda(agenda: InviteAgenda, event: CalendarEvent): m.Children {
 		return m(".selectable", [
 			agenda.regularEvents && agenda.regularEvents.length > 0
 				? this.renderNormalConflictingEvents(event.startTime, agenda.regularEvents, agenda.conflictCount > 1)
@@ -406,7 +400,7 @@ export class EventBannerImpl implements ClassComponent<EventBannerImplAttrs> {
 	private buildReplySection(
 		agenda: Map<string, InviteAgenda>,
 		icsCalendarEvent: IcsCalendarEvent,
-		mail: tutanotaTypeRefs.Mail,
+		mail: Mail,
 		recipient: string,
 		method: CalendarMethod,
 		sendResponse: EventBannerImplAttrs["sendResponse"],
@@ -420,7 +414,7 @@ export class EventBannerImpl implements ClassComponent<EventBannerImplAttrs> {
 				console.warn("Trying to build a reply section for an event we were not invited")
 				return null
 			}
-			ownAttendee = tutanotaTypeRefs.createCalendarEventAttendee(fromStrippedCalendarEventAttendee(icsAttendee))
+			ownAttendee = createCalendarEventAttendee(fromStrippedCalendarEventAttendee(icsAttendee))
 		}
 
 		const children: Children = [] as ChildArray
@@ -490,7 +484,7 @@ export class EventBannerImpl implements ClassComponent<EventBannerImplAttrs> {
 		} satisfies ExpandableTextAreaAttrs)
 	}
 
-	private handleViewOnCalendarAction(event: tutanotaTypeRefs.CalendarEvent | undefined) {
+	private handleViewOnCalendarAction(event: CalendarEvent | undefined) {
 		if (!event) {
 			throw new ProgrammingError("Tried to render 'View on Calendar' button, but we are missing the corresponding event")
 		}
@@ -499,7 +493,7 @@ export class EventBannerImpl implements ClassComponent<EventBannerImplAttrs> {
 		m.route.set(`/calendar/agenda/${eventDate}/${eventId}`)
 	}
 
-	private findShortestDuration(a: tutanotaTypeRefs.CalendarEvent | IcsCalendarEvent, b: tutanotaTypeRefs.CalendarEvent | IcsCalendarEvent): number {
+	private findShortestDuration(a: CalendarEvent | IcsCalendarEvent, b: CalendarEvent | IcsCalendarEvent): number {
 		const durationA = getDurationInMinutes(a)
 		const durationB = getDurationInMinutes(b)
 		return durationA < durationB ? durationA : durationB
@@ -690,11 +684,11 @@ export async function loadEventsAroundInvite(
 	return eventToAgenda
 }
 
-function getDurationInMinutes(ev: tutanotaTypeRefs.CalendarEvent | IcsCalendarEvent) {
+function getDurationInMinutes(ev: CalendarEvent | IcsCalendarEvent) {
 	return DateTime.fromJSDate(ev.endTime).diff(DateTime.fromJSDate(ev.startTime), "minutes").minutes
 }
 
-function updateAttendeeStatusIfNeeded(inviteEvent: IcsCalendarEvent, ownAttendeeAddress: string, existingEvent?: tutanotaTypeRefs.CalendarEvent) {
+function updateAttendeeStatusIfNeeded(inviteEvent: IcsCalendarEvent, ownAttendeeAddress: string, existingEvent?: CalendarEvent) {
 	if (!existingEvent) {
 		return
 	}

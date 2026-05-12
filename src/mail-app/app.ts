@@ -188,7 +188,7 @@ import("../ui/translations/en.js")
 					if (mailLocator.mailModel.canManageLabels() && !mailLocator.logins.getUserController().props.defaultLabelCreated) {
 						const { tutanotaTypeRefs } = await import("../meta")
 						const reloadTutanotaProperties = await mailLocator.entityClient.loadRoot(
-							tutanotaTypeRefs.TutanotaPropertiesTypeRef,
+							TutanotaPropertiesTypeRef,
 							mailLocator.logins.getUserController().user.userGroup.group,
 							{ cacheMode: CacheMode.WriteOnly },
 						)

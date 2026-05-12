@@ -20,7 +20,7 @@ const TAG = "[CalendarEventUpdateCoordinator]"
  *
  */
 export class CalendarEventUpdateCoordinator {
-	private readonly fileIdToSkippedCalendarEventUpdates: Map<Id, tutanotaTypeRefs.CalendarEventUpdate> = new Map()
+	private readonly fileIdToSkippedCalendarEventUpdates: Map<Id, CalendarEventUpdate> = new Map()
 
 	// create reference to the listener so it can be deleted from the event controller when the client stops being leader.
 	private readonly entityEventListener: entityUpdateUtils.EntityEventsListener = {
@@ -65,12 +65,9 @@ export class CalendarEventUpdateCoordinator {
 
 	public async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: Id) {
 		for (const entityEventData of updates) {
-			if (
-				entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.CalendarEventUpdateTypeRef, entityEventData) &&
-				entityEventData.operation === OperationType.CREATE
-			) {
+			if (entityUpdateUtils.isUpdateForTypeRef(CalendarEventUpdateTypeRef, entityEventData) && entityEventData.operation === OperationType.CREATE) {
 				try {
-					const calendarEventUpdate = await this.entityClient.load(tutanotaTypeRefs.CalendarEventUpdateTypeRef, [
+					const calendarEventUpdate = await this.entityClient.load(CalendarEventUpdateTypeRef, [
 						entityEventData.instanceListId!,
 						entityEventData.instanceId,
 					])
@@ -82,7 +79,7 @@ export class CalendarEventUpdateCoordinator {
 						throw e
 					}
 				}
-			} else if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.FileTypeRef, entityEventData)) {
+			} else if (entityUpdateUtils.isUpdateForTypeRef(FileTypeRef, entityEventData)) {
 				// with a file update, the owner enc session key should be present now so we can try to process any skipped calendar event updates
 				// (see NoOwnerEncSessionKeyForCalendarEventError's comment)
 				const skippedCalendarEventUpdate = this.fileIdToSkippedCalendarEventUpdates.get(entityEventData.instanceId)
@@ -100,7 +97,7 @@ export class CalendarEventUpdateCoordinator {
 	/**
 	 * Tries to handle calendar event updates. Handle errors in cases the ownerEncSessionKey is not available.
 	 */
-	private async handleCalendarEventUpdateAndHandleErrors(calendarEventUpdate: tutanotaTypeRefs.CalendarEventUpdate) {
+	private async handleCalendarEventUpdateAndHandleErrors(calendarEventUpdate: CalendarEventUpdate) {
 		try {
 			await this.calendarModel.handleCalendarEventUpdate(calendarEventUpdate)
 		} catch (e) {
@@ -117,14 +114,14 @@ export class CalendarEventUpdateCoordinator {
 		const { mailboxGroupRoot } = await this.mailboxModel.getUserMailboxDetails()
 		const { calendarEventUpdates } = mailboxGroupRoot
 		if (calendarEventUpdates == null) return
-		const invites = await this.entityClient.loadAll(tutanotaTypeRefs.CalendarEventUpdateTypeRef, calendarEventUpdates.list)
+		const invites = await this.entityClient.loadAll(CalendarEventUpdateTypeRef, calendarEventUpdates.list)
 		for (const invite of invites) {
 			await this.handleCalendarEventUpdateAndHandleErrors(invite)
 		}
 	}
 
 	// VisibleForTesting
-	getFileIdToSkippedCalendarEventUpdates(): Map<Id, tutanotaTypeRefs.CalendarEventUpdate> {
+	getFileIdToSkippedCalendarEventUpdates(): Map<Id, CalendarEventUpdate> {
 		return this.fileIdToSkippedCalendarEventUpdates
 	}
 }

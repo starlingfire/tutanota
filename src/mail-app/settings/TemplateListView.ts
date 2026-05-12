@@ -30,7 +30,7 @@ import { UpdatableSettingsViewer } from "../../common/settings/Interfaces.js"
 
 assertMainOrNode()
 
-type EmailTemplate = tutanotaTypeRefs.EmailTemplate
+type EmailTemplate = EmailTemplate
 /**
  *  List that is rendered within the template Settings
  */
@@ -86,11 +86,11 @@ export class TemplateListView implements UpdatableSettingsViewer {
 			},
 			fetch: async (_lastFetchedEntity, _count) => {
 				// load all entries at once to apply custom sort order
-				const allEntries = await this.entityClient.loadAll(tutanotaTypeRefs.EmailTemplateTypeRef, this.templateListId())
+				const allEntries = await this.entityClient.loadAll(EmailTemplateTypeRef, this.templateListId())
 				return { items: allEntries, complete: true }
 			},
 			loadSingle: (_listId: Id, elementId: Id) => {
-				return this.entityClient.load<EmailTemplate>(tutanotaTypeRefs.EmailTemplateTypeRef, [this.templateListId(), elementId])
+				return this.entityClient.load<EmailTemplate>(EmailTemplateTypeRef, [this.templateListId(), elementId])
 			},
 			autoSelectBehavior: () => ListAutoSelectBehavior.OLDER,
 		})
@@ -162,7 +162,7 @@ export class TemplateListView implements UpdatableSettingsViewer {
 
 	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.EmailTemplateTypeRef, update) && isSameId(this.templateListId(), update.instanceListId)) {
+			if (entityUpdateUtils.isUpdateForTypeRef(EmailTemplateTypeRef, update) && isSameId(this.templateListId(), update.instanceListId)) {
 				await this.listModel.entityEventReceived(update.instanceListId, update.instanceId, update.operation)
 			}
 		}

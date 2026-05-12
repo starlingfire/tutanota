@@ -6,9 +6,9 @@ import { getAsEnumValue } from "../../meta/TypeRefUtils"
 import { MailSetKind, SpamRuleFieldType, SpamRuleType, SYSTEM_FOLDERS } from "@tutao/entities/tutanota"
 import { AccountType } from "@tutao/entities/sys"
 
-export const getMailFolderType = (folder: tutanotaTypeRefs.MailSet): MailSetKind => downcast(folder.folderType)
+export const getMailFolderType = (folder: MailSet): MailSetKind => downcast(folder.folderType)
 
-export function isFolder(folder: tutanotaTypeRefs.MailSet): boolean {
+export function isFolder(folder: MailSet): boolean {
 	switch (folder.folderType) {
 		case MailSetKind.CUSTOM:
 		case MailSetKind.INBOX:
@@ -40,7 +40,7 @@ export const READ_ONLY_SYSTEM_FOLDERS = Object.freeze([MailSetKind.SCHEDULED])
 /**
  * @return true if {@link mailSet} is a read-only folder (see {@link READ_ONLY_SYSTEM_FOLDERS} for more info)
  */
-export function isFolderReadOnly(mailSet: tutanotaTypeRefs.MailSet) {
+export function isFolderReadOnly(mailSet: MailSet) {
 	return READ_ONLY_SYSTEM_FOLDERS.includes(mailSet.folderType as MailSetKind)
 }
 
@@ -63,15 +63,15 @@ export function isPermanentDeleteAllowedMailSetKind(mailsetKind: MailSetKind) {
 	}
 }
 
-export function isPermanentDeleteAllowedForFolder(mailSet: tutanotaTypeRefs.MailSet) {
+export function isPermanentDeleteAllowedForFolder(mailSet: MailSet) {
 	return isPermanentDeleteAllowedMailSetKind(mailSet.folderType as MailSetKind)
 }
 
-export function isNestableMailSet(mailSet: tutanotaTypeRefs.MailSet): boolean {
+export function isNestableMailSet(mailSet: MailSet): boolean {
 	return mailSet.folderType === MailSetKind.CUSTOM
 }
 
-export function isVisibleSystemMailSet(mailSet: tutanotaTypeRefs.MailSet): boolean {
+export function isVisibleSystemMailSet(mailSet: MailSet): boolean {
 	switch (mailSet.folderType) {
 		case MailSetKind.INBOX:
 		case MailSetKind.SENT:
@@ -90,7 +90,7 @@ export function isVisibleSystemMailSet(mailSet: tutanotaTypeRefs.MailSet): boole
 	}
 }
 
-export function canHaveDescendents(mailSet: tutanotaTypeRefs.MailSet): boolean {
+export function canHaveDescendents(mailSet: MailSet): boolean {
 	switch (mailSet.folderType) {
 		case MailSetKind.CUSTOM:
 		case MailSetKind.INBOX:
@@ -109,7 +109,7 @@ export function canHaveDescendents(mailSet: tutanotaTypeRefs.MailSet): boolean {
 	}
 }
 
-export function isEditableMailSet(mailSet: tutanotaTypeRefs.MailSet): boolean {
+export function isEditableMailSet(mailSet: MailSet): boolean {
 	switch (mailSet.folderType) {
 		case MailSetKind.CUSTOM:
 		case MailSetKind.LABEL:
@@ -128,15 +128,15 @@ export function isEditableMailSet(mailSet: tutanotaTypeRefs.MailSet): boolean {
 	}
 }
 
-export function isTopLevelMailSet(mailSet: tutanotaTypeRefs.MailSet): boolean {
+export function isTopLevelMailSet(mailSet: MailSet): boolean {
 	return mailSet.parentFolder == null
 }
 
-export function isLabel(folder: tutanotaTypeRefs.MailSet): boolean {
+export function isLabel(folder: MailSet): boolean {
 	return folder.folderType === MailSetKind.LABEL
 }
 
-export function getMailSetKind(folder: tutanotaTypeRefs.MailSet): MailSetKind {
+export function getMailSetKind(folder: MailSet): MailSetKind {
 	return folder.folderType as MailSetKind
 }
 

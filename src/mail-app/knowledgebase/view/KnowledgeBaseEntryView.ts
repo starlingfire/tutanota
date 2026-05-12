@@ -9,7 +9,7 @@ import * as restError from "@tutao/rest-client/error"
 import { IconButton } from "../../../ui/base/IconButton.js"
 
 type KnowledgeBaseEntryViewAttrs = {
-	entry: tutanotaTypeRefs.KnowledgeBaseEntry
+	entry: KnowledgeBaseEntry
 	onTemplateSelected: (arg0: IdTuple) => unknown
 	readonly: boolean
 }
@@ -20,7 +20,7 @@ type KnowledgeBaseEntryViewAttrs = {
 export class KnowledgeBaseEntryView implements Component<KnowledgeBaseEntryViewAttrs> {
 	private readonly htmlSanitizer: HtmlSanitizer = getHtmlSanitizer()
 
-	_sanitizedEntry: (arg0: tutanotaTypeRefs.KnowledgeBaseEntry) => {
+	_sanitizedEntry: (arg0: KnowledgeBaseEntry) => {
 		content: string
 	}
 
@@ -65,7 +65,7 @@ export class KnowledgeBaseEntryView implements Component<KnowledgeBaseEntryViewA
 		)
 	}
 
-	private renderRemoveButton(entry: tutanotaTypeRefs.KnowledgeBaseEntry) {
+	private renderRemoveButton(entry: KnowledgeBaseEntry) {
 		return m(IconButton, {
 			title: "remove_action",
 			icon: Icons.TrashFilled,
@@ -75,13 +75,13 @@ export class KnowledgeBaseEntryView implements Component<KnowledgeBaseEntryViewA
 		})
 	}
 
-	private renderEditButton(entry: tutanotaTypeRefs.KnowledgeBaseEntry) {
+	private renderEditButton(entry: KnowledgeBaseEntry) {
 		return m(IconButton, {
 			title: "edit_action",
 			icon: Icons.PenFilled,
 			click: () => {
 				import("../../settings/KnowledgeBaseEditor.js").then(({ showKnowledgeBaseEditor }) => {
-					locator.entityClient.load(tutanotaTypeRefs.TemplateGroupRootTypeRef, neverNull(entry._ownerGroup)).then((groupRoot) => {
+					locator.entityClient.load(TemplateGroupRootTypeRef, neverNull(entry._ownerGroup)).then((groupRoot) => {
 						showKnowledgeBaseEditor(entry, groupRoot)
 					})
 				})

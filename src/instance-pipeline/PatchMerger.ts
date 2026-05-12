@@ -1,7 +1,7 @@
-// read from the local-store db according to the list and element id on the entityUpdate
-// decrypt encrypted fields using the OwnerEncSessionKey on the entry from the local-store db
+// read from the offline db according to the list and element id on the entityUpdate
+// decrypt encrypted fields using the OwnerEncSessionKey on the entry from the offline db
 // apply patch operations using a similar logic from the server
-// update the instance in the local-store db
+// update the instance in the offline db
 
 import { AssociationType, AttributeModel, hasError, isSameId, isSameTypeRef, TypeRef } from "../meta"
 import { assertNotNull, deepEqual, isEmpty, KeyVersion, lazy, Nullable, promiseMap } from "@tutao/utils"
@@ -118,7 +118,7 @@ export class PatchMerger {
 			await this.cacheStorage.put(typeRef, patchAppliedInstance)
 			return patchAppliedInstance
 		} catch (e) {
-			// returning null leads to reloading from the server, this fixes the broken entity in the local-store storage
+			// returning null leads to reloading from the server, this fixes the broken entity in the offline storage
 			return null
 		}
 	}

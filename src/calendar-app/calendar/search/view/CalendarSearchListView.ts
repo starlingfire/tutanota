@@ -16,7 +16,7 @@ import { Icons } from "../../../../ui/base/icons/Icons"
 assertMainOrNode()
 
 export class CalendarSearchResultListEntry {
-	constructor(readonly entry: tutanotaTypeRefs.CalendarEvent) {}
+	constructor(readonly entry: CalendarEvent) {}
 
 	get _id(): IdTuple {
 		return this.entry._id

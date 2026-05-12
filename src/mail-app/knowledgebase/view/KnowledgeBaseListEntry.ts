@@ -3,7 +3,7 @@ import { tutanotaTypeRefs } from "../../../meta"
 import { px } from "../../../ui/size.js"
 
 export type KnowledgebaseListEntryAttrs = {
-	entry: tutanotaTypeRefs.KnowledgeBaseEntry
+	entry: KnowledgeBaseEntry
 }
 export const KNOWLEDGEBASE_LIST_ENTRY_HEIGHT = 50
 

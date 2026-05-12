@@ -24,9 +24,9 @@ export class OfflineStorageSearchFacade implements SearchFacade {
 	async search(query: string, restriction: SearchRestriction, _minSuggestionCount: number, maxResults?: number): Promise<SearchResult> {
 		const tokens = await this.tokenize(query)
 
-		if (isSameTypeRef(restriction.type, tutanotaTypeRefs.MailTypeRef)) {
+		if (isSameTypeRef(restriction.type, MailTypeRef)) {
 			return this.searchMails(query, tokens, restriction, maxResults)
-		} else if (isSameTypeRef(restriction.type, tutanotaTypeRefs.ContactTypeRef)) {
+		} else if (isSameTypeRef(restriction.type, ContactTypeRef)) {
 			return this.searchContacts(query, tokens, restriction)
 		} else {
 			throw new ProgrammingError(`cannot search ${restriction.type.typeId}`)

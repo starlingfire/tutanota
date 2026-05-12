@@ -994,7 +994,7 @@ export class MailEditor implements Component<MailEditorAttrs> {
 					await this.sendMailModel.addRecipient(field, { address, name })
 				} catch (e) {
 					if (isOfflineError(e)) {
-						// we are local-store but we want to show the error dialog only when we click on send.
+						// we are offline but we want to show the error dialog only when we click on send.
 					} else if (e instanceof restError.TooManyRequestsError) {
 						await Dialog.message("tooManyAttempts_msg")
 					} else {
@@ -1041,7 +1041,7 @@ export class MailEditor implements Component<MailEditorAttrs> {
 			contactModel.getContactListId().then((contactListId: string) => {
 				if (!contactListId) return
 				const id: IdTuple = [contactListId, contactElementId]
-				entity.load(tutanotaTypeRefs.ContactTypeRef, id).then((contact: tutanotaTypeRefs.Contact) => {
+				entity.load(ContactTypeRef, id).then((contact: Contact) => {
 					if (contact.mailAddresses.some((ma) => cleanMatch(ma.address, mailAddress))) {
 						recipient.setName(getContactDisplayName(contact))
 						recipient.setContact(contact)
@@ -1261,7 +1261,7 @@ async function createMailEditorDialog(model: SendMailModel, blockExternalContent
 						async () => {
 							if (model.draft) {
 								await model.mailFacade.undoSendMail(sentMail, sendJob)
-								const conversationEntry = await model.entity.load(tutanotaTypeRefs.ConversationEntryTypeRef, model.draft.conversationEntry)
+								const conversationEntry = await model.entity.load(ConversationEntryTypeRef, model.draft.conversationEntry)
 								// blockExternalContent is just passed as true here, this should be fine as the lookup should find the actual setting and this is just used as a fallback
 								const editorDialog = await newMailEditorFromDraft(
 									model.draft,
@@ -1578,9 +1578,9 @@ export async function newMailEditorAsResponse(
 }
 
 export async function newMailEditorFromDraft(
-	mail: tutanotaTypeRefs.Mail,
-	mailDetails: tutanotaTypeRefs.MailDetails,
-	conversationEntry: tutanotaTypeRefs.ConversationEntry,
+	mail: Mail,
+	mailDetails: MailDetails,
+	conversationEntry: ConversationEntry,
 	attachments: Attachment[],
 	inlineImages: InlineImages,
 	blockExternalContent: boolean,
@@ -1749,10 +1749,7 @@ export async function writeInviteMail(referralLink: string) {
 		"{registrationLink}": referralLink,
 		"{username}": username,
 	})
-	const { invitationSubject } = await locator.serviceExecutor.get(
-		tutanotaServices.TranslationService,
-		tutanotaTypeRefs.createTranslationGetIn({ lang: lang.code }),
-	)
+	const { invitationSubject } = await locator.serviceExecutor.get(tutanotaServices.TranslationService, createTranslationGetIn({ lang: lang.code }))
 	const dialog = await newMailEditorFromTemplate(detailsProperties.mailboxDetails, {}, invitationSubject, body, [], false)
 	dialog?.show()
 }
@@ -1772,10 +1769,7 @@ export async function writeGiftCardMail(link: string, mailboxDetails?: MailboxDe
 		})
 		.split("\n")
 		.join("<br />")
-	const { giftCardSubject } = await locator.serviceExecutor.get(
-		tutanotaServices.TranslationService,
-		tutanotaTypeRefs.createTranslationGetIn({ lang: lang.code }),
-	)
+	const { giftCardSubject } = await locator.serviceExecutor.get(tutanotaServices.TranslationService, createTranslationGetIn({ lang: lang.code }))
 	locator
 		.sendMailModel(detailsProperties.mailboxDetails, detailsProperties.mailboxProperties)
 		.then((model) => model.initWithTemplate({}, giftCardSubject, appendEmailSignature(bodyText, locator.logins.getUserController().props), [], false))
@@ -1785,7 +1779,7 @@ export async function writeGiftCardMail(link: string, mailboxDetails?: MailboxDe
 
 async function getMailboxDetailsAndProperties(
 	mailboxDetails: MailboxDetail | null | undefined,
-): Promise<{ mailboxDetails: MailboxDetail; mailboxProperties: tutanotaTypeRefs.MailboxProperties }> {
+): Promise<{ mailboxDetails: MailboxDetail; mailboxProperties: MailboxProperties }> {
 	mailboxDetails = mailboxDetails ?? (await locator.mailboxModel.getUserMailboxDetails())
 	const mailboxProperties = await locator.mailboxModel.getMailboxProperties(mailboxDetails.mailboxGroupRoot)
 	return { mailboxDetails, mailboxProperties }

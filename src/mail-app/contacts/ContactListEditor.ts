@@ -18,7 +18,7 @@ import { GroupNameData } from "../../common/sharing/model/GroupSettingsModel"
 import { ContactListEditorModel } from "./ContactListEditorModel"
 
 export async function showContactListEditor(
-	contactListGroupRoot: tutanotaTypeRefs.ContactListGroupRoot | null,
+	contactListGroupRoot: ContactListGroupRoot | null,
 	headerText: TranslationKey,
 	save: (name: string, addresses: Array<string>) => void,
 	addressesOnList?: Array<string>,

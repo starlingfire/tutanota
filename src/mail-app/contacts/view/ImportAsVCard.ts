@@ -35,7 +35,7 @@ export function exportAsVCard(contactModel: ContactModel): Promise<void> {
 		"pleaseWait_msg",
 		contactModel.getContactListId().then((contactListId) => {
 			if (!contactListId) return 0
-			return locator.entityClient.loadAll(tutanotaTypeRefs.ContactTypeRef, contactListId).then((allContacts) => {
+			return locator.entityClient.loadAll(ContactTypeRef, contactListId).then((allContacts) => {
 				if (allContacts.length === 0) {
 					return 0
 				} else {

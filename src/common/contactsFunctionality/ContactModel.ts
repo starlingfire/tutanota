@@ -18,7 +18,7 @@ export type ContactListInfo = {
 	name: string
 	groupInfo: sysTypeRefs.GroupInfo
 	group: sysTypeRefs.Group
-	groupRoot: tutanotaTypeRefs.ContactListGroupRoot
+	groupRoot: ContactListGroupRoot
 	isOwner: boolean
 	canEdit: boolean
 }
@@ -61,15 +61,15 @@ export class ContactModel {
 		return this.contactListId.getAsync()
 	}
 
-	async loadAllContacts(): Promise<Array<tutanotaTypeRefs.Contact>> {
+	async loadAllContacts(): Promise<Array<Contact>> {
 		const listId = await this.getContactListId()
 		if (listId == null) {
 			return []
 		}
-		return this.entityClient.loadAll(tutanotaTypeRefs.ContactTypeRef, listId)
+		return this.entityClient.loadAll(ContactTypeRef, listId)
 	}
 
-	async eraseContacts(contacts: tutanotaTypeRefs.Contact[]) {
+	async eraseContacts(contacts: Contact[]) {
 		if (contacts.length > 0) {
 			const listId = listIdPart(assertNotNull(first(contacts))._id)
 			await this.entityClient.eraseMultiple(listId, contacts)
@@ -79,7 +79,7 @@ export class ContactModel {
 	/**
 	 * Provides the first contact (starting with oldest contact) that contains the given email address. Uses the index search if available, otherwise loads all contacts.
 	 */
-	async searchForContact(mailAddress: string): Promise<tutanotaTypeRefs.Contact | null> {
+	async searchForContact(mailAddress: string): Promise<Contact | null> {
 		//searching for contacts depends on searchFacade._db to be initialized. If the user has not logged in online the respective promise will never resolve.
 		if (!this.loginController.isFullyLoggedIn()) {
 			throw new LoginIncompleteError("cannot search for contacts as online login is not completed")
@@ -93,8 +93,7 @@ export class ContactModel {
 
 		const cleanedMailAddress = cleanMailAddress(mailAddress)
 		// If we do not use a contact facade, or it isn't working for some reason, then we load all contacts from the server
-		const result: tutanotaTypeRefs.Contact[] =
-			(await this.findContactsUsingFacade(cleanedMailAddress, listId)) ?? (await this.entityClient.loadAll(tutanotaTypeRefs.ContactTypeRef, listId))
+		const result: Contact[] = (await this.findContactsUsingFacade(cleanedMailAddress, listId)) ?? (await this.entityClient.loadAll(ContactTypeRef, listId))
 
 		// the result is sorted from newest to oldest, but we want to return the oldest first like before
 		result.sort(sortCompareById)
@@ -108,7 +107,7 @@ export class ContactModel {
 		if (this.contactSearchFacade != null) {
 			try {
 				const ids = await this.contactSearchFacade.findContacts(cleanedMailAddress, "mailAddresses")
-				return await this.entityClient.loadMultiple(tutanotaTypeRefs.ContactTypeRef, listId, ids.map(elementIdPart))
+				return await this.entityClient.loadMultiple(ContactTypeRef, listId, ids.map(elementIdPart))
 			} catch (e) {
 				if (e instanceof DbError) {
 					return null
@@ -124,7 +123,7 @@ export class ContactModel {
 	/**
 	 * @pre locator.search.indexState().indexingSupported
 	 */
-	async searchForContacts(query: string, field: "mailAddresses" | null, minSuggestionCount: number): Promise<tutanotaTypeRefs.Contact[]> {
+	async searchForContacts(query: string, field: "mailAddresses" | null, minSuggestionCount: number): Promise<Contact[]> {
 		if (!this.contactSearchFacade) {
 			throw new DbError("Cannot search for contacts through db")
 		}
@@ -132,7 +131,7 @@ export class ContactModel {
 			throw new LoginIncompleteError("cannot search for contacts as online login is not completed")
 		}
 		const result = await this.contactSearchFacade.findContacts(query, field, minSuggestionCount)
-		return await loadMultipleFromLists(tutanotaTypeRefs.ContactTypeRef, this.entityClient, result)
+		return await loadMultipleFromLists(ContactTypeRef, this.entityClient, result)
 	}
 
 	async searchForContactLists(query: string): Promise<ContactListInfo[]> {
@@ -146,7 +145,7 @@ export class ContactModel {
 	}
 
 	async loadContactFromId(contactId: IdTuple) {
-		return await this.entityClient.load(tutanotaTypeRefs.ContactTypeRef, contactId)
+		return await this.entityClient.load(ContactTypeRef, contactId)
 	}
 
 	async getContactGroupId(): Promise<Id> {
@@ -175,7 +174,7 @@ export class ContactModel {
 
 	private async getContactListInfo(groupInfo: sysTypeRefs.GroupInfo): Promise<ContactListInfo> {
 		const group = await this.entityClient.load(sysTypeRefs.GroupTypeRef, groupInfo.group)
-		const groupRoot = await this.entityClient.load(tutanotaTypeRefs.ContactListGroupRootTypeRef, groupInfo.group)
+		const groupRoot = await this.entityClient.load(ContactListGroupRootTypeRef, groupInfo.group)
 		const userController = this.loginController.getUserController()
 		const { getSharedGroupName } = await import("../sharing/GroupUtils.js")
 		const { hasCapabilityOnGroup, isSharedGroupOwner } = await import("../sharing/GroupUtils.js")
@@ -195,7 +194,7 @@ export class ContactModel {
 			for (const update of updates) {
 				if (
 					this.loginController.getUserController().isUpdateForLoggedInUserInstance(update, eventOwnerGroupId) ||
-					entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, update) ||
+					entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update) ||
 					entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.GroupInfoTypeRef, update)
 				) {
 					await this.loadContactLists()
@@ -209,8 +208,8 @@ export class ContactModel {
 export function lazyContactListId(logins: LoginController, entityClient: EntityClient): LazyLoaded<Id | null> {
 	return new LazyLoaded(() => {
 		return entityClient
-			.loadRoot(tutanotaTypeRefs.ContactListTypeRef, logins.getUserController().user.userGroup.group)
-			.then((contactList: tutanotaTypeRefs.ContactList) => {
+			.loadRoot(ContactListTypeRef, logins.getUserController().user.userGroup.group)
+			.then((contactList: ContactList) => {
 				return contactList.contacts
 			})
 			.catch(

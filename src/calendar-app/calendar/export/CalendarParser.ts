@@ -574,12 +574,12 @@ function getContents(eventObjects: ICalObject[], zone: string): Array<ParsedEven
 		const attendees = getAttendees(eventObj)
 
 		const organizerProp = getProp(eventObj, "ORGANIZER", true)
-		let organizer: tutanotaTypeRefs.EncryptedMailAddress | null = null
+		let organizer: EncryptedMailAddress | null = null
 		if (organizerProp) {
 			const organizerAddress = parseMailtoValue(organizerProp.value)
 
 			if (organizerAddress && isMailAddress(organizerAddress, false)) {
-				organizer = tutanotaTypeRefs.createEncryptedMailAddress({
+				organizer = createEncryptedMailAddress({
 					address: organizerAddress,
 					name: organizerProp.params["name"] || "",
 				})
@@ -618,7 +618,7 @@ function getContents(eventObjects: ICalObject[], zone: string): Array<ParsedEven
 }
 
 function getAttendees(eventObj: ICalObject) {
-	let attendees: tutanotaTypeRefs.CalendarEventAttendee[] = []
+	let attendees: CalendarEventAttendee[] = []
 	for (const property of eventObj.properties) {
 		if (property.name === "ATTENDEE") {
 			const attendeeAddress = parseMailtoValue(property.value)
@@ -637,8 +637,8 @@ function getAttendees(eventObj: ICalObject) {
 			}
 
 			attendees.push(
-				tutanotaTypeRefs.createCalendarEventAttendee({
-					address: tutanotaTypeRefs.createEncryptedMailAddress({
+				createCalendarEventAttendee({
+					address: createEncryptedMailAddress({
 						address: attendeeAddress,
 						name: property.params["CN"] || "",
 					}),

@@ -129,7 +129,7 @@ export class DesktopMailImportSettingsViewer implements UpdatableSettingsViewer 
 			.getIndentedList()
 			.filter((folderInfo) => folderInfo.folder.folderType !== MailSetKind.INBOX && folderInfo.folder.folderType !== MailSetKind.SCHEDULED)
 
-		let targetFolders: SelectorItemList<tutanotaTypeRefs.MailSet | null> = selectableFolders.map((folderInfo: IndentedFolder) => {
+		let targetFolders: SelectorItemList<MailSet | null> = selectableFolders.map((folderInfo: IndentedFolder) => {
 			return {
 				name: getIndentedFolderNameForDropdown(folderInfo),
 				value: folderInfo.folder,
@@ -141,7 +141,7 @@ export class DesktopMailImportSettingsViewer implements UpdatableSettingsViewer 
 			disabled: this.mailImporter().shouldRenderImportStatus(),
 			selectedValue: selectedTargetFolder,
 			selectedValueDisplay: selectedTargetFolder ? getFolderName(selectedTargetFolder) : loadingMsg,
-			selectionChangedHandler: (newFolder: tutanotaTypeRefs.MailSet | null) => (this.mailImporter().selectedTargetFolder = newFolder),
+			selectionChangedHandler: (newFolder: MailSet | null) => (this.mailImporter().selectedTargetFolder = newFolder),
 			helpLabel: () => helpLabel,
 		})
 	}

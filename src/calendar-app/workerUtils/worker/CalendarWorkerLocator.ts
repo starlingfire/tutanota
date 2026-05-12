@@ -246,7 +246,7 @@ export async function initLocator(worker: CalendarWorkerImpl, browserData: Brows
 		locator.sqlCipherFacade = new SqlCipherFacadeSendDispatcher(locator.native)
 		offlineStorageProvider = async () => {
 			const customCacheHandler = new CustomCacheHandlerMap({
-				ref: tutanotaTypeRefs.CalendarEventTypeRef,
+				ref: CalendarEventTypeRef,
 				handler: new CustomCalendarEventCacheHandler(entityRestClient, typeModelResolver),
 			})
 

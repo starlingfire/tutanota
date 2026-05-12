@@ -189,7 +189,7 @@ export class AllDaySection implements ClassComponent<AllDaySectionAttrs> {
 	 *
 	 * @VisibleForTesting
 	 */
-	static getColumnBounds(event: tutanotaTypeRefs.CalendarEvent, dates: Date[], zone: string) {
+	static getColumnBounds(event: CalendarEvent, dates: Date[], zone: string) {
 		// need to convert start and end time of all day events into local start and end time in order to assign the events to the correct columns.
 		const eventStartTimeStartOfDay = getStartOfDayWithZone(getEventStart(event, zone), zone).getTime()
 		const eventEndTimeStartOfDay = getStartOfDayWithZone(getEventEnd(event, zone), zone).getTime()

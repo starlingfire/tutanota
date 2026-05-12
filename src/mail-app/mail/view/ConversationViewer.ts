@@ -163,7 +163,7 @@ export class ConversationViewer implements Component<ConversationViewerAttrs> {
 	): Children {
 		return entries.map((entry, position) => {
 			switch (entry.type_ref.typeId) {
-				case tutanotaTypeRefs.MailTypeRef.typeId: {
+				case MailTypeRef.typeId: {
 					const mailViewerViewModel = entry.viewModel
 					const isPrimary = mailViewerViewModel === viewModel.primaryViewModel()
 					// only pass in position if we do have an actual conversation position
@@ -255,7 +255,7 @@ export class ConversationViewer implements Component<ConversationViewerAttrs> {
 			Promise.resolve().then(() => {
 				// There's a chance that item are not in sync with dom but it's very unlikely, this is the same frame after the last render we used the items
 				// and viewModel is finished.
-				const itemIndex = items.findIndex((e) => isSameTypeRef(e.type_ref, tutanotaTypeRefs.MailTypeRef) && isSameId(e.entryId, conversationId))
+				const itemIndex = items.findIndex((e) => isSameTypeRef(e.type_ref, MailTypeRef) && isSameId(e.entryId, conversationId))
 				// Don't scroll if it's already the first (or if we didn't find it but that would be weird)
 				if (itemIndex > 0) {
 					const childDom = containerDom.childNodes[itemIndex] as HTMLElement

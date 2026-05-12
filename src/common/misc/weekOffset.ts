@@ -17,6 +17,6 @@ export function getStartOfTheWeekOffset(weekStart: WeekStart): number {
 }
 
 /** {@see getStartOfTheWeekOffset} */
-export function getStartOfTheWeekOffsetForUser(userSettingsGroupRoot: tutanotaTypeRefs.UserSettingsGroupRoot): number {
+export function getStartOfTheWeekOffsetForUser(userSettingsGroupRoot: UserSettingsGroupRoot): number {
 	return getStartOfTheWeekOffset(getWeekStart(userSettingsGroupRoot))
 }

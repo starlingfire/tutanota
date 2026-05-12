@@ -68,7 +68,7 @@ export class EventDragHandler {
 		return this.dragging
 	}
 
-	get originalCalendarEvent(): tutanotaTypeRefs.CalendarEvent | null {
+	get originalCalendarEvent(): CalendarEvent | null {
 		return this.data?.originalEventWrapper.event ?? null
 	}
 

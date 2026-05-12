@@ -88,7 +88,7 @@ export class OfflineStorageLastProcessedEventBatchStorageFacade implements LastP
 				// We do nothing if we get an OfflineDbClosedError. This is a valid case when creating an account.
 				// We do not want to stop the PayPal hook and the general registration flow from working by throwing an error here.
 				// After the user has logged in, they would anyway receive updates for the applicable groups
-				// and save a correct last processed batch id for them into the local-store storage.
+				// and save a correct last processed batch id for them into the offline storage.
 			} else {
 				throw e
 			}

@@ -13,10 +13,10 @@ import { ProgrammingError } from "@tutao/app-env"
 import { OperationType } from "@tutao/app-env"
 
 export type MailboxDetail = {
-	mailbox: tutanotaTypeRefs.MailBox
+	mailbox: MailBox
 	mailGroupInfo: sysTypeRefs.GroupInfo
 	mailGroup: sysTypeRefs.Group
-	mailboxGroupRoot: tutanotaTypeRefs.MailboxGroupRoot
+	mailboxGroupRoot: MailboxGroupRoot
 }
 
 export type MailboxCounters = Record<Id, Record<string, number>>
@@ -30,7 +30,7 @@ export class MailboxModel {
 	 * A way to avoid race conditions in case we try to create mailbox properties from multiple places.
 	 *
 	 */
-	private mailboxPropertiesPromises: Map<Id, Promise<tutanotaTypeRefs.MailboxProperties>> = new Map()
+	private mailboxPropertiesPromises: Map<Id, Promise<MailboxProperties>> = new Map()
 
 	constructor(
 		private readonly eventController: EventController,
@@ -74,11 +74,11 @@ export class MailboxModel {
 	 */
 	private async mailboxDetailsFromMembership(membership: sysTypeRefs.GroupMembership): Promise<MailboxDetail> {
 		const [mailboxGroupRoot, mailGroupInfo, mailGroup] = await Promise.all([
-			this.entityClient.load(tutanotaTypeRefs.MailboxGroupRootTypeRef, membership.group),
+			this.entityClient.load(MailboxGroupRootTypeRef, membership.group),
 			this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, membership.groupInfo),
 			this.entityClient.load(sysTypeRefs.GroupTypeRef, membership.group),
 		])
-		const mailbox = await this.entityClient.load(tutanotaTypeRefs.MailBoxTypeRef, mailboxGroupRoot.mailbox)
+		const mailbox = await this.entityClient.load(MailBoxTypeRef, mailboxGroupRoot.mailbox)
 		return {
 			mailbox,
 			mailGroupInfo,
@@ -150,7 +150,7 @@ export class MailboxModel {
 		}
 	}
 
-	async getMailboxProperties(mailboxGroupRoot: tutanotaTypeRefs.MailboxGroupRoot): Promise<tutanotaTypeRefs.MailboxProperties> {
+	async getMailboxProperties(mailboxGroupRoot: MailboxGroupRoot): Promise<MailboxProperties> {
 		// MailboxProperties is an encrypted instance that is created lazily. When we create it the reference is automatically written to the MailboxGroupRoot.
 		// Unfortunately we will only get updated new MailboxGroupRoot with the next EntityUpdate.
 		// To prevent parallel creation attempts we do two things:
@@ -163,17 +163,17 @@ export class MailboxModel {
 			return existingPromise
 		}
 
-		const promise: Promise<tutanotaTypeRefs.MailboxProperties> = this.loadOrCreateMailboxProperties(mailboxGroupRoot)
+		const promise: Promise<MailboxProperties> = this.loadOrCreateMailboxProperties(mailboxGroupRoot)
 		this.mailboxPropertiesPromises.set(mailboxGroupRoot._id, promise)
 		return promise.finally(() => this.mailboxPropertiesPromises.delete(mailboxGroupRoot._id))
 	}
 
-	async loadOrCreateMailboxProperties(mailboxGroupRoot: tutanotaTypeRefs.MailboxGroupRoot): Promise<tutanotaTypeRefs.MailboxProperties> {
+	async loadOrCreateMailboxProperties(mailboxGroupRoot: MailboxGroupRoot): Promise<MailboxProperties> {
 		if (!mailboxGroupRoot.mailboxProperties) {
 			mailboxGroupRoot.mailboxProperties = await this.entityClient
 				.setup(
 					null,
-					tutanotaTypeRefs.createMailboxProperties({
+					createMailboxProperties({
 						_ownerGroup: mailboxGroupRoot._ownerGroup ?? "",
 						reportMovedMails: "0",
 						mailAddressProperties: [],
@@ -193,7 +193,7 @@ export class MailboxModel {
 					}),
 				)
 		}
-		const mailboxProperties = await this.entityClient.load(tutanotaTypeRefs.MailboxPropertiesTypeRef, assertNotNull(mailboxGroupRoot.mailboxProperties))
+		const mailboxProperties = await this.entityClient.load(MailboxPropertiesTypeRef, assertNotNull(mailboxGroupRoot.mailboxProperties))
 		if (mailboxProperties.mailAddressProperties.length === 0) {
 			await this.migrateFromOldSenderName(mailboxGroupRoot, mailboxProperties)
 		}
@@ -201,14 +201,14 @@ export class MailboxModel {
 	}
 
 	/** If there was no sender name configured before take the user's name and assign it to all email addresses. */
-	private async migrateFromOldSenderName(mailboxGroupRoot: tutanotaTypeRefs.MailboxGroupRoot, mailboxProperties: tutanotaTypeRefs.MailboxProperties) {
+	private async migrateFromOldSenderName(mailboxGroupRoot: MailboxGroupRoot, mailboxProperties: MailboxProperties) {
 		const userGroupInfo = this.logins.getUserController().userGroupInfo
 		const legacySenderName = userGroupInfo.name
 		const mailboxDetails = await this.getMailboxDetailsForMailGroup(mailboxGroupRoot._id)
 		const mailAddresses = getEnabledMailAddressesWithUser(mailboxDetails, userGroupInfo)
 		for (const mailAddress of mailAddresses) {
 			mailboxProperties.mailAddressProperties.push(
-				tutanotaTypeRefs.createMailAddressProperties({
+				createMailAddressProperties({
 					mailAddress,
 					senderName: legacySenderName,
 				}),

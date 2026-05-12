@@ -62,13 +62,13 @@ const IGNORED_TYPES = [
 	// when doing automatic calendar updates, we will miss uid index entity updates if we're using the cache.
 	// this is mainly caused by some calendaring apps sending the same update multiple times in the same mail.
 	// the earliest place where we could deduplicate would be in entityEventsReceived on the calendarModel.
-	tutanotaTypeRefs.CalendarEventUidIndexTypeRef,
+	CalendarEventUidIndexTypeRef,
 	sysTypeRefs.KeyRotationTypeRef,
 	sysTypeRefs.UserGroupRootTypeRef,
 	sysTypeRefs.UserGroupKeyDistributionTypeRef,
 	sysTypeRefs.AuditLogEntryTypeRef, // Should not be part of cached data because there are errors inside entity event processing after rotating the admin group key
-	tutanotaTypeRefs.ClientSpamTrainingDatumTypeRef,
-	tutanotaTypeRefs.ClientSpamTrainingDatumIndexEntryTypeRef,
+	ClientSpamTrainingDatumTypeRef,
+	ClientSpamTrainingDatumIndexEntryTypeRef,
 ] as const
 
 /**
@@ -79,7 +79,7 @@ const IGNORED_TYPES = [
  * OfflineStorage.ensureBase64Ext). In theory, we can try to enable caching for all types but as of now we enable it for a limited amount of types because there
  * are other ways to cache customId types (see implementation of CustomCacheHandler)
  */
-const CACHEABLE_CUSTOMID_TYPES = [tutanotaTypeRefs.MailSetEntryTypeRef, sysTypeRefs.GroupKeyTypeRef] as const
+const CACHEABLE_CUSTOMID_TYPES = [MailSetEntryTypeRef, sysTypeRefs.GroupKeyTypeRef] as const
 
 /**
  * This implementation provides a caching mechanism to the rest chain.
@@ -452,7 +452,7 @@ export class DefaultEntityRestCache implements EntityRestCache {
 		// for example because the session key was not found. This is usually happening e.g. for attachments (file type)
 		// where the _ownerEncSessionKey has not been written to the instance yet.
 		// Since this is only a temporary error, we do not want to update the full range yet, leading the client to think the instance is already cached.
-		// Entities with permanent errors (_errors but not SessionKeyNotFoundErrors) are written to the local-store storage.
+		// Entities with permanent errors (_errors but not SessionKeyNotFoundErrors) are written to the offline storage.
 		// The corrupted fields in such cases are replace with default values and causes therefore not UI issues (See CryptoMapper.decryptParsedInstance).
 
 		let allInstances = wasReverseRequest ? receivedEntities.reverse() : receivedEntities
@@ -603,18 +603,14 @@ export class DefaultEntityRestCache implements EntityRestCache {
 					break // do break instead of continue to avoid ide warnings
 				}
 				case OperationType.DELETE: {
-					if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.MailTypeRef, update)) {
+					if (entityUpdateUtils.isUpdateForTypeRef(MailTypeRef, update)) {
 						// delete mailDetails if they are available (as we don't send an event for this type)
 						const mail = await this.storage.get(update.typeRef, update.instanceListId, update.instanceId)
 						if (mail) {
 							let mailDetailsId = mail.mailDetails
 							await this.storage.deleteIfExists(update.typeRef, update.instanceListId, update.instanceId)
 							if (mailDetailsId != null) {
-								await this.storage.deleteIfExists(
-									tutanotaTypeRefs.MailDetailsBlobTypeRef,
-									listIdPart(mailDetailsId),
-									elementIdPart(mailDetailsId),
-								)
+								await this.storage.deleteIfExists(MailDetailsBlobTypeRef, listIdPart(mailDetailsId), elementIdPart(mailDetailsId))
 							}
 						}
 					} else {
@@ -743,20 +739,20 @@ export class DefaultEntityRestCache implements EntityRestCache {
 	private async loadAndStoreInstanceFromUpdate(update: entityUpdateUtils.EntityUpdateData) {
 		const instanceOnUpdate = update.instance
 		if (instanceOnUpdate != null && !hasError(instanceOnUpdate)) {
-			// we do not want to put the instance in the local-store storage if there are _errors (when decrypting)
+			// we do not want to put the instance in the offline storage if there are _errors (when decrypting)
 			await this.storage.put(update.typeRef, instanceOnUpdate)
 
 			// save MailDetails blobs
 			const blobInstanceOnUpdate = update.blobInstance
-			if (blobInstanceOnUpdate != null && !hasError(blobInstanceOnUpdate) && isSameTypeRef(update.typeRef, tutanotaTypeRefs.MailTypeRef)) {
-				await this.storage.put(tutanotaTypeRefs.MailDetailsBlobTypeRef, blobInstanceOnUpdate)
+			if (blobInstanceOnUpdate != null && !hasError(blobInstanceOnUpdate) && isSameTypeRef(update.typeRef, MailTypeRef)) {
+				await this.storage.put(MailDetailsBlobTypeRef, blobInstanceOnUpdate)
 			}
 			return update
 		} else {
 			console.log("re-downloading instance from entity event, due to error : ", getTypeString(update.typeRef), update.instanceListId, update.instanceId)
 			const instanceFromServer = await this.entityRestClient.loadParsedInstance(update.typeRef, collapseId(update.instanceListId, update.instanceId))
 			if (!hasError(instanceFromServer)) {
-				// we do not want to put the instance in the local-store storage if there are _errors (when decrypting)
+				// we do not want to put the instance in the offline storage if there are _errors (when decrypting)
 				await this.storage.put(update.typeRef, instanceFromServer)
 				return update
 			} else {

@@ -142,8 +142,8 @@ export class TutaNotificationHandler {
 
 			const untypedInstances = (await response.json()) as Array<ServerModelUntypedInstance>
 
-			const mailModel = await this.typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
-			const mailAddressModel = await this.typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailAddressTypeRef)
+			const mailModel = await this.typeModelResolver.resolveClientTypeReference(MailTypeRef)
+			const mailAddressModel = await this.typeModelResolver.resolveClientTypeReference(MailAddressTypeRef)
 
 			result.push(
 				...(await Promise.all(

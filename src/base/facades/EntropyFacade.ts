@@ -47,7 +47,7 @@ export class EntropyFacade {
 		// We only store entropy to the server if we are the leader
 		if (!this.userFacade.isFullyLoggedIn() || !this.userFacade.isLeader()) return Promise.resolve()
 		const userGroupKey = this.userFacade.getCurrentUserGroupKey()
-		const entropyData = tutanotaTypeRefs.createEntropyData({
+		const entropyData = createEntropyData({
 			userEncEntropy: _encryptBytes(userGroupKey.object, this.random.generateRandomData(32)),
 			userKeyVersion: userGroupKey.version.toString(),
 		})
@@ -69,7 +69,7 @@ export class EntropyFacade {
 	/**
 	 * Loads entropy from the last logout.
 	 */
-	public async loadEntropy(tutanotaProperties: tutanotaTypeRefs.TutanotaProperties): Promise<void> {
+	public async loadEntropy(tutanotaProperties: TutanotaProperties): Promise<void> {
 		if (tutanotaProperties.userEncEntropy) {
 			try {
 				const keyLoaderFacade = this.lazyKeyLoaderFacade()

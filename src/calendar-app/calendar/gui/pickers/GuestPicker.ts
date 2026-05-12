@@ -19,7 +19,7 @@ import { keyboardEventToKeyPress } from "../../../../ui/utils/KeyManager.js"
 
 export interface GuestPickerAttrs {
 	ariaLabel: TranslationKey
-	onRecipientAdded: (address: string, name: string | null, contact: tutanotaTypeRefs.Contact | null) => void
+	onRecipientAdded: (address: string, name: string | null, contact: Contact | null) => void
 	disabled: boolean
 	search: RecipientsSearchModel
 }

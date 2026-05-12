@@ -24,11 +24,11 @@ export class PinBiometricsNews implements NewsListItem {
 		private readonly userId: Id,
 	) {}
 
-	isShown(newsId: tutanotaTypeRefs.NewsId): Promise<boolean> {
+	isShown(newsId: NewsId): Promise<boolean> {
 		return Promise.resolve((isIOSApp() || isAndroidApp()) && !this.newsModel.hasAcknowledgedNewsForDevice(newsId.newsItemId))
 	}
 
-	render(newsId: tutanotaTypeRefs.NewsId): Mithril.Children {
+	render(newsId: NewsId): Mithril.Children {
 		const displayedLink = isAndroidApp() ? playstoreLink : appstoreLink
 		return m(".full-width", [
 			m(".h4", { style: { "text-transform": "capitalize" } }, lang.get("pinBiometrics_action")),
@@ -44,7 +44,7 @@ export class PinBiometricsNews implements NewsListItem {
 		])
 	}
 
-	private renderLaterButton(newsId: tutanotaTypeRefs.NewsId) {
+	private renderLaterButton(newsId: NewsId) {
 		return m(Button, {
 			label: "decideLater_action",
 			type: ButtonType.Secondary,
@@ -55,7 +55,7 @@ export class PinBiometricsNews implements NewsListItem {
 		})
 	}
 
-	private renderDismissButton(newsId: tutanotaTypeRefs.NewsId) {
+	private renderDismissButton(newsId: NewsId) {
 		return m(Button, {
 			label: "noThanks_action",
 			type: ButtonType.Secondary,
@@ -67,7 +67,7 @@ export class PinBiometricsNews implements NewsListItem {
 		})
 	}
 
-	private renderConfirmButton(newsId: tutanotaTypeRefs.NewsId) {
+	private renderConfirmButton(newsId: NewsId) {
 		return m(Button, {
 			label: "secureNow_action",
 			click: async () => {

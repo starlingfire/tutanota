@@ -53,7 +53,7 @@ export enum PaidFunctionResult {
 	PaidSubscriptionNeeded,
 }
 
-type CalendarEvent = tutanotaTypeRefs.CalendarEvent
+type CalendarEvent = CalendarEvent
 export class CalendarSearchViewModel {
 	private _listModel: ListElementListModel<CalendarSearchResultListEntry>
 	get listModel(): ListElementListModel<CalendarSearchResultListEntry> {
@@ -176,7 +176,7 @@ export class CalendarSearchViewModel {
 
 		this.currentQuery = args.query
 		const lastQuery = this.search.lastQueryString()
-		const maxResults = isSameTypeRef(tutanotaTypeRefs.MailTypeRef, restriction.type) ? SEARCH_PAGE_SIZE : null
+		const maxResults = isSameTypeRef(MailTypeRef, restriction.type) ? SEARCH_PAGE_SIZE : null
 		const listModel = this.listModel
 		// using hasOwnProperty to distinguish case when url is like '/search/mail/query='
 		if (Object.hasOwn(args, "query") && this.search.isNewSearch(args.query, restriction)) {
@@ -423,7 +423,7 @@ export class CalendarSearchViewModel {
 	}
 
 	private isPossibleABirthdayContactUpdate(update: entityUpdateUtils.EntityUpdateData): update is entityUpdateUtils.EntityUpdateData {
-		if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.ContactTypeRef, update)) {
+		if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update)) {
 			const { instanceListId, instanceId } = update
 			const encodedContactId = stringToBase64(`${instanceListId}/${instanceId}`)
 
@@ -434,7 +434,7 @@ export class CalendarSearchViewModel {
 	}
 
 	private isSelectedEventAnUpdatedBirthday(update: entityUpdateUtils.EntityUpdateData): boolean {
-		if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.ContactTypeRef, update)) {
+		if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update)) {
 			const { instanceListId, instanceId } = update
 			const encodedContactId = stringToBase64(`${instanceListId}/${instanceId}`)
 
@@ -452,7 +452,7 @@ export class CalendarSearchViewModel {
 	private async entityEventReceived(update: entityUpdateUtils.EntityUpdateData): Promise<void> {
 		const isPossibleABirthdayContactUpdate = this.isPossibleABirthdayContactUpdate(update)
 
-		if (!entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.CalendarEventTypeRef, update) && !isPossibleABirthdayContactUpdate) {
+		if (!entityUpdateUtils.isUpdateForTypeRef(CalendarEventTypeRef, update) && !isPossibleABirthdayContactUpdate) {
 			return
 		}
 
@@ -495,7 +495,7 @@ export class CalendarSearchViewModel {
 		return this.listModel
 			.getSelectedAsArray()
 			.map((e) => e.entry)
-			.filter(assertIsEntity2(tutanotaTypeRefs.CalendarEventTypeRef))
+			.filter(assertIsEntity2(CalendarEventTypeRef))
 	}
 
 	private onListStateChange(newState: ListState<CalendarSearchResultListEntry>) {
@@ -560,7 +560,7 @@ export class CalendarSearchViewModel {
 		if (result && isSameTypeRef(typeRef, result.restriction.type)) {
 			// The list id must be null/empty, otherwise the user is filtering by list, and it shouldn't be ignored
 
-			const ignoreList = isSameTypeRef(typeRef, tutanotaTypeRefs.MailTypeRef) && result.restriction.folderIds.length === 0
+			const ignoreList = isSameTypeRef(typeRef, MailTypeRef) && result.restriction.folderIds.length === 0
 
 			return result.results.some((r) => this.compareItemId(r, id, ignoreList))
 		}
@@ -582,7 +582,7 @@ export class CalendarSearchViewModel {
 		this.searchResult = updatedResult
 
 		let items: CalendarEvent[]
-		if (isSameTypeRef(currentResult.restriction.type, tutanotaTypeRefs.CalendarEventTypeRef)) {
+		if (isSameTypeRef(currentResult.restriction.type, CalendarEventTypeRef)) {
 			try {
 				const { start, end } = currentResult.restriction
 				if (start == null || end == null) {

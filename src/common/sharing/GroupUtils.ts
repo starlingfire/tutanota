@@ -132,11 +132,7 @@ export const TemplateGroupPreconditionFailedReason = Object.freeze({
  * Get the name of a (possibly) shared group.
  * Will return custom name, if any, group name, if any or default name for the group type.
  */
-export function getSharedGroupName(
-	groupInfo: sysTypeRefs.GroupInfo,
-	userSettingsGroupRoot: tutanotaTypeRefs.UserSettingsGroupRoot,
-	allowGroupNameOverride: boolean,
-): string {
+export function getSharedGroupName(groupInfo: sysTypeRefs.GroupInfo, userSettingsGroupRoot: UserSettingsGroupRoot, allowGroupNameOverride: boolean): string {
 	return getNullableSharedGroupName(groupInfo, userSettingsGroupRoot, allowGroupNameOverride) ?? getDefaultGroupName(downcast(groupInfo.groupType))
 }
 
@@ -146,14 +142,14 @@ export function getSharedGroupName(
  */
 export function getNullableSharedGroupName(
 	groupInfo: sysTypeRefs.GroupInfo,
-	userSettingsGroupRoot: tutanotaTypeRefs.UserSettingsGroupRoot,
+	userSettingsGroupRoot: UserSettingsGroupRoot,
 	allowGroupNameOverride: boolean,
 ): string | null {
 	return (allowGroupNameOverride && getCustomSharedGroupName(groupInfo, userSettingsGroupRoot)) || groupInfo.name || null
 }
 
 /** Get custom group name, if any is configured via GroupSettings */
-export function getCustomSharedGroupName(groupInfo: sysTypeRefs.GroupInfo, userSettingsGroupRoot: tutanotaTypeRefs.UserSettingsGroupRoot): string | null {
+export function getCustomSharedGroupName(groupInfo: sysTypeRefs.GroupInfo, userSettingsGroupRoot: UserSettingsGroupRoot): string | null {
 	return userSettingsGroupRoot.groupSettings.find((gc) => gc.group === groupInfo.group)?.name ?? null
 }
 export const getMembershipGroupType = (membership: sysTypeRefs.GroupMembership): GroupType => downcast(membership.groupType)

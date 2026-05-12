@@ -23,9 +23,9 @@ export class UserController {
 		public user: sysTypeRefs.User,
 		private _userGroupInfo: sysTypeRefs.GroupInfo,
 		public readonly sessionId: IdTuple,
-		private _props: tutanotaTypeRefs.TutanotaProperties,
+		private _props: TutanotaProperties,
 		public readonly accessToken: Base64Url,
-		private _userSettingsGroupRoot: tutanotaTypeRefs.UserSettingsGroupRoot,
+		private _userSettingsGroupRoot: UserSettingsGroupRoot,
 		public readonly sessionType: SessionType,
 		/** Which identifier (e.g. email address) was used to create the session. */
 		public readonly loginUsername: string,
@@ -40,7 +40,7 @@ export class UserController {
 		return this.user._id
 	}
 
-	get props(): tutanotaTypeRefs.TutanotaProperties {
+	get props(): TutanotaProperties {
 		return this._props
 	}
 
@@ -48,7 +48,7 @@ export class UserController {
 		return this._userGroupInfo
 	}
 
-	get userSettingsGroupRoot(): tutanotaTypeRefs.UserSettingsGroupRoot {
+	get userSettingsGroupRoot(): UserSettingsGroupRoot {
 		return this._userSettingsGroupRoot
 	}
 
@@ -203,19 +203,19 @@ export class UserController {
 				isSameId(this.userGroupInfo._id, [update.instanceListId, instanceId])
 			) {
 				this._userGroupInfo = await this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, this._userGroupInfo._id)
-			} else if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.TutanotaPropertiesTypeRef, update) && operation === OperationType.UPDATE) {
-				this._props = await this.entityClient.loadRoot(tutanotaTypeRefs.TutanotaPropertiesTypeRef, this.user.userGroup.group)
-			} else if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, update)) {
-				this._userSettingsGroupRoot = await this.entityClient.load(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, this.user.userGroup.group)
+			} else if (entityUpdateUtils.isUpdateForTypeRef(TutanotaPropertiesTypeRef, update) && operation === OperationType.UPDATE) {
+				this._props = await this.entityClient.loadRoot(TutanotaPropertiesTypeRef, this.user.userGroup.group)
+			} else if (entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)) {
+				this._userSettingsGroupRoot = await this.entityClient.load(UserSettingsGroupRootTypeRef, this.user.userGroup.group)
 			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerInfoTypeRef, update)) {
 				if (operation === OperationType.CREATE) {
-					// After premium upgrade customer info is deleted and created with new id. We want to make sure that it's cached for local-store login.
+					// After premium upgrade customer info is deleted and created with new id. We want to make sure that it's cached for offline login.
 					await this.entityClient.load(sysTypeRefs.CustomerInfoTypeRef, [update.instanceListId, update.instanceId])
 				}
 				// cached plan config might be outdated now
 				this.planConfig = null
 			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerTypeRef, update)) {
-				// local-store cache might still be outdated, so we're playing it safe with WriteOnly
+				// offline cache might still be outdated, so we're playing it safe with WriteOnly
 				this.customer = await this.reloadCustomer(CacheMode.WriteOnly).catch(() => this.customer)
 			}
 		}
@@ -366,13 +366,13 @@ export async function initUserController({
 }: UserControllerInitData): Promise<UserController> {
 	const entityClient = locator.entityClient
 	const [props, userSettingsGroupRoot, customer] = await Promise.all([
-		entityClient.loadRoot(tutanotaTypeRefs.TutanotaPropertiesTypeRef, user.userGroup.group),
-		entityClient.load(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, user.userGroup.group).catch(
+		entityClient.loadRoot(TutanotaPropertiesTypeRef, user.userGroup.group),
+		entityClient.load(UserSettingsGroupRootTypeRef, user.userGroup.group).catch(
 			ofClass(restError.NotFoundError, () =>
 				entityClient
 					.setup(
 						null,
-						tutanotaTypeRefs.createUserSettingsGroupRoot({
+						createUserSettingsGroupRoot({
 							_ownerGroup: user.userGroup.group,
 							startOfTheWeek: "0",
 							timeFormat: "0",
@@ -381,7 +381,7 @@ export async function initUserController({
 							birthdayCalendarColor: null,
 						}),
 					)
-					.then(() => entityClient.load(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, user.userGroup.group)),
+					.then(() => entityClient.load(UserSettingsGroupRootTypeRef, user.userGroup.group)),
 			),
 		),
 		// External users is not allowed to load Customer

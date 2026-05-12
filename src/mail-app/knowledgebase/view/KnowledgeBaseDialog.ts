@@ -44,7 +44,7 @@ function _createHeaderAttrs(attrs: KnowledgebaseDialogContentAttrs, isDialogVisi
 	}
 }
 
-function createEntryViewHeader(entry: tutanotaTypeRefs.KnowledgeBaseEntry, model: KnowledgeBaseModel): DialogHeaderBarAttrs {
+function createEntryViewHeader(entry: KnowledgeBaseEntry, model: KnowledgeBaseModel): DialogHeaderBarAttrs {
 	return {
 		left: [
 			{
@@ -104,7 +104,7 @@ function createAddButtonAttrs(model: KnowledgeBaseModel): ButtonAttrs {
 	}
 }
 
-function showKnowledgeBaseEditor(entryToEdit: tutanotaTypeRefs.KnowledgeBaseEntry | null, groupRoot: tutanotaTypeRefs.TemplateGroupRoot) {
+function showKnowledgeBaseEditor(entryToEdit: KnowledgeBaseEntry | null, groupRoot: TemplateGroupRoot) {
 	import("../../settings/KnowledgeBaseEditor.js").then((editor) => {
 		editor.showKnowledgeBaseEditor(entryToEdit, groupRoot)
 	})

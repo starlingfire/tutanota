@@ -10,11 +10,11 @@ import { CALENDAR_MIME_TYPE } from "../../../base/utils_todo_move_elsewhere/File
 import { CalendarAttendeeStatus, CalendarMethod } from "@tutao/entities/tutanota"
 
 /** create an ical data file that can be attached to an invitation/update/cancellation/response mail */
-export function makeInvitationCalendarFile(event: tutanotaTypeRefs.CalendarEvent, method: CalendarMethod, now: Date, zone: string): DataFile {
+export function makeInvitationCalendarFile(event: CalendarEvent, method: CalendarMethod, now: Date, zone: string): DataFile {
 	const stringValue = makeInvitationCalendar(env.versionNumber, event, method, now, zone)
 	const data = stringToUtf8Uint8Array(stringValue)
 	const date = new Date()
-	const tmpFile = tutanotaTypeRefs.createFile({
+	const tmpFile = createFile({
 		name: `${method.toLowerCase()}-${date.getFullYear()}${date.getMonth() + 1}${date.getDate()}.ics`,
 		mimeType: CALENDAR_MIME_TYPE,
 		size: String(data.byteLength),
@@ -30,7 +30,7 @@ export function makeInvitationCalendarFile(event: tutanotaTypeRefs.CalendarEvent
 export function serializeCalendar(
 	versionNumber: string,
 	events: Array<{
-		event: tutanotaTypeRefs.CalendarEvent
+		event: CalendarEvent
 		alarms: Array<sysTypeRefs.UserAlarmInfo>
 	}>,
 	now: Date,
@@ -44,7 +44,7 @@ export function serializeCalendar(
 //
 
 /** importer internals exported for testing, should always be used through serializeCalendar */
-export function serializeEvent(event: tutanotaTypeRefs.CalendarEvent, alarms: Array<sysTypeRefs.UserAlarmInfo>, now: Date, timeZone: string): Array<string> {
+export function serializeEvent(event: CalendarEvent, alarms: Array<sysTypeRefs.UserAlarmInfo>, now: Date, timeZone: string): Array<string> {
 	const repeatRule = event.repeatRule
 	const isAllDay = isAllDayEvent(event)
 	const localZone = getTimeZone()
@@ -195,7 +195,7 @@ function formatDate(date: Date, timeZone: string): string {
 	return `${dateTime.year}${pad2(dateTime.month)}${pad2(dateTime.day)}`
 }
 
-function makeInvitationCalendar(versionNumber: string, event: tutanotaTypeRefs.CalendarEvent, method: string, now: Date, zone: string): string {
+function makeInvitationCalendar(versionNumber: string, event: CalendarEvent, method: string, now: Date, zone: string): string {
 	const eventSerialized = serializeEvent(event, [], now, zone)
 	return wrapIntoCalendar(versionNumber, method, eventSerialized)
 }
@@ -212,7 +212,7 @@ export function serializeTrigger(dbAlarmInterval: string): string {
 	return "-P" + timeMarker + alarmInterval.value.toString() + alarmInterval.unit
 }
 
-function serializeParticipants(event: tutanotaTypeRefs.CalendarEvent): Array<string> {
+function serializeParticipants(event: CalendarEvent): Array<string> {
 	const { organizer, attendees } = event
 
 	if (attendees.length === 0 && organizer == null) {
@@ -267,7 +267,7 @@ function wrapIntoCalendar(versionNumber: string, method: string, contents: Array
 	return value.join("\r\n")
 }
 
-function serializeAlarm(event: tutanotaTypeRefs.CalendarEvent, alarm: sysTypeRefs.UserAlarmInfo): Array<string> {
+function serializeAlarm(event: CalendarEvent, alarm: sysTypeRefs.UserAlarmInfo): Array<string> {
 	// prettier-ignore
 	return [
 		"BEGIN:VALARM",

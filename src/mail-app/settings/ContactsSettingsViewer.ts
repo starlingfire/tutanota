@@ -129,15 +129,15 @@ export class ContactsSettingsViewer implements UpdatableSettingsViewer {
 		}
 	}
 
-	updateTutaPropertiesSettings(props: tutanotaTypeRefs.TutanotaProperties) {
+	updateTutaPropertiesSettings(props: TutanotaProperties) {
 		this.noAutomaticContacts = props.noAutomaticContacts
 	}
 
 	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
 		for (const update of updates) {
 			const { operation } = update
-			if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.TutanotaPropertiesTypeRef, update) && operation === OperationType.UPDATE) {
-				const props = await locator.entityClient.load(tutanotaTypeRefs.TutanotaPropertiesTypeRef, locator.logins.getUserController().props._id)
+			if (entityUpdateUtils.isUpdateForTypeRef(TutanotaPropertiesTypeRef, update) && operation === OperationType.UPDATE) {
+				const props = await locator.entityClient.load(TutanotaPropertiesTypeRef, locator.logins.getUserController().props._id)
 				this.updateTutaPropertiesSettings(props)
 			}
 		}

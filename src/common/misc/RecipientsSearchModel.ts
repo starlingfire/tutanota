@@ -95,7 +95,7 @@ export class RecipientsSearchModel {
 	}
 
 	async resolveContactList(contactList: ContactListInfo): Promise<Array<Recipient>> {
-		const entries = await this.entityClient.loadAll(tutanotaTypeRefs.ContactListEntryTypeRef, contactList.groupRoot.entries)
+		const entries = await this.entityClient.loadAll(ContactListEntryTypeRef, contactList.groupRoot.entries)
 		return entries.map((entry) => {
 			// just create a resolvable recipient
 			// all the places resolve the recipients when they need to
@@ -118,7 +118,7 @@ export class RecipientsSearchModel {
 				ofClass(DbError, async () => {
 					const listId = await this.contactModel.getContactListId()
 					if (listId) {
-						return locator.entityClient.loadAll(tutanotaTypeRefs.ContactTypeRef, listId)
+						return locator.entityClient.loadAll(ContactTypeRef, listId)
 					} else {
 						return []
 					}

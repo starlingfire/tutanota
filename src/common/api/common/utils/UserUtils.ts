@@ -23,7 +23,7 @@ export function isInternalUser(user: sysTypeRefs.User): boolean {
 	return user.accountType !== AccountType.EXTERNAL
 }
 
-export function getTimeFormatForUser(userSettingsGroupRoot: tutanotaTypeRefs.UserSettingsGroupRoot): TimeFormat {
+export function getTimeFormatForUser(userSettingsGroupRoot: UserSettingsGroupRoot): TimeFormat {
 	// it's saved as a string, but is a const enum.
 	return userSettingsGroupRoot.timeFormat as TimeFormat
 }

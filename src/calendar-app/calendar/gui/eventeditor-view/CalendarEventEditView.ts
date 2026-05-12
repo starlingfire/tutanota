@@ -492,7 +492,7 @@ export class CalendarEventEditView implements Component<CalendarEventEditViewAtt
 		} satisfies RepeatRuleEditorAttrs)
 	}
 
-	private getTranslatedRepeatRule(rule: tutanotaTypeRefs.CalendarRepeatRule | null, isAllDay: boolean): string {
+	private getTranslatedRepeatRule(rule: CalendarRepeatRule | null, isAllDay: boolean): string {
 		if (rule == null) return lang.get("calendarRepeatIntervalNoRepeat_label")
 
 		const frequency = formatRepetitionFrequency(rule)

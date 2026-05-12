@@ -17,7 +17,7 @@ export interface NewsItemStorage {
  * Makes calls to the NewsService in order to load the user's unacknowledged NewsItems and stores them.
  */
 export class NewsModel {
-	liveNewsIds: tutanotaTypeRefs.NewsId[] = []
+	liveNewsIds: NewsId[] = []
 	liveNewsListItems: Record<string, NewsListItem> = {}
 
 	constructor(
@@ -29,8 +29,8 @@ export class NewsModel {
 	/**
 	 * Loads the user's unacknowledged NewsItems.
 	 */
-	async loadNewsIds(): Promise<tutanotaTypeRefs.NewsId[]> {
-		const response: tutanotaTypeRefs.NewsOut = await this.serviceExecutor.get(tutanotaServices.NewsService, null)
+	async loadNewsIds(): Promise<NewsId[]> {
+		const response: NewsOut = await this.serviceExecutor.get(tutanotaServices.NewsService, null)
 
 		this.liveNewsIds = []
 		this.liveNewsListItems = {}
@@ -56,7 +56,7 @@ export class NewsModel {
 	 * Acknowledges the NewsItem with the given ID.
 	 */
 	async acknowledgeNews(newsItemId: Id): Promise<boolean> {
-		const data = tutanotaTypeRefs.createNewsIn({ newsItemId })
+		const data = createNewsIn({ newsItemId })
 
 		try {
 			await this.serviceExecutor.post(tutanotaServices.NewsService, data)

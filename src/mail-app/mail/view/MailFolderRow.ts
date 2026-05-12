@@ -19,7 +19,7 @@ export type MailFolderRowAttrs = {
 	expanded: boolean | null
 	indentationLevel: number
 	onExpanderClick: (event: Event) => unknown
-	folder: tutanotaTypeRefs.MailSet
+	folder: MailSet
 	hasChildren: boolean
 	onSelectedPath: boolean
 	numberOfPreviousRows: number

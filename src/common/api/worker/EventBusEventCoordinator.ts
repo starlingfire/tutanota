@@ -56,7 +56,7 @@ export class EventBusEventCoordinator implements EventBusListener {
 	/**
 	 * @param markers only phishing (not spam) marker will be sent as websocket updates
 	 */
-	async onPhishingMarkersReceived(markers: tutanotaTypeRefs.ReportedMailFieldMarker[]) {
+	async onPhishingMarkersReceived(markers: ReportedMailFieldMarker[]) {
 		;(await this.mailFacade()).phishingMarkersUpdateReceived(markers)
 	}
 

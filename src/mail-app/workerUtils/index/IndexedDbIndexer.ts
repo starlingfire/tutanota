@@ -150,7 +150,7 @@ export class IndexedDbIndexer implements Indexer {
 	) {}
 
 	async partialLoginInit() {
-		// no-op: this is not intended to be used local-store / partial login
+		// no-op: this is not intended to be used offline / partial login
 	}
 
 	/**
@@ -517,7 +517,7 @@ export class IndexedDbIndexer implements Indexer {
 	 */
 	private async processMailEntityEvents(events: Iterable<entityUpdateUtils.EntityUpdateData>) {
 		for (const event of events) {
-			if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.MailTypeRef, event)) {
+			if (entityUpdateUtils.isUpdateForTypeRef(MailTypeRef, event)) {
 				const mailId: IdTuple = [event.instanceListId, event.instanceId]
 				try {
 					switch (event.operation) {
@@ -594,7 +594,7 @@ export class IndexedDbIndexer implements Indexer {
 	}
 
 	async resizeMailIndex(_: number) {
-		throw new ProgrammingError("resizeMailIndex can only be called with local-store storage")
+		throw new ProgrammingError("resizeMailIndex can only be called with offline storage")
 	}
 
 	async rebuildMailIndex() {

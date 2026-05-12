@@ -99,7 +99,8 @@ export const customTypeDecoders: Array<TypeDecoder> = (() => {
 export interface OfflineDbMeta {
 	lastUpdateTime: number
 	timeRangeDays: number
-	// local-store db schema version
+	//
+	//  db schema version
 	"offline-version": number
 	lastTrainedTime: number
 	lastTrainedFromScratchTime: number
@@ -147,7 +148,7 @@ export const TableDefinitions = Object.freeze({
 export type Range = { lower: Id; upper: Id }
 
 /**
- * Describes an externally-defined table to be stored in local-store storage.
+ * Describes an externally-defined table to be stored in offline storage.
  *
  * Table definitions should be passed into the additionalTables record of OfflineStorage's constructor, setting the key
  * to the name of the table (as written in the {@link definition} statement).
@@ -168,7 +169,7 @@ export interface OfflineStorageTable {
 	 *
 	 * If true, then the table is dropped whenever purgeStorage is called, such as due to an out-of-sync error
 	 *
-	 * If false, this will only be deleted if the local-store database is completely deleted, such as when credentials are
+	 * If false, this will only be deleted if the offline database is completely deleted, such as when credentials are
 	 * deleted.
 	 */
 	purgedWithCache: boolean
@@ -860,7 +861,7 @@ export class OfflineStorage implements CacheStorage {
 	}
 
 	/**
-	 * Clear out unneeded data from the local-store database (i.e. old data).
+	 * Clear out unneeded data from the offline database (i.e. old data).
 	 * This will be called after login (CachePostLoginActions.ts) to ensure fast login time.
 	 * @param timeRangeDate the maximum age that mails should be to be kept in the database
 	 * @param userId id of the current user. default, last stored userId
@@ -983,7 +984,7 @@ export class OfflineStorage implements CacheStorage {
 			const id = mapNullable(entities[0], getElementId)
 			// !!IMPORTANT!!
 			// Ids on entities with a customId are always base64Url encoded,
-			// !!however ids for entities with a customId used to QUERY the local-store database
+			// !!however ids for entities with a customId used to QUERY the offline database
 			// MUST always be base64Ext encoded
 			// Therefore, we need to compare against the rawCutoffId here!
 			const rangeWontBeModified = id != null && (firstBiggerThanSecond(id, rawCutoffId, typeModel) || id === rawCutoffId)

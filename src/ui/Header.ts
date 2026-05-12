@@ -4,7 +4,7 @@ import { isSelectedPrefix, NavButton, NavButtonColor } from "./base/NavButton.js
 import { assertMainOrNode, FeatureType } from "@tutao/app-env"
 import { CALENDAR_PREFIX, CONTACTLIST_PREFIX, CONTACTS_PREFIX, DRIVE_PREFIX, MAIL_PREFIX } from "./utils/RouteChange.js"
 import { OfflineIndicator } from "./base/OfflineIndicator.js"
-import { OfflineIndicatorViewModel } from "./base/OfflineIndicatorViewModel.js"
+import { OfflineIndicatorViewModel } from "../common/gui/base/OfflineIndicatorViewModel.js"
 import { NewsModel } from "../common/misc/news/NewsModel.js"
 import { locator } from "../common/api/main/CommonLocator.js"
 import { ProgressBar } from "./base/ProgressBar.js"
@@ -25,7 +25,7 @@ export interface HeaderAttrs extends AppHeaderAttrs {
 	handleBackPress?: () => boolean
 	/** search bar, only rendered when NOT using bottom navigation */
 	searchBar?: () => Children
-	/** content in the center of the search bar, where title and local-store status normally are */
+	/** content in the center of the search bar, where title and offline status normally are */
 	centerContent?: () => Children
 	/** adjusts the width of the logo display area, mostly so that the search bar is in the right place*/
 	firstColWidth?: number
@@ -41,7 +41,7 @@ export class Header implements ClassComponent<HeaderAttrs> {
 	}
 
 	/**
-	 * render the search and navigation bar in three-column layouts. if there is a navigation, also render an local-store indicator.
+	 * render the search and navigation bar in three-column layouts. if there is a navigation, also render an offline indicator.
 	 * @private
 	 */
 	private renderNavigation(attrs: HeaderAttrs): Children {

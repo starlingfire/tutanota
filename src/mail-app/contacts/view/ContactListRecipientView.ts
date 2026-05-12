@@ -24,7 +24,7 @@ import { styles } from "../../../ui/styles.js"
 
 assertMainOrNode()
 
-type ContactListEntry = tutanotaTypeRefs.ContactListEntry
+type ContactListEntry = ContactListEntry
 export interface ContactListViewAttrs {
 	viewModel: ContactListViewModel
 	focusDetailsViewer: () => unknown

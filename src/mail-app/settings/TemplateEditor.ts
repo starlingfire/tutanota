@@ -20,7 +20,7 @@ import { ButtonSize } from "../../ui/base/ButtonSize.js"
 /**
  * Creates an Editor Popup in which you can create a new template or edit an existing one
  */
-export function showTemplateEditor(template: tutanotaTypeRefs.EmailTemplate | null, templateGroupRoot: tutanotaTypeRefs.TemplateGroupRoot): void {
+export function showTemplateEditor(template: EmailTemplate | null, templateGroupRoot: TemplateGroupRoot): void {
 	const entityClient = locator.entityClient
 	const editorModel = new TemplateEditorModel(template, templateGroupRoot, entityClient)
 

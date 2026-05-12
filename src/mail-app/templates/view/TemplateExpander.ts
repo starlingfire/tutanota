@@ -14,7 +14,7 @@ import { theme } from "../../../ui/theme.js"
  * The Popup handles whether the Expander should be rendered or not, depending on available width-space.
  */
 export type TemplateExpanderAttrs = {
-	template: tutanotaTypeRefs.EmailTemplate
+	template: EmailTemplate
 	model: TemplatePopupModel
 }
 

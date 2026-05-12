@@ -375,7 +375,7 @@ export async function initLocator(worker: WorkerImpl, browserData: BrowserData) 
 			/**
 			 * List of migrations that will be run when needed. Please add your migrations to the list.
 			 *
-			 * Normally you should only add them to the end of the list but with local-store ones it can be a bit tricky since they change the db structure itself so sometimes
+			 * Normally you should only add them to the end of the list but with offline ones it can be a bit tricky since they change the db structure itself so sometimes
 			 * they should rather be in the beginning.
 			 */
 			const OFFLINE_STORAGE_MIGRATIONS: ReadonlyArray<OfflineMigration> = [
@@ -461,11 +461,11 @@ export async function initLocator(worker: WorkerImpl, browserData: BrowserData) 
 		const { BulkMailLoader } = await import("../index/BulkMailLoader.js")
 		const mailFacade = await locator.mail()
 		return async () => {
-			// On platforms with local-store cache we just use cache as we are not bounded by memory.
+			// On platforms with offline cache we just use cache as we are not bounded by memory.
 			if (isOfflineStorageAvailable()) {
 				return new BulkMailLoader(locator.cachingEntityClient, locator.cachingEntityClient, mailFacade)
 			} else {
-				// On platforms without local-store cache we use new ephemeral cache storage for mails only and uncached storage for the rest
+				// On platforms without offline cache we use new ephemeral cache storage for mails only and uncached storage for the rest
 				// We create empty CustomCacheHandlerMap because this cache is separate anyway and user updates don't matter.
 				return new BulkMailLoader(
 					new EntityClient(

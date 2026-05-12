@@ -24,7 +24,7 @@ import { getStartOfTheWeekOffsetForUser } from "../../common/misc/weekOffset"
 
 import { OUT_OF_OFFICE_SUBJECT_PREFIX } from "@tutao/entities/tutanota"
 
-export function showEditOutOfOfficeNotificationDialog(outOfOfficeNotification: tutanotaTypeRefs.OutOfOfficeNotification | null) {
+export function showEditOutOfOfficeNotificationDialog(outOfOfficeNotification: OutOfOfficeNotification | null) {
 	const dialogModel = new EditOutOfOfficeNotificationDialogModel(
 		outOfOfficeNotification,
 		locator.entityClient,

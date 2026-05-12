@@ -303,7 +303,7 @@ export class CustomerFacade {
 		const adminEncAccountingInfoSessionKey = _encryptKeyWithVersionedKey(adminGroupKey, accountingInfoSessionKey)
 		const adminEncCustomerServerPropertiesSessionKey = _encryptKeyWithVersionedKey(adminGroupKey, customerServerPropertiesSessionKey)
 
-		const data = tutanotaTypeRefs.createCustomerAccountCreateData({
+		const data = createCustomerAccountCreateData({
 			authToken,
 			date: Const.CURRENT_DATE,
 			lang: currentLanguage,

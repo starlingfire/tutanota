@@ -12,8 +12,8 @@ export class CalendarContactPreviewViewModel {
 	 * @param _canEdit allow editing the contact if available
 	 */
 	constructor(
-		readonly calendarEvent: Readonly<tutanotaTypeRefs.CalendarEvent>,
-		readonly contact: Readonly<tutanotaTypeRefs.Contact>,
+		readonly calendarEvent: Readonly<CalendarEvent>,
+		readonly contact: Readonly<Contact>,
 		private readonly _canEdit: boolean = false,
 	) {}
 

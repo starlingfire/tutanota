@@ -28,10 +28,10 @@ import { InboxRuleType, MailSetKind } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 
-export type InboxRuleTemplate = Pick<tutanotaTypeRefs.InboxRule, "type" | "value"> & {
-	_id?: tutanotaTypeRefs.InboxRule["_id"]
-	targetFolder?: tutanotaTypeRefs.InboxRule["targetFolder"]
-	excludeFromSpamFilter?: tutanotaTypeRefs.InboxRule["excludeFromSpamFilter"]
+export type InboxRuleTemplate = Pick<InboxRule, "type" | "value"> & {
+	_id?: InboxRule["_id"]
+	targetFolder?: InboxRule["targetFolder"]
+	excludeFromSpamFilter?: InboxRule["excludeFromSpamFilter"]
 }
 
 export async function show(mailBoxDetail: MailboxDetail, ruleOrTemplate: InboxRuleTemplate) {
@@ -91,7 +91,7 @@ export async function show(mailBoxDetail: MailboxDetail, ruleOrTemplate: InboxRu
 		}
 
 		const addInboxRuleOkAction = (dialog: Dialog) => {
-			let rule = tutanotaTypeRefs.createInboxRule({
+			let rule = createInboxRule({
 				type: inboxRuleType(),
 				value: getCleanedValue(inboxRuleType(), inboxRuleValue()),
 				targetFolder: inboxRuleTarget()._id,

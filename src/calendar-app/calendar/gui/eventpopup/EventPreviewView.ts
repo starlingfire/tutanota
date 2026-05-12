@@ -31,7 +31,7 @@ import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
 
 export type EventPreviewViewAttrs = {
 	calendarEventPreviewModel: CalendarEventPreviewViewModel
-	event: Omit<tutanotaTypeRefs.CalendarEvent, "description">
+	event: Omit<CalendarEvent, "description">
 	sanitizedDescription: string | null
 	participation?: ReturnType<typeof CalendarEventPreviewViewModel.prototype.getParticipationSetterAndThen>
 	highlightedStrings?: readonly SearchToken[]
@@ -137,7 +137,7 @@ export class EventPreviewView implements Component<EventPreviewViewAttrs> {
 		})
 	}
 
-	private renderRepeatRule(rule: tutanotaTypeRefs.CalendarRepeatRule | null, isAllDay: boolean): Children {
+	private renderRepeatRule(rule: CalendarRepeatRule | null, isAllDay: boolean): Children {
 		if (rule == null) return null
 
 		const frequency = formatRepetitionFrequency(rule)
@@ -164,7 +164,7 @@ export class EventPreviewView implements Component<EventPreviewViewAttrs> {
 		])
 	}
 
-	private renderAttendeesSection(attendees: Array<tutanotaTypeRefs.CalendarEventAttendee>, participation: EventPreviewViewAttrs["participation"]): Children {
+	private renderAttendeesSection(attendees: Array<CalendarEventAttendee>, participation: EventPreviewViewAttrs["participation"]): Children {
 		if (attendees.length === 0) return null
 		return this.renderRow(
 			Icons.PeopleFilled,
@@ -188,7 +188,7 @@ export class EventPreviewView implements Component<EventPreviewViewAttrs> {
 	 */
 	private renderAttendanceSection(
 		event: EventPreviewViewAttrs["event"],
-		attendees: Array<tutanotaTypeRefs.CalendarEventAttendee>,
+		attendees: Array<CalendarEventAttendee>,
 		participation: EventPreviewViewAttrs["participation"],
 		model: CalendarEventPreviewViewModel,
 	): Children {
@@ -232,7 +232,7 @@ export class EventPreviewView implements Component<EventPreviewViewAttrs> {
 		} satisfies ExpandableTextAreaAttrs)
 	}
 
-	private renderAttendee(attendee: tutanotaTypeRefs.CalendarEventAttendee, participation: EventPreviewViewAttrs["participation"]): Children {
+	private renderAttendee(attendee: CalendarEventAttendee, participation: EventPreviewViewAttrs["participation"]): Children {
 		const attendeeField = hasError(attendee.address) ? lang.get("corruptedValue_msg") : attendee.address.address
 		/** we might have a more current local attendance for ourselves. */
 		const status =
@@ -316,7 +316,7 @@ export function formatRepetitionFrequency(repeatRule: sysTypeRefs.RepeatRule): s
 	return null
 }
 
-function buildAdvancedRepetitionRuleDescription(advancedRules: tutanotaTypeRefs.AdvancedRepeatRule[], frequency: RepeatPeriod): string {
+function buildAdvancedRepetitionRuleDescription(advancedRules: AdvancedRepeatRule[], frequency: RepeatPeriod): string {
 	const hasInvalidRules = !areAllAdvancedRepeatRulesValid(advancedRules, frequency)
 
 	let translationKey: TranslationKey = "withCustomRules_label"
@@ -449,10 +449,7 @@ function parseShortDay(day: string) {
 	return lang.get(days[day]) || ""
 }
 
-function prepareAttendees(
-	attendees: Array<tutanotaTypeRefs.CalendarEventAttendee>,
-	organizer: tutanotaTypeRefs.EncryptedMailAddress | null,
-): Array<tutanotaTypeRefs.CalendarEventAttendee> {
+function prepareAttendees(attendees: Array<CalendarEventAttendee>, organizer: EncryptedMailAddress | null): Array<CalendarEventAttendee> {
 	// We copy the attendees array so that we can add the organizer, in the case that they are not already in attendees
 	// This is just for display purposes. We need to copy because event.attendees is the source of truth for the event
 	// so we can't modify it
@@ -460,8 +457,8 @@ function prepareAttendees(
 
 	if (organizer != null && attendeesCopy.length > 0 && !findAttendeeInAddresses(attendeesCopy, [organizer.address])) {
 		attendeesCopy.unshift(
-			tutanotaTypeRefs.createCalendarEventAttendee({
-				address: tutanotaTypeRefs.createEncryptedMailAddress({
+			createCalendarEventAttendee({
+				address: createEncryptedMailAddress({
 					address: organizer.address,
 					name: "",
 				}),

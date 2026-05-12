@@ -30,7 +30,7 @@ export class LabelsPopup implements ModalComponent {
 		private readonly origin: PosRect,
 		private readonly width: number,
 		private readonly viewModel: LabelsPopupViewModel,
-		private readonly onLabelsApplied: (addedLabels: tutanotaTypeRefs.MailSet[], removedLabels: tutanotaTypeRefs.MailSet[]) => unknown,
+		private readonly onLabelsApplied: (addedLabels: MailSet[], removedLabels: MailSet[]) => unknown,
 	) {
 		this.view = this.view.bind(this)
 		this.oncreate = this.oncreate.bind(this)

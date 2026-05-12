@@ -944,7 +944,7 @@ export class IndexerCore {
 		}
 	}
 
-	async areContactsIndexed(contactList: tutanotaTypeRefs.ContactList): Promise<boolean> {
+	async areContactsIndexed(contactList: ContactList): Promise<boolean> {
 		const t = await this.db.dbFacade.createTransaction(true, [MetaDataOS, GroupDataOS])
 		const groupId = neverNull(contactList._ownerGroup)
 		const groupData = await t.get<GroupData>(GroupDataOS, groupId)

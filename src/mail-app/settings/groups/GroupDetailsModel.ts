@@ -253,7 +253,7 @@ export class GroupDetailsModel {
 				return this.updateMembers()
 			} else if (
 				this.isMailGroup() &&
-				entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.MailboxPropertiesTypeRef, update) &&
+				entityUpdateUtils.isUpdateForTypeRef(MailboxPropertiesTypeRef, update) &&
 				update.operation === OperationType.UPDATE
 			) {
 				// the sender name belonging to this group may have changed.

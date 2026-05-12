@@ -24,7 +24,7 @@ export const enum RecipientMessageType {
 const FAILURE_UPGRADE_REQUIRED = "outofoffice.not_available_on_current_plan"
 
 export class EditOutOfOfficeNotificationDialogModel {
-	outOfOfficeNotification: tutanotaTypeRefs.OutOfOfficeNotification
+	outOfOfficeNotification: OutOfOfficeNotification
 	enabled: Stream<boolean> = stream<boolean>(false)
 	startDate: Stream<Date> = stream(new Date())
 	endDate: Stream<Date> = stream(new Date())
@@ -40,7 +40,7 @@ export class EditOutOfOfficeNotificationDialogModel {
 	_languageViewModel: LanguageViewModel
 
 	constructor(
-		outOfOfficeNotification: tutanotaTypeRefs.OutOfOfficeNotification | null,
+		outOfOfficeNotification: OutOfOfficeNotification | null,
 		entityClient: EntityClient,
 		userController: UserController,
 		languageViewModel: LanguageViewModel,
@@ -54,7 +54,7 @@ export class EditOutOfOfficeNotificationDialogModel {
 
 		if (!outOfOfficeNotification) {
 			this.startDate(getStartOfDay(new Date()))
-			this.outOfOfficeNotification = tutanotaTypeRefs.createOutOfOfficeNotification({
+			this.outOfOfficeNotification = createOutOfOfficeNotification({
 				notifications: [],
 				enabled: false,
 				endDate: null,
@@ -115,7 +115,7 @@ export class EditOutOfOfficeNotificationDialogModel {
 	 * Return OutOfOfficeNotification created from input data.
 	 * @throws UserError if time period is invalid
 	 * */
-	getNotificationFromData(): tutanotaTypeRefs.OutOfOfficeNotification {
+	getNotificationFromData(): OutOfOfficeNotification {
 		let startDate: Date | null = null
 		let endDate: Date | null = null
 
@@ -133,10 +133,10 @@ export class EditOutOfOfficeNotificationDialogModel {
 			}
 		}
 
-		const notificationMessages: tutanotaTypeRefs.OutOfOfficeNotificationMessage[] = []
+		const notificationMessages: OutOfOfficeNotificationMessage[] = []
 
 		if (this.isDefaultMessageEnabled()) {
-			const defaultNotification = tutanotaTypeRefs.createOutOfOfficeNotificationMessage({
+			const defaultNotification = createOutOfOfficeNotificationMessage({
 				subject: this.defaultSubject().trim(),
 				message: this.defaultMessage().trim(),
 				type: OutOfOfficeNotificationMessageType.Default,
@@ -145,7 +145,7 @@ export class EditOutOfOfficeNotificationDialogModel {
 		}
 
 		if (this.isOrganizationMessageEnabled()) {
-			const organizationNotification = tutanotaTypeRefs.createOutOfOfficeNotificationMessage({
+			const organizationNotification = createOutOfOfficeNotificationMessage({
 				subject: this.organizationSubject().trim(),
 				message: this.organizationMessage().trim(),
 				type: OutOfOfficeNotificationMessageType.InsideOrganization,

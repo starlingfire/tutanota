@@ -26,7 +26,7 @@ export class NewPlansOfferEndingNews implements NewsListItem {
 		return !(await this.userController.isNewPaidPlan())
 	}
 
-	render(newsId: tutanotaTypeRefs.NewsId): Children {
+	render(newsId: NewsId): Children {
 		const acknowledgeAction = () => {
 			this.newsModel.acknowledgeNews(newsId.newsItemId).then(m.redraw)
 		}

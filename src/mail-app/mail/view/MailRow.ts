@@ -56,11 +56,11 @@ const ELLIPSIS = "\u2026"
 
 const MAX_DISPLAYED_LABELS = 6
 
-export class MailRow implements VirtualRow<tutanotaTypeRefs.Mail> {
+export class MailRow implements VirtualRow<Mail> {
 	top: number
 	private domElement: HTMLElement | null = null
 
-	entity: tutanotaTypeRefs.Mail | null = null
+	entity: Mail | null = null
 	private subjectDom!: HTMLElement
 	private senderDom!: HTMLElement
 
@@ -78,15 +78,15 @@ export class MailRow implements VirtualRow<tutanotaTypeRefs.Mail> {
 
 	constructor(
 		private readonly showFolderIcon: boolean,
-		private readonly getLabelsForMail: (mail: tutanotaTypeRefs.Mail) => ReadonlyArray<tutanotaTypeRefs.MailSet>,
-		private readonly onSelected: (mail: tutanotaTypeRefs.Mail, selected: boolean) => unknown,
+		private readonly getLabelsForMail: (mail: Mail) => ReadonlyArray<MailSet>,
+		private readonly onSelected: (mail: Mail, selected: boolean) => unknown,
 		private readonly getHighlightedStrings?: () => readonly SearchToken[],
 	) {
 		this.top = 0
 		this.entity = null
 	}
 
-	update(mail: tutanotaTypeRefs.Mail, selected: boolean, isInMultiSelect: boolean): void {
+	update(mail: Mail, selected: boolean, isInMultiSelect: boolean): void {
 		const oldEntity = this.entity
 		this.entity = mail
 		const oldHighlightedStrings = this.highlightedStrings
@@ -146,7 +146,7 @@ export class MailRow implements VirtualRow<tutanotaTypeRefs.Mail> {
 		}
 	}
 
-	private updateLabels(mail: tutanotaTypeRefs.Mail): readonly tutanotaTypeRefs.MailSet[] {
+	private updateLabels(mail: Mail): readonly MailSet[] {
 		const labels = this.getLabelsForMail(mail)
 
 		for (const [i, element] of this.labelsDom.entries()) {
@@ -400,7 +400,7 @@ export class MailRow implements VirtualRow<tutanotaTypeRefs.Mail> {
 		)
 	}
 
-	private iconsText(mail: tutanotaTypeRefs.Mail): { iconText: string; description: string } {
+	private iconsText(mail: Mail): { iconText: string; description: string } {
 		let iconText = ""
 		let description = ""
 

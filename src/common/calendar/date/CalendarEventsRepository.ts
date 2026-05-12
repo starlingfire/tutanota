@@ -42,12 +42,12 @@ export type DaysToEvents = ReadonlyMap<number, ReadonlyArray<EventWrapper>>
 /** Object holding the year of birth if available and the corresponding event */
 export type BirthdayEventRegistry = {
 	baseYear: number | null
-	event: tutanotaTypeRefs.CalendarEvent
+	event: CalendarEvent
 }
 
 interface ContactWrapper {
-	contact: tutanotaTypeRefs.Contact
-	birthday: tutanotaTypeRefs.Birthday
+	contact: Contact
+	birthday: Birthday
 }
 
 /**
@@ -224,7 +224,7 @@ export class CalendarEventsRepository {
 	}
 
 	private removeEventForCalendar(calendarId: string) {
-		const isValidEvent = (ev: tutanotaTypeRefs.CalendarEvent) => !(ev._ownerGroup === calendarId)
+		const isValidEvent = (ev: CalendarEvent) => !(ev._ownerGroup === calendarId)
 		const mapExistingEvents = ([day, events]: [number, EventWrapper[]]): [number, EventWrapper[]] => [
 			day,
 			events.slice().filter((ev) => isValidEvent(ev.event)),
@@ -236,7 +236,7 @@ export class CalendarEventsRepository {
 
 	private removeBirthdayEventsForContact(contactId: string, month: number | null) {
 		const encodedContactId = stringToBase64(contactId)
-		const isValidEvent = (ev: tutanotaTypeRefs.CalendarEvent) => {
+		const isValidEvent = (ev: CalendarEvent) => {
 			return !(isBirthdayEvent(ev.uid) && elementIdPart(ev._id)?.includes(encodedContactId))
 		}
 		const mapExistingEvents = ([day, events]: [number, EventWrapper[]]): [number, EventWrapper[]] => [
@@ -292,7 +292,7 @@ export class CalendarEventsRepository {
 	/**
 	 * Removes {@param eventToRemove} from {@param events} using isSameEvent()
 	 */
-	private removeExistingEvent(eventToRemove: tutanotaTypeRefs.CalendarEvent) {
+	private removeExistingEvent(eventToRemove: CalendarEvent) {
 		const newMap = this.cloneEvents()
 
 		for (const dayEvents of newMap.values()) {
@@ -312,19 +312,19 @@ export class CalendarEventsRepository {
 	private async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: string) {
 		const calendarInfos = await this.calendarModel.getCalendarInfos()
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.CalendarEventTypeRef, update)) {
+			if (entityUpdateUtils.isUpdateForTypeRef(CalendarEventTypeRef, update)) {
 				await this.handleCalendarEventUpdate(update, eventOwnerGroupId, calendarInfos)
 			} else if (this.logins.getUserController().isUpdateForLoggedInUserInstance(update, eventOwnerGroupId)) {
 				// Possible accepting/leaving a shared calendar, check if memberships has changed
 				await this.handleMembershipChanges()
-			} else if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, update)) {
+			} else if (entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)) {
 				await this.handleCalendarGroupSettingsUpdate(update, calendarInfos)
 			}
 		}
 	}
 
 	private async handleCalendarGroupSettingsUpdate(update: entityUpdateUtils.EntityUpdateData, calendarInfos: ReadonlyMap<Id, CalendarInfo>) {
-		const userSettingsGroupRoot = await this.entityClient.load(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, update.instanceId)
+		const userSettingsGroupRoot = await this.entityClient.load(UserSettingsGroupRootTypeRef, update.instanceId)
 		//get all loaded events and update them with new event wrappers that have the new color passed in
 		const newDayToEventsMap = new Map<number, ReadonlyArray<EventWrapper>>()
 		const dayToEventsEntries = Array.from(this.daysToEvents().entries())
@@ -339,7 +339,7 @@ export class CalendarEventsRepository {
 		this.daysToEvents(newDayToEventsMap)
 	}
 
-	private updateEventWrapperColor(eventWrapper: EventWrapper, userSettingsGroupRoot: tutanotaTypeRefs.UserSettingsGroupRoot) {
+	private updateEventWrapperColor(eventWrapper: EventWrapper, userSettingsGroupRoot: UserSettingsGroupRoot) {
 		let updatedCalendarColor = DEFAULT_CALENDAR_COLOR
 		if (eventWrapper.event._ownerGroup) {
 			if (eventWrapper.flags.isBirthdayEvent) {
@@ -366,7 +366,7 @@ export class CalendarEventsRepository {
 	) {
 		if (update.operation === OperationType.CREATE || update.operation === OperationType.UPDATE) {
 			try {
-				const event = await this.entityClient.load(tutanotaTypeRefs.CalendarEventTypeRef, [update.instanceListId!, update.instanceId])
+				const event = await this.entityClient.load(CalendarEventTypeRef, [update.instanceListId!, update.instanceId])
 				const wrapper: EventWrapper = {
 					event,
 					flags: {
@@ -404,7 +404,7 @@ export class CalendarEventsRepository {
 		}
 	}
 
-	public pushClientOnlyEvent(month: number, newEvent: tutanotaTypeRefs.CalendarEvent, baseYear: number | null) {
+	public pushClientOnlyEvent(month: number, newEvent: CalendarEvent, baseYear: number | null) {
 		let clientOnlyEventsOfThisMonth = this.monthsToBirthdayEvents.get(month) ?? []
 		const index = clientOnlyEventsOfThisMonth.findIndex((ev) => getElementId(ev.event) === getElementId(newEvent))
 		if (index === -1) {
@@ -415,7 +415,7 @@ export class CalendarEventsRepository {
 		this.monthsToBirthdayEvents.set(month, clientOnlyEventsOfThisMonth)
 	}
 
-	private createClientOnlyBirthdayEvent(contact: tutanotaTypeRefs.Contact, userId: Id) {
+	private createClientOnlyBirthdayEvent(contact: Contact, userId: Id) {
 		if (!contact.birthdayIso) {
 			console.warn("Skipping birthday event creation. Trying to create a birthday event for an invalid contact.")
 			return null
@@ -428,7 +428,7 @@ export class CalendarEventsRepository {
 		const eventTitle = this.calendarModel.getBirthdayEventTitle(contact.firstName)
 		const { startDate, endDate } = getAllDayDatesUTCFromIso(contact.birthdayIso!, this.zone)
 
-		const newEvent = tutanotaTypeRefs.createCalendarEvent({
+		const newEvent = createCalendarEvent({
 			sequence: "0",
 			recurrenceId: null,
 			sender: null,
@@ -452,7 +452,7 @@ export class CalendarEventsRepository {
 		return newEvent
 	}
 
-	async loadContactsBirthdays(): Promise<{ valid: ContactWrapper[]; invalid: tutanotaTypeRefs.Contact[] } | undefined> {
+	async loadContactsBirthdays(): Promise<{ valid: ContactWrapper[]; invalid: Contact[] } | undefined> {
 		if (this.monthsToBirthdayEvents.size) {
 			// After a first load we don't need to load it again because we handle contact entity events in the CalendarViewModel
 			console.info("Birthdays already loaded, skipping new load attempt.")
@@ -465,9 +465,9 @@ export class CalendarEventsRepository {
 			return { valid: [], invalid: [] }
 		}
 
-		const contacts = await this.entityClient.loadAll(tutanotaTypeRefs.ContactTypeRef, listId)
-		const invalidContacts: tutanotaTypeRefs.Contact[] = []
-		const filteredContacts = mapAndFilterNull<tutanotaTypeRefs.Contact, ContactWrapper>(contacts, (contact) => {
+		const contacts = await this.entityClient.loadAll(ContactTypeRef, listId)
+		const invalidContacts: Contact[] = []
+		const filteredContacts = mapAndFilterNull<Contact, ContactWrapper>(contacts, (contact) => {
 			if (contact.birthdayIso == null) {
 				return null
 			}
@@ -526,7 +526,7 @@ export class CalendarEventsRepository {
 		this.addBirthdaysEventsIfNeeded(currentBirthdayDate, monthRange, true)
 	}
 
-	private validateContactBirthday(contact: tutanotaTypeRefs.Contact): ContactWrapper | null {
+	private validateContactBirthday(contact: Contact): ContactWrapper | null {
 		try {
 			const parsedBirthday = isoDateToBirthday(contact.birthdayIso!)
 			return {

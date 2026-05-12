@@ -13,7 +13,7 @@ import { GroupColors } from "../view/CalendarView.js"
 import { SearchToken } from "../../../common/api/common/utils/QueryTokenUtils"
 import { CalendarInfoBase } from "../model/CalendarModel"
 
-type CalendarEvent = tutanotaTypeRefs.CalendarEvent
+type CalendarEvent = CalendarEvent
 
 export class CalendarRow implements VirtualRow<CalendarEvent> {
 	top: number

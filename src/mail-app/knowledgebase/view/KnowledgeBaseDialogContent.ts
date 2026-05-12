@@ -13,7 +13,7 @@ import { makeListSelectionChangedScrollHandler } from "../../../ui/base/GuiUtils
 import { ofClass } from "@tutao/utils"
 
 export type KnowledgebaseDialogContentAttrs = {
-	readonly onTemplateSelect: (arg0: tutanotaTypeRefs.EmailTemplate) => void
+	readonly onTemplateSelect: (arg0: EmailTemplate) => void
 	readonly model: KnowledgeBaseModel
 }
 
@@ -111,7 +111,7 @@ export class KnowledgeBaseDialogContent implements Component<KnowledgebaseDialog
 		)
 	}
 
-	_renderListEntry(model: KnowledgeBaseModel, entry: tutanotaTypeRefs.KnowledgeBaseEntry): Children {
+	_renderListEntry(model: KnowledgeBaseModel, entry: KnowledgeBaseEntry): Children {
 		return m(".flex.flex-column.click.hoverable-list-item", [
 			m(
 				".flex",

@@ -146,11 +146,7 @@ export class GroupSharingModel {
 			: Promise.reject(new Error("User does not have permission to cancel this invitation")) // TODO error type
 	}
 
-	async sendGroupInvitation(
-		sharedGroupInfo: sysTypeRefs.GroupInfo,
-		recipients: Array<Recipient>,
-		capability: ShareCapability,
-	): Promise<Array<tutanotaTypeRefs.MailAddress>> {
+	async sendGroupInvitation(sharedGroupInfo: sysTypeRefs.GroupInfo, recipients: Array<Recipient>, capability: ShareCapability): Promise<Array<MailAddress>> {
 		const externalRecipients: string[] = []
 		for (let recipient of recipients) {
 			const resolved = await this.recipientsModel.initialize(recipient).resolve()

@@ -8,9 +8,9 @@ import { ProcessInboxHandler } from "./ProcessInboxHandler"
 
 import { MailSetKind } from "@tutao/entities/tutanota"
 
-type Mail = tutanotaTypeRefs.Mail
-type MailSetEntry = tutanotaTypeRefs.MailSetEntry
-type MailSet = tutanotaTypeRefs.MailSet
+type Mail = Mail
+type MailSetEntry = MailSetEntry
+type MailSet = MailSet
 
 /**
  * Interface for retrieving and listing mails

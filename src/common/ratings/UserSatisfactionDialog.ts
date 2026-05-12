@@ -39,8 +39,8 @@ export async function showUserSatisfactionDialog(triggerType: TriggerType): Prom
 	const data: SupportDialogState = {
 		canHaveEmailSupport: true,
 		isExternalUser: false,
-		selectedCategory: Stream<tutanotaTypeRefs.SupportCategory | null>(null),
-		selectedTopic: Stream<tutanotaTypeRefs.SupportTopic | null>(null),
+		selectedCategory: Stream<SupportCategory | null>(null),
+		selectedTopic: Stream<SupportTopic | null>(null),
 		categories: [],
 		supportRequestHtml: "",
 		isSupportRequestEmpty: true,

@@ -8,7 +8,7 @@ import { CacheStorage, LastUpdateTime } from "../../../../local-store/CacheStora
 import { CacheStorageInitReturn, CacheStorageLateInitializer, EphemeralStorageArgs, OfflineStorageArgs } from "../../../../local-store/types.js"
 
 /**
- * This is necessary so that we can release local-store storage mode without having to rewrite the credentials handling system. Since it's possible that
+ * This is necessary so that we can release offline storage mode without having to rewrite the credentials handling system. Since it's possible that
  * a desktop user might not use a persistent session, and we won't know until they try to log in, we can only decide what kind of cache storage to use at login
  * This implementation allows us to avoid modifying too much of the worker public API. Once we make this obsolete, all we will have to do is
  * remove the initialize parameter from the LoginFacade, and tidy up the WorkerLocator init
@@ -94,8 +94,8 @@ export class LateInitializedCacheStorageImpl implements CacheStorageLateInitiali
 					}
 				}
 			} catch (e) {
-				// Precaution in case something bad happens to local-store database. We want users to still be able to log in.
-				console.error("Error while initializing local-store cache storage", e)
+				// Precaution in case something bad happens to offline database. We want users to still be able to log in.
+				console.error("Error while initializing offline cache storage", e)
 				this.sendError(e)
 			}
 		}

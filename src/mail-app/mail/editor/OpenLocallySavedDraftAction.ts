@@ -56,7 +56,7 @@ export class OpenLocallySavedDraftAction implements PostLoginAction {
 			// mail has been saved, but we need to override it with our locally saved contents
 			let mailViewerViewModel: MailViewerViewModel
 			try {
-				const mail = await this.entityClient.load(tutanotaTypeRefs.MailTypeRef, draft.mailId)
+				const mail = await this.entityClient.load(MailTypeRef, draft.mailId)
 				const factory = await this.openDraftFunctions.mailViewerViewModelFactory()
 				mailViewerViewModel = factory({
 					mail,

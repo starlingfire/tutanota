@@ -401,7 +401,7 @@ export class SpamClassifier {
 		return model
 	}
 
-	public async createModelInputAndUploadVector(mail: tutanotaTypeRefs.Mail, mailDetails: tutanotaTypeRefs.MailDetails) {
+	public async createModelInputAndUploadVector(mail: Mail, mailDetails: MailDetails) {
 		const datum = createSpamMailDatum(mail, mailDetails)
 		const modelInput = await this.spamMailProcessor.processSpamMailDatum(datum)
 		const { uploadableVectorLegacy, uploadableVector } = await this.spamMailProcessor.makeUploadableVectors(datum)

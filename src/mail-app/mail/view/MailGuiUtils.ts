@@ -63,8 +63,8 @@ import { TransferId } from "../../../common/api/common/drive/DriveTypes"
 import { PosRect } from "../../../native-bridge/shared/PosRect"
 import { MailReportType, MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
 
-type Mail = tutanotaTypeRefs.Mail
-type MailSet = tutanotaTypeRefs.MailSet
+type Mail = Mail
+type MailSet = MailSet
 const UNDO_SNACKBAR_SHOW_TIME = secondsToMillis(10)
 
 /**
@@ -220,7 +220,7 @@ async function warnUsersIfMovingContactMailToSpam(contactModel: ContactModel, ma
 		confirmActionText: "deleteContacts_msg",
 	}
 
-	showContactSelectionDialog(attrs, matchingContacts, async (dialog: Dialog, selectedContacts: tutanotaTypeRefs.Contact[]) => {
+	showContactSelectionDialog(attrs, matchingContacts, async (dialog: Dialog, selectedContacts: Contact[]) => {
 		showProgressDialog("pleaseWait_msg", contactModel.eraseContacts(selectedContacts))
 		dialog.close()
 	})
@@ -258,7 +258,7 @@ export async function moveMails({ mailModel, mailIds, targetFolder, moveMode, ma
 	}
 }
 
-async function runPostMoveActions(mailModel: MailModel, mailboxModel: MailboxModel, undoModel: UndoModel, movedMails: readonly tutanotaTypeRefs.MovedMails[]) {
+async function runPostMoveActions(mailModel: MailModel, mailboxModel: MailboxModel, undoModel: UndoModel, movedMails: readonly MovedMails[]) {
 	// With move we only have two cases: either we move all emails that are in one mailbox to a specific folder or
 	// we are moving emails in different mailboxes to respective mailSets of the same type (e.g. user moves some emails
 	// in search into spam, mails of each mailbox go into their own spam folder).
@@ -391,7 +391,7 @@ export async function simpleMoveToSystemFolder(
 		warnUsersIfMovingContactMailToSpam(contactModel, mailModel, mailIds)
 	}
 
-	let movedMails: tutanotaTypeRefs.MovedMails[]
+	let movedMails: MovedMails[]
 	try {
 		movedMails = await mailModel.simpleMoveMails(mailIds, targetFolder)
 	} catch (e) {
@@ -553,11 +553,7 @@ function createInlineImageReference(file: DataFile, cid: string): InlineImageRef
 	}
 }
 
-export async function loadInlineImages(
-	fileController: FileController,
-	attachments: Array<tutanotaTypeRefs.File>,
-	referencedCids: Array<string>,
-): Promise<InlineImages> {
+export async function loadInlineImages(fileController: FileController, attachments: Array<File>, referencedCids: Array<string>): Promise<InlineImages> {
 	const filesToLoad = getReferencedAttachments(attachments, referencedCids)
 	const inlineImages = new Map()
 	return promiseMap(filesToLoad, async (file) => {
@@ -569,7 +565,7 @@ export async function loadInlineImages(
 	}).then(() => inlineImages)
 }
 
-export function getReferencedAttachments(attachments: Array<tutanotaTypeRefs.File>, referencedCids: Array<string>): Array<tutanotaTypeRefs.File> {
+export function getReferencedAttachments(attachments: Array<File>, referencedCids: Array<string>): Array<File> {
 	return attachments.filter((file) => referencedCids.find((rcid) => file.cid === rcid))
 }
 
@@ -891,7 +887,7 @@ export function showLabelsPopup(
 // A temporary solution, we should try to use non-modal progress indicators
 export async function showDownloadProgressDialog(
 	transferProgressDispatcher: TransferProgressDispatcher,
-	files: readonly tutanotaTypeRefs.File[],
+	files: readonly File[],
 	downloadReturn: DownloadReturn,
 ): Promise<unknown> {
 	const progressStream = stream(0)

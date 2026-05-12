@@ -75,7 +75,7 @@ export class MultiItemViewer<T> implements Component<MultiItemViewerAttrs<T>> {
 	}
 }
 
-export function getMailSelectionMessage(selectedEntities: ReadonlyArray<tutanotaTypeRefs.Mail>): Translation {
+export function getMailSelectionMessage(selectedEntities: ReadonlyArray<Mail>): Translation {
 	let nbrOfSelectedMails = selectedEntities.length
 	let isConversationViewDisabled = deviceConfig.getConversationViewShowOnlySelectedMail()
 

@@ -20,7 +20,7 @@ export class UpdateColorCustomizationNews implements NewsListItem {
 		return this.userController.isGlobalAdmin() && this.userController.isWhitelabelAccount()
 	}
 
-	render(newsId: tutanotaTypeRefs.NewsId, dialog: Dialog): Children {
+	render(newsId: NewsId, dialog: Dialog): Children {
 		const acknowledge = () => {
 			this.newsModel.acknowledgeNews(newsId.newsItemId).then(m.redraw)
 		}

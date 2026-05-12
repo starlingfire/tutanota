@@ -255,7 +255,7 @@ function handleImportError() {
 
 	showingImportError = true
 	const message =
-		"There was an error while loading part of the app. It might be that you are local-store, running an outdated version, or your browser is blocking the request."
+		"There was an error while loading part of the app. It might be that you are offline, running an outdated version, or your browser is blocking the request."
 	Dialog.choice(lang.makeTranslation("error_msg", message), [
 		{
 			text: "close_alt",

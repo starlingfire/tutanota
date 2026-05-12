@@ -47,7 +47,7 @@ async function getParsedEvent(fileData: DataFile): Promise<ParsedIcalFileContent
 	}
 }
 
-export async function getEventsFromFile(file: tutanotaTypeRefs.File): Promise<ParsedIcalFileContent> {
+export async function getEventsFromFile(file: File): Promise<ParsedIcalFileContent> {
 	const dataFile = await locator.fileController.getAsDataFile(file)
 	return getParsedEvent(dataFile)
 }
@@ -57,7 +57,7 @@ export async function getEventsFromFile(file: tutanotaTypeRefs.File): Promise<Pa
  * any calendar (because it has not been stored yet, e.g. in case of invite)
  * the given event is returned.
  */
-export async function getLatestEvent(event: IcsCalendarEvent): Promise<tutanotaTypeRefs.CalendarEvent> {
+export async function getLatestEvent(event: IcsCalendarEvent): Promise<CalendarEvent> {
 	const uid = event.uid
 	const fromIcsCalendarEvent = makeCalendarEventFromIcsCalendarEvent(event)
 	if (uid == null) {
@@ -94,7 +94,7 @@ export class CalendarInviteHandler {
 		private readonly calendarModel: CalendarModel,
 		private readonly logins: LoginController,
 		private readonly calendarNotificationSender: CalendarNotificationSender,
-		private sendMailModelFactory: (mailboxDetails: MailboxDetail, mailboxProperties: tutanotaTypeRefs.MailboxProperties) => Promise<SendMailModel>,
+		private sendMailModelFactory: (mailboxDetails: MailboxDetail, mailboxProperties: MailboxProperties) => Promise<SendMailModel>,
 	) {}
 
 	/**
@@ -107,10 +107,10 @@ export class CalendarInviteHandler {
 	 * @param comment
 	 */
 	async replyToEventInvitation(
-		event: tutanotaTypeRefs.CalendarEvent,
-		attendee: tutanotaTypeRefs.CalendarEventAttendee,
+		event: CalendarEvent,
+		attendee: CalendarEventAttendee,
 		decision: CalendarAttendeeStatus,
-		previousMail: tutanotaTypeRefs.Mail | null,
+		previousMail: Mail | null,
 		mailboxDetails: MailboxDetail | null,
 		comment?: string,
 	): Promise<ReplyResult> {
@@ -163,12 +163,7 @@ export class CalendarInviteHandler {
 		}
 
 		if (eventClone.uid) {
-			return await this.handleCalendarEventAfterUserReply(
-				eventClone as Require<"uid", tutanotaTypeRefs.CalendarEvent>,
-				event.recurrenceId,
-				decision,
-				sender,
-			)
+			return await this.handleCalendarEventAfterUserReply(eventClone as Require<"uid", CalendarEvent>, event.recurrenceId, decision, sender)
 		}
 
 		return ReplyResult.ReplySent
@@ -189,7 +184,7 @@ export class CalendarInviteHandler {
 	}
 
 	private async getResponseModelForMail(
-		previousMail: tutanotaTypeRefs.Mail | null,
+		previousMail: Mail | null,
 		mailboxDetails: MailboxDetail,
 		responder: string,
 		responseDecision: CalendarAttendeeStatus,
@@ -229,7 +224,7 @@ export class CalendarInviteHandler {
 	}
 
 	private async handleCalendarEventAfterUserReply(
-		eventUserIsReplyingTo: Require<"uid", tutanotaTypeRefs.CalendarEvent>,
+		eventUserIsReplyingTo: Require<"uid", CalendarEvent>,
 		originalEventOccurrence: Date | null,
 		usersDecision: CalendarAttendeeStatus,
 		sender: string,
@@ -249,7 +244,7 @@ export class CalendarInviteHandler {
 		return ReplyResult.ReplySent
 	}
 	private async handleInvitationForExistingEntries(
-		eventUserIsReplyingTo: Require<"uid", tutanotaTypeRefs.CalendarEvent>,
+		eventUserIsReplyingTo: Require<"uid", CalendarEvent>,
 		dbEvents: CalendarEventUidIndexEntry | null,
 		originalEventOccurrence: Date | null,
 		sender: string,

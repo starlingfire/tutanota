@@ -132,7 +132,7 @@ export class UserFacade extends LoggedInUserProvider {
 
 	getCurrentUserGroupKey(): VersionedKey {
 		// the userGroupKey is always written after the login to this.currentUserGroupKey
-		//if the user has only logged in local-store this has not happened
+		//if the user has only logged in offline this has not happened
 		const currentUserGroupKey = this.keyCache.getCurrentUserGroupKey()
 		if (currentUserGroupKey == null) {
 			if (this.isPartiallyLoggedIn()) {
@@ -241,8 +241,8 @@ export class UserFacade extends LoggedInUserProvider {
 				}
 			}
 		} catch (e) {
-			// this may happen during local-store storage synchronisation when the event queue contains user group key rotation and a password change.
-			// We can ignore this error as we already have the latest user group key after connecting the local-store client
+			// this may happen during offline storage synchronisation when the event queue contains user group key rotation and a password change.
+			// We can ignore this error as we already have the latest user group key after connecting the offline client
 			console.log(`Could not decrypt userGroupKeyUpdate`, e)
 			return
 		}

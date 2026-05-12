@@ -141,7 +141,7 @@ export class AttendeeListEditor implements Component<AttendeeListEditorAttrs> {
 							} else {
 								const name = contact != null ? getContactDisplayName(contact) : ""
 								const cleanAddress = cleanMailAddress(address)
-								whoModel.addAttendee(tutanotaTypeRefs.createEncryptedMailAddress({ address: cleanAddress, name }))
+								whoModel.addAttendee(createEncryptedMailAddress({ address: cleanAddress, name }))
 							}
 						},
 						search: recipientsSearch,

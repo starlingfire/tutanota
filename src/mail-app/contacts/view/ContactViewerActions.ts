@@ -4,7 +4,7 @@ import { IconButton } from "../../../ui/base/IconButton.js"
 import { Icons } from "../../../ui/base/icons/Icons.js"
 import { keyManager, Shortcut } from "../../../ui/utils/KeyManager.js"
 import { Keys } from "@tutao/app-env"
-type Contact = tutanotaTypeRefs.Contact
+type Contact = Contact
 export interface ContactViewToolbarAttrs {
 	contacts: Contact[]
 	onEdit: (contact: Contact) => unknown

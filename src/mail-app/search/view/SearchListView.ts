@@ -39,10 +39,10 @@ export class SearchResultListEntry {
 export interface SearchListViewAttrs {
 	listModel: ListElementListModel<SearchResultListEntry>
 	onSingleSelection: (item: SearchResultListEntry) => unknown
-	currentType: TypeRef<tutanotaTypeRefs.Mail | tutanotaTypeRefs.Contact | tutanotaTypeRefs.CalendarEvent>
+	currentType: TypeRef<Mail | Contact | CalendarEvent>
 	isFreeAccount: boolean
 	cancelCallback: () => unknown | null
-	getLabelsForMail: (mail: tutanotaTypeRefs.Mail) => tutanotaTypeRefs.MailSet[]
+	getLabelsForMail: (mail: Mail) => MailSet[]
 	highlightedStrings: readonly SearchToken[]
 	availableCalendars: ReadonlyArray<CalendarInfoBase>
 	indexStateStream: Stream<SearchIndexStateInfo>
@@ -115,7 +115,7 @@ export class SearchListView implements Component<SearchListViewAttrs> {
 	}
 
 	private endOfListRender(attrs: SearchListViewAttrs): Children {
-		if (!isSameTypeRef(attrs.currentType, tutanotaTypeRefs.MailTypeRef)) {
+		if (!isSameTypeRef(attrs.currentType, MailTypeRef)) {
 			// We only want to show these messages in mail search for now, though this may change in the future
 			return null
 		}
@@ -193,16 +193,16 @@ export class SearchListView implements Component<SearchListViewAttrs> {
 		)
 	}
 
-	private getRenderItems(type: TypeRef<tutanotaTypeRefs.Mail | tutanotaTypeRefs.Contact | tutanotaTypeRefs.CalendarEvent>): {
+	private getRenderItems(type: TypeRef<Mail | Contact | CalendarEvent>): {
 		icon: Icons
 		renderConfig: RenderConfig<SearchResultListEntry, SearchResultListRow>
 	} {
-		if (isSameTypeRef(type, tutanotaTypeRefs.ContactTypeRef)) {
+		if (isSameTypeRef(type, ContactTypeRef)) {
 			return {
 				icon: Icons.PeopleFilled,
 				renderConfig: this.contactRenderConfig,
 			}
-		} else if (isSameTypeRef(type, tutanotaTypeRefs.CalendarEventTypeRef)) {
+		} else if (isSameTypeRef(type, CalendarEventTypeRef)) {
 			return {
 				icon: Icons.CalendarFilled,
 				renderConfig: this.calendarRenderConfig,

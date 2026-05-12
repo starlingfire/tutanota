@@ -14,7 +14,7 @@ export enum EventImportRejectionReason {
 }
 
 export type EventAlarmsTuple = {
-	event: tutanotaTypeRefs.CalendarEvent
+	event: CalendarEvent
 	alarms: ReadonlyArray<AlarmInfoTemplate>
 }
 
@@ -33,7 +33,7 @@ export type IcsCalendarEvent = {
 	recurrenceId: null | Date
 	repeatRule: StrippedRepeatRule | null
 	attendees: Array<StrippedCalendarEventAttendee> | null
-	organizer: Stripped<tutanotaTypeRefs.EncryptedMailAddress> | null
+	organizer: Stripped<EncryptedMailAddress> | null
 }
 export type ParsedEvent = {
 	icsCalendarEvent: IcsCalendarEvent
@@ -45,23 +45,20 @@ export type ParsedCalendarData = {
 }
 
 export type StrippedCalendarEventAttendee = Stripped<
-	Omit<tutanotaTypeRefs.CalendarEventAttendee, "address"> & {
-		address: Stripped<tutanotaTypeRefs.EncryptedMailAddress>
+	Omit<CalendarEventAttendee, "address"> & {
+		address: Stripped<EncryptedMailAddress>
 	}
 >
 
 export type StrippedRepeatRule = Stripped<
-	Omit<tutanotaTypeRefs.CalendarRepeatRule, "excludedDates" | "advancedRules"> & {
+	Omit<CalendarRepeatRule, "excludedDates" | "advancedRules"> & {
 		excludedDates: Stripped<sysTypeRefs.DateWrapper>[]
-		advancedRules: Stripped<tutanotaTypeRefs.AdvancedRepeatRule>[]
+		advancedRules: Stripped<AdvancedRepeatRule>[]
 	}
 >
 
 /** check if the event should be skipped because it's invalid or already imported. if not, add it to the map. */
-function shouldBeSkipped(
-	event: tutanotaTypeRefs.CalendarEvent,
-	instanceIdentifierToEventMap: Map<string, tutanotaTypeRefs.CalendarEvent>,
-): EventImportRejectionReason | null {
+function shouldBeSkipped(event: CalendarEvent, instanceIdentifierToEventMap: Map<string, CalendarEvent>): EventImportRejectionReason | null {
 	if (!event.uid) {
 		// should not happen because calendar parser will generate uids if they do not exist
 		throw new Error("Uid is not set for imported event")
@@ -86,21 +83,21 @@ function shouldBeSkipped(
 
 /** we try to enforce that each calendar only contains each uid once, but we need to take into consideration
  * that altered instances have the same uid as their progenitor.*/
-function makeInstanceIdentifier(event: tutanotaTypeRefs.CalendarEvent): string {
+function makeInstanceIdentifier(event: CalendarEvent): string {
 	return `${event.uid}-${event.recurrenceId?.getTime() ?? "progenitor"}`
 }
 
-export type RejectedEvents = Map<EventImportRejectionReason, Array<tutanotaTypeRefs.CalendarEvent>>
+export type RejectedEvents = Map<EventImportRejectionReason, Array<CalendarEvent>>
 
-export function makeCalendarEventFromIcsCalendarEvent(icsCalendarEvent: Readonly<IcsCalendarEvent>): tutanotaTypeRefs.CalendarEvent {
+export function makeCalendarEventFromIcsCalendarEvent(icsCalendarEvent: Readonly<IcsCalendarEvent>): CalendarEvent {
 	const rrule = icsCalendarEvent.repeatRule
-	const repeatRule = rrule ? tutanotaTypeRefs.createCalendarRepeatRule(fromStrippedRepeatRule(rrule)) : null
+	const repeatRule = rrule ? createCalendarRepeatRule(fromStrippedRepeatRule(rrule)) : null
 
 	const attendees = icsCalendarEvent.attendees
-		? icsCalendarEvent.attendees.map((attendee) => tutanotaTypeRefs.createCalendarEventAttendee(fromStrippedCalendarEventAttendee(attendee)))
+		? icsCalendarEvent.attendees.map((attendee) => createCalendarEventAttendee(fromStrippedCalendarEventAttendee(attendee)))
 		: []
 
-	const organizer = icsCalendarEvent.organizer ? tutanotaTypeRefs.createEncryptedMailAddress(icsCalendarEvent.organizer) : null
+	const organizer = icsCalendarEvent.organizer ? createEncryptedMailAddress(icsCalendarEvent.organizer) : null
 
 	const additionalValues = {
 		hashedUid: null,
@@ -109,13 +106,13 @@ export function makeCalendarEventFromIcsCalendarEvent(icsCalendarEvent: Readonly
 		pendingInvitation: false,
 		alarmInfos: [],
 	}
-	const calendarEvent: StrippedEntity<tutanotaTypeRefs.CalendarEvent> = Object.assign({}, icsCalendarEvent, additionalValues, {
+	const calendarEvent: StrippedEntity<CalendarEvent> = Object.assign({}, icsCalendarEvent, additionalValues, {
 		repeatRule,
 		organizer,
 		attendees,
-	}) satisfies Stripped<tutanotaTypeRefs.CalendarEvent>
+	}) satisfies Stripped<CalendarEvent>
 
-	return tutanotaTypeRefs.createCalendarEvent(calendarEvent)
+	return createCalendarEvent(calendarEvent)
 }
 
 /** sort the parsed events into the ones we want to create and the ones we want to reject (stating a rejection reason)
@@ -123,8 +120,8 @@ export function makeCalendarEventFromIcsCalendarEvent(icsCalendarEvent: Readonly
  * the calendarGroupRoot and the long/short event status */
 export function sortOutParsedEvents(
 	parsedEvents: ParsedEvent[],
-	existingEvents: Array<tutanotaTypeRefs.CalendarEvent>,
-	calendarGroupRoot: tutanotaTypeRefs.CalendarGroupRoot,
+	existingEvents: Array<CalendarEvent>,
+	calendarGroupRoot: CalendarGroupRoot,
 	zone: string,
 ): {
 	rejectedEvents: RejectedEvents
@@ -150,10 +147,10 @@ export function sortOutParsedEvents(
 	}
 
 	const rejectedEvents: RejectedEvents = new Map()
-	const eventsForCreation: Array<{ event: tutanotaTypeRefs.CalendarEvent; alarms: Array<AlarmInfoTemplate> }> = []
+	const eventsForCreation: Array<{ event: CalendarEvent; alarms: Array<AlarmInfoTemplate> }> = []
 	for (const [_, flatParsedEvents] of groupBy(parsedEvents, (e) => e.icsCalendarEvent.uid)) {
-		let progenitor: { event: tutanotaTypeRefs.CalendarEvent; alarms: Array<AlarmInfoTemplate> } | null = null
-		let alteredInstances: Array<{ event: tutanotaTypeRefs.CalendarEvent; alarms: Array<AlarmInfoTemplate> }> = []
+		let progenitor: { event: CalendarEvent; alarms: Array<AlarmInfoTemplate> } | null = null
+		let alteredInstances: Array<{ event: CalendarEvent; alarms: Array<AlarmInfoTemplate> }> = []
 
 		for (const { icsCalendarEvent, alarms } of flatParsedEvents) {
 			if (flatParsedEvents.length > 1) console.warn("[ImportExportUtils] Found events with same uid: flatParsedEvents with more than one entry")
@@ -216,7 +213,7 @@ export function sortOutParsedEvents(
  * Looks for the progenitor of an altered instance inside a given event list and
  * updates only the progenitor in place with the excluded instance.
  */
-function treatProgenitorExcludedDates(alteredInstance: tutanotaTypeRefs.CalendarEvent, events: tutanotaTypeRefs.CalendarEvent[]) {
+function treatProgenitorExcludedDates(alteredInstance: CalendarEvent, events: CalendarEvent[]) {
 	if (alteredInstance.recurrenceId == null) {
 		throw Error(`Tried to handle an excluded date without recurrence id`)
 	}
@@ -265,7 +262,7 @@ export function normalizeCalendarUrl(url: string): string {
 	return url.replace(/^webcal[s]?:\/\//, "https://")
 }
 
-export function shallowIsSameEvent(eventA: tutanotaTypeRefs.CalendarEvent | IcsCalendarEvent, eventB: tutanotaTypeRefs.CalendarEvent | IcsCalendarEvent) {
+export function shallowIsSameEvent(eventA: CalendarEvent | IcsCalendarEvent, eventB: CalendarEvent | IcsCalendarEvent) {
 	const sameUid = eventA.uid === eventB.uid
 	const sameSequence = eventA.sequence === eventB.sequence
 	const sameRecurrenceId = eventA.recurrenceId?.getTime() === eventB.recurrenceId?.getTime()
@@ -273,7 +270,7 @@ export function shallowIsSameEvent(eventA: tutanotaTypeRefs.CalendarEvent | IcsC
 	return sameUid && sameSequence && sameRecurrenceId
 }
 
-export function eventHasSameFields(a: tutanotaTypeRefs.CalendarEvent, b: tutanotaTypeRefs.CalendarEvent) {
+export function eventHasSameFields(a: CalendarEvent, b: CalendarEvent) {
 	const rruleA = createStrippedRepeatRule(a.repeatRule)
 	const rruleB = createStrippedRepeatRule(b.repeatRule)
 	const attendeesA = createStrippedAttendees(a.attendees)
@@ -295,7 +292,7 @@ export function eventHasSameFields(a: tutanotaTypeRefs.CalendarEvent, b: tutanot
 	)
 }
 
-export function createStrippedRepeatRule(repeatRule: tutanotaTypeRefs.CalendarRepeatRule | null): StrippedRepeatRule | null {
+export function createStrippedRepeatRule(repeatRule: CalendarRepeatRule | null): StrippedRepeatRule | null {
 	if (!repeatRule) {
 		return null
 	}
@@ -319,8 +316,8 @@ export function createStrippedRepeatRule(repeatRule: tutanotaTypeRefs.CalendarRe
 	}
 }
 
-export function createStrippedAttendees(attendees: tutanotaTypeRefs.CalendarEventAttendee[]): StrippedCalendarEventAttendee[] {
-	return attendees.map((attendee: tutanotaTypeRefs.CalendarEventAttendee) => {
+export function createStrippedAttendees(attendees: CalendarEventAttendee[]): StrippedCalendarEventAttendee[] {
+	return attendees.map((attendee: CalendarEventAttendee) => {
 		return {
 			status: attendee.status,
 			address: createStrippedMailAddress(attendee.address)!,
@@ -328,7 +325,7 @@ export function createStrippedAttendees(attendees: tutanotaTypeRefs.CalendarEven
 	})
 }
 
-export function createStrippedMailAddress(mailAddress: tutanotaTypeRefs.EncryptedMailAddress | null): Stripped<tutanotaTypeRefs.EncryptedMailAddress> | null {
+export function createStrippedMailAddress(mailAddress: EncryptedMailAddress | null): Stripped<EncryptedMailAddress> | null {
 	if (!mailAddress) {
 		return null
 	}
@@ -339,7 +336,7 @@ export function createStrippedMailAddress(mailAddress: tutanotaTypeRefs.Encrypte
 	}
 }
 
-export function fromStrippedRepeatRule(repeatRule: StrippedRepeatRule): StrippedEntity<tutanotaTypeRefs.CalendarRepeatRule> {
+export function fromStrippedRepeatRule(repeatRule: StrippedRepeatRule): StrippedEntity<CalendarRepeatRule> {
 	return {
 		frequency: repeatRule.frequency,
 		endType: repeatRule.endType,
@@ -349,17 +346,15 @@ export function fromStrippedRepeatRule(repeatRule: StrippedRepeatRule): Stripped
 		excludedDates: repeatRule.excludedDates.map(function (values: StrippedEntity<sysTypeRefs.DateWrapper>): sysTypeRefs.DateWrapper {
 			return sysTypeRefs.createDateWrapper(values)
 		}),
-		advancedRules: repeatRule.advancedRules.map(function (values): tutanotaTypeRefs.AdvancedRepeatRule {
-			return tutanotaTypeRefs.createAdvancedRepeatRule(values)
+		advancedRules: repeatRule.advancedRules.map(function (values): AdvancedRepeatRule {
+			return createAdvancedRepeatRule(values)
 		}),
 	}
 }
 
-export function fromStrippedCalendarEventAttendee(
-	strippedCalendarEventAttendee: StrippedCalendarEventAttendee,
-): StrippedEntity<tutanotaTypeRefs.CalendarEventAttendee> {
+export function fromStrippedCalendarEventAttendee(strippedCalendarEventAttendee: StrippedCalendarEventAttendee): StrippedEntity<CalendarEventAttendee> {
 	return {
-		address: tutanotaTypeRefs.createEncryptedMailAddress(strippedCalendarEventAttendee.address),
+		address: createEncryptedMailAddress(strippedCalendarEventAttendee.address),
 		status: strippedCalendarEventAttendee.status,
 	}
 }

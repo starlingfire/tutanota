@@ -23,7 +23,7 @@ import { ButtonSize } from "../../ui/base/ButtonSize.js"
  *  Editor to edit / add a knowledgeBase entry
  *  Returned promise resolves when the dialog closes
  */
-export function showKnowledgeBaseEditor(entry: tutanotaTypeRefs.KnowledgeBaseEntry | null, templateGroupRoot: tutanotaTypeRefs.TemplateGroupRoot): void {
+export function showKnowledgeBaseEditor(entry: KnowledgeBaseEntry | null, templateGroupRoot: TemplateGroupRoot): void {
 	const { entityClient } = locator
 	const editorModel = new KnowledgeBaseEditorModel(entry, templateGroupRoot, entityClient)
 
@@ -128,7 +128,7 @@ class KnowledgeBaseEditor implements Component<KnowledgeBaseEditorModel> {
 	}
 }
 
-function createTemplateLink(template: tutanotaTypeRefs.EmailTemplate): string {
+function createTemplateLink(template: EmailTemplate): string {
 	const listId = listIdPart(getLetId(template))
 	const elementId = elementIdPart(getLetId(template))
 	return `<a href="tutatemplate:${listId}/${elementId}">${TEMPLATE_SHORTCUT_PREFIX + template.tag}</a>`

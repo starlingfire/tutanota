@@ -114,7 +114,7 @@ export class UserManagementFacade {
 		)
 		await this.operationProgressTracker.onProgress(operationId, ((userIndex + 0.8) / overallNbrOfUsersToCreate) * 100)
 
-		let data = tutanotaTypeRefs.createUserAccountCreateData({
+		let data = createUserAccountCreateData({
 			date: Const.CURRENT_DATE,
 			userGroupData: userGroupData,
 			userData: await this.generateUserAccountData(
@@ -149,7 +149,7 @@ export class UserManagementFacade {
 		passphrase: string,
 		userName: string,
 		recoverData: RecoverData,
-	): Promise<tutanotaTypeRefs.UserAccountUserData> {
+	): Promise<UserAccountUserData> {
 		const kdfType = DEFAULT_KDF_TYPE
 		const salt = generateRandomSalt()
 		const userPassphraseKey = await this.loginFacade.deriveUserPassphraseKey({ kdfType, passphrase, salt })
@@ -179,7 +179,7 @@ export class UserManagementFacade {
 		const fileEncFileSystemSessionKey = _encryptKeyWithVersionedKey(fileGroupKey, fileSystemSessionKey)
 		const mailEncMailBoxSessionKey = _encryptKeyWithVersionedKey(mailGroupKey, mailboxSessionKey)
 
-		return tutanotaTypeRefs.createUserAccountUserData({
+		return createUserAccountUserData({
 			mailAddress: mailAddress,
 			encryptedName: _encryptString(userGroupInfoSessionKey, userName),
 			salt: salt,

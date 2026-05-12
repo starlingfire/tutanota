@@ -46,7 +46,7 @@ export class OfflineStorageMailIndexerBackend implements MailIndexerBackend {
 		await this.persistence.storeMailData([mailData])
 	}
 
-	async onPartialMailUpdated(mail: tutanotaTypeRefs.Mail): Promise<void> {
+	async onPartialMailUpdated(mail: Mail): Promise<void> {
 		await this.persistence.updateMailLocation(mail)
 	}
 

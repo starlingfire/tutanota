@@ -96,11 +96,11 @@ export const enum SendAtStatus {
 }
 
 export type InitAsResponseArgs = {
-	previousMail: tutanotaTypeRefs.Mail
+	previousMail: Mail
 	conversationType: ConversationType
 	senderMailAddress: string
 	recipients: Recipients
-	attachments: tutanotaTypeRefs.File[]
+	attachments: File[]
 	subject: string
 	bodyText: string
 	replyTos: RecipientList
@@ -112,11 +112,11 @@ type InitArgs = {
 	bodyText: string
 	recipients: Recipients
 	confidential: boolean | null
-	draft?: tutanotaTypeRefs.Mail | null
+	draft?: Mail | null
 	senderMailAddress?: string
 	attachments?: ReadonlyArray<Attachment>
 	replyTos?: RecipientList
-	previousMail?: tutanotaTypeRefs.Mail | null
+	previousMail?: Mail | null
 	previousMessageId?: string | null
 	initialChangedState: boolean | null
 }
@@ -132,7 +132,7 @@ export class SendMailModel {
 	loadedInlineImages: InlineImages = new Map()
 
 	// Isn't private because used by MinimizedEditorOverlay, refactor?
-	draft: tutanotaTypeRefs.Mail | null = null
+	draft: Mail | null = null
 	private conversationType: ConversationType = ConversationType.NEW
 	private subject: string = ""
 	private body: string = ""
@@ -149,7 +149,7 @@ export class SendMailModel {
 	// only needs to be the correct value if this is a new email. if we are editing a draft, conversationType is not used
 	private previousMessageId: Id | null = null
 
-	private previousMail: tutanotaTypeRefs.Mail | null = null
+	private previousMail: Mail | null = null
 	private selectedNotificationLanguage: string
 	private availableNotificationTemplateLanguages: Array<Language> = []
 	private mailChangedAt: number = 0
@@ -185,9 +185,9 @@ export class SendMailModel {
 		public readonly mailboxDetails: MailboxDetail,
 		private readonly recipientsModel: RecipientsModel,
 		private readonly dateProvider: DateProvider,
-		private mailboxProperties: tutanotaTypeRefs.MailboxProperties,
+		private mailboxProperties: MailboxProperties,
 		private readonly autosaveFacade: AutosaveFacade,
-		private readonly needNewDraft: (mail: tutanotaTypeRefs.Mail) => Promise<boolean>,
+		private readonly needNewDraft: (mail: Mail) => Promise<boolean>,
 		private readonly syncTracker: SyncTracker,
 		readonly undoModel: UndoModel | null,
 	) {
@@ -233,7 +233,7 @@ export class SendMailModel {
 		return !this.mailboxDetails.mailGroup.user
 	}
 
-	getPreviousMail(): tutanotaTypeRefs.Mail | null {
+	getPreviousMail(): Mail | null {
 		return this.previousMail
 	}
 
@@ -450,7 +450,7 @@ export class SendMailModel {
 		const { previousMail, conversationType, senderMailAddress, recipients, attachments, subject, bodyText, replyTos } = args
 		let previousMessageId: string | null = null
 		await this.entity
-			.load(tutanotaTypeRefs.ConversationEntryTypeRef, previousMail.conversationEntry)
+			.load(ConversationEntryTypeRef, previousMail.conversationEntry)
 			.then((ce) => {
 				previousMessageId = ce.messageId
 			})
@@ -479,25 +479,25 @@ export class SendMailModel {
 	}
 
 	async initWithDraft(
-		draft: tutanotaTypeRefs.Mail,
-		draftDetails: tutanotaTypeRefs.MailDetails,
-		conversationEntry: tutanotaTypeRefs.ConversationEntry,
+		draft: Mail,
+		draftDetails: MailDetails,
+		conversationEntry: ConversationEntry,
 		attachments: Attachment[],
 		inlineImages: InlineImages,
 	): Promise<SendMailModel> {
 		this.startInit()
 
 		let previousMessageId: string | null = null
-		let previousMail: tutanotaTypeRefs.Mail | null = null
+		let previousMail: Mail | null = null
 
 		const conversationType = downcast<ConversationType>(conversationEntry.conversationType)
 
 		if (conversationEntry.previous) {
 			try {
-				const previousEntry = await this.entity.load(tutanotaTypeRefs.ConversationEntryTypeRef, conversationEntry.previous)
+				const previousEntry = await this.entity.load(ConversationEntryTypeRef, conversationEntry.previous)
 				previousMessageId = previousEntry.messageId
 				if (previousEntry.mail) {
-					previousMail = await this.entity.load(tutanotaTypeRefs.MailTypeRef, previousEntry.mail)
+					previousMail = await this.entity.load(MailTypeRef, previousEntry.mail)
 				}
 			} catch (e) {
 				if (e instanceof restError.NotFoundError) {
@@ -801,11 +801,11 @@ export class SendMailModel {
 		return getSenderName(this.mailboxProperties, this.senderAddress) ?? ""
 	}
 
-	getDraft(): Readonly<tutanotaTypeRefs.Mail> | null {
+	getDraft(): Readonly<Mail> | null {
 		return this.draft
 	}
 
-	private async updateDraft(body: string, attachments: ReadonlyArray<Attachment> | null, draft: tutanotaTypeRefs.Mail): Promise<tutanotaTypeRefs.Mail> {
+	private async updateDraft(body: string, attachments: ReadonlyArray<Attachment> | null, draft: Mail): Promise<Mail> {
 		return this.mailFacade
 			.updateDraft({
 				subject: this.getSubject(),
@@ -833,7 +833,7 @@ export class SendMailModel {
 			)
 	}
 
-	private async createDraft(body: string, attachments: ReadonlyArray<Attachment> | null, mailMethod: MailMethod): Promise<tutanotaTypeRefs.Mail> {
+	private async createDraft(body: string, attachments: ReadonlyArray<Attachment> | null, mailMethod: MailMethod): Promise<Mail> {
 		return this.mailFacade.createDraft({
 			subject: this.getSubject(),
 			bodyText: body,
@@ -1018,11 +1018,7 @@ export class SendMailModel {
 
 			// The draft might have been moved, sent, or scheduled from another client
 			// So load up-to-date mail when checking if a new draft is needed
-			if (
-				this.hasMailChanged() ||
-				this.draft == null ||
-				(await this.needNewDraft(await this.entity.load(tutanotaTypeRefs.MailTypeRef, this.draft._id)))
-			) {
+			if (this.hasMailChanged() || this.draft == null || (await this.needNewDraft(await this.entity.load(MailTypeRef, this.draft._id)))) {
 				// Don't save unnecessarily.
 				await this.saveDraft(true, mailMethod)
 			}
@@ -1191,14 +1187,14 @@ export class SendMailModel {
 
 			// the draft might have been moved, sent, or scheduled from another client.
 			// Load up-to-date mail when checking if a new draft is needed
-			const upToDateDraft = this.draft && (await this.entity.load(tutanotaTypeRefs.MailTypeRef, this.draft._id))
+			const upToDateDraft = this.draft && (await this.entity.load(MailTypeRef, this.draft._id))
 			this.draft =
 				upToDateDraft == null || (await this.needNewDraft(upToDateDraft))
 					? await this.createDraft(body, attachments, mailMethod)
 					: await this.updateDraft(body, attachments, upToDateDraft)
 
 			const attachmentIds = await this.mailFacade.getAttachmentIds(this.draft)
-			const newAttachments = await promiseMap(attachmentIds, (fileId) => this.entity.load<tutanotaTypeRefs.File>(tutanotaTypeRefs.FileTypeRef, fileId), {
+			const newAttachments = await promiseMap(attachmentIds, (fileId) => this.entity.load<File>(FileTypeRef, fileId), {
 				concurrency: 5,
 			})
 
@@ -1342,11 +1338,11 @@ export class SendMailModel {
 		let contactId: IdTuple = [neverNull(instanceListId), instanceId]
 		let changed = false
 
-		if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.ContactTypeRef, update)) {
+		if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update)) {
 			await this.recipientsResolved.getAsync()
 
 			if (operation === OperationType.UPDATE) {
-				const contact = await this.entity.load(tutanotaTypeRefs.ContactTypeRef, contactId)
+				const contact = await this.entity.load(ContactTypeRef, contactId)
 
 				for (const fieldType of typedValues(RecipientField)) {
 					const matching = this.getRecipientList(fieldType).filter((recipient) => recipient.contact && isSameId(recipient.contact._id, contact._id))
@@ -1375,13 +1371,9 @@ export class SendMailModel {
 			}
 		} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerPropertiesTypeRef, update)) {
 			await this.updateAvailableNotificationTemplateLanguages()
-		} else if (entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.MailboxPropertiesTypeRef, update) && operation === OperationType.UPDATE) {
-			this.mailboxProperties = await this.entity.load(tutanotaTypeRefs.MailboxPropertiesTypeRef, update.instanceId)
-		} else if (
-			entityUpdateUtils.isUpdateForTypeRef(tutanotaTypeRefs.MailDetailsDraftTypeRef, update) &&
-			operation === OperationType.UPDATE &&
-			this.draft != null
-		) {
+		} else if (entityUpdateUtils.isUpdateForTypeRef(MailboxPropertiesTypeRef, update) && operation === OperationType.UPDATE) {
+			this.mailboxProperties = await this.entity.load(MailboxPropertiesTypeRef, update.instanceId)
+		} else if (entityUpdateUtils.isUpdateForTypeRef(MailDetailsDraftTypeRef, update) && operation === OperationType.UPDATE && this.draft != null) {
 			const mailDetailsDraftId = assertNotNull(this.draft.mailDetailsDraft)
 			if (isSameId(update.instanceId, elementIdPart(mailDetailsDraftId))) {
 				if (this._draftSavedRecently) {

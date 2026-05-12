@@ -4,6 +4,6 @@ import { sysTypeRefs } from "../../../meta"
 export type TemplateGroupInstance = {
 	group: sysTypeRefs.Group
 	groupInfo: sysTypeRefs.GroupInfo
-	groupRoot: tutanotaTypeRefs.TemplateGroupRoot
+	groupRoot: TemplateGroupRoot
 	groupMembership: sysTypeRefs.GroupMembership
 }

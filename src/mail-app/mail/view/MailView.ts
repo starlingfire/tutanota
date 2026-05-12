@@ -89,8 +89,8 @@ import { MailReportType, MailSetKind, SystemFolderType } from "@tutao/entities/t
 
 assertMainOrNode()
 
-type Mail = tutanotaTypeRefs.Mail
-type MailSet = tutanotaTypeRefs.MailSet
+type Mail = Mail
+type MailSet = MailSet
 /** State persisted between re-creations. */
 export interface MailViewCache {
 	/** The preference for if conversation view was used, so we can reset if it was changed */
@@ -1434,7 +1434,7 @@ export class MailView extends BaseTopLevelView implements TopLevelView<MailViewA
 		await showEditFolderDialog(mailboxDetail, folder, parentFolder)
 	}
 
-	private async showLabelAddDialog(mailbox: tutanotaTypeRefs.MailBox) {
+	private async showLabelAddDialog(mailbox: MailBox) {
 		await showEditLabelDialog(mailbox, this.mailViewModel, null)
 	}
 

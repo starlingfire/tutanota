@@ -80,7 +80,7 @@ export class IndexedDbSearchFacade implements SearchFacade {
 		private readonly userFacade: UserFacade,
 		private readonly db: EncryptedDbWrapper,
 		private readonly mailIndexer: MailIndexer,
-		private readonly contactSuggestionFacade: SuggestionFacade<tutanotaTypeRefs.Contact>,
+		private readonly contactSuggestionFacade: SuggestionFacade<Contact>,
 		browserData: BrowserData,
 		private readonly entityClient: EntityClient,
 		private readonly typeModelResolver: ClientTypeModelResolver,
@@ -116,7 +116,7 @@ export class IndexedDbSearchFacade implements SearchFacade {
 
 			let searchPromise
 
-			if (minSuggestionCount > 0 && isFirstWordSearch && isSameTypeRef(tutanotaTypeRefs.ContactTypeRef, restriction.type)) {
+			if (minSuggestionCount > 0 && isFirstWordSearch && isSameTypeRef(ContactTypeRef, restriction.type)) {
 				let addSuggestionBefore = getPerformanceTimestamp()
 				searchPromise = this.addSuggestions(searchTokens[0], this.contactSuggestionFacade, minSuggestionCount, result).then(() => {
 					if (result.results.length < minSuggestionCount) {
@@ -131,7 +131,7 @@ export class IndexedDbSearchFacade implements SearchFacade {
 						})
 					}
 				})
-			} else if (minSuggestionCount > 0 && !isFirstWordSearch && isSameTypeRef(tutanotaTypeRefs.ContactTypeRef, restriction.type)) {
+			} else if (minSuggestionCount > 0 && !isFirstWordSearch && isSameTypeRef(ContactTypeRef, restriction.type)) {
 				let suggestionToken = neverNull(result.lastReadSearchIndexRow.pop())[0]
 				searchPromise = this.startOrContinueSearch(result).then(() => {
 					// we now filter for the suggestion token manually because searching for suggestions for the last word and reducing the initial search result with them can lead to
@@ -671,7 +671,7 @@ export class IndexedDbSearchFacade implements SearchFacade {
 					// in order to check in which mailSet (folder) a mail is included in.
 					const mails = await Promise.all(
 						intermediateResults.map((intermediateResultId) =>
-							this.entityClient.load(tutanotaTypeRefs.MailTypeRef, intermediateResultId).catch(
+							this.entityClient.load(MailTypeRef, intermediateResultId).catch(
 								ofClass(restError.NotFoundError, () => {
 									console.log(`Could not find updated mail ${JSON.stringify(intermediateResultId)}`)
 									return null

@@ -575,7 +575,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		)
 	}
 
-	private renderContactPreview(contact: tutanotaTypeRefs.Contact) {
+	private renderContactPreview(contact: Contact) {
 		return m(
 			".fill-absolute.flex.col.overflow-y-scroll",
 			m(ContactCardViewer, {
@@ -923,7 +923,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 			}
 
 			const calendarGroup = await calendarModel.createCalendar(getExternalCalendarName(iCalStr), properties.color, [], properties.sourceUrl)
-			const calendarGroupRoot = await locator.entityClient.load(tutanotaTypeRefs.CalendarGroupRootTypeRef, calendarGroup._id)
+			const calendarGroupRoot = await locator.entityClient.load(CalendarGroupRootTypeRef, calendarGroup._id)
 			deviceConfig.updateLastSync(calendarGroup._id)
 
 			let calendarInfo = await this.viewModel.getCalendarModel().getCalendarInfo(calendarGroup._id)
@@ -1038,7 +1038,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		})
 	}
 
-	private async handleEdit(calendarInfo: CalendarInfo, existingGroupSettings?: tutanotaTypeRefs.GroupSettings) {
+	private async handleEdit(calendarInfo: CalendarInfo, existingGroupSettings?: GroupSettings) {
 		showCreateEditCalendarDialog({
 			calendarType: calendarInfo.type,
 			titleTextId: "edit_action",
@@ -1073,12 +1073,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		})
 	}
 
-	private handleModifiedCalendar(
-		dialog: Dialog,
-		properties: CalendarProperties,
-		calendarInfo: CalendarInfo,
-		existingGroupSettings?: tutanotaTypeRefs.GroupSettings,
-	) {
+	private handleModifiedCalendar(dialog: Dialog, properties: CalendarProperties, calendarInfo: CalendarInfo, existingGroupSettings?: GroupSettings) {
 		const { groupInfo, hasMultipleMembers, userIsOwner } = calendarInfo
 		if (userIsOwner) {
 			// if it is a shared calendar and the shared name has been changed the entity needs to be updated
@@ -1087,7 +1082,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		}
 
 		const shouldSyncExternal = !!(existingGroupSettings && hasSourceUrl(existingGroupSettings) && existingGroupSettings.sourceUrl !== properties.sourceUrl)
-		const alarms = properties.alarms.map((alarm) => tutanotaTypeRefs.createDefaultAlarmInfo({ trigger: serializeAlarmInterval(alarm) }))
+		const alarms = properties.alarms.map((alarm) => createDefaultAlarmInfo({ trigger: serializeAlarmInterval(alarm) }))
 		this.viewModel
 			.setCalendarGroupSettings(groupInfo, {
 				color: properties.color,
@@ -1221,7 +1216,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		}
 	}
 
-	private async onEventSelected(selectedEvent: tutanotaTypeRefs.CalendarEvent, domEvent: MouseOrPointerEvent, htmlSanitizerPromise: Promise<HtmlSanitizer>) {
+	private async onEventSelected(selectedEvent: CalendarEvent, domEvent: MouseOrPointerEvent, htmlSanitizerPromise: Promise<HtmlSanitizer>) {
 		const domTarget = domEvent.currentTarget
 
 		if (domTarget == null || !(domTarget instanceof HTMLElement)) {
@@ -1258,23 +1253,19 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		}
 	}
 
-	private duplicateEvent(calendarEvent: tutanotaTypeRefs.CalendarEvent) {
+	private duplicateEvent(calendarEvent: CalendarEvent) {
 		locator.calendarEventPreviewModel(calendarEvent, this.viewModel.calendarInfos, []).then((eventPreviewModel: CalendarEventPreviewViewModel) => {
 			eventPreviewModel?.duplicateEvent()
 		})
 	}
 
-	private openDeletePopup(calendarEvent: tutanotaTypeRefs.CalendarEvent, domEvent: KeyboardEvent) {
+	private openDeletePopup(calendarEvent: CalendarEvent, domEvent: KeyboardEvent) {
 		locator.calendarEventPreviewModel(calendarEvent, this.viewModel.calendarInfos, []).then((eventPreviewModel: CalendarEventPreviewViewModel) => {
 			showDeletePopup(eventPreviewModel, new MouseEvent("click", {}), domEvent.target as HTMLElement)
 		})
 	}
 
-	private async showCalendarEventPopup(
-		selectedEvent: tutanotaTypeRefs.CalendarEvent,
-		eventBubbleRect: PosRect,
-		htmlSanitizerPromise: Promise<HtmlSanitizer>,
-	) {
+	private async showCalendarEventPopup(selectedEvent: CalendarEvent, eventBubbleRect: PosRect, htmlSanitizerPromise: Promise<HtmlSanitizer>) {
 		let getPreviewModel: Promise<CalendarPreviewModels>
 		let popupComponent: CalendarEventPopup | ContactEventPopup
 
@@ -1284,7 +1275,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 				throw new Error(`Trying to open a birthday ${selectedEvent._id} without a contact id`)
 			}
 			const contactId = decodeBase64("utf8", base64ContactId).split("/")
-			const contact = await locator.entityClient.load(tutanotaTypeRefs.ContactTypeRef, [contactId[0], contactId[1]])
+			const contact = await locator.entityClient.load(ContactTypeRef, [contactId[0], contactId[1]])
 			if (!contact) {
 				throw new restError.NotFoundError(`Could not find contact for this birthday event ${selectedEvent._id}`)
 			}
@@ -1300,11 +1291,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		popupComponent.show()
 	}
 
-	private async showCalendarEventPopupAtEvent(
-		selectedEvent: tutanotaTypeRefs.CalendarEvent,
-		target: HTMLElement,
-		htmlSanitizerPromise: Promise<HtmlSanitizer>,
-	) {
+	private async showCalendarEventPopupAtEvent(selectedEvent: CalendarEvent, target: HTMLElement, htmlSanitizerPromise: Promise<HtmlSanitizer>) {
 		const targetRect = target.getBoundingClientRect()
 		const rect = {
 			bottom: targetRect.bottom,
@@ -1366,7 +1353,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		return false
 	}
 
-	private buildActions(calendarInfo: CalendarInfo, userController: UserController, existingGroupSettings?: tutanotaTypeRefs.GroupSettings) {
+	private buildActions(calendarInfo: CalendarInfo, userController: UserController, existingGroupSettings?: GroupSettings) {
 		const { group, groupInfo, groupRoot, isExternal, userIsOwner, hasMultipleMembers } = calendarInfo
 		const actions: Array<DropdownChildAttrs> = [
 			{
@@ -1421,7 +1408,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		return actions
 	}
 
-	private canImport(group: sysTypeRefs.Group, user: sysTypeRefs.User, groupSettings?: tutanotaTypeRefs.GroupSettings) {
+	private canImport(group: sysTypeRefs.Group, user: sysTypeRefs.User, groupSettings?: GroupSettings) {
 		return (
 			group.type === GroupType.Calendar &&
 			hasCapabilityOnGroup(user, group, ShareCapability.Write) &&
@@ -1450,7 +1437,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		}
 	}
 
-	private handleExport(groupInfo: sysTypeRefs.GroupInfo, groupRoot: tutanotaTypeRefs.CalendarGroupRoot, shared: boolean, userController: UserController) {
+	private handleExport(groupInfo: sysTypeRefs.GroupInfo, groupRoot: CalendarGroupRoot, shared: boolean, userController: UserController) {
 		const alarmInfoList = userController.user.alarmInfoList
 		if (alarmInfoList) {
 			exportCalendar(

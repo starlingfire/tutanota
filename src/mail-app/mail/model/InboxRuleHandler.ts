@@ -64,19 +64,19 @@ export class InboxRuleHandler {
 
 	async findAndApplyRulesExcludedFromSpamFilter(
 		mailboxDetail: MailboxDetail,
-		mail: Readonly<tutanotaTypeRefs.Mail>,
-		sourceFolder: tutanotaTypeRefs.MailSet,
+		mail: Readonly<Mail>,
+		sourceFolder: MailSet,
 		ignoreProcessingState = false,
-	): Promise<Nullable<{ targetFolder: tutanotaTypeRefs.MailSet; processInboxDatum: UnencryptedProcessInboxDatum }>> {
+	): Promise<Nullable<{ targetFolder: MailSet; processInboxDatum: UnencryptedProcessInboxDatum }>> {
 		return this.findAndApplyMatchingRule(mailboxDetail, mail, sourceFolder, InboxRulesApplicationType.ExcludedFromSpamFilter, ignoreProcessingState)
 	}
 
 	async findAndApplyRulesNotExcludedFromSpamFilter(
 		mailboxDetail: MailboxDetail,
-		mail: Readonly<tutanotaTypeRefs.Mail>,
-		sourceFolder: tutanotaTypeRefs.MailSet,
+		mail: Readonly<Mail>,
+		sourceFolder: MailSet,
 		ignoreProcessingState = false,
-	): Promise<Nullable<{ targetFolder: tutanotaTypeRefs.MailSet; processInboxDatum: UnencryptedProcessInboxDatum }>> {
+	): Promise<Nullable<{ targetFolder: MailSet; processInboxDatum: UnencryptedProcessInboxDatum }>> {
 		return this.findAndApplyMatchingRule(mailboxDetail, mail, sourceFolder, InboxRulesApplicationType.NotExcludedFromSpamFilter, ignoreProcessingState)
 	}
 
@@ -86,11 +86,11 @@ export class InboxRuleHandler {
 	 */
 	async findAndApplyMatchingRule(
 		mailboxDetail: MailboxDetail,
-		mail: Readonly<tutanotaTypeRefs.Mail>,
-		sourceFolder: tutanotaTypeRefs.MailSet,
+		mail: Readonly<Mail>,
+		sourceFolder: MailSet,
 		inboxApplicationType: InboxRulesApplicationType = InboxRulesApplicationType.All,
 		ignoreProcessingState = false,
-	): Promise<Nullable<{ targetFolder: tutanotaTypeRefs.MailSet; processInboxDatum: UnencryptedProcessInboxDatum }>> {
+	): Promise<Nullable<{ targetFolder: MailSet; processInboxDatum: UnencryptedProcessInboxDatum }>> {
 		if (sourceFolder.folderType !== MailSetKind.INBOX && sourceFolder.folderType !== MailSetKind.SPAM) {
 			return null
 		}
@@ -105,7 +105,7 @@ export class InboxRuleHandler {
 		}
 
 		const allInboxRules = this.logins.getUserController().props.inboxRules
-		const applicableInboxRules: tutanotaTypeRefs.InboxRule[] = allInboxRules.filter((rule) => {
+		const applicableInboxRules: InboxRule[] = allInboxRules.filter((rule) => {
 			if (inboxApplicationType === InboxRulesApplicationType.ExcludedFromSpamFilter) {
 				return rule.excludeFromSpamFilter === null || rule.excludeFromSpamFilter
 			} else if (inboxApplicationType === InboxRulesApplicationType.NotExcludedFromSpamFilter) {
@@ -152,15 +152,11 @@ export class InboxRuleHandler {
  * Finds the first matching inbox rule for the mail and returns it.
  * export only for testing
  */
-export async function _findMatchingRule(
-	mailFacade: MailFacade,
-	mail: tutanotaTypeRefs.Mail,
-	rules: tutanotaTypeRefs.InboxRule[],
-): Promise<tutanotaTypeRefs.InboxRule | null> {
+export async function _findMatchingRule(mailFacade: MailFacade, mail: Mail, rules: InboxRule[]): Promise<InboxRule | null> {
 	return asyncFind(rules, (rule) => checkInboxRule(mailFacade, mail, rule)).then((v) => v ?? null)
 }
 
-async function checkInboxRule(mailFacade: MailFacade, mail: tutanotaTypeRefs.Mail, inboxRule: tutanotaTypeRefs.InboxRule): Promise<boolean> {
+async function checkInboxRule(mailFacade: MailFacade, mail: Mail, inboxRule: InboxRule): Promise<boolean> {
 	const ruleType = inboxRule.type
 	try {
 		if (ruleType === InboxRuleType.FROM_EQUALS) {
@@ -208,12 +204,12 @@ async function checkInboxRule(mailFacade: MailFacade, mail: tutanotaTypeRefs.Mai
 	}
 }
 
-function _checkContainsRule(value: string, inboxRule: tutanotaTypeRefs.InboxRule): boolean {
+function _checkContainsRule(value: string, inboxRule: InboxRule): boolean {
 	return (isRegularExpression(inboxRule.value) && _matchesRegularExpression(value, inboxRule)) || value.includes(inboxRule.value)
 }
 
 /** export for test. */
-export function _matchesRegularExpression(value: string, inboxRule: tutanotaTypeRefs.InboxRule): boolean {
+export function _matchesRegularExpression(value: string, inboxRule: InboxRule): boolean {
 	if (isRegularExpression(inboxRule.value)) {
 		let flags = inboxRule.value.replace(/.*\/([gimsuy]*)$/, "$1")
 		let pattern = inboxRule.value.replace(new RegExp("^/(.*?)/" + flags + "$"), "$1")
@@ -224,7 +220,7 @@ export function _matchesRegularExpression(value: string, inboxRule: tutanotaType
 	return false
 }
 
-function _checkEmailAddresses(mailAddresses: string[], inboxRule: tutanotaTypeRefs.InboxRule): boolean {
+function _checkEmailAddresses(mailAddresses: string[], inboxRule: InboxRule): boolean {
 	const mailAddress = mailAddresses.find((mailAddress) => {
 		let cleanMailAddress = mailAddress.toLowerCase().trim()
 

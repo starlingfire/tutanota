@@ -42,27 +42,27 @@ export type CalendarTimeRange = {
 	end: number
 }
 
-export function eventStartsBefore(currentDate: Date, zone: string, event: tutanotaTypeRefs.CalendarEvent): boolean {
+export function eventStartsBefore(currentDate: Date, zone: string, event: CalendarEvent): boolean {
 	return getEventStart(event, zone).getTime() < currentDate.getTime()
 }
 
-export function eventStartsBeforeDay(currentDate: Date, zone: string, event: tutanotaTypeRefs.CalendarEvent): boolean {
+export function eventStartsBeforeDay(currentDate: Date, zone: string, event: CalendarEvent): boolean {
 	return getEventStart(event, zone).getTime() < getStartOfDayWithZone(currentDate, zone).getTime()
 }
 
-export function eventEndsBefore(date: Date, zone: string, event: tutanotaTypeRefs.CalendarEvent): boolean {
+export function eventEndsBefore(date: Date, zone: string, event: CalendarEvent): boolean {
 	return getEventEnd(event, zone).getTime() < date.getTime()
 }
 
-export function eventStartsAfter(date: Date, zone: string, event: tutanotaTypeRefs.CalendarEvent): boolean {
+export function eventStartsAfter(date: Date, zone: string, event: CalendarEvent): boolean {
 	return getEventStart(event, zone).getTime() > date.getTime()
 }
 
-export function eventEndsAfterDay(currentDate: Date, zone: string, event: tutanotaTypeRefs.CalendarEvent): boolean {
+export function eventEndsAfterDay(currentDate: Date, zone: string, event: CalendarEvent): boolean {
 	return getEventEnd(event, zone).getTime() > getStartOfNextDayWithZone(currentDate, zone).getTime()
 }
 
-export function eventEndsAfterOrOn(currentDate: Date, zone: string, event: tutanotaTypeRefs.CalendarEvent): boolean {
+export function eventEndsAfterOrOn(currentDate: Date, zone: string, event: CalendarEvent): boolean {
 	return getEventEnd(event, zone).getTime() >= getStartOfNextDayWithZone(currentDate, zone).getTime()
 }
 
@@ -778,8 +778,8 @@ export class DefaultDateProvider implements DateProvider {
 	}
 }
 
-export function createRepeatRuleWithValues(frequency: RepeatPeriod, interval: number, timeZone: string = getTimeZone()): tutanotaTypeRefs.CalendarRepeatRule {
-	return tutanotaTypeRefs.createCalendarRepeatRule({
+export function createRepeatRuleWithValues(frequency: RepeatPeriod, interval: number, timeZone: string = getTimeZone()): CalendarRepeatRule {
+	return createCalendarRepeatRule({
 		timeZone: timeZone,
 		frequency: frequency,
 		interval: String(interval),
@@ -868,7 +868,7 @@ export function getAllDayDateUTCFromZone(date: Date, zone: string): Date {
 		.toJSDate()
 }
 
-export function isLongEvent(event: tutanotaTypeRefs.CalendarEvent, zone: string): boolean {
+export function isLongEvent(event: CalendarEvent, zone: string): boolean {
 	// long events are longer than the event ID randomization range. we need to distinguish them
 	// to be able to still load and display the ones overlapping the query range even though their
 	// id might not be contained in the query timerange +- randomization range.
@@ -877,7 +877,7 @@ export function isLongEvent(event: tutanotaTypeRefs.CalendarEvent, zone: string)
 }
 
 /** create an event id depending on the calendar it is in and on its length */
-export function assignEventId(event: tutanotaTypeRefs.CalendarEvent, zone: string, groupRoot: tutanotaTypeRefs.CalendarGroupRoot): void {
+export function assignEventId(event: CalendarEvent, zone: string, groupRoot: CalendarGroupRoot): void {
 	const listId = isLongEvent(event, zone) ? groupRoot.longEvents : groupRoot.shortEvents
 	event._id = [listId, generateEventElementId(event.startTime.getTime())]
 }
@@ -889,7 +889,7 @@ export function isSameEventInstance(left: EventWrapper, right: EventWrapper): bo
 	return isSameId(left.event._id, right.event._id) && left.event.startTime.getTime() === right.event.startTime.getTime()
 }
 
-export function hasAlarmsForTheUser(user: sysTypeRefs.User, event: tutanotaTypeRefs.CalendarEvent): boolean {
+export function hasAlarmsForTheUser(user: sysTypeRefs.User, event: CalendarEvent): boolean {
 	const useAlarmList = neverNull(user.alarmInfoList).alarms
 	return event.alarmInfos.some(([listId]) => isSameId(listId, useAlarmList))
 }
@@ -922,7 +922,7 @@ export const enum CalendarEventValidity {
  * @param event
  * @returns Enum describing the reason to reject the event, if any.
  */
-export function checkEventValidity(event: tutanotaTypeRefs.CalendarEvent): CalendarEventValidity {
+export function checkEventValidity(event: CalendarEvent): CalendarEventValidity {
 	if (!isValidDate(event.startTime) || !isValidDate(event.endTime)) {
 		return CalendarEventValidity.InvalidContainsInvalidDate
 	} else if (event.endTime.getTime() <= event.startTime.getTime()) {
@@ -1083,15 +1083,15 @@ export function addDaysForRecurringEvent(
  *
  */
 export function generateCalendarInstancesInRange(
-	progenitors: ReadonlyArray<tutanotaTypeRefs.CalendarEvent>,
+	progenitors: ReadonlyArray<CalendarEvent>,
 	range: CalendarTimeRange,
 	max: number = Infinity,
 	timeZone: string = getTimeZone(),
-): Array<tutanotaTypeRefs.CalendarEvent> {
-	const ret: Array<tutanotaTypeRefs.CalendarEvent> = []
+): Array<CalendarEvent> {
+	const ret: Array<CalendarEvent> = []
 
 	const getNextCandidate = (
-		previousCandidate: tutanotaTypeRefs.CalendarEvent,
+		previousCandidate: CalendarEvent,
 		generator: Generator<{
 			startTime: Date
 			endTime: Date
@@ -1139,7 +1139,7 @@ export function generateCalendarInstancesInRange(
 	const generators: Array<{
 		generator: Generator<{ startTime: Date; endTime: Date }>
 		excludedDates: Array<sysTypeRefs.DateWrapper>
-		nextCandidate: tutanotaTypeRefs.CalendarEvent
+		nextCandidate: CalendarEvent
 	}> = progenitors
 		.map((p) => {
 			const generator = eventOccurencesGenerator(p, timeZone, new Date(range.end))
@@ -1208,7 +1208,7 @@ export function getRepeatEndTimeForDisplay(repeatRule: sysTypeRefs.RepeatRule, i
  * @param maxDate
  */
 function* eventOccurencesGenerator(
-	event: tutanotaTypeRefs.CalendarEvent,
+	event: CalendarEvent,
 	timeZone: string,
 	maxDate: Date,
 ): Generator<{
@@ -1455,11 +1455,11 @@ export function findNextAlarmOccurrence(
 		}
 
 		const eventGenerator = eventOccurencesGenerator(
-			tutanotaTypeRefs.createCalendarEvent({
+			createCalendarEvent({
 				startTime: eventStart,
 				endTime: eventEnd,
 				repeatRule,
-			} as StrippedEntity<tutanotaTypeRefs.CalendarEvent>),
+			} as StrippedEntity<CalendarEvent>),
 			localTimeZone,
 			maxDate,
 		)
@@ -1549,7 +1549,7 @@ export function getDateIndicator(day: Date, selectedDate: Date | null): string {
  *
  * @returns {EventTextTimeOption}
  */
-export function getTimeTextFormatForLongEvent(ev: tutanotaTypeRefs.CalendarEvent, startDay: Date, endDay: Date, zone: string): EventTextTimeOption | null {
+export function getTimeTextFormatForLongEvent(ev: CalendarEvent, startDay: Date, endDay: Date, zone: string): EventTextTimeOption | null {
 	const startsBefore = eventStartsBefore(startDay, zone, ev)
 	const endsAfter = eventEndsAfterOrOn(endDay, zone, ev)
 
@@ -1580,7 +1580,7 @@ export function combineDateWithTime(date: Date, time: Time): Date {
  * Check if an event occurs during some time period of days, either partially or entirely
  * Expects that firstDayOfWeek is before lastDayOfWeek, and that event starts before it ends, otherwise result is invalid
  */
-export function isEventBetweenDays(event: tutanotaTypeRefs.CalendarEvent, firstDay: Date, lastDay: Date, zone: string): boolean {
+export function isEventBetweenDays(event: CalendarEvent, firstDay: Date, lastDay: Date, zone: string): boolean {
 	const endOfDay = DateTime.fromJSDate(lastDay, { zone }).endOf("day").toJSDate()
 	return !(eventEndsBefore(firstDay, zone, event) || eventStartsAfter(endOfDay, zone, event))
 }
@@ -1596,11 +1596,8 @@ export function getFirstDayOfMonth(d: Date): Date {
  * @param calendarEvent
  * @param entityClient
  */
-export async function resolveCalendarEventProgenitor(
-	calendarEvent: tutanotaTypeRefs.CalendarEvent,
-	entityClient: EntityClient,
-): Promise<tutanotaTypeRefs.CalendarEvent> {
-	return calendarEvent.repeatRule ? await entityClient.load(tutanotaTypeRefs.CalendarEventTypeRef, calendarEvent._id) : calendarEvent
+export async function resolveCalendarEventProgenitor(calendarEvent: CalendarEvent, entityClient: EntityClient): Promise<CalendarEvent> {
+	return calendarEvent.repeatRule ? await entityClient.load(CalendarEventTypeRef, calendarEvent._id) : calendarEvent
 }
 
 /** clip the range start-end to the range given by min-max. if the result would have length 0, null is returned. */
@@ -1664,7 +1661,7 @@ export function areExcludedDatesEqual(e1: ReadonlyArray<sysTypeRefs.DateWrapper>
 	return e1.every(({ date }, i) => e2[i].date.getTime() === date.getTime())
 }
 
-export function areRepeatRulesEqual(r1: tutanotaTypeRefs.CalendarRepeatRule | null, r2: tutanotaTypeRefs.CalendarRepeatRule | null): boolean {
+export function areRepeatRulesEqual(r1: CalendarRepeatRule | null, r2: CalendarRepeatRule | null): boolean {
 	return (
 		r1 === r2 ||
 		(r1?.endType === r2?.endType &&
@@ -1680,7 +1677,7 @@ export function areRepeatRulesEqual(r1: tutanotaTypeRefs.CalendarRepeatRule | nu
 /*
  * Checks if all Advanced Rules whithin a set are valid. Return true if we support all rules present in the array
  */
-export function areAllAdvancedRepeatRulesValid(advancedRules: tutanotaTypeRefs.AdvancedRepeatRule[], repeatPeriod: RepeatPeriod | null) {
+export function areAllAdvancedRepeatRulesValid(advancedRules: AdvancedRepeatRule[], repeatPeriod: RepeatPeriod | null) {
 	const isDailyOrYearly = repeatPeriod === RepeatPeriod.ANNUALLY || repeatPeriod === RepeatPeriod.DAILY
 
 	if (repeatPeriod == null && isNotEmpty(advancedRules)) return false
@@ -1765,7 +1762,7 @@ export function isBirthdayCalendar(calendarId: Id) {
 	return calendarId.includes(BIRTHDAY_CALENDAR_BASE_ID)
 }
 
-export function hasSourceUrl(groupSettings: tutanotaTypeRefs.GroupSettings | null | undefined) {
+export function hasSourceUrl(groupSettings: GroupSettings | null | undefined) {
 	return isNotNull(groupSettings?.sourceUrl) && groupSettings?.sourceUrl !== ""
 }
 
@@ -1797,7 +1794,7 @@ export async function retrieveBirthdayEventsForUser(
 
 	const birthdayEventsFromSearchResult = searchResultEventIds.filter(([calendarId, _]) => isBirthdayCalendar(calendarId))
 	const birthdayEventIdsString = birthdayEventsFromSearchResult.flatMap((eventId) => eventId.join("/"))
-	const retrievedEvents: tutanotaTypeRefs.CalendarEvent[] = []
+	const retrievedEvents: CalendarEvent[] = []
 
 	const allBirthdayEvents = Array.from(birthdayEventsByMonth.values()).flat()
 	for (const event of allBirthdayEvents) {
