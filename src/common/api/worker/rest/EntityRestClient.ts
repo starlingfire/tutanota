@@ -669,9 +669,7 @@ export class EntityRestClient implements EntityRestInterface {
 				const application = instance._type.app
 				const typeId = instance._type.typeId.toString()
 				const typeInfo = createTypeInfo({ application, typeId })
-				await this._crypto.postUpdateKdfNonceService(
-					createInstanceKdfNonce({ kdfNonce, instanceId, instanceList, typeInfo, keyVerificationState: null, encryptionAuthStatus: null }),
-				)
+				await this._crypto.postUpdateKdfNonceService(createInstanceKdfNonce({ kdfNonce, instanceId, instanceList, typeInfo }))
 			} else {
 				kdfNonce = validateKdfNonceLength(instance._kdfNonce)
 			}
