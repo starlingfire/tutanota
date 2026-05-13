@@ -2,15 +2,15 @@
 // NOTE: Do not auto-format this file as it will delete XML root attribute (cac, cbc etc.)
 export default {
 	RootInvoice: `
-		<ubl:Invoice xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" 
-					xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" 
+		<ubl:Invoice xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+					xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
 					xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
 			<cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0</cbc:CustomizationID>
 			{slotMain}
 		</ubl:Invoice>`,
 
 	RootCreditNote: `
-		<ubl:CreditNote xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2" 
+		<ubl:CreditNote xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2"
 					xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
 			<cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
 			{slotMain}
@@ -113,6 +113,7 @@ export default {
 		<cac:AllowanceCharge>
 			<cbc:ChargeIndicator>false</cbc:ChargeIndicator>
 			<cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode>
+			<cbc:AllowanceChargeReason>Discount</cbc:AllowanceChargeReason>
 			<cbc:Amount currencyID="EUR">{totalDiscount}</cbc:Amount>
 			<cac:TaxCategory>
 				<cbc:ID>{vatType}</cbc:ID>
@@ -157,7 +158,7 @@ export default {
 	InvoiceLine: `
 		<cac:InvoiceLine>
 			<cbc:ID>{invoiceLineId}</cbc:ID>
-			<cbc:InvoicedQuantity unitCode="XPP">{invoiceLineQuantity}</cbc:InvoicedQuantity>
+			<cbc:InvoicedQuantity unitCode="C62">{invoiceLineQuantity}</cbc:InvoicedQuantity>
 			<cbc:LineExtensionAmount currencyID="EUR">{invoiceLineTotal}</cbc:LineExtensionAmount>
 			<cac:InvoicePeriod>
 				<cbc:StartDate>{invoiceLineStartDate}</cbc:StartDate>

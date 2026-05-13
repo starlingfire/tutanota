@@ -174,12 +174,7 @@ export class XRechnungInvoiceGenerator {
 	 */
 	private resolvePaymentTerms(): string {
 		if (this.invoice.invoiceType === InvoiceType.INVOICE) {
-			// language=HTML
-			return `
-				<cac:PaymentTerms>
-					<cbc:Note>${this.resolvePaymentNote()}</cbc:Note>
-				</cac:PaymentTerms>
-			`
+			return "<cac:PaymentTerms><cbc:Note>" + this.resolvePaymentNote() + "</cbc:Note></cac:PaymentTerms>"
 		}
 		return ""
 	}
@@ -194,7 +189,7 @@ export class XRechnungInvoiceGenerator {
 	 * @private
 	 */
 	private resolveAllowanceCharge(taxCategory: TaxCategory): string {
-		if (this.calculateTotalDiscount() !== -1) {
+		if (this.calculateTotalDiscount() !== 0) {
 			return XRechnungUBLTemplate.AllowanceCharge.replace("{totalDiscount}", this.calculateTotalDiscount().toFixed(2))
 				.replace("{vatType}", taxCategory)
 				.replace("{vatPercent}", this.invoice.vatRate)
@@ -218,7 +213,7 @@ export class XRechnungInvoiceGenerator {
 		return XRechnungUBLTemplate.TaxTotal.replace("{vatType}", taxCategory)
 			.replace("{vatPercent}", this.invoice.vatRate)
 			.replace("{slotTaxExemptionReason}", this.resolveTaxExemptionReason(taxCategory))
-			.replace("{taxableAmount}", this.invoice.grandTotal)
+			.replace("{taxableAmount}", this.invoice.subTotal)
 			.replaceAll("{vatAmount}", this.invoice.vat)
 	}
 
@@ -236,7 +231,7 @@ export class XRechnungInvoiceGenerator {
 
 	/**
 	 * Resolves the document total slot: summarized information of the pricing
-	 * sumOfInvoiceLines - The total amount of all invoice items summed up without discounts and without vat
+	 * sumOfInvoiceLines - The total amount of all invoice items summed up without discounts and without vat (all business prices are net already)
 	 * invoiceExclusiveVat - The total amount of the entire invoice without vat: subTotal
 	 * invoiceInclusiveVat - The total amount of the entire invoice with vat: grandTotal
 	 * amountDueForPayment - The final amount the buyer is billed with: grandTotal
@@ -245,7 +240,7 @@ export class XRechnungInvoiceGenerator {
 	private resolveDocumentsTotal(): string {
 		return XRechnungUBLTemplate.DocumentTotals.replace(
 			"{sumOfInvoiceLines}",
-			(parseFloat(this.invoice.subTotal) + parseFloat(this.getReducedByVat(this.calculateTotalDiscount()))).toFixed(2),
+			(parseFloat(this.invoice.subTotal) + this.calculateTotalDiscount()).toFixed(2),
 		)
 			.replace("{invoiceExclusiveVat}", this.invoice.subTotal)
 			.replace("{invoiceInclusiveVat}", this.invoice.grandTotal)
@@ -333,21 +328,6 @@ export class XRechnungInvoiceGenerator {
 		}
 		totalDiscountSum *= -1
 		return totalDiscountSum
-	}
-
-	/**
-	 * Recalculates a price if the vat is already included. I.e. subtracts the applied vat
-	 * Returns the price with vat excluded
-	 * @param priceValue
-	 * @private
-	 */
-	private getReducedByVat(priceIncludingVat: number): NumberString {
-		switch (this.invoice.vatType) {
-			case VatType.ADD_VAT:
-				return (priceIncludingVat / (1 + parseFloat(this.invoice.vatRate) / 100)).toFixed(2)
-			default:
-				return priceIncludingVat.toFixed(2)
-		}
 	}
 }
 
