@@ -28,6 +28,7 @@ import { getMailboxName } from "../../../common/mailFunctionality/SharedMailUtil
 import { ColorOptionButton } from "../../../common/gui/base/colorPicker/ColorOptionButton"
 import { PrimaryButton } from "../../../common/gui/base/buttons/VariantButtons"
 import { showImapEditLabelDialog } from "../../mail/view/EditLabelDialog"
+import { isValidCSSHexColor } from "../../../common/gui/base/Color"
 
 assertMainOrNode()
 
@@ -53,11 +54,17 @@ export class ImapSummaryPage implements WizardPageN<ImapImportData> {
 			this.renderExportInformation(data),
 			this.renderImportInformation(data),
 			data.matchImportFoldersToTutanotaFolders ? this.renderFolderMapping(data) : null,
-			this.renderContinueButton(),
+			this.renderContinueButton(data),
 		])
 	}
 
-	private renderContinueButton() {
+	private renderContinueButton(data: ImapImportData) {
+		const isLabelCorrectlySet =
+			!data.addLabelToImportedMails ||
+			(data.imapSyncLabelData !== null && data.imapSyncLabelData.name !== "" && isValidCSSHexColor(data.imapSyncLabelData.color))
+		const isParentFolderCorrectlySet = data.rootImportMailFolderName !== "" || data.matchImportFoldersToTutanotaFolders
+		const shouldAllowContinuing = isLabelCorrectlySet && isParentFolderCorrectlySet
+
 		return m(
 			".flex-end.full-width.pt-32.mb-32",
 			m(
@@ -73,6 +80,7 @@ export class ImapSummaryPage implements WizardPageN<ImapImportData> {
 					onclick: (_, dom) => {
 						emitWizardEvent(dom, WizardEventType.SHOW_NEXT_PAGE)
 					},
+					disabled: !shouldAllowContinuing,
 				}),
 			),
 		)
@@ -302,6 +310,7 @@ export class ImapSummaryPage implements WizardPageN<ImapImportData> {
 						click: () => {
 							if (!data.imapSyncLabelData) {
 								data.imapSyncLabelData = tutanotaTypeRefs.createManageLabelServiceLabelData({ name: "", color: "" })
+								data.addLabelToImportedMails = true
 							}
 							const labelData = data.imapSyncLabelData
 							showImapEditLabelDialog(
