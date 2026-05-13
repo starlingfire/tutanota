@@ -117,6 +117,7 @@ import { CalendarInfo } from "../../../calendar-app/calendar/model/CalendarModel
 
 import { PosRect } from "../../../ui/utils/PosRect"
 import { SimpleMoveMailTarget } from "../../mail/MailUtils"
+import { windowFacade } from "../../../common/misc/WindowFacade"
 
 assertMainOrNode()
 
@@ -228,7 +229,7 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 				maxWidth: layout_size.third_col_max_width,
 			},
 		)
-		this.viewSlider = new ViewSlider([this.folderColumn, this.resultListColumn, this.resultDetailsColumn])
+		this.viewSlider = new ViewSlider([this.folderColumn, this.resultListColumn, this.resultDetailsColumn], windowFacade)
 	}
 
 	private getResultColumnLayout() {

@@ -2,6 +2,7 @@ import m, { Children, Component, Vnode } from "mithril"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import {
+	Attachment,
 	Contact,
 	ContactTypeRef,
 	ConversationEntry,
@@ -11,13 +12,14 @@ import {
 	DataFile,
 	ExternalImageRule,
 	FileReference,
+	isTutanotaFile,
 	Mail,
 	MailboxProperties,
 	MailDetails,
 	MailMethod,
-	Recipients,
 	RecipientType,
 	TranslationService,
+	VerificationRecipients,
 } from "@tutao/entities/tutanota"
 import { Editor, ImagePasteEvent } from "../../../ui/editor/Editor"
 import {
@@ -72,7 +74,7 @@ import {
 	showDownloadProgressDialog,
 	showUndoMailSnackbar,
 } from "../view/MailGuiUtils"
-import { client } from "../../../app-env/boot/ClientDetector"
+import { client } from "@tutao/app-env"
 import { appendEmailSignature } from "../signature/Signature"
 import { showTemplatePopupInEditor } from "../../templates/view/TemplatePopup"
 import { registerTemplateShortcutListener } from "../../templates/view/TemplateShortcutListener"
@@ -128,9 +130,7 @@ import { showNotAvailableForFreeDialog } from "../../../common/misc/Subscription
 import { deviceConfig } from "../../../common/misc/DeviceConfig"
 import { showInfoSnackbar } from "../../../ui/base/SnackBar"
 import { loadMailDetails } from "../view/MailViewerUtils"
-import { isTutanotaFile } from "../../../entities/tutanota/Utils"
 import { canSeeTutaLinks } from "../../../common/gui/base/TutaLinkUtils"
-import { Attachment } from "@tutao/oxmsg"
 import { createDataFile } from "../../../common/api/worker/utils/DataFile"
 
 // Interval where we save drafts locally.
@@ -1714,7 +1714,7 @@ export async function newMailtoUrlMailEditor(mailtoUrl: string, confidential: bo
 
 export async function newMailEditorFromTemplate(
 	mailboxDetails: MailboxDetail,
-	recipients: Recipients,
+	recipients: VerificationRecipients,
 	subject: string,
 	bodyText: string,
 	attachments?: ReadonlyArray<Attachment>,

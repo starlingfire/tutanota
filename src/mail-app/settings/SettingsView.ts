@@ -49,7 +49,7 @@ import { BackgroundColumnLayout } from "../../ui/BackgroundColumnLayout.js"
 import { styles } from "../../ui/styles.js"
 import { MobileHeader } from "../../ui/MobileHeader.js"
 import { isCustomizationEnabledForCustomer } from "../../common/api/common/utils/CustomerUtils.js"
-import { createUserAreaGroupDeleteData, Header, TemplateGroupService, UserSettingsGroupRootTypeRef } from "@tutao/entities/tutanota"
+import { createUserAreaGroupDeleteData, TemplateGroupService, UserSettingsGroupRootTypeRef } from "@tutao/entities/tutanota"
 import { CustomerInfoTypeRef, CustomerTypeRef, GroupInfoTypeRef, GroupType, ReceivedGroupInvitation, User } from "@tutao/entities/sys"
 import { Dialog } from "../../ui/base/Dialog.js"
 import { AboutDialog } from "../../common/settings/AboutDialog.js"
@@ -74,6 +74,7 @@ import { ButtonType } from "../../ui/base/Button"
 import { GroupNameData } from "../../common/sharing/model/GroupSettingsModel"
 import { GroupSettingNameInputFields } from "../../common/sharing/view/GroupSettingNameInputFields"
 import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "@tutao/instance-pipeline"
+import { windowFacade } from "../../common/misc/WindowFacade"
 import { Header } from "../../ui/Header"
 
 assertMainOrNode()
@@ -381,7 +382,7 @@ export class SettingsView extends BaseTopLevelView implements TopLevelView<Setti
 				headerCenter: "settings_label",
 			},
 		)
-		this.viewSlider = new ViewSlider([this._settingsFoldersColumn, this._settingsColumn, this._settingsDetailsColumn])
+		this.viewSlider = new ViewSlider([this._settingsFoldersColumn, this._settingsColumn, this._settingsDetailsColumn], windowFacade)
 
 		this._customDomains = new LazyLoaded(async () => {
 			const domainInfos = await getAvailableDomains(this.logins, true)
