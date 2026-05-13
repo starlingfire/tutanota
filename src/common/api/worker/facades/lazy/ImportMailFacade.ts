@@ -1,6 +1,6 @@
 import { ArchiveDataType, MailMethod, MailPhishingStatus, MailState, ReplyType } from "@tutao/app-env"
 import { RecipientList } from "../../../common/recipients/Recipient.js"
-import { MailFacade } from "./MailFacade.js"
+import { MailFacade, recipientToEncryptedMailAddress } from "./MailFacade.js"
 import { IServiceExecutor } from "../../../common/ServiceRequest.js"
 import { EntityClient } from "../../../common/EntityClient.js"
 import { sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "@tutao/typerefs"
@@ -13,7 +13,6 @@ import { CryptoFacade } from "../../crypto/CryptoFacade.js"
 import { DataFile } from "../../../common/DataFile.js"
 import { IMPORT_MAIL_SERVICE_SIZE_LIMIT, restSuspension } from "@tutao/rest-client"
 import { KeyLoaderFacade } from "../KeyLoaderFacade"
-import { locator } from "../../../../../mail-app/workerUtils/worker/WorkerLocator"
 
 export interface ImapImportTutanotaFileId {
 	readonly _type: "ImapImportTutanotaFileId"
@@ -104,8 +103,7 @@ export class ImportMailFacade {
 				differentEnvelopeSender: importMailParams.differentEnvelopeSender,
 				phishingStatus: MailPhishingStatus.UNKNOWN,
 				compressedHeaders: importMailParams.headers,
-				//fixme: Fix replies to
-				replyTos: [],
+				replyTos: importMailParams.replyTos.map(recipientToEncryptedMailAddress),
 				recipients: tutanotaTypeRefs.createRecipients({
 					toRecipients: importMailParams.toRecipients.map((recipient) =>
 						tutanotaTypeRefs.createMailAddress({
@@ -154,7 +152,6 @@ export class ImportMailFacade {
 		for (const encImports of chunkedEncImports) {
 			const importMailPostIn = tutanotaTypeRefs.createImportMailPostIn({
 				encImports,
-				//FIXME: use proper mail state
 				importFileMailState: null,
 				imapFolderSyncState: getFirstOrThrow(importMailsParamsList).imapFolderSyncState,
 			})
@@ -194,7 +191,7 @@ export class ImportMailFacade {
 						existingAttachmentFile: existingFile._id,
 						ownerEncFileSessionKey: encryptKey(mailGroupKey.object, <number[]>neverNull(fileSessionKey)),
 						newAttachment: null,
-						ownerFileKeyVersion: "0", // FIXME
+						ownerFileKeyVersion: mailGroupKey.version.toString(), // FIXME
 					}),
 				)
 			}
@@ -226,7 +223,7 @@ export class ImportMailFacade {
 
 			const draftAttachment = this.mailFacade.createAndEncryptDraftAttachment(tokens, file.sessionKey, file.original, mailGroupKey)
 
-			const importAttachment = draftAttachmentToImportAttachment(draftAttachment, file.original.fileHash, mailGroupKey)
+			const importAttachment = draftAttachmentToImportAttachment(draftAttachment, file.original.fileHash, mailGroupKey, this.cryptoWrapper)
 
 			const existing = result.get(file.key) ?? []
 			existing.push(importAttachment)
@@ -251,6 +248,7 @@ function draftAttachmentToImportAttachment(
 	draftAttachment: tutanotaTypeRefs.DraftAttachment,
 	newFileHash: string | null,
 	mailGroupKey: VersionedKey,
+	cryptoWrapper: CryptoWrapper,
 ): tutanotaTypeRefs.ImportAttachment {
 	const importAttachment = tutanotaTypeRefs.createImportAttachment({
 		existingAttachmentFile: draftAttachment.existingFile,
@@ -265,7 +263,8 @@ function draftAttachmentToImportAttachment(
 		const fileHashSessionKey = aes256RandomKey()
 		importAttachment.newAttachment = tutanotaTypeRefs.createNewImportAttachment({
 			// FIXME add key version to TutanotaModelV108
-			encFileHash: newFileHash ? locator.cryptoWrapper.encryptString(fileHashSessionKey, newFileHash) : null,
+			// fixme why did we have a separate fileHashSessionKey in the first place? why not mimic the DraftAttachment/NewDraftAttachment structure?
+			encFileHash: newFileHash ? cryptoWrapper.encryptString(fileHashSessionKey, newFileHash) : null,
 			ownerEncFileHashSessionKey: newFileHash ? encryptKey(mailGroupKey.object, fileHashSessionKey) : null,
 			encFileName: newFile.encFileName,
 			encCid: newFile.encCid,

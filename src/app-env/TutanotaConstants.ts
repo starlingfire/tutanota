@@ -1216,6 +1216,8 @@ export const enum ImportStatus {
 }
 
 // FIXME keep in sync with tutadb, decide which states to keep
+// fixme due to how MailIndexer works currently, it needs to be also similarly "synced" with ImportStatus,
+// fixme maybe change the ImportStatus cast in MailIndexer#loadImportedMailIdsInIndexDateRange to depend on the importType?
 export const enum ImportImapFolderSyncStatus {
 	NotInitialized = "0",
 	Running = "1",

@@ -105,7 +105,6 @@ export class ImapSyncSessionProcess {
 			const differentialUidLoader = new DifferentialUidLoader(
 				imapClient,
 				this.adSyncOptimizer.optimizedSyncSessionMailbox.mailboxState.importedUidToMailIdsMap,
-				new Map(), // fixme maintain this map across mailboxes
 				isEnableImapQresync,
 				this.adSyncConfig.emitAdSyncEventTypes,
 			)

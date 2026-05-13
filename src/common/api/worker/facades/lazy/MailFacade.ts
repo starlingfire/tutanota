@@ -1386,7 +1386,7 @@ function recipientToDraftRecipient(recipient: PartialRecipient): tutanotaTypeRef
 	})
 }
 
-function recipientToEncryptedMailAddress(recipient: PartialRecipient): tutanotaTypeRefs.EncryptedMailAddress {
+export function recipientToEncryptedMailAddress(recipient: PartialRecipient): tutanotaTypeRefs.EncryptedMailAddress {
 	return tutanotaTypeRefs.createEncryptedMailAddress({
 		name: recipient.name ?? "",
 		address: recipient.address,

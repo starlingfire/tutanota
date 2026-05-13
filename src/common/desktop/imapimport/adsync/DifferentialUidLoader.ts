@@ -35,20 +35,17 @@ export class DifferentialUidLoader {
 
 	private readonly imapClient: ImapFlow
 	private readonly importedUidToImapMailId: Map<number, ImapMailId>
-	private readonly importedMessageIdToImapMailId: Map<string, ImapMailId>
 	private readonly isEnableImapQresync: boolean
 	private readonly emitAdSyncEventTypes: Set<AdSyncEventType>
 
 	constructor(
 		imapClient: ImapFlow,
 		importedUidToMailIdsMap: Map<number, ImapMailId>,
-		importedMessageIdToImapMailId: Map<string, ImapMailId>,
 		isEnableImapQresync: boolean,
 		emitAdSyncEventTypes: Set<AdSyncEventType>,
 	) {
 		this.imapClient = imapClient
 		this.importedUidToImapMailId = importedUidToMailIdsMap
-		this.importedMessageIdToImapMailId = importedMessageIdToImapMailId
 		this.isEnableImapQresync = isEnableImapQresync
 		this.emitAdSyncEventTypes = emitAdSyncEventTypes
 	}
