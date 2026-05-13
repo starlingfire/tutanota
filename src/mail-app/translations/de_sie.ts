@@ -2305,5 +2305,6 @@ export default {
 		"imapImportSetupFinished_msg": "Your synchronization is active now",
 		"imapSyncInProgressAccounts_msg": "{sourceAddress} to {}",
 		"imapImportActiveSync_label": "Active synchronizations",
+		"imapConfigurationLinkFoldersInfo_msg": "You can link each folder from your previous account to a matching folder in your Tuta account. This happens in the next step",
 	}
 }

@@ -5327,3 +5327,4 @@ export type TranslationKeyType =
 	| "imapImportSetupFinished_msg"
 	| "imapSyncInProgressAccounts_msg"
 	| "imapImportActiveSync_label"
+	| "imapConfigurationLinkFoldersInfo_msg"

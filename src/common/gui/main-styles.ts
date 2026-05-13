@@ -3374,6 +3374,9 @@ styles.registerStyle("main", () => {
 		},
 		".hover-panel": {
 			position: "absolute",
+			border: `2px solid ${theme.outline}`,
+			"max-width": "250px",
+			"z-index": 1,
 		},
 	}
 })

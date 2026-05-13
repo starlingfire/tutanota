@@ -21,7 +21,7 @@ import { ImapMailbox } from "../../../common/api/common/utils/imapImportUtils/Im
 import { ImapAccount } from "../../../common/desktop/imapimport/adsync/ImapSyncState"
 import { FolderSystem } from "../../../common/api/common/mail/FolderSystem"
 import { getFolderIconByType } from "../../mail/view/MailGuiUtils"
-import { Icon } from "../../../common/gui/base/Icon"
+import { Icon, IconSize } from "../../../common/gui/base/Icon"
 import { IconButton } from "../../../common/gui/base/IconButton"
 import { DropDownSelectorNew, DropDownSelectorNewAttrs } from "../../../common/gui/base/DropDownSelectorNew"
 import { getFolderName } from "../../mail/model/MailUtils"
@@ -29,7 +29,6 @@ import { showEditFolderDialog } from "../../mail/view/EditFolderDialog"
 import { ColorOptionButton } from "../../../common/gui/base/colorPicker/ColorOptionButton"
 import { isValidCSSHexColor } from "../../../common/gui/base/Color"
 import { showImapEditLabelDialog } from "../../mail/view/EditLabelDialog"
-import { Dialog } from "../../../common/gui/base/Dialog"
 import { Card } from "../../../common/gui/base/Card"
 
 assertMainOrNode()
@@ -49,6 +48,7 @@ export class ConfigureImapImportPage implements WizardPageN<ImapImportData> {
 		subTitle: lang.getTranslationText("imapSyncConfigInfo_msg"),
 	}
 	private shouldDisplayHover: boolean = false
+	private hoverPosition: { left: number; top: number } = { left: 0, top: 0 }
 
 	oncreate(vnode: VnodeDOM<WizardPageAttrs<ImapImportData>>) {
 		this.dom = vnode.dom as HTMLElement
@@ -102,7 +102,9 @@ export class ConfigureImapImportPage implements WizardPageN<ImapImportData> {
 		const shouldAllowContinuing = isFolderMappingCompleted && isLabelCorrectlySet
 
 		return m(".mt-24", [
-			this.shouldDisplayHover ? this.renderHoverWarnings() : null,
+			this.shouldDisplayHover
+				? this.renderHoverInfo(this.hoverPosition.left, this.hoverPosition.top, lang.getTranslationText("imapConfigurationLinkFoldersInfo_msg"))
+				: null,
 			m(
 				".mt-16",
 				m(TitleSection, {
@@ -130,8 +132,27 @@ export class ConfigureImapImportPage implements WizardPageN<ImapImportData> {
 				m(IconButton, {
 					icon: Icons.InfoFilled,
 					title: "imapSyncFolderMapping_title",
-					click: () => {
-						Dialog.message("advanced_label")
+					click: (event: MouseEvent) => {
+						const target = event.target as Element
+						const button = target.closest(".icon-button")
+						const dialogWindow = target.closest('[role="dialog"]')
+
+						if (button && dialogWindow) {
+							const targetRect = button.getBoundingClientRect()
+							const dialogRect = dialogWindow.getBoundingClientRect()
+
+							const shiftDistance = 45
+							// When calculating the left distance, it is being considered against the actual left side of screen
+							const hoverWindowLeft = targetRect.left + shiftDistance
+							//This top however is considering the dialog rect as it's start, then we need to do the calculation
+							const hoverWindowTop = targetRect.top - dialogRect.top - shiftDistance
+							this.hoverPosition = {
+								left: hoverWindowLeft,
+								top: hoverWindowTop,
+							}
+
+							this.shouldDisplayHover = !this.shouldDisplayHover
+						}
 					},
 				}),
 			]),
@@ -291,8 +312,31 @@ export class ConfigureImapImportPage implements WizardPageN<ImapImportData> {
 		)
 	}
 
-	private renderHoverWarnings(): Children {
-		return m(".hover-panel", [m(Card, {}, [m("", "this is some example text ")])])
+	private renderHoverInfo(left: number, top: number, message: string): Children {
+		return m(
+			".hover-panel.border.border-radius",
+			{
+				style: {
+					left: px(left),
+					top: px(top),
+				},
+			},
+			[
+				m(Card, {}, [
+					m(
+						".flex.items-center.justify-center",
+						m(Icon, {
+							icon: Icons.InfoFilled,
+							size: IconSize.PX32,
+							style: {
+								fill: theme.on_surface_variant,
+							},
+						}),
+					),
+					m("", message),
+				]),
+			],
+		)
 	}
 }
 
