@@ -11,7 +11,7 @@ import type { WhitelabelThemeGenerator } from "./WhitelabelThemeGenerator"
 import { ThemeCustomizations, UnknownThemeCustomizations, WHITELABEL_CUSTOMIZATION_VERSION } from "./WhitelabelCustomizations"
 import { DeviceUIConfigurator } from "./LanguageDropdown"
 import { HtmlSanitizerInterface } from "./utils/HtmlSanitizerInterface"
-import { ThemeFacade } from "./ThemeFacade.js"
+import { ThemeFacade } from "@tutao/native-bridge/generatedIpc/types"
 
 assertMainOrNodeBoot()
 
