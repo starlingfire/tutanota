@@ -15,6 +15,7 @@ import { NativeContactsSyncManager } from "../../../mail-app/contacts/model/Nati
 import { locator } from "../../api/main/CommonLocator.js"
 import { PermissionType } from "../../../native-bridge/common/generatedipc/types/PermissionType.js"
 import { CredentialsProvider } from "../../misc/credentials/CredentialsProvider.js"
+import { windowFacade } from "../../misc/WindowFacade"
 
 export async function showSetupWizard(
 	systemPermissionHandler: SystemPermissionHandler,
@@ -65,6 +66,7 @@ export async function showSetupWizard(
 			deferred.resolve()
 		},
 		dialogType: DialogType.EditSmall,
+		windowFacade,
 	})
 
 	wizardBuilder.dialog.show()

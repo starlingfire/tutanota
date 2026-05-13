@@ -18,7 +18,7 @@ import { BubbleButton, bubbleButtonHeight, bubbleButtonPadding } from "./base/bu
 import { lang } from "./utils/LanguageViewModel.js"
 import { PosRect } from "./utils/PosRect"
 import { Attachment, isTutanotaFile } from "../entities/tutanota/Utils"
-import { CALENDAR_MIME_TYPE, MAIL_MIME_TYPES, VCARD_MIME_TYPES } from "../base/utils_todo_move_elsewhere/FileConstants"
+import { CALENDAR_MIME_TYPE, MAIL_MIME_TYPES, VCARD_MIME_TYPES } from "../utils/FileConstants"
 
 export enum AttachmentType {
 	GENERIC,

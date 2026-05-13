@@ -7,10 +7,10 @@ import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
 import { client } from "../../app-env/boot/ClientDetector.js"
 import { px, size } from "../size.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { windowFacade } from "../../common/misc/WindowFacade.js"
 import { DialogHeaderBarAttrs } from "../base/DialogHeaderBar.js"
 import { lang } from "../utils/LanguageViewModel.js"
 import { WindowSizeListener } from "../utils/WindowUtils"
+import { IWindowFacade } from "../IWindowFacade"
 
 type Pages<PageKey extends string> = {
 	[key in PageKey]: {
@@ -240,7 +240,10 @@ class MultiPageDialogViewWrapper implements Component<Props> {
 	private slideDirection: SlideDirection | undefined = undefined
 	private transitionClass = ""
 
-	constructor(vnode: Vnode<Props>) {
+	constructor(
+		vnode: Vnode<Props>,
+		private readonly windowFacade: IWindowFacade,
+	) {
 		vnode.attrs.stackStream.map((newStack: string[]) => {
 			const newStackLength = newStack.length
 			if (newStackLength < this.stackSize && newStack.length > 0) {
@@ -268,7 +271,7 @@ class MultiPageDialogViewWrapper implements Component<Props> {
 	}
 
 	onremove(vnode: VnodeDOM<Props>) {
-		windowFacade.removeResizeListener(this.resizeListener)
+		this.windowFacade.removeResizeListener(this.resizeListener)
 		vnode.attrs.currentPageStream.end(true)
 	}
 
@@ -286,7 +289,7 @@ class MultiPageDialogViewWrapper implements Component<Props> {
 			m.redraw()
 		})
 
-		windowFacade.addResizeListener(this.resizeListener)
+		this.windowFacade.addResizeListener(this.resizeListener)
 	}
 
 	onupdate(vnode: VnodeDOM<Props>): any {

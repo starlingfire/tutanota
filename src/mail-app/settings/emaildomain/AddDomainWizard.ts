@@ -12,6 +12,7 @@ import { MailAddressTableModel } from "../../../common/settings/mailaddress/Mail
 import { DialogType } from "../../../ui/base/Dialog.js"
 import { newPromise } from "@tutao/utils"
 import { createDnsRecord, CustomerInfo, DnsRecord } from "@tutao/entities/sys"
+import { windowFacade } from "../../../common/misc/WindowFacade"
 
 assertMainOrNode()
 export type AddDomainData = {
@@ -60,6 +61,7 @@ export function showAddDomainWizard(domain: string, customerInfo: CustomerInfo, 
 				return Promise.resolve()
 			},
 			dialogType: DialogType.EditLarge,
+			windowFacade,
 		})
 		const wizard = wizardBuilder.dialog
 		const wizardAttrs = wizardBuilder.attrs

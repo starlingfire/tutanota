@@ -9,7 +9,8 @@ import { MailAddressTableModel } from "../../../../src/common/settings/mailaddre
 import { object } from "testdouble"
 import { noOp } from "@tutao/utils"
 import { createTestEntity } from "../../TestUtils.js"
-import {} from "../../../../src/meta"
+import { windowFacade } from "../../../../src/common/misc/WindowFacade"
+import { CustomerInfoTypeRef, DnsRecordTypeRef } from "@tutao/entities/sys"
 
 const data: AddDomainData = {
 	domain: stream("domain"),
@@ -43,6 +44,7 @@ o.spec("WizardDialogN", function () {
 			data,
 			pages: [],
 			dialogType: DialogType.EditLarge,
+			windowFacade,
 		})
 		o(dialogBuilder.dialog instanceof Dialog).equals(true)
 		o(dialogBuilder.attrs.currentPage).equals(null)
@@ -55,6 +57,7 @@ o.spec("WizardDialogN", function () {
 			pages: wizardPages,
 			closeAction,
 			dialogType: DialogType.EditLarge,
+			windowFacade,
 		})
 		o(dialogBuilder.attrs.currentPage).equals(wizardPages[0])
 		o(dialogBuilder.attrs.pages.length).equals(1)
@@ -68,6 +71,7 @@ o.spec("WizardDialogN", function () {
 			data,
 			pages: wizardPages,
 			dialogType: DialogType.EditLarge,
+			windowFacade,
 		})
 		o(dialogBuilder.attrs.currentPage).equals(wizardPages[0])
 		o(dialogBuilder.attrs.pages.length).equals(1)

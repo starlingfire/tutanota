@@ -7,10 +7,9 @@ import { Icon, IconSize } from "./Icon"
 import { theme } from "../theme"
 import { lang, MaybeTranslation, TranslationKey } from "../utils/LanguageViewModel"
 import type { DialogHeaderBarAttrs } from "./DialogHeaderBar"
-import { Keys, TabIndex } from "@tutao/app-env"
-import { assertMainOrNode } from "@tutao/app-env"
+import { assertMainOrNode, Keys, TabIndex } from "@tutao/app-env"
 import { $Promisable } from "@tutao/utils"
-import { windowFacade } from "../../common/misc/WindowFacade.js"
+import { IWindowFacade } from "../IWindowFacade"
 
 assertMainOrNode()
 
@@ -388,12 +387,14 @@ export function createWizardDialog<T>({
 	closeAction,
 	dialogType,
 	cancelButtonText,
+	windowFacade,
 }: {
 	data: T
 	pages: ReadonlyArray<WizardPageWrapper<T>>
 	closeAction?: () => $Promisable<void>
 	dialogType: DialogType.EditLarge | DialogType.EditSmall
 	cancelButtonText?: TranslationKey
+	windowFacade: IWindowFacade
 }): WizardDialogAttrsBuilder<T> {
 	// We need the close action of the dialog before we can create the proper attributes
 

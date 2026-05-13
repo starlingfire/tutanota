@@ -58,7 +58,7 @@ import { UndoModel } from "../../UndoModel"
 import { CommonSystemFacade } from "../../../native-bridge/common/generatedipc/types/CommonSystemFacade.js"
 import { TransferProgressDispatcher } from "../../../common/api/main/TransferProgressDispatcher"
 import { locator } from "../../../common/api/main/CommonLocator"
-import { CALENDAR_MIME_TYPE } from "../../../base/utils_todo_move_elsewhere/FileConstants"
+import { CALENDAR_MIME_TYPE } from "../../../utils/FileConstants"
 import { SanitizedFragment } from "../../../ui/utils/HtmlSanitizerInterface"
 import { ArchiveDataType } from "@tutao/entities/sys"
 import {

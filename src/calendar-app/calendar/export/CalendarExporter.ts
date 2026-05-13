@@ -6,7 +6,7 @@ import { AlarmIntervalUnit, ByRule, generateUid, getTimeZone, parseAlarmInterval
 import { assertEnumValue, convertToDataFile, DataFile, getLetId } from "../../../meta"
 import { DateTime } from "luxon"
 
-import { CALENDAR_MIME_TYPE } from "../../../base/utils_todo_move_elsewhere/FileConstants"
+import { CALENDAR_MIME_TYPE } from "../../../utils/FileConstants"
 import { CalendarAttendeeStatus, CalendarMethod } from "@tutao/entities/tutanota"
 
 /** create an ical data file that can be attached to an invitation/update/cancellation/response mail */

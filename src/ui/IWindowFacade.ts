@@ -8,4 +8,6 @@ export interface IWindowFacade {
 	removeHistoryEventListener(handleHistoryEvent: () => boolean): void
 
 	addHistoryEventListener(handleHistoryEvent: () => boolean): void
+
+	addWindowCloseListener(listener: () => unknown): (...args: Array<any>) => any
 }

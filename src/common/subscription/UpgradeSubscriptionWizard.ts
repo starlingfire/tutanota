@@ -181,6 +181,7 @@ export async function showUpgradeWizard({
 			deferred.resolve()
 		},
 		dialogType: DialogType.EditLarge,
+		windowFacade,
 	})
 	wizardBuilder.dialog.show()
 	return deferred.promise
@@ -300,6 +301,7 @@ export async function loadSignupWizard(
 			}
 		},
 		dialogType: DialogType.EditLarge,
+		windowFacade,
 	})
 
 	// for signup specifically, we only want the invoice and payment page as well as the confirmation page to show up if signing up for a paid account (and the user did not go back to the first page!)
