@@ -1,6 +1,6 @@
 {
 	"extends": "./../tsconfig_common.json",
-	"include": ["../types/", "./ui/", "global.d.ts"],
+	"include": ["../types/", "./ui/", "global.d.ts", "src/native-bridge/common/generatedipc/types/"],
 	"compilerOptions": {
 		"rootDir": "..",
 		"outDir": "../build/ui",
@@ -19,6 +19,9 @@
 		},
 		{
 			"path": "tsconfig.rest-client.json"
+		},
+		{
+			"path": "tsconfig.entities.tutanota.json"
 		}
 	]
 }

@@ -1,9 +1,9 @@
-import { lang, Translation } from "../../../ui/utils/LanguageViewModel"
+import { lang, Translation } from "../utils/LanguageViewModel"
 import m, { Component, Vnode } from "mithril"
-import { Dialog } from "../../../ui/base/Dialog"
+import { Dialog } from "./Dialog"
 import { Keys } from "@tutao/app-env"
-import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
-import type { Shortcut } from "../../../ui/utils/KeyManager"
+import { LegacyTextField } from "./LegacyTextField.js"
+import type { Shortcut } from "../utils/KeyManager"
 import { isAppleDevice } from "@tutao/app-env"
 
 function makeShortcutName(shortcut: Shortcut): Translation {

@@ -1,7 +1,7 @@
 import m, { Children } from "mithril"
 import { Icons } from "../icons/Icons.js"
 import { ClickHandler } from "../GuiUtils.js"
-import { px } from "../../size.js"
+import { px } from "../../size"
 import { BaseButton } from "./BaseButton.js"
 import { Icon } from "../Icon.js"
 import { theme } from "../../theme.js"

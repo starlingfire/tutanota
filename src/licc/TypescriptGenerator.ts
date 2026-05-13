@@ -18,7 +18,7 @@ export class TypescriptGenerator implements LangGenerator {
 	generateGlobalDispatcher(name: string, facadeNames: Array<string>): string {
 		const acc = new Accumulator()
 		for (let facadeName of facadeNames) {
-			acc.line(`import {${facadeName}} from "./${facadeName}.js"`)
+			acc.line(`import {${facadeName}} from "@tutao/native-bridge/generatedIpc/types"`)
 			acc.line(`import {${facadeName}ReceiveDispatcher} from "./${facadeName}ReceiveDispatcher.js"`)
 		}
 		acc.line()

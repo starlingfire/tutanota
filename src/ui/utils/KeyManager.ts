@@ -253,9 +253,7 @@ class KeyManager {
 			this.keyToModalShortcut.size > 1 && !forceBaseShortcuts
 				? Array.from(this.keyToModalShortcut.values()) // copy values, they will change
 				: [...this.keyToShortcut.values(), ...this.desktopShortcuts]
-		import("../../common/gui/base/ShortcutDialog.js")
-			.then(({ showShortcutDialog }) => showShortcutDialog(shortcutsToShow))
-			.then(() => (this.isHelpOpen = false))
+		import("../base/ShortcutDialog.js").then(({ showShortcutDialog }) => showShortcutDialog(shortcutsToShow)).then(() => (this.isHelpOpen = false))
 	}
 
 	registerShortcuts(shortcuts: ReadonlyArray<Shortcut>) {

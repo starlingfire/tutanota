@@ -6,7 +6,7 @@ import {
 	TypeModel,
 	UntypedValue,
 } from "../meta/EntityTypes.js"
-import * as sysTypeRefs from "../entities/sys/TypeRefs.js"
+import { createPatch, createPatchList, Patch, PatchList } from "../entities/sys/TypeRefs.js"
 import { TypeRef } from "../meta/TypeRef.js"
 import { arrayEquals, arrayEqualsWithPredicate, assertNotNull, deepEqual, isEmpty, Nullable } from "@tutao/utils"
 import { ProgrammingError } from "@tutao/app-env"

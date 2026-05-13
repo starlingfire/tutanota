@@ -4,10 +4,8 @@ import { UploadTaskResponse } from "./generatedipc/types/UploadTaskResponse.js"
 import { DownloadTaskResponse } from "./generatedipc/types/DownloadTaskResponse.js"
 import { FileFacade } from "./generatedipc/types/FileFacade.js"
 import { ExportFacade } from "./generatedipc/types/ExportFacade.js"
-import { PosRect } from "../../ui/utils/PosRect.js"
 import { FileReference } from "../../entities/tutanota/Utils"
 import { DataFile, MailBundle } from "../../entities/tutanota/MailBundle"
-import m from "mithril"
 
 export type FileUri = string
 

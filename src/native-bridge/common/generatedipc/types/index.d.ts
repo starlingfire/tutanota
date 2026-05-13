@@ -1,4 +1,4 @@
 /* generated file, don't edit. */
 
-export * from "./index-web"
-export * from "./index-desktop"
+export type * from "./index-web"
+export type * from "./index-desktop"
