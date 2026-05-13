@@ -14,7 +14,7 @@ import { Thunk } from "@tutao/utils"
 import { LastProcessedEventBatchProvider, WebsocketConnectivityListener, WsConnectionState } from "@tutao/network"
 import { ConnectMode } from "../../../../src/network/Constants"
 
-export const noPatchesAndInstance: Pick<entityUpdateUtils.EntityUpdateData, "instance" | "patches" | "blobInstance"> = {
+export const noPatchesAndInstance: Pick<EntityUpdateData, "instance" | "patches" | "blobInstance"> = {
 	instance: null,
 	patches: null,
 	blobInstance: null,
@@ -24,7 +24,7 @@ o.spec("EventBusClientTest", function () {
 	let cacheMock: DefaultEntityRestCache
 	let userMock: UserFacade
 	let socket: WebSocket
-	let user: sysTypeRefs.User
+	let user: User
 	let sleepDetector: SleepDetector
 	let listenerMock: EventBusListener
 	let instancePipeline: InstancePipeline
@@ -79,7 +79,7 @@ o.spec("EventBusClientTest", function () {
 		listenerMock = object()
 		lastProcessedEventBatchStorageFacade = object()
 		cacheMock = object({
-			async entityEventsReceived(events): Promise<ReadonlyArray<entityUpdateUtils.EntityUpdateData>> {
+			async entityEventsReceived(events): Promise<ReadonlyArray<EntityUpdateData>> {
 				return events.slice()
 			},
 			async getLastEntityEventBatchForGroup(_groupId: Id): Promise<Id | null> {
@@ -100,8 +100,8 @@ o.spec("EventBusClientTest", function () {
 			},
 		} as Partial<DefaultEntityRestCache> as DefaultEntityRestCache)
 
-		user = createTestEntity(sysTypeRefs.UserTypeRef, {
-			userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		user = createTestEntity(UserTypeRef, {
+			userGroup: createTestEntity(GroupMembershipTypeRef, {
 				group: "userGroupId",
 			}),
 		})
@@ -127,7 +127,7 @@ o.spec("EventBusClientTest", function () {
 
 		o.beforeEach(function () {
 			user.memberships = [
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					groupType: GroupType.Mail,
 					group: mailGroupId,
 				}),
@@ -186,7 +186,7 @@ o.spec("EventBusClientTest", function () {
 		const messageData1 = await createEntityMessage(1)
 		const messageData2 = await createEntityMessage(2)
 
-		const filteredEvents: entityUpdateUtils.EntityUpdateData[] = []
+		const filteredEvents: EntityUpdateData[] = []
 		when(cacheMock.entityEventsReceived(matchers.anything(), matchers.anything(), matchers.anything())).thenResolve(filteredEvents)
 		when(
 			listenerMock.onEntityEventsReceived(matchers.anything(), matchers.anything(), matchers.anything(), matchers.anything(), matchers.anything()),
@@ -278,11 +278,11 @@ o.spec("EventBusClientTest", function () {
 	})
 
 	async function createEntityMessage(eventBatchId: number, applicationTypesHash: string = "hash"): Promise<string> {
-		const event: sysTypeRefs.WebsocketEntityData = createTestEntity(sysTypeRefs.WebsocketEntityDataTypeRef, {
+		const event: WebsocketEntityData = createTestEntity(WebsocketEntityDataTypeRef, {
 			eventBatchId: String(eventBatchId),
 			eventBatchOwner: "ownerId",
 			entityUpdates: [
-				createTestEntity(sysTypeRefs.EntityUpdateTypeRef, {
+				createTestEntity(EntityUpdateTypeRef, {
 					_id: "eventBatchId",
 					application: "tutanota",
 					typeId: tutanotaTypeRefs.MailTypeRef.typeId.toString(),
@@ -299,12 +299,12 @@ o.spec("EventBusClientTest", function () {
 
 	type CounterMessageParams = { mailGroupId: Id; counterValue: number; counterId: Id }
 
-	function createCounterData({ mailGroupId, counterValue, counterId }: CounterMessageParams): sysTypeRefs.WebsocketCounterData {
-		return createTestEntity(sysTypeRefs.WebsocketCounterDataTypeRef, {
+	function createCounterData({ mailGroupId, counterValue, counterId }: CounterMessageParams): WebsocketCounterData {
+		return createTestEntity(WebsocketCounterDataTypeRef, {
 			_format: "0",
 			mailGroup: mailGroupId,
 			counterValues: [
-				createTestEntity(sysTypeRefs.WebsocketCounterValueTypeRef, {
+				createTestEntity(WebsocketCounterValueTypeRef, {
 					_id: "counterUpdateId",
 					count: String(counterValue),
 					counterId,
@@ -313,7 +313,7 @@ o.spec("EventBusClientTest", function () {
 		})
 	}
 
-	async function createCounterMessage(event: sysTypeRefs.WebsocketCounterData): Promise<string> {
+	async function createCounterMessage(event: WebsocketCounterData): Promise<string> {
 		const instanceAsData = await instancePipeline.mapAndEncrypt(event._type, event, null)
 		return "unreadCounterUpdate;" + JSON.stringify(instanceAsData)
 	}

@@ -23,7 +23,7 @@ export type MinimizedEditorOverlayAttrs = {
 }
 
 export class MinimizedEditorOverlay implements Component<MinimizedEditorOverlayAttrs> {
-	_listener: entityUpdateUtils.EntityEventsListener
+	_listener: EntityEventsListener
 	_eventController: EventController
 
 	constructor(vnode: Vnode<MinimizedEditorOverlayAttrs>) {
@@ -31,9 +31,9 @@ export class MinimizedEditorOverlay implements Component<MinimizedEditorOverlayA
 		this._eventController = eventController
 
 		this._listener = {
-			onEntityUpdatesReceived: (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: Id): Promise<unknown> => {
+			onEntityUpdatesReceived: (updates: ReadonlyArray<EntityUpdateData>, eventOwnerGroupId: Id): Promise<unknown> => {
 				return promiseMap(updates, (update) => {
-					if (entityUpdateUtils.isUpdateForTypeRef(MailTypeRef, update) && update.operation === OperationType.DELETE) {
+					if (isUpdateForTypeRef(MailTypeRef, update) && update.operation === OperationType.DELETE) {
 						let draft = minimizedEditor.sendMailModel.getDraft()
 
 						if (draft && isSameId(draft._id, [update.instanceListId, update.instanceId])) {
@@ -42,7 +42,7 @@ export class MinimizedEditorOverlay implements Component<MinimizedEditorOverlayA
 					}
 				})
 			},
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		}
 
 		eventController.addEntityListener(this._listener)

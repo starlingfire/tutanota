@@ -115,13 +115,13 @@ o.spec("SendMailModel", () => {
 			notificationMailLanguage: "en",
 			noAutomaticContacts: false,
 		})
-		const user = createTestEntity(sysTypeRefs.UserTypeRef, {
-			userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const user = createTestEntity(UserTypeRef, {
+			userGroup: createTestEntity(GroupMembershipTypeRef, {
 				_id: testIdGenerator.newId(),
 				group: testIdGenerator.newId(),
 			}),
 			memberships: [
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					_id: testIdGenerator.newId(),
 					groupType: GroupType.Contact,
 				}),
@@ -131,7 +131,7 @@ o.spec("SendMailModel", () => {
 		userController = object<UserController>()
 		replace(userController, "user", user)
 		replace(userController, "props", tutanotaProperties)
-		when(userController.reloadCustomer()).thenResolve(createTestEntity(sysTypeRefs.CustomerTypeRef))
+		when(userController.reloadCustomer()).thenResolve(createTestEntity(CustomerTypeRef))
 
 		const loginController = object<LoginController>()
 		when(loginController.isInternalUserLoggedIn()).thenReturn(true)
@@ -141,10 +141,10 @@ o.spec("SendMailModel", () => {
 
 		const mailboxDetails: MailboxDetail = {
 			mailbox: createTestEntity(tutanotaTypeRefs.MailBoxTypeRef),
-			mailGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+			mailGroupInfo: createTestEntity(GroupInfoTypeRef, {
 				mailAddress: "mailgroup@addre.ss",
 			}),
-			mailGroup: createTestEntity(sysTypeRefs.GroupTypeRef),
+			mailGroup: createTestEntity(GroupTypeRef),
 			mailboxGroupRoot: createTestEntity(tutanotaTypeRefs.MailboxGroupRootTypeRef),
 		}
 
@@ -355,10 +355,10 @@ o.spec("SendMailModel", () => {
 
 			const mailboxDetails: MailboxDetail = {
 				mailbox: createTestEntity(tutanotaTypeRefs.MailBoxTypeRef),
-				mailGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+				mailGroupInfo: createTestEntity(GroupInfoTypeRef, {
 					mailAddress: "shared-mailbox@addre.ss",
 				}),
-				mailGroup: createTestEntity(sysTypeRefs.GroupTypeRef),
+				mailGroup: createTestEntity(GroupTypeRef),
 				mailboxGroupRoot: createTestEntity(tutanotaTypeRefs.MailboxGroupRootTypeRef),
 			}
 			replace(model, "mailboxDetails", mailboxDetails)
@@ -390,10 +390,10 @@ o.spec("SendMailModel", () => {
 
 			const mailboxDetails: MailboxDetail = {
 				mailbox: createTestEntity(tutanotaTypeRefs.MailBoxTypeRef),
-				mailGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+				mailGroupInfo: createTestEntity(GroupInfoTypeRef, {
 					mailAddress: "primary-alias@tutanota.de",
 				}),
-				mailGroup: createTestEntity(sysTypeRefs.GroupTypeRef, {
+				mailGroup: createTestEntity(GroupTypeRef, {
 					user: "user-id",
 				}),
 				mailboxGroupRoot: createTestEntity(tutanotaTypeRefs.MailboxGroupRootTypeRef),
@@ -428,16 +428,16 @@ o.spec("SendMailModel", () => {
 
 			const mailboxDetails: MailboxDetail = {
 				mailbox: createTestEntity(tutanotaTypeRefs.MailBoxTypeRef),
-				mailGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+				mailGroupInfo: createTestEntity(GroupInfoTypeRef, {
 					mailAddress: "primary-alias@tutanota.de",
 					mailAddressAliases: [
-						createTestEntity(sysTypeRefs.MailAddressAliasTypeRef, {
+						createTestEntity(MailAddressAliasTypeRef, {
 							mailAddress: "enabled-alias@tutanota.de",
 							enabled: true,
 						}),
 					],
 				}),
-				mailGroup: createTestEntity(sysTypeRefs.GroupTypeRef, {
+				mailGroup: createTestEntity(GroupTypeRef, {
 					user: "user-id",
 				}),
 				mailboxGroupRoot: createTestEntity(tutanotaTypeRefs.MailboxGroupRootTypeRef),
@@ -472,15 +472,15 @@ o.spec("SendMailModel", () => {
 
 			const mailboxDetails: MailboxDetail = {
 				mailbox: createTestEntity(tutanotaTypeRefs.MailBoxTypeRef),
-				mailGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+				mailGroupInfo: createTestEntity(GroupInfoTypeRef, {
 					mailAddressAliases: [
-						createTestEntity(sysTypeRefs.MailAddressAliasTypeRef, {
+						createTestEntity(MailAddressAliasTypeRef, {
 							mailAddress: "deactivated-alias@tutanota.de",
 							enabled: false,
 						}),
 					],
 				}),
-				mailGroup: createTestEntity(sysTypeRefs.GroupTypeRef, {
+				mailGroup: createTestEntity(GroupTypeRef, {
 					user: "user-id",
 				}),
 				mailboxGroupRoot: createTestEntity(tutanotaTypeRefs.MailboxGroupRootTypeRef),
@@ -515,8 +515,8 @@ o.spec("SendMailModel", () => {
 
 			const mailboxDetails: MailboxDetail = {
 				mailbox: createTestEntity(tutanotaTypeRefs.MailBoxTypeRef),
-				mailGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef),
-				mailGroup: createTestEntity(sysTypeRefs.GroupTypeRef, {
+				mailGroupInfo: createTestEntity(GroupInfoTypeRef),
+				mailGroup: createTestEntity(GroupTypeRef, {
 					user: "user-id",
 				}),
 				mailboxGroupRoot: createTestEntity(tutanotaTypeRefs.MailboxGroupRootTypeRef),
@@ -766,14 +766,14 @@ o.spec("SendMailModel", () => {
 
 		o.test("nonmatching event", async () => {
 			await model.handleEntityEvent({
-				typeRef: sysTypeRefs.UserTypeRef,
+				typeRef: UserTypeRef,
 				operation: OperationType.CREATE,
 				instanceListId: null,
 				instanceId: "",
 				...noPatchesAndInstance,
 			})
 			await model.handleEntityEvent({
-				typeRef: sysTypeRefs.CustomerTypeRef,
+				typeRef: CustomerTypeRef,
 				operation: OperationType.CREATE,
 				instanceListId: null,
 				instanceId: "",
@@ -787,7 +787,7 @@ o.spec("SendMailModel", () => {
 				...noPatchesAndInstance,
 			})
 			await model.handleEntityEvent({
-				typeRef: sysTypeRefs.ChallengeTypeRef,
+				typeRef: ChallengeTypeRef,
 				operation: OperationType.CREATE,
 				instanceListId: null,
 				instanceId: "",

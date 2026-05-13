@@ -71,7 +71,7 @@ export async function runCaptchaFlow({
 
 			captchaReturn = await locator.serviceExecutor.get(
 				sysServices.RegistrationCaptchaService,
-				sysTypeRefs.createRegistrationCaptchaServiceGetData({
+				createRegistrationCaptchaServiceGetData({
 					campaignToken: campaignToken,
 					mailAddress,
 					signupToken: deviceConfig.getSignupToken(),
@@ -81,7 +81,7 @@ export async function runCaptchaFlow({
 					language: lang.languageTag,
 					isAutomatedBrowser: client.isAutomatedBrowser,
 					adAttribution: attributionToken
-						? sysTypeRefs.createAdAttribution({
+						? createAdAttribution({
 								attributionId: attributionToken,
 								attributionType: AdAttributionType.IOS.toString(),
 							})
@@ -140,7 +140,7 @@ export async function runCaptchaFlow({
 	})
 }
 
-export function solvePowChallengeInWorker(serviceReturn: sysTypeRefs.TimelockCaptchaGetOut) {
+export function solvePowChallengeInWorker(serviceReturn: TimelockCaptchaGetOut) {
 	const challenge: PowChallengeParameters = {
 		base: BigInt(serviceReturn.base),
 		difficulty: Number(serviceReturn.difficulty),
@@ -169,9 +169,9 @@ export function solvePowChallengeInWorker(serviceReturn: sysTypeRefs.TimelockCap
 export async function runPowChallenge(signupToken: string): Promise<PowSolution> {
 	const powWorker = await loadPowWorker()
 
-	const data = sysTypeRefs.createTimelockCaptchaGetIn({
+	const data = createTimelockCaptchaGetIn({
 		signupToken,
-		deviceInfo: sysTypeRefs.createClientPerformanceInfo({ isAutomatedBrowser: client.isAutomatedBrowser }),
+		deviceInfo: createClientPerformanceInfo({ isAutomatedBrowser: client.isAutomatedBrowser }),
 		timeToSolveCalibrationChallenge: powWorker.timeToSolveCalibrationChallenge.toString(),
 	})
 	const ret = await locator.serviceExecutor.get(sysServices.TimelockCaptchaService, data)

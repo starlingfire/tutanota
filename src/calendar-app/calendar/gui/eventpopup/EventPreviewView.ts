@@ -292,7 +292,7 @@ export function getLocationUrl(text: string): URL {
 	return url
 }
 
-export function formatRepetitionFrequency(repeatRule: sysTypeRefs.RepeatRule): string | null {
+export function formatRepetitionFrequency(repeatRule: RepeatRule): string | null {
 	if (repeatRule.interval === "1") {
 		const frequency = repeatRuleOptions.find((frequency) => frequency.value === repeatRule.frequency)
 
@@ -392,7 +392,7 @@ function joinAndEndWithString(items: any[], separator: string, lastSeparator: st
 /**
  * @returns {string} The returned string includes a leading separator (", " or "").
  */
-export function formatRepetitionEnd(repeatRule: sysTypeRefs.RepeatRule, isAllDay: boolean): string {
+export function formatRepetitionEnd(repeatRule: RepeatRule, isAllDay: boolean): string {
 	switch (repeatRule.endType) {
 		case EndType.Count:
 			if (!repeatRule.endValue) {

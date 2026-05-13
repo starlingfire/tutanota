@@ -13,7 +13,7 @@ import { sysTypeRefs } from "../../meta"
 export function show(
 	businessUse: boolean,
 	invoiceData: InvoiceData,
-	accountingInfo: sysTypeRefs.AccountingInfo,
+	accountingInfo: AccountingInfo,
 	headingId?: TranslationKey,
 	infoMessageId?: TranslationKey,
 ): Dialog {

@@ -19,16 +19,16 @@ o.spec("InstanceSessionKeysCacheTest", function () {
 
 		o("put and get success", async function () {
 			const mailInstanceSessionKeys = [
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "mailInstanceId",
 					instanceList: "mailInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([1, 2, 3]),
 				}),
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "fileInstanceId",
 					instanceList: "fileInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([4, 5, 6]),
 				}),
 			]
@@ -38,16 +38,16 @@ o.spec("InstanceSessionKeysCacheTest", function () {
 
 		o("delete works", async function () {
 			const mailInstanceSessionKeys = [
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "mailInstanceId",
 					instanceList: "mailInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([1, 2, 3]),
 				}),
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "fileInstanceId",
 					instanceList: "fileInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([4, 5, 6]),
 				}),
 			]
@@ -59,16 +59,16 @@ o.spec("InstanceSessionKeysCacheTest", function () {
 
 		o("put does update existing key", async function () {
 			const mailInstanceSessionKeys = [
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "mailInstanceId",
 					instanceList: "mailInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([1, 2, 3]),
 				}),
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "fileInstanceId",
 					instanceList: "fileInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([4, 5, 6]),
 				}),
 			]
@@ -76,16 +76,16 @@ o.spec("InstanceSessionKeysCacheTest", function () {
 			o(instanceSessionKeysCache.get(testMail)).deepEquals(mailInstanceSessionKeys)
 
 			const updatedMailInstanceSessionKeys = [
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "mailInstanceId",
 					instanceList: "mailInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([1, 2, 3, 4, 5]),
 				}),
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "fileInstanceId",
 					instanceList: "fileInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([6, 7, 8, 9, 10]),
 				}),
 			]

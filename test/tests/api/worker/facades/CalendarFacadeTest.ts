@@ -28,7 +28,7 @@ import { GroupType, OperationType } from "../../../../../src/app-env"
 
 o.spec("CalendarFacadeTest", function () {
 	let userAlarmInfoListId: Id
-	let user: sysTypeRefs.User
+	let user: User
 	let userFacade: UserFacade
 	let groupManagementFacade: GroupManagementFacade
 	let restClientMock: EntityRestClientMock
@@ -74,16 +74,16 @@ o.spec("CalendarFacadeTest", function () {
 		})
 	}
 
-	function makeUserAlarmInfo(event: tutanotaTypeRefs.CalendarEvent): sysTypeRefs.UserAlarmInfo {
-		return createTestEntity(sysTypeRefs.UserAlarmInfoTypeRef, {
+	function makeUserAlarmInfo(event: tutanotaTypeRefs.CalendarEvent): UserAlarmInfo {
+		return createTestEntity(UserAlarmInfoTypeRef, {
 			_id: [userAlarmInfoListId, restClientMock.getNextId()],
 			alarmInfo: makeAlarmInfo(event),
 		})
 	}
 
-	function makeAlarmInfo(event: tutanotaTypeRefs.CalendarEvent): sysTypeRefs.AlarmInfo {
-		return createTestEntity(sysTypeRefs.AlarmInfoTypeRef, {
-			calendarRef: createTestEntity(sysTypeRefs.CalendarEventRefTypeRef, {
+	function makeAlarmInfo(event: tutanotaTypeRefs.CalendarEvent): AlarmInfo {
+		return createTestEntity(AlarmInfoTypeRef, {
+			calendarRef: createTestEntity(CalendarEventRefTypeRef, {
 				elementId: getElementId(event),
 				listId: getListId(event),
 			}),
@@ -94,21 +94,21 @@ o.spec("CalendarFacadeTest", function () {
 		restClientMock = new EntityRestClientMock()
 		userAlarmInfoListId = restClientMock.getNextId()
 
-		user = createTestEntity(sysTypeRefs.UserTypeRef, {
-			alarmInfoList: createTestEntity(sysTypeRefs.UserAlarmInfoListTypeTypeRef, {
+		user = createTestEntity(UserTypeRef, {
+			alarmInfoList: createTestEntity(UserAlarmInfoListTypeTypeRef, {
 				alarms: userAlarmInfoListId,
 			}),
-			pushIdentifierList: createTestEntity(sysTypeRefs.PushIdentifierListTypeRef, { list: "pushIdentifierList" }),
+			pushIdentifierList: createTestEntity(PushIdentifierListTypeRef, { list: "pushIdentifierList" }),
 			userGroup: downcast({
 				group: "Id",
 			}),
 			_id: "userList",
 			memberships: [
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					group: PRIVATE_CALENDAR_ID,
 					groupType: GroupType.Calendar,
 				}),
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					group: SUBSCRIPTION_CALENDAR_ID,
 					groupType: GroupType.Calendar,
 				}),
@@ -147,7 +147,7 @@ o.spec("CalendarFacadeTest", function () {
 	o.spec("saveCalendarEvents", function () {
 		o.beforeEach(async function () {
 			loadAllMock = function (typeRef, listId, start) {
-				if (isSameTypeRef(typeRef, sysTypeRefs.PushIdentifierTypeRef)) {
+				if (isSameTypeRef(typeRef, PushIdentifierTypeRef)) {
 					return Promise.resolve(neverNull(user.pushIdentifierList).list)
 				}
 				throw new Error("should not be called with typeRef: " + typeRef)
@@ -182,7 +182,7 @@ o.spec("CalendarFacadeTest", function () {
 						[userAlarmInfoListId, "3"],
 					])
 					return Promise.resolve(["eventId1", "eventId2"])
-				} else if (isSameTypeRef(typeRef, sysTypeRefs.UserAlarmInfoTypeRef)) {
+				} else if (isSameTypeRef(typeRef, UserAlarmInfoTypeRef)) {
 					o(instances.length).equals(3)
 					return Promise.resolve(["1", "2", "3"])
 				} else {
@@ -216,7 +216,7 @@ o.spec("CalendarFacadeTest", function () {
 		o("If alarms cannot be saved a user error is thrown and events are not created", async function () {
 			entityRequest = function (listId, instances) {
 				const typeRef = instances[0]?._type
-				if (isSameTypeRef(typeRef, sysTypeRefs.UserAlarmInfoTypeRef)) {
+				if (isSameTypeRef(typeRef, UserAlarmInfoTypeRef)) {
 					return Promise.reject(new SetupMultipleError("could not create alarms", [new Error("failed")], instances))
 				} else {
 					throw new Error("Wrong typeref")
@@ -258,7 +258,7 @@ o.spec("CalendarFacadeTest", function () {
 					} else {
 						throw new Error("Unknown id")
 					}
-				} else if (isSameTypeRef(typeRef, sysTypeRefs.UserAlarmInfoTypeRef)) {
+				} else if (isSameTypeRef(typeRef, UserAlarmInfoTypeRef)) {
 					o(instances.length).equals(3)
 					return Promise.resolve(["1", "2", "3"])
 				}
@@ -302,7 +302,7 @@ o.spec("CalendarFacadeTest", function () {
 					} else {
 						throw new Error("Unknown id")
 					}
-				} else if (isSameTypeRef(typeRef, sysTypeRefs.UserAlarmInfoTypeRef)) {
+				} else if (isSameTypeRef(typeRef, UserAlarmInfoTypeRef)) {
 					o(instances.length).equals(3)
 					return Promise.resolve(["1", "2", "3"])
 				}
@@ -472,13 +472,11 @@ o.spec("CalendarFacadeTest", function () {
 		o.beforeEach(async function () {
 			previousNetworkDebugging = env.networkDebugging
 
-			const calendarRef = createTestEntity(sysTypeRefs.CalendarEventRefTypeRef, { elementId: "elementId", listId: "listId" })
+			const calendarRef = createTestEntity(CalendarEventRefTypeRef, { elementId: "elementId", listId: "listId" })
 			allAlarmEvents = [
 				{
 					event: createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef),
-					userAlarmInfos: [
-						createTestEntity(sysTypeRefs.UserAlarmInfoTypeRef, { alarmInfo: createTestEntity(sysTypeRefs.AlarmInfoTypeRef, { calendarRef }) }),
-					],
+					userAlarmInfos: [createTestEntity(UserAlarmInfoTypeRef, { alarmInfo: createTestEntity(AlarmInfoTypeRef, { calendarRef }) })],
 				},
 			]
 			loadAlarmEventsMock = mockAttribute(calendarFacade, calendarFacade.loadAlarmEvents, () => Promise.resolve(allAlarmEvents))
@@ -491,7 +489,7 @@ o.spec("CalendarFacadeTest", function () {
 		o("scheduleAlarms should receive instance without network debugging info", async () => {
 			env.networkDebugging = true
 
-			const pushIdentifier = createTestEntity(sysTypeRefs.PushIdentifierTypeRef, { _id: ["listId", "pushId"] })
+			const pushIdentifier = createTestEntity(PushIdentifierTypeRef, { _id: ["listId", "pushId"] })
 
 			const instanceCaptor = matchers.captor()
 			const sessionKeyCaptor = matchers.captor()
@@ -504,7 +502,7 @@ o.spec("CalendarFacadeTest", function () {
 			const instanceLiteralSentToFacade = assertNotNull(JSON.parse(allInstanceSentToFacade)[0])
 
 			// if we were able to decryptAndMap, it already verifies that no field has network debug info,
-			const instanceSentToFacade = await instancePipeline.decryptAndMap(sysTypeRefs.AlarmNotificationTypeRef, instanceLiteralSentToFacade, sessionKey)
+			const instanceSentToFacade = await instancePipeline.decryptAndMap(AlarmNotificationTypeRef, instanceLiteralSentToFacade, sessionKey)
 			o(instanceSentToFacade.operation).equals(OperationType.CREATE)
 		})
 	})

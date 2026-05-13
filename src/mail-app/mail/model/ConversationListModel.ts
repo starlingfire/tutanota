@@ -122,18 +122,18 @@ export class ConversationListModel implements MailSetListModel {
 		(conversations) => this.getDisplayedMailsOfConversations(conversations),
 	)
 
-	async handleEntityUpdate(update: entityUpdateUtils.EntityUpdateData) {
-		if (entityUpdateUtils.isUpdateForTypeRef(MailSetTypeRef, update)) {
+	async handleEntityUpdate(update: EntityUpdateData) {
+		if (isUpdateForTypeRef(MailSetTypeRef, update)) {
 			if (update.operation === OperationType.UPDATE) {
 				this.handleMailFolderUpdate([update.instanceListId, update.instanceId])
 			}
-		} else if (entityUpdateUtils.isUpdateForTypeRef(MailSetEntryTypeRef, update) && isSameId(this.mailSet.entries, update.instanceListId)) {
+		} else if (isUpdateForTypeRef(MailSetEntryTypeRef, update) && isSameId(this.mailSet.entries, update.instanceListId)) {
 			if (update.operation === OperationType.DELETE) {
 				await this.handleMailSetEntryDeletion(update)
 			} else if (update.operation === OperationType.CREATE) {
 				await this.handleMailSetEntryCreation([update.instanceListId, update.instanceId])
 			}
-		} else if (entityUpdateUtils.isUpdateForTypeRef(MailTypeRef, update)) {
+		} else if (isUpdateForTypeRef(MailTypeRef, update)) {
 			// We only need to handle updates for Mail.
 			// Mail deletion will also be handled in MailSetEntry delete/create.
 			const mailItem = this._getLoadedMail(update.instanceId)
@@ -200,7 +200,7 @@ export class ConversationListModel implements MailSetListModel {
 		}
 	}
 
-	private async handleMailSetEntryDeletion(update: entityUpdateUtils.EntityUpdateData) {
+	private async handleMailSetEntryDeletion(update: EntityUpdateData) {
 		const { mailId } = deconstructMailSetEntryId(update.instanceId)
 		await this.deleteMailByMailElementId(mailId)
 	}

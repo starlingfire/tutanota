@@ -78,19 +78,19 @@ o.spec("ServiceExecutor", function () {
 
 		const getService: GetService & DeleteService & PutService & PostService = {
 			...service,
-			get: { data: null, return: sysTypeRefs.SaltDataTypeRef },
-			post: { data: null, return: sysTypeRefs.SaltDataTypeRef },
-			put: { data: null, return: sysTypeRefs.SaltDataTypeRef },
-			delete: { data: null, return: sysTypeRefs.SaltDataTypeRef },
+			get: { data: null, return: SaltDataTypeRef },
+			post: { data: null, return: SaltDataTypeRef },
+			put: { data: null, return: SaltDataTypeRef },
+			delete: { data: null, return: SaltDataTypeRef },
 		}
 
-		const expectedInstance = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
-		const dataWithDebug = await realInstancePipeline.mapAndEncrypt(sysTypeRefs.SaltDataTypeRef, expectedInstance, null)
+		const expectedInstance = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
+		const dataWithDebug = await realInstancePipeline.mapAndEncrypt(SaltDataTypeRef, expectedInstance, null)
 
 		const dataAsUntypedInstance = AttributeModel.removeNetworkDebuggingInfoIfNeeded(dataWithDebug)
 		when(
 			instancePipeline.decryptAndMap(
-				sysTypeRefs.SaltDataTypeRef,
+				SaltDataTypeRef,
 				// all field names should have been removed before doing description
 				matchers.argThat((i) => deepEqual(i, dataAsUntypedInstance)),
 				null,
@@ -116,13 +116,13 @@ o.spec("ServiceExecutor", function () {
 			const getService: GetService = {
 				...service,
 				get: {
-					data: sysTypeRefs.SaltDataTypeRef,
+					data: SaltDataTypeRef,
 					return: null,
 				},
 			}
-			const data = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const data = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" }
-			when(instancePipeline.mapAndEncrypt(sysTypeRefs.SaltDataTypeRef, data, null)).thenResolve(literal)
+			when(instancePipeline.mapAndEncrypt(SaltDataTypeRef, data, null)).thenResolve(literal)
 
 			respondWith(undefined)
 
@@ -143,12 +143,12 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				get: {
 					data: null,
-					return: sysTypeRefs.SaltDataTypeRef,
+					return: SaltDataTypeRef,
 				},
 			}
-			const returnData = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const returnData = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" } as unknown as ServerModelUntypedInstance
-			when(instancePipeline.decryptAndMap(sysTypeRefs.SaltDataTypeRef, literal, null)).thenResolve(returnData)
+			when(instancePipeline.decryptAndMap(SaltDataTypeRef, literal, null)).thenResolve(returnData)
 
 			respondWith(`{"literal":"1"}`)
 
@@ -168,12 +168,12 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				get: {
 					data: null,
-					return: sysTypeRefs.SaltDataTypeRef,
+					return: SaltDataTypeRef,
 				},
 			}
-			const returnData = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const returnData = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" } as unknown as ServerModelUntypedInstance
-			when(instancePipeline.decryptAndMap(sysTypeRefs.SaltDataTypeRef, literal, null)).thenResolve(returnData)
+			when(instancePipeline.decryptAndMap(SaltDataTypeRef, literal, null)).thenResolve(returnData)
 
 			respondWith(`{"literal":"1"}`)
 
@@ -193,7 +193,7 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				get: {
 					data: null,
-					return: sysTypeRefs.AlarmServicePostTypeRef,
+					return: AlarmServicePostTypeRef,
 				},
 			}
 			fullyLoggedIn = false
@@ -206,14 +206,14 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				get: {
 					data: null,
-					return: sysTypeRefs.SaltDataTypeRef,
+					return: SaltDataTypeRef,
 				},
 			}
 			const sessionKey = [1, 2, 3]
 			fullyLoggedIn = false
-			const returnData = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const returnData = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" } as unknown as ServerModelUntypedInstance
-			when(instancePipeline.decryptAndMap(sysTypeRefs.SaltDataTypeRef, literal, sessionKey)).thenResolve(returnData)
+			when(instancePipeline.decryptAndMap(SaltDataTypeRef, literal, sessionKey)).thenResolve(returnData)
 
 			respondWith(`{"literal":"1"}`)
 
@@ -234,13 +234,13 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				get: {
 					data: null,
-					return: sysTypeRefs.SaltDataTypeRef,
+					return: SaltDataTypeRef,
 				},
 			}
 			fullyLoggedIn = false
-			const returnData = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const returnData = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" } as unknown as ServerModelUntypedInstance
-			when(instancePipeline.decryptAndMap(sysTypeRefs.SaltDataTypeRef, literal, null)).thenResolve(returnData)
+			when(instancePipeline.decryptAndMap(SaltDataTypeRef, literal, null)).thenResolve(returnData)
 
 			respondWith(`{"literal":"1"}`)
 
@@ -262,13 +262,13 @@ o.spec("ServiceExecutor", function () {
 			const postService: PostService = {
 				...service,
 				post: {
-					data: sysTypeRefs.SaltDataTypeRef,
+					data: SaltDataTypeRef,
 					return: null,
 				},
 			}
-			const data = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const data = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" }
-			when(instancePipeline.mapAndEncrypt(sysTypeRefs.SaltDataTypeRef, data, null)).thenResolve(literal)
+			when(instancePipeline.mapAndEncrypt(SaltDataTypeRef, data, null)).thenResolve(literal)
 
 			respondWith(undefined)
 
@@ -289,12 +289,12 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				post: {
 					data: null,
-					return: sysTypeRefs.SaltDataTypeRef,
+					return: SaltDataTypeRef,
 				},
 			}
-			const returnData = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const returnData = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" } as unknown as ServerModelUntypedInstance
-			when(instancePipeline.decryptAndMap(sysTypeRefs.SaltDataTypeRef, literal, null)).thenResolve(returnData)
+			when(instancePipeline.decryptAndMap(SaltDataTypeRef, literal, null)).thenResolve(returnData)
 
 			respondWith(`{"literal":"1"}`)
 
@@ -314,7 +314,7 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				post: {
 					data: null,
-					return: sysTypeRefs.AlarmServicePostTypeRef,
+					return: AlarmServicePostTypeRef,
 				},
 			}
 			fullyLoggedIn = false
@@ -327,14 +327,14 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				post: {
 					data: null,
-					return: sysTypeRefs.SaltDataTypeRef,
+					return: SaltDataTypeRef,
 				},
 			}
 			const sessionKey = [1, 2, 3]
 			fullyLoggedIn = false
-			const returnData = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const returnData = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" } as unknown as ServerModelUntypedInstance
-			when(instancePipeline.decryptAndMap(sysTypeRefs.SaltDataTypeRef, literal, sessionKey)).thenResolve(returnData)
+			when(instancePipeline.decryptAndMap(SaltDataTypeRef, literal, sessionKey)).thenResolve(returnData)
 
 			respondWith(`{"literal":"1"}`)
 
@@ -356,13 +356,13 @@ o.spec("ServiceExecutor", function () {
 			const putService: PutService = {
 				...service,
 				put: {
-					data: sysTypeRefs.SaltDataTypeRef,
+					data: SaltDataTypeRef,
 					return: null,
 				},
 			}
-			const data = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const data = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" }
-			when(instancePipeline.mapAndEncrypt(sysTypeRefs.SaltDataTypeRef, data, null)).thenResolve(literal)
+			when(instancePipeline.mapAndEncrypt(SaltDataTypeRef, data, null)).thenResolve(literal)
 
 			respondWith(undefined)
 
@@ -383,12 +383,12 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				put: {
 					data: null,
-					return: sysTypeRefs.SaltDataTypeRef,
+					return: SaltDataTypeRef,
 				},
 			}
-			const returnData = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const returnData = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" } as unknown as ServerModelUntypedInstance
-			when(instancePipeline.decryptAndMap(sysTypeRefs.SaltDataTypeRef, literal, null)).thenResolve(returnData)
+			when(instancePipeline.decryptAndMap(SaltDataTypeRef, literal, null)).thenResolve(returnData)
 
 			respondWith(`{"literal":"1"}`)
 
@@ -408,7 +408,7 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				put: {
 					data: null,
-					return: sysTypeRefs.AlarmServicePostTypeRef,
+					return: AlarmServicePostTypeRef,
 				},
 			}
 			fullyLoggedIn = false
@@ -422,13 +422,13 @@ o.spec("ServiceExecutor", function () {
 			const deleteService: DeleteService = {
 				...service,
 				delete: {
-					data: sysTypeRefs.SaltDataTypeRef,
+					data: SaltDataTypeRef,
 					return: null,
 				},
 			}
-			const data = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const data = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" }
-			when(instancePipeline.mapAndEncrypt(sysTypeRefs.SaltDataTypeRef, data, null)).thenResolve(literal)
+			when(instancePipeline.mapAndEncrypt(SaltDataTypeRef, data, null)).thenResolve(literal)
 
 			respondWith(undefined)
 
@@ -449,12 +449,12 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				delete: {
 					data: null,
-					return: sysTypeRefs.SaltDataTypeRef,
+					return: SaltDataTypeRef,
 				},
 			}
-			const returnData = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const returnData = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const literal = { literal: "1" } as unknown as ServerModelUntypedInstance
-			when(instancePipeline.decryptAndMap(sysTypeRefs.SaltDataTypeRef, literal, null)).thenResolve(returnData)
+			when(instancePipeline.decryptAndMap(SaltDataTypeRef, literal, null)).thenResolve(returnData)
 
 			respondWith(`{"literal":"1"}`)
 
@@ -475,7 +475,7 @@ o.spec("ServiceExecutor", function () {
 				...service,
 				delete: {
 					data: null,
-					return: sysTypeRefs.AlarmServicePostTypeRef,
+					return: AlarmServicePostTypeRef,
 				},
 			}
 			fullyLoggedIn = false
@@ -489,11 +489,11 @@ o.spec("ServiceExecutor", function () {
 			const getService: GetService = {
 				...service,
 				get: {
-					data: sysTypeRefs.SaltDataTypeRef,
+					data: SaltDataTypeRef,
 					return: null,
 				},
 			}
-			const data = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const data = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const query = Object.freeze({ myQueryParam: "2" })
 			when(instancePipeline.mapAndEncrypt(anything(), anything(), anything())).thenResolve({})
 			respondWith(undefined)
@@ -514,13 +514,13 @@ o.spec("ServiceExecutor", function () {
 			const getService: GetService = {
 				...service,
 				get: {
-					data: sysTypeRefs.SaltDataTypeRef,
+					data: SaltDataTypeRef,
 					return: null,
 				},
 			}
-			const data = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const data = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const headers = Object.freeze({ myHeader: "2" })
-			const saltTypeModel = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.SaltDataTypeRef)
+			const saltTypeModel = await typeModelResolver.resolveClientTypeReference(SaltDataTypeRef)
 			when(instancePipeline.mapAndEncrypt(anything(), anything(), anything())).thenResolve({})
 			respondWith(undefined)
 
@@ -546,14 +546,14 @@ o.spec("ServiceExecutor", function () {
 			const getService: GetService = {
 				...service,
 				get: {
-					data: sysTypeRefs.SaltDataTypeRef,
+					data: SaltDataTypeRef,
 					return: null,
 				},
 			}
-			const data = createTestEntity(sysTypeRefs.SaltDataTypeRef, { mailAddress: "test" })
+			const data = createTestEntity(SaltDataTypeRef, { mailAddress: "test" })
 			const accessToken = "myAccessToken"
 			authHeaders = { accessToken }
-			const saltTypeModel = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.SaltDataTypeRef)
+			const saltTypeModel = await typeModelResolver.resolveClientTypeReference(SaltDataTypeRef)
 			when(instancePipeline.mapAndEncrypt(anything(), anything(), anything())).thenResolve({})
 			respondWith(undefined)
 
@@ -640,14 +640,14 @@ o.spec("ServiceExecutor", function () {
 			const getService: GetService = {
 				...service,
 				get: {
-					data: sysTypeRefs.GiftCardCreateDataTypeRef,
+					data: GiftCardCreateDataTypeRef,
 					return: null,
 				},
 			}
-			const giftCardCreateData = createTestEntity(sysTypeRefs.GiftCardCreateDataTypeRef, { message: "test" })
+			const giftCardCreateData = createTestEntity(GiftCardCreateDataTypeRef, { message: "test" })
 			const sessionKey = [1, 2, 3]
 			const encrypted = { encrypted: "1" }
-			when(instancePipeline.mapAndEncrypt(sysTypeRefs.GiftCardCreateDataTypeRef, giftCardCreateData, sessionKey)).thenResolve(encrypted)
+			when(instancePipeline.mapAndEncrypt(GiftCardCreateDataTypeRef, giftCardCreateData, sessionKey)).thenResolve(encrypted)
 
 			respondWith(undefined)
 
@@ -667,11 +667,11 @@ o.spec("ServiceExecutor", function () {
 			const getService: GetService = {
 				...service,
 				get: {
-					data: sysTypeRefs.GiftCardCreateDataTypeRef,
+					data: GiftCardCreateDataTypeRef,
 					return: null,
 				},
 			}
-			const giftCardCreateData = createTestEntity(sysTypeRefs.GiftCardCreateDataTypeRef, { message: "test" })
+			const giftCardCreateData = createTestEntity(GiftCardCreateDataTypeRef, { message: "test" })
 
 			await o(() => executor.get(getService, giftCardCreateData)).asyncThrows(ProgrammingError)
 			verify(restClient.request(anything(), anything()), { ignoreExtraArgs: true, times: 0 })

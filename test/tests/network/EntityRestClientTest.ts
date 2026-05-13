@@ -55,7 +55,7 @@ const countFrom = (start, count) => createArrayOf(count, (idx) => String(idx + s
 
 function groupMembers(count) {
 	const groupMemberFactory = (idx) =>
-		createTestEntity(sysTypeRefs.GroupMemberTypeRef, {
+		createTestEntity(GroupMemberTypeRef, {
 			_id: ["listid", `id${idx}`],
 			_permissions: "permissionsId",
 			_ownerGroup: "ownerGroupId",
@@ -156,14 +156,14 @@ o.spec("EntityRestClient", function () {
 			env.networkDebugging = true
 
 			const id1 = "id1"
-			const expectedInstance = createTestEntity(sysTypeRefs.AccountingInfoTypeRef, {
+			const expectedInstance = createTestEntity(AccountingInfoTypeRef, {
 				_id: id1,
 				_permissions: "permissionsId",
 				_ownerGroup: ownerGroupId,
 				_ownerEncSessionKey: encryptedSessionKey.key,
 				_ownerKeyVersion: encryptedSessionKey.encryptingKeyVersion.toString(),
 			})
-			const requestPath = `${await typeRefToRestPath(sysTypeRefs.AccountingInfoTypeRef)}/${id1}`
+			const requestPath = `${await typeRefToRestPath(AccountingInfoTypeRef)}/${id1}`
 
 			// mapAndEncrypt is a convenient way to get an instance with network debugging info
 			const instanceWithDebuggingInfo = await instancePipeline.mapAndEncrypt(expectedInstance._type, expectedInstance, sk)
@@ -202,16 +202,16 @@ o.spec("EntityRestClient", function () {
 
 		o("loading an element", async function () {
 			const id1 = "id1"
-			const accountingInfo = createTestEntity(sysTypeRefs.AccountingInfoTypeRef, {
+			const accountingInfo = createTestEntity(AccountingInfoTypeRef, {
 				_id: id1,
 				_permissions: "permissionsId",
 				_ownerGroup: ownerGroupId,
 				_ownerEncSessionKey: encryptedSessionKey.key,
 				_ownerKeyVersion: encryptedSessionKey.encryptingKeyVersion.toString(),
 			})
-			const untypedAccountingInfo = await instancePipeline.mapAndEncrypt(sysTypeRefs.AccountingInfoTypeRef, accountingInfo, sk)
+			const untypedAccountingInfo = await instancePipeline.mapAndEncrypt(AccountingInfoTypeRef, accountingInfo, sk)
 			when(
-				restClient.request(`${await typeRefToRestPath(sysTypeRefs.AccountingInfoTypeRef)}/${id1}`, HttpMethod.GET, {
+				restClient.request(`${await typeRefToRestPath(AccountingInfoTypeRef)}/${id1}`, HttpMethod.GET, {
 					headers: { ...authHeader, v: String(sysModelInfo.version) },
 					responseType: MediaType.Json,
 					queryParams: undefined,
@@ -219,7 +219,7 @@ o.spec("EntityRestClient", function () {
 				}),
 			).thenResolve(JSON.stringify(untypedAccountingInfo))
 
-			const result = await entityRestClient.load(sysTypeRefs.AccountingInfoTypeRef, id1)
+			const result = await entityRestClient.load(AccountingInfoTypeRef, id1)
 			removeOriginals(result)
 			o(result as any).deepEquals(accountingInfo)
 		})
@@ -810,7 +810,7 @@ o.spec("EntityRestClient", function () {
 							AttributeModel.getAttribute<Base64>(
 								untypedInstance,
 								"_ownerEncSessionKey",
-								await typeModelResolver.resolveClientTypeReference(sysTypeRefs.AccountingInfoTypeRef),
+								await typeModelResolver.resolveClientTypeReference(AccountingInfoTypeRef),
 							),
 						)
 						const sk = decryptKey(ownerGroupKey.object, ownerEncSk)
@@ -868,7 +868,7 @@ o.spec("EntityRestClient", function () {
 		})
 
 		o("Setup entity throws when listid is passed", async function () {
-			const newCustomer = createTestEntity(sysTypeRefs.CustomerTypeRef)
+			const newCustomer = createTestEntity(CustomerTypeRef)
 			const result = await assertThrows(Error, async () => await entityRestClient.setup("listId", newCustomer))
 			o(result.message).equals("List id must not be defined for ETs")
 		})
@@ -907,10 +907,10 @@ o.spec("EntityRestClient", function () {
 		})
 
 		o("when ownerKey is passed it is used instead for session key resolution", async function () {
-			const typeModel = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.AccountingInfoTypeRef)
+			const typeModel = await typeModelResolver.resolveClientTypeReference(AccountingInfoTypeRef)
 			const { version, dependsOnVersion } = typeModel
 			const ownerGroupKey: VersionedKey = { object: aes256RandomKey(), version: 0 }
-			const newAccountingInfo = createTestEntity(sysTypeRefs.AccountingInfoTypeRef, {
+			const newAccountingInfo = createTestEntity(AccountingInfoTypeRef, {
 				_id: "id1",
 				_permissions: "permissionsId",
 				_ownerGroup: ownerGroupId,
@@ -940,11 +940,11 @@ o.spec("EntityRestClient", function () {
 							AttributeModel.getAttribute<Base64>(
 								untypedInstance,
 								"_ownerEncSessionKey",
-								await typeModelResolver.resolveClientTypeReference(sysTypeRefs.AccountingInfoTypeRef),
+								await typeModelResolver.resolveClientTypeReference(AccountingInfoTypeRef),
 							),
 						)
 						const sk = decryptKey(ownerGroupKey.object, ownerEncSk)
-						const actualAccountingInfo = await instancePipeline.decryptAndMap(sysTypeRefs.AccountingInfoTypeRef, untypedInstance, sk)
+						const actualAccountingInfo = await instancePipeline.decryptAndMap(AccountingInfoTypeRef, untypedInstance, sk)
 						return deepEqual(newAccountingInfo, actualAccountingInfo)
 					}),
 				}),
@@ -961,11 +961,11 @@ o.spec("EntityRestClient", function () {
 	o.spec("Setup multiple", function () {
 		o("Less than 100 entities created should result in a single rest request", async function () {
 			const newGroupMembers = groupMembers(1)
-			const { version } = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.GroupMemberTypeRef)
+			const { version } = await typeModelResolver.resolveClientTypeReference(GroupMemberTypeRef)
 			const resultId = "resultId"
 
 			const untypedGroupMembers = await promiseMap(newGroupMembers, async (group) => {
-				return instancePipeline.mapAndEncrypt(sysTypeRefs.GroupMemberTypeRef, group, null)
+				return instancePipeline.mapAndEncrypt(GroupMemberTypeRef, group, null)
 			})
 
 			const persistentPostReturn = createTestEntity(baseTypeRefs.PersistenceResourcePostReturnTypeRef, {
@@ -996,9 +996,9 @@ o.spec("EntityRestClient", function () {
 		o("Exactly 100 entities created should result in a single rest request", async function () {
 			const newGroupMembers = groupMembers(100)
 			const resultIds = countFrom(0, 100).map(String)
-			const { version } = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.GroupMemberTypeRef)
+			const { version } = await typeModelResolver.resolveClientTypeReference(GroupMemberTypeRef)
 			const untypedGroupMembers = await promiseMap(newGroupMembers, async (group) => {
-				return instancePipeline.mapAndEncrypt(sysTypeRefs.GroupMemberTypeRef, group, null)
+				return instancePipeline.mapAndEncrypt(GroupMemberTypeRef, group, null)
 			})
 
 			const untypedPostReturns = await promiseMap(resultIds, async (id) => {
@@ -1026,9 +1026,9 @@ o.spec("EntityRestClient", function () {
 		o("More than 100 entities created should result in 2 rest requests", async function () {
 			const newGroupMembers = groupMembers(101)
 			const resultIds = countFrom(0, 101).map(String)
-			const { version } = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.GroupMemberTypeRef)
+			const { version } = await typeModelResolver.resolveClientTypeReference(GroupMemberTypeRef)
 			const untypedGroupMembers = await promiseMap(newGroupMembers, async (group) => {
-				return instancePipeline.mapAndEncrypt(sysTypeRefs.GroupMemberTypeRef, group, null)
+				return instancePipeline.mapAndEncrypt(GroupMemberTypeRef, group, null)
 			})
 
 			const untypedPostReturns = await promiseMap(resultIds, async (id) => {
@@ -1077,9 +1077,9 @@ o.spec("EntityRestClient", function () {
 		o("Post multiple: An error is encountered for part of the request, only failed entities are returned in the result", async function () {
 			const newGroupMembers = groupMembers(400)
 			const resultIds = countFrom(0, 400).map(String)
-			const { version } = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.GroupMemberTypeRef)
+			const { version } = await typeModelResolver.resolveClientTypeReference(GroupMemberTypeRef)
 			const untypedGroupMembers = await promiseMap(newGroupMembers, async (group) => {
-				return instancePipeline.mapAndEncrypt(sysTypeRefs.GroupMemberTypeRef, group, null)
+				return instancePipeline.mapAndEncrypt(GroupMemberTypeRef, group, null)
 			})
 
 			const untypedPostReturns = await promiseMap(resultIds, async (id) => {
@@ -1154,8 +1154,8 @@ o.spec("EntityRestClient", function () {
 				_id: "id",
 			})
 			newSupportData._original = structuredClone(newSupportData)
-			const patchPayload = sysTypeRefs.createPatchList({ patches: [] })
-			const untypedPatchPayload = await instancePipeline.mapAndEncrypt(sysTypeRefs.PatchListTypeRef, patchPayload, null)
+			const patchPayload = createPatchList({ patches: [] })
+			const untypedPatchPayload = await instancePipeline.mapAndEncrypt(PatchListTypeRef, patchPayload, null)
 
 			await entityRestClient.update(newSupportData)
 
@@ -1166,7 +1166,7 @@ o.spec("EntityRestClient", function () {
 					argThat(async (options) => {
 						o(options.headers).deepEquals({ ...authHeader, v: String(version) })
 						const actual = JSON.parse(options.body)
-						const patchListClientTypeModel = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.PatchListTypeRef)
+						const patchListClientTypeModel = await typeModelResolver.resolveClientTypeReference(PatchListTypeRef)
 						const patchesAttributeIdStr = String(assertNotNull(AttributeModel.getAttributeId(patchListClientTypeModel, "patches")))
 						o(untypedPatchPayload[patchesAttributeIdStr]).deepEquals(actual[patchesAttributeIdStr])
 						o(options.queryParams).equals(undefined)
@@ -1184,8 +1184,8 @@ o.spec("EntityRestClient", function () {
 				_id: ["listId", "elementId"],
 			})
 			dummyFileData._original = structuredClone(dummyFileData)
-			const patchPayload = sysTypeRefs.createPatchList({ patches: [] })
-			const untypedPatchPayload = await instancePipeline.mapAndEncrypt(sysTypeRefs.PatchListTypeRef, patchPayload, null)
+			const patchPayload = createPatchList({ patches: [] })
+			const untypedPatchPayload = await instancePipeline.mapAndEncrypt(PatchListTypeRef, patchPayload, null)
 
 			await entityRestClient.update(dummyFileData)
 
@@ -1200,7 +1200,7 @@ o.spec("EntityRestClient", function () {
 							dv: String(dependsOnVersion),
 						})
 						const actual = JSON.parse(options.body)
-						const patchListClientTypeModel = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.PatchListTypeRef)
+						const patchListClientTypeModel = await typeModelResolver.resolveClientTypeReference(PatchListTypeRef)
 						const patchesAttributeIdStr = String(assertNotNull(AttributeModel.getAttributeId(patchListClientTypeModel, "patches")))
 						o(untypedPatchPayload[patchesAttributeIdStr]).deepEquals(actual[patchesAttributeIdStr])
 						o(options.queryParams).equals(undefined)
@@ -1212,18 +1212,18 @@ o.spec("EntityRestClient", function () {
 		})
 
 		o("Update entity throws if entity does not have an id", async function () {
-			const newCustomer = createTestEntity(sysTypeRefs.CustomerTypeRef, { _id: undefined })
+			const newCustomer = createTestEntity(CustomerTypeRef, { _id: undefined })
 			const result = await assertThrows(Error, async () => await entityRestClient.update(newCustomer))
 			o(result.message).equals("Id must be defined")
 		})
 
 		o("when ownerKey is passed it is used instead for session key resolution", async function () {
-			const typeModel = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.AccountingInfoTypeRef)
+			const typeModel = await typeModelResolver.resolveClientTypeReference(AccountingInfoTypeRef)
 			const version = typeModel.version
 			const ownerKeyProviderSk = aes256RandomKey()
 			const ownerGroupKey: VersionedKey = { object: aes256RandomKey(), version: 0 }
 			const ownerEncSessionKey = cryptoWrapper.encryptKeyWithVersionedKey(ownerGroupKey, ownerKeyProviderSk)
-			const newAccountingInfo = createTestEntity(sysTypeRefs.AccountingInfoTypeRef, {
+			const newAccountingInfo = createTestEntity(AccountingInfoTypeRef, {
 				_id: "id1",
 				_permissions: "permissionsId",
 				_ownerGroup: ownerGroupId,
@@ -1246,7 +1246,7 @@ o.spec("EntityRestClient", function () {
 					HttpMethod.PATCH,
 					argThat(async (options) => {
 						// this patch list must include two patch operations: replace for _ownerEncSessionKey and _ownerKeyVersion on newAccountingInfo
-						const patchList = await instancePipeline.decryptAndMap(sysTypeRefs.PatchListTypeRef, JSON.parse(options.body), null)
+						const patchList = await instancePipeline.decryptAndMap(PatchListTypeRef, JSON.parse(options.body), null)
 						const ownerEncSessionKeyOperation = assertNotNull(
 							patchList.patches.find((operation) => typeModel.values[parseInt(operation.attributePath)].name === "_ownerEncSessionKey"),
 						)
@@ -1272,9 +1272,9 @@ o.spec("EntityRestClient", function () {
 
 	o.spec("Delete", function () {
 		o("Delete entity", async function () {
-			const { version } = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.CustomerTypeRef)
+			const { version } = await typeModelResolver.resolveClientTypeReference(CustomerTypeRef)
 			const id = "id"
-			const newCustomer = createTestEntity(sysTypeRefs.CustomerTypeRef, {
+			const newCustomer = createTestEntity(CustomerTypeRef, {
 				_id: id,
 			})
 

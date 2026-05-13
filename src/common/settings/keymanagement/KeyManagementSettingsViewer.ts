@@ -89,14 +89,11 @@ export class KeyManagementSettingsViewer implements UpdatableSettingsViewer {
 		}
 	}
 
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		// we only need to listen for updates of new identity keys of the user group
 		// everything else is only stored locally
 		for (const update of updates) {
-			if (
-				entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.GroupTypeRef, update) &&
-				isSameId(this.userController.userGroupInfo.group, update.instanceId)
-			) {
+			if (isUpdateForTypeRef(GroupTypeRef, update) && isSameId(this.userController.userGroupInfo.group, update.instanceId)) {
 				await this.loadIdentityKey()
 				m.redraw()
 			}

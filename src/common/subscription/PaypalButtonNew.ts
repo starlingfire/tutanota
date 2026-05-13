@@ -18,7 +18,7 @@ export interface PaypalButtonNewAttrs {
 }
 
 export class PaypalButtonNew implements Component<PaypalButtonNewAttrs> {
-	private entityEventListener: entityUpdateUtils.EntityEventsListener
+	private entityEventListener: EntityEventsListener
 	private isPaypalLinked = false
 
 	constructor({ attrs }: Vnode<PaypalButtonNewAttrs>) {
@@ -27,8 +27,8 @@ export class PaypalButtonNew implements Component<PaypalButtonNewAttrs> {
 		this.entityEventListener = {
 			onEntityUpdatesReceived: (updates) => {
 				return promiseMap(updates, (update) => {
-					if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.AccountingInfoTypeRef, update)) {
-						return locator.entityClient.load(sysTypeRefs.AccountingInfoTypeRef, update.instanceId).then((newAccountingInfo) => {
+					if (isUpdateForTypeRef(AccountingInfoTypeRef, update)) {
+						return locator.entityClient.load(AccountingInfoTypeRef, update.instanceId).then((newAccountingInfo) => {
 							attrs.data.accountingInfo = newAccountingInfo
 							this.isPaypalLinked = newAccountingInfo.paypalBillingAgreement != null
 							if (this.isPaypalLinked) attrs.oncomplete?.()
@@ -37,7 +37,7 @@ export class PaypalButtonNew implements Component<PaypalButtonNewAttrs> {
 					}
 				}).then(noOp)
 			},
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		}
 	}
 

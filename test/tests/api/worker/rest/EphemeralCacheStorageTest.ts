@@ -125,40 +125,40 @@ o.spec("EphemeralCacheStorage", function () {
 
 		o.test("put calls the cache handler", async function () {
 			const user = createTestEntity(
-				sysTypeRefs.UserTypeRef,
+				UserTypeRef,
 				{
 					_id: userId,
 					_ownerGroup: "ownerGroup",
 				},
 				{ populateAggregates: true },
 			)
-			const storableUser = (await modelMapper.mapToClientModelParsedInstance(sysTypeRefs.UserTypeRef, user)) as unknown as ServerModelParsedInstance
+			const storableUser = (await modelMapper.mapToClientModelParsedInstance(UserTypeRef, user)) as unknown as ServerModelParsedInstance
 			user.userGroup._original = structuredClone(user.userGroup)
 			user._original = structuredClone(user)
-			const userCacheHandler: CustomCacheHandler<sysTypeRefs.User> = object()
-			when(customCacheHandlerMap.get(sysTypeRefs.UserTypeRef)).thenReturn(userCacheHandler)
+			const userCacheHandler: CustomCacheHandler<User> = object()
+			when(customCacheHandlerMap.get(UserTypeRef)).thenReturn(userCacheHandler)
 
-			await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+			await storage.put(UserTypeRef, storableUser)
 			verify(userCacheHandler.onBeforeCacheUpdate?.(user))
 		})
 
 		o.test("deleteIfExists calls the cache handler", async function () {
 			const user = createTestEntity(
-				sysTypeRefs.UserTypeRef,
+				UserTypeRef,
 				{
 					_id: userId,
 					_ownerGroup: "ownerGroup",
 				},
 				{ populateAggregates: true },
 			)
-			const storableUser = (await modelMapper.mapToClientModelParsedInstance(sysTypeRefs.UserTypeRef, user)) as unknown as ServerModelParsedInstance
+			const storableUser = (await modelMapper.mapToClientModelParsedInstance(UserTypeRef, user)) as unknown as ServerModelParsedInstance
 
-			const userCacheHandler: CustomCacheHandler<sysTypeRefs.User> = object()
-			when(customCacheHandlerMap.get(sysTypeRefs.UserTypeRef)).thenReturn(userCacheHandler)
+			const userCacheHandler: CustomCacheHandler<User> = object()
+			when(customCacheHandlerMap.get(UserTypeRef)).thenReturn(userCacheHandler)
 
-			await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+			await storage.put(UserTypeRef, storableUser)
 
-			await storage.deleteIfExists(sysTypeRefs.UserTypeRef, null, userId)
+			await storage.deleteIfExists(UserTypeRef, null, userId)
 			verify(userCacheHandler.onBeforeCacheDeletion?.(userId))
 		})
 
@@ -242,19 +242,19 @@ o.spec("EphemeralCacheStorage", function () {
 
 			o.test("calls the cache handler for element types", async function () {
 				const user = createTestEntity(
-					sysTypeRefs.UserTypeRef,
+					UserTypeRef,
 					{
 						_id: userId,
 						_ownerGroup: groupId,
 					},
 					{ populateAggregates: true },
 				)
-				const storableUser = (await modelMapper.mapToClientModelParsedInstance(sysTypeRefs.UserTypeRef, user)) as unknown as ServerModelParsedInstance
+				const storableUser = (await modelMapper.mapToClientModelParsedInstance(UserTypeRef, user)) as unknown as ServerModelParsedInstance
 
-				const userCacheHandler: CustomCacheHandler<sysTypeRefs.User> = object()
-				when(customCacheHandlerMap.get(sysTypeRefs.UserTypeRef)).thenReturn(userCacheHandler)
+				const userCacheHandler: CustomCacheHandler<User> = object()
+				when(customCacheHandlerMap.get(UserTypeRef)).thenReturn(userCacheHandler)
 
-				await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+				await storage.put(UserTypeRef, storableUser)
 
 				await storage.deleteAllOwnedBy(groupId)
 				verify(userCacheHandler.onBeforeCacheDeletion?.(userId))

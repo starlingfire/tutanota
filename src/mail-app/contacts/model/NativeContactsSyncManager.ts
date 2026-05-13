@@ -43,17 +43,17 @@ export class NativeContactsSyncManager {
 	) {
 		this.eventController.addEntityListener({
 			onEntityUpdatesReceived: (updates) => this.nativeContactEntityEventsListener(updates),
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		})
 	}
 
-	private async nativeContactEntityEventsListener(events: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) {
+	private async nativeContactEntityEventsListener(events: ReadonlyArray<EntityUpdateData>) {
 		await this.entityUpdateLock
 
 		await this.processContactEventUpdate(events)
 	}
 
-	private async processContactEventUpdate(events: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) {
+	private async processContactEventUpdate(events: ReadonlyArray<EntityUpdateData>) {
 		const loginUsername = this.loginController.getUserController().loginUsername
 		const userId = this.loginController.getUserController().userId
 		const allowSync = this.deviceConfig.getUserSyncContactsWithPhonePreference(userId) ?? false
@@ -64,7 +64,7 @@ export class NativeContactsSyncManager {
 		const contactsIdToCreateOrUpdate: Map<Id, Array<Id>> = new Map()
 
 		for (const event of events) {
-			if (!entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, event)) continue
+			if (!isUpdateForTypeRef(ContactTypeRef, event)) continue
 			if (event.operation === OperationType.CREATE) {
 				getFromMap(contactsIdToCreateOrUpdate, event.instanceListId, () => []).push(event.instanceId)
 			} else if (event.operation === OperationType.UPDATE) {

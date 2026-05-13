@@ -3,8 +3,8 @@ import { create, StrippedEntity } from "../../meta/EntityUtils.js"
 import { default as typeModels } from "./TypeModels.js"
 import * as sysTypeRefs from "../sys/TypeRefs.js"
 
-type BlobReferenceTokenWrapper = sysTypeRefs.BlobReferenceTokenWrapper
-type Blob = sysTypeRefs.Blob
+type BlobReferenceTokenWrapper = BlobReferenceTokenWrapper
+type Blob = Blob
 
 export const BlobGetInTypeRef: TypeRef<BlobGetIn> = new TypeRef("storage", 50)
 

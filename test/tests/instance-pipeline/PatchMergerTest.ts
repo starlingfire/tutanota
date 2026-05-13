@@ -106,8 +106,8 @@ o.spec("PatchMergerTest", () => {
 			})
 			await storage.put(tutanotaTypeRefs.MailTypeRef, await toStorableInstance(testMail))
 			const wrongAttributeId = 42
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: wrongAttributeId.toString(),
 					value: "0",
 					patchOperation: PatchOperationType.REPLACE,
@@ -131,8 +131,8 @@ o.spec("PatchMergerTest", () => {
 
 			await storage.put(tutanotaTypeRefs.MailTypeRef, await toStorableInstance(partialMail))
 			const unreadAttributeId = 109
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: unreadAttributeId.toString(),
 					value: "0",
 					patchOperation: PatchOperationType.REPLACE,
@@ -158,8 +158,8 @@ o.spec("PatchMergerTest", () => {
 
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 			const unreadAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "unread"))
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: unreadAttributeId.toString(),
 					value: "0",
 					patchOperation: PatchOperationType.REPLACE,
@@ -191,8 +191,8 @@ o.spec("PatchMergerTest", () => {
 			const valueType = mailTypeModel.values[subjectAttributeId] as ModelValue & { encrypted: true }
 			let plaintext = "new subject"
 			let ciphertext = encryptValue(valueType, plaintext, sk)
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: subjectAttributeId.toString(),
 					value: ciphertext,
 					patchOperation: PatchOperationType.REPLACE,
@@ -224,8 +224,8 @@ o.spec("PatchMergerTest", () => {
 			const valueType = mailTypeModel.values[encryptionAuthStatusAttributeId] as ModelValue & { encrypted: true }
 			const plaintext = EncryptionAuthStatus.TUTACRYPT_AUTHENTICATION_SUCCEEDED
 			const ciphertext = encryptValue(valueType, plaintext, sk)
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: encryptionAuthStatusAttributeId.toString(),
 					value: ciphertext,
 					patchOperation: PatchOperationType.REPLACE,
@@ -259,8 +259,8 @@ o.spec("PatchMergerTest", () => {
 				mailTypeModel.values[encryptionAuthStatusAttributeId].type,
 				encryptValue(valueType, null, sk),
 			) as Nullable<string>
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: encryptionAuthStatusAttributeId.toString(),
 					value: encryptionAuthStatusUntypedValue,
 					patchOperation: PatchOperationType.REPLACE,
@@ -288,8 +288,8 @@ o.spec("PatchMergerTest", () => {
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 
 			const listUnsubscribeAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "listUnsubscribe"))
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: listUnsubscribeAttributeId.toString(),
 					value: "", // "" indicates default value
 					patchOperation: PatchOperationType.REPLACE,
@@ -323,8 +323,8 @@ o.spec("PatchMergerTest", () => {
 			const senderAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "sender"))
 			const addressAttributeId = assertNotNull(AttributeModel.getAttributeId(mailAddressTypeModel, "address"))
 			const pathString = `${senderAttributeId}/senderId/${addressAttributeId}`
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: pathString,
 					value: "newmail@tutao.de",
 					patchOperation: PatchOperationType.REPLACE,
@@ -363,8 +363,8 @@ o.spec("PatchMergerTest", () => {
 			const pathString = `${senderAttributeId}/senderId/${nameAttributeId}`
 			let plaintext = "new name"
 			const ciphertext = encryptValue(valueType, plaintext, sk)
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: pathString,
 					value: ciphertext,
 					patchOperation: PatchOperationType.REPLACE,
@@ -403,8 +403,8 @@ o.spec("PatchMergerTest", () => {
 			)
 			const listAttributeId = assertNotNull(AttributeModel.getAttributeId(outOfOfficeNotificationRecipientListTypeModel, "list"))
 			const pathString = `${outOfOfficeNotificationAttributeId}/aggId/${listAttributeId}`
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: pathString,
 					value: JSON.stringify(["newListId"]),
 					patchOperation: PatchOperationType.REPLACE,
@@ -434,8 +434,8 @@ o.spec("PatchMergerTest", () => {
 
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 			const setsAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "sets"))
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: setsAttributeId.toString(),
 					value: JSON.stringify([
 						["listId2", "elementId1"],
@@ -472,8 +472,8 @@ o.spec("PatchMergerTest", () => {
 				address: "address@tutao.de",
 			})
 			const untypedSender = await instancePipeline.mapAndEncrypt(tutanotaTypeRefs.MailAddressTypeRef, senderToAdd, sk)
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: senderAttributeId.toString(),
 					value: JSON.stringify([untypedSender]),
 					patchOperation: PatchOperationType.REPLACE,
@@ -502,8 +502,8 @@ o.spec("PatchMergerTest", () => {
 			const repeatRuleToAdd = createTestEntity(tutanotaTypeRefs.CalendarRepeatRuleTypeRef, { _id: "added-by-patch" })
 			const untypedRepeatRule = await instancePipeline.mapAndEncrypt(tutanotaTypeRefs.CalendarRepeatRuleTypeRef, repeatRuleToAdd, sk)
 
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: repeatRuleAttributeId.toString(),
 					value: JSON.stringify([untypedRepeatRule]),
 					patchOperation: PatchOperationType.REPLACE,
@@ -553,8 +553,8 @@ o.spec("PatchMergerTest", () => {
 			const untypedToRecipient = await instancePipeline.mapAndEncrypt(tutanotaTypeRefs.MailAddressTypeRef, toRecipientToAdd, sk)
 
 			const attributePath = `${detailsAttributeId}/detailsId/${recipientsAttributeId}/recipientsId/${toRecipientsAttributeId}`
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: attributePath,
 					value: JSON.stringify([untypedToRecipient]),
 					patchOperation: PatchOperationType.REPLACE,
@@ -585,8 +585,8 @@ o.spec("PatchMergerTest", () => {
 
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 			const unreadAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "unread"))
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: unreadAttributeId.toString(),
 					value: "0",
 					patchOperation: PatchOperationType.ADD_ITEM,
@@ -619,8 +619,8 @@ o.spec("PatchMergerTest", () => {
 
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 			const setsAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "sets"))
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: setsAttributeId.toString(),
 					value: JSON.stringify([["listId", "elementId2"]]),
 					patchOperation: PatchOperationType.ADD_ITEM,
@@ -650,8 +650,8 @@ o.spec("PatchMergerTest", () => {
 
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 			const setsAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "sets"))
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: setsAttributeId.toString(),
 					value: JSON.stringify([
 						["listId", "elementId2"],
@@ -685,8 +685,8 @@ o.spec("PatchMergerTest", () => {
 
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 			const setsAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "sets"))
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: setsAttributeId.toString(),
 					value: JSON.stringify([
 						["listId", "elementId"],
@@ -739,8 +739,8 @@ o.spec("PatchMergerTest", () => {
 			const untypedToRecipient = await instancePipeline.mapAndEncrypt(tutanotaTypeRefs.MailAddressTypeRef, toRecipientToAdd, sk)
 
 			const attributePath = `${detailsAttributeId}/detailsId/${recipientsAttributeId}/recipientsId/${toRecipientsAttributeId}`
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: attributePath,
 					value: JSON.stringify([untypedToRecipient]),
 					patchOperation: PatchOperationType.ADD_ITEM,
@@ -799,8 +799,8 @@ o.spec("PatchMergerTest", () => {
 			const secondUntypedToRecipient = await instancePipeline.mapAndEncrypt(tutanotaTypeRefs.MailAddressTypeRef, secondToRecipientToAdd, sk)
 
 			const attributePath = `${detailsAttributeId}/detailsId/${recipientsAttributeId}/recipientsId/${toRecipientsAttributeId}`
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: attributePath,
 					value: JSON.stringify([firstUntypedToRecipient, secondUntypedToRecipient]),
 					patchOperation: PatchOperationType.ADD_ITEM,
@@ -872,8 +872,8 @@ o.spec("PatchMergerTest", () => {
 			const secondUntypedToRecipient = await instancePipeline.mapAndEncrypt(tutanotaTypeRefs.MailAddressTypeRef, secondToRecipientToAdd, sk)
 
 			const attributePath = `${detailsAttributeId}/detailsId/${recipientsAttributeId}/recipientsId/${toRecipientsAttributeId}`
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: attributePath,
 					value: JSON.stringify([firstUntypedToRecipient, secondUntypedToRecipient]),
 					patchOperation: PatchOperationType.ADD_ITEM,
@@ -943,8 +943,8 @@ o.spec("PatchMergerTest", () => {
 			const firstUntypedToRecipient = await instancePipeline.mapAndEncrypt(tutanotaTypeRefs.MailAddressTypeRef, firstToRecipientToAdd, sk)
 			const secondUntypedToRecipient = await instancePipeline.mapAndEncrypt(tutanotaTypeRefs.MailAddressTypeRef, secondToRecipientToAdd, sk)
 			const attributePath = `${detailsAttributeId}/detailsId/${recipientsAttributeId}/recipientsId/${toRecipientsAttributeId}`
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: attributePath,
 					value: JSON.stringify([firstUntypedToRecipient, secondUntypedToRecipient]),
 					patchOperation: PatchOperationType.ADD_ITEM,
@@ -1013,8 +1013,8 @@ o.spec("PatchMergerTest", () => {
 			const secondUntypedToRecipient = await instancePipeline.mapAndEncrypt(tutanotaTypeRefs.MailAddressTypeRef, secondToRecipientToAdd, sk)
 
 			const attributePath = `${detailsAttributeId}/detailsId/${recipientsAttributeId}/recipientsId/${toRecipientsAttributeId}`
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: attributePath,
 					value: JSON.stringify([firstUntypedToRecipient, secondUntypedToRecipient]),
 					patchOperation: PatchOperationType.ADD_ITEM,
@@ -1029,7 +1029,7 @@ o.spec("PatchMergerTest", () => {
 
 	o.spec("Remove Item", () => {
 		o.test("apply_removeitem_on_ZeroOrOne_id_association", async () => {
-			const customer = createTestEntity(sysTypeRefs.CustomerTypeRef, {
+			const customer = createTestEntity(CustomerTypeRef, {
 				_id: "customerId",
 				adminGroup: "adminGroupId",
 				adminGroups: "adminGroupsId",
@@ -1041,19 +1041,19 @@ o.spec("PatchMergerTest", () => {
 				properties: "propertiesId",
 			})
 
-			await storage.put(sysTypeRefs.CustomerTypeRef, await toStorableInstance(customer))
-			const customerTypeModel = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.CustomerTypeRef)
+			await storage.put(CustomerTypeRef, await toStorableInstance(customer))
+			const customerTypeModel = await typeModelResolver.resolveClientTypeReference(CustomerTypeRef)
 			const propertiesAttributeId = assertNotNull(AttributeModel.getAttributeId(customerTypeModel, "properties"))
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: propertiesAttributeId.toString(),
 					value: '["propertiesId"]',
 					patchOperation: PatchOperationType.REMOVE_ITEM,
 				}),
 			]
 
-			const customerPatchedParsed = assertNotNull(await patchMerger.getPatchedInstanceParsed(sysTypeRefs.CustomerTypeRef, null, "customerId", patches))
-			const customerPatched = await instancePipeline.modelMapper.mapToInstance<sysTypeRefs.Customer>(sysTypeRefs.CustomerTypeRef, customerPatchedParsed)
+			const customerPatchedParsed = assertNotNull(await patchMerger.getPatchedInstanceParsed(CustomerTypeRef, null, "customerId", patches))
+			const customerPatched = await instancePipeline.modelMapper.mapToInstance<Customer>(CustomerTypeRef, customerPatchedParsed)
 			o(customerPatched.properties).equals(null)
 		})
 
@@ -1073,8 +1073,8 @@ o.spec("PatchMergerTest", () => {
 
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 			const setsAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "sets"))
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: setsAttributeId.toString(),
 					value: JSON.stringify([
 						["listId", "elementId"],
@@ -1107,8 +1107,8 @@ o.spec("PatchMergerTest", () => {
 
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 			const setsAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "sets"))
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: setsAttributeId.toString(),
 					value: JSON.stringify([
 						["listId", "elementId"],
@@ -1141,8 +1141,8 @@ o.spec("PatchMergerTest", () => {
 
 			const mailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 			const setsAttributeId = assertNotNull(AttributeModel.getAttributeId(mailTypeModel, "sets"))
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: setsAttributeId.toString(),
 					value: JSON.stringify([
 						["listId", "elementId2"],
@@ -1199,8 +1199,8 @@ o.spec("PatchMergerTest", () => {
 			const toRecipientsAttributeId = assertNotNull(AttributeModel.getAttributeId(recipientsTypeModel, "toRecipients"))
 
 			const attributePath = `${detailsAttributeId}/detailsId/${recipientsAttributeId}/recipientsId/${toRecipientsAttributeId}`
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: attributePath,
 					value: '["addressId"]',
 					patchOperation: PatchOperationType.REMOVE_ITEM,
@@ -1256,8 +1256,8 @@ o.spec("PatchMergerTest", () => {
 			const toRecipientsAttributeId = assertNotNull(AttributeModel.getAttributeId(recipientsTypeModel, "toRecipients"))
 
 			const attributePath = `${detailsAttributeId}/detailsId/${recipientsAttributeId}/recipientsId/${toRecipientsAttributeId}`
-			const patches: Array<sysTypeRefs.Patch> = [
-				sysTypeRefs.createPatch({
+			const patches: Array<Patch> = [
+				createPatch({
 					attributePath: attributePath,
 					value: '["addressId", "addressId"]',
 					patchOperation: PatchOperationType.REMOVE_ITEM,

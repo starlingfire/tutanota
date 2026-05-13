@@ -72,13 +72,13 @@ export class ConversationViewModel {
 		}
 	})
 
-	private readonly onEntityEvent: entityUpdateUtils.EntityEventsListener = {
+	private readonly onEntityEvent: EntityEventsListener = {
 		onEntityUpdatesReceived: async (updates, eventOwnerGroupId) => {
 			// conversation entry can be created when new email arrives
 			// conversation entry can be updated when email is moved around or deleted
 			// conversation entry is deleted only when every email in the conversation is deleted (the whole conversation list will be deleted)
 			for (const update of updates) {
-				if (entityUpdateUtils.isUpdateForTypeRef(ConversationEntryTypeRef, update) && update.instanceListId === this.conversationListId()) {
+				if (isUpdateForTypeRef(ConversationEntryTypeRef, update) && update.instanceListId === this.conversationListId()) {
 					if (!this.showFullConversation()) {
 						// no need to handle CREATE because we only show a single item and we don't want to add new ones
 						// no need to handle UPDATE because the only update that can happen is when email gets deleted and then we should be closed from the
@@ -99,7 +99,7 @@ export class ConversationViewModel {
 				}
 			}
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 
 	private async processCreateConversationEntry(ceId: IdTuple) {

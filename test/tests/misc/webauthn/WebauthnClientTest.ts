@@ -18,12 +18,12 @@ o.spec("WebauthnClient", function () {
 
 	async function testSelectedKey(givenKeys, expectedDomain): ReturnType<WebauthnClient["authenticate"]> {
 		const keys = givenKeys.map((appId) =>
-			createTestEntity(sysTypeRefs.U2fKeyTypeRef, {
+			createTestEntity(U2fKeyTypeRef, {
 				appId,
 				keyHandle: stringToUtf8Uint8Array(appId),
 			}),
 		)
-		const challenge = createTestEntity(sysTypeRefs.U2fChallengeTypeRef, {
+		const challenge = createTestEntity(U2fChallengeTypeRef, {
 			keys,
 		})
 		const expectedKeys = keys.map((key) => {

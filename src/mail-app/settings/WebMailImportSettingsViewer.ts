@@ -52,5 +52,5 @@ export class WebMailImportSettingsViewer implements UpdatableSettingsViewer {
 		]
 	}
 
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {}
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {}
 }

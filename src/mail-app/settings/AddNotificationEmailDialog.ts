@@ -47,8 +47,8 @@ export class AddNotificationEmailDialog {
 		}
 	}
 
-	private createNotificationEmail(mailAddress: string, user: sysTypeRefs.User) {
-		const pushIdentifier = sysTypeRefs.createPushIdentifier({
+	private createNotificationEmail(mailAddress: string, user: User) {
+		const pushIdentifier = createPushIdentifier({
 			_area: "0", // legacy
 			_owner: user.userGroup.group, // legacy
 			_ownerGroup: user.userGroup.group,

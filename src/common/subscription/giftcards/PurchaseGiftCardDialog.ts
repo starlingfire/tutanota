@@ -33,14 +33,14 @@ class PurchaseGiftCardModel {
 		private readonly config: {
 			purchaseLimit: number
 			purchasePeriodMonths: number
-			availablePackages: Array<sysTypeRefs.GiftCardOption>
+			availablePackages: Array<GiftCardOption>
 			selectedPackage: number
 			revolutionaryPrice: number
 			globalCampaignActive: boolean
 		},
 	) {}
 
-	get availablePackages(): ReadonlyArray<sysTypeRefs.GiftCardOption> {
+	get availablePackages(): ReadonlyArray<GiftCardOption> {
 		return this.config.availablePackages
 	}
 
@@ -68,14 +68,14 @@ class PurchaseGiftCardModel {
 		return this.config.globalCampaignActive
 	}
 
-	async purchaseGiftCard(): Promise<sysTypeRefs.GiftCard> {
+	async purchaseGiftCard(): Promise<GiftCard> {
 		if (!this.confirmed) {
 			throw new UserError("termsAcceptedNeutral_msg")
 		}
 
 		return locator.giftCardFacade
 			.generateGiftCard(this.message, this.availablePackages[this.selectedPackage].value)
-			.then((createdGiftCardId) => locator.entityClient.load(sysTypeRefs.GiftCardTypeRef, createdGiftCardId))
+			.then((createdGiftCardId) => locator.entityClient.load(GiftCardTypeRef, createdGiftCardId))
 			.catch((e) => this.handlePurchaseError(e))
 	}
 
@@ -111,7 +111,7 @@ class PurchaseGiftCardModel {
 
 interface GiftCardPurchaseViewAttrs {
 	model: PurchaseGiftCardModel
-	onGiftCardPurchased: (giftCard: sysTypeRefs.GiftCard) => void
+	onGiftCardPurchased: (giftCard: GiftCard) => void
 }
 
 class GiftCardPurchaseView implements Component<GiftCardPurchaseViewAttrs> {
@@ -182,7 +182,7 @@ class GiftCardPurchaseView implements Component<GiftCardPurchaseViewAttrs> {
 		]
 	}
 
-	async onBuyButtonPressed(model: PurchaseGiftCardModel, onPurchaseSuccess: (giftCard: sysTypeRefs.GiftCard) => void) {
+	async onBuyButtonPressed(model: PurchaseGiftCardModel, onPurchaseSuccess: (giftCard: GiftCard) => void) {
 		const giftCard = await showProgressDialog("loading_msg", model.purchaseGiftCard())
 		onPurchaseSuccess(giftCard)
 	}
@@ -275,7 +275,7 @@ async function loadGiftCardModel(): Promise<PurchaseGiftCardModel> {
 	])
 
 	// User can't buy too many gift cards so we have to load their giftcards in order to check how many they ordered
-	const existingGiftCards = customerInfo.giftCards ? await locator.entityClient.loadAll(sysTypeRefs.GiftCardTypeRef, customerInfo.giftCards.items) : []
+	const existingGiftCards = customerInfo.giftCards ? await locator.entityClient.loadAll(GiftCardTypeRef, customerInfo.giftCards.items) : []
 
 	const sixMonthsAgo = new Date()
 	sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - parseInt(giftCardInfo.period))

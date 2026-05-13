@@ -59,7 +59,7 @@ export function getPaymentMethodName(paymentMethod: PaymentMethodType): string {
 	}
 }
 
-export function getPaymentMethodInfoText(accountingInfo: sysTypeRefs.AccountingInfo): string {
+export function getPaymentMethodInfoText(accountingInfo: AccountingInfo): string {
 	if (accountingInfo.paymentMethodInfo) {
 		return accountingInfo.paymentMethod === PaymentMethodType.CreditCard
 			? lang.get("endsWith_label") + " " + neverNull(accountingInfo.paymentMethodInfo)
@@ -69,7 +69,7 @@ export function getPaymentMethodInfoText(accountingInfo: sysTypeRefs.AccountingI
 	}
 }
 
-export function formatPriceDataWithInfo(priceData: sysTypeRefs.PriceData): string {
+export function formatPriceDataWithInfo(priceData: PriceData): string {
 	return formatPriceWithInfo(formatPrice(Number(priceData.price), true), asPaymentInterval(priceData.paymentInterval), priceData.taxIncluded)
 }
 
@@ -105,11 +105,11 @@ export function formatPriceWithInfo(formattedPrice: string, paymentInterval: Pay
 /**
  * Provides the price item from the given priceData for the given featureType. Returns null if no such item is available.
  */
-export function getPriceItem(priceData: sysTypeRefs.PriceData | null, featureType: NumberString): sysTypeRefs.PriceItemData | null {
+export function getPriceItem(priceData: PriceData | null, featureType: NumberString): PriceItemData | null {
 	return priceData?.items.find((item) => item.featureType === featureType) ?? null
 }
 
-export function getCountFromPriceData(priceData: sysTypeRefs.PriceData | null, featureType: BookingItemFeatureType): number {
+export function getCountFromPriceData(priceData: PriceData | null, featureType: BookingItemFeatureType): number {
 	const priceItem = getPriceItem(priceData, featureType)
 	return priceItem ? Number(priceItem.count) : 0
 }
@@ -118,7 +118,7 @@ export function getCountFromPriceData(priceData: sysTypeRefs.PriceData | null, f
  * Returns the price for the feature type from the price data if available. otherwise 0.
  * @return The price
  */
-export function getPriceFromPriceData(priceData: sysTypeRefs.PriceData | null, featureType: NumberString): number {
+export function getPriceFromPriceData(priceData: PriceData | null, featureType: NumberString): number {
 	let item = getPriceItem(priceData, featureType)
 
 	if (item) {
@@ -137,15 +137,15 @@ export type SubscriptionPrice = {
 }
 
 export class PriceAndConfigProvider {
-	private upgradePriceData: sysTypeRefs.UpgradePriceServiceReturn | null = null
-	private planPrices: Array<sysTypeRefs.PlanPrices> | null = null
+	private upgradePriceData: UpgradePriceServiceReturn | null = null
+	private planPrices: Array<PlanPrices> | null = null
 	private isReferralCodeSignup: boolean = false
 	private mobilePrices: Map<string, MobilePlanPrice> | null = null
 
 	private constructor() {}
 
 	private async init(registrationDataId: string | null, serviceExecutor: IServiceExecutor, referralCode: string | null): Promise<void> {
-		const data = sysTypeRefs.createUpgradePriceServiceData({
+		const data = createUpgradePriceServiceData({
 			date: Const.CURRENT_DATE,
 			campaign: registrationDataId,
 			referralCode: referralCode,
@@ -219,7 +219,7 @@ export class PriceAndConfigProvider {
 		}
 	}
 
-	getRawPricingData(): sysTypeRefs.UpgradePriceServiceReturn {
+	getRawPricingData(): UpgradePriceServiceReturn {
 		return assertNotNull(this.upgradePriceData)
 	}
 
@@ -239,7 +239,7 @@ export class PriceAndConfigProvider {
 		return assertNotNull(this.mobilePrices)
 	}
 
-	getPlanPricesForPlan(subscription: PlanType): sysTypeRefs.PlanPrices {
+	getPlanPricesForPlan(subscription: PlanType): PlanPrices {
 		const planPrices = assertNotNull(this.planPrices, "called getPlanPricesForPlan before init")
 		return assertNotNull(
 			planPrices.find((prices) => PlanTypeToName[subscription] === prices.planName),

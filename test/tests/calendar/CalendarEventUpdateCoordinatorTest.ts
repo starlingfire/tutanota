@@ -21,7 +21,7 @@ o.spec("CalendarEventUpdateCoordinatorTest", function () {
 	let eventControllerMock: EventController
 	let entityClientMock: EntityClient
 
-	let entityUpdateData: entityUpdateUtils.EntityUpdateData
+	let entityUpdateData: EntityUpdateData
 	let calendarEventUpdate: tutanotaTypeRefs.CalendarEventUpdate
 	let mailboxModel: MailboxModel
 	let mailboxDetailMock: MailboxDetail

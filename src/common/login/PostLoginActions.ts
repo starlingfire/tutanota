@@ -293,7 +293,7 @@ export class PostLoginActions implements PostLoginAction {
 				})
 			}
 
-			const newCustomerProperties = sysTypeRefs.createCustomerProperties(await this.logins.getUserController().loadCustomerProperties())
+			const newCustomerProperties = createCustomerProperties(await this.logins.getUserController().loadCustomerProperties())
 			newCustomerProperties.lastUpgradeReminder = new Date(this.dateProvider.now())
 			this.entityClient.update(newCustomerProperties).catch(ofClass(restError.LockedError, noOp))
 		}
@@ -312,7 +312,7 @@ export class PostLoginActions implements PostLoginAction {
 
 		if (location.hostname === Const.DEFAULT_APP_DOMAIN) {
 			const user = this.logins.getUserController().user
-			const secondFactors = await this.entityClient.loadAll(sysTypeRefs.SecondFactorTypeRef, assertNotNull(user.auth).secondFactors)
+			const secondFactors = await this.entityClient.loadAll(SecondFactorTypeRef, assertNotNull(user.auth).secondFactors)
 			const webauthnFactors = secondFactors.filter((f) => f.type === SecondFactorType.webauthn || f.type === SecondFactorType.u2f)
 			// If there are webauthn factors but none of them are for the default domain, show a message
 			if (webauthnFactors.length > 0 && !webauthnFactors.some((f) => f.u2f && f.u2f?.appId === Const.WEBAUTHN_RP_ID)) {
@@ -344,13 +344,7 @@ export class PostLoginActions implements PostLoginAction {
 
 		// Next, check if we have at least one.
 		const user = this.logins.getUserController().user
-		const secondFactors = await this.entityClient.loadRange(
-			sysTypeRefs.SecondFactorTypeRef,
-			assertNotNull(user.auth).secondFactors,
-			GENERATED_MIN_ID,
-			1,
-			false,
-		)
+		const secondFactors = await this.entityClient.loadRange(SecondFactorTypeRef, assertNotNull(user.auth).secondFactors, GENERATED_MIN_ID, 1, false)
 		if (!isEmpty(secondFactors)) {
 			return
 		}

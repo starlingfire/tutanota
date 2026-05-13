@@ -128,8 +128,8 @@ export class AddEmailAddressesPageAttrs implements WizardPageAttrs<AddDomainData
 				return true
 			} else {
 				return locator.entityClient
-					.load(sysTypeRefs.CustomerTypeRef, neverNull(locator.logins.getUserController().user.customer))
-					.then((customer) => locator.entityClient.loadAll(sysTypeRefs.GroupInfoTypeRef, customer.userGroups))
+					.load(CustomerTypeRef, neverNull(locator.logins.getUserController().user.customer))
+					.then((customer) => locator.entityClient.loadAll(GroupInfoTypeRef, customer.userGroups))
 					.then((allUserGroupInfos) => {
 						return allUserGroupInfos.some(
 							(u) =>

@@ -112,8 +112,8 @@ export const calendars: ReadonlyMap<Id, CalendarInfo> = new Map([
 			hasMultipleMembers: false,
 			userIsOwner: true,
 			longEvents: new LazyLoaded(() => Promise.resolve([])),
-			groupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {}),
-			group: createTestEntity(sysTypeRefs.GroupTypeRef, {
+			groupInfo: createTestEntity(GroupInfoTypeRef, {}),
+			group: createTestEntity(GroupTypeRef, {
 				_id: "ownCalendar",
 				user: "ownerId",
 				type: GroupType.Calendar,
@@ -132,8 +132,8 @@ export const calendars: ReadonlyMap<Id, CalendarInfo> = new Map([
 			hasMultipleMembers: true,
 			userIsOwner: true,
 			longEvents: new LazyLoaded(() => Promise.resolve([])),
-			groupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {}),
-			group: createTestEntity(sysTypeRefs.GroupTypeRef, {
+			groupInfo: createTestEntity(GroupInfoTypeRef, {}),
+			group: createTestEntity(GroupTypeRef, {
 				_id: "ownSharedCalendar",
 				user: "ownerId",
 				type: GroupType.Calendar,
@@ -152,8 +152,8 @@ export const calendars: ReadonlyMap<Id, CalendarInfo> = new Map([
 			hasMultipleMembers: false,
 			userIsOwner: true,
 			longEvents: new LazyLoaded(() => Promise.resolve([])),
-			groupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {}),
-			group: createTestEntity(sysTypeRefs.GroupTypeRef, {
+			groupInfo: createTestEntity(GroupInfoTypeRef, {}),
+			group: createTestEntity(GroupTypeRef, {
 				_id: "ownExternalCalendar",
 				user: "ownerId",
 				type: GroupType.Calendar,
@@ -172,8 +172,8 @@ export const calendars: ReadonlyMap<Id, CalendarInfo> = new Map([
 			hasMultipleMembers: true,
 			userIsOwner: false,
 			longEvents: new LazyLoaded(() => Promise.resolve([])),
-			groupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {}),
-			group: createTestEntity(sysTypeRefs.GroupTypeRef, {
+			groupInfo: createTestEntity(GroupInfoTypeRef, {}),
+			group: createTestEntity(GroupTypeRef, {
 				_id: "sharedCalendar",
 				user: "otherId",
 				type: GroupType.Calendar,
@@ -192,30 +192,30 @@ export function makeUserController(
 	defaultSender?: string,
 	businessFeatureOrdered: boolean = false,
 	isNewPaidPlan: boolean = false,
-	user?: sysTypeRefs.User,
+	user?: User,
 	userSettingsGroupRoot?: tutanotaTypeRefs.UserSettingsGroupRoot,
 ): UserController {
-	const bookingsRef = createTestEntity(sysTypeRefs.BookingsRefTypeRef, {
+	const bookingsRef = createTestEntity(BookingsRefTypeRef, {
 		items: GENERATED_MAX_ID,
 	})
-	const customizations: sysTypeRefs.Feature[] = []
+	const customizations: Feature[] = []
 
 	if (businessFeatureOrdered) {
 		customizations.push(
-			createTestEntity(sysTypeRefs.FeatureTypeRef, {
+			createTestEntity(FeatureTypeRef, {
 				feature: FeatureType.BusinessFeatureEnabled,
 			}),
 		)
 	}
 
 	return downcast({
-		user: createTestEntity(sysTypeRefs.UserTypeRef, {
+		user: createTestEntity(UserTypeRef, {
 			_id: ownerId,
 			memberships: [
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					groupType: GroupType.Mail,
 				}),
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					groupType: GroupType.Contact,
 				}),
 			],
@@ -225,9 +225,9 @@ export function makeUserController(
 		props: createTestEntity(tutanotaTypeRefs.TutanotaPropertiesTypeRef, {
 			defaultSender: defaultSender || ownerMailAddress,
 		}),
-		userGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+		userGroupInfo: createTestEntity(GroupInfoTypeRef, {
 			mailAddressAliases: aliases.map((address) =>
-				createTestEntity(sysTypeRefs.MailAddressAliasTypeRef, {
+				createTestEntity(MailAddressAliasTypeRef, {
 					mailAddress: address,
 					enabled: true,
 				}),
@@ -244,13 +244,13 @@ export function makeUserController(
 		isNewPaidPlan: () => isNewPaidPlan,
 		loadCustomer: () =>
 			Promise.resolve(
-				createTestEntity(sysTypeRefs.CustomerTypeRef, {
+				createTestEntity(CustomerTypeRef, {
 					customizations: customizations,
 				}),
 			),
 		loadCustomerInfo: () =>
 			Promise.resolve(
-				createTestEntity(sysTypeRefs.CustomerInfoTypeRef, {
+				createTestEntity(CustomerInfoTypeRef, {
 					bookings: bookingsRef,
 				}),
 			),
@@ -260,7 +260,7 @@ export function makeUserController(
 		},
 		getPlanConfig: () =>
 			Promise.resolve(
-				createTestEntity(sysTypeRefs.PlanConfigurationTypeRef, {
+				createTestEntity(PlanConfigurationTypeRef, {
 					eventInvites: businessFeatureOrdered || isNewPaidPlan,
 				}),
 			),
@@ -277,7 +277,7 @@ export function makeCalendarInfo(id: string, isOwner: boolean, calendarType: Cal
 			shortEvents: "shortEventsList",
 		}),
 		groupInfo: downcast({}),
-		group: createTestEntity(sysTypeRefs.GroupTypeRef, {
+		group: createTestEntity(GroupTypeRef, {
 			_id: id,
 			type: GroupType.Calendar,
 			user: isOwner ? ownerId : "anotherUserId",
@@ -317,9 +317,9 @@ export function makeEvent(_id: string, startTime: Date, endTime: Date, uid: stri
 	)
 }
 
-export function addCapability(user: sysTypeRefs.User, groupId: Id, capability: ShareCapability) {
+export function addCapability(user: User, groupId: Id, capability: ShareCapability) {
 	user.memberships.push(
-		createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		createTestEntity(GroupMembershipTypeRef, {
 			group: groupId,
 			capability,
 		}),

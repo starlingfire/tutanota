@@ -70,11 +70,11 @@ o.spec("TutaNotificationHandler", () => {
 			when(wm.getAll()).thenReturn([])
 			when(nativeCredentialsFacade.getCredentialEncryptionMode()).thenResolve(CredentialEncryptionMode.DEVICE_LOCK)
 			when(conf.getExtendedNotificationConfig("user1")).thenResolve(ExtendedNotificationMode.NoSenderOrSubject)
-			const mailId = sysTypeRefs.createIdTupleWrapper({
+			const mailId = createIdTupleWrapper({
 				listId: "mailListId",
 				listElementId: "mailElementId",
 			})
-			const notificationInfo = sysTypeRefs.createNotificationInfo({
+			const notificationInfo = createNotificationInfo({
 				_id: "id",
 				_ownerGroup: "ownerGroupId",
 				mailId,
@@ -103,11 +103,11 @@ o.spec("TutaNotificationHandler", () => {
 			])
 			when(nativeCredentialsFacade.getCredentialEncryptionMode()).thenResolve(CredentialEncryptionMode.DEVICE_LOCK)
 			when(conf.getExtendedNotificationConfig("user1")).thenResolve(ExtendedNotificationMode.NoSenderOrSubject)
-			const mailId = sysTypeRefs.createIdTupleWrapper({
+			const mailId = createIdTupleWrapper({
 				listId: "mailListId",
 				listElementId: "mailElementId",
 			})
-			const notificationInfo = sysTypeRefs.createNotificationInfo({
+			const notificationInfo = createNotificationInfo({
 				_id: "id",
 				_ownerGroup: "ownerGroupId",
 				mailId,
@@ -124,11 +124,11 @@ o.spec("TutaNotificationHandler", () => {
 			when(wm.getAll()).thenReturn([])
 			when(nativeCredentialsFacade.getCredentialEncryptionMode()).thenResolve(CredentialEncryptionMode.APP_PASSWORD)
 			when(conf.getExtendedNotificationConfig("user1")).thenResolve(ExtendedNotificationMode.OnlySender)
-			const mailId = sysTypeRefs.createIdTupleWrapper({
+			const mailId = createIdTupleWrapper({
 				listId: "mailListId",
 				listElementId: "mailElementId",
 			})
-			const notificationInfo = sysTypeRefs.createNotificationInfo({
+			const notificationInfo = createNotificationInfo({
 				_id: "id",
 				_ownerGroup: "ownerGroupId",
 				mailId,
@@ -164,11 +164,11 @@ o.spec("TutaNotificationHandler", () => {
 			when(wm.getAll()).thenReturn([])
 			when(nativeCredentialsFacade.getCredentialEncryptionMode()).thenResolve(CredentialEncryptionMode.DEVICE_LOCK)
 			when(conf.getExtendedNotificationConfig("user1")).thenResolve(ExtendedNotificationMode.OnlySender)
-			const mailId = sysTypeRefs.createIdTupleWrapper({
+			const mailId = createIdTupleWrapper({
 				listId: "mailListId",
 				listElementId: "mailElementId",
 			})
-			const notificationInfo = sysTypeRefs.createNotificationInfo({
+			const notificationInfo = createNotificationInfo({
 				_id: "id",
 				_ownerGroup: "ownerGroupId",
 				mailId: mailId,
@@ -258,13 +258,13 @@ o.spec("TutaNotificationHandler", () => {
 			}
 			when(nativeCredentialsFacade.loadByUserId("user1")).thenResolve(credentials)
 
-			const notificationInfos: sysTypeRefs.NotificationInfo[] = []
+			const notificationInfos: NotificationInfo[] = []
 			for (let i = 0; i < 110; i++) {
-				const mailId = sysTypeRefs.createIdTupleWrapper({
+				const mailId = createIdTupleWrapper({
 					listId: "mailListId",
 					listElementId: `mailElementId${i}`,
 				})
-				const notificationInfo = sysTypeRefs.createNotificationInfo({
+				const notificationInfo = createNotificationInfo({
 					_id: `id${i}`,
 					_ownerGroup: "ownerGroupId",
 					mailId: mailId,

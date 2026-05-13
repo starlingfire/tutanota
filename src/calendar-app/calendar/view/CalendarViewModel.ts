@@ -271,7 +271,7 @@ export class CalendarViewModel implements EventDragHandlerCallbacks {
 
 		eventController.addEntityListener({
 			onEntityUpdatesReceived: (updates) => this.entityEventReceived(updates),
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		})
 
 		calendarInvitationsModel.init()
@@ -347,17 +347,17 @@ export class CalendarViewModel implements EventDragHandlerCallbacks {
 		return this.calendarColorsMap(availableCalendars)
 	}
 
-	async getCalendarNameData(groupInfo: sysTypeRefs.GroupInfo): Promise<GroupNameData> {
+	async getCalendarNameData(groupInfo: GroupInfo): Promise<GroupNameData> {
 		const groupSettingModel = await this.groupSettingsModel()
 		return groupSettingModel.getGroupNameData(groupInfo)
 	}
 
-	async setCalendarGroupInfoName(groupInfo: sysTypeRefs.GroupInfo, name: string): Promise<void> {
+	async setCalendarGroupInfoName(groupInfo: GroupInfo, name: string): Promise<void> {
 		const groupSettingModel = await this.groupSettingsModel()
 		groupSettingModel.updateGroupInfoName(groupInfo, name)
 	}
 
-	async setCalendarGroupSettings(groupInfo: sysTypeRefs.GroupInfo, groupSettings: Partial<GroupSettings>): Promise<void> {
+	async setCalendarGroupSettings(groupInfo: GroupInfo, groupSettings: Partial<GroupSettings>): Promise<void> {
 		const groupSettingModel = await this.groupSettingsModel()
 		groupSettingModel.updateGroupSettings(groupInfo, groupSettings)
 	}
@@ -402,7 +402,7 @@ export class CalendarViewModel implements EventDragHandlerCallbacks {
 		}
 	})
 
-	get calendarInvitations(): Stream<Array<sysTypeRefs.ReceivedGroupInvitation>> {
+	get calendarInvitations(): Stream<Array<ReceivedGroupInvitation>> {
 		return this.calendarInvitationsModel.invitations
 	}
 
@@ -775,12 +775,12 @@ export class CalendarViewModel implements EventDragHandlerCallbacks {
 		}
 	}
 
-	private async entityEventReceived<T>(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	private async entityEventReceived<T>(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(CalendarEventTypeRef, update)) {
+			if (isUpdateForTypeRef(CalendarEventTypeRef, update)) {
 				const eventId: IdTuple = [update.instanceListId, update.instanceId]
 				const previewedEvent = this.previewedEvent()
-				if (previewedEvent != null && entityUpdateUtils.isUpdateFor(previewedEvent.event, update)) {
+				if (previewedEvent != null && isUpdateFor(previewedEvent.event, update)) {
 					if (update.operation === OperationType.DELETE) {
 						this.previewedEvent(null)
 						this.previewedEventId = null
@@ -806,10 +806,10 @@ export class CalendarViewModel implements EventDragHandlerCallbacks {
 					this._removeTransientEvent(transientEvent)
 					this.doRedraw()
 				}
-			} else if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update) && this.isNewPaidPlan) {
+			} else if (isUpdateForTypeRef(ContactTypeRef, update) && this.isNewPaidPlan) {
 				await this.eventsRepository.handleContactEvent(update.operation, [update.instanceListId, update.instanceId])
 				this.doRedraw()
-			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerInfoTypeRef, update)) {
+			} else if (isUpdateForTypeRef(CustomerInfoTypeRef, update)) {
 				this.logins
 					.getUserController()
 					.isNewPaidPlan()

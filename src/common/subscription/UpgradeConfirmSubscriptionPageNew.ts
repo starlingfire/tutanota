@@ -252,7 +252,7 @@ export class UpgradeConfirmSubscriptionPageNew implements ClassComponent<WizardS
 			}
 		}
 
-		const serviceData = sysTypeRefs.createSwitchAccountTypePostIn({
+		const serviceData = createSwitchAccountTypePostIn({
 			accountType: AccountType.PAID,
 			customer: null,
 			plan: ctx.viewModel.targetPlanType,

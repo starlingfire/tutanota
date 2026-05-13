@@ -55,7 +55,7 @@ function orderWhitelabelCertificate(domain: string, dialog: Dialog) {
 	)
 }
 
-export function show(customerInfo: sysTypeRefs.CustomerInfo): void {
+export function show(customerInfo: CustomerInfo): void {
 	// only show a dropdown if a domain is already selected for tutanota login or if there is exactly one domain available
 	const whitelabelDomainInfo = getWhitelabelDomainInfo(customerInfo)
 	const domain = whitelabelDomainInfo ? stream(whitelabelDomainInfo.domain) : stream("")

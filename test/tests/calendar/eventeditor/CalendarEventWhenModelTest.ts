@@ -334,7 +334,7 @@ o.spec("CalendarEventWhenModel", function () {
 			model.repeatPeriod = RepeatPeriod.DAILY
 			o(model.repeatPeriod).equals(RepeatPeriod.DAILY)
 			o(model.result.repeatRule).deepEquals(
-				sysTypeRefs.createRepeatRule({
+				createRepeatRule({
 					interval: "1",
 					endType: EndType.Never,
 					endValue: "1",
@@ -350,7 +350,7 @@ o.spec("CalendarEventWhenModel", function () {
 			const model = getModelBerlin({
 				startTime: new Date("2023-04-27T00:00:00.000Z"),
 				endTime: new Date("2023-04-28T00:00:00.000Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					interval: "1",
 					endType: EndType.Never,
 					endValue: "1",
@@ -377,7 +377,7 @@ o.spec("CalendarEventWhenModel", function () {
 			const model = getModelBerlin({
 				startTime: new Date("2023-04-27T00:00:00.000Z"),
 				endTime: new Date("2023-04-28T00:00:00.000Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					interval: "1",
 					endType: EndType.Never,
 					endValue: "1",
@@ -423,7 +423,7 @@ o.spec("CalendarEventWhenModel", function () {
 			const model = getModelBerlin({
 				startTime: new Date("2023-04-27T00:00:00.000Z"),
 				endTime: new Date("2023-04-28T00:00:00.000Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					interval: "1",
 					endType: EndType.Count,
 					endValue: "42",
@@ -442,7 +442,7 @@ o.spec("CalendarEventWhenModel", function () {
 			const model = getModelBerlin({
 				startTime: new Date("2023-04-27T00:00:00.000Z"),
 				endTime: new Date("2023-04-28T00:00:00.000Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					interval: "1",
 					endType: EndType.UntilDate,
 					endValue: new Date("2023-04-30T00:00:00.000Z").getTime().toString(),
@@ -464,7 +464,7 @@ o.spec("CalendarEventWhenModel", function () {
 			const model = getModelBerlin({
 				startTime: new Date("2023-04-27T00:00:00.000Z"),
 				endTime: new Date("2023-04-28T00:00:00.000Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					interval: "10",
 					endType: EndType.Count,
 					endValue: "10",
@@ -482,7 +482,7 @@ o.spec("CalendarEventWhenModel", function () {
 			const model = getModelBerlin({
 				startTime: new Date("2023-04-27T00:00:00.000Z"),
 				endTime: new Date("2023-04-28T00:00:00.000Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					interval: "10",
 					endType: EndType.Count,
 					endValue: "10",
@@ -503,8 +503,8 @@ o.spec("CalendarEventWhenModel", function () {
 			const model = await getModelBerlin(
 				createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 					startTime: new Date("2023-03-13T00:00:00Z"),
-					repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
-						excludedDates: [createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-13T00:00:00Z") })],
+					repeatRule: createTestEntity(RepeatRuleTypeRef, {
+						excludedDates: [createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-13T00:00:00Z") })],
 					}),
 				}),
 			)
@@ -517,10 +517,10 @@ o.spec("CalendarEventWhenModel", function () {
 			const model = await getModelBerlin(
 				createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 					startTime: new Date("2023-03-13T00:00:00Z"),
-					repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+					repeatRule: createTestEntity(RepeatRuleTypeRef, {
 						endType: EndType.Count,
 						endValue: "42",
-						excludedDates: [createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-13T00:00:00Z") })],
+						excludedDates: [createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-13T00:00:00Z") })],
 					}),
 				}),
 			)
@@ -532,10 +532,10 @@ o.spec("CalendarEventWhenModel", function () {
 			const model = await getModelBerlin(
 				createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 					startTime: new Date("2023-03-13T00:00:00Z"),
-					repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+					repeatRule: createTestEntity(RepeatRuleTypeRef, {
 						endType: EndType.Count,
 						endValue: "42",
-						excludedDates: [createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-13T00:00:00Z") })],
+						excludedDates: [createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-13T00:00:00Z") })],
 					}),
 				}),
 			)
@@ -547,12 +547,12 @@ o.spec("CalendarEventWhenModel", function () {
 			const excludedDates = [new Date("2023-03-13T00:00:00Z")]
 			const event = createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 				startTime: new Date("2023-03-13T00:00:00Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					frequency: "1",
 					interval: "1",
 					endType: EndType.Count,
 					endValue: "10",
-					excludedDates: excludedDates.map((date) => createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date })),
+					excludedDates: excludedDates.map((date) => createTestEntity(DateWrapperTypeRef, { date })),
 					timeZone: "Europe/Berlin",
 				}),
 			})
@@ -569,12 +569,12 @@ o.spec("CalendarEventWhenModel", function () {
 			const excludedDates = [new Date("2023-03-13T00:00:00Z")]
 			const event = createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 				startTime: new Date("2023-03-13T00:00:00Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					frequency: "1",
 					interval: "1",
 					endType: EndType.Count,
 					endValue: "10",
-					excludedDates: excludedDates.map((date) => createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date })),
+					excludedDates: excludedDates.map((date) => createTestEntity(DateWrapperTypeRef, { date })),
 					timeZone: "Europe/Berlin",
 				}),
 			})
@@ -592,12 +592,12 @@ o.spec("CalendarEventWhenModel", function () {
 			const event = createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 				startTime: new Date("2023-01-13T15:00:00Z"),
 				endTime: new Date("2023-01-13T20:00:00Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					frequency: RepeatPeriod.DAILY,
 					interval: "1",
 					endType: EndType.UntilDate,
 					endValue: originalUntilDate.getTime().toString(),
-					excludedDates: excludedDates.map((date) => createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date })),
+					excludedDates: excludedDates.map((date) => createTestEntity(DateWrapperTypeRef, { date })),
 					timeZone: "Europe/Berlin",
 				}),
 			})
@@ -617,12 +617,12 @@ o.spec("CalendarEventWhenModel", function () {
 			const event = createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 				startTime: new Date("2023-01-13T00:00:00Z"),
 				endTime: new Date("2023-01-14T00:00:00Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					frequency: RepeatPeriod.DAILY,
 					interval: "1",
 					endType: EndType.UntilDate,
 					endValue: originalUntilDate.getTime().toString(),
-					excludedDates: excludedDates.map((date) => createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date })),
+					excludedDates: excludedDates.map((date) => createTestEntity(DateWrapperTypeRef, { date })),
 					timeZone: "Europe/Berlin",
 				}),
 			})
@@ -643,12 +643,12 @@ o.spec("CalendarEventWhenModel", function () {
 			const event = createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 				startTime: new Date("2023-01-13T00:00:00Z"),
 				endTime: new Date("2023-01-14T00:00:00Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					frequency: RepeatPeriod.DAILY,
 					interval: "1",
 					endType: EndType.UntilDate,
 					endValue: originalUntilDate.getTime().toString(),
-					excludedDates: excludedDates.map((date) => createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date })),
+					excludedDates: excludedDates.map((date) => createTestEntity(DateWrapperTypeRef, { date })),
 					timeZone: "Asia/Krasnoyarsk",
 				}),
 			})
@@ -675,7 +675,7 @@ o.spec("CalendarEventWhenModel", function () {
 			const event = createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 				startTime: new Date("2023-01-13T00:00:00Z"),
 				endTime: new Date("2023-01-14T00:00:00Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					frequency: RepeatPeriod.DAILY,
 					interval: "1",
 					endType: EndType.Never,
@@ -688,14 +688,14 @@ o.spec("CalendarEventWhenModel", function () {
 			model.excludeDate(exclusions[1])
 			model.excludeDate(exclusions[0])
 
-			o(model.result.repeatRule?.excludedDates).deepEquals(exclusions.map((date) => sysTypeRefs.createDateWrapper({ date })))
+			o(model.result.repeatRule?.excludedDates).deepEquals(exclusions.map((date) => createDateWrapper({ date })))
 			o(model.excludedDates).deepEquals(exclusions)
 		})
 		o("adding two exclusions in order sorts them", async function () {
 			const event = createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 				startTime: new Date("2023-01-13T00:00:00Z"),
 				endTime: new Date("2023-01-14T00:00:00Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					frequency: RepeatPeriod.DAILY,
 					interval: "1",
 					endType: EndType.Never,
@@ -708,14 +708,14 @@ o.spec("CalendarEventWhenModel", function () {
 			model.excludeDate(exclusions[0])
 			model.excludeDate(exclusions[1])
 
-			o(model.result.repeatRule?.excludedDates).deepEquals(exclusions.map((date) => sysTypeRefs.createDateWrapper({ date })))
+			o(model.result.repeatRule?.excludedDates).deepEquals(exclusions.map((date) => createDateWrapper({ date })))
 			o(model.excludedDates).deepEquals(exclusions)
 		})
 		o("adding the same exclusion multiple times deduplicates them", async function () {
 			const event = createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 				startTime: new Date("2023-01-13T00:00:00Z"),
 				endTime: new Date("2023-01-14T00:00:00Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					frequency: RepeatPeriod.DAILY,
 					interval: "1",
 					endType: EndType.Never,
@@ -728,7 +728,7 @@ o.spec("CalendarEventWhenModel", function () {
 			model.excludeDate(exclusion)
 			model.excludeDate(exclusion)
 
-			o(model.result.repeatRule?.excludedDates).deepEquals([sysTypeRefs.createDateWrapper({ date: exclusion })])
+			o(model.result.repeatRule?.excludedDates).deepEquals([createDateWrapper({ date: exclusion })])
 			o(model.excludedDates).deepEquals([exclusion])
 		})
 	})

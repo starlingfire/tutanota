@@ -57,16 +57,16 @@ o.spec("CalendarInviteHandlerTest", function () {
 		const user = {
 			_id: "userId",
 			customer: customerId,
-		} as sysTypeRefs.User
+		} as User
 		const userSettingsGroupRoot = createTestEntity(tutanotaTypeRefs.UserSettingsGroupRootTypeRef)
 		let userController: Partial<UserController> = makeUserController([], AccountType.FREE, undefined, false, false, user, userSettingsGroupRoot)
 
 		mailboxDetails = {
 			mailbox: createTestEntity(tutanotaTypeRefs.MailBoxTypeRef),
-			mailGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+			mailGroupInfo: createTestEntity(GroupInfoTypeRef, {
 				mailAddress: "mailgroup@addre.ss",
 			}),
-			mailGroup: createTestEntity(sysTypeRefs.GroupTypeRef),
+			mailGroup: createTestEntity(GroupTypeRef),
 			mailboxGroupRoot: createTestEntity(tutanotaTypeRefs.MailboxGroupRootTypeRef),
 		}
 		const mailboxProperties: tutanotaTypeRefs.MailboxProperties = createTestEntity(tutanotaTypeRefs.MailboxPropertiesTypeRef, {})

@@ -11,7 +11,7 @@ import { CloseEventBusOption, isIOSApp } from "@tutao/app-env"
 import { PasswordField } from "../misc/passwords/PasswordField.js"
 import { client } from "../../app-env/boot/ClientDetector"
 
-export function showDeleteAccountDialog(surveyData: sysTypeRefs.SurveyData | null = null) {
+export function showDeleteAccountDialog(surveyData: SurveyData | null = null) {
 	let takeover = ""
 	let password = ""
 	const userId = getEtId(locator.logins.getUserController().user)
@@ -53,7 +53,7 @@ export function showDeleteAccountDialog(surveyData: sysTypeRefs.SurveyData | nul
 	})
 }
 
-async function deleteAccount(takeover: string, password: string, surveyData: sysTypeRefs.SurveyData | null = null): Promise<boolean> {
+async function deleteAccount(takeover: string, password: string, surveyData: SurveyData | null = null): Promise<boolean> {
 	const cleanedTakeover = takeover === "" ? "" : getCleanedMailAddress(takeover)
 
 	if (cleanedTakeover === null) {

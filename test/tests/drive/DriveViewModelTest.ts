@@ -75,13 +75,13 @@ o.spec("DriveViewModel", function () {
 		const props = createTestEntity(tutanotaTypeRefs.TutanotaPropertiesTypeRef, {
 			defaultSender: "user@tuta.com",
 		})
-		const userGroupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+		const userGroupInfo = createTestEntity(GroupInfoTypeRef, {
 			mailAddress: props.defaultSender,
 		})
 		userController = {
 			props,
 			userGroupInfo: userGroupInfo,
-			getPlanConfig: async () => createTestEntity(sysTypeRefs.PlanConfigurationTypeRef, { drive: true }),
+			getPlanConfig: async () => createTestEntity(PlanConfigurationTypeRef, { drive: true }),
 		} satisfies Partial<UserController> as UserController
 		userManagementFacade = object()
 

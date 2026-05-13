@@ -12,7 +12,7 @@ import { DEFAULT_KDF_TYPE } from "@tutao/crypto"
 /**
  *The admin does not have to enter the old password in addition to the new password (twice). The password strength is not enforced.
  */
-export async function showChangeUserPasswordAsAdminDialog(user: sysTypeRefs.User) {
+export async function showChangeUserPasswordAsAdminDialog(user: User) {
 	const model = new PasswordModel(locator.usageTestController, locator.logins, {
 		checkOldPassword: false,
 		enforceStrength: false,
@@ -41,7 +41,7 @@ export async function showChangeUserPasswordAsAdminDialog(user: sysTypeRefs.User
 }
 
 async function storeNewPassword(
-	currentUser: sysTypeRefs.User,
+	currentUser: User,
 	newPasswordData: {
 		newEncryptedPassphrase: Base64
 		newEncryptedPassphraseKey: Uint8Array

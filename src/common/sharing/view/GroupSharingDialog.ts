@@ -30,7 +30,7 @@ import { IconButtonAttrs } from "../../../ui/base/IconButton.js"
 import { KeyVerificationMismatchError } from "../../../network/error/KeyVerificationMismatchError"
 import { sysTypeRefs } from "../../../meta"
 
-export async function showGroupSharingDialog(groupInfo: sysTypeRefs.GroupInfo, allowGroupNameOverride: boolean) {
+export async function showGroupSharingDialog(groupInfo: GroupInfo, allowGroupNameOverride: boolean) {
 	const groupType = downcast(assertNotNull(groupInfo.groupType))
 	assert(isShareableGroupType(groupInfo.groupType as GroupType), `Group type "${groupType}" must be shareable`)
 	const texts = getTextsForGroupType(groupType)

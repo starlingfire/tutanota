@@ -141,7 +141,7 @@ export interface MailSetListModel {
 	 * Handle entity events
 	 * @param update
 	 */
-	handleEntityUpdate(update: entityUpdateUtils.EntityUpdateData): Promise<void>
+	handleEntityUpdate(update: EntityUpdateData): Promise<void>
 
 	/**
 	 * Select the item in the list

@@ -37,7 +37,7 @@ o.spec("ConfigurationDbTest", function () {
 		const iv = random.generateRandomData(IV_BYTE_LENGTH)
 		const logins = downcast({
 			getLoggedInUser() {
-				return createTestEntity(sysTypeRefs.UserTypeRef)
+				return createTestEntity(UserTypeRef)
 			},
 
 			getUserGroupKey() {},
@@ -79,7 +79,7 @@ o.spec("ConfigurationDbTest", function () {
 		const iv = random.generateRandomData(IV_BYTE_LENGTH)
 		const logins = downcast({
 			getLoggedInUser() {
-				return createTestEntity(sysTypeRefs.UserTypeRef)
+				return createTestEntity(UserTypeRef)
 			},
 
 			getUserGroupKey() {},

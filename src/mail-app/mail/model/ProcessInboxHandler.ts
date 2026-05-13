@@ -74,7 +74,7 @@ export class ProcessInboxHandler {
 			return sourceFolder
 		}
 
-		let instanceSessionKeys: sysTypeRefs.InstanceSessionKey[] = []
+		let instanceSessionKeys: InstanceSessionKey[] = []
 		// resolve sessionKeys for mail and their corresponding files if bucket key exists, and we are the
 		// leader client, i.e. isLeaderClient == true
 		// we resolveWithBucketKey before predicting spam to have an encryptionAuthStatus on the mail instance

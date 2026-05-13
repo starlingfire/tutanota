@@ -784,22 +784,22 @@ o.spec("CalendarUtilsTest", function () {
 		let groupOwnerMembership
 		o.before(function () {
 			// @ts-ignore
-			group = createTestEntity(sysTypeRefs.GroupTypeRef, {
+			group = createTestEntity(GroupTypeRef, {
 				_id: "g1",
 				type: GroupType.Calendar,
 				user: "groupOwner",
 			})
-			groupMembership = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+			groupMembership = createTestEntity(GroupMembershipTypeRef, {
 				group: group._id,
 			})
-			groupOwnerMembership = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+			groupOwnerMembership = createTestEntity(GroupMembershipTypeRef, {
 				group: group._id,
 			})
-			ownerUser = createTestEntity(sysTypeRefs.UserTypeRef, {
+			ownerUser = createTestEntity(UserTypeRef, {
 				_id: "groupOwner",
 				memberships: [groupOwnerMembership],
 			})
-			user = createTestEntity(sysTypeRefs.UserTypeRef, {
+			user = createTestEntity(UserTypeRef, {
 				_id: "groupMember",
 				memberships: [groupMembership],
 			})
@@ -1968,7 +1968,7 @@ o.spec("CalendarUtilsTest", function () {
 			const repeatRule = createRepeatRuleWithValues(RepeatPeriod.DAILY, 1, zone)
 			repeatRule.endValue = "2"
 			repeatRule.endType = EndType.Count
-			repeatRule.excludedDates = [createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: eventWrapper.event.startTime })]
+			repeatRule.excludedDates = [createTestEntity(DateWrapperTypeRef, { date: eventWrapper.event.startTime })]
 			eventWrapper.event.repeatRule = repeatRule
 			const alteredEvent = clone(eventWrapper)
 			alteredEvent.event._id = ["shortEvents", generateEventElementId(alteredEvent.event.startTime.getTime())]
@@ -2132,7 +2132,7 @@ o.spec("CalendarUtilsTest", function () {
 				frequency: RepeatPeriod.DAILY,
 				interval: "1",
 				endValue: "3",
-				excludedDates: [createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-03T22:00:00Z") })],
+				excludedDates: [createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-03T22:00:00Z") })],
 				timeZone: zone,
 			})
 			const progenitor = createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
@@ -2156,8 +2156,8 @@ o.spec("CalendarUtilsTest", function () {
 				interval: "1",
 				endValue: "3",
 				excludedDates: [
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-03T22:00:00Z") }),
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-04T22:00:00Z") }),
+					createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-03T22:00:00Z") }),
+					createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-04T22:00:00Z") }),
 				],
 				timeZone: zone,
 			})
@@ -2182,8 +2182,8 @@ o.spec("CalendarUtilsTest", function () {
 				interval: "1",
 				endValue: "3",
 				excludedDates: [
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-02T22:00:00Z") }),
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-04T22:00:00Z") }),
+					createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-02T22:00:00Z") }),
+					createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-04T22:00:00Z") }),
 				],
 				timeZone: zone,
 			})
@@ -2218,8 +2218,8 @@ o.spec("CalendarUtilsTest", function () {
 				),
 				timeZone: zone,
 				excludedDates: [
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-02T22:00:00Z") }),
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-04T22:00:00Z") }),
+					createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-02T22:00:00Z") }),
+					createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-04T22:00:00Z") }),
 				],
 				advancedRules: [],
 			})
@@ -2254,8 +2254,8 @@ o.spec("CalendarUtilsTest", function () {
 				),
 				timeZone: zone,
 				excludedDates: [
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-02T22:00:00Z") }),
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-04T22:00:00Z") }),
+					createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-02T22:00:00Z") }),
+					createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-04T22:00:00Z") }),
 				],
 				advancedRules: [],
 			})
@@ -2290,10 +2290,10 @@ o.spec("CalendarUtilsTest", function () {
 				),
 				timeZone: zone,
 				excludedDates: [
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-02T22:00:00Z") }),
+					createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-02T22:00:00Z") }),
 					// 2023-03-03T22:00:00Z not excluded
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-04T22:00:00Z") }),
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-05T22:00:00Z") }),
+					createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-04T22:00:00Z") }),
+					createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-05T22:00:00Z") }),
 					// 2023-03-06T22:00:00Z not excluded
 					// 2023-03-07T22:00:00Z not excluded
 				],
@@ -2321,7 +2321,7 @@ o.spec("CalendarUtilsTest", function () {
 				endValue: getDateInUTC("2023-03-04").getTime().toString(),
 				timeZone: zone,
 				excludedDates: [
-					createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: getDateInZone("2023-03-02T22:00") }),
+					createTestEntity(DateWrapperTypeRef, { date: getDateInZone("2023-03-02T22:00") }),
 					// 2023-03-03T22:00:00Z not excluded
 				],
 			})
@@ -2346,7 +2346,7 @@ o.spec("CalendarUtilsTest", function () {
 				interval: "2",
 				endValue: "2",
 				timeZone: zone,
-				excludedDates: [createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-03-03T22:00:00Z") })],
+				excludedDates: [createTestEntity(DateWrapperTypeRef, { date: new Date("2023-03-03T22:00:00Z") })],
 			})
 			const progenitor = createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 				startTime: new Date("2023-03-02T22:00:00Z"),
@@ -2421,7 +2421,7 @@ o.spec("CalendarUtilsTest", function () {
 	o.spec("getEventType", function () {
 		let userController: UserController
 		o.beforeEach(() => {
-			const user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: "user-id" })
+			const user = createTestEntity(UserTypeRef, { _id: "user-id" })
 			const userSettingsGroupRoot = createTestEntity(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, { groupSettings: [] })
 			userController = makeUserController([], AccountType.PAID, undefined, false, false, user, userSettingsGroupRoot)
 		})
@@ -2475,7 +2475,7 @@ o.spec("CalendarUtilsTest", function () {
 			const calendars = new Map()
 			calendars.set("ownergroup", {
 				hasMultipleMembers: true,
-				group: createTestEntity(sysTypeRefs.GroupTypeRef, {
+				group: createTestEntity(GroupTypeRef, {
 					_id: "calendarGroup",
 					type: GroupType.Calendar,
 					user: "otherUser",
@@ -2484,7 +2484,7 @@ o.spec("CalendarUtilsTest", function () {
 			const ownMailAddresses = ["my@address.to"]
 			replace(userController.user, "_id", ["userList", "userId"])
 			replace(userController.user, "memberships", [
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					group: "calendarGroup",
 					capability: ShareCapability.Write,
 				}),
@@ -2505,7 +2505,7 @@ o.spec("CalendarUtilsTest", function () {
 			const calendars = new Map()
 			calendars.set("ownergroup", {
 				hasMultipleMembers: true,
-				group: createTestEntity(sysTypeRefs.GroupTypeRef, {
+				group: createTestEntity(GroupTypeRef, {
 					_id: "calendarGroup",
 					type: GroupType.Calendar,
 					user: "otherUser",
@@ -2515,7 +2515,7 @@ o.spec("CalendarUtilsTest", function () {
 
 			replace(userController.user, "_id", ["userList", "userId"])
 			replace(userController.user, "memberships", [
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					group: "calendarGroup",
 					capability: ShareCapability.Write,
 				}),
@@ -2536,7 +2536,7 @@ o.spec("CalendarUtilsTest", function () {
 			const calendars = new Map()
 			calendars.set("ownergroup", {
 				hasMultipleMembers: false,
-				group: createTestEntity(sysTypeRefs.GroupTypeRef, {
+				group: createTestEntity(GroupTypeRef, {
 					_id: "calendarGroup",
 					type: GroupType.Calendar,
 					user: "userId",
@@ -2564,17 +2564,17 @@ o.spec("CalendarUtilsTest", function () {
 		const calendars = new Map()
 		calendars.set("ownergroup", {
 			hasMultipleMembers: true,
-			group: createTestEntity(sysTypeRefs.GroupTypeRef, {
+			group: createTestEntity(GroupTypeRef, {
 				_id: "calendarGroup",
 				type: GroupType.Calendar,
 				user: "otherUser",
 			}),
 		})
 		const ownMailAddresses = ["my@address.to"]
-		const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+		const user = createTestEntity(UserTypeRef, {
 			_id: "user-id",
 			memberships: [
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					group: "calendarGroup",
 					capability: ShareCapability.Read,
 				}),
@@ -2602,14 +2602,14 @@ o.spec("CalendarUtilsTest", function () {
 		const calendars = new Map()
 		calendars.set("ownergroup", {
 			hasMultipleMembers: false,
-			group: createTestEntity(sysTypeRefs.GroupTypeRef, {
+			group: createTestEntity(GroupTypeRef, {
 				_id: "calendarGroup",
 				type: GroupType.Calendar,
 				user: "userId",
 			}),
 		})
 		const ownMailAddresses = ["my@address.to"]
-		const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+		const user = createTestEntity(UserTypeRef, {
 			_id: "user-id",
 		})
 		replace(user, "_id", ["userList", "userId"])
@@ -2655,7 +2655,7 @@ function iterateAlarmOccurrences(
 	alarmInterval: AlarmInterval,
 	calculationZone: string,
 	maxOccurrences: number,
-	repeatRule: sysTypeRefs.RepeatRule,
+	repeatRule: RepeatRule,
 ): Date[] {
 	const occurrences: Date[] = []
 

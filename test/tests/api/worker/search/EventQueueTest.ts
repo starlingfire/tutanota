@@ -10,18 +10,18 @@ o.spec("EventQueueTest", function () {
 	let processElement: any
 	let lastProcess: { resolve: () => void; reject: (Error) => void; promise: Promise<void> }
 
-	const noPatchesAndInstance: Pick<entityUpdateUtils.EntityUpdateData, "instance" | "patches"> = {
+	const noPatchesAndInstance: Pick<EntityUpdateData, "instance" | "patches"> = {
 		instance: null,
 		patches: null,
 	}
-	const newUpdate = (type: OperationType, instanceId: string): entityUpdateUtils.EntityUpdateData => {
+	const newUpdate = (type: OperationType, instanceId: string): EntityUpdateData => {
 		return {
 			operation: type,
 			instanceId,
 			instanceListId: "list-id",
 			typeRef: tutanotaTypeRefs.MailTypeRef,
 			...noPatchesAndInstance,
-		} as Partial<entityUpdateUtils.EntityUpdateData> as entityUpdateUtils.EntityUpdateData
+		} as Partial<EntityUpdateData> as EntityUpdateData
 	}
 
 	o.beforeEach(function () {

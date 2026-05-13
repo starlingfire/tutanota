@@ -23,7 +23,7 @@ import { getDefaultSenderFromUser } from "../../mailFunctionality/SharedMailUtil
 type Action = "get" | "create"
 assertMainOrNode()
 
-export function showRecoverCodeDialogAfterPasswordVerificationAndInfoDialog(user: sysTypeRefs.User) {
+export function showRecoverCodeDialogAfterPasswordVerificationAndInfoDialog(user: User) {
 	// We only show the recovery code if it is for the current user and it is a global admin
 	if (!isSameId(getEtId(locator.logins.getUserController().user), getEtId(user)) || !user.memberships.some((gm) => gm.groupType === GroupType.Admin)) {
 		return

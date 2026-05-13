@@ -37,7 +37,7 @@ export class LoginSettingsViewer implements UpdatableSettingsViewer {
 	private readonly _mailAddress = stream(neverNull(locator.logins.getUserController().userGroupInfo.mailAddress))
 	private readonly _stars = stream("***")
 	private readonly _closedSessionsExpanded = stream(false)
-	private _sessions: sysTypeRefs.Session[] = []
+	private _sessions: Session[] = []
 	private readonly _secondFactorsForm = new SecondFactorsEditForm(
 		new LazyLoaded(() => Promise.resolve(locator.logins.getUserController().user)),
 		locator.domainConfigProvider(),
@@ -219,7 +219,7 @@ export class LoginSettingsViewer implements UpdatableSettingsViewer {
 		})
 	}
 
-	private onChangeName(groupInfo: sysTypeRefs.GroupInfo) {
+	private onChangeName(groupInfo: GroupInfo) {
 		Dialog.showProcessTextInputDialog(
 			{
 				title: "edit_action",
@@ -274,7 +274,7 @@ export class LoginSettingsViewer implements UpdatableSettingsViewer {
 	}
 
 	async _updateSessions(): Promise<void> {
-		const sessions = await locator.entityClient.loadAll(sysTypeRefs.SessionTypeRef, neverNull(locator.logins.getUserController().user.auth).sessions)
+		const sessions = await locator.entityClient.loadAll(SessionTypeRef, neverNull(locator.logins.getUserController().user.auth).sessions)
 		sessions.sort((s1, s2) => s2.lastAccessTime.getTime() - s1.lastAccessTime.getTime())
 		this._sessions = sessions
 		m.redraw()
@@ -318,7 +318,7 @@ export class LoginSettingsViewer implements UpdatableSettingsViewer {
 		})
 	}
 
-	private showActiveSessionInfoDialog(session: sysTypeRefs.Session, isThisSession: boolean) {
+	private showActiveSessionInfoDialog(session: Session, isThisSession: boolean) {
 		const actionDialogProperties = {
 			title: "details_label",
 			child: {
@@ -350,7 +350,7 @@ export class LoginSettingsViewer implements UpdatableSettingsViewer {
 		Dialog.showActionDialog(actionDialogProperties)
 	}
 
-	private _closeSession(session: sysTypeRefs.Session) {
+	private _closeSession(session: Session) {
 		locator.entityClient.erase(session).catch(
 			ofClass(restError.NotFoundError, () => {
 				console.log(`session ${JSON.stringify(session._id)} already deleted`)
@@ -358,14 +358,11 @@ export class LoginSettingsViewer implements UpdatableSettingsViewer {
 		)
 	}
 
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.SessionTypeRef, update)) {
+			if (isUpdateForTypeRef(SessionTypeRef, update)) {
 				await this._updateSessions()
-			} else if (
-				entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerPropertiesTypeRef, update) ||
-				entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)
-			) {
+			} else if (isUpdateForTypeRef(CustomerPropertiesTypeRef, update) || isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)) {
 				m.redraw()
 			}
 

@@ -17,7 +17,7 @@ o.spec("RolloutFacadeTest", function () {
 	})
 
 	o("getScheduledRolloutTypes() gets the rollouts from the server only once", async function () {
-		when(serviceExecutor.get(sysServices.RolloutService, null)).thenResolve(createTestEntity(sysTypeRefs.RolloutGetOutTypeRef, { rollouts: [] }))
+		when(serviceExecutor.get(sysServices.RolloutService, null)).thenResolve(createTestEntity(RolloutGetOutTypeRef, { rollouts: [] }))
 		await rolloutFacade.getScheduledRolloutTypes()
 		await rolloutFacade.getScheduledRolloutTypes()
 
@@ -26,8 +26,8 @@ o.spec("RolloutFacadeTest", function () {
 
 	o("processRollout() executes a scheduled rollout", async function () {
 		when(serviceExecutor.get(sysServices.RolloutService, null)).thenResolve(
-			createTestEntity(sysTypeRefs.RolloutGetOutTypeRef, {
-				rollouts: [createTestEntity(sysTypeRefs.RolloutTypeRef, { rolloutType: RolloutType.UserIdentityKeyCreation })],
+			createTestEntity(RolloutGetOutTypeRef, {
+				rollouts: [createTestEntity(RolloutTypeRef, { rolloutType: RolloutType.UserIdentityKeyCreation })],
 			}),
 		)
 		await rolloutFacade.getScheduledRolloutTypes()
@@ -40,8 +40,8 @@ o.spec("RolloutFacadeTest", function () {
 
 	o("processRollout() does not execute a rollout that was not scheduled", async function () {
 		when(serviceExecutor.get(sysServices.RolloutService, null)).thenResolve(
-			createTestEntity(sysTypeRefs.RolloutGetOutTypeRef, {
-				rollouts: [createTestEntity(sysTypeRefs.RolloutTypeRef, { rolloutType: RolloutType.UserIdentityKeyCreation })],
+			createTestEntity(RolloutGetOutTypeRef, {
+				rollouts: [createTestEntity(RolloutTypeRef, { rolloutType: RolloutType.UserIdentityKeyCreation })],
 			}),
 		)
 		await rolloutFacade.getScheduledRolloutTypes()
@@ -53,8 +53,8 @@ o.spec("RolloutFacadeTest", function () {
 
 	o("rollouts are removed after processed", async function () {
 		when(serviceExecutor.get(sysServices.RolloutService, null)).thenResolve(
-			createTestEntity(sysTypeRefs.RolloutGetOutTypeRef, {
-				rollouts: [createTestEntity(sysTypeRefs.RolloutTypeRef, { rolloutType: RolloutType.UserIdentityKeyCreation })],
+			createTestEntity(RolloutGetOutTypeRef, {
+				rollouts: [createTestEntity(RolloutTypeRef, { rolloutType: RolloutType.UserIdentityKeyCreation })],
 			}),
 		)
 		await rolloutFacade.getScheduledRolloutTypes()
@@ -70,7 +70,7 @@ o.spec("RolloutFacadeTest", function () {
 	})
 
 	o("cannot configure rollouts that are not scheduled", async function () {
-		when(serviceExecutor.get(sysServices.RolloutService, null)).thenResolve(createTestEntity(sysTypeRefs.RolloutGetOutTypeRef, { rollouts: [] }))
+		when(serviceExecutor.get(sysServices.RolloutService, null)).thenResolve(createTestEntity(RolloutGetOutTypeRef, { rollouts: [] }))
 		await rolloutFacade.getScheduledRolloutTypes()
 		const action: RolloutAction = object()
 
@@ -88,8 +88,8 @@ o.spec("RolloutFacadeTest", function () {
 
 	o("errors are sent", async function () {
 		when(serviceExecutor.get(sysServices.RolloutService, null)).thenResolve(
-			createTestEntity(sysTypeRefs.RolloutGetOutTypeRef, {
-				rollouts: [createTestEntity(sysTypeRefs.RolloutTypeRef, { rolloutType: RolloutType.UserIdentityKeyCreation })],
+			createTestEntity(RolloutGetOutTypeRef, {
+				rollouts: [createTestEntity(RolloutTypeRef, { rolloutType: RolloutType.UserIdentityKeyCreation })],
 			}),
 		)
 		await rolloutFacade.getScheduledRolloutTypes()
@@ -109,8 +109,8 @@ o.spec("RolloutFacadeTest", function () {
 
 	o("scheduled rollouts must be configured before processed", async function () {
 		when(serviceExecutor.get(sysServices.RolloutService, null)).thenResolve(
-			createTestEntity(sysTypeRefs.RolloutGetOutTypeRef, {
-				rollouts: [createTestEntity(sysTypeRefs.RolloutTypeRef, { rolloutType: RolloutType.UserIdentityKeyCreation })],
+			createTestEntity(RolloutGetOutTypeRef, {
+				rollouts: [createTestEntity(RolloutTypeRef, { rolloutType: RolloutType.UserIdentityKeyCreation })],
 			}),
 		)
 		await rolloutFacade.getScheduledRolloutTypes()

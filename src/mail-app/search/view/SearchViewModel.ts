@@ -271,13 +271,13 @@ export class SearchViewModel {
 		return isSameTypeRef(MailTypeRef, this.searchedType) && this.search.indexState().failedIndexingUpTo != null
 	}
 
-	private readonly entityEventsListener: entityUpdateUtils.EntityEventsListener = {
+	private readonly entityEventsListener: EntityEventsListener = {
 		onEntityUpdatesReceived: async (updates) => {
 			for (const update of updates) {
 				await this.entityEventReceived(update)
 			}
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 
 	onNewUrl(args: Record<string, any>, requestedPath: string) {
@@ -711,8 +711,8 @@ export class SearchViewModel {
 		}
 	}
 
-	private isPossibleABirthdayContactUpdate(update: entityUpdateUtils.EntityUpdateData): update is entityUpdateUtils.EntityUpdateData {
-		if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update) && isSameTypeRef(this.searchedType, CalendarEventTypeRef)) {
+	private isPossibleABirthdayContactUpdate(update: EntityUpdateData): update is EntityUpdateData {
+		if (isUpdateForTypeRef(ContactTypeRef, update) && isSameTypeRef(this.searchedType, CalendarEventTypeRef)) {
 			const { instanceListId, instanceId } = update
 			const encodedContactId = stringToBase64(`${instanceListId}/${instanceId}`)
 
@@ -722,8 +722,8 @@ export class SearchViewModel {
 		}
 	}
 
-	private isSelectedEventAnUpdatedBirthday(update: entityUpdateUtils.EntityUpdateData): boolean {
-		if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update) && isSameTypeRef(this.searchedType, CalendarEventTypeRef)) {
+	private isSelectedEventAnUpdatedBirthday(update: EntityUpdateData): boolean {
+		if (isUpdateForTypeRef(ContactTypeRef, update) && isSameTypeRef(this.searchedType, CalendarEventTypeRef)) {
 			const { instanceListId, instanceId } = update
 			const encodedContactId = stringToBase64(`${instanceListId}/${instanceId}`)
 
@@ -738,11 +738,11 @@ export class SearchViewModel {
 		return false
 	}
 
-	private async entityEventReceived(update: entityUpdateUtils.EntityUpdateData): Promise<void> {
+	private async entityEventReceived(update: EntityUpdateData): Promise<void> {
 		const lastType: TypeRef<Mail | CalendarEvent | Contact> = this.searchedType
 		const isPossibleABirthdayContactUpdate = this.isPossibleABirthdayContactUpdate(update)
 
-		if (!entityUpdateUtils.isUpdateForTypeRef(lastType, update) && !isPossibleABirthdayContactUpdate) {
+		if (!isUpdateForTypeRef(lastType, update) && !isPossibleABirthdayContactUpdate) {
 			return
 		}
 
@@ -754,10 +754,7 @@ export class SearchViewModel {
 			return
 		}
 
-		if (
-			(entityUpdateUtils.isUpdateForTypeRef(CalendarEventTypeRef, update) && isSameTypeRef(lastType, CalendarEventTypeRef)) ||
-			isPossibleABirthdayContactUpdate
-		) {
+		if ((isUpdateForTypeRef(CalendarEventTypeRef, update) && isSameTypeRef(lastType, CalendarEventTypeRef)) || isPossibleABirthdayContactUpdate) {
 			// due to the way calendar event changes are sort of non-local, we throw away the whole list and re-render it if
 			// the contents are edited. we do the calculation on a new list and then swap the old list out once the new one is
 			// ready

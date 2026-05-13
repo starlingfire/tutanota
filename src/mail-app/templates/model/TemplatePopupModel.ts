@@ -32,7 +32,7 @@ export class TemplatePopupModel {
 	readonly selectedTemplate: Stream<EmailTemplate | null>
 	initialized: LazyLoaded<TemplatePopupModel>
 	readonly _eventController: EventController
-	readonly _entityEventReceived: entityUpdateUtils.EntityEventsListener
+	readonly _entityEventReceived: EntityEventsListener
 	readonly _logins: LoginController
 	readonly _entityClient: EntityClient
 	_groupInstances: Array<TemplateGroupInstance>
@@ -54,7 +54,7 @@ export class TemplatePopupModel {
 			onEntityUpdatesReceived: (updates, eventOwnerGroupId) => {
 				return this._entityUpdate(updates, eventOwnerGroupId)
 			},
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		}
 
 		this.initialized = new LazyLoaded(() => {
@@ -162,9 +162,9 @@ export class TemplatePopupModel {
 		return this._allTemplates.array.find((template) => template.tag === tag) ?? null
 	}
 
-	_entityUpdate(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: Id): Promise<any> {
+	_entityUpdate(updates: ReadonlyArray<EntityUpdateData>, eventOwnerGroupId: Id): Promise<any> {
 		return promiseMap(updates, (update) => {
-			if (entityUpdateUtils.isUpdateForTypeRef(EmailTemplateTypeRef, update)) {
+			if (isUpdateForTypeRef(EmailTemplateTypeRef, update)) {
 				if (update.operation === OperationType.CREATE) {
 					return this._entityClient.load(EmailTemplateTypeRef, [update.instanceListId, update.instanceId]).then((template) => {
 						this._allTemplates.insert(template)
@@ -218,14 +218,14 @@ export class TemplatePopupModel {
 	}
 }
 
-export function loadTemplateGroupInstances(memberships: Array<sysTypeRefs.GroupMembership>, entityClient: EntityClient): Promise<Array<TemplateGroupInstance>> {
+export function loadTemplateGroupInstances(memberships: Array<GroupMembership>, entityClient: EntityClient): Promise<Array<TemplateGroupInstance>> {
 	return promiseMap(memberships, (membership) => loadTemplateGroupInstance(membership, entityClient))
 }
 
-export function loadTemplateGroupInstance(groupMembership: sysTypeRefs.GroupMembership, entityClient: EntityClient): Promise<TemplateGroupInstance> {
-	return entityClient.load(sysTypeRefs.GroupInfoTypeRef, groupMembership.groupInfo).then((groupInfo) =>
+export function loadTemplateGroupInstance(groupMembership: GroupMembership, entityClient: EntityClient): Promise<TemplateGroupInstance> {
+	return entityClient.load(GroupInfoTypeRef, groupMembership.groupInfo).then((groupInfo) =>
 		entityClient.load(TemplateGroupRootTypeRef, groupInfo.group).then((groupRoot) =>
-			entityClient.load(sysTypeRefs.GroupTypeRef, groupInfo.group).then((group) => {
+			entityClient.load(GroupTypeRef, groupInfo.group).then((group) => {
 				return {
 					groupInfo,
 					group,

@@ -90,7 +90,7 @@ function _updateDnsStatus(domainStatus: DomainDnsStatus): Promise<void> {
 	})
 }
 
-function _getDisplayableRecordValue(record: sysTypeRefs.DnsRecord): string {
+function _getDisplayableRecordValue(record: DnsRecord): string {
 	if (
 		!record.value.endsWith(".") &&
 		(record.type === DnsRecordType.DNS_RECORD_TYPE_MX ||
@@ -138,7 +138,7 @@ export function renderCheckResult(domainStatus: DomainDnsStatus, hideRefreshButt
 			const displayableRecordValue = _getDisplayableRecordValue(record)
 
 			const helpInfo: string[] = []
-			let validatedRecord: sysTypeRefs.DnsRecord | null = null
+			let validatedRecord: DnsRecord | null = null
 
 			for (let missingRecord of findDnsRecordInList(record, missingRecords)) {
 				validatedRecord = record
@@ -193,7 +193,7 @@ export function renderCheckResult(domainStatus: DomainDnsStatus, hideRefreshButt
 	}
 }
 
-function findDnsRecordInList(record: sysTypeRefs.DnsRecord, recordList: Array<sysTypeRefs.DnsRecord>): Array<sysTypeRefs.DnsRecord> {
+function findDnsRecordInList(record: DnsRecord, recordList: Array<DnsRecord>): Array<DnsRecord> {
 	return recordList.filter((r) => r.type === record.type && r.subdomain === record.subdomain)
 }
 

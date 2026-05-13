@@ -49,13 +49,13 @@ o.spec("PublicIdentityKeyProviderTest", function () {
 
 	o.spec("loadPublicIdentityKeyFromGroup", function () {
 		o("success", async function () {
-			const userGroup: sysTypeRefs.Group = object()
+			const userGroup: Group = object()
 			userGroup._id = "userGroup"
-			const identityKeyPair: sysTypeRefs.IdentityKeyPair = object()
+			const identityKeyPair: IdentityKeyPair = object()
 			identityKeyPair.publicEd25519Key = rawEd25519PublicKey
 			identityKeyPair.identityKeyVersion = "0"
 			const identityPublicKeyMac = brandKeyMac(
-				createTestEntity(sysTypeRefs.KeyMacTypeRef, {
+				createTestEntity(KeyMacTypeRef, {
 					taggedKeyVersion: "0",
 					taggingKeyVersion: "1",
 					taggingGroup: userGroup._id,
@@ -68,7 +68,7 @@ o.spec("PublicIdentityKeyProviderTest", function () {
 			identityKeyPair.publicKeyMac = identityPublicKeyMac
 			userGroup.identityKeyPair = identityKeyPair
 
-			when(entityClient.load(sysTypeRefs.GroupTypeRef, matchers.anything())).thenResolve(userGroup)
+			when(entityClient.load(GroupTypeRef, matchers.anything())).thenResolve(userGroup)
 			when(keyLoaderFacade.loadSymGroupKey(matchers.anything(), matchers.anything())).thenResolve(userGroupKey)
 
 			const actualPublicIdentityKey = await publicIdentityKeyProvider.loadPublicIdentityKeyFromGroup(userGroup._id)
@@ -92,13 +92,13 @@ o.spec("PublicIdentityKeyProviderTest", function () {
 		})
 
 		o("if the tag does not match, an error is thrown", async function () {
-			const userGroup: sysTypeRefs.Group = object()
+			const userGroup: Group = object()
 			userGroup._id = "userGroup"
-			const identityKeyPair: sysTypeRefs.IdentityKeyPair = object()
+			const identityKeyPair: IdentityKeyPair = object()
 			identityKeyPair.publicEd25519Key = rawEd25519PublicKey
 			identityKeyPair.identityKeyVersion = "0"
 			const identityPublicKeyMac = brandKeyMac(
-				createTestEntity(sysTypeRefs.KeyMacTypeRef, {
+				createTestEntity(KeyMacTypeRef, {
 					taggedKeyVersion: "0",
 					taggingKeyVersion: "1",
 					taggingGroup: userGroup._id,
@@ -111,7 +111,7 @@ o.spec("PublicIdentityKeyProviderTest", function () {
 			identityKeyPair.publicKeyMac = identityPublicKeyMac
 			userGroup.identityKeyPair = identityKeyPair
 
-			when(entityClient.load(sysTypeRefs.GroupTypeRef, matchers.anything())).thenResolve(userGroup)
+			when(entityClient.load(GroupTypeRef, matchers.anything())).thenResolve(userGroup)
 			when(keyLoaderFacade.loadSymGroupKey(matchers.anything(), matchers.anything())).thenResolve(userGroupKey)
 
 			when(keyAuthenticationFacade.verifyTag(matchers.anything(), matchers.anything())).thenThrow(new CryptoError("invalid mac"))
@@ -120,11 +120,11 @@ o.spec("PublicIdentityKeyProviderTest", function () {
 		})
 
 		o("if the user has no identity key, the method returns null", async function () {
-			const userGroup: sysTypeRefs.Group = object()
+			const userGroup: Group = object()
 			userGroup._id = "userGroup"
 			userGroup.identityKeyPair = null
 
-			when(entityClient.load(sysTypeRefs.GroupTypeRef, matchers.anything())).thenResolve(userGroup)
+			when(entityClient.load(GroupTypeRef, matchers.anything())).thenResolve(userGroup)
 
 			const pk = await publicIdentityKeyProvider.loadPublicIdentityKeyFromGroup(userGroup._id)
 			o(pk).equals(null)
@@ -133,7 +133,7 @@ o.spec("PublicIdentityKeyProviderTest", function () {
 
 	o.spec("loadPublicIdentityKey", function () {
 		o("success loaded from identity key service", async function () {
-			const identityKeyGetOut: sysTypeRefs.IdentityKeyGetOut = object()
+			const identityKeyGetOut: IdentityKeyGetOut = object()
 			identityKeyGetOut.publicIdentityKey = rawEd25519PublicKey
 			identityKeyGetOut.publicIdentityKeyVersion = "5"
 
@@ -145,7 +145,7 @@ o.spec("PublicIdentityKeyProviderTest", function () {
 			when(
 				serviceExecutor.get(
 					sysServices.IdentityKeyService,
-					matchers.argThat((data: sysTypeRefs.IdentityKeyGetIn) => {
+					matchers.argThat((data: IdentityKeyGetIn) => {
 						return data.identifier === identifier.identifier && identifier.identifierType === data.identifierType && data.version === null
 					}),
 				),
@@ -170,7 +170,7 @@ o.spec("PublicIdentityKeyProviderTest", function () {
 		})
 
 		o("success loaded from trust db", async function () {
-			const identityKeyGetOut: sysTypeRefs.IdentityKeyGetOut = object()
+			const identityKeyGetOut: IdentityKeyGetOut = object()
 			identityKeyGetOut.publicIdentityKey = rawEd25519PublicKey
 			identityKeyGetOut.publicIdentityKeyVersion = "5"
 
@@ -202,7 +202,7 @@ o.spec("PublicIdentityKeyProviderTest", function () {
 		o(
 			"When key verification is not supported the identity key ist loaded from the server and the source of trust is set to Not_Supported",
 			async function () {
-				const identityKeyGetOut: sysTypeRefs.IdentityKeyGetOut = object()
+				const identityKeyGetOut: IdentityKeyGetOut = object()
 				identityKeyGetOut.publicIdentityKey = rawEd25519PublicKey
 				identityKeyGetOut.publicIdentityKeyVersion = "5"
 
@@ -214,7 +214,7 @@ o.spec("PublicIdentityKeyProviderTest", function () {
 				when(
 					serviceExecutor.get(
 						sysServices.IdentityKeyService,
-						matchers.argThat((data: sysTypeRefs.IdentityKeyGetIn) => {
+						matchers.argThat((data: IdentityKeyGetIn) => {
 							return data.identifier === identifier.identifier && identifier.identifierType === data.identifierType && data.version === null
 						}),
 					),
@@ -259,7 +259,7 @@ o.spec("PublicIdentityKeyProviderTest", function () {
 		})
 
 		o("not found handled gracefully", async function () {
-			const identityKeyGetOut: sysTypeRefs.IdentityKeyGetOut = object()
+			const identityKeyGetOut: IdentityKeyGetOut = object()
 			identityKeyGetOut.publicIdentityKey = rawEd25519PublicKey
 			identityKeyGetOut.publicIdentityKeyVersion = "5"
 			when(serviceExecutor.get(sysServices.IdentityKeyService, matchers.anything())).thenReject(new restError.NotFoundError("not found"))

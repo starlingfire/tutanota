@@ -18,9 +18,9 @@ import { sysTypeRefs } from "../../../meta"
 import { PlanType } from "@tutao/entities/sys"
 
 export type WhitelabelBrandingDomainSettingsAttrs = {
-	customerInfo: sysTypeRefs.CustomerInfo
+	customerInfo: CustomerInfo
 	isWhitelabelFeatureEnabled: boolean
-	certificateInfo: sysTypeRefs.CertificateInfo | null
+	certificateInfo: CertificateInfo | null
 	whitelabelDomain: string
 }
 
@@ -69,11 +69,7 @@ export class WhitelabelBrandingDomainSettings implements Component<WhitelabelBra
 		}
 	}
 
-	_renderEditButton(
-		customerInfo: sysTypeRefs.CustomerInfo,
-		certificateInfo: sysTypeRefs.CertificateInfo | null,
-		isWhitelabelFeatureEnabled: boolean,
-	): Children {
+	_renderEditButton(customerInfo: CustomerInfo, certificateInfo: CertificateInfo | null, isWhitelabelFeatureEnabled: boolean): Children {
 		return m(IconButton, {
 			title: "edit_action",
 			click: () => this.edit(isWhitelabelFeatureEnabled, customerInfo),
@@ -82,7 +78,7 @@ export class WhitelabelBrandingDomainSettings implements Component<WhitelabelBra
 		})
 	}
 
-	private async edit(isWhitelabelFeatureEnabled: boolean, customerInfo: sysTypeRefs.CustomerInfo): Promise<void> {
+	private async edit(isWhitelabelFeatureEnabled: boolean, customerInfo: CustomerInfo): Promise<void> {
 		if (locator.logins.getUserController().isFreeAccount()) {
 			showNotAvailableForFreeDialog(UpgradePromptType.WHITELABEL, [PlanType.Unlimited])
 		} else {
@@ -96,7 +92,7 @@ export class WhitelabelBrandingDomainSettings implements Component<WhitelabelBra
 		}
 	}
 
-	private renderWhitelabelInfo(certificateInfo: sysTypeRefs.CertificateInfo | null): () => Children {
+	private renderWhitelabelInfo(certificateInfo: CertificateInfo | null): () => Children {
 		let components: Array<string>
 
 		if (certificateInfo) {
@@ -132,7 +128,7 @@ export class WhitelabelBrandingDomainSettings implements Component<WhitelabelBra
 			)
 	}
 
-	private certificateTypeString(certificateInfo: sysTypeRefs.CertificateInfo): string {
+	private certificateTypeString(certificateInfo: CertificateInfo): string {
 		switch (certificateInfo.type) {
 			case CertificateType.LETS_ENCRYPT:
 				return lang.get("certificateTypeAutomatic_label")

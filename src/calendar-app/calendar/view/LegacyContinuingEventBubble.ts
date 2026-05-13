@@ -20,7 +20,7 @@ export type LegacyContinuingCalendarEventBubbleAttrs = {
 	onEventClicked: CalendarEventBubbleClickHandler
 	onEventKeyDown: CalendarEventBubbleKeyDownHandler
 	showTime: EventTextTimeOption | null
-	user: sysTypeRefs.User
+	user: User
 	fadeIn: boolean
 	opacity: number
 	enablePointerEvents: boolean

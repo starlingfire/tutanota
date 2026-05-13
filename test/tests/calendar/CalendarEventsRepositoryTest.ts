@@ -28,7 +28,7 @@ o.spec("CalendarEventRepositoryTest", function () {
 		/**
 		 * Holds the captured callback for handling entityUpdates
 		 */
-		let entityEventsListener: entityUpdateUtils.EntityEventsListener | null = null
+		let entityEventsListener: EntityEventsListener | null = null
 
 		let userControllerMock: UserController
 		let calendarFacade: CalendarFacade
@@ -38,7 +38,7 @@ o.spec("CalendarEventRepositoryTest", function () {
 		let calendarInfosStreamMock: Stream<ReadonlyMap<Id, CalendarInfo>>
 		let calendarEventsRepository: CalendarEventsRepository
 		let initialCalendarInfos: Map<string, CalendarInfo>
-		let initialCalendarMembership: sysTypeRefs.GroupMembership
+		let initialCalendarMembership: GroupMembership
 
 		o.beforeEach(function () {
 			userControllerMock = object<UserController>()
@@ -102,10 +102,10 @@ o.spec("CalendarEventRepositoryTest", function () {
 				await calendarEventsRepository.loadMonthsIfNeeded([dateFarFromEvent], stream(false), null)
 
 				// Act
-				const calendarEventUpdate: entityUpdateUtils.EntityUpdateData = object()
+				const calendarEventUpdate: EntityUpdateData = object()
 				calendarEventUpdate.typeRef = tutanotaTypeRefs.CalendarEventTypeRef
 				calendarEventUpdate.operation = OperationType.CREATE
-				const updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData> = [calendarEventUpdate]
+				const updates: ReadonlyArray<EntityUpdateData> = [calendarEventUpdate]
 				await entityEventsListener!.onEntityUpdatesReceived(updates, initialCalendarGroupId, true)
 
 				// Assert
@@ -139,10 +139,10 @@ o.spec("CalendarEventRepositoryTest", function () {
 				await calendarEventsRepository.loadMonthsIfNeeded([eventStartDate], stream(false), null)
 
 				// Act
-				const calendarEventUpdate: entityUpdateUtils.EntityUpdateData = object()
+				const calendarEventUpdate: EntityUpdateData = object()
 				calendarEventUpdate.typeRef = tutanotaTypeRefs.CalendarEventTypeRef
 				calendarEventUpdate.operation = OperationType.CREATE
-				const updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData> = [calendarEventUpdate]
+				const updates: ReadonlyArray<EntityUpdateData> = [calendarEventUpdate]
 				await entityEventsListener!.onEntityUpdatesReceived(updates, initialCalendarGroupId, true)
 
 				// Assert
@@ -179,19 +179,19 @@ o.spec("CalendarEventRepositoryTest", function () {
 				})
 				when(entityClientMock.load(tutanotaTypeRefs.CalendarEventTypeRef, matchers.anything())).thenResolve(event)
 
-				const userUpdateEventUpdate: entityUpdateUtils.EntityUpdateData = object()
-				userUpdateEventUpdate.typeRef = sysTypeRefs.UserTypeRef
+				const userUpdateEventUpdate: EntityUpdateData = object()
+				userUpdateEventUpdate.typeRef = UserTypeRef
 				userUpdateEventUpdate.operation = OperationType.UPDATE
 				when(userControllerMock.isUpdateForLoggedInUserInstance(userUpdateEventUpdate, userGroupId)).thenReturn(true)
 
-				const newCalendarMembership: sysTypeRefs.GroupMembership = object()
+				const newCalendarMembership: GroupMembership = object()
 				newCalendarMembership.group = newCalendarGroupId
 				when(userControllerMock.getCalendarMemberships()).thenReturn([initialCalendarMembership, newCalendarMembership])
 
 				await entityEventsListener!.onEntityUpdatesReceived([userUpdateEventUpdate], userGroupId, true)
 
 				// Act
-				const calendarEventUpdate: entityUpdateUtils.EntityUpdateData = object()
+				const calendarEventUpdate: EntityUpdateData = object()
 				calendarEventUpdate.typeRef = tutanotaTypeRefs.CalendarEventTypeRef
 				calendarEventUpdate.operation = OperationType.CREATE
 				await entityEventsListener!.onEntityUpdatesReceived([calendarEventUpdate], newCalendarGroupId, true)
@@ -230,10 +230,10 @@ o.spec("CalendarEventRepositoryTest", function () {
 				mockGroupSettings.color = "003CFF"
 
 				// act
-				const userSettingsGroupRootUpdate: entityUpdateUtils.EntityUpdateData = object()
+				const userSettingsGroupRootUpdate: EntityUpdateData = object()
 				userSettingsGroupRootUpdate.typeRef = tutanotaTypeRefs.UserSettingsGroupRootTypeRef
 				userSettingsGroupRootUpdate.operation = OperationType.UPDATE
-				const updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData> = [userSettingsGroupRootUpdate]
+				const updates: ReadonlyArray<EntityUpdateData> = [userSettingsGroupRootUpdate]
 				await entityEventsListener!.onEntityUpdatesReceived(updates, initialCalendarGroupId, true)
 
 				// assert
@@ -250,10 +250,10 @@ o.spec("CalendarEventRepositoryTest", function () {
 				calendarEventsRepository.getDaysToEvents()(daysToEventsMap)
 
 				// act
-				const userSettingsGroupRootUpdate: entityUpdateUtils.EntityUpdateData = object()
+				const userSettingsGroupRootUpdate: EntityUpdateData = object()
 				userSettingsGroupRootUpdate.typeRef = tutanotaTypeRefs.UserSettingsGroupRootTypeRef
 				userSettingsGroupRootUpdate.operation = OperationType.UPDATE
-				const updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData> = [userSettingsGroupRootUpdate]
+				const updates: ReadonlyArray<EntityUpdateData> = [userSettingsGroupRootUpdate]
 				await entityEventsListener!.onEntityUpdatesReceived(updates, initialCalendarGroupId, true)
 
 				// assert
@@ -273,10 +273,10 @@ o.spec("CalendarEventRepositoryTest", function () {
 				mockGroupSettings.color = SETTINGS_COLOR
 
 				// act
-				const userSettingsGroupRootUpdate: entityUpdateUtils.EntityUpdateData = object()
+				const userSettingsGroupRootUpdate: EntityUpdateData = object()
 				userSettingsGroupRootUpdate.typeRef = tutanotaTypeRefs.UserSettingsGroupRootTypeRef
 				userSettingsGroupRootUpdate.operation = OperationType.UPDATE
-				const updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData> = [userSettingsGroupRootUpdate]
+				const updates: ReadonlyArray<EntityUpdateData> = [userSettingsGroupRootUpdate]
 				await entityEventsListener!.onEntityUpdatesReceived(updates, initialCalendarGroupId, true)
 
 				// assert
@@ -299,10 +299,10 @@ o.spec("CalendarEventRepositoryTest", function () {
 				calendarEventsRepository.getDaysToEvents()(daysToEventsMap)
 
 				// act
-				const userSettingsGroupRootUpdate: entityUpdateUtils.EntityUpdateData = object()
+				const userSettingsGroupRootUpdate: EntityUpdateData = object()
 				userSettingsGroupRootUpdate.typeRef = tutanotaTypeRefs.UserSettingsGroupRootTypeRef
 				userSettingsGroupRootUpdate.operation = OperationType.UPDATE
-				const updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData> = [userSettingsGroupRootUpdate]
+				const updates: ReadonlyArray<EntityUpdateData> = [userSettingsGroupRootUpdate]
 				await entityEventsListener!.onEntityUpdatesReceived(updates, initialCalendarGroupId, true)
 
 				// assert

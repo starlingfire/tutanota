@@ -13,8 +13,8 @@ import { sysTypeRefs } from "../../../../src/meta"
 
 const data: AddDomainData = {
 	domain: stream("domain"),
-	customerInfo: createTestEntity(sysTypeRefs.CustomerInfoTypeRef),
-	expectedVerificationRecord: createTestEntity(sysTypeRefs.DnsRecordTypeRef),
+	customerInfo: createTestEntity(CustomerInfoTypeRef),
+	expectedVerificationRecord: createTestEntity(DnsRecordTypeRef),
 	editAliasFormAttrs: {
 		model: object<MailAddressTableModel>(),
 		expanded: false,

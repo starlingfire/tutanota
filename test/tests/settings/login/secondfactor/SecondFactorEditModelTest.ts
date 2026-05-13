@@ -23,7 +23,7 @@ function createTotpKeys(): TotpSecret {
 
 o.spec("SecondFactorEditModel", function () {
 	let entityClientMock: EntityClient
-	let userMock: sysTypeRefs.User
+	let userMock: User
 	let webAuthnClientMock: WebauthnClient
 	let loginFacadeMock: LoginFacade
 	const totpKeys = createTotpKeys()
@@ -50,8 +50,8 @@ o.spec("SecondFactorEditModel", function () {
 
 	o.beforeEach(function () {
 		entityClientMock = object()
-		when(entityClientMock.load(sysTypeRefs.GroupInfoTypeRef, matchers.anything())).thenResolve(
-			createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+		when(entityClientMock.load(GroupInfoTypeRef, matchers.anything())).thenResolve(
+			createTestEntity(GroupInfoTypeRef, {
 				mailAddress: "testaddress@tutanota.de",
 			}),
 		)

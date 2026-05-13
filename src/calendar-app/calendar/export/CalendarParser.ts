@@ -342,7 +342,7 @@ export function triggerToAlarmInterval(eventStart: Date, triggerValue: string): 
 	}
 }
 
-export function parseRrule(rawRruleValue: string, tzId: string | null): sysTypeRefs.RepeatRule {
+export function parseRrule(rawRruleValue: string, tzId: string | null): RepeatRule {
 	let rruleValue
 
 	try {
@@ -360,7 +360,7 @@ export function parseRrule(rawRruleValue: string, tzId: string | null): sysTypeR
 	const count = rruleValue["COUNT"] ? parseInt(rruleValue["COUNT"]) : null
 	const endType: EndType = until != null ? EndType.UntilDate : count != null ? EndType.Count : EndType.Never
 	const interval = rruleValue["INTERVAL"] ? parseInt(rruleValue["INTERVAL"]) : 1
-	const repeatRule = sysTypeRefs.createRepeatRule({
+	const repeatRule = createRepeatRule({
 		endValue: until ? String(until.getTime()) : count ? String(count) : null,
 		endType: endType,
 		interval: String(interval),
@@ -377,8 +377,8 @@ export function parseRrule(rawRruleValue: string, tzId: string | null): sysTypeR
 	return repeatRule
 }
 
-export function parseAdvancedRule(rrule: Record<string, string>): sysTypeRefs.CalendarAdvancedRepeatRule[] {
-	const advancedRepeatRules: sysTypeRefs.CalendarAdvancedRepeatRule[] = []
+export function parseAdvancedRule(rrule: Record<string, string>): CalendarAdvancedRepeatRule[] {
+	const advancedRepeatRules: CalendarAdvancedRepeatRule[] = []
 	for (const rruleKey in rrule) {
 		if (!BYRULE_MAP.has(rruleKey)) {
 			continue
@@ -390,7 +390,7 @@ export function parseAdvancedRule(rrule: Record<string, string>): sysTypeRefs.Ca
 			}
 
 			advancedRepeatRules.push(
-				sysTypeRefs.createCalendarAdvancedRepeatRule({
+				createCalendarAdvancedRepeatRule({
 					ruleType: BYRULE_MAP.get(rruleKey)!.toString(),
 					interval,
 				}),
@@ -400,15 +400,15 @@ export function parseAdvancedRule(rrule: Record<string, string>): sysTypeRefs.Ca
 	return advancedRepeatRules
 }
 
-export function parseExDates(excludedDatesProps: Property[]): sysTypeRefs.DateWrapper[] {
+export function parseExDates(excludedDatesProps: Property[]): DateWrapper[] {
 	// it's possible that we have duplicated entries since this data comes from whereever, this deduplicates it.
-	const allExDates: Map<number, sysTypeRefs.DateWrapper> = new Map<number, sysTypeRefs.DateWrapper>()
+	const allExDates: Map<number, DateWrapper> = new Map<number, DateWrapper>()
 	for (let excludedDatesProp of excludedDatesProps) {
 		const tzId = getTzId(excludedDatesProp)
 		const values = separatedByCommaParser(new StringIterator(excludedDatesProp.value))
 		for (let value of values) {
 			const { date: exDate } = parseTime(value, tzId ?? undefined)
-			allExDates.set(exDate.getTime(), sysTypeRefs.createDateWrapper({ date: exDate }))
+			allExDates.set(exDate.getTime(), createDateWrapper({ date: exDate }))
 		}
 	}
 	return [...allExDates.values()].sort((dateWrapper1, dateWrapper2) => dateWrapper1.date.getTime() - dateWrapper2.date.getTime())
@@ -550,7 +550,7 @@ function getContents(eventObjects: ICalObject[], zone: string): Array<ParsedEven
 		const rruleProp = getPropStringValue(eventObj, "RRULE", true)
 		const excludedDateProps = eventObj.properties.filter((p) => p.name === "EXDATE")
 
-		let repeatRule: sysTypeRefs.RepeatRule | null = null
+		let repeatRule: RepeatRule | null = null
 		if (rruleProp != null) {
 			repeatRule = parseRrule(rruleProp, tzId)
 			repeatRule.excludedDates = parseExDates(excludedDateProps)

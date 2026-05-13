@@ -72,7 +72,7 @@ export class TerminationView extends BaseTopLevelView implements TopLevelView<Te
 		)
 	}
 
-	private renderTerminationInfo(mailAddress: string, acceptedTerminationRequest: sysTypeRefs.CustomerAccountTerminationRequest): Children {
+	private renderTerminationInfo(mailAddress: string, acceptedTerminationRequest: CustomerAccountTerminationRequest): Children {
 		return m("", [
 			m(".h3.mt-16", "Termination successful"),
 			m(
@@ -88,7 +88,7 @@ export class TerminationView extends BaseTopLevelView implements TopLevelView<Te
 
 	private async cancelWithProgressDialog(surveyResult: LeavingUserSurveyData | null) {
 		if (surveyResult && surveyResult.submitted && surveyResult.category && surveyResult.reason) {
-			const data = sysTypeRefs.createSurveyData({
+			const data = createSurveyData({
 				category: surveyResult.category,
 				reason: surveyResult.reason,
 				details: surveyResult.details,

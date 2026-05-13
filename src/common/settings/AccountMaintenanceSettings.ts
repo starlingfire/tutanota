@@ -21,10 +21,10 @@ import { Dialog } from "../../ui/base/Dialog.js"
 import { locator } from "../api/main/CommonLocator.js"
 import { client } from "../../app-env/boot/ClientDetector"
 
-export type AccountMaintenanceUpdateNotifier = (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) => void
+export type AccountMaintenanceUpdateNotifier = (updates: ReadonlyArray<EntityUpdateData>) => void
 
 export interface AccountMaintenanceSettingsAttrs {
-	customerServerProperties: stream<Readonly<sysTypeRefs.CustomerServerProperties>>
+	customerServerProperties: stream<Readonly<CustomerServerProperties>>
 	setOnUpdateHandler: (fn: AccountMaintenanceUpdateNotifier) => void
 }
 
@@ -36,12 +36,12 @@ export class AccountMaintenanceSettings implements Component<AccountMaintenanceS
 	private auditLogLines: ReadonlyArray<TableLineAttrs> = []
 	private auditLogLoaded = false
 
-	private customer: sysTypeRefs.Customer | null = null
-	private readonly customerInfo = new LazyLoaded<sysTypeRefs.CustomerInfo>(() => locator.logins.getUserController().loadCustomerInfo())
+	private customer: Customer | null = null
+	private readonly customerInfo = new LazyLoaded<CustomerInfo>(() => locator.logins.getUserController().loadCustomerInfo())
 	private readonly customerProperties = new LazyLoaded(() =>
 		locator.entityClient
-			.load(sysTypeRefs.CustomerTypeRef, neverNull(locator.logins.getUserController().user.customer))
-			.then((customer) => locator.entityClient.load(sysTypeRefs.CustomerPropertiesTypeRef, neverNull(customer.properties))),
+			.load(CustomerTypeRef, neverNull(locator.logins.getUserController().user.customer))
+			.then((customer) => locator.entityClient.load(CustomerPropertiesTypeRef, neverNull(customer.properties))),
 	)
 
 	constructor(vnode: Vnode<AccountMaintenanceSettingsAttrs>) {
@@ -51,7 +51,7 @@ export class AccountMaintenanceSettings implements Component<AccountMaintenanceS
 		})
 
 		this.customerProperties.getAsync().then(m.redraw)
-		vnode.attrs.setOnUpdateHandler((updates: entityUpdateUtils.EntityUpdateData[]) => this.handleEventUpdates(updates))
+		vnode.attrs.setOnUpdateHandler((updates: EntityUpdateData[]) => this.handleEventUpdates(updates))
 		this.view = this.view.bind(this)
 		this.updateAuditLog()
 	}
@@ -144,7 +144,7 @@ export class AccountMaintenanceSettings implements Component<AccountMaintenanceS
 								const isPremium = locator.logins.getUserController().isPaidAccount()
 								showLeavingUserSurveyWizard(isPremium, false).then((reason) => {
 									if (reason.submitted && reason.category && reason.reason) {
-										const surveyData = sysTypeRefs.createSurveyData({
+										const surveyData = createSurveyData({
 											category: reason.category,
 											details: reason.details,
 											reason: reason.reason,
@@ -216,7 +216,7 @@ export class AccountMaintenanceSettings implements Component<AccountMaintenanceS
 				helpLabel: () => lang.get("enforcePasswordUpdate_msg"),
 				selectedValue: this.requirePasswordUpdateAfterReset,
 				selectionChangedHandler: (value) => {
-					const newProps: sysTypeRefs.CustomerServerProperties = Object.assign({}, attrs.customerServerProperties(), {
+					const newProps: CustomerServerProperties = Object.assign({}, attrs.customerServerProperties(), {
 						requirePasswordUpdateAfterReset: value,
 					})
 					locator.entityClient.update(newProps)
@@ -275,7 +275,7 @@ export class AccountMaintenanceSettings implements Component<AccountMaintenanceS
 				this.customer = customer
 
 				return locator.entityClient
-					.loadRange(sysTypeRefs.AuditLogEntryTypeRef, neverNull(customer.auditLog).items, GENERATED_MAX_ID, 200, true)
+					.loadRange(AuditLogEntryTypeRef, neverNull(customer.auditLog).items, GENERATED_MAX_ID, 200, true)
 					.then((auditLog) => {
 						this.auditLogLoaded = true // indicate that we do not need to reload the list again when we expand
 						this.auditLogLines = auditLog.map((auditLogEntry) => {
@@ -294,15 +294,15 @@ export class AccountMaintenanceSettings implements Component<AccountMaintenanceS
 			})
 	}
 
-	private showAuditLogDetails(entry: sysTypeRefs.AuditLogEntry, customer: sysTypeRefs.Customer) {
-		let modifiedGroupInfo: Stream<sysTypeRefs.GroupInfo> = stream()
-		let groupInfo = stream<sysTypeRefs.GroupInfo>()
+	private showAuditLogDetails(entry: AuditLogEntry, customer: Customer) {
+		let modifiedGroupInfo: Stream<GroupInfo> = stream()
+		let groupInfo = stream<GroupInfo>()
 		let groupInfoLoadingPromises: Promise<unknown>[] = []
 
 		if (entry.modifiedGroupInfo) {
 			groupInfoLoadingPromises.push(
 				locator.entityClient
-					.load(sysTypeRefs.GroupInfoTypeRef, entry.modifiedGroupInfo)
+					.load(GroupInfoTypeRef, entry.modifiedGroupInfo)
 					.then((gi) => {
 						modifiedGroupInfo(gi)
 					})
@@ -317,7 +317,7 @@ export class AccountMaintenanceSettings implements Component<AccountMaintenanceS
 		if (entry.groupInfo) {
 			groupInfoLoadingPromises.push(
 				locator.entityClient
-					.load(sysTypeRefs.GroupInfoTypeRef, entry.groupInfo)
+					.load(GroupInfoTypeRef, entry.groupInfo)
 					.then((gi) => {
 						groupInfo(gi)
 					})
@@ -369,7 +369,7 @@ export class AccountMaintenanceSettings implements Component<AccountMaintenanceS
 		})
 	}
 
-	private getGroupInfoDisplayText(groupInfo: sysTypeRefs.GroupInfo): string {
+	private getGroupInfoDisplayText(groupInfo: GroupInfo): string {
 		if (groupInfo.name && groupInfo.mailAddress) {
 			return groupInfo.name + " <" + groupInfo.mailAddress + ">"
 		} else if (groupInfo.mailAddress) {
@@ -379,11 +379,11 @@ export class AccountMaintenanceSettings implements Component<AccountMaintenanceS
 		}
 	}
 
-	handleEventUpdates(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	handleEventUpdates(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		return promiseMap(updates, (update) => {
-			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.AuditLogEntryTypeRef, update)) {
+			if (isUpdateForTypeRef(AuditLogEntryTypeRef, update)) {
 				return this.updateAuditLog()
-			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerPropertiesTypeRef, update)) {
+			} else if (isUpdateForTypeRef(CustomerPropertiesTypeRef, update)) {
 				this.customerProperties.reset()
 				this.customerProperties.getAsync().then(m.redraw)
 			}

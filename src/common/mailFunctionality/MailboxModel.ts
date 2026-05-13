@@ -14,8 +14,8 @@ import { OperationType } from "@tutao/app-env"
 
 export type MailboxDetail = {
 	mailbox: MailBox
-	mailGroupInfo: sysTypeRefs.GroupInfo
-	mailGroup: sysTypeRefs.Group
+	mailGroupInfo: GroupInfo
+	mailGroup: Group
 	mailboxGroupRoot: MailboxGroupRoot
 }
 
@@ -42,7 +42,7 @@ export class MailboxModel {
 	private readonly initListeners = lazyMemoized(() => {
 		this.eventController.addEntityListener({
 			onEntityUpdatesReceived: (updates, eventOwnerGroupId) => this.entityEventsReceived(updates, eventOwnerGroupId),
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		})
 	})
 
@@ -72,11 +72,11 @@ export class MailboxModel {
 	/**
 	 * load mailbox details from a mailgroup membership
 	 */
-	private async mailboxDetailsFromMembership(membership: sysTypeRefs.GroupMembership): Promise<MailboxDetail> {
+	private async mailboxDetailsFromMembership(membership: GroupMembership): Promise<MailboxDetail> {
 		const [mailboxGroupRoot, mailGroupInfo, mailGroup] = await Promise.all([
 			this.entityClient.load(MailboxGroupRootTypeRef, membership.group),
-			this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, membership.groupInfo),
-			this.entityClient.load(sysTypeRefs.GroupTypeRef, membership.group),
+			this.entityClient.load(GroupInfoTypeRef, membership.groupInfo),
+			this.entityClient.load(GroupTypeRef, membership.group),
 		])
 		const mailbox = await this.entityClient.load(MailBoxTypeRef, mailboxGroupRoot.mailbox)
 		return {
@@ -131,9 +131,9 @@ export class MailboxModel {
 		)
 	}
 
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: Id): Promise<void> {
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>, eventOwnerGroupId: Id): Promise<void> {
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.GroupInfoTypeRef, update)) {
+			if (isUpdateForTypeRef(GroupInfoTypeRef, update)) {
 				if (update.operation === OperationType.UPDATE) {
 					await this._init()
 					m.redraw()

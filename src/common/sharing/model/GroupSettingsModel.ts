@@ -42,8 +42,8 @@ export class GroupSettingsModel {
 		private readonly loginController: LoginController,
 	) {}
 
-	async getGroupNameData(groupInfo: sysTypeRefs.GroupInfo): Promise<Readonly<GroupNameData>> {
-		const group = await this.entityClient.load(sysTypeRefs.GroupTypeRef, groupInfo.group)
+	async getGroupNameData(groupInfo: GroupInfo): Promise<Readonly<GroupNameData>> {
+		const group = await this.entityClient.load(GroupTypeRef, groupInfo.group)
 		const groupMembers = await loadGroupMembers(group, this.entityClient)
 
 		const userSettingsGroupRoot = this.loginController.getUserController().userSettingsGroupRoot
@@ -72,7 +72,7 @@ export class GroupSettingsModel {
 		}
 	}
 
-	async updateGroupNameData(groupInfo: sysTypeRefs.GroupInfo, data: GroupNameData): Promise<void> {
+	async updateGroupNameData(groupInfo: GroupInfo, data: GroupNameData): Promise<void> {
 		switch (data.kind) {
 			case "single": {
 				await this.updateGroupInfoName(groupInfo, data.name)
@@ -94,12 +94,12 @@ export class GroupSettingsModel {
 		}
 	}
 
-	async updateGroupInfoName(groupInfo: sysTypeRefs.GroupInfo, newName: string) {
+	async updateGroupInfoName(groupInfo: GroupInfo, newName: string) {
 		groupInfo.name = newName
 		await this.entityClient.update(groupInfo)
 	}
 
-	async updateGroupSettings(groupInfo: sysTypeRefs.GroupInfo, newSettings: Partial<GroupSettings>) {
+	async updateGroupSettings(groupInfo: GroupInfo, newSettings: Partial<GroupSettings>) {
 		const { userSettingsGroupRoot } = this.loginController.getUserController()
 		const existingGroupSettings = userSettingsGroupRoot.groupSettings.find((gc) => isSameId(gc.group, groupInfo.group)) ?? null
 

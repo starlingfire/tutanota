@@ -40,8 +40,8 @@ o.spec("ContactModel", () => {
 		model = new ContactModel(entityClient, loginController, eventController, contactSearchFacade)
 		when(loginController.isFullyLoggedIn()).thenReturn(true)
 		when(loginController.getUserController()).thenReturn(userController)
-		userController.user = createTestEntity(sysTypeRefs.UserTypeRef, {
-			userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		userController.user = createTestEntity(UserTypeRef, {
+			userGroup: createTestEntity(GroupMembershipTypeRef, {
 				group: userGroupId,
 			}),
 		})
@@ -58,7 +58,7 @@ o.spec("ContactModel", () => {
 			const typeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.ContactListTypeRef)
 			const rootId = [userGroupId, typeModel.rootId] as const
 			entityMock.addListInstances(
-				createTestEntity(sysTypeRefs.RootInstanceTypeRef, {
+				createTestEntity(RootInstanceTypeRef, {
 					_id: rootId,
 					reference: contactListEntityId,
 				}),

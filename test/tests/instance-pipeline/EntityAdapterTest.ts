@@ -16,9 +16,9 @@ o.spec("EntityAdapter", () => {
 	})
 
 	o.test("can create local mapped/decrypted instance - GroupInfo", async () => {
-		const groupModel = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.GroupInfoTypeRef)
+		const groupModel = await typeModelResolver.resolveClientTypeReference(GroupInfoTypeRef)
 
-		const groupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+		const groupInfo = createTestEntity(GroupInfoTypeRef, {
 			_id: undefined,
 			_ownerGroup: "ownerGroupId",
 			_permissions: "permissionListId",
@@ -28,7 +28,7 @@ o.spec("EntityAdapter", () => {
 			_listEncSessionKey: stringToUtf8Uint8Array("listEncSessionKey"),
 			group: "someGroup",
 		})
-		const groupInfoParsed = await instancePipeline.modelMapper.mapToClientModelParsedInstance(sysTypeRefs.GroupInfoTypeRef, groupInfo)
+		const groupInfoParsed = await instancePipeline.modelMapper.mapToClientModelParsedInstance(GroupInfoTypeRef, groupInfo)
 		const entityAdapter = await EntityAdapter.from(groupModel, groupInfoParsed, instancePipeline.modelMapper)
 
 		await assertThrows(Error, () => Promise.resolve(entityAdapter._id))
@@ -50,7 +50,7 @@ o.spec("EntityAdapter", () => {
 			_ownerEncSessionKey: stringToUtf8Uint8Array("ownerEncSessionKey"),
 			_ownerKeyVersion: "99",
 			_kdfNonce: null,
-			bucketKey: createTestEntity(sysTypeRefs.BucketKeyTypeRef, {
+			bucketKey: createTestEntity(BucketKeyTypeRef, {
 				_id: "bucketKey",
 			}),
 			sender: createTestEntity(tutanotaTypeRefs.MailAddressTypeRef, { name: "a", address: "a@a.a" }),
@@ -58,7 +58,7 @@ o.spec("EntityAdapter", () => {
 		})
 
 		const mailParsed = await instancePipeline.modelMapper.mapToClientModelParsedInstance(tutanotaTypeRefs.MailTypeRef, mail)
-		const mailBucketKey = await instancePipeline.modelMapper.mapToInstance(sysTypeRefs.BucketKeyTypeRef, mailParsed["1310"]![0])
+		const mailBucketKey = await instancePipeline.modelMapper.mapToInstance(BucketKeyTypeRef, mailParsed["1310"]![0])
 		const entityAdapter = await EntityAdapter.from(mailModel, mailParsed, instancePipeline.modelMapper)
 
 		await assertThrows(Error, () => Promise.resolve(entityAdapter._id))
@@ -67,7 +67,7 @@ o.spec("EntityAdapter", () => {
 		o(entityAdapter._ownerKeyVersion).equals("99")
 		o(entityAdapter._kdfNonce).equals(mail._kdfNonce!)
 		o(entityAdapter._permissions).equals("permissionListId")
-		o(entityAdapter.bucketKey).deepEquals(mailBucketKey as sysTypeRefs.BucketKey)
+		o(entityAdapter.bucketKey).deepEquals(mailBucketKey as BucketKey)
 	})
 
 	o.test("can create local mapped/decrypted data transfer instance", async () => {

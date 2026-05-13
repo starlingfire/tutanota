@@ -50,7 +50,7 @@ contactList.contacts = "contactListId"
 o.spec("IndexedDbIndexer", () => {
 	const OUT_OF_DATE_SERVER_TIME = SERVER_TIME - daysToMillis(ENTITY_EVENT_BATCH_TTL_DAYS) - 1000 * 60 * 60 * 24
 
-	const noPatchesAndInstance: Pick<entityUpdateUtils.EntityUpdateData, "instance" | "patches" | "blobInstance"> = {
+	const noPatchesAndInstance: Pick<EntityUpdateData, "instance" | "patches" | "blobInstance"> = {
 		instance: null,
 		patches: null,
 		blobInstance: null,
@@ -138,8 +138,8 @@ o.spec("IndexedDbIndexer", () => {
 			newGroups: [],
 		}
 
-		const user = createTestEntity(sysTypeRefs.UserTypeRef, {
-			userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const user = createTestEntity(UserTypeRef, {
+			userGroup: createTestEntity(GroupMembershipTypeRef, {
 				group: "user-group-id",
 			}),
 		})
@@ -257,19 +257,19 @@ o.spec("IndexedDbIndexer", () => {
 		const contactGroupId = "constant-group-id"
 		const deletedGroupId = "deleted-group-id"
 
-		const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+		const user = createTestEntity(UserTypeRef, {
 			memberships: [
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					groupType: GroupType.Mail,
 					group: mailGroupId,
 				}),
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					groupType: GroupType.Contact,
 					group: contactGroupId,
 				}),
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef),
+				createTestEntity(GroupMembershipTypeRef),
 			],
-			userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+			userGroup: createTestEntity(GroupMembershipTypeRef, {
 				groupType: GroupType.User,
 				group: "user-group-id",
 			}),
@@ -309,7 +309,7 @@ o.spec("IndexedDbIndexer", () => {
 			let indexer = mock(indexerTemplate, (mock) => {
 				mock.disableMailIndexing = func()
 			})
-			let user = createTestEntity(sysTypeRefs.UserTypeRef)
+			let user = createTestEntity(UserTypeRef)
 			let groupDiff = {
 				deletedGroups: [
 					{
@@ -326,7 +326,7 @@ o.spec("IndexedDbIndexer", () => {
 			let indexer = mock(indexerTemplate, (mock) => {
 				mock.disableMailIndexing = func()
 			})
-			let user = createTestEntity(sysTypeRefs.UserTypeRef)
+			let user = createTestEntity(UserTypeRef)
 			let groupDiff = {
 				deletedGroups: [
 					{
@@ -343,7 +343,7 @@ o.spec("IndexedDbIndexer", () => {
 			let indexer = mock(indexerTemplate, (mock) => {
 				mock.disableMailIndexing = func()
 			})
-			let user = createTestEntity(sysTypeRefs.UserTypeRef)
+			let user = createTestEntity(UserTypeRef)
 			let groupDiff = {
 				deletedGroups: [
 					{
@@ -358,7 +358,7 @@ o.spec("IndexedDbIndexer", () => {
 		})
 
 		o.test("do not index new mail groups", async function () {
-			let user = createTestEntity(sysTypeRefs.UserTypeRef)
+			let user = createTestEntity(UserTypeRef)
 			let groupBatches = []
 
 			const loadGroupData = func<IndexedDbIndexer["_loadGroupData"]>()
@@ -388,7 +388,7 @@ o.spec("IndexedDbIndexer", () => {
 
 		o.test("only init group data for non mail groups (do not index)", async function () {
 			let groupBatches = []
-			let user = createTestEntity(sysTypeRefs.UserTypeRef)
+			let user = createTestEntity(UserTypeRef)
 
 			const loadGroupData = func<IndexedDbIndexer["_loadGroupData"]>()
 			const initGroupData = func<IndexedDbIndexer["_initGroupData"]>()
@@ -418,26 +418,26 @@ o.spec("IndexedDbIndexer", () => {
 
 	o.spec("_loadGroupData", function () {
 		o.test("_loadGroup initializes with GeneratedId from recent timestamp when there is no entry", async function () {
-			const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+			const user = createTestEntity(UserTypeRef, {
 				memberships: [
-					createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+					createTestEntity(GroupMembershipTypeRef, {
 						groupType: GroupType.Mail,
 						group: "group-mail",
 					}),
-					createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+					createTestEntity(GroupMembershipTypeRef, {
 						groupType: GroupType.MailingList,
 						group: "group-team",
 					}),
-					createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+					createTestEntity(GroupMembershipTypeRef, {
 						groupType: GroupType.Contact,
 						group: "group-contact",
 					}),
-					createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+					createTestEntity(GroupMembershipTypeRef, {
 						groupType: GroupType.Customer,
 						group: "group-customer",
 					}),
 				],
-				userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				userGroup: createTestEntity(GroupMembershipTypeRef, {
 					groupType: GroupType.User,
 					group: "group-user",
 				}),
@@ -523,21 +523,21 @@ o.spec("IndexedDbIndexer", () => {
 			lastBatchId: lastCustomerBatch,
 		})
 
-		let user = createTestEntity(sysTypeRefs.UserTypeRef, {
+		let user = createTestEntity(UserTypeRef, {
 			memberships: [
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					groupType: GroupType.Mail,
 					group: mailGroupId,
 				}),
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					groupType: GroupType.MailingList,
 					group: "group-team",
 				}),
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					groupType: GroupType.Contact,
 					group: contactGroupId,
 				}),
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					groupType: GroupType.Customer,
 					group: customerGroupId,
 				}),
@@ -551,14 +551,14 @@ o.spec("IndexedDbIndexer", () => {
 		o.test("dispatches events to indexers and writes the timestamp", async function () {
 			const groupId = "group-id"
 			const batchId = "batch-id"
-			const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+			const user = createTestEntity(UserTypeRef, {
 				memberships: [
-					createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+					createTestEntity(GroupMembershipTypeRef, {
 						groupType: GroupType.Mail,
 						group: groupId,
 					}),
 				],
-				userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				userGroup: createTestEntity(GroupMembershipTypeRef, {
 					groupType: GroupType.User,
 					group: "user-group-id",
 				}),
@@ -577,10 +577,10 @@ o.spec("IndexedDbIndexer", () => {
 			function newUpdate<T>(typeRef: TypeRef<T>) {
 				return {
 					typeRef,
-				} as Partial<entityUpdateUtils.EntityUpdateData> as entityUpdateUtils.EntityUpdateData
+				} as Partial<EntityUpdateData> as EntityUpdateData
 			}
 
-			let events = [newUpdate(tutanotaTypeRefs.MailTypeRef), newUpdate(tutanotaTypeRefs.ContactTypeRef), newUpdate(sysTypeRefs.UserTypeRef)]
+			let events = [newUpdate(tutanotaTypeRefs.MailTypeRef), newUpdate(tutanotaTypeRefs.ContactTypeRef), newUpdate(UserTypeRef)]
 			const batch = {
 				events,
 				groupId,
@@ -597,14 +597,14 @@ o.spec("IndexedDbIndexer", () => {
 
 			const groupId = "group-mail"
 			const events = [
-				createTestEntity(sysTypeRefs.EntityUpdateTypeRef, {
+				createTestEntity(EntityUpdateTypeRef, {
 					typeId: tutanotaTypeRefs.MailTypeRef.typeId.toString(),
 				}),
-				createTestEntity(sysTypeRefs.EntityUpdateTypeRef, {
+				createTestEntity(EntityUpdateTypeRef, {
 					typeId: tutanotaTypeRefs.MailTypeRef.typeId.toString(),
 				}),
 			]
-			const entityUpdateData = await promiseMap(events, async (e) => await entityUpdateUtils.entityUpdateToUpdateData(e, null, null))
+			const entityUpdateData = await promiseMap(events, async (e) => await entityUpdateToUpdateData(e, null, null))
 			const transaction = await idbStub.createTransaction()
 			transaction.put(MetaDataOS, Metadata.lastEventIndexTimeMs, SERVER_TIME)
 
@@ -653,9 +653,9 @@ o.spec("IndexedDbIndexer", () => {
 
 		o.test("when receiving multiple events it dispatches both and records the batch twice", async function () {
 			const groupId = "group-id"
-			const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+			const user = createTestEntity(UserTypeRef, {
 				memberships: [
-					createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+					createTestEntity(GroupMembershipTypeRef, {
 						groupType: GroupType.Mail,
 						group: groupId,
 					}),
@@ -672,7 +672,7 @@ o.spec("IndexedDbIndexer", () => {
 				mock.initDeferred.resolve()
 			})
 
-			const events1: entityUpdateUtils.EntityUpdateData[] = [
+			const events1: EntityUpdateData[] = [
 				{
 					typeRef: tutanotaTypeRefs.MailTypeRef,
 					operation: OperationType.CREATE,
@@ -689,7 +689,7 @@ o.spec("IndexedDbIndexer", () => {
 				batchId: batchId1,
 			}
 
-			const events2: entityUpdateUtils.EntityUpdateData[] = [
+			const events2: EntityUpdateData[] = [
 				{
 					typeRef: tutanotaTypeRefs.MailTypeRef,
 					operation: OperationType.CREATE,
@@ -724,7 +724,7 @@ o.spec("IndexedDbIndexer", () => {
 		o.spec("handles mail updates", () => {
 			let indexer: IndexedDbIndexer
 
-			const testBatch: { batchId: Id; groupId: Id; events: readonly entityUpdateUtils.EntityUpdateData[] } = {
+			const testBatch: { batchId: Id; groupId: Id; events: readonly EntityUpdateData[] } = {
 				events: [
 					{
 						typeRef: tutanotaTypeRefs.MailTypeRef,
@@ -871,8 +871,8 @@ o.spec("IndexedDbIndexer", () => {
 
 	o.spec("init", function () {
 		let indexer: IndexedDbIndexer
-		let user = createTestEntity(sysTypeRefs.UserTypeRef, {
-			userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		let user = createTestEntity(UserTypeRef, {
+			userGroup: createTestEntity(GroupMembershipTypeRef, {
 				group: "user-group-id",
 			}),
 		})
@@ -937,8 +937,8 @@ o.spec("IndexedDbIndexer", () => {
 	o.spec("enable/disable mailIndexing", function () {
 		let indexer: IndexedDbIndexer
 		const userGroupId = "user-group-id"
-		let user = createTestEntity(sysTypeRefs.UserTypeRef, {
-			userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		let user = createTestEntity(UserTypeRef, {
+			userGroup: createTestEntity(GroupMembershipTypeRef, {
 				group: userGroupId,
 				groupType: GroupType.User,
 			}),
@@ -983,7 +983,7 @@ o.spec("IndexedDbIndexer", () => {
 
 				// do wait until process will be called on mail indexer
 				const processDeferred = defer<void>()
-				const updates: entityUpdateUtils.EntityUpdateData[] = [
+				const updates: EntityUpdateData[] = [
 					{
 						typeRef: tutanotaTypeRefs.MailTypeRef,
 						instanceId: "instanceId",
@@ -1023,7 +1023,7 @@ o.spec("IndexedDbIndexer", () => {
 
 				// do wait until process will be called on extending mail indexer
 				const processDeferred = defer<void>()
-				const updates: entityUpdateUtils.EntityUpdateData[] = [
+				const updates: EntityUpdateData[] = [
 					{
 						typeRef: tutanotaTypeRefs.MailTypeRef,
 						instanceId: "instanceId",

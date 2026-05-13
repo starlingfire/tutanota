@@ -427,7 +427,7 @@ function expandByDayRuleForAnnuallyEvents(
 
 function applyByDayRules(
 	dates: DateTime[],
-	parsedRules: sysTypeRefs.CalendarAdvancedRepeatRule[],
+	parsedRules: CalendarAdvancedRepeatRule[],
 	frequency: RepeatPeriod,
 	validMonths: number[],
 	wkst: WeekdayNumbers,
@@ -516,7 +516,7 @@ function applyByDayRules(
 	return newDates
 }
 
-function applyByMonth(dates: DateTime[], parsedRules: sysTypeRefs.CalendarAdvancedRepeatRule[], repeatPeriod: RepeatPeriod) {
+function applyByMonth(dates: DateTime[], parsedRules: CalendarAdvancedRepeatRule[], repeatPeriod: RepeatPeriod) {
 	if (parsedRules.length === 0) {
 		return dates
 	}
@@ -559,7 +559,7 @@ function applyByMonth(dates: DateTime[], parsedRules: sysTypeRefs.CalendarAdvanc
 	return newDates
 }
 
-function applyByMonthDay(dates: DateTime[], parsedRules: sysTypeRefs.CalendarAdvancedRepeatRule[], isDailyEvent: boolean = false) {
+function applyByMonthDay(dates: DateTime[], parsedRules: CalendarAdvancedRepeatRule[], isDailyEvent: boolean = false) {
 	if (parsedRules.length === 0) {
 		return dates
 	}
@@ -612,7 +612,7 @@ function applyByMonthDay(dates: DateTime[], parsedRules: sysTypeRefs.CalendarAdv
 	return newDates
 }
 
-function applyWeekNo(dates: DateTime[], parsedRules: sysTypeRefs.CalendarAdvancedRepeatRule[], wkst: WeekdayNumbers): DateTime[] {
+function applyWeekNo(dates: DateTime[], parsedRules: CalendarAdvancedRepeatRule[], wkst: WeekdayNumbers): DateTime[] {
 	if (parsedRules.length === 0) {
 		return dates
 	}
@@ -655,7 +655,7 @@ function applyWeekNo(dates: DateTime[], parsedRules: sysTypeRefs.CalendarAdvance
 	return newDates
 }
 
-function applyYearDay(dates: DateTime[], parsedRules: sysTypeRefs.CalendarAdvancedRepeatRule[], evaluateSameWeek: boolean, evaluateSameMonth: boolean) {
+function applyYearDay(dates: DateTime[], parsedRules: CalendarAdvancedRepeatRule[], evaluateSameWeek: boolean, evaluateSameMonth: boolean) {
 	if (parsedRules.length === 0) {
 		return dates
 	}
@@ -889,7 +889,7 @@ export function isSameEventInstance(left: EventWrapper, right: EventWrapper): bo
 	return isSameId(left.event._id, right.event._id) && left.event.startTime.getTime() === right.event.startTime.getTime()
 }
 
-export function hasAlarmsForTheUser(user: sysTypeRefs.User, event: CalendarEvent): boolean {
+export function hasAlarmsForTheUser(user: User, event: CalendarEvent): boolean {
 	const useAlarmList = neverNull(user.alarmInfoList).alarms
 	return event.alarmInfos.some(([listId]) => isSameId(listId, useAlarmList))
 }
@@ -1052,7 +1052,7 @@ export function addDaysForRecurringEvent(
 	}
 	const allDay = isAllDayEvent(baseEvent.event)
 	const exclusions = allDay
-		? repeatRule.excludedDates.map(({ date }) => sysTypeRefs.createDateWrapper({ date: getAllDayDateForTimezone(date, timeZone) }))
+		? repeatRule.excludedDates.map(({ date }) => createDateWrapper({ date: getAllDayDateForTimezone(date, timeZone) }))
 		: repeatRule.excludedDates
 	const generatedEvents = eventOccurencesGenerator(baseEvent.event, timeZone, new Date(range.end))
 
@@ -1096,12 +1096,10 @@ export function generateCalendarInstancesInRange(
 			startTime: Date
 			endTime: Date
 		}>,
-		excludedDates: Array<sysTypeRefs.DateWrapper>,
+		excludedDates: Array<DateWrapper>,
 	) => {
 		const allDay = isAllDayEvent(previousCandidate)
-		const exclusions = allDay
-			? excludedDates.map(({ date }) => sysTypeRefs.createDateWrapper({ date: getAllDayDateForTimezone(date, timeZone) }))
-			: excludedDates
+		const exclusions = allDay ? excludedDates.map(({ date }) => createDateWrapper({ date: getAllDayDateForTimezone(date, timeZone) })) : excludedDates
 		let current
 
 		// not using for-of because that automatically closes the generator
@@ -1138,7 +1136,7 @@ export function generateCalendarInstancesInRange(
 	// if we added one, we advance the generator that generated it to the next candidate and repeat.
 	const generators: Array<{
 		generator: Generator<{ startTime: Date; endTime: Date }>
-		excludedDates: Array<sysTypeRefs.DateWrapper>
+		excludedDates: Array<DateWrapper>
 		nextCandidate: CalendarEvent
 	}> = progenitors
 		.map((p) => {
@@ -1189,7 +1187,7 @@ export function generateCalendarInstancesInRange(
  *   - actual timestamp on the entity is Midnight local timezone 2023-05-19 (start of day)
  * @returns {Date}
  */
-export function getRepeatEndTimeForDisplay(repeatRule: sysTypeRefs.RepeatRule, isAllDay: boolean, timeZone: string): Date {
+export function getRepeatEndTimeForDisplay(repeatRule: RepeatRule, isAllDay: boolean, timeZone: string): Date {
 	if (repeatRule.endType !== EndType.UntilDate) {
 		throw new Error("Event has no repeat rule end type is not UntilDate: " + JSON.stringify(repeatRule))
 	}
@@ -1410,7 +1408,7 @@ export function calendarEventHasMoreThanOneOccurrencesLeft({ progenitor, altered
  * @param currentDate the date to check
  * @param excludedDates a sorted list of excluded dates, earliest to latest
  */
-function isExcludedDate(currentDate: Date, excludedDates: ReadonlyArray<sysTypeRefs.DateWrapper> = []): boolean {
+function isExcludedDate(currentDate: Date, excludedDates: ReadonlyArray<DateWrapper> = []): boolean {
 	return excludedDates.some((dw) => dw.date.getTime() === currentDate.getTime())
 }
 
@@ -1427,7 +1425,7 @@ export function findNextAlarmOccurrence(
 	eventEnd: Date,
 	alarmTrigger: AlarmInterval,
 	localTimeZone: string,
-	repeatRule: sysTypeRefs.RepeatRule,
+	repeatRule: RepeatRule,
 ): AlarmOccurrence | null {
 	let occurrenceNumber = 0
 	const isAllDayEvent = isAllDayEventByTimes(eventStart, eventEnd)
@@ -1656,7 +1654,7 @@ export function alarmIntervalToLuxonDurationLikeObject(alarmInterval: AlarmInter
 /**
  * compare two lists of dates that are sorted from earliest to latest. return true if they are equivalent.
  */
-export function areExcludedDatesEqual(e1: ReadonlyArray<sysTypeRefs.DateWrapper>, e2: ReadonlyArray<sysTypeRefs.DateWrapper>): boolean {
+export function areExcludedDatesEqual(e1: ReadonlyArray<DateWrapper>, e2: ReadonlyArray<DateWrapper>): boolean {
 	if (e1.length !== e2.length) return false
 	return e1.every(({ date }, i) => e2[i].date.getTime() === date.getTime())
 }

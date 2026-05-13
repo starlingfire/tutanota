@@ -73,7 +73,7 @@ export class MailSettingsViewer implements UpdatableSettingsViewer {
 	_outOfOfficeNotification: LazyLoaded<OutOfOfficeNotification | null>
 	_outOfOfficeStatus: Stream<string> // stores the status label, based on whether the notification is/ or will really be activated (checking start time/ end time)
 	private _storageFieldValue: Stream<string>
-	private customerInfo: sysTypeRefs.CustomerInfo | null
+	private customerInfo: CustomerInfo | null
 	private mailAddressTableModel: MailAddressTableModel | null = null
 	private mailAddressTableExpanded: boolean
 	private offlineStorageSettings = new OfflineStorageSettingsModel(mailLocator.logins.getUserController(), deviceConfig)
@@ -128,7 +128,7 @@ export class MailSettingsViewer implements UpdatableSettingsViewer {
 		return mailboxGroupRoot
 	}
 
-	private async updateStorageField(customerInfo: sysTypeRefs.CustomerInfo): Promise<void> {
+	private async updateStorageField(customerInfo: CustomerInfo): Promise<void> {
 		const user = mailLocator.logins.getUserController().user
 		let sizeInBytes = Number(await mailLocator.userManagementFacade.readUsedUserStorage(user))
 		// Done to avoid displaying negative storage capacity to the user, storage counter will be modified in the future to fix the negative values bug
@@ -568,18 +568,18 @@ export class MailSettingsViewer implements UpdatableSettingsViewer {
 		}
 	}
 
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		for (const update of updates) {
 			const { operation } = update
-			if (entityUpdateUtils.isUpdateForTypeRef(TutanotaPropertiesTypeRef, update) && operation === OperationType.UPDATE) {
+			if (isUpdateForTypeRef(TutanotaPropertiesTypeRef, update) && operation === OperationType.UPDATE) {
 				const props = await mailLocator.entityClient.load(TutanotaPropertiesTypeRef, mailLocator.logins.getUserController().props._id)
 				this._updateTutanotaPropertiesSettings(props)
 				this._updateInboxRules(props)
-			} else if (entityUpdateUtils.isUpdateForTypeRef(MailSetTypeRef, update)) {
+			} else if (isUpdateForTypeRef(MailSetTypeRef, update)) {
 				this._updateInboxRules(mailLocator.logins.getUserController().props)
-			} else if (entityUpdateUtils.isUpdateForTypeRef(OutOfOfficeNotificationTypeRef, update)) {
+			} else if (isUpdateForTypeRef(OutOfOfficeNotificationTypeRef, update)) {
 				this._outOfOfficeNotification.reload().then(() => this._updateOutOfOfficeNotification())
-			} else if (entityUpdateUtils.isUpdateForTypeRef(MailboxPropertiesTypeRef, update)) {
+			} else if (isUpdateForTypeRef(MailboxPropertiesTypeRef, update)) {
 				this._mailboxProperties.reload().then(() => this._updateMailboxPropertiesSettings())
 			}
 		}

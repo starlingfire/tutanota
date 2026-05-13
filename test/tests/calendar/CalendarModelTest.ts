@@ -74,22 +74,22 @@ o.spec("CalendarModel", function () {
 	let nativePushServiceAppMock: NativePushServiceApp
 	let syncTrackMock: SyncTracker
 	let languageViewModelMock: LanguageViewModel
-	let groupMemberMock: sysTypeRefs.GroupMember
+	let groupMemberMock: GroupMember
 
 	let baseInvitation: ParsedCalendarData
 	let baseExistingProgenitor: tutanotaTypeRefs.CalendarEvent
 	let baseCalendarEventUidIndexEntry: CalendarEventUidIndexEntry
 
 	let userControllerMock: DoubledObject<{
-		user: sysTypeRefs.User
-		userGroupInfo: sysTypeRefs.GroupInfo
-		getCalendarMemberships: () => Array<sysTypeRefs.GroupMembership>
+		user: User
+		userGroupInfo: GroupInfo
+		getCalendarMemberships: () => Array<GroupMembership>
 	}>
-	let userMock: sysTypeRefs.User
+	let userMock: User
 
-	let calendarGroupMembership: sysTypeRefs.GroupMembership
+	let calendarGroupMembership: GroupMembership
 	let externalCalendarFacadeMock: ExternalCalendarFacade
-	let userGroupInfo: sysTypeRefs.GroupInfo
+	let userGroupInfo: GroupInfo
 	let contactModelMock: ContactModel
 
 	o.beforeEach(function () {
@@ -113,7 +113,7 @@ o.spec("CalendarModel", function () {
 
 		when(loginControllerMock.getUserController()).thenReturn(userControllerMock)
 		const userId = "user-id"
-		userMock = object<sysTypeRefs.User>()
+		userMock = object<User>()
 		userMock._id = userId
 		userControllerMock.user = userMock
 
@@ -124,7 +124,7 @@ o.spec("CalendarModel", function () {
 		const progressMonitorMock = object<ProgressMonitorInterface>()
 		when(progressTrackerMock.getMonitor(anything())).thenReturn(progressMonitorMock)
 
-		calendarGroupMembership = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		calendarGroupMembership = createTestEntity(GroupMembershipTypeRef, {
 			group: "calendar-group-id",
 			groupType: GroupType.Calendar,
 			groupInfo: ["group-info-listId", "calendar-group-info-id"],
@@ -137,19 +137,19 @@ o.spec("CalendarModel", function () {
 			shortEvents: "shortEvents",
 		})
 
-		const calendarGroupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+		const calendarGroupInfo = createTestEntity(GroupInfoTypeRef, {
 			_id: calendarGroupMembership.groupInfo,
 			group: calendarGroupMembership.group,
 		})
 
-		groupMemberMock = createTestEntity(sysTypeRefs.GroupMemberTypeRef, {
+		groupMemberMock = createTestEntity(GroupMemberTypeRef, {
 			_id: ["group-member-list-id", "group-member-element-id"],
 			group: calendarGroupRoot._id,
 			user: userMock._id,
 			userGroupInfo: calendarGroupInfo._id,
 		})
 
-		const calendarGroup = createTestEntity(sysTypeRefs.GroupTypeRef, {
+		const calendarGroup = createTestEntity(GroupTypeRef, {
 			_id: calendarGroupMembership.group,
 			members: "group-member-list-id",
 		})
@@ -163,10 +163,10 @@ o.spec("CalendarModel", function () {
 		when(contactModelMock.searchForContact(ORGANIZER)).thenResolve(organizerContactMock)
 		when(contactModelMock.searchForContact(GUEST)).thenResolve(guestContactMock)
 
-		when(entityClientMock.loadAll(sysTypeRefs.GroupMemberTypeRef, getListId(groupMemberMock))).thenResolve([groupMemberMock])
+		when(entityClientMock.loadAll(GroupMemberTypeRef, getListId(groupMemberMock))).thenResolve([groupMemberMock])
 		when(entityClientMock.load(tutanotaTypeRefs.CalendarGroupRootTypeRef, calendarGroupRoot._id)).thenResolve(calendarGroupRoot)
-		when(entityClientMock.load(sysTypeRefs.GroupTypeRef, calendarGroup._id)).thenResolve(calendarGroup)
-		when(entityClientMock.load(sysTypeRefs.GroupInfoTypeRef, calendarGroupInfo._id)).thenResolve(calendarGroupInfo)
+		when(entityClientMock.load(GroupTypeRef, calendarGroup._id)).thenResolve(calendarGroup)
+		when(entityClientMock.load(GroupInfoTypeRef, calendarGroupInfo._id)).thenResolve(calendarGroupInfo)
 		when(calendarFacadeMock.createCalendarEvent(anything(), anything())).thenResolve(undefined)
 
 		calendarModel = new CalendarModel(
@@ -223,7 +223,7 @@ o.spec("CalendarModel", function () {
 		baseCalendarEventUidIndexEntry.alteredInstances = []
 	})
 
-	const noPatchesAndInstance: Pick<entityUpdateUtils.EntityUpdateData, "instance" | "patches"> = {
+	const noPatchesAndInstance: Pick<EntityUpdateData, "instance" | "patches"> = {
 		instance: null,
 		patches: null,
 	}
@@ -255,7 +255,7 @@ o.spec("CalendarModel", function () {
 			}
 
 			userGroupInfo = object()
-			userGroupInfo.mailAddressAliases = new Array<sysTypeRefs.MailAddressAlias>()
+			userGroupInfo.mailAddressAliases = new Array<MailAddressAlias>()
 			userGroupInfo.mailAddress = ORGANIZER
 			userControllerMock.userGroupInfo = userGroupInfo
 		})
@@ -297,7 +297,7 @@ o.spec("CalendarModel", function () {
 	o.spec("processCalendarData - CalendarMethod.REQUEST", function () {
 		o.beforeEach(function () {
 			userGroupInfo = object()
-			userGroupInfo.mailAddressAliases = new Array<sysTypeRefs.MailAddressAlias>()
+			userGroupInfo.mailAddressAliases = new Array<MailAddressAlias>()
 			userGroupInfo.mailAddress = GUEST
 			userControllerMock.userGroupInfo = userGroupInfo
 
@@ -334,7 +334,7 @@ o.spec("CalendarModel", function () {
 			// Repeat Rules
 			o("New REQUEST invite to repeating event sets pendingInvitation true", async function () {
 				// Arrange
-				baseInvitation.contents[0].icsCalendarEvent.repeatRule = createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				baseInvitation.contents[0].icsCalendarEvent.repeatRule = createTestEntity(RepeatRuleTypeRef, {
 					frequency: RepeatPeriod.DAILY,
 					interval: "1",
 				})
@@ -401,7 +401,7 @@ o.spec("CalendarModel", function () {
 				"new altered instances with guest status NEEDS_ACTION SHOULD be a pendingInvitation even if progenitor invitation has been accepted, and progenitor should keep its pendingInvitation status",
 				async function () {
 					// Arrange
-					baseExistingProgenitor.repeatRule = createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+					baseExistingProgenitor.repeatRule = createTestEntity(RepeatRuleTypeRef, {
 						frequency: RepeatPeriod.DAILY,
 						interval: "1",
 					})
@@ -496,21 +496,19 @@ o.spec("CalendarModel", function () {
 
 		o("event entity is re-created when the start time changes", async function () {
 			// Arrange
-			const mockUserAlarmListInfoType = object<sysTypeRefs.UserAlarmInfoListType>()
+			const mockUserAlarmListInfoType = object<UserAlarmInfoListType>()
 			mockUserAlarmListInfoType.alarms = "alarm-id"
 			const alarmsListId = neverNull(loginControllerMock.getUserController().user.alarmInfoList).alarms
-			const alarmInfo = createTestEntity(sysTypeRefs.AlarmInfoTypeRef, {
+			const alarmInfo = createTestEntity(AlarmInfoTypeRef, {
 				_id: "alarm-id",
 			})
 			const alarmInfos: IdTuple[] = [[alarmsListId, alarmInfo._id]]
-			const userAlarmInfo = createTestEntity(sysTypeRefs.UserAlarmInfoTypeRef, {
+			const userAlarmInfo = createTestEntity(UserAlarmInfoTypeRef, {
 				_id: [alarmsListId, alarmInfo._id],
 				alarmInfo: alarmInfo,
 			})
 
-			when(entityClientMock.loadMultiple(sysTypeRefs.UserAlarmInfoTypeRef, listIdPart(alarmInfos[0]), alarmInfos.map(elementIdPart))).thenResolve([
-				userAlarmInfo,
-			])
+			when(entityClientMock.loadMultiple(UserAlarmInfoTypeRef, listIdPart(alarmInfos[0]), alarmInfos.map(elementIdPart))).thenResolve([userAlarmInfo])
 
 			baseExistingProgenitor.startTime = DateTime.fromObject(
 				{
@@ -587,7 +585,7 @@ o.spec("CalendarModel", function () {
 
 		o.beforeEach(function () {
 			userGroupInfo = object()
-			userGroupInfo.mailAddressAliases = new Array<sysTypeRefs.MailAddressAlias>()
+			userGroupInfo.mailAddressAliases = new Array<MailAddressAlias>()
 			userGroupInfo.mailAddress = GUEST
 			userControllerMock.userGroupInfo = userGroupInfo
 
@@ -644,8 +642,8 @@ o.spec("CalendarModel", function () {
 				})
 				baseCalendarEventUidIndexEntry.alteredInstances.push(baseParsedEvent.icsCalendarEvent as CalendarEventAlteredInstance)
 
-				baseExistingProgenitor.repeatRule = createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
-					excludedDates: [sysTypeRefs.createDateWrapper({ date: baseParsedEvent.icsCalendarEvent.recurrenceId })],
+				baseExistingProgenitor.repeatRule = createTestEntity(RepeatRuleTypeRef, {
+					excludedDates: [createDateWrapper({ date: baseParsedEvent.icsCalendarEvent.recurrenceId })],
 				})
 
 				when(calendarFacadeMock.getEventsByUid(uid, anything(), anything())).thenResolve(baseCalendarEventUidIndexEntry)
@@ -679,7 +677,7 @@ o.spec("CalendarModel", function () {
 
 		o.beforeEach(function () {
 			userGroupInfo = object()
-			userGroupInfo.mailAddressAliases = new Array<sysTypeRefs.MailAddressAlias>()
+			userGroupInfo.mailAddressAliases = new Array<MailAddressAlias>()
 			userGroupInfo.mailAddress = GUEST
 			userControllerMock.userGroupInfo = userGroupInfo
 

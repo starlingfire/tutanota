@@ -59,8 +59,8 @@ export class SignupViewModel {
 	public targetPlanType: PlanType
 	public price: SubscriptionPrice | null
 	public nextYearPrice: SubscriptionPrice | null
-	public accountingInfo: sysTypeRefs.AccountingInfo | null
-	public customer: sysTypeRefs.Customer | null
+	public accountingInfo: AccountingInfo | null
+	public customer: Customer | null
 	public newAccountData: NewAccountData | null
 	public registrationDataId: string | null
 	public priceInfoTextId?: TranslationKey | null

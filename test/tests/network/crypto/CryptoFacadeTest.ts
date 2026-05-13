@@ -85,10 +85,10 @@ let publicEncryptionKeyProvider: PublicEncryptionKeyProvider
  * Helper to have all the mocked items available in the test case.
  */
 type TestUser = {
-	user: sysTypeRefs.User
+	user: User
 	name: string
-	userGroup: sysTypeRefs.Group
-	mailGroup: sysTypeRefs.Group
+	userGroup: Group
+	mailGroup: Group
 	userGroupKey: AesKey
 	mailGroupKey: AesKey
 }
@@ -126,8 +126,8 @@ o.spec("CryptoFacadeTest", function () {
 	) {
 		const MailTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.MailTypeRef)
 
-		const mailInstanceSessionKey = createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
-			typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef, {
+		const mailInstanceSessionKey = createTestEntity(InstanceSessionKeyTypeRef, {
+			typeInfo: createTestEntity(TypeInfoTypeRef, {
 				application: MailTypeModel.app,
 				typeId: String(MailTypeModel.id),
 			}),
@@ -137,8 +137,8 @@ o.spec("CryptoFacadeTest", function () {
 		})
 		const FileTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.FileTypeRef)
 		const bucketEncSessionKeys = fileSessionKeys.map((fileSessionKey, index) => {
-			return createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
-				typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef, {
+			return createTestEntity(InstanceSessionKeyTypeRef, {
+				typeInfo: createTestEntity(TypeInfoTypeRef, {
 					application: FileTypeModel.app,
 					typeId: String(FileTypeModel.id),
 				}),
@@ -149,7 +149,7 @@ o.spec("CryptoFacadeTest", function () {
 		})
 		bucketEncSessionKeys.push(mailInstanceSessionKey)
 
-		const bucketKey = createTestEntity(sysTypeRefs.BucketKeyTypeRef, {
+		const bucketKey = createTestEntity(BucketKeyTypeRef, {
 			pubEncBucketKey,
 			keyGroup: recipientUser.userGroup._id,
 			bucketEncSessionKeys: bucketEncSessionKeys,
@@ -210,7 +210,7 @@ o.spec("CryptoFacadeTest", function () {
 	})
 
 	o("resolve session key: unencrypted instance", async function () {
-		const customerAccountTerminationRequest = createTestEntity(sysTypeRefs.CustomerAccountTerminationRequestTypeRef)
+		const customerAccountTerminationRequest = createTestEntity(CustomerAccountTerminationRequestTypeRef)
 
 		o(await crypto.resolveSessionKey(customerAccountTerminationRequest)).equals(null)
 	})
@@ -258,7 +258,7 @@ o.spec("CryptoFacadeTest", function () {
 		let bk = aes256RandomKey()
 		let privateKey = RSA_TEST_KEYPAIR.privateKey
 		let publicKey = RSA_TEST_KEYPAIR.publicKey
-		const keyPair = createTestEntity(sysTypeRefs.KeyPairTypeRef, {
+		const keyPair = createTestEntity(KeyPairTypeRef, {
 			_id: "keyPairId",
 			symEncPrivRsaKey: encryptRsaKey(recipientUser.userGroupKey, privateKey),
 			pubRsaKey: hexToUint8Array(rsaPublicKeyToHex(RSA_TEST_KEYPAIR.publicKey)),
@@ -271,10 +271,10 @@ o.spec("CryptoFacadeTest", function () {
 			_permissions: "permissionListId",
 		})
 
-		const bucket = createTestEntity(sysTypeRefs.BucketTypeRef, {
+		const bucket = createTestEntity(BucketTypeRef, {
 			bucketPermissions: "bucketPermissionListId",
 		})
-		const permission = createTestEntity(sysTypeRefs.PermissionTypeRef, {
+		const permission = createTestEntity(PermissionTypeRef, {
 			_id: ["permissionListId", "permissionId"],
 			_ownerGroup: recipientUser.userGroup._id,
 			bucketEncSessionKey: encryptKey(bk, sk),
@@ -282,7 +282,7 @@ o.spec("CryptoFacadeTest", function () {
 			type: PermissionType.Public,
 		})
 		const pubEncBucketKey = object<Uint8Array>()
-		const bucketPermission = createTestEntity(sysTypeRefs.BucketPermissionTypeRef, {
+		const bucketPermission = createTestEntity(BucketPermissionTypeRef, {
 			_id: ["bucketPermissionListId", "bucketPermissionId"],
 			_ownerGroup: recipientUser.userGroup._id,
 			type: BucketPermissionType.Public,
@@ -301,12 +301,12 @@ o.spec("CryptoFacadeTest", function () {
 				anything(),
 			),
 		).thenResolve({ decryptedAesKey: bk, senderIdentityPubKey: null })
-		when(entityClient.loadAll(sysTypeRefs.BucketPermissionTypeRef, getListId(bucketPermission))).thenResolve([bucketPermission])
-		when(entityClient.loadAll(sysTypeRefs.PermissionTypeRef, getListId(permission))).thenResolve([permission])
+		when(entityClient.loadAll(BucketPermissionTypeRef, getListId(bucketPermission))).thenResolve([bucketPermission])
+		when(entityClient.loadAll(PermissionTypeRef, getListId(permission))).thenResolve([permission])
 		when(
 			serviceExecutor.post(
 				sysServices.UpdatePermissionKeyService,
-				argThat((p: sysTypeRefs.UpdatePermissionKeyData) => {
+				argThat((p: UpdatePermissionKeyData) => {
 					return isSameId(p.permission, permission._id) && isSameId(p.bucketPermission, bucketPermission._id)
 				}),
 			),
@@ -336,10 +336,10 @@ o.spec("CryptoFacadeTest", function () {
 			_ownerGroup: recipientTestUser.mailGroup._id,
 			confidential: true,
 		})
-		const bucket = sysTypeRefs.createBucket({
+		const bucket = createBucket({
 			bucketPermissions: "bucketPermissionListId",
 		})
-		const permission = sysTypeRefs.createPermission({
+		const permission = createPermission({
 			_format: "",
 			listElementApplication: null,
 			listElementTypeId: null,
@@ -363,7 +363,7 @@ o.spec("CryptoFacadeTest", function () {
 			keyToUint8Array(bk),
 		)
 		const protocolVersion = CryptoProtocolVersion.RSA
-		const bucketPermission = sysTypeRefs.createBucketPermission({
+		const bucketPermission = createBucketPermission({
 			_id: ["bucketPermissionListId", "bucketPermissionId"],
 			_format: "",
 			_permissions: "",
@@ -392,8 +392,8 @@ o.spec("CryptoFacadeTest", function () {
 
 		when(userFacade.createAuthHeaders()).thenReturn({})
 		when(restClient.request(anything(), HttpMethod.PATCH, anything())).thenResolve(undefined)
-		when(entityClient.loadAll(sysTypeRefs.BucketPermissionTypeRef, getListId(bucketPermission))).thenResolve([bucketPermission])
-		when(entityClient.loadAll(sysTypeRefs.PermissionTypeRef, getListId(permission))).thenResolve([permission])
+		when(entityClient.loadAll(BucketPermissionTypeRef, getListId(bucketPermission))).thenResolve([bucketPermission])
+		when(entityClient.loadAll(PermissionTypeRef, getListId(permission))).thenResolve([permission])
 
 		const sessionKey = neverNull(await crypto.resolveSessionKey(mail))
 
@@ -419,10 +419,10 @@ o.spec("CryptoFacadeTest", function () {
 			confidential: true,
 			_permissions: "permissionListId",
 		})
-		const bucket = sysTypeRefs.createBucket({
+		const bucket = createBucket({
 			bucketPermissions: "bucketPermissionListId",
 		})
-		const permission = sysTypeRefs.createPermission({
+		const permission = createPermission({
 			_format: "",
 			listElementApplication: null,
 			listElementTypeId: null,
@@ -446,7 +446,7 @@ o.spec("CryptoFacadeTest", function () {
 			keyToUint8Array(bk),
 		)
 		const protocolVersion = CryptoProtocolVersion.RSA
-		const bucketPermission = sysTypeRefs.createBucketPermission({
+		const bucketPermission = createBucketPermission({
 			_id: ["bucketPermissionListId", "bucketPermissionId"],
 			_format: "",
 			_permissions: "",
@@ -474,8 +474,8 @@ o.spec("CryptoFacadeTest", function () {
 		).thenResolve({ decryptedAesKey: bk, senderIdentityPubKey: senderIdentityKeyPair.publicKey })
 		when(userFacade.createAuthHeaders()).thenReturn({})
 		when(restClient.request(anything(), HttpMethod.PATCH, anything())).thenResolve(undefined)
-		when(entityClient.loadAll(sysTypeRefs.BucketPermissionTypeRef, getListId(bucketPermission))).thenResolve([bucketPermission])
-		when(entityClient.loadAll(sysTypeRefs.PermissionTypeRef, getListId(permission))).thenResolve([permission])
+		when(entityClient.loadAll(BucketPermissionTypeRef, getListId(bucketPermission))).thenResolve([bucketPermission])
+		when(entityClient.loadAll(PermissionTypeRef, getListId(permission))).thenResolve([permission])
 
 		const sessionKey = neverNull(await crypto.resolveSessionKey(mail))
 
@@ -613,7 +613,7 @@ o.spec("CryptoFacadeTest", function () {
 
 		const recipientKeyPairs = await pqFacade.generateKeyPairs()
 
-		const recipientKeyPair = sysTypeRefs.createKeyPair({
+		const recipientKeyPair = createKeyPair({
 			_id: "recipientKeyPairId",
 			pubEccKey: recipientKeyPairs.x25519KeyPair.publicKey,
 			symEncPrivEccKey: null,
@@ -626,7 +626,7 @@ o.spec("CryptoFacadeTest", function () {
 
 		const senderKeyPairs = await pqFacade.generateKeyPairs()
 
-		const senderKeyPair = sysTypeRefs.createKeyPair({
+		const senderKeyPair = createKeyPair({
 			_id: "senderKeyPairId",
 			pubRsaKey: null,
 			symEncPrivRsaKey: null,
@@ -637,7 +637,7 @@ o.spec("CryptoFacadeTest", function () {
 			signature: null,
 		})
 
-		const senderUserGroup = sysTypeRefs.createGroup({
+		const senderUserGroup = createGroup({
 			_format: "",
 			_ownerGroup: "",
 			_permissions: "",
@@ -657,7 +657,7 @@ o.spec("CryptoFacadeTest", function () {
 			_id: "userGroupId",
 			currentKeys: senderKeyPair,
 			groupKeyVersion: "0",
-			formerGroupKeys: createTestEntity(sysTypeRefs.GroupKeysRefTypeRef),
+			formerGroupKeys: createTestEntity(GroupKeysRefTypeRef),
 			pubAdminGroupEncGKey: null,
 			identityKeyPair: null,
 		})
@@ -724,9 +724,9 @@ o.spec("CryptoFacadeTest", function () {
 
 		let senderMailAddress = "alice@tutanota.com"
 
-		const senderKeyPair: sysTypeRefs.KeyPair = object()
+		const senderKeyPair: KeyPair = object()
 
-		const senderUserGroup = sysTypeRefs.createGroup({
+		const senderUserGroup = createGroup({
 			_id: "userGroupId",
 			currentKeys: senderKeyPair,
 			groupKeyVersion: "0",
@@ -744,7 +744,7 @@ o.spec("CryptoFacadeTest", function () {
 			storageCounter: null,
 			type: "",
 			user: null,
-			formerGroupKeys: createTestEntity(sysTypeRefs.GroupKeysRefTypeRef),
+			formerGroupKeys: createTestEntity(GroupKeysRefTypeRef),
 			pubAdminGroupEncGKey: null,
 			identityKeyPair: null,
 		})
@@ -1048,7 +1048,7 @@ o.spec("CryptoFacadeTest", function () {
 		o(sessionKey).deepEquals(testData.sk)
 
 		const resolvedSessionKeys = assertNotNull(await crypto.resolveWithBucketKey(testData.mail))
-		const instanceSessionKeys = resolvedSessionKeys.instanceSessionKeys as Array<sysTypeRefs.InstanceSessionKey>
+		const instanceSessionKeys = resolvedSessionKeys.instanceSessionKeys as Array<InstanceSessionKey>
 		o(instanceSessionKeys.length).equals(testData.mail.bucketKey!.bucketEncSessionKeys.length)
 		const mailInstanceSessionKey = instanceSessionKeys.find((instanceSessionKey) =>
 			isSameId([instanceSessionKey.instanceList, instanceSessionKey.instanceId], testData.mail._id),
@@ -1259,9 +1259,9 @@ o.spec("CryptoFacadeTest", function () {
 			o(bucketKey.bucketEncSessionKeys.length).equals(3) //mail, file1, file2
 
 			const mailInstanceOwnerKeyVersion = "0"
-			const cachedInstanceSessionKeys: Array<sysTypeRefs.InstanceSessionKey> = [
-				sysTypeRefs.createInstanceSessionKey({
-					typeInfo: sysTypeRefs.createTypeInfo({
+			const cachedInstanceSessionKeys: Array<InstanceSessionKey> = [
+				createInstanceSessionKey({
+					typeInfo: createTypeInfo({
 						application: tutanotaTypeRefs.MailTypeRef.app,
 						typeId: tutanotaTypeRefs.MailTypeRef.typeId.toString(),
 					}),
@@ -1272,8 +1272,8 @@ o.spec("CryptoFacadeTest", function () {
 					symKeyVersion: mailInstanceOwnerKeyVersion,
 					keyVerificationState: null,
 				}),
-				sysTypeRefs.createInstanceSessionKey({
-					typeInfo: sysTypeRefs.createTypeInfo({
+				createInstanceSessionKey({
+					typeInfo: createTypeInfo({
 						application: tutanotaTypeRefs.FileTypeRef.app,
 						typeId: tutanotaTypeRefs.FileTypeRef.typeId.toString(),
 					}),
@@ -1284,8 +1284,8 @@ o.spec("CryptoFacadeTest", function () {
 					symKeyVersion: "0",
 					keyVerificationState: null,
 				}),
-				sysTypeRefs.createInstanceSessionKey({
-					typeInfo: sysTypeRefs.createTypeInfo({
+				createInstanceSessionKey({
+					typeInfo: createTypeInfo({
 						application: tutanotaTypeRefs.MailTypeRef.app,
 						typeId: tutanotaTypeRefs.MailTypeRef.typeId.toString(),
 					}),
@@ -1476,9 +1476,9 @@ o.spec("CryptoFacadeTest", function () {
 			o(mailSessionKey).deepEquals(testData.sk)
 
 			const mailInstanceOwnerKeyVersion = "0"
-			const cachedInstanceSessionKeys: Array<sysTypeRefs.InstanceSessionKey> = [
-				sysTypeRefs.createInstanceSessionKey({
-					typeInfo: sysTypeRefs.createTypeInfo({
+			const cachedInstanceSessionKeys: Array<InstanceSessionKey> = [
+				createInstanceSessionKey({
+					typeInfo: createTypeInfo({
 						application: tutanotaTypeRefs.MailTypeRef.app,
 						typeId: tutanotaTypeRefs.MailTypeRef.typeId.toString(),
 					}),
@@ -1489,8 +1489,8 @@ o.spec("CryptoFacadeTest", function () {
 					symKeyVersion: mailInstanceOwnerKeyVersion,
 					keyVerificationState: null,
 				}),
-				sysTypeRefs.createInstanceSessionKey({
-					typeInfo: sysTypeRefs.createTypeInfo({
+				createInstanceSessionKey({
+					typeInfo: createTypeInfo({
 						application: tutanotaTypeRefs.FileTypeRef.app,
 						typeId: tutanotaTypeRefs.FileTypeRef.typeId.toString(),
 					}),
@@ -1501,8 +1501,8 @@ o.spec("CryptoFacadeTest", function () {
 					symKeyVersion: "0",
 					keyVerificationState: null,
 				}),
-				sysTypeRefs.createInstanceSessionKey({
-					typeInfo: sysTypeRefs.createTypeInfo({
+				createInstanceSessionKey({
+					typeInfo: createTypeInfo({
 						application: tutanotaTypeRefs.MailTypeRef.app,
 						typeId: tutanotaTypeRefs.MailTypeRef.typeId.toString(),
 					}),
@@ -1589,7 +1589,7 @@ o.spec("CryptoFacadeTest", function () {
 			_id: ["mailDetailsArchiveId", "mailDetailsId"],
 			_permissions: "permissionListId",
 		})
-		when(entityClient.loadAll(sysTypeRefs.PermissionTypeRef, "permissionListId")).thenResolve([])
+		when(entityClient.loadAll(PermissionTypeRef, "permissionListId")).thenResolve([])
 
 		try {
 			await crypto.resolveSessionKey(mailDetailsBlob)
@@ -1621,7 +1621,7 @@ o.spec("CryptoFacadeTest", function () {
 
 		let privateKey = RSA_TEST_KEYPAIR.privateKey
 		let publicKey = RSA_TEST_KEYPAIR.publicKey
-		const keyPair = createTestEntity(sysTypeRefs.KeyPairTypeRef, {
+		const keyPair = createTestEntity(KeyPairTypeRef, {
 			_id: "keyPairId",
 			symEncPrivRsaKey: encryptRsaKey(recipientUser.userGroupKey, privateKey),
 			pubRsaKey: hexToUint8Array(rsaPublicKeyToHex(publicKey)),
@@ -1642,8 +1642,8 @@ o.spec("CryptoFacadeTest", function () {
 		const pubEncBucketKey = new Uint8Array([1, 2, 3, 4])
 		const bucketEncMailSessionKey = encryptKey(bk, sk)
 
-		const mailInstanceSessionKey = sysTypeRefs.createInstanceSessionKey({
-			typeInfo: sysTypeRefs.createTypeInfo({
+		const mailInstanceSessionKey = createInstanceSessionKey({
+			typeInfo: createTypeInfo({
 				application: tutanotaTypeRefs.MailTypeRef.app,
 				typeId: tutanotaTypeRefs.MailTypeRef.typeId.toString(),
 			}),
@@ -1656,8 +1656,8 @@ o.spec("CryptoFacadeTest", function () {
 		})
 		const FileTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.FileTypeRef)
 		const bucketEncSessionKeys = fileSessionKeys.map((fileSessionKey, index) => {
-			return sysTypeRefs.createInstanceSessionKey({
-				typeInfo: sysTypeRefs.createTypeInfo({
+			return createInstanceSessionKey({
+				typeInfo: createTypeInfo({
 					application: FileTypeModel.app,
 					typeId: String(FileTypeModel.id),
 				}),
@@ -1672,7 +1672,7 @@ o.spec("CryptoFacadeTest", function () {
 		bucketEncSessionKeys.push(mailInstanceSessionKey)
 
 		const protocolVersion = CryptoProtocolVersion.RSA
-		const bucketKey = sysTypeRefs.createBucketKey({
+		const bucketKey = createBucketKey({
 			pubEncBucketKey,
 			keyGroup: recipientUser.userGroup._id,
 			bucketEncSessionKeys: bucketEncSessionKeys,
@@ -1735,7 +1735,7 @@ o.spec("CryptoFacadeTest", function () {
 
 		let pqKeyPairs = await pqFacade.generateKeyPairs()
 
-		const recipientKeyPair = sysTypeRefs.createKeyPair({
+		const recipientKeyPair = createKeyPair({
 			_id: "keyPairId",
 			pubEccKey: pqKeyPairs.x25519KeyPair.publicKey,
 			symEncPrivEccKey: aesEncrypt(recipientUser.userGroupKey, pqKeyPairs.x25519KeyPair.privateKey),
@@ -1831,7 +1831,7 @@ o.spec("CryptoFacadeTest", function () {
 		externalUserGroupEncBucketKey = false,
 	): Promise<{
 		entityAdapter: EntityAdapter
-		bucketKey: sysTypeRefs.BucketKey
+		bucketKey: BucketKey
 		sk: AesKey
 		bk: AesKey
 		MailTypeModel: TypeModel
@@ -1853,8 +1853,8 @@ o.spec("CryptoFacadeTest", function () {
 
 		const MailTypeModel = await typeModelResolver.resolveServerTypeReference(tutanotaTypeRefs.MailTypeRef)
 
-		const mailInstanceSessionKey = createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
-			typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef, {
+		const mailInstanceSessionKey = createTestEntity(InstanceSessionKeyTypeRef, {
+			typeInfo: createTestEntity(TypeInfoTypeRef, {
 				application: MailTypeModel.app,
 				typeId: String(MailTypeModel.id),
 			}),
@@ -1864,8 +1864,8 @@ o.spec("CryptoFacadeTest", function () {
 		})
 		const FileTypeModel = await typeModelResolver.resolveServerTypeReference(tutanotaTypeRefs.FileTypeRef)
 		const bucketEncSessionKeys = fileSessionKeys.map((fileSessionKey, index) => {
-			return createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
-				typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef, {
+			return createTestEntity(InstanceSessionKeyTypeRef, {
+				typeInfo: createTestEntity(TypeInfoTypeRef, {
 					application: FileTypeModel.app,
 					typeId: String(FileTypeModel.id),
 				}),
@@ -1876,14 +1876,14 @@ o.spec("CryptoFacadeTest", function () {
 		})
 		bucketEncSessionKeys.push(mailInstanceSessionKey)
 
-		const bucketKey = createTestEntity(sysTypeRefs.BucketKeyTypeRef, {
+		const bucketKey = createTestEntity(BucketKeyTypeRef, {
 			pubEncBucketKey: null,
 			keyGroup: externalUserGroupEncBucketKey ? externalUser.userGroup._id : null,
 			groupEncBucketKey: groupEncBucketKey,
 			bucketEncSessionKeys: bucketEncSessionKeys,
 		})
 
-		const bucketKeyUntypedInstance: UntypedInstance = await instancePipeline.mapAndEncrypt(sysTypeRefs.BucketKeyTypeRef, bucketKey, null)
+		const bucketKeyUntypedInstance: UntypedInstance = await instancePipeline.mapAndEncrypt(BucketKeyTypeRef, bucketKey, null)
 
 		mailUntypedInstance[assertNotNull(AttributeModel.getAttributeId(MailTypeModel, "bucketKey"))] = [bucketKeyUntypedInstance]
 		const mailEncryptedParsedInstance = await instancePipeline.typeMapper.applyJsTypes(MailTypeModel, mailUntypedInstance)
@@ -1907,7 +1907,7 @@ o.spec("CryptoFacadeTest", function () {
 	 */
 	async function prepareConfidentialReplyFromExternalUser(): Promise<{
 		entityAdapter: EntityAdapter
-		bucketKey: sysTypeRefs.BucketKey
+		bucketKey: BucketKey
 		sk: AesKey
 		bk: AesKey
 		MailTypeModel: TypeModel
@@ -1950,8 +1950,8 @@ o.spec("CryptoFacadeTest", function () {
 		const bucketEncMailSessionKey = encryptKey(bk, sk)
 
 		const MailTypeModel = await typeModelResolver.resolveServerTypeReference(tutanotaTypeRefs.MailTypeRef)
-		const mailInstanceSessionKey = createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
-			typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef, {
+		const mailInstanceSessionKey = createTestEntity(InstanceSessionKeyTypeRef, {
+			typeInfo: createTestEntity(TypeInfoTypeRef, {
 				application: MailTypeModel.app,
 				typeId: String(MailTypeModel.id),
 			}),
@@ -1960,10 +1960,10 @@ o.spec("CryptoFacadeTest", function () {
 			instanceId: "mailId",
 		})
 
-		const bucketEncSessionKeys = new Array<sysTypeRefs.InstanceSessionKey>()
+		const bucketEncSessionKeys = new Array<InstanceSessionKey>()
 		bucketEncSessionKeys.push(mailInstanceSessionKey)
 
-		const bucketKey = createTestEntity(sysTypeRefs.BucketKeyTypeRef, {
+		const bucketKey = createTestEntity(BucketKeyTypeRef, {
 			pubEncBucketKey: null,
 			keyGroup: keyGroup,
 			groupEncBucketKey: groupEncBucketKey,
@@ -1973,7 +1973,7 @@ o.spec("CryptoFacadeTest", function () {
 			senderKeyVersion: null,
 		})
 
-		const bucketKeyUntypedInstance: UntypedInstance = await instancePipeline.mapAndEncrypt(sysTypeRefs.BucketKeyTypeRef, bucketKey, null)
+		const bucketKeyUntypedInstance: UntypedInstance = await instancePipeline.mapAndEncrypt(BucketKeyTypeRef, bucketKey, null)
 
 		untypedMailInstance[assertNotNull(AttributeModel.getAttributeId(MailTypeModel, "bucketKey"))] = [bucketKeyUntypedInstance]
 
@@ -2048,34 +2048,34 @@ export function createTestUser(name: string, entityClient: EntityClient): TestUs
 	const userGroupKey = aes256RandomKey()
 	const mailGroupKey = aes256RandomKey()
 
-	const userGroup = createTestEntity(sysTypeRefs.GroupTypeRef, {
+	const userGroup = createTestEntity(GroupTypeRef, {
 		_id: "userGroup" + name,
 		type: GroupType.User,
 		currentKeys: null,
 		groupKeyVersion: "0",
 	})
 
-	const mailGroup = createTestEntity(sysTypeRefs.GroupTypeRef, {
+	const mailGroup = createTestEntity(GroupTypeRef, {
 		_id: "mailGroup" + name,
 		type: GroupType.Mail,
 		currentKeys: null,
 		groupKeyVersion: "0",
 	})
 
-	const userGroupMembership = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+	const userGroupMembership = createTestEntity(GroupMembershipTypeRef, {
 		group: userGroup._id,
 	})
-	const mailGroupMembership = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+	const mailGroupMembership = createTestEntity(GroupMembershipTypeRef, {
 		group: mailGroup._id,
 	})
 
-	const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+	const user = createTestEntity(UserTypeRef, {
 		userGroup: userGroupMembership,
 		memberships: [mailGroupMembership],
 	})
 
-	when(entityClient.load(sysTypeRefs.GroupTypeRef, userGroup._id)).thenResolve(userGroup)
-	when(entityClient.load(sysTypeRefs.GroupTypeRef, mailGroup._id)).thenResolve(mailGroup)
+	when(entityClient.load(GroupTypeRef, userGroup._id)).thenResolve(userGroup)
+	when(entityClient.load(GroupTypeRef, mailGroup._id)).thenResolve(mailGroup)
 	return {
 		user,
 		userGroup,

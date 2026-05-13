@@ -198,7 +198,7 @@ o.spec("AsymmetricCryptoFacadeTest", function () {
 			const senderIdentifierType = PublicKeyIdentifierType.GROUP_ID
 			const recipientIdentifier = object<string>()
 			const recipientIdentifierType = PublicKeyIdentifierType.MAIL_ADDRESS
-			const pubEncKeyData: sysTypeRefs.PubEncKeyData = createTestEntity(sysTypeRefs.PubEncKeyDataTypeRef, {
+			const pubEncKeyData: PubEncKeyData = createTestEntity(PubEncKeyDataTypeRef, {
 				pubEncSymKey,
 				protocolVersion: CryptoProtocolVersion.TUTA_CRYPT,
 				senderKeyVersion,
@@ -244,7 +244,7 @@ o.spec("AsymmetricCryptoFacadeTest", function () {
 
 		o("should not try authentication when protocol is not TutaCrypt", async function () {
 			const pubEncSymKey: Uint8Array = object()
-			const pubEncKeyData: sysTypeRefs.PubEncKeyData = createTestEntity(sysTypeRefs.PubEncKeyDataTypeRef, {
+			const pubEncKeyData: PubEncKeyData = createTestEntity(PubEncKeyDataTypeRef, {
 				pubEncSymKey,
 				protocolVersion: CryptoProtocolVersion.RSA,
 				senderKeyVersion: null,
@@ -399,7 +399,7 @@ o.spec("AsymmetricCryptoFacadeTest", function () {
 				verify(
 					serviceExecutor.put(
 						sysServices.PublicKeyService,
-						matchers.argThat((arg: sysTypeRefs.PublicKeyPutIn) => {
+						matchers.argThat((arg: PublicKeyPutIn) => {
 							return (
 								arg.pubEccKey === newIdentityEccPair.publicKey &&
 								arg.symEncPrivEccKey === encryptedEccSenderPrivateKey &&

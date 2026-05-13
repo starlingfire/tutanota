@@ -41,7 +41,7 @@ export type SearchBarAttrs = {
 }
 
 const MAX_SEARCH_PREVIEW_RESULTS = 10
-export type Entry = Mail | Contact | CalendarEvent | sysTypeRefs.WhitelabelChild | ShowMoreAction
+export type Entry = Mail | Contact | CalendarEvent | WhitelabelChild | ShowMoreAction
 type Entries = Array<Entry>
 export type SearchBarState = {
 	query: string
@@ -59,7 +59,7 @@ export class SearchBar implements Component<SearchBarAttrs> {
 	focused: boolean = false
 	private readonly state: Stream<SearchBarState>
 	busy: boolean = false
-	private lastSelectedWhitelabelChildrenInfoResult: Stream<sysTypeRefs.WhitelabelChild> = stream()
+	private lastSelectedWhitelabelChildrenInfoResult: Stream<WhitelabelChild> = stream()
 	private closeOverlayFunction: (() => void) | null = null
 	private readonly overlayContentComponent: Component
 	private confirmDialogShown: boolean = false
@@ -306,7 +306,7 @@ export class SearchBar implements Component<SearchBarAttrs> {
 		},
 	]
 
-	private selectResult(result: (Mail | null) | Contact | sysTypeRefs.WhitelabelChild | CalendarEvent | ShowMoreAction) {
+	private selectResult(result: (Mail | null) | Contact | WhitelabelChild | CalendarEvent | ShowMoreAction) {
 		const { query } = this.state()
 
 		if (result != null) {

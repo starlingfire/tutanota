@@ -117,22 +117,22 @@ export class NativePushServiceApp {
 		return this.nativePushFacade.getPushIdentifier()
 	}
 
-	private async storePushIdentifierLocally(pushIdentifier: sysTypeRefs.PushIdentifier): Promise<void> {
+	private async storePushIdentifierLocally(pushIdentifier: PushIdentifier): Promise<void> {
 		const userId = this.logins.getUserController().user._id
 		const origin = assertNotNull(env.staticUrl)
 		const sk = assertNotNull(await this.cryptoFacade.resolveSessionKeyForInstanceBinary(pushIdentifier))
 		await this.nativePushFacade.storePushIdentifierLocally(pushIdentifier.identifier, userId, origin, getElementId(pushIdentifier), sk)
 	}
 
-	private async loadPushIdentifier(identifier: string): Promise<sysTypeRefs.PushIdentifier | null> {
+	private async loadPushIdentifier(identifier: string): Promise<PushIdentifier | null> {
 		const list = assertNotNull(this.logins.getUserController().user.pushIdentifierList)
-		const identifiers = await this.entityClient.loadAll(sysTypeRefs.PushIdentifierTypeRef, list.list)
+		const identifiers = await this.entityClient.loadAll(PushIdentifierTypeRef, list.list)
 		return identifiers.find((i) => i.identifier === identifier) ?? null
 	}
 
-	private async createPushIdentifierInstance(identifier: string, pushServiceType: PushServiceType): Promise<sysTypeRefs.PushIdentifier> {
+	private async createPushIdentifierInstance(identifier: string, pushServiceType: PushServiceType): Promise<PushIdentifier> {
 		const list = assertNotNull(this.logins.getUserController().user.pushIdentifierList?.list)
-		const pushIdentifier = sysTypeRefs.createPushIdentifier({
+		const pushIdentifier = createPushIdentifier({
 			_area: "0",
 			_owner: this.logins.getUserController().userGroupInfo.group,
 			_ownerGroup: this.logins.getUserController().userGroupInfo.group,
@@ -146,7 +146,7 @@ export class NativePushServiceApp {
 			app: this.app,
 		})
 		const id = assertNotNull(await this.entityClient.setup(list, pushIdentifier))
-		return this.entityClient.load(sysTypeRefs.PushIdentifierTypeRef, [list, id])
+		return this.entityClient.load(PushIdentifierTypeRef, [list, id])
 	}
 
 	async closePushNotification(addresses: string[]) {
@@ -169,7 +169,7 @@ export class NativePushServiceApp {
 		return this.nativePushFacade.initPushNotifications()
 	}
 
-	private async scheduleAlarmsIfNeeded(pushIdentifier: sysTypeRefs.PushIdentifier): Promise<void> {
+	private async scheduleAlarmsIfNeeded(pushIdentifier: PushIdentifier): Promise<void> {
 		if (this._currentIdentifier?.disabled) {
 			return
 		}

@@ -25,10 +25,10 @@ import { insertInlineImageB64ClickHandler } from "../mailFunctionality/SharedMai
 import { PlanType } from "@tutao/entities/sys"
 
 export function showAddOrEditNotificationEmailDialog(userController: UserController, selectedNotificationLanguage?: string) {
-	let existingTemplate: sysTypeRefs.NotificationMailTemplate | undefined = undefined
+	let existingTemplate: NotificationMailTemplate | undefined = undefined
 	userController.reloadCustomer().then((customer) => {
 		if (customer.properties) {
-			const customerProperties = new LazyLoaded(() => locator.entityClient.load(sysTypeRefs.CustomerPropertiesTypeRef, neverNull(customer.properties)))
+			const customerProperties = new LazyLoaded(() => locator.entityClient.load(CustomerPropertiesTypeRef, neverNull(customer.properties)))
 			return customerProperties
 				.getAsync()
 				.then((loadedCustomerProperties) => {
@@ -44,7 +44,7 @@ export function showAddOrEditNotificationEmailDialog(userController: UserControl
 						.then((customerInfo) => {
 							return customerInfo.bookings
 								? locator.entityClient
-										.loadRange(sysTypeRefs.BookingTypeRef, customerInfo.bookings.items, GENERATED_MAX_ID, 1, true)
+										.loadRange(BookingTypeRef, customerInfo.bookings.items, GENERATED_MAX_ID, 1, true)
 										.then((bookings) => (bookings.length === 1 ? bookings[0] : null))
 								: null
 						})
@@ -57,9 +57,9 @@ export function showAddOrEditNotificationEmailDialog(userController: UserControl
 }
 
 export async function showBuyOrSetNotificationEmailDialog(
-	lastBooking: sysTypeRefs.Booking | null,
-	customerProperties: LazyLoaded<sysTypeRefs.CustomerProperties>,
-	existingTemplate?: sysTypeRefs.NotificationMailTemplate,
+	lastBooking: Booking | null,
+	customerProperties: LazyLoaded<CustomerProperties>,
+	existingTemplate?: NotificationMailTemplate,
 ): Promise<void> {
 	if (locator.logins.getUserController().isFreeAccount()) {
 		showNotAvailableForFreeDialog(UpgradePromptType.CUSTOM_NOTIFICATION_EMAIL, [PlanType.Unlimited])
@@ -76,11 +76,11 @@ export async function showBuyOrSetNotificationEmailDialog(
 	}
 }
 
-export function show(existingTemplate: sysTypeRefs.NotificationMailTemplate | null, customerProperties: LazyLoaded<sysTypeRefs.CustomerProperties>) {
-	let template: sysTypeRefs.NotificationMailTemplate
+export function show(existingTemplate: NotificationMailTemplate | null, customerProperties: LazyLoaded<CustomerProperties>) {
+	let template: NotificationMailTemplate
 
 	if (!existingTemplate) {
-		template = sysTypeRefs.createNotificationMailTemplate({
+		template = createNotificationMailTemplate({
 			language: "en",
 			body: getDefaultNotificationMail(),
 			subject: lang.get("externalNotificationMailSubject_msg", {
@@ -199,7 +199,7 @@ export function show(existingTemplate: sysTypeRefs.NotificationMailTemplate | nu
 				)
 			}
 
-			let templates: sysTypeRefs.NotificationMailTemplate[]
+			let templates: NotificationMailTemplate[]
 			let isExistingTemplate: boolean
 			const oldLanguage = template.language
 			const oldSubject = template.subject
@@ -286,9 +286,9 @@ function getDefaultNotificationMail(): string {
 	)
 }
 
-function loadCustomerInfo(): Promise<sysTypeRefs.CustomerInfo | null> {
+function loadCustomerInfo(): Promise<CustomerInfo | null> {
 	return locator.logins
 		.getUserController()
 		.reloadCustomer()
-		.then((customer) => locator.entityClient.load<sysTypeRefs.CustomerInfo>(sysTypeRefs.CustomerInfoTypeRef, customer.customerInfo))
+		.then((customer) => locator.entityClient.load<CustomerInfo>(CustomerInfoTypeRef, customer.customerInfo))
 }

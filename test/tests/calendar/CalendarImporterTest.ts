@@ -175,14 +175,14 @@ o.spec("CalendarImporter", function () {
 			])
 		})
 		o("with alarms", function () {
-			const alarmOne = createTestEntity(sysTypeRefs.UserAlarmInfoTypeRef, {
-				alarmInfo: createTestEntity(sysTypeRefs.AlarmInfoTypeRef, {
+			const alarmOne = createTestEntity(UserAlarmInfoTypeRef, {
+				alarmInfo: createTestEntity(AlarmInfoTypeRef, {
 					alarmIdentifier: "123",
 					trigger: "1D",
 				}),
 			})
-			const alarmTwo = createTestEntity(sysTypeRefs.UserAlarmInfoTypeRef, {
-				alarmInfo: createTestEntity(sysTypeRefs.AlarmInfoTypeRef, {
+			const alarmTwo = createTestEntity(UserAlarmInfoTypeRef, {
+				alarmInfo: createTestEntity(AlarmInfoTypeRef, {
 					alarmIdentifier: "102",
 					trigger: "30M",
 				}),
@@ -269,7 +269,7 @@ o.spec("CalendarImporter", function () {
 								},
 								{ zone },
 							).toJSDate(),
-							repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+							repeatRule: createTestEntity(RepeatRuleTypeRef, {
 								endType: EndType.Never,
 								interval: "3",
 								frequency: RepeatPeriod.WEEKLY,
@@ -320,7 +320,7 @@ o.spec("CalendarImporter", function () {
 								},
 								{ zone },
 							).toJSDate(),
-							repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+							repeatRule: createTestEntity(RepeatRuleTypeRef, {
 								endType: EndType.Count,
 								interval: "3",
 								frequency: RepeatPeriod.DAILY,
@@ -371,7 +371,7 @@ o.spec("CalendarImporter", function () {
 								},
 								{ zone },
 							).toJSDate(),
-							repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+							repeatRule: createTestEntity(RepeatRuleTypeRef, {
 								endType: EndType.UntilDate,
 								interval: "3",
 								frequency: RepeatPeriod.MONTHLY,
@@ -425,7 +425,7 @@ o.spec("CalendarImporter", function () {
 									day: 15,
 								}).toJSDate(),
 							),
-							repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+							repeatRule: createTestEntity(RepeatRuleTypeRef, {
 								endType: EndType.UntilDate,
 								interval: "3",
 								frequency: RepeatPeriod.MONTHLY,
@@ -617,7 +617,7 @@ o.spec("CalendarImporter", function () {
 			)
 
 			expectedParsedCalendarData.contents[0].icsCalendarEvent.summary = "Word \n \\ ;, \n"
-			expectedParsedCalendarData.contents[0].icsCalendarEvent.repeatRule = sysTypeRefs.createRepeatRule({
+			expectedParsedCalendarData.contents[0].icsCalendarEvent.repeatRule = createRepeatRule({
 				endType: EndType.Never,
 				interval: "3",
 				frequency: RepeatPeriod.WEEKLY,
@@ -1039,19 +1039,19 @@ END:VCALENDAR`
 				)
 			})
 			o("roundtrip export -> import", async function () {
-				const alarmOne = createTestEntity(sysTypeRefs.UserAlarmInfoTypeRef, {
-					alarmInfo: createTestEntity(sysTypeRefs.AlarmInfoTypeRef, {
+				const alarmOne = createTestEntity(UserAlarmInfoTypeRef, {
+					alarmInfo: createTestEntity(AlarmInfoTypeRef, {
 						trigger: "1D",
 					}),
 				})
-				const alarmTwo = createTestEntity(sysTypeRefs.UserAlarmInfoTypeRef, {
-					alarmInfo: createTestEntity(sysTypeRefs.AlarmInfoTypeRef, {
+				const alarmTwo = createTestEntity(UserAlarmInfoTypeRef, {
+					alarmInfo: createTestEntity(AlarmInfoTypeRef, {
 						trigger: "30M",
 					}),
 				})
 				const events: Array<{
 					event: tutanotaTypeRefs.CalendarEvent
-					alarms: Array<sysTypeRefs.UserAlarmInfo>
+					alarms: Array<UserAlarmInfo>
 				}> = [
 					{
 						event: tutanotaTypeRefs.createCalendarEvent({
@@ -1171,7 +1171,7 @@ END:VCALENDAR`
 							).toJSDate(),
 							uid: "test@tuta.com",
 							hashedUid: null,
-							repeatRule: sysTypeRefs.createRepeatRule({
+							repeatRule: createRepeatRule({
 								endType: EndType.UntilDate,
 								interval: "3",
 								frequency: RepeatPeriod.MONTHLY,
@@ -1223,7 +1223,7 @@ END:VCALENDAR`
 							),
 							uid: "b64lookingValue==",
 							hashedUid: null,
-							repeatRule: sysTypeRefs.createRepeatRule({
+							repeatRule: createRepeatRule({
 								endType: EndType.UntilDate,
 								interval: "3",
 								frequency: RepeatPeriod.MONTHLY,
@@ -1345,8 +1345,8 @@ END:VCALENDAR`
 								_id: ["123", "456"],
 							}),
 							alarms: alarms.map((alarmInfo) =>
-								createTestEntity(sysTypeRefs.UserAlarmInfoTypeRef, {
-									alarmInfo: alarmInfo as sysTypeRefs.AlarmInfo,
+								createTestEntity(UserAlarmInfoTypeRef, {
+									alarmInfo: alarmInfo as AlarmInfo,
 								}),
 							),
 						}
@@ -1411,7 +1411,7 @@ END:VCALENDAR`
 				uid: "hello",
 				startTime: getDateInZone("2023-01-02T13:00"),
 				endTime: getDateInZone("2023-01-02T13:05"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef),
+				repeatRule: createTestEntity(RepeatRuleTypeRef),
 			}) as Require<"uid", tutanotaTypeRefs.CalendarEvent>
 			const altered = createTestEntity(tutanotaTypeRefs.CalendarEventTypeRef, {
 				uid: "hello",
@@ -1432,7 +1432,7 @@ END:VCALENDAR`
 			o(eventsForCreation[0].event.repeatRule?.excludedDates[0].date.getTime()).equals(altered.recurrenceId?.getTime())
 		})
 		o("sync calendar with altered instances are added as exclusions", function () {
-			const rrule = createTestEntity(sysTypeRefs.RepeatRuleTypeRef)
+			const rrule = createTestEntity(RepeatRuleTypeRef)
 			const parsedProgenitor: IcsCalendarEvent = {
 				summary: "s",
 				description: "",
@@ -1489,7 +1489,7 @@ END:VCALENDAR`
 
 	o.spec("serializeRepeatRule", function () {
 		o("when RRULE is UNTIL and not all date the timestamp of the end of last day is written", function () {
-			const repeatRule = createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+			const repeatRule = createTestEntity(RepeatRuleTypeRef, {
 				endType: EndType.UntilDate,
 				endValue: String(DateTime.fromObject({ year: 2019, month: 9, day: 20 }, { zone: "UTC" }).toMillis()),
 				frequency: RepeatPeriod.MONTHLY,
@@ -1505,17 +1505,17 @@ END:VCALENDAR`
 		})
 
 		o("one excluded date", function () {
-			o(
-				serializeExcludedDates([createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-01-14T22:00:00Z") })], "Europe/Berlin"),
-			).deepEquals(["EXDATE;TZID=Europe/Berlin:20230114T230000"])
+			o(serializeExcludedDates([createTestEntity(DateWrapperTypeRef, { date: new Date("2023-01-14T22:00:00Z") })], "Europe/Berlin")).deepEquals([
+				"EXDATE;TZID=Europe/Berlin:20230114T230000",
+			])
 		})
 
 		o("more than one excluded date", function () {
 			o(
 				serializeExcludedDates(
 					[
-						createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-01-14T22:00:00Z") }),
-						createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: new Date("2023-01-21T22:00:00Z") }),
+						createTestEntity(DateWrapperTypeRef, { date: new Date("2023-01-14T22:00:00Z") }),
+						createTestEntity(DateWrapperTypeRef, { date: new Date("2023-01-21T22:00:00Z") }),
 					],
 					"Europe/Berlin",
 				),

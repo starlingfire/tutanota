@@ -12,10 +12,10 @@ import { ButtonSize } from "../../../ui/base/ButtonSize.js"
 import { sysTypeRefs } from "../../../meta"
 
 export type WhitelabelNotificationEmailSettingsAttrs = {
-	notificationMailTemplates: Array<sysTypeRefs.NotificationMailTemplate>
+	notificationMailTemplates: Array<NotificationMailTemplate>
 	onAddTemplate: () => unknown
-	onEditTemplate: (arg0: sysTypeRefs.NotificationMailTemplate) => unknown
-	onRemoveTemplate: (arg0: sysTypeRefs.NotificationMailTemplate) => unknown
+	onEditTemplate: (arg0: NotificationMailTemplate) => unknown
+	onRemoveTemplate: (arg0: NotificationMailTemplate) => unknown
 }
 
 export class WhitelabelNotificationEmailSettings implements Component<WhitelabelNotificationEmailSettingsAttrs> {
@@ -31,10 +31,10 @@ export class WhitelabelNotificationEmailSettings implements Component<Whitelabel
 	}
 
 	_renderNotificationEmailSettings(
-		notificationMailTemplates: Array<sysTypeRefs.NotificationMailTemplate>,
+		notificationMailTemplates: Array<NotificationMailTemplate>,
 		onAddTemplate: () => unknown,
-		onEditTemplate: (arg0: sysTypeRefs.NotificationMailTemplate) => unknown,
-		onRemoveTemplate: (arg0: sysTypeRefs.NotificationMailTemplate) => unknown,
+		onEditTemplate: (arg0: NotificationMailTemplate) => unknown,
+		onRemoveTemplate: (arg0: NotificationMailTemplate) => unknown,
 	): Children {
 		return [
 			m(".flex-space-between.items-center.mt-32.mb-8", [

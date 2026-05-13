@@ -18,7 +18,7 @@ export const DnsRecordTable: Record<DnsRecordType, ActualDnsRecordType> = Object
 	[DnsRecordType.DNS_RECORD_TYPE_TXT_VERIFY]: ActualDnsRecordType.TXT,
 })
 
-export function createDnsRecordTable(records: sysTypeRefs.DnsRecord[]): Children {
+export function createDnsRecordTable(records: DnsRecord[]): Children {
 	return m(Table, {
 		columnHeading: ["type_label", "dnsRecordHostOrName_label"],
 		columnWidths: [ColumnWidth.Small, ColumnWidth.Largest],

@@ -125,42 +125,38 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 			elementId: Id,
 			operation: OperationType,
 			instance: Nullable<T>,
-			patches: Nullable<Array<sysTypeRefs.Patch>>,
-		): Promise<entityUpdateUtils.EntityUpdateData> {
-			const entityUpdate = sysTypeRefs.createEntityUpdate({
+			patches: Nullable<Array<Patch>>,
+		): Promise<EntityUpdateData> {
+			const entityUpdate = createEntityUpdate({
 				instanceListId: listId,
 				instanceId: elementId,
 				operation: operation,
 				typeId: typeRef.typeId.toString(),
 				application: typeRef.app,
-				patch: patches ? sysTypeRefs.createPatchList({ patches }) : null,
+				patch: patches ? createPatchList({ patches }) : null,
 				instance: null, // will be added by entityUpdateToUpdateData
 				blobInstance: null,
 			})
 			const instanceParsed = instance ? await toStorableInstance(instance) : null
-			return await entityUpdateUtils.entityUpdateToUpdateData(entityUpdate, instanceParsed, null)
+			return await entityUpdateToUpdateData(entityUpdate, instanceParsed, null)
 		}
 		let updateDataForCreate = function <T extends SomeEntity>(
 			typeRef: TypeRef<T>,
 			listId: Id,
 			elementId: Id,
 			instance: Nullable<T>,
-		): Promise<entityUpdateUtils.EntityUpdateData> {
+		): Promise<EntityUpdateData> {
 			return makeUpdateData(typeRef, listId, elementId, OperationType.CREATE, instance, [])
 		}
 		let updateDataForUpdate = async function <T extends SomeEntity>(
 			typeRef: TypeRef<T>,
 			listId: Id,
 			elementId: Id,
-			patches: Nullable<Array<sysTypeRefs.Patch>>,
-		): Promise<entityUpdateUtils.EntityUpdateData> {
+			patches: Nullable<Array<Patch>>,
+		): Promise<EntityUpdateData> {
 			return makeUpdateData(typeRef, listId, elementId, OperationType.UPDATE, null, patches)
 		}
-		let updateDataForDelete = async function <T extends SomeEntity>(
-			typeRef: TypeRef<T>,
-			listId: Id,
-			elementId: Id,
-		): Promise<entityUpdateUtils.EntityUpdateData> {
+		let updateDataForDelete = async function <T extends SomeEntity>(typeRef: TypeRef<T>, listId: Id, elementId: Id): Promise<EntityUpdateData> {
 			return makeUpdateData(typeRef, listId, elementId, OperationType.DELETE, null, [])
 		}
 
@@ -169,8 +165,8 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 			return Array(13 - idText.length).join("-") + idText
 		}
 
-		let createCustomer = function (id): sysTypeRefs.Customer {
-			let customer = createTestEntity(sysTypeRefs.CustomerTypeRef, {
+		let createCustomer = function (id): Customer {
+			let customer = createTestEntity(CustomerTypeRef, {
 				_id: createId(id),
 				_ownerGroup: "customer-owner",
 				adminGroup: "adminGroup",
@@ -301,7 +297,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 						_ownerGroup: "owner-group",
 					})
 					const thirdContact = Object.assign(structuredClone(firstContact), { _id: [firstContactListId, id3] })
-					const batch: readonly entityUpdateUtils.EntityUpdateData[] = [
+					const batch: readonly EntityUpdateData[] = [
 						await updateDataForCreate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id1, null),
 						await updateDataForCreate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id2, null),
 						await updateDataForCreate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id3, null),
@@ -337,7 +333,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 					when(entityRestClient.loadParsedInstance(anything(), anything())).thenResolve(dummyContact)
 
 					// CREATE entity update without instance
-					const entityUpdateContact1 = sysTypeRefs.createEntityUpdate({
+					const entityUpdateContact1 = createEntityUpdate({
 						instanceListId: firstContactListId,
 						instanceId: id1,
 						operation: "0",
@@ -347,7 +343,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 						instance: null,
 						blobInstance: null,
 					})
-					const contact1EntityUpdate = await entityUpdateUtils.entityUpdateToUpdateData(entityUpdateContact1, null, null)
+					const contact1EntityUpdate = await entityUpdateToUpdateData(entityUpdateContact1, null, null)
 
 					const contact2 = createTestEntity(tutanotaTypeRefs.ContactTypeRef, {
 						_id: [firstContactListId, id2],
@@ -355,7 +351,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 					})
 
 					// CREATE entity update without instance
-					const entityUpdateContact3 = sysTypeRefs.createEntityUpdate({
+					const entityUpdateContact3 = createEntityUpdate({
 						instanceListId: firstContactListId,
 						instanceId: id3,
 						operation: "0",
@@ -365,9 +361,9 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 						instance: null,
 						blobInstance: null,
 					})
-					const contact3EntityUpdate = await entityUpdateUtils.entityUpdateToUpdateData(entityUpdateContact3, null, null)
+					const contact3EntityUpdate = await entityUpdateToUpdateData(entityUpdateContact3, null, null)
 
-					const batch: readonly entityUpdateUtils.EntityUpdateData[] = [
+					const batch: readonly EntityUpdateData[] = [
 						contact1EntityUpdate,
 						await updateDataForCreate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id2, contact2),
 						contact3EntityUpdate,
@@ -393,7 +389,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 						_id: [firstContactListId, id1],
 						_ownerGroup: ownerGroupId,
 					})
-					const entityUpdateContact1 = sysTypeRefs.createEntityUpdate({
+					const entityUpdateContact1 = createEntityUpdate({
 						instanceListId: firstContactListId,
 						instanceId: id1,
 						operation: "0",
@@ -405,7 +401,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 					})
 					const contact1Parsed = await toStorableInstance(contact1)
 					contact1Parsed._errors = { 12: "some error for contact 1" }
-					const contact1EntityUpdate = await entityUpdateUtils.entityUpdateToUpdateData(entityUpdateContact1, contact1Parsed, null)
+					const contact1EntityUpdate = await entityUpdateToUpdateData(entityUpdateContact1, contact1Parsed, null)
 
 					const contact2 = createTestEntity(tutanotaTypeRefs.ContactTypeRef, {
 						_id: [firstContactListId, id2],
@@ -416,7 +412,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 						_id: [firstContactListId, id3],
 						_ownerGroup: ownerGroupId,
 					})
-					const entityUpdateContact3 = sysTypeRefs.createEntityUpdate({
+					const entityUpdateContact3 = createEntityUpdate({
 						instanceListId: firstContactListId,
 						instanceId: id3,
 						operation: "0",
@@ -428,9 +424,9 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 					})
 					const contact3Parsed = await toStorableInstance(contact3)
 					contact3Parsed._errors = { 12: "some error for contact 3" }
-					const contact3EntityUpdate = await entityUpdateUtils.entityUpdateToUpdateData(entityUpdateContact3, contact3Parsed, null)
+					const contact3EntityUpdate = await entityUpdateToUpdateData(entityUpdateContact3, contact3Parsed, null)
 
-					const batch: readonly entityUpdateUtils.EntityUpdateData[] = [
+					const batch: readonly EntityUpdateData[] = [
 						contact1EntityUpdate,
 						await updateDataForCreate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id2, contact2),
 						contact3EntityUpdate,
@@ -511,7 +507,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 				await storage.put(tutanotaTypeRefs.ContactTypeRef, await toStorableInstance(secondContact))
 				await storage.put(tutanotaTypeRefs.ContactTypeRef, await toStorableInstance(thirdContact))
 
-				const batch: readonly entityUpdateUtils.EntityUpdateData[] = [
+				const batch: readonly EntityUpdateData[] = [
 					await updateDataForUpdate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id1, null),
 					await updateDataForUpdate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id2, null),
 					await updateDataForUpdate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id3, null),
@@ -571,7 +567,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 				updateContact2.instance = parsedInstance2
 				const updateContact3 = await updateDataForUpdate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id3, null)
 				updateContact3.instance = parsedInstance3
-				const batch: readonly entityUpdateUtils.EntityUpdateData[] = [updateContact1, updateContact2, updateContact3]
+				const batch: readonly EntityUpdateData[] = [updateContact1, updateContact2, updateContact3]
 
 				await cache.entityEventsReceived(batch, "batchId", groupId)
 				verify(entityRestClient.loadParsedInstance(anything(), anything()), { times: 0 })
@@ -609,7 +605,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 				when(entityRestClient.loadParsedInstance(anything(), anything())).thenResolve(dummyContact)
 
 				// patch data is null trigger re-load
-				const batch: readonly entityUpdateUtils.EntityUpdateData[] = [
+				const batch: readonly EntityUpdateData[] = [
 					await updateDataForUpdate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id1, null),
 					await updateDataForUpdate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id2, null),
 					await updateDataForUpdate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id3, null),
@@ -651,7 +647,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 				dummyContact._errors = { 12: "some error for dummy contact" }
 				when(entityRestClient.loadParsedInstance(anything(), anything())).thenResolve(dummyContact)
 
-				const batch: readonly entityUpdateUtils.EntityUpdateData[] = [
+				const batch: readonly EntityUpdateData[] = [
 					await updateDataForUpdate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id1, null),
 					await updateDataForUpdate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id2, null),
 					await updateDataForUpdate(tutanotaTypeRefs.ContactTypeRef, firstContactListId, id3, null),
@@ -689,7 +685,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 
 				const contactTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.ContactTypeRef)
 
-				const firstNamePatch = sysTypeRefs.createPatch({
+				const firstNamePatch = createPatch({
 					attributePath: assertNotNull(AttributeModel.getAttributeId(contactTypeModel, "firstName")).toString(),
 					patchOperation: PatchOperationType.REPLACE,
 					value: "CipherTextForGuenther",
@@ -756,7 +752,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 
 				const contactTypeModel = await typeModelResolver.resolveClientTypeReference(tutanotaTypeRefs.ContactTypeRef)
 
-				const firstNamePatch = sysTypeRefs.createPatch({
+				const firstNamePatch = createPatch({
 					attributePath: assertNotNull(AttributeModel.getAttributeId(contactTypeModel, "firstName")).toString(),
 					patchOperation: PatchOperationType.REPLACE,
 					value: "CipherTextForGuenther",
@@ -1298,10 +1294,10 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 		})
 
 		o("custom id range is not stored", async function () {
-			let ref = clone(createTestEntity(sysTypeRefs.ExternalUserReferenceTypeRef))
+			let ref = clone(createTestEntity(ExternalUserReferenceTypeRef))
 			ref._id = ["listId1", stringToCustomId("custom")]
 			const loadRange = spy(async function (typeRef, listId, start, count, reverse) {
-				o(isSameTypeRef(typeRef, sysTypeRefs.ExternalUserReferenceTypeRef)).equals(true)
+				o(isSameTypeRef(typeRef, ExternalUserReferenceTypeRef)).equals(true)
 				o(listId).equals("listId1")
 				o(start).equals(CUSTOM_MIN_ID)
 				o(count).equals(1)
@@ -1310,10 +1306,10 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 			})
 
 			const mock = mockAttribute(entityRestClient, entityRestClient.loadRange, loadRange)
-			const result1 = await cache.loadRange(sysTypeRefs.ExternalUserReferenceTypeRef, "listId1", CUSTOM_MIN_ID, 1, false)
+			const result1 = await cache.loadRange(ExternalUserReferenceTypeRef, "listId1", CUSTOM_MIN_ID, 1, false)
 
 			o(result1).deepEquals([ref])
-			const result2 = await cache.loadRange(sysTypeRefs.ExternalUserReferenceTypeRef, "listId1", CUSTOM_MIN_ID, 1, false)
+			const result2 = await cache.loadRange(ExternalUserReferenceTypeRef, "listId1", CUSTOM_MIN_ID, 1, false)
 
 			o(result2).deepEquals([ref])
 			o(loadRange.callCount).equals(2) // entities are always provided from server
@@ -1322,7 +1318,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 
 		o("when custom id type is cacheable, the range is cached", async function () {
 			let ref = clone(
-				createTestEntity(sysTypeRefs.GroupKeyTypeRef, {
+				createTestEntity(GroupKeyTypeRef, {
 					_id: ["id-listid", "id-elementid"],
 					_permissions: "permid",
 					_ownerGroup: "owner-group",
@@ -1330,7 +1326,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 			)
 			ref._id = ["listId1", stringToCustomId("1")]
 			const loadRange = spy(async function (typeRef, listId, start, count, reverse) {
-				o(isSameTypeRef(typeRef, sysTypeRefs.GroupKeyTypeRef)).equals(true)
+				o(isSameTypeRef(typeRef, GroupKeyTypeRef)).equals(true)
 				o(listId).equals("listId1")
 				o(start).equals(CUSTOM_MIN_ID)
 				o(count).equals(1)
@@ -1339,12 +1335,12 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 			})
 
 			const mock = mockAttribute(entityRestClient, entityRestClient.loadParsedInstancesRange, loadRange)
-			const result1 = await cache.loadRange(sysTypeRefs.GroupKeyTypeRef, "listId1", CUSTOM_MIN_ID, 1, false)
+			const result1 = await cache.loadRange(GroupKeyTypeRef, "listId1", CUSTOM_MIN_ID, 1, false)
 			result1.map(removeOriginals)
 			o(loadRange.callCount).equals(1) // second call deliviers custom id items from cache.
 
 			o(result1).deepEquals([ref])
-			const result2 = await cache.loadRange(sysTypeRefs.GroupKeyTypeRef, "listId1", CUSTOM_MIN_ID, 1, false)
+			const result2 = await cache.loadRange(GroupKeyTypeRef, "listId1", CUSTOM_MIN_ID, 1, false)
 			result2.map(removeOriginals)
 			o(result2).deepEquals([ref])
 			o(loadRange.callCount).equals(1) // second call delivers custom id it	ems from cache.
@@ -1660,21 +1656,21 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 			const inCache = [createCustomer("customer1"), createCustomer("customer2")]
 
 			const notInCache = [createCustomer("customer3"), createCustomer("customer4")]
-			await Promise.all(inCache.map(async (i) => await storage.put(sysTypeRefs.CustomerTypeRef, await toStorableInstance(i))))
+			await Promise.all(inCache.map(async (i) => await storage.put(CustomerTypeRef, await toStorableInstance(i))))
 			const ids = inCache.concat(notInCache).map((c) => c._id)
 
 			const loadMultipleParsedInstances = spy((...any) => Promise.all(notInCache.map(toStorableInstance)))
 			const mock = mockAttribute(entityRestClient, entityRestClient.loadMultipleParsedInstances, loadMultipleParsedInstances)
 
-			const result = await cache.loadMultiple(sysTypeRefs.CustomerTypeRef, null, ids)
+			const result = await cache.loadMultiple(CustomerTypeRef, null, ids)
 			result.map(removeOriginals)
 			o(result).deepEquals(notInCache.concat(inCache))("all customers are in cache")
 			o(loadMultipleParsedInstances.callCount).equals(1)("load multiple is called once")
-			o(loadMultipleParsedInstances.args).deepEquals([sysTypeRefs.CustomerTypeRef, null, notInCache.map((c) => c._id), undefined, {}])(
+			o(loadMultipleParsedInstances.args).deepEquals([CustomerTypeRef, null, notInCache.map((c) => c._id), undefined, {}])(
 				"load multiple is called for customers not in cache",
 			)
 			for (const item of inCache.concat(notInCache)) {
-				o(await storage.get(sysTypeRefs.CustomerTypeRef, null, item._id)).notEquals(null)("element is in cache " + item._id)
+				o(await storage.get(CustomerTypeRef, null, item._id)).notEquals(null)("element is in cache " + item._id)
 			}
 			unmockAttribute(mock)
 		})
@@ -1831,7 +1827,7 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 
 		o("single entity is not cached if it is an ignored entity", async function () {
 			const permissionId: IdTuple = [createId("0"), createId("1")]
-			const permissionOnTheServer = createTestEntity(sysTypeRefs.PermissionTypeRef, {
+			const permissionOnTheServer = createTestEntity(PermissionTypeRef, {
 				_id: permissionId,
 				_ownerGroup: "owner-group",
 			})
@@ -1844,8 +1840,8 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 			const cache = new DefaultEntityRestCache(client, storage, typeModelResolver, patchMergerMock, () =>
 				Promise.resolve(lastProcessedBatchIdStorageFacadeMock),
 			)
-			await cache.load(sysTypeRefs.PermissionTypeRef, permissionId)
-			await cache.load(sysTypeRefs.PermissionTypeRef, permissionId)
+			await cache.load(PermissionTypeRef, permissionId)
+			await cache.load(PermissionTypeRef, permissionId)
 			// @ts-ignore
 			o(client.load.callCount).equals(2)("The permission was loaded both times from the server")
 		})
@@ -1853,61 +1849,61 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 		o.test("when loading single ET custom id entity it is cached", async function () {
 			const id = stringToCustomId("1")
 			const client: EntityRestClient = mockRestClient()
-			const entity = createTestEntity(sysTypeRefs.MailAddressToGroupTypeRef, {
+			const entity = createTestEntity(MailAddressToGroupTypeRef, {
 				_id: id,
 				_permissions: "permid",
 				_ownerGroup: "owner-group",
 			})
-			when(client.loadParsedInstance(sysTypeRefs.MailAddressToGroupTypeRef, id, anything())).thenResolve(await toStorableInstance(entity))
+			when(client.loadParsedInstance(MailAddressToGroupTypeRef, id, anything())).thenResolve(await toStorableInstance(entity))
 			const patchMergerMock = object<PatchMerger>()
 			const cache = new DefaultEntityRestCache(client, storage, typeModelResolver, patchMergerMock, () =>
 				Promise.resolve(lastProcessedBatchIdStorageFacadeMock),
 			)
 
-			const loadedEntity = await cache.load(sysTypeRefs.MailAddressToGroupTypeRef, id)
-			await cache.load(sysTypeRefs.MailAddressToGroupTypeRef, id)
+			const loadedEntity = await cache.load(MailAddressToGroupTypeRef, id)
+			await cache.load(MailAddressToGroupTypeRef, id)
 			removeOriginals(loadedEntity)
 			o(loadedEntity).deepEquals(entity)
-			verify(client.loadParsedInstance(sysTypeRefs.MailAddressToGroupTypeRef, id), { ignoreExtraArgs: true, times: 1 })
+			verify(client.loadParsedInstance(MailAddressToGroupTypeRef, id), { ignoreExtraArgs: true, times: 1 })
 		})
 
 		o.test("when loading single LET custom id entity it is cached", async function () {
 			const id: IdTuple = [createId("0"), stringToCustomId("1")]
 			const client: EntityRestClient = mockRestClient()
-			const entity = createTestEntity(sysTypeRefs.RootInstanceTypeRef, {
+			const entity = createTestEntity(RootInstanceTypeRef, {
 				_id: id,
 				_permissions: "permid",
 				reference: "refid",
 				_ownerGroup: "owner-group",
 			})
-			when(client.loadParsedInstance(sysTypeRefs.RootInstanceTypeRef, id, anything())).thenResolve(await toStorableInstance(entity))
+			when(client.loadParsedInstance(RootInstanceTypeRef, id, anything())).thenResolve(await toStorableInstance(entity))
 			const patchMergerMock = object<PatchMerger>()
 			const cache = new DefaultEntityRestCache(client, storage, typeModelResolver, patchMergerMock, () =>
 				Promise.resolve(lastProcessedBatchIdStorageFacadeMock),
 			)
 
-			const loadedEntity = await cache.load(sysTypeRefs.RootInstanceTypeRef, id)
-			await cache.load(sysTypeRefs.RootInstanceTypeRef, id)
+			const loadedEntity = await cache.load(RootInstanceTypeRef, id)
+			await cache.load(RootInstanceTypeRef, id)
 			removeOriginals(loadedEntity)
 			o(loadedEntity).deepEquals(entity)
-			verify(client.loadParsedInstance(sysTypeRefs.RootInstanceTypeRef, id), { ignoreExtraArgs: true, times: 1 })
+			verify(client.loadParsedInstance(RootInstanceTypeRef, id), { ignoreExtraArgs: true, times: 1 })
 		})
 
 		o.test("when loading multiple ET custom id entities are cached", async function () {
 			const ids = [stringToCustomId("1"), stringToCustomId("2")]
 			const client: EntityRestClient = mockRestClient()
-			const firstEntity = createTestEntity(sysTypeRefs.MailAddressToGroupTypeRef, {
+			const firstEntity = createTestEntity(MailAddressToGroupTypeRef, {
 				_id: ids[0],
 				_permissions: "permid",
 				_ownerGroup: "owner-group1",
 			})
-			const secondEntity = createTestEntity(sysTypeRefs.MailAddressToGroupTypeRef, {
+			const secondEntity = createTestEntity(MailAddressToGroupTypeRef, {
 				_id: ids[1],
 				_permissions: "permid",
 				_ownerGroup: "owner-group1",
 			})
 
-			when(client.loadMultipleParsedInstances(sysTypeRefs.MailAddressToGroupTypeRef, null, ids), { ignoreExtraArgs: true }).thenResolve([
+			when(client.loadMultipleParsedInstances(MailAddressToGroupTypeRef, null, ids), { ignoreExtraArgs: true }).thenResolve([
 				await toStorableInstance(firstEntity),
 				await toStorableInstance(secondEntity),
 			])
@@ -1916,11 +1912,11 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 				Promise.resolve(lastProcessedBatchIdStorageFacadeMock),
 			)
 
-			const loadedEntity = await cache.loadMultiple(sysTypeRefs.MailAddressToGroupTypeRef, null, ids)
-			await cache.loadMultiple(sysTypeRefs.MailAddressToGroupTypeRef, null, ids)
+			const loadedEntity = await cache.loadMultiple(MailAddressToGroupTypeRef, null, ids)
+			await cache.loadMultiple(MailAddressToGroupTypeRef, null, ids)
 			loadedEntity.map(removeOriginals)
 			o(loadedEntity).deepEquals([firstEntity, secondEntity])
-			verify(client.loadMultipleParsedInstances(sysTypeRefs.MailAddressToGroupTypeRef, null, ids), {
+			verify(client.loadMultipleParsedInstances(MailAddressToGroupTypeRef, null, ids), {
 				ignoreExtraArgs: true,
 				times: 1,
 			})
@@ -1933,20 +1929,20 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 				[listId, stringToCustomId("2")],
 			]
 			const client: EntityRestClient = mockRestClient()
-			const firstEntity = createTestEntity(sysTypeRefs.RootInstanceTypeRef, {
+			const firstEntity = createTestEntity(RootInstanceTypeRef, {
 				_id: ids[0],
 				_permissions: "permid",
 				reference: "refid",
 				_ownerGroup: "owner-group",
 			})
-			const secondEntity = createTestEntity(sysTypeRefs.RootInstanceTypeRef, {
+			const secondEntity = createTestEntity(RootInstanceTypeRef, {
 				_id: ids[1],
 				_permissions: "permid",
 				reference: "refid",
 				_ownerGroup: "owner-group",
 			})
 
-			when(client.loadMultipleParsedInstances(sysTypeRefs.RootInstanceTypeRef, listId, [elementIdPart(ids[0]), elementIdPart(ids[1])], anything()), {
+			when(client.loadMultipleParsedInstances(RootInstanceTypeRef, listId, [elementIdPart(ids[0]), elementIdPart(ids[1])], anything()), {
 				ignoreExtraArgs: true,
 			}).thenResolve([await toStorableInstance(firstEntity), await toStorableInstance(secondEntity)])
 			const patchMergerMock = object<PatchMerger>()
@@ -1954,12 +1950,12 @@ export function testEntityRestCache(name: string, getStorage: (userId: Id, custo
 				Promise.resolve(lastProcessedBatchIdStorageFacadeMock),
 			)
 
-			const loadedEntity = await cache.loadMultiple(sysTypeRefs.RootInstanceTypeRef, listId, [elementIdPart(ids[0]), elementIdPart(ids[1])])
+			const loadedEntity = await cache.loadMultiple(RootInstanceTypeRef, listId, [elementIdPart(ids[0]), elementIdPart(ids[1])])
 			loadedEntity.map(removeOriginals)
-			await cache.loadMultiple(sysTypeRefs.RootInstanceTypeRef, listId, [elementIdPart(ids[0]), elementIdPart(ids[1])])
+			await cache.loadMultiple(RootInstanceTypeRef, listId, [elementIdPart(ids[0]), elementIdPart(ids[1])])
 
 			o(loadedEntity).deepEquals([firstEntity, secondEntity])
-			verify(client.loadMultipleParsedInstances(sysTypeRefs.RootInstanceTypeRef, listId, [elementIdPart(ids[0]), elementIdPart(ids[1])]), {
+			verify(client.loadMultipleParsedInstances(RootInstanceTypeRef, listId, [elementIdPart(ids[0]), elementIdPart(ids[1])]), {
 				ignoreExtraArgs: true,
 				times: 1,
 			})

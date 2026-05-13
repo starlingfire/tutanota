@@ -61,8 +61,8 @@ o.spec("PublicEncryptionKeyProviderTest", function () {
 
 	o.spec("loadCurrentPubKey", function () {
 		o("success pq keys", async function () {
-			const signature: sysTypeRefs.PublicKeySignature = createTestEntity(sysTypeRefs.PublicKeySignatureTypeRef, { signature: object() })
-			const publicKeyGetOut = sysTypeRefs.createPublicKeyGetOut({
+			const signature: PublicKeySignature = createTestEntity(PublicKeySignatureTypeRef, { signature: object() })
+			const publicKeyGetOut = createPublicKeyGetOut({
 				pubKeyVersion: String(currentVersion),
 				pubRsaKey: null,
 				pubKyberKey: kyberPublicKey,
@@ -95,9 +95,9 @@ o.spec("PublicEncryptionKeyProviderTest", function () {
 		o("success rsa keys", async function () {
 			const rsaTestData = getFirstOrThrow(testData.rsaEncryptionTests)
 			const rsaPublicKey = hexToUint8Array(rsaTestData.publicKey)
-			const signature: sysTypeRefs.PublicKeySignature = object()
+			const signature: PublicKeySignature = object()
 			signature.signature = object()
-			const publicKeyGetOut = sysTypeRefs.createPublicKeyGetOut({
+			const publicKeyGetOut = createPublicKeyGetOut({
 				pubEccKey: null,
 				pubKyberKey: null,
 				pubRsaKey: rsaPublicKey,
@@ -137,7 +137,7 @@ o.spec("PublicEncryptionKeyProviderTest", function () {
 			const pubRsaKey = object<Uint8Array>()
 			currentVersion = 1
 			when(serviceExecutor.get(sysServices.PublicKeyService, matchers.anything())).thenResolve(
-				sysTypeRefs.createPublicKeyGetOut({
+				createPublicKeyGetOut({
 					pubKeyVersion: String(currentVersion),
 					pubRsaKey,
 					pubKyberKey: null,
@@ -153,7 +153,7 @@ o.spec("PublicEncryptionKeyProviderTest", function () {
 		const requestedVersion = 1
 
 		o("success", async function () {
-			let publicKeyGetOut = sysTypeRefs.createPublicKeyGetOut({
+			let publicKeyGetOut = createPublicKeyGetOut({
 				pubKeyVersion: String(requestedVersion),
 				pubRsaKey: null,
 				pubKyberKey: kyberPublicKey,
@@ -184,7 +184,7 @@ o.spec("PublicEncryptionKeyProviderTest", function () {
 		})
 
 		o("no version provided bypasses the cache but still puts the result", async function () {
-			let publicKeyGetOut = sysTypeRefs.createPublicKeyGetOut({
+			let publicKeyGetOut = createPublicKeyGetOut({
 				pubKeyVersion: String(requestedVersion),
 				pubRsaKey: null,
 				pubKyberKey: kyberPublicKey,
@@ -216,7 +216,7 @@ o.spec("PublicEncryptionKeyProviderTest", function () {
 		})
 
 		o("cache is used to prevent service requests", async function () {
-			let publicKeyGetOut = sysTypeRefs.createPublicKeyGetOut({
+			let publicKeyGetOut = createPublicKeyGetOut({
 				pubKeyVersion: String(requestedVersion),
 				pubRsaKey: null,
 				pubKyberKey: kyberPublicKey,
@@ -249,7 +249,7 @@ o.spec("PublicEncryptionKeyProviderTest", function () {
 
 		o("invalid version returned", async function () {
 			when(serviceExecutor.get(sysServices.PublicKeyService, matchers.anything())).thenResolve(
-				sysTypeRefs.createPublicKeyGetOut({
+				createPublicKeyGetOut({
 					pubKeyVersion: String(currentVersion),
 					pubRsaKey: null,
 					pubKyberKey: kyberPublicKey,
@@ -267,7 +267,7 @@ o.spec("PublicEncryptionKeyProviderTest", function () {
 			const pubRsaKey = object<Uint8Array>()
 			currentVersion = 1
 			when(serviceExecutor.get(sysServices.PublicKeyService, matchers.anything())).thenResolve(
-				sysTypeRefs.createPublicKeyGetOut({
+				createPublicKeyGetOut({
 					pubKeyVersion: String(currentVersion),
 					pubRsaKey,
 					pubKyberKey: null,
@@ -282,7 +282,7 @@ o.spec("PublicEncryptionKeyProviderTest", function () {
 	o.spec("version validation", function () {
 		o("throws if the version is negative", async function () {
 			when(serviceExecutor.get(sysServices.PublicKeyService, matchers.anything())).thenResolve(
-				sysTypeRefs.createPublicKeyGetOut({
+				createPublicKeyGetOut({
 					pubKeyVersion: "-1",
 					pubRsaKey: object(),
 					pubKyberKey: null,
@@ -297,7 +297,7 @@ o.spec("PublicEncryptionKeyProviderTest", function () {
 
 		o("throws if the version is not an integer", async function () {
 			when(serviceExecutor.get(sysServices.PublicKeyService, matchers.anything())).thenResolve(
-				sysTypeRefs.createPublicKeyGetOut({
+				createPublicKeyGetOut({
 					pubKeyVersion: "1.5",
 					pubRsaKey: object(),
 					pubKyberKey: null,
@@ -343,7 +343,7 @@ o.spec("PublicEncryptionKeyProvider - convert keys", function () {
 	})
 
 	o("convert tuta-crypt public keys", async function () {
-		const publicKeyGetOut = sysTypeRefs.createPublicKeyGetOut({
+		const publicKeyGetOut = createPublicKeyGetOut({
 			pubEccKey: x25519PublicKey,
 			pubKyberKey: kyberPublicKey,
 			pubRsaKey: null,
@@ -369,7 +369,7 @@ o.spec("PublicEncryptionKeyProvider - convert keys", function () {
 	})
 
 	o("convert rsa public keys", async function () {
-		const publicKeyGetOut = sysTypeRefs.createPublicKeyGetOut({
+		const publicKeyGetOut = createPublicKeyGetOut({
 			pubEccKey: null,
 			pubKyberKey: null,
 			pubRsaKey: rsaPublicKey,
@@ -397,7 +397,7 @@ o.spec("PublicEncryptionKeyProvider - convert keys", function () {
 	})
 
 	o("convert rsa ecc public keys", async function () {
-		const publicKeyGetOut = sysTypeRefs.createPublicKeyGetOut({
+		const publicKeyGetOut = createPublicKeyGetOut({
 			pubEccKey: x25519PublicKey,
 			pubKyberKey: null,
 			pubRsaKey: rsaPublicKey,
@@ -429,7 +429,7 @@ o.spec("PublicEncryptionKeyProvider - convert keys", function () {
 		// no public key
 		let error = await assertThrows(Error, async () =>
 			publicKeyProvider.convertFromPublicKeyGetOut(
-				sysTypeRefs.createPublicKeyGetOut({
+				createPublicKeyGetOut({
 					pubEccKey: null,
 					pubKyberKey: null,
 					pubRsaKey: null,
@@ -443,7 +443,7 @@ o.spec("PublicEncryptionKeyProvider - convert keys", function () {
 		// only one ecc public key
 		error = await assertThrows(Error, async () =>
 			publicKeyProvider.convertFromPublicKeyGetOut(
-				sysTypeRefs.createPublicKeyGetOut({
+				createPublicKeyGetOut({
 					pubEccKey: x25519PublicKey,
 					pubKyberKey: null,
 					pubRsaKey: null,
@@ -458,7 +458,7 @@ o.spec("PublicEncryptionKeyProvider - convert keys", function () {
 		// only one kyber key
 		error = await assertThrows(Error, async () =>
 			publicKeyProvider.convertFromPublicKeyGetOut(
-				sysTypeRefs.createPublicKeyGetOut({
+				createPublicKeyGetOut({
 					pubEccKey: null,
 					pubKyberKey: kyberPublicKey,
 					pubRsaKey: null,
@@ -471,7 +471,7 @@ o.spec("PublicEncryptionKeyProvider - convert keys", function () {
 	})
 
 	o("convert from pub distribution key", async function () {
-		const pubDistributionKey: sysTypeRefs.PubDistributionKey = object()
+		const pubDistributionKey: PubDistributionKey = object()
 		pubDistributionKey.pubKyberKey = kyberPublicKey
 		pubDistributionKey.pubEccKey = x25519PublicKey
 
@@ -505,8 +505,8 @@ o.spec("PublicEncryptionKeyProvider - convert keys", function () {
 	})
 })
 
-function toSystemReturn(publicKeyGetOut: sysTypeRefs.PublicKeyGetOut): sysTypeRefs.SystemKeysReturn {
-	return sysTypeRefs.createSystemKeysReturn({
+function toSystemReturn(publicKeyGetOut: PublicKeyGetOut): SystemKeysReturn {
+	return createSystemKeysReturn({
 		systemAdminPubKeyVersion: publicKeyGetOut.pubKeyVersion,
 		systemAdminPubRsaKey: publicKeyGetOut.pubRsaKey,
 		systemAdminPubKyberKey: publicKeyGetOut.pubKyberKey,

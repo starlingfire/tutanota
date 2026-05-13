@@ -189,7 +189,7 @@ export async function reloginForExpiredSession() {
 	// Fetch old credentials to preserve database key if it's there
 	const oldCredentials = await credentialsProvider.getDecryptedCredentialsByUserId(userId)
 	// we're deleting the outdated user here because before resetSession() the cache is still open and can be modified.
-	await cacheStorage?.deleteIfExists(sysTypeRefs.UserTypeRef, null, userId)
+	await cacheStorage?.deleteIfExists(UserTypeRef, null, userId)
 	const sessionReset = loginFacade.resetSession()
 	loginDialogActive = true
 

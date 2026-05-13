@@ -40,21 +40,21 @@ export async function getTokenFromUrl(url: string): Promise<{ id: Id; key: strin
 	}
 }
 
-export function loadGiftCards(customerId: Id): Promise<sysTypeRefs.GiftCard[]> {
+export function loadGiftCards(customerId: Id): Promise<GiftCard[]> {
 	const entityClient = locator.entityClient
 	return entityClient
-		.load(sysTypeRefs.CustomerTypeRef, customerId)
-		.then((customer) => entityClient.load(sysTypeRefs.CustomerInfoTypeRef, customer.customerInfo))
-		.then((customerInfo: sysTypeRefs.CustomerInfo) => {
+		.load(CustomerTypeRef, customerId)
+		.then((customer) => entityClient.load(CustomerInfoTypeRef, customer.customerInfo))
+		.then((customerInfo: CustomerInfo) => {
 			if (customerInfo.giftCards) {
-				return entityClient.loadAll(sysTypeRefs.GiftCardTypeRef, customerInfo.giftCards.items)
+				return entityClient.loadAll(GiftCardTypeRef, customerInfo.giftCards.items)
 			} else {
 				return Promise.resolve([])
 			}
 		})
 }
 
-export async function generateGiftCardLink(giftCard: sysTypeRefs.GiftCard): Promise<string> {
+export async function generateGiftCardLink(giftCard: GiftCard): Promise<string> {
 	const token = await locator.giftCardFacade.encodeGiftCardToken(giftCard)
 	const giftCardBaseUrl = locator.domainConfigProvider().getCurrentDomainConfig().giftCardBaseUrl
 	const giftCardUrl = new URL(giftCardBaseUrl)
@@ -62,7 +62,7 @@ export async function generateGiftCardLink(giftCard: sysTypeRefs.GiftCard): Prom
 	return giftCardUrl.href
 }
 
-export function showGiftCardToShare(giftCard: sysTypeRefs.GiftCard) {
+export function showGiftCardToShare(giftCard: GiftCard) {
 	generateGiftCardLink(giftCard).then((link) => {
 		let infoMessage: MaybeTranslation = "emptyString_msg"
 		const dialog: Dialog = Dialog.largeDialog(

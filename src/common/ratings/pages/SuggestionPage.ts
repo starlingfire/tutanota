@@ -81,8 +81,8 @@ export class SuggestionPage implements Component<SuggestionPageAttrs> {
 		const send = async () => {
 			await locator.serviceExecutor.post(
 				sysServices.SurveyService,
-				sysTypeRefs.createSurveyDataPostIn({
-					surveyData: sysTypeRefs.createSurveyData({
+				createSurveyDataPostIn({
+					surveyData: createSurveyData({
 						version: SURVEY_VERSION_NUMBER,
 						category: "4", // 4 == "Other"
 						details: this.textFieldInput,

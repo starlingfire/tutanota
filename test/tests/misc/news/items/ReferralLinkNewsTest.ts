@@ -40,8 +40,8 @@ o.spec("ReferralLinkNews", function () {
 		newsModel = object()
 		referralViewModel = object()
 		userController = object()
-		const user: sysTypeRefs.User = object()
-		const customer: sysTypeRefs.Customer = object()
+		const user: User = object()
+		const customer: Customer = object()
 
 		replace(userController, "user", user)
 		replace(user, "customer", timestampToGeneratedId(0))

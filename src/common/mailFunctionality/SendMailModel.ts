@@ -200,13 +200,13 @@ export class SendMailModel {
 		this.eventController.addEntityListener(this.entityEventReceived)
 	}
 
-	private readonly entityEventReceived: entityUpdateUtils.EntityEventsListener = {
-		onEntityUpdatesReceived: async (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) => {
+	private readonly entityEventReceived: EntityEventsListener = {
+		onEntityUpdatesReceived: async (updates: ReadonlyArray<EntityUpdateData>) => {
 			for (const update of updates) {
 				await this.handleEntityEvent(update)
 			}
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 
 	/**
@@ -1333,12 +1333,12 @@ export class SendMailModel {
 		)
 	}
 
-	async handleEntityEvent(update: entityUpdateUtils.EntityUpdateData): Promise<void> {
+	async handleEntityEvent(update: EntityUpdateData): Promise<void> {
 		const { operation, instanceId, instanceListId } = update
 		let contactId: IdTuple = [neverNull(instanceListId), instanceId]
 		let changed = false
 
-		if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update)) {
+		if (isUpdateForTypeRef(ContactTypeRef, update)) {
 			await this.recipientsResolved.getAsync()
 
 			if (operation === OperationType.UPDATE) {
@@ -1369,11 +1369,11 @@ export class SendMailModel {
 					}
 				}
 			}
-		} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerPropertiesTypeRef, update)) {
+		} else if (isUpdateForTypeRef(CustomerPropertiesTypeRef, update)) {
 			await this.updateAvailableNotificationTemplateLanguages()
-		} else if (entityUpdateUtils.isUpdateForTypeRef(MailboxPropertiesTypeRef, update) && operation === OperationType.UPDATE) {
+		} else if (isUpdateForTypeRef(MailboxPropertiesTypeRef, update) && operation === OperationType.UPDATE) {
 			this.mailboxProperties = await this.entity.load(MailboxPropertiesTypeRef, update.instanceId)
-		} else if (entityUpdateUtils.isUpdateForTypeRef(MailDetailsDraftTypeRef, update) && operation === OperationType.UPDATE && this.draft != null) {
+		} else if (isUpdateForTypeRef(MailDetailsDraftTypeRef, update) && operation === OperationType.UPDATE && this.draft != null) {
 			const mailDetailsDraftId = assertNotNull(this.draft.mailDetailsDraft)
 			if (isSameId(update.instanceId, elementIdPart(mailDetailsDraftId))) {
 				if (this._draftSavedRecently) {
@@ -1386,9 +1386,9 @@ export class SendMailModel {
 					await this.makeLocalAutosave()
 				}
 			}
-		} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.GroupInfoTypeRef, update) && operation === OperationType.UPDATE) {
+		} else if (isUpdateForTypeRef(GroupInfoTypeRef, update) && operation === OperationType.UPDATE) {
 			if (isSameId(getElementId(this.user().userGroupInfo), update.instanceId)) {
-				const groupInfo = await this.entity.load(sysTypeRefs.GroupInfoTypeRef, [update.instanceListId, update.instanceId])
+				const groupInfo = await this.entity.load(GroupInfoTypeRef, [update.instanceListId, update.instanceId])
 				if (!isAliasEnabledForGroupInfo(groupInfo, this.senderAddress)) {
 					this.senderAddress = this.getDefaultSender()
 				}

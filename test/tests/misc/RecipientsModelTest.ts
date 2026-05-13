@@ -36,14 +36,14 @@ o.spec("RecipientsModelTest", function () {
 		contactModelMock = object()
 
 		userControllerMock = {
-			user: createTestEntity(sysTypeRefs.UserTypeRef, {
+			user: createTestEntity(UserTypeRef, {
 				memberships: [
-					createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+					createTestEntity(GroupMembershipTypeRef, {
 						groupType: GroupType.Contact,
 					}),
 				],
 			}),
-			userGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+			userGroupInfo: createTestEntity(GroupInfoTypeRef, {
 				mailAddress: "test@example.com",
 			}),
 		} satisfies Partial<UserController> as UserController

@@ -11,9 +11,9 @@ export type SimplifiedCreditCardAttrs = {
 export interface CCViewModel {
 	validateCreditCardPaymentData(): TranslationKey | null
 
-	setCreditCardData(data: sysTypeRefs.CreditCard | null): void
+	setCreditCardData(data: CreditCard | null): void
 
-	getCreditCardData(): sysTypeRefs.CreditCard
+	getCreditCardData(): CreditCard
 }
 
 // changing the content (ie grouping) sets selection to the end, this restores it after the next redraw.

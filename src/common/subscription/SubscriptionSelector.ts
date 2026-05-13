@@ -60,7 +60,7 @@ export type SubscriptionSelectorAttr = {
 	multipleUsersAllowed: boolean
 	msg: MaybeTranslation | null
 	upgradeType?: UpgradeType
-	accountingInfo: sysTypeRefs.AccountingInfo | null
+	accountingInfo: AccountingInfo | null
 }
 
 export function getActionButtonBySubscription(actionButtons: SubscriptionActionButtons, subscription: AvailablePlanType): lazy<Children> {
@@ -293,7 +293,7 @@ export class SubscriptionSelector implements Component<SubscriptionSelectorAttr>
 		accountingInfo,
 	}: {
 		priceAndConfigProvider: PriceAndConfigProvider
-		accountingInfo: sysTypeRefs.AccountingInfo | null
+		accountingInfo: AccountingInfo | null
 	}): { revoPrice: string; legendPrice: string } {
 		if (shouldShowApplePrices(accountingInfo)) {
 			const prices = priceAndConfigProvider.getMobilePrices()

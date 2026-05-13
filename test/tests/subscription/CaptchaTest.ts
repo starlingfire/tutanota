@@ -6,7 +6,7 @@ o.spec("SolvePowChallenge", () => {
 	o(
 		"solve valid challenge",
 		browser(async () => {
-			const captchaGetOut: sysTypeRefs.TimelockCaptchaGetOut = sysTypeRefs.createTimelockCaptchaGetOut({
+			const captchaGetOut: TimelockCaptchaGetOut = createTimelockCaptchaGetOut({
 				base: "2",
 				difficulty: "2",
 				modulus: "2",

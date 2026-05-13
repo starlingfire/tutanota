@@ -9,7 +9,7 @@ export function invoiceItemListMock(amountOfEntries: number) {
 	const data: any = []
 	for (let i = 0; i < amountOfEntries; i++) {
 		data.push(
-			createTestEntity(sysTypeRefs.InvoiceDataItemTypeRef, {
+			createTestEntity(InvoiceDataItemTypeRef, {
 				amount: `${i}`,
 				startDate: new Date("09.09.1984"),
 				endDate: new Date("09.09.1984"),

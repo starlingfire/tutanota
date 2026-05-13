@@ -10,13 +10,13 @@ import { entityUpdateUtils, sysTypeRefs } from "../../../meta"
 assertMainOrNode()
 
 export class GlobalSettingsViewer implements UpdatableSettingsViewer {
-	private readonly props = stream<Readonly<sysTypeRefs.CustomerServerProperties>>()
+	private readonly props = stream<Readonly<CustomerServerProperties>>()
 	private accountMaintenanceUpdateNotifier: AccountMaintenanceUpdateNotifier | null = null
 
 	private readonly customerProperties = new LazyLoaded(() =>
 		calendarLocator.entityClient
-			.load(sysTypeRefs.CustomerTypeRef, neverNull(calendarLocator.logins.getUserController().user.customer))
-			.then((customer) => calendarLocator.entityClient.load(sysTypeRefs.CustomerPropertiesTypeRef, neverNull(customer.properties))),
+			.load(CustomerTypeRef, neverNull(calendarLocator.logins.getUserController().user.customer))
+			.then((customer) => calendarLocator.entityClient.load(CustomerPropertiesTypeRef, neverNull(customer.properties))),
 	)
 
 	constructor() {
@@ -43,11 +43,11 @@ export class GlobalSettingsViewer implements UpdatableSettingsViewer {
 		})
 	}
 
-	entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		this.accountMaintenanceUpdateNotifier?.(updates)
 
 		return promiseMap(updates, (update) => {
-			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerServerPropertiesTypeRef, update) && update.operation === OperationType.UPDATE) {
+			if (isUpdateForTypeRef(CustomerServerPropertiesTypeRef, update) && update.operation === OperationType.UPDATE) {
 				return this.updateCustomerServerProperties()
 			}
 		}).then(noOp)

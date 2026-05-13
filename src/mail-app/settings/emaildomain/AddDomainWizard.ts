@@ -18,14 +18,14 @@ import { sysTypeRefs } from "../../../meta"
 assertMainOrNode()
 export type AddDomainData = {
 	domain: Stream<string>
-	customerInfo: sysTypeRefs.CustomerInfo
-	expectedVerificationRecord: sysTypeRefs.DnsRecord
+	customerInfo: CustomerInfo
+	expectedVerificationRecord: DnsRecord
 	editAliasFormAttrs: MailAddressTableAttrs
 	domainStatus: DomainDnsStatus
 }
 
 /** Shows a wizard for adding a custom email domain. */
-export function showAddDomainWizard(domain: string, customerInfo: sysTypeRefs.CustomerInfo, mailAddressTableModel: MailAddressTableModel): Promise<void> {
+export function showAddDomainWizard(domain: string, customerInfo: CustomerInfo, mailAddressTableModel: MailAddressTableModel): Promise<void> {
 	let mailAddressTableExpanded: boolean = false
 
 	const domainData: AddDomainData = {
@@ -33,7 +33,7 @@ export function showAddDomainWizard(domain: string, customerInfo: sysTypeRefs.Cu
 		customerInfo: customerInfo,
 		// will be filled oncreate by the page
 		// not actually spf, but the type TXT only matters here
-		expectedVerificationRecord: sysTypeRefs.createDnsRecord({
+		expectedVerificationRecord: createDnsRecord({
 			subdomain: null,
 			type: DnsRecordType.DNS_RECORD_TYPE_TXT_SPF,
 			value: "",
@@ -83,6 +83,6 @@ export function showAddDomainWizard(domain: string, customerInfo: sysTypeRefs.Cu
 }
 
 export type ValidatedDnSRecord = {
-	record: sysTypeRefs.DnsRecord
+	record: DnsRecord
 	helpInfo: string[]
 }

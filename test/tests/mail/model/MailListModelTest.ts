@@ -40,8 +40,8 @@ o.spec("MailListModel", () => {
 
 	const mailboxDetail: MailboxDetail = {
 		mailbox: createTestEntity(tutanotaTypeRefs.MailBoxTypeRef),
-		mailGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef),
-		mailGroup: createTestEntity(sysTypeRefs.GroupTypeRef),
+		mailGroupInfo: createTestEntity(GroupInfoTypeRef),
+		mailGroup: createTestEntity(GroupTypeRef),
 		mailboxGroupRoot: createTestEntity(tutanotaTypeRefs.MailboxGroupRootTypeRef),
 	}
 
@@ -366,7 +366,7 @@ o.spec("MailListModel", () => {
 
 			o(model.getLabelsForMail(someMail.mail)[1]).notDeepEquals(labels[1])
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailSetTypeRef,
 				instanceListId: getListId(labels[1]) as NonEmptyString,
 				instanceId: getElementId(labels[1]),
@@ -387,7 +387,7 @@ o.spec("MailListModel", () => {
 			await setUpTestData(PageSize, [labels[0]], false)
 			await model.loadInitial()
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailSetTypeRef,
 				instanceListId: getListId(labels[1]) as NonEmptyString,
 				instanceId: getElementId(labels[1]),
@@ -406,7 +406,7 @@ o.spec("MailListModel", () => {
 			const someIndex = 22 // a random number
 			const someMail = model._loadedMails()[someIndex]
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailSetEntryTypeRef,
 				instanceListId: listIdPart(someMail.mailSetEntryId) as NonEmptyString,
 				instanceId: elementIdPart(someMail.mailSetEntryId),
@@ -427,7 +427,7 @@ o.spec("MailListModel", () => {
 		function createInsertedMail(forEntries: Id): {
 			mail: tutanotaTypeRefs.Mail
 			mailSetEntry: tutanotaTypeRefs.MailSetEntry
-			entityUpdateData: entityUpdateUtils.EntityUpdateData
+			entityUpdateData: EntityUpdateData
 			mailLabels: tutanotaTypeRefs.MailSet[]
 		} {
 			const newMail = createTestEntity(tutanotaTypeRefs.MailTypeRef, {
@@ -440,7 +440,7 @@ o.spec("MailListModel", () => {
 				mail: newMail._id,
 			})
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailSetEntryTypeRef,
 				instanceListId: getListId(newEntry) as NonEmptyString,
 				instanceId: getElementId(newEntry),
@@ -495,7 +495,7 @@ o.spec("MailListModel", () => {
 			mail.subject = "hey it's a subject"
 			mail.sets = [mailSet._id] // remove all labels
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailTypeRef,
 				instanceListId: getListId(mail) as NonEmptyString,
 				instanceId: getElementId(mail),
@@ -514,7 +514,7 @@ o.spec("MailListModel", () => {
 			await setUpTestData(PageSize, labels, false)
 			await model.loadInitial()
 			const mail = { ...model.items[2] }
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailTypeRef,
 				instanceListId: getListId(mail) as NonEmptyString,
 				instanceId: getElementId(mail),

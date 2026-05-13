@@ -17,7 +17,7 @@ import { sysTypeRefs } from "../../../meta"
 
 type AuthData = {
 	readonly sessionId: IdTuple
-	readonly challenges: ReadonlyArray<sysTypeRefs.Challenge>
+	readonly challenges: ReadonlyArray<Challenge>
 	readonly mailAddress: string | null
 }
 type WebauthnState = { state: "init" } | { state: "progress" } | { state: "error"; error: TranslationKey }
@@ -146,7 +146,7 @@ export class SecondFactorAuthDialog {
 
 	async onConfirmOtp() {
 		this.otpState.inProgress = true
-		const authData = sysTypeRefs.createSecondFactorAuthData({
+		const authData = createSecondFactorAuthData({
 			type: SecondFactorType.totp,
 			session: this.authData.sessionId,
 			otpCode: this.otpState.code.replace(/ /g, ""),
@@ -179,7 +179,7 @@ export class SecondFactorAuthDialog {
 		this.close()
 	}
 
-	private async doWebauthn(u2fChallenge: sysTypeRefs.Challenge) {
+	private async doWebauthn(u2fChallenge: Challenge) {
 		this.webauthnState = {
 			state: "progress",
 		}
@@ -188,7 +188,7 @@ export class SecondFactorAuthDialog {
 
 		try {
 			const { responseData, apiBaseUrl } = await this.webauthnClient.authenticate(challenge)
-			const authData = sysTypeRefs.createSecondFactorAuthData({
+			const authData = createSecondFactorAuthData({
 				type: SecondFactorType.webauthn,
 				session: sessionId,
 				webauthn: responseData,

@@ -3,7 +3,7 @@ import { CaptchaDialogViewModel } from "../../../src/common/subscription/captcha
 import { createTestEntity } from "../TestUtils.js"
 import { sysTypeRefs } from "../../../src/meta"
 
-const challenge = createTestEntity(sysTypeRefs.CaptchaChallengeTypeRef)
+const challenge = createTestEntity(CaptchaChallengeTypeRef)
 const viewModel = new CaptchaDialogViewModel(challenge, challenge)
 
 const parseCaptchaInput = (input: string) => {

@@ -17,9 +17,9 @@ import { isOfflineError } from "@tutao/rest-client/error"
 
 assertMainOrNode()
 
-type LoadedData = { customDomains: string[]; existingSpamRules: sysTypeRefs.EmailSenderListElement[] }
+type LoadedData = { customDomains: string[]; existingSpamRules: EmailSenderListElement[] }
 
-export function showAddSpamRuleDialog(existingSpamRuleOrTemplate: sysTypeRefs.EmailSenderListElement | null) {
+export function showAddSpamRuleDialog(existingSpamRuleOrTemplate: EmailSenderListElement | null) {
 	let loadedData: LoadedData | null = null
 
 	const typeItems = getSpamRuleTypeNameMapping()
@@ -112,7 +112,7 @@ function validate(
 	value: string,
 	field: SpamRuleFieldType,
 	loadedData: LoadedData | null,
-	existingSpamRuleOrTemplate: sysTypeRefs.EmailSenderListElement | null,
+	existingSpamRuleOrTemplate: EmailSenderListElement | null,
 ): TranslationKey | null {
 	let currentValue = value.toLowerCase().trim()
 

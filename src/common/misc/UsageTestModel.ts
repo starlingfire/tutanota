@@ -147,7 +147,7 @@ export const enum StorageBehavior {
 
 export class UsageTestModel implements PingAdapter {
 	private storageBehavior = StorageBehavior.Ephemeral
-	private customerProperties?: sysTypeRefs.CustomerProperties
+	private customerProperties?: CustomerProperties
 	private lastOptInDecision: boolean | null = null
 
 	constructor(
@@ -161,19 +161,19 @@ export class UsageTestModel implements PingAdapter {
 		private readonly typeModelResolver: ClientTypeModelResolver,
 	) {
 		eventController.addEntityListener({
-			onEntityUpdatesReceived: (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) => {
+			onEntityUpdatesReceived: (updates: ReadonlyArray<EntityUpdateData>) => {
 				return this.entityEventsReceived(updates)
 			},
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		})
 	}
 
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) {
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>) {
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerPropertiesTypeRef, update)) {
+			if (isUpdateForTypeRef(CustomerPropertiesTypeRef, update)) {
 				await this.loginController.waitForFullLogin()
 				await this.updateCustomerProperties()
-			} else if (entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)) {
+			} else if (isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)) {
 				await this.loginController.waitForFullLogin()
 				const updatedOptInDecision = this.loginController.getUserController().userSettingsGroupRoot.usageDataOptedIn
 
@@ -199,8 +199,8 @@ export class UsageTestModel implements PingAdapter {
 	}
 
 	private async updateCustomerProperties() {
-		const customer = await this.entityClient.load(sysTypeRefs.CustomerTypeRef, neverNull(this.loginController.getUserController().user.customer))
-		this.customerProperties = await this.entityClient.load(sysTypeRefs.CustomerPropertiesTypeRef, neverNull(customer.properties))
+		const customer = await this.entityClient.load(CustomerTypeRef, neverNull(this.loginController.getUserController().user.customer))
+		this.customerProperties = await this.entityClient.load(CustomerPropertiesTypeRef, neverNull(customer.properties))
 	}
 
 	/**

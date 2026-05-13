@@ -42,8 +42,8 @@ o.spec("ConversationListModel", () => {
 
 	const mailboxDetail: MailboxDetail = {
 		mailbox: createTestEntity(tutanotaTypeRefs.MailBoxTypeRef),
-		mailGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef),
-		mailGroup: createTestEntity(sysTypeRefs.GroupTypeRef),
+		mailGroupInfo: createTestEntity(GroupInfoTypeRef),
+		mailGroup: createTestEntity(GroupTypeRef),
 		mailboxGroupRoot: createTestEntity(tutanotaTypeRefs.MailboxGroupRootTypeRef),
 	}
 
@@ -391,7 +391,7 @@ o.spec("ConversationListModel", () => {
 
 		// the loaded mails are in reverse order, so we take the 0th element to get the last
 		const mailSetEntryId: IdTuple = [mailSetEntriesListId, makeMailSetElementId(0)]
-		const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+		const entityUpdateData: EntityUpdateData = {
 			typeRef: tutanotaTypeRefs.MailSetEntryTypeRef,
 			instanceListId: listIdPart(mailSetEntryId) as NonEmptyString,
 			instanceId: elementIdPart(mailSetEntryId),
@@ -434,7 +434,7 @@ o.spec("ConversationListModel", () => {
 
 			o.check(model.getLabelsForMail(someMail.mail)[1]).notDeepEquals(labels[1])
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailSetTypeRef,
 				instanceListId: getListId(labels[1]) as NonEmptyString,
 				instanceId: getElementId(labels[1]),
@@ -461,7 +461,7 @@ o.spec("ConversationListModel", () => {
 			await setUpTestData(PageSize, [labels[0]], false, 1)
 			await model.loadInitial()
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailSetTypeRef,
 				instanceListId: getListId(labels[1]) as NonEmptyString,
 				instanceId: getElementId(labels[1]),
@@ -487,7 +487,7 @@ o.spec("ConversationListModel", () => {
 			const someIndex = 22 // a random number
 			const someMail: LoadedMail = model._getLoadedMail(elementIdPart(makeMailId(someIndex)))!
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailSetEntryTypeRef,
 				instanceListId: listIdPart(someMail.mailSetEntryId) as NonEmptyString,
 				instanceId: elementIdPart(someMail.mailSetEntryId),
@@ -511,7 +511,7 @@ o.spec("ConversationListModel", () => {
 		): {
 			mail: tutanotaTypeRefs.Mail
 			mailSetEntry: tutanotaTypeRefs.MailSetEntry
-			entityUpdateData: entityUpdateUtils.EntityUpdateData
+			entityUpdateData: EntityUpdateData
 			mailLabels: tutanotaTypeRefs.MailSet[]
 		} {
 			const newMail = createTestEntity(tutanotaTypeRefs.MailTypeRef, {
@@ -525,7 +525,7 @@ o.spec("ConversationListModel", () => {
 				mail: newMail._id,
 			})
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailSetEntryTypeRef,
 				instanceListId: getListId(newEntry) as NonEmptyString,
 				instanceId: getElementId(newEntry),
@@ -609,7 +609,7 @@ o.spec("ConversationListModel", () => {
 			const oldItems = model.items
 			const newItems = [...oldItems]
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailSetEntryTypeRef,
 				instanceListId: mailSetEntriesListId,
 				instanceId: makeMailSetElementId(0),
@@ -635,7 +635,7 @@ o.spec("ConversationListModel", () => {
 			const oldItems = model.items
 			const newItems = [oldMails[1]]
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailSetEntryTypeRef,
 				instanceListId: mailSetEntriesListId,
 				instanceId: makeMailSetElementId(2),
@@ -661,7 +661,7 @@ o.spec("ConversationListModel", () => {
 			const oldItems = model.items
 			const newItems = [oldMails[1]]
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailSetEntryTypeRef,
 				instanceListId: mailSetEntriesListId,
 				instanceId: makeMailSetElementId(1),
@@ -698,7 +698,7 @@ o.spec("ConversationListModel", () => {
 			mail.subject = "hey it's a subject"
 			mail.sets = [mailSet._id] // remove all labels
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailTypeRef,
 				instanceListId: getListId(mail) as NonEmptyString,
 				instanceId: getElementId(mail),
@@ -726,7 +726,7 @@ o.spec("ConversationListModel", () => {
 			await setUpTestData(PageSize, labels, false, 1)
 			await model.loadInitial()
 			const mail = { ...model.mails[2] }
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailTypeRef,
 				instanceListId: getListId(mail) as NonEmptyString,
 				instanceId: getElementId(mail),
@@ -751,7 +751,7 @@ o.spec("ConversationListModel", () => {
 			const unreadMail = allMails[0]
 			unreadMail.unread = true
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailTypeRef,
 				instanceListId: getListId(unreadMail) as NonEmptyString,
 				instanceId: getElementId(unreadMail),
@@ -782,7 +782,7 @@ o.spec("ConversationListModel", () => {
 			const unreadMail = allMails[0]
 			unreadMail.unread = true
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailTypeRef,
 				instanceListId: getListId(unreadMail) as NonEmptyString,
 				instanceId: getElementId(unreadMail),
@@ -811,7 +811,7 @@ o.spec("ConversationListModel", () => {
 			const unreadMail = allMails[2]
 			unreadMail.unread = true
 
-			const entityUpdateData: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdateData: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.MailTypeRef,
 				instanceListId: getListId(unreadMail) as NonEmptyString,
 				instanceId: getElementId(unreadMail),

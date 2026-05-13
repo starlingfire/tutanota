@@ -78,16 +78,16 @@ export class ContactViewModel {
 		}
 	}
 
-	private readonly entityListener: entityUpdateUtils.EntityEventsListener = {
+	private readonly entityListener: EntityEventsListener = {
 		onEntityUpdatesReceived: async (updates) => {
 			for (const update of updates) {
 				const { instanceListId, instanceId, operation } = update
-				if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update) && instanceListId === this.contactListId) {
+				if (isUpdateForTypeRef(ContactTypeRef, update) && instanceListId === this.contactListId) {
 					await this.listModel.entityEventReceived(instanceListId, instanceId, operation)
 				}
 			}
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 
 	async loadAndSelect(contactId: Id) {

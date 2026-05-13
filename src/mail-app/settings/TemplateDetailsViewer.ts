@@ -85,7 +85,7 @@ export class TemplateDetailsViewer implements UpdatableSettingsDetailsViewer {
 		showTemplateEditor(template, groupRoot)
 	}
 
-	entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		return Promise.resolve()
 	}
 }

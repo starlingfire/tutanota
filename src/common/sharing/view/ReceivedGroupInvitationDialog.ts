@@ -20,7 +20,7 @@ import { serializeAlarmInterval } from "../../api/common/utils/CommonCalendarUti
 import { ColorPickerView } from "../../../ui/base/colorPicker/ColorPickerView"
 import * as restError from "@tutao/rest-client/error"
 
-export function showGroupInvitationDialog(invitation: sysTypeRefs.ReceivedGroupInvitation) {
+export function showGroupInvitationDialog(invitation: ReceivedGroupInvitation) {
 	const groupType = getInvitationGroupType(invitation)
 	const texts = getTextsForGroupType(groupType)
 	const userSettingsGroupRoot = locator.logins.getUserController().userSettingsGroupRoot
@@ -122,7 +122,7 @@ export function showGroupInvitationDialog(invitation: sysTypeRefs.ReceivedGroupI
  * 2. Template: only accounts with the templates feature can accept invitations
  * @param invitation
  */
-async function checkCanAcceptGroupInvitation(invitation: sysTypeRefs.ReceivedGroupInvitation): Promise<boolean> {
+async function checkCanAcceptGroupInvitation(invitation: ReceivedGroupInvitation): Promise<boolean> {
 	const SubscriptionDialogUtils = await import("../../misc/SubscriptionDialogs.js")
 	const allowed = await SubscriptionDialogUtils.checkPaidSubscription(UpgradePromptType.ACCEPT_GROUP_INVITATION)
 	if (!allowed) {
@@ -139,7 +139,7 @@ async function checkCanAcceptGroupInvitation(invitation: sysTypeRefs.ReceivedGro
 }
 
 function renderCalendarGroupInvitationFields(
-	invitation: sysTypeRefs.ReceivedGroupInvitation,
+	invitation: ReceivedGroupInvitation,
 	selectedColourValue: Stream<string>,
 	alarmsStream: Stream<AlarmInterval[]>,
 ): Children {
@@ -153,13 +153,13 @@ function renderCalendarGroupInvitationFields(
 	]
 }
 
-function acceptInvite(invitation: sysTypeRefs.ReceivedGroupInvitation, texts: GroupSharingTexts): Promise<void> {
+function acceptInvite(invitation: ReceivedGroupInvitation, texts: GroupSharingTexts): Promise<void> {
 	return locator.shareFacade.acceptGroupInvitation(invitation).then(() => {
 		sendAcceptNotificationEmail(invitation, texts)
 	})
 }
 
-function declineInvite(invitation: sysTypeRefs.ReceivedGroupInvitation, texts: GroupSharingTexts): Promise<void> {
+function declineInvite(invitation: ReceivedGroupInvitation, texts: GroupSharingTexts): Promise<void> {
 	return locator.shareFacade.rejectOrCancelGroupInvitation(invitation._id).then(() => {
 		sendRejectNotificationEmail(invitation, texts)
 	})

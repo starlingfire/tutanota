@@ -174,11 +174,11 @@ export class PartnerView extends BaseTopLevelView implements TopLevelView<Partne
 		locator.eventController.removeEntityListener(this.entityListener)
 	}
 
-	private entityListener: entityUpdateUtils.EntityEventsListener = {
-		onEntityUpdatesReceived: (updates: entityUpdateUtils.EntityUpdateData[]) => {
+	private entityListener: EntityEventsListener = {
+		onEntityUpdatesReceived: (updates: EntityUpdateData[]) => {
 			return this.entityEventsReceived(updates)
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 
 	view({ attrs }: Vnode<SettingsViewAttrs>): Children {
@@ -234,7 +234,7 @@ export class PartnerView extends BaseTopLevelView implements TopLevelView<Partne
 		void this.viewSlider.focus(this._settingsDetailsColumn)
 	}
 
-	async entityEventsReceived<T>(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	async entityEventsReceived<T>(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		await this._currentViewer?.entityEventsReceived(updates)
 
 		await this.detailsViewer?.entityEventsReceived(updates)

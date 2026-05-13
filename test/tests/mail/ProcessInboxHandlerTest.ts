@@ -50,7 +50,7 @@ o.spec("ProcessInboxHandlerTest", function () {
 			processingState: ProcessingState.INBOX_RULE_NOT_PROCESSED,
 			clientSpamClassifierResult: createTestEntity(tutanotaTypeRefs.ClientSpamClassifierResultTypeRef, { spamDecision: SpamDecision.NONE }),
 			processNeeded: true,
-			bucketKey: createTestEntity(sysTypeRefs.BucketKeyTypeRef),
+			bucketKey: createTestEntity(BucketKeyTypeRef),
 		})
 		folderSystem = object<FolderSystem>()
 		mailboxDetail = object()
@@ -93,16 +93,16 @@ o.spec("ProcessInboxHandlerTest", function () {
 			when(inboxRuleHandler.findAndApplyRulesExcludedFromSpamFilter(mailboxDetail, mail, inboxFolder)).thenResolve(null)
 
 			const mailInstanceSessionKeys = [
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "mailInstanceId",
 					instanceList: "mailInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([1, 2, 3]),
 				}),
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "fileInstanceId",
 					instanceList: "fileInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([4, 5, 6]),
 				}),
 			]
@@ -138,16 +138,16 @@ o.spec("ProcessInboxHandlerTest", function () {
 			when(inboxRuleHandler.findAndApplyRulesExcludedFromSpamFilter(mailboxDetail, mail, inboxFolder)).thenResolve(null)
 
 			const mailInstanceSessionKeys = [
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "mailInstanceId",
 					instanceList: "mailInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([1, 2, 3]),
 				}),
-				createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: "fileInstanceId",
 					instanceList: "fileInstanceList",
-					typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+					typeInfo: createTestEntity(TypeInfoTypeRef),
 					symEncSessionKey: new Uint8Array([4, 5, 6]),
 				}),
 			]
@@ -185,16 +185,16 @@ o.spec("ProcessInboxHandlerTest", function () {
 		when(inboxRuleHandler.findAndApplyRulesExcludedFromSpamFilter(mailboxDetail, mail, inboxFolder)).thenResolve(null)
 
 		const mailInstanceSessionKeys = [
-			createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+			createTestEntity(InstanceSessionKeyTypeRef, {
 				instanceId: "mailInstanceId",
 				instanceList: "mailInstanceList",
-				typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+				typeInfo: createTestEntity(TypeInfoTypeRef),
 				symEncSessionKey: new Uint8Array([1, 2, 3]),
 			}),
-			createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+			createTestEntity(InstanceSessionKeyTypeRef, {
 				instanceId: "fileInstanceId",
 				instanceList: "fileInstanceList",
-				typeInfo: createTestEntity(sysTypeRefs.TypeInfoTypeRef),
+				typeInfo: createTestEntity(TypeInfoTypeRef),
 				symEncSessionKey: new Uint8Array([4, 5, 6]),
 			}),
 		]
@@ -240,7 +240,7 @@ o.spec("ProcessInboxHandlerTest", function () {
 			processInboxDatum: processInboxDatum,
 		})
 
-		const mailInstanceSessionKeys = [createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef), createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef)]
+		const mailInstanceSessionKeys = [createTestEntity(InstanceSessionKeyTypeRef), createTestEntity(InstanceSessionKeyTypeRef)]
 		when(cryptoFacade.resolveWithBucketKey(mail)).thenResolve({
 			instanceSessionKeys: mailInstanceSessionKeys,
 			resolvedSessionKeyForInstance: [0, 2, 3, 4, 2, 1, 2, 3], // decrypted mailSessionKey
@@ -276,7 +276,7 @@ o.spec("ProcessInboxHandlerTest", function () {
 		})
 		when(inboxRuleHandler.findAndApplyRulesNotExcludedFromSpamFilter(mailboxDetail, mail, inboxFolder)).thenResolve(null)
 
-		const mailInstanceSessionKeys = [createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef), createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef)]
+		const mailInstanceSessionKeys = [createTestEntity(InstanceSessionKeyTypeRef), createTestEntity(InstanceSessionKeyTypeRef)]
 		when(cryptoFacade.resolveWithBucketKey(mail)).thenResolve({
 			instanceSessionKeys: mailInstanceSessionKeys,
 			resolvedSessionKeyForInstance: [0, 2, 3, 4, 2, 1, 2, 3], // decrypted mailSessionKey
@@ -323,7 +323,7 @@ o.spec("ProcessInboxHandlerTest", function () {
 			processInboxDatum,
 		})
 
-		const mailInstanceSessionKeys = [createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef), createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef)]
+		const mailInstanceSessionKeys = [createTestEntity(InstanceSessionKeyTypeRef), createTestEntity(InstanceSessionKeyTypeRef)]
 		when(cryptoFacade.resolveWithBucketKey(mail)).thenResolve({
 			instanceSessionKeys: mailInstanceSessionKeys,
 			resolvedSessionKeyForInstance: [0, 2, 3, 4, 2, 1, 2, 3], // decrypted mailSessionKey
@@ -370,7 +370,7 @@ o.spec("ProcessInboxHandlerTest", function () {
 			processInboxDatum,
 		})
 
-		const mailInstanceSessionKeys = [createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef), createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef)]
+		const mailInstanceSessionKeys = [createTestEntity(InstanceSessionKeyTypeRef), createTestEntity(InstanceSessionKeyTypeRef)]
 		when(cryptoFacade.resolveWithBucketKey(mail)).thenResolve({
 			instanceSessionKeys: mailInstanceSessionKeys,
 			resolvedSessionKeyForInstance: [0, 2, 3, 4, 2, 1, 2, 3], // decrypted mailSessionKey
@@ -468,7 +468,7 @@ o.spec("ProcessInboxHandlerTest", function () {
 			processInboxDatum,
 		})
 
-		const mailInstanceSessionKeys = [createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef), createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef)]
+		const mailInstanceSessionKeys = [createTestEntity(InstanceSessionKeyTypeRef), createTestEntity(InstanceSessionKeyTypeRef)]
 		when(cryptoFacade.resolveWithBucketKey(mail)).thenResolve({
 			instanceSessionKeys: mailInstanceSessionKeys,
 			resolvedSessionKeyForInstance: [0, 2, 3, 4, 2, 1, 2, 3], // decrypted mailSessionKey
@@ -508,7 +508,7 @@ o.spec("ProcessInboxHandlerTest", function () {
 			processInboxDatum,
 		})
 
-		const mailInstanceSessionKeys = [createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef), createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef)]
+		const mailInstanceSessionKeys = [createTestEntity(InstanceSessionKeyTypeRef), createTestEntity(InstanceSessionKeyTypeRef)]
 		when(cryptoFacade.resolveWithBucketKey(mail)).thenResolve({
 			instanceSessionKeys: mailInstanceSessionKeys,
 			resolvedSessionKeyForInstance: [0, 2, 3, 4, 2, 1, 2, 3], // decrypted mailSessionKey
@@ -547,7 +547,7 @@ o.spec("ProcessInboxHandlerTest", function () {
 			processInboxDatum,
 		})
 
-		const mailInstanceSessionKeys = [createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef), createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef)]
+		const mailInstanceSessionKeys = [createTestEntity(InstanceSessionKeyTypeRef), createTestEntity(InstanceSessionKeyTypeRef)]
 		when(cryptoFacade.resolveWithBucketKey(mail)).thenResolve({
 			instanceSessionKeys: mailInstanceSessionKeys,
 			resolvedSessionKeyForInstance: [0, 2, 3, 4, 2, 1, 2, 3], // decrypted mailSessionKey
@@ -586,7 +586,7 @@ o.spec("ProcessInboxHandlerTest", function () {
 			processInboxDatum,
 		})
 
-		const mailInstanceSessionKeys = [createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef), createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef)]
+		const mailInstanceSessionKeys = [createTestEntity(InstanceSessionKeyTypeRef), createTestEntity(InstanceSessionKeyTypeRef)]
 		when(cryptoFacade.resolveWithBucketKey(mail)).thenResolve({
 			instanceSessionKeys: mailInstanceSessionKeys,
 			resolvedSessionKeyForInstance: [0, 2, 3, 4, 2, 1, 2, 3], // decrypted mailSessionKey
@@ -626,7 +626,7 @@ o.spec("ProcessInboxHandlerTest", function () {
 			processInboxDatum,
 		})
 
-		const mailInstanceSessionKeys = [createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef), createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef)]
+		const mailInstanceSessionKeys = [createTestEntity(InstanceSessionKeyTypeRef), createTestEntity(InstanceSessionKeyTypeRef)]
 		when(cryptoFacade.resolveWithBucketKey(mail)).thenResolve({
 			instanceSessionKeys: mailInstanceSessionKeys,
 			resolvedSessionKeyForInstance: [0, 2, 3, 4, 2, 1, 2, 3], // decrypted mailSessionKey

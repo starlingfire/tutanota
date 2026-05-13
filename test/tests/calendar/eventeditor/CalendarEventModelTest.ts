@@ -50,7 +50,7 @@ o.spec("CalendarEventModel", function () {
 				startTime: new Date("2023-04-27T15:00:00.000Z"),
 				invitedConfidentially: false,
 				endTime: new Date("2023-04-27T15:30:00.000Z"),
-				repeatRule: createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {
+				repeatRule: createTestEntity(RepeatRuleTypeRef, {
 					interval: "10",
 					_id: "repeatRuleId",
 					endType: EndType.Count,
@@ -79,12 +79,12 @@ o.spec("CalendarEventModel", function () {
 			when(logins.getUserController()).thenReturn(userController)
 
 			when(calendarModel.loadAlarms(event.alarmInfos, userController.user)).thenResolve([
-				createTestEntity(sysTypeRefs.UserAlarmInfoTypeRef, {
+				createTestEntity(UserAlarmInfoTypeRef, {
 					_id: event.alarmInfos[0],
-					alarmInfo: createTestEntity(sysTypeRefs.AlarmInfoTypeRef, {
+					alarmInfo: createTestEntity(AlarmInfoTypeRef, {
 						alarmIdentifier: "alarmIdentifier",
 						trigger: "5M",
-						calendarRef: createTestEntity(sysTypeRefs.CalendarEventRefTypeRef, {
+						calendarRef: createTestEntity(CalendarEventRefTypeRef, {
 							elementId: event._id[1],
 							listId: event._id[0],
 						}),
@@ -106,8 +106,8 @@ o.spec("CalendarEventModel", function () {
 
 			const mailboxDetail: MailboxDetail = {
 				mailbox: createTestEntity(tutanotaTypeRefs.MailBoxTypeRef),
-				mailGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef),
-				mailGroup: createTestEntity(sysTypeRefs.GroupTypeRef, {
+				mailGroupInfo: createTestEntity(GroupInfoTypeRef),
+				mailGroup: createTestEntity(GroupTypeRef, {
 					user: ownerId,
 				}),
 				mailboxGroupRoot: createTestEntity(tutanotaTypeRefs.MailboxGroupRootTypeRef),
@@ -244,7 +244,7 @@ o.spec("CalendarEventModel", function () {
 		})
 	})
 
-	const dw = (d) => createTestEntity(sysTypeRefs.DateWrapperTypeRef, { date: getDateInZone(d) })
+	const dw = (d) => createTestEntity(DateWrapperTypeRef, { date: getDateInZone(d) })
 	o.spec("areRepeatRulesEqual", function () {
 		// property, now, previous, expected, msg
 		const cases = [
@@ -252,35 +252,23 @@ o.spec("CalendarEventModel", function () {
 			["endValue", "10", "15", false],
 			["frequency", RepeatPeriod.DAILY, RepeatPeriod.MONTHLY, false],
 			["interval", "10", "15", false],
-			["excludedDates", [] as Array<sysTypeRefs.DateWrapper>, [] as Array<sysTypeRefs.DateWrapper>, true, "no exclusions"],
-			["excludedDates", [] as Array<sysTypeRefs.DateWrapper>, [dw("2023-02-01")] as Array<sysTypeRefs.DateWrapper>, false, "added exclusion"],
-			[
-				"excludedDates",
-				[dw("2023-02-01")] as Array<sysTypeRefs.DateWrapper>,
-				[dw("2023-02-01")] as Array<sysTypeRefs.DateWrapper>,
-				true,
-				"same exclusions",
-			],
+			["excludedDates", [] as Array<DateWrapper>, [] as Array<DateWrapper>, true, "no exclusions"],
+			["excludedDates", [] as Array<DateWrapper>, [dw("2023-02-01")] as Array<DateWrapper>, false, "added exclusion"],
+			["excludedDates", [dw("2023-02-01")] as Array<DateWrapper>, [dw("2023-02-01")] as Array<DateWrapper>, true, "same exclusions"],
 		] as const
 
 		for (const [attr, now, previous, expected, msg] of cases) {
 			o(`${attr} changed -> ${expected}`, function () {
-				o(
-					areRepeatRulesEqual(
-						createTestEntity(sysTypeRefs.RepeatRuleTypeRef, { [attr]: now }),
-						createTestEntity(sysTypeRefs.RepeatRuleTypeRef, { [attr]: previous }),
-					),
-				).equals(expected)(msg ?? attr)
-				o(
-					areRepeatRulesEqual(
-						createTestEntity(sysTypeRefs.RepeatRuleTypeRef, { [attr]: now }),
-						createTestEntity(sysTypeRefs.RepeatRuleTypeRef, { [attr]: now }),
-					),
-				).equals(true)(`do not change ${msg}`)
+				o(areRepeatRulesEqual(createTestEntity(RepeatRuleTypeRef, { [attr]: now }), createTestEntity(RepeatRuleTypeRef, { [attr]: previous }))).equals(
+					expected,
+				)(msg ?? attr)
+				o(areRepeatRulesEqual(createTestEntity(RepeatRuleTypeRef, { [attr]: now }), createTestEntity(RepeatRuleTypeRef, { [attr]: now }))).equals(true)(
+					`do not change ${msg}`,
+				)
 			})
 		}
 		o("same object -> true", function () {
-			const r1 = createTestEntity(sysTypeRefs.RepeatRuleTypeRef, {})
+			const r1 = createTestEntity(RepeatRuleTypeRef, {})
 			o(areRepeatRulesEqual(r1, r1)).equals(true)
 		})
 	})

@@ -70,7 +70,7 @@ o.spec("SpamClassificationHandlerTest", function () {
 			else throw new Error("Unknown mail Folder")
 		})
 
-		userController.user = createTestEntity(sysTypeRefs.UserTypeRef)
+		userController.user = createTestEntity(UserTypeRef)
 		when(logins.getUserController()).thenReturn(userController)
 		when(mailFacade.getAllMailAddressesForUser(userController.user)).thenResolve(["user@tuta.com"])
 

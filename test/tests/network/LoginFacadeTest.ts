@@ -67,30 +67,30 @@ export function verify(demonstration: any, config?: td.VerificationConfig) {
 
 const SALT = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
 
-async function makeUser(userId: Id, kdfVersion: KdfType = DEFAULT_KDF_TYPE, userPassphraseKey: AesKey = PASSWORD_KEY): Promise<sysTypeRefs.User> {
+async function makeUser(userId: Id, kdfVersion: KdfType = DEFAULT_KDF_TYPE, userPassphraseKey: AesKey = PASSWORD_KEY): Promise<User> {
 	const groupKey = encryptKey(userPassphraseKey, [3229306880, 2716953871, 4072167920, 3901332676])
 
-	return createTestEntity(sysTypeRefs.UserTypeRef, {
+	return createTestEntity(UserTypeRef, {
 		_id: userId,
 		verifier: sha256Hash(createAuthVerifier(userPassphraseKey)),
-		userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		userGroup: createTestEntity(GroupMembershipTypeRef, {
 			group: "groupId",
 			symEncGKey: groupKey,
 			groupInfo: ["groupInfoListId", "groupInfoElId"],
 		}),
 		kdfVersion,
-		externalAuthInfo: createTestEntity(sysTypeRefs.UserExternalAuthInfoTypeRef, {
+		externalAuthInfo: createTestEntity(UserExternalAuthInfoTypeRef, {
 			latestSaltHash: SALT,
 		}),
 	})
 }
 
 async function createSession(userId: string, accessKey: number[], instancePipeline: InstancePipeline) {
-	const session = createTestEntity(sysTypeRefs.SessionTypeRef, {
+	const session = createTestEntity(SessionTypeRef, {
 		user: userId,
 		accessKey: keyToUint8Array(accessKey),
 	})
-	const untypedSession = await instancePipeline.mapAndEncrypt(sysTypeRefs.SessionTypeRef, session, aes256RandomKey())
+	const untypedSession = await instancePipeline.mapAndEncrypt(SessionTypeRef, session, aes256RandomKey())
 	return untypedSession
 }
 
@@ -120,7 +120,7 @@ o.spec("LoginFacadeTest", function () {
 	o.beforeEach(function () {
 		serviceExecutor = object()
 		when(serviceExecutor.get(sysServices.SaltService, anything()), { ignoreExtraArgs: true }).thenResolve(
-			createTestEntity(sysTypeRefs.SaltReturnTypeRef, { salt: SALT, kdfVersion: DEFAULT_KDF_TYPE }),
+			createTestEntity(SaltReturnTypeRef, { salt: SALT, kdfVersion: DEFAULT_KDF_TYPE }),
 		)
 
 		restClientMock = instance(RestClient)
@@ -200,13 +200,13 @@ o.spec("LoginFacadeTest", function () {
 
 			o.beforeEach(async function () {
 				when(serviceExecutor.post(sysServices.SessionService, anything()), { ignoreExtraArgs: true }).thenResolve(
-					createTestEntity(sysTypeRefs.CreateSessionReturnTypeRef, {
+					createTestEntity(CreateSessionReturnTypeRef, {
 						user: userId,
 						accessToken: accessToken,
 						challenges: [],
 					}),
 				)
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(await makeUser(userId))
+				when(entityClientMock.load(UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(await makeUser(userId))
 			})
 
 			o.test("When a database key is provided and session is persistent it is passed to the local-store storage initializer", async function () {
@@ -297,7 +297,7 @@ o.spec("LoginFacadeTest", function () {
 			const accessToken = "accessToken"
 
 			let credentials: Credentials
-			let user: sysTypeRefs.User
+			let user: User
 
 			o.beforeEach(async function () {
 				user = await makeUser(userId)
@@ -317,8 +317,8 @@ o.spec("LoginFacadeTest", function () {
 					type: CredentialType.Internal,
 				}
 
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId)).thenResolve(user)
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId)).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
 
 				// The call to /sys/session/...
 				when(
@@ -440,7 +440,7 @@ o.spec("LoginFacadeTest", function () {
 			const accessKey = [3229306880, 2716953871, 4072167920, 3901332677]
 			const accessToken = "accessToken"
 
-			let user: sysTypeRefs.User
+			let user: User
 			let calls: string[]
 			let fullLoginDeferred: DeferredObject<void>
 
@@ -460,8 +460,8 @@ o.spec("LoginFacadeTest", function () {
 					type: "internal",
 				} as Credentials
 
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId)).thenResolve(user)
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId)).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
 
 				calls = []
 				// .thenReturn(sessionServiceDefer)
@@ -637,7 +637,7 @@ o.spec("LoginFacadeTest", function () {
 			let calls: string[]
 			let fullLoginDeferred: DeferredObject<void>
 
-			let user: sysTypeRefs.User
+			let user: User
 
 			o.beforeEach(async function () {
 				user = await makeUser(userId)
@@ -658,8 +658,8 @@ o.spec("LoginFacadeTest", function () {
 					type: "internal",
 				} as Credentials
 
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId)).thenResolve(user)
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId)).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
 
 				calls = []
 				// .thenReturn(sessionServiceDefer)
@@ -673,8 +673,8 @@ o.spec("LoginFacadeTest", function () {
 			})
 
 			o("When successfully logged in, userFacade is initialised", async function () {
-				const groupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef)
-				when(entityClientMock.load(sysTypeRefs.GroupInfoTypeRef, user.userGroup.groupInfo)).thenResolve(groupInfo)
+				const groupInfo = createTestEntity(GroupInfoTypeRef)
+				when(entityClientMock.load(GroupInfoTypeRef, user.userGroup.groupInfo)).thenResolve(groupInfo)
 				when(restClientMock.request(matchers.contains("sys/session"), HttpMethod.GET, anything())).thenResolve(
 					JSON.stringify(await createSession(userId, accessKey, instancePipeline)),
 				)
@@ -699,8 +699,8 @@ o.spec("LoginFacadeTest", function () {
 				const deferred = defer()
 				when(loginListener.onLoginFailure(matchers.anything())).thenDo(() => deferred.resolve(null))
 
-				const groupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef)
-				when(entityClientMock.load(sysTypeRefs.GroupInfoTypeRef, user.userGroup.groupInfo)).thenResolve(groupInfo)
+				const groupInfo = createTestEntity(GroupInfoTypeRef)
+				when(entityClientMock.load(GroupInfoTypeRef, user.userGroup.groupInfo)).thenResolve(groupInfo)
 				const connectionError = new restError.ConnectionError("test")
 				when(userFacade.isFullyLoggedIn()).thenReturn(false)
 
@@ -745,7 +745,7 @@ o.spec("LoginFacadeTest", function () {
 			let calls: string[]
 			let fullLoginDeferred: DeferredObject<void>
 
-			let user: sysTypeRefs.User
+			let user: User
 
 			o.beforeEach(async function () {
 				const passphraseKeyData = { kdfType: KdfType.Bcrypt, passphrase, salt: SALT }
@@ -769,11 +769,11 @@ o.spec("LoginFacadeTest", function () {
 					type: "internal",
 				} as Credentials
 
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId)).thenResolve(user)
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId)).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
 
 				when(serviceExecutor.get(sysServices.SaltService, anything()), { ignoreExtraArgs: true }).thenResolve(
-					sysTypeRefs.createSaltReturn({ salt: SALT, kdfVersion: KdfType.Bcrypt }),
+					createSaltReturn({ salt: SALT, kdfVersion: KdfType.Bcrypt }),
 				)
 
 				calls = []
@@ -788,8 +788,8 @@ o.spec("LoginFacadeTest", function () {
 			})
 
 			o("When successfully logged in, userFacade is initialised", async function () {
-				const groupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef)
-				when(entityClientMock.load(sysTypeRefs.GroupInfoTypeRef, user.userGroup.groupInfo)).thenResolve(groupInfo)
+				const groupInfo = createTestEntity(GroupInfoTypeRef)
+				when(entityClientMock.load(GroupInfoTypeRef, user.userGroup.groupInfo)).thenResolve(groupInfo)
 				when(restClientMock.request(matchers.contains("sys/session"), HttpMethod.GET, anything())).thenResolve(
 					JSON.stringify(await createSession(userId, accessKey, instancePipeline)),
 				)
@@ -809,7 +809,7 @@ o.spec("LoginFacadeTest", function () {
 			const accessKey = [3229306880, 2716953871, 4072167920, 3901332677]
 			const accessToken = "accessToken"
 
-			let user: sysTypeRefs.User
+			let user: User
 			let credentials: Credentials
 
 			o.beforeEach(async function () {
@@ -828,12 +828,12 @@ o.spec("LoginFacadeTest", function () {
 				} as Credentials
 
 				user = await makeUser(userId)
-				user.externalAuthInfo = createTestEntity(sysTypeRefs.UserExternalAuthInfoTypeRef, {
+				user.externalAuthInfo = createTestEntity(UserExternalAuthInfoTypeRef, {
 					latestSaltHash: sha256Hash(SALT),
 				})
 
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId)).thenResolve(user)
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId)).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
 
 				when(restClientMock.request(matchers.contains("sys/session"), HttpMethod.GET, anything())).thenResolve(
 					JSON.stringify(await createSession(userId, accessKey, instancePipeline)),
@@ -897,7 +897,7 @@ o.spec("LoginFacadeTest", function () {
 			const accessKey = [3229306880, 2716953871, 4072167920, 3901332677]
 			const accessToken = "accessToken"
 
-			let user: sysTypeRefs.User
+			let user: User
 			let credentials: Credentials
 
 			o.beforeEach(async function () {
@@ -918,12 +918,12 @@ o.spec("LoginFacadeTest", function () {
 				const passphraseKeyData = { kdfType: KdfType.Bcrypt, passphrase, salt: SALT }
 				const userPassphraseKey = await facade.deriveUserPassphraseKey(passphraseKeyData)
 				user = await makeUser(userId, KdfType.Bcrypt, userPassphraseKey)
-				user.externalAuthInfo = createTestEntity(sysTypeRefs.UserExternalAuthInfoTypeRef, {
+				user.externalAuthInfo = createTestEntity(UserExternalAuthInfoTypeRef, {
 					latestSaltHash: sha256Hash(SALT),
 				})
 
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId)).thenResolve(user)
-				when(entityClientMock.load(sysTypeRefs.UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId)).thenResolve(user)
+				when(entityClientMock.load(UserTypeRef, userId, { cacheMode: CacheMode.WriteOnly })).thenResolve(user)
 
 				when(restClientMock.request(matchers.contains("sys/session"), HttpMethod.GET, anything())).thenResolve(
 					JSON.stringify(await createSession(userId, accessKey, instancePipeline)),

@@ -23,7 +23,7 @@ export class ContactListViewModel {
 	private listModelStateStream: Stream<unknown> | null = null
 	private sortedContactListInfos: Stream<ReadonlyArray<ContactListInfo>> = stream([])
 	private sortedSharedContactListInfos: Stream<ReadonlyArray<ContactListInfo>> = stream([])
-	readonly receivedGroupInvitations: Stream<sysTypeRefs.ReceivedGroupInvitation[]>
+	readonly receivedGroupInvitations: Stream<ReceivedGroupInvitation[]>
 
 	constructor(
 		private readonly entityClient: EntityClient,
@@ -184,13 +184,13 @@ export class ContactListViewModel {
 		this.entityClient.setup(recipientsId, recipient)
 	}
 
-	private readonly entityEventsReceived: entityUpdateUtils.EntityEventsListener = {
-		onEntityUpdatesReceived: async (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> => {
+	private readonly entityEventsReceived: EntityEventsListener = {
+		onEntityUpdatesReceived: async (updates: ReadonlyArray<EntityUpdateData>): Promise<void> => {
 			for (const update of updates) {
 				if (this.selectedContactList) {
-					if (entityUpdateUtils.isUpdateForTypeRef(ContactListEntryTypeRef, update) && isSameId(this.selectedContactList, update.instanceListId)) {
+					if (isUpdateForTypeRef(ContactListEntryTypeRef, update) && isSameId(this.selectedContactList, update.instanceListId)) {
 						await this.listModel?.entityEventReceived(update.instanceListId, update.instanceId, update.operation)
-					} else if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update)) {
+					} else if (isUpdateForTypeRef(ContactTypeRef, update)) {
 						this.getContactsForSelectedContactListEntry()
 					}
 				}
@@ -198,7 +198,7 @@ export class ContactListViewModel {
 				this.updateUi()
 			}
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 
 	updateSelectedContactList(selected: Id): void {
@@ -206,12 +206,12 @@ export class ContactListViewModel {
 		this.listModel?.loadInitial()
 	}
 
-	async getContactListNewNameData(groupInfo: sysTypeRefs.GroupInfo): Promise<GroupNameData> {
+	async getContactListNewNameData(groupInfo: GroupInfo): Promise<GroupNameData> {
 		const groupSettingModel = await this.groupSettingsModel()
 		return groupSettingModel.getGroupNameData(groupInfo)
 	}
 
-	async updateContactList(groupInfo: sysTypeRefs.GroupInfo, newData: GroupNameData): Promise<void> {
+	async updateContactList(groupInfo: GroupInfo, newData: GroupNameData): Promise<void> {
 		const groupSettingModel = await this.groupSettingsModel()
 		await groupSettingModel.updateGroupNameData(groupInfo, newData)
 	}

@@ -51,12 +51,12 @@ assertMainOrNode()
  */
 export class PaymentViewer implements UpdatableSettingsViewer {
 	private readonly invoiceAddressField: HtmlEditor
-	private customer: sysTypeRefs.Customer | null = null
-	private accountingInfo: sysTypeRefs.AccountingInfo | null = null
+	private customer: Customer | null = null
+	private accountingInfo: AccountingInfo | null = null
 	private postings: readonly accountingTypeRefs.CustomerAccountPosting[] = []
 	private outstandingBookingsPrice: number | null = null
 	private balance: number = 0
-	private invoiceInfo: sysTypeRefs.InvoiceInfo | null = null
+	private invoiceInfo: InvoiceInfo | null = null
 	private postingsExpanded: boolean = false
 
 	constructor() {
@@ -85,9 +85,9 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 		this.customer = await locator.logins.getUserController().reloadCustomer()
 		const customerInfo = await locator.logins.getUserController().loadCustomerInfo()
 
-		const accountingInfo = await locator.entityClient.load(sysTypeRefs.AccountingInfoTypeRef, customerInfo.accountingInfo)
+		const accountingInfo = await locator.entityClient.load(AccountingInfoTypeRef, customerInfo.accountingInfo)
 		this.updateAccountingInfoData(accountingInfo)
-		this.invoiceInfo = await locator.entityClient.load(sysTypeRefs.InvoiceInfoTypeRef, neverNull(accountingInfo.invoiceInfo))
+		this.invoiceInfo = await locator.entityClient.load(InvoiceInfoTypeRef, neverNull(accountingInfo.invoiceInfo))
 		m.redraw()
 		await this.loadPostings()
 	}
@@ -120,7 +120,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 		})
 	}
 
-	private getIconForPaymentMethodSetting(accountingInfo: sysTypeRefs.AccountingInfo | null) {
+	private getIconForPaymentMethodSetting(accountingInfo: AccountingInfo | null) {
 		if (this.customer?.type === AccountType.PAID && isIOSApp()) {
 			return Icons.InfoFilled
 		} else if (accountingInfo != null && hasRunningAppStoreSubscription(accountingInfo)) {
@@ -167,13 +167,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 				return showManageThroughAppStoreDialog()
 			} else {
 				const customerInfo = await locator.logins.getUserController().loadCustomerInfo()
-				const bookings = await locator.entityClient.loadRange(
-					sysTypeRefs.BookingTypeRef,
-					assertNotNull(customerInfo.bookings).items,
-					GENERATED_MAX_ID,
-					1,
-					true,
-				)
+				const bookings = await locator.entityClient.loadRange(BookingTypeRef, assertNotNull(customerInfo.bookings).items, GENERATED_MAX_ID, 1, true)
 				const lastBooking = last(bookings)
 				if (lastBooking == null) {
 					console.warn("No booking but payment method is AppStore?")
@@ -390,7 +384,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 		)
 	}
 
-	private updateAccountingInfoData(accountingInfo: sysTypeRefs.AccountingInfo) {
+	private updateAccountingInfoData(accountingInfo: AccountingInfo) {
 		this.accountingInfo = accountingInfo
 
 		this.invoiceAddressField.setValue(
@@ -429,23 +423,23 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 		})
 	}
 
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		for (const update of updates) {
 			await this.processEntityUpdate(update)
 		}
 	}
 
-	private async processEntityUpdate(update: entityUpdateUtils.EntityUpdateData): Promise<void> {
+	private async processEntityUpdate(update: EntityUpdateData): Promise<void> {
 		const { instanceId } = update
 
-		if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.AccountingInfoTypeRef, update)) {
-			const accountingInfo = await locator.entityClient.load(sysTypeRefs.AccountingInfoTypeRef, instanceId)
+		if (isUpdateForTypeRef(AccountingInfoTypeRef, update)) {
+			const accountingInfo = await locator.entityClient.load(AccountingInfoTypeRef, instanceId)
 			this.updateAccountingInfoData(accountingInfo)
-		} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerTypeRef, update)) {
+		} else if (isUpdateForTypeRef(CustomerTypeRef, update)) {
 			this.customer = await locator.logins.getUserController().reloadCustomer()
 			m.redraw()
-		} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.InvoiceInfoTypeRef, update)) {
-			this.invoiceInfo = await locator.entityClient.load(sysTypeRefs.InvoiceInfoTypeRef, instanceId)
+		} else if (isUpdateForTypeRef(InvoiceInfoTypeRef, update)) {
+			this.invoiceInfo = await locator.entityClient.load(InvoiceInfoTypeRef, instanceId)
 			m.redraw()
 		}
 	}
@@ -465,7 +459,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 					return showProgressDialog(
 						"pleaseWait_msg",
 						locator.serviceExecutor
-							.put(sysServices.DebitService, sysTypeRefs.createDebitServicePutData({}))
+							.put(sysServices.DebitService, createDebitServicePutData({}))
 							.catch(ofClass(restError.LockedError, () => "operationStillActive_msg" as TranslationKey))
 							.catch(ofClass(restError.PreconditionFailedError, (error) => getPreconditionFailedPaymentMsg(error.data)))
 							.catch(ofClass(restError.TooManyRequestsError, () => "paymentProviderNotAvailableError_msg" as TranslationKey))

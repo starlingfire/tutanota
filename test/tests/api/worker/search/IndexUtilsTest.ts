@@ -108,7 +108,7 @@ o.spec("Index Utils", () => {
 		let thrown = false
 
 		try {
-			typeRefToTypeInfo(sysTypeRefs.UserTypeRef)
+			typeRefToTypeInfo(UserTypeRef)
 		} catch (e) {
 			thrown = true
 		}
@@ -121,8 +121,8 @@ o.spec("Index Utils", () => {
 		o(typeRefToTypeInfo(tutanotaTypeRefs.ContactTypeRef).typeId).equals(ContactTypeModel.id)
 	})
 	o("userIsGlobalAdmin", function () {
-		let user = createTestEntity(sysTypeRefs.UserTypeRef)
-		user.memberships.push(createTestEntity(sysTypeRefs.GroupMembershipTypeRef))
+		let user = createTestEntity(UserTypeRef)
+		user.memberships.push(createTestEntity(GroupMembershipTypeRef))
 		user.memberships[0].groupType = GroupType.Admin
 		o(userIsGlobalAdmin(user)).equals(true)
 		user.memberships[0].groupType = GroupType.Deprecated_LocalAdmin
@@ -131,65 +131,65 @@ o.spec("Index Utils", () => {
 		o(userIsGlobalAdmin(user)).equals(false)
 	})
 	o("filterIndexMemberships", function () {
-		const adminGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const adminGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.Admin,
 		})
-		const contactGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const contactGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.Contact,
 		})
-		const customerGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const customerGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.Customer,
 		})
-		const externalGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const externalGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.External,
 		})
-		const fileGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const fileGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.File,
 		})
-		const mailGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const mailGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.Mail,
 		})
-		const mailingListGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const mailingListGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.MailingList,
 		})
-		const userGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const userGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.User,
 		})
-		const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+		const user = createTestEntity(UserTypeRef, {
 			memberships: [adminGroup, contactGroup, customerGroup, externalGroup, fileGroup, mailGroup, mailingListGroup],
 			userGroup: userGroup,
 		})
 		o(filterIndexMemberships(user)).deepEquals([contactGroup, mailGroup])
 	})
 	o("filterMailMemberships", function () {
-		const adminGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const adminGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.Admin,
 		})
-		const contactGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const contactGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.Contact,
 		})
-		const customerGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const customerGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.Customer,
 		})
-		const externalGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const externalGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.External,
 		})
-		const fileGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const fileGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.File,
 		})
-		const mailGroup1 = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const mailGroup1 = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.Mail,
 		})
-		const mailingListGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const mailingListGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.MailingList,
 		})
-		const userGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const userGroup = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.User,
 		})
-		const mailGroup2 = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+		const mailGroup2 = createTestEntity(GroupMembershipTypeRef, {
 			groupType: GroupType.Mail,
 		})
-		const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+		const user = createTestEntity(UserTypeRef, {
 			memberships: [adminGroup, contactGroup, customerGroup, externalGroup, fileGroup, mailGroup1, mailGroup2, mailingListGroup, userGroup],
 		})
 

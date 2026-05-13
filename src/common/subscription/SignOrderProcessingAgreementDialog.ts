@@ -34,9 +34,9 @@ const agreementTexts = {
 	},
 }
 
-export function showForSigning(customer: sysTypeRefs.Customer, accountingInfo: sysTypeRefs.AccountingInfo) {
+export function showForSigning(customer: Customer, accountingInfo: AccountingInfo) {
 	const signAction = (dialog: Dialog) => {
-		let data = sysTypeRefs.createSignOrderProcessingAgreementData({
+		let data = createSignOrderProcessingAgreementData({
 			version: version,
 			customerAddress: addressEditor.getValue(),
 		})
@@ -109,7 +109,7 @@ function cleanupPrintElement() {
 		.join(" ")
 }
 
-export function showForViewing(agreement: sysTypeRefs.OrderProcessingAgreement, signerUserGroupInfo: sysTypeRefs.GroupInfo) {
+export function showForViewing(agreement: OrderProcessingAgreement, signerUserGroupInfo: GroupInfo) {
 	Dialog.showActionDialog({
 		title: "orderProcessingAgreement_label",
 		okAction: !isApp() && "function" === typeof window.print ? () => printElementContent(document.getElementById("agreement-content")) : null,

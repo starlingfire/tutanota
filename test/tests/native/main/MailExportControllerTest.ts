@@ -44,10 +44,10 @@ o.spec("MailExportController", function () {
 					createTestEntity(tutanotaTypeRefs.MailBagTypeRef, { _id: "archivedMailBagId2", mails: "archivedMailList2" }),
 				],
 			}),
-			mailGroup: createTestEntity(sysTypeRefs.GroupTypeRef, {
+			mailGroup: createTestEntity(GroupTypeRef, {
 				_id: "mailGroupId",
 			}),
-			mailGroupInfo: createTestEntity(sysTypeRefs.GroupInfoTypeRef),
+			mailGroupInfo: createTestEntity(GroupInfoTypeRef),
 			mailboxGroupRoot: createTestEntity(tutanotaTypeRefs.MailboxGroupRootTypeRef),
 		}
 		mailExportFacade = object()

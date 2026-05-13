@@ -23,7 +23,7 @@ import { entityUpdateUtils, sysTypeRefs } from "../../meta"
 export class NotificationSettingsViewer implements UpdatableSettingsViewer {
 	private extendedNotificationMode: ExtendedNotificationMode | null = null
 	private readonly expanded: Stream<boolean>
-	private readonly user: sysTypeRefs.User
+	private readonly user: User
 	private hasNotificationPermission: boolean = true
 	private receiveCalendarNotifications: boolean = true
 	private readonly model: NotificationSettingsViewerModel
@@ -56,7 +56,7 @@ export class NotificationSettingsViewer implements UpdatableSettingsViewer {
 		this.reloadPushIdentifiers()
 	}
 
-	private togglePushIdentifier(identifier: sysTypeRefs.PushIdentifier) {
+	private togglePushIdentifier(identifier: PushIdentifier) {
 		identifier.disabled = !identifier.disabled
 		locator.entityClient.update(identifier).then(() => m.redraw)
 
@@ -164,8 +164,8 @@ export class NotificationSettingsViewer implements UpdatableSettingsViewer {
 		}
 	}
 
-	async entityEventsReceived(updates: readonly entityUpdateUtils.EntityUpdateData[]): Promise<void> {
-		if (updates.some((update) => entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.PushIdentifierTypeRef, update))) {
+	async entityEventsReceived(updates: readonly EntityUpdateData[]): Promise<void> {
+		if (updates.some((update) => isUpdateForTypeRef(PushIdentifierTypeRef, update))) {
 			await this.reloadPushIdentifiers()
 		}
 	}

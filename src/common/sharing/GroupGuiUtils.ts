@@ -18,7 +18,7 @@ export type GroupSharingTexts = {
 	readonly removeMemberMessage: (groupName: string, member: string) => string
 	readonly alreadyGroupMemberMessage: MaybeTranslation
 	readonly receivedGroupInvitationMessage: string
-	readonly sharedGroupDefaultCustomName: (invitation: sysTypeRefs.ReceivedGroupInvitation) => string
+	readonly sharedGroupDefaultCustomName: (invitation: ReceivedGroupInvitation) => string
 	readonly yourCustomNameLabel: (groupName: string) => string
 }
 

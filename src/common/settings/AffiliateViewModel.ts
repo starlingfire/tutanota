@@ -13,13 +13,13 @@ export class AffiliateViewModel {
 		return this._isLoading
 	}
 
-	get data(): sysTypeRefs.AffiliatePartnerKpiServiceGetOut | null {
+	get data(): AffiliatePartnerKpiServiceGetOut | null {
 		return this._data
 	}
 
 	private readonly serviceExecutor: IServiceExecutor = locator.serviceExecutor
 
-	private _data: sysTypeRefs.AffiliatePartnerKpiServiceGetOut | null = null
+	private _data: AffiliatePartnerKpiServiceGetOut | null = null
 	private _isLoading: boolean = true
 
 	public async load() {

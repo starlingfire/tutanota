@@ -149,11 +149,11 @@ export const MOVE_SYSTEM_FOLDERS = Object.freeze([
 	MailSetKind.DRAFT,
 ] as const)
 
-export function getSpamRuleType(spamRule: sysTypeRefs.EmailSenderListElement): SpamRuleType | null {
+export function getSpamRuleType(spamRule: EmailSenderListElement): SpamRuleType | null {
 	return getAsEnumValue(SpamRuleType, spamRule.type)
 }
 
-export function getSpamRuleField(spamRule: sysTypeRefs.EmailSenderListElement): SpamRuleFieldType {
+export function getSpamRuleField(spamRule: EmailSenderListElement): SpamRuleFieldType {
 	return downcast(spamRule.field)
 }
 

@@ -43,8 +43,8 @@ o.spec("CustomColorEditorViewModel", () => {
 			},
 		} as Partial<ThemeController> as ThemeController
 		whitelabelThemeGenerator = object()
-		whitelabelConfig = createTestEntity(sysTypeRefs.WhitelabelConfigTypeRef)
-		whitelabelDomainInfo = createTestEntity(sysTypeRefs.DomainInfoTypeRef)
+		whitelabelConfig = createTestEntity(WhitelabelConfigTypeRef)
+		whitelabelDomainInfo = createTestEntity(DomainInfoTypeRef)
 		whitelabelDomainInfo.domain = "test.domain.com"
 		defaultTheme = themeController.getDefaultTheme()
 		entityClient = downcast({

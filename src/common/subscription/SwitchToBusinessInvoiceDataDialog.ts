@@ -15,11 +15,7 @@ import { sysTypeRefs } from "../../meta"
  * because only when the account is set to business use some payment data like vat id number may be saved.
  * @return true, if the business invoiceData was written successfully
  */
-export function showSwitchToBusinessInvoiceDataDialog(
-	customer: sysTypeRefs.Customer,
-	invoiceData: InvoiceData,
-	accountingInfo: sysTypeRefs.AccountingInfo,
-): Promise<boolean> {
+export function showSwitchToBusinessInvoiceDataDialog(customer: Customer, invoiceData: InvoiceData, accountingInfo: AccountingInfo): Promise<boolean> {
 	if (customer.businessUse) {
 		throw new ProgrammingError("cannot show invoice data dialog if the customer is already a business customer")
 	}

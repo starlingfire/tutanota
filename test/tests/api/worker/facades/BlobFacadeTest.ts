@@ -40,9 +40,9 @@ o.spec("BlobFacade", function () {
 	const archive2Id = "archiveId2"
 	const blobId1 = "blobId1"
 	const blobs = [
-		createTestEntity(sysTypeRefs.BlobTypeRef, { archiveId, blobId: blobId1 }),
-		createTestEntity(sysTypeRefs.BlobTypeRef, { archiveId, blobId: "blobId2" }),
-		createTestEntity(sysTypeRefs.BlobTypeRef, { archiveId }),
+		createTestEntity(BlobTypeRef, { archiveId, blobId: blobId1 }),
+		createTestEntity(BlobTypeRef, { archiveId, blobId: "blobId2" }),
+		createTestEntity(BlobTypeRef, { archiveId }),
 	]
 	let archiveDataType = ArchiveDataType.Attachments
 	let cryptoFacadeMock: CryptoFacade
@@ -98,7 +98,7 @@ o.spec("BlobFacade", function () {
 				object(),
 			)
 
-			const expectedReferenceToken = sysTypeRefs.createBlobReferenceTokenWrapper({ blobReferenceToken: "blobRefToken" })
+			const expectedReferenceToken = createBlobReferenceTokenWrapper({ blobReferenceToken: "blobRefToken" })
 			const blobServiceResponse = storageTypeRefs.createBlobPostOut({
 				blobReferenceToken: expectedReferenceToken.blobReferenceToken,
 				blobReferenceTokens: [],
@@ -115,7 +115,7 @@ o.spec("BlobFacade", function () {
 			const blobData = new Uint8Array([1, 2, 3])
 			const transferId = "abcde" as TransferId
 
-			const expectedReferenceTokens = [sysTypeRefs.createBlobReferenceTokenWrapper({ blobReferenceToken: "blobRefToken" })]
+			const expectedReferenceTokens = [createBlobReferenceTokenWrapper({ blobReferenceToken: "blobRefToken" })]
 
 			let blobAccessInfo = createTestEntity(storageTypeRefs.BlobServerAccessInfoTypeRef, {
 				blobAccessToken: "123",
@@ -145,7 +145,7 @@ o.spec("BlobFacade", function () {
 			const sessionKey = aes256RandomKey()
 			const transferId = "abcde" as TransferId
 
-			const expectedReferenceTokens = [sysTypeRefs.createBlobReferenceTokenWrapper({ blobReferenceToken: "blobRefToken" })]
+			const expectedReferenceTokens = [createBlobReferenceTokenWrapper({ blobReferenceToken: "blobRefToken" })]
 			const uploadedFileUri = "rawFileUri"
 			const chunkUris = ["uri1"]
 
@@ -203,7 +203,7 @@ o.spec("BlobFacade", function () {
 
 			const blobData = new Uint8Array([1, 2, 3])
 			const blobId = "--------0s--"
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId, size: String(65), archiveId: archiveId }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId, size: String(65), archiveId: archiveId }))
 			const encryptedBlobData = aesEncrypt(sessionKey, blobData)
 
 			let blobAccessInfo = createTestEntity(storageTypeRefs.BlobServerAccessInfoTypeRef, {
@@ -250,12 +250,12 @@ o.spec("BlobFacade", function () {
 			const transferId = "abcd" as TransferId
 			const blobData1 = new Uint8Array([1, 2, 3])
 			const blobId1 = "--------0s-1"
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId1, size: String(65), archiveId }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId1, size: String(65), archiveId }))
 			const encryptedBlobData1 = aesEncrypt(sessionKey, blobData1)
 
 			const blobData2 = new Uint8Array([4, 5, 6, 7, 8, 9])
 			const blobId2 = "--------0s-2"
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId2, size: String(65), archiveId }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId2, size: String(65), archiveId }))
 			const encryptedBlobData2 = aesEncrypt(sessionKey, blobData2)
 
 			const blobAccessInfo = createTestEntity(storageTypeRefs.BlobServerAccessInfoTypeRef, {
@@ -305,12 +305,12 @@ o.spec("BlobFacade", function () {
 			const transferId = "abcd" as TransferId
 			const blobData1 = new Uint8Array([1, 2, 3])
 			const blobId1 = "--------0s-1"
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId1, size: String(65), archiveId }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId1, size: String(65), archiveId }))
 			const encryptedBlobData1 = aesEncrypt(sessionKey, blobData1)
 
 			const blobData2 = new Uint8Array([4, 5, 6, 7, 8, 9])
 			const blobId2 = "--------0s-2"
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId2, size: String(65), archiveId: archive2Id }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId2, size: String(65), archiveId: archive2Id }))
 			const encryptedBlobData2 = aesEncrypt(sessionKey, blobData2)
 
 			const blobAccessInfo = createTestEntity(storageTypeRefs.BlobServerAccessInfoTypeRef, {
@@ -429,8 +429,8 @@ o.spec("BlobFacade", function () {
 			const blobId1 = "--------0s-1"
 			const blobId2 = "--------0s-2"
 
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId2, size: String(65), archiveId: archive2Id }))
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId1, size: String(65), archiveId }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId2, size: String(65), archiveId: archive2Id }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId1, size: String(65), archiveId }))
 
 			let blobAccessInfo = createTestEntity(storageTypeRefs.BlobServerAccessInfoTypeRef, {
 				blobAccessToken: "123",
@@ -556,17 +556,17 @@ o.spec("BlobFacade", function () {
 			const anothersessionKey = aes256RandomKey()
 			const blobData1 = new Uint8Array([1, 2, 3])
 			const blobId1 = "--------0s-1"
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId1, size: String(65) }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId1, size: String(65) }))
 			const encryptedBlobData1 = aesEncrypt(sessionKey, blobData1)
 
 			const blobData2 = new Uint8Array([4, 5, 6, 7, 8, 9])
 			const blobId2 = "--------0s-2"
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId2, size: String(65) }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId2, size: String(65) }))
 			const encryptedBlobData2 = aesEncrypt(sessionKey, blobData2)
 
 			const blobData3 = new Uint8Array([10, 11, 12, 13, 14, 15])
 			const blobId3 = "--------0s-3"
-			anotherFile.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId3, size: String(65) }))
+			anotherFile.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId3, size: String(65) }))
 			const encryptedBlobData3 = aesEncrypt(anothersessionKey, blobData3)
 
 			const blobAccessInfo = createTestEntity(storageTypeRefs.BlobServerAccessInfoTypeRef, {
@@ -636,7 +636,7 @@ o.spec("BlobFacade", function () {
 			const blobData1 = new Uint8Array([1, 2, 3])
 			const blobId1 = "--------0s-1"
 			file.blobs.push(
-				createTestEntity(sysTypeRefs.BlobTypeRef, {
+				createTestEntity(BlobTypeRef, {
 					blobId: blobId1,
 					size: String(65),
 					archiveId: "archiveId1",
@@ -647,7 +647,7 @@ o.spec("BlobFacade", function () {
 			const blobData2 = new Uint8Array([4, 5, 6, 7, 8, 9])
 			const blobId2 = "--------0s-2"
 			file.blobs.push(
-				createTestEntity(sysTypeRefs.BlobTypeRef, {
+				createTestEntity(BlobTypeRef, {
 					blobId: blobId2,
 					size: String(65),
 					archiveId: "archiveId1",
@@ -658,7 +658,7 @@ o.spec("BlobFacade", function () {
 			const blobData3 = new Uint8Array([10, 11, 12, 13, 14, 15])
 			const blobId3 = "--------0s-3"
 			anotherFile.blobs.push(
-				createTestEntity(sysTypeRefs.BlobTypeRef, {
+				createTestEntity(BlobTypeRef, {
 					blobId: blobId3,
 					size: String(65),
 					archiveId: "archiveId2",
@@ -763,16 +763,16 @@ o.spec("BlobFacade", function () {
 			const anothersessionKey = aes256RandomKey()
 			const blobData1 = new Uint8Array([1, 2, 3])
 			const blobId1 = "--------0s-1"
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId1, size: String(65) }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId1, size: String(65) }))
 			const encryptedBlobData1 = aesEncrypt(sessionKey, blobData1)
 
 			const blobData2 = new Uint8Array([4, 5, 6, 7, 8, 9])
 			const blobId2 = "--------0s-2"
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId2, size: String(65) }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId2, size: String(65) }))
 			const encryptedBlobData2 = aesEncrypt(sessionKey, blobData2)
 
 			const blobId3 = "--------0s-3"
-			anotherFile.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId3, size: String(65) }))
+			anotherFile.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId3, size: String(65) }))
 
 			const blobAccessInfo = createTestEntity(storageTypeRefs.BlobServerAccessInfoTypeRef, {
 				blobAccessToken: "123",
@@ -832,17 +832,17 @@ o.spec("BlobFacade", function () {
 			const anothersessionKey = aes256RandomKey()
 			const blobData1 = new Uint8Array([1, 2, 3])
 			const blobId1 = "--------0s-1"
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId1, size: String(65) }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId1, size: String(65) }))
 			const encryptedBlobData1 = aesEncrypt(sessionKey, blobData1)
 
 			const blobData2 = new Uint8Array([4, 5, 6, 7, 8, 9])
 			const blobId2 = "--------0s-2"
-			file.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId2, size: String(65) }))
+			file.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId2, size: String(65) }))
 			const encryptedBlobData2 = aesEncrypt(sessionKey, blobData2)
 			encryptedBlobData2[16] = ~encryptedBlobData2[16]
 
 			const blobId3 = "--------0s-3"
-			anotherFile.blobs.push(createTestEntity(sysTypeRefs.BlobTypeRef, { blobId: blobId3, size: String(65) }))
+			anotherFile.blobs.push(createTestEntity(BlobTypeRef, { blobId: blobId3, size: String(65) }))
 			const blobData3 = new Uint8Array([10, 11, 12, 13, 14, 15])
 			const encryptedBlobData3 = aesEncrypt(anothersessionKey, blobData3)
 

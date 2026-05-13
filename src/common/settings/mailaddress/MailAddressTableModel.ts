@@ -39,15 +39,15 @@ export interface MailAddressNameChanger {
 }
 
 export interface UserInfo {
-	user: sysTypeRefs.User
-	userGroupInfo: sysTypeRefs.GroupInfo
+	user: User
+	userGroupInfo: GroupInfo
 }
 
 /** Model for showing the list of mail addresses and optionally adding more, enabling/disabling/setting names for them. */
 export class MailAddressTableModel {
 	private nameMappings: AddressToName | null = null
 	private onLegacyPlan: boolean = false
-	aliasCount: sysTypeRefs.MailAddressAliasServiceReturn | null = null
+	aliasCount: MailAddressAliasServiceReturn | null = null
 
 	init: () => Promise<void> = lazyMemoized(async () => {
 		this.eventController.addEntityListener(this.entityEventsReceived)
@@ -162,19 +162,19 @@ export class MailAddressTableModel {
 		return this.userInfo.userGroupInfo.name
 	}
 
-	private entityEventsReceived: entityUpdateUtils.EntityEventsListener = {
-		onEntityUpdatesReceived: async (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) => {
+	private entityEventsReceived: EntityEventsListener = {
+		onEntityUpdatesReceived: async (updates: ReadonlyArray<EntityUpdateData>) => {
 			for (const update of updates) {
-				if (entityUpdateUtils.isUpdateForTypeRef(MailboxPropertiesTypeRef, update) && update.operation === OperationType.UPDATE) {
+				if (isUpdateForTypeRef(MailboxPropertiesTypeRef, update) && update.operation === OperationType.UPDATE) {
 					await this.loadNames()
-				} else if (entityUpdateUtils.isUpdateFor(this.userInfo.userGroupInfo, update) && update.operation === OperationType.UPDATE) {
-					this.userInfo.userGroupInfo = await this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, this.userInfo.userGroupInfo._id)
+				} else if (isUpdateFor(this.userInfo.userGroupInfo, update) && update.operation === OperationType.UPDATE) {
+					this.userInfo.userGroupInfo = await this.entityClient.load(GroupInfoTypeRef, this.userInfo.userGroupInfo._id)
 					await this.loadAliasCount()
 				}
 			}
 			this.redraw()
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 
 	private async loadNames() {

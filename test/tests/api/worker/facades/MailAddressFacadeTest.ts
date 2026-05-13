@@ -89,26 +89,26 @@ o.spec("MailAddressFacadeTest", function () {
 				mailAddressProperties: [],
 			})
 			const userGroupInfoId: IdTuple = ["groupInfoListId", "groupInfoId"]
-			const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+			const user = createTestEntity(UserTypeRef, {
 				_id: viaUser,
-				userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				userGroup: createTestEntity(GroupMembershipTypeRef, {
 					groupInfo: userGroupInfoId,
 				}),
 			})
-			const userGroupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+			const userGroupInfo = createTestEntity(GroupInfoTypeRef, {
 				_id: userGroupInfoId,
 				name: "User name",
 				mailAddress: "primary@example.com",
 				mailAddressAliases: [
-					createTestEntity(sysTypeRefs.MailAddressAliasTypeRef, {
+					createTestEntity(MailAddressAliasTypeRef, {
 						mailAddress: "a@a.com",
 						enabled: true,
 					}),
 				],
 			})
 
-			when(nonCachingEntityClient.load(sysTypeRefs.UserTypeRef, viaUser)).thenResolve(user)
-			when(nonCachingEntityClient.load(sysTypeRefs.GroupInfoTypeRef, userGroupInfoId)).thenResolve(userGroupInfo)
+			when(nonCachingEntityClient.load(UserTypeRef, viaUser)).thenResolve(user)
+			when(nonCachingEntityClient.load(GroupInfoTypeRef, userGroupInfoId)).thenResolve(userGroupInfo)
 			when(adminKeyLoaderFacade.getCurrentGroupKeyViaUser(mailGroupId, viaUser)).thenResolve(mailGroupKey)
 			when(nonCachingEntityClient.load(tutanotaTypeRefs.MailboxGroupRootTypeRef, mailGroupId)).thenResolve(mailboxGroupRoot)
 			when(nonCachingEntityClient.setup(null, matchers.anything(), undefined, { ownerKey: mailGroupKey })).thenResolve(mailboxPropertiesId)

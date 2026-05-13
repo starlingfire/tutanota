@@ -56,7 +56,7 @@ export class UpgradeConfirmSubscriptionPage implements WizardPageN<UpgradeSubscr
 			}
 		}
 
-		const serviceData = sysTypeRefs.createSwitchAccountTypePostIn({
+		const serviceData = createSwitchAccountTypePostIn({
 			accountType: AccountType.PAID,
 			customer: null,
 			plan: data.targetPlanType,

@@ -30,7 +30,7 @@ export class WebsocketConnectivityModel implements WebsocketConnectivityListener
 	 * Gets invoked by the worker thread whenever there is a new leader status message received by the EventBus.
 	 * @param wsLeaderStatus
 	 */
-	async onLeaderStatusMessageReceived(wsLeaderStatus: sysTypeRefs.WebsocketLeaderStatus): Promise<void> {
+	async onLeaderStatusMessageReceived(wsLeaderStatus: WebsocketLeaderStatus): Promise<void> {
 		if (wsLeaderStatus.leaderStatus !== this.leaderStatus) {
 			this.leaderStatus = wsLeaderStatus.leaderStatus
 			await this.notifyListeners()

@@ -97,6 +97,6 @@ export async function getReferralLink(userController: UserController, isCalledBy
 }
 
 async function requestNewReferralCode(): Promise<string> {
-	const { referralCode } = await locator.serviceExecutor.post(sysServices.ReferralCodeService, sysTypeRefs.createReferralCodePostIn({}))
+	const { referralCode } = await locator.serviceExecutor.post(sysServices.ReferralCodeService, createReferralCodePostIn({}))
 	return referralCode
 }

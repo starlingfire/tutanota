@@ -127,11 +127,11 @@ o.spec("LoginViewModelTest", () => {
 		loginControllerMock = object<LoginController>()
 		const userControllerMock = object<UserController>()
 
-		replace(userControllerMock, "user", createTestEntity(sysTypeRefs.UserTypeRef))
+		replace(userControllerMock, "user", createTestEntity(UserTypeRef))
 		replace(
 			userControllerMock,
 			"userGroupInfo",
-			createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+			createTestEntity(GroupInfoTypeRef, {
 				mailAddress: "test@example.com",
 			}),
 		)

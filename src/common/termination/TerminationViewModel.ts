@@ -16,7 +16,7 @@ export class TerminationViewModel {
 	password: string
 	date: Date
 	terminationPeriodOption: TerminationPeriodOptions
-	acceptedTerminationRequest: sysTypeRefs.CustomerAccountTerminationRequest | null
+	acceptedTerminationRequest: CustomerAccountTerminationRequest | null
 	helpText: MaybeTranslation
 	loginState: LoginState
 
@@ -35,7 +35,7 @@ export class TerminationViewModel {
 		this.loginState = LoginState.NotAuthenticated
 	}
 
-	async createAccountTerminationRequest(surveyData: sysTypeRefs.SurveyData | null = null): Promise<void> {
+	async createAccountTerminationRequest(surveyData: SurveyData | null = null): Promise<void> {
 		await this.authenticate()
 		if (this.loginState === LoginState.LoggedIn) {
 			await this.createTerminationRequest(surveyData)
@@ -45,17 +45,14 @@ export class TerminationViewModel {
 	/**
 	 * Creates the termination request based on the date option selected by the user and assument that the authentication was successfull.
 	 */
-	private async createTerminationRequest(surveyData: sysTypeRefs.SurveyData | null) {
+	private async createTerminationRequest(surveyData: SurveyData | null) {
 		try {
-			const inputData = sysTypeRefs.createCustomerAccountTerminationPostIn({
+			const inputData = createCustomerAccountTerminationPostIn({
 				terminationDate: this.getTerminationDate(),
 				surveyData: surveyData,
 			})
 			let serviceResponse = await this.serviceExecutor.post(sysServices.CustomerAccountTerminationService, inputData)
-			this.acceptedTerminationRequest = await this.entityClient.load(
-				sysTypeRefs.CustomerAccountTerminationRequestTypeRef,
-				serviceResponse.terminationRequest,
-			)
+			this.acceptedTerminationRequest = await this.entityClient.load(CustomerAccountTerminationRequestTypeRef, serviceResponse.terminationRequest)
 		} catch (e) {
 			if (e instanceof restError.PreconditionFailedError) {
 				switch (e.data) {

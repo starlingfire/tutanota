@@ -21,7 +21,7 @@ o.spec("PublicEncryptionKeyCacheTest", function () {
 	o.beforeEach(function () {
 		pubKeyCache = new PublicEncryptionKeyCache()
 
-		publicKey = { publicKey: { version: version, object: object() }, signature: createTestEntity(sysTypeRefs.PublicKeySignatureTypeRef) }
+		publicKey = { publicKey: { version: version, object: object() }, signature: createTestEntity(PublicKeySignatureTypeRef) }
 		publicKeyIdentifier = {
 			identifier: PUBLIC_KEY_IDENTIFIER_MAIL_ADDRESS,
 			identifierType: PublicKeyIdentifierType.MAIL_ADDRESS,

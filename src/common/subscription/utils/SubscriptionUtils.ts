@@ -48,7 +48,7 @@ export const enum AdAttributionType {
 	ANDROID = 2,
 }
 
-export function getCurrentCount(featureType: BookingItemFeatureType, booking: sysTypeRefs.Booking | null): number {
+export function getCurrentCount(featureType: BookingItemFeatureType, booking: Booking | null): number {
 	if (booking) {
 		let bookingItem = booking.items.find((item) => item.featureType === featureType)
 		return bookingItem ? Number(bookingItem.currentCount) : 0
@@ -60,11 +60,7 @@ export function getCurrentCount(featureType: BookingItemFeatureType, booking: sy
 /**
  * Returns the available storage capacity for the customer in GB
  */
-export function getTotalStorageCapacityPerCustomer(
-	customer: sysTypeRefs.Customer,
-	customerInfo: sysTypeRefs.CustomerInfo,
-	lastBooking: sysTypeRefs.Booking | null,
-): number {
+export function getTotalStorageCapacityPerCustomer(customer: Customer, customerInfo: CustomerInfo, lastBooking: Booking | null): number {
 	let freeStorageCapacity = getIncludedStorageCapacityPerCustomer(customerInfo)
 
 	if (customer.type === AccountType.PAID) {
@@ -74,27 +70,27 @@ export function getTotalStorageCapacityPerCustomer(
 	}
 }
 
-function getIncludedStorageCapacityPerCustomer(customerInfo: sysTypeRefs.CustomerInfo): number {
+function getIncludedStorageCapacityPerCustomer(customerInfo: CustomerInfo): number {
 	return Math.max(Number(customerInfo.includedStorageCapacity), Number(customerInfo.promotionStorageCapacity))
 }
 
-export function isWhitelabelActive(lastBooking: sysTypeRefs.Booking | null, planConfig: sysTypeRefs.PlanConfiguration): boolean {
+export function isWhitelabelActive(lastBooking: Booking | null, planConfig: PlanConfiguration): boolean {
 	return getCurrentCount(BookingItemFeatureType.Whitelabel, lastBooking) !== 0 || planConfig.whitelabel
 }
 
-export function isSharingActive(lastBooking: sysTypeRefs.Booking | null, planConfig: sysTypeRefs.PlanConfiguration): boolean {
+export function isSharingActive(lastBooking: Booking | null, planConfig: PlanConfiguration): boolean {
 	return getCurrentCount(BookingItemFeatureType.Sharing, lastBooking) !== 0 || planConfig.sharing
 }
 
-function isBusinessFeatureActive(lastBooking: sysTypeRefs.Booking | null): boolean {
+function isBusinessFeatureActive(lastBooking: Booking | null): boolean {
 	return getCurrentCount(BookingItemFeatureType.Business, lastBooking) !== 0
 }
 
-export function isEventInvitesActive(lastBooking: sysTypeRefs.Booking | null, planConfig: sysTypeRefs.PlanConfiguration): boolean {
+export function isEventInvitesActive(lastBooking: Booking | null, planConfig: PlanConfiguration): boolean {
 	return isBusinessFeatureActive(lastBooking) || planConfig.eventInvites
 }
 
-export function isAutoResponderActive(lastBooking: sysTypeRefs.Booking | null, planConfig: sysTypeRefs.PlanConfiguration): boolean {
+export function isAutoResponderActive(lastBooking: Booking | null, planConfig: PlanConfiguration): boolean {
 	return isBusinessFeatureActive(lastBooking) || planConfig.autoResponder
 }
 
@@ -174,7 +170,7 @@ export function getLazyLoadedPayPalUrl(): LazyLoaded<string> {
 		const subscriptionApp = client.isCalendarApp() ? SubscriptionApp.Calendar : SubscriptionApp.Mail
 		const result = await locator.serviceExecutor.get(
 			sysServices.PaymentDataService,
-			sysTypeRefs.createPaymentDataServiceGetData({
+			createPaymentDataServiceGetData({
 				clientType,
 				subscriptionApp,
 			}),
@@ -212,7 +208,7 @@ export function toFeatureType(type: PlanType): BookingItemFeatureType {
  */
 export async function getAvailableMatchingPlans(
 	serviceExecutor: IServiceExecutor,
-	predicate: (configuration: sysTypeRefs.PlanConfiguration) => boolean,
+	predicate: (configuration: PlanConfiguration) => boolean,
 ): Promise<Array<AvailablePlanType>> {
 	const { PriceAndConfigProvider } = await import("./PriceUtils.js")
 	const priceAndConfigProvider = await PriceAndConfigProvider.getInitializedInstance(null, serviceExecutor, null)
@@ -228,7 +224,7 @@ export async function getAvailableMatchingPlans(
  * @param errorMessage the error message to throw in case no plan satisfies the criterion
  */
 async function getAtLeastOneAvailableMatchingPlan(
-	predicate: (configuration: sysTypeRefs.PlanConfiguration) => boolean,
+	predicate: (configuration: PlanConfiguration) => boolean,
 	errorMessage: string,
 ): Promise<Array<AvailablePlanType>> {
 	const plans = await getAvailableMatchingPlans(locator.serviceExecutor, predicate)
@@ -296,10 +292,10 @@ export function appStorePlanName(planType: PlanType): string {
 	return PlanTypeToName[planType].toLowerCase()
 }
 
-export const getPaymentMethodType = (accountingInfo: sysTypeRefs.AccountingInfo): PaymentMethodType => downcast<PaymentMethodType>(accountingInfo.paymentMethod)
+export const getPaymentMethodType = (accountingInfo: AccountingInfo): PaymentMethodType => downcast<PaymentMethodType>(accountingInfo.paymentMethod)
 
 /** does current user has an active (non-expired) AppStore subscription? */
-export function hasRunningAppStoreSubscription(accountingInfo: sysTypeRefs.AccountingInfo): boolean {
+export function hasRunningAppStoreSubscription(accountingInfo: AccountingInfo): boolean {
 	return getPaymentMethodType(accountingInfo) === PaymentMethodType.AppStore && accountingInfo.appStoreSubscription != null
 }
 
@@ -313,10 +309,10 @@ export async function queryAppStoreSubscriptionOwnership(userIdBytes: Uint8Array
 // ordered.
 export async function waitUntilCustomerInfoPlanTypeIsCorrect(expectedPlan: PlanType, customerId: Id): Promise<boolean> {
 	const timeout_ms = 60_000
-	const customer = await locator.entityClient.load(sysTypeRefs.CustomerTypeRef, customerId, {
+	const customer = await locator.entityClient.load(CustomerTypeRef, customerId, {
 		cacheMode: CacheMode.WriteOnly,
 	})
-	const customerInfo = await locator.entityClient.load(sysTypeRefs.CustomerInfoTypeRef, customer.customerInfo, { cacheMode: CacheMode.WriteOnly })
+	const customerInfo = await locator.entityClient.load(CustomerInfoTypeRef, customer.customerInfo, { cacheMode: CacheMode.WriteOnly })
 	if (expectedPlan === customerInfo.plan) {
 		// plan is already correct!
 		return true
@@ -324,15 +320,15 @@ export async function waitUntilCustomerInfoPlanTypeIsCorrect(expectedPlan: PlanT
 		return new Promise<boolean>((resolve) => {
 			try {
 				const customerInfoUpdateListener = {
-					onEntityUpdatesReceived: async (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) => {
+					onEntityUpdatesReceived: async (updates: ReadonlyArray<EntityUpdateData>) => {
 						for (const update of updates) {
-							if (entityUpdateUtils.isUpdateFor(customerInfo, update)) {
+							if (isUpdateFor(customerInfo, update)) {
 								// since we're waiting for an account upgrade, the customerInfo moves between the free and the paid list.
 								// we need to load the customer to find the new location.
-								const customer = await locator.entityClient.load(sysTypeRefs.CustomerTypeRef, customerId, {
+								const customer = await locator.entityClient.load(CustomerTypeRef, customerId, {
 									cacheMode: CacheMode.WriteOnly,
 								})
-								const newCustomerInfo = await locator.entityClient.load(sysTypeRefs.CustomerInfoTypeRef, customer.customerInfo, {
+								const newCustomerInfo = await locator.entityClient.load(CustomerInfoTypeRef, customer.customerInfo, {
 									cacheMode: CacheMode.WriteOnly,
 								})
 								if (expectedPlan === newCustomerInfo.plan) {
@@ -344,7 +340,7 @@ export async function waitUntilCustomerInfoPlanTypeIsCorrect(expectedPlan: PlanT
 							}
 						}
 					},
-					priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+					priority: OnEntityUpdateReceivedPriority.NORMAL,
 				}
 				locator.eventController.addEntityListener(customerInfoUpdateListener)
 				setTimeout(() => {
@@ -463,7 +459,7 @@ export function getRawApplePrice({ priceAndConfigProvider, targetPlan, paymentIn
 /**
  * Returns whether the current payment method is AppStore.
  */
-export function isAppStorePayment(accountingInfo: sysTypeRefs.AccountingInfo | null): boolean {
+export function isAppStorePayment(accountingInfo: AccountingInfo | null): boolean {
 	const paymentMethod = downcast<PaymentMethodType | undefined>(accountingInfo?.paymentMethod)
 	return paymentMethod === PaymentMethodType.AppStore
 }
@@ -471,7 +467,7 @@ export function isAppStorePayment(accountingInfo: sysTypeRefs.AccountingInfo | n
 /**
  * Returns whether the apple prices should be displayed when upgrading or switching a subscription.
  */
-export function shouldShowApplePrices(accountingInfo: sysTypeRefs.AccountingInfo | null): boolean {
+export function shouldShowApplePrices(accountingInfo: AccountingInfo | null): boolean {
 	const paymentMethod = downcast<PaymentMethodType | undefined>(accountingInfo?.paymentMethod)
 	return isIOSApp() && (!paymentMethod || paymentMethod === PaymentMethodType.AppStore)
 }
@@ -545,7 +541,7 @@ export function canSubscribeToPlan(plan: AvailablePlanType): boolean {
 	}
 }
 
-export function getCurrentPaymentInterval(accountingInfo: sysTypeRefs.AccountingInfo | null): PaymentInterval | undefined {
+export function getCurrentPaymentInterval(accountingInfo: AccountingInfo | null): PaymentInterval | undefined {
 	return accountingInfo ? (parseInt(accountingInfo.paymentInterval) as PaymentInterval) : undefined
 }
 export const BookingItemFeatureByCode = reverse(BookingItemFeatureType)
@@ -558,17 +554,17 @@ export function getDefaultPaymentMethod(): PaymentMethodType {
 	return PaymentMethodType.CreditCard
 }
 
-export function getCustomerApprovalStatus(customer: sysTypeRefs.Customer): ApprovalStatus {
+export function getCustomerApprovalStatus(customer: Customer): ApprovalStatus {
 	return downcast(customer.approvalStatus)
 }
 
 export const UpgradePromptTypeByName = Object.freeze(reverse(UpgradePromptType))
 
-export function getCertificateType(certificateInfo: sysTypeRefs.CertificateInfo): CertificateType {
+export function getCertificateType(certificateInfo: CertificateInfo): CertificateType {
 	return downcast(certificateInfo.type)
 }
 
 export type PaymentData = {
 	paymentMethod: PaymentMethodType
-	creditCardData: sysTypeRefs.CreditCard | null
+	creditCardData: CreditCard | null
 }

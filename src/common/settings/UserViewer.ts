@@ -32,7 +32,7 @@ import { BookingItemFeatureType } from "@tutao/entities/sys"
 assertMainOrNode()
 
 export class UserViewer implements UpdatableSettingsDetailsViewer {
-	private readonly user: LazyLoaded<sysTypeRefs.User> = new LazyLoaded(() => this.loadUser())
+	private readonly user: LazyLoaded<User> = new LazyLoaded(() => this.loadUser())
 	private readonly customer = new LazyLoaded(() => this.loadCustomer())
 	private readonly teamGroupInfos = new LazyLoaded(() => this.loadTeamGroupInfos())
 	private groupsTableAttrs: TableAttrs | null = null
@@ -43,7 +43,7 @@ export class UserViewer implements UpdatableSettingsDetailsViewer {
 	private isPurchasingNewSharedMailboxGroup: boolean
 
 	constructor(
-		public userGroupInfo: sysTypeRefs.GroupInfo,
+		public userGroupInfo: GroupInfo,
 		private isAdmin: boolean,
 	) {
 		this.userGroupInfo = userGroupInfo
@@ -79,7 +79,7 @@ export class UserViewer implements UpdatableSettingsDetailsViewer {
 
 		this.user.getAsync().then(async (user) => {
 			const mailMembership = await asyncFind(user.memberships, async (ship) => {
-				return ship.groupType === GroupType.Mail && (await locator.entityClient.load(sysTypeRefs.GroupTypeRef, ship.group)).user === user._id
+				return ship.groupType === GroupType.Mail && (await locator.entityClient.load(GroupTypeRef, ship.group)).user === user._id
 			})
 			if (mailMembership == null) {
 				console.error("User doesn't have a mailbox?", user._id)
@@ -270,7 +270,7 @@ export class UserViewer implements UpdatableSettingsDetailsViewer {
 			this.groupsTableAttrs.lines = await promiseMap(
 				this.getTeamMemberships(user, customer),
 				async (m) => {
-					const groupInfo = await locator.entityClient.load(sysTypeRefs.GroupInfoTypeRef, m.groupInfo)
+					const groupInfo = await locator.entityClient.load(GroupInfoTypeRef, m.groupInfo)
 					return {
 						cells: [getGroupInfoDisplayName(groupInfo), getGroupTypeDisplayName(neverNull(m.groupType))],
 						actionButtonAttrs: {
@@ -328,7 +328,7 @@ export class UserViewer implements UpdatableSettingsDetailsViewer {
 								label: "group_label",
 								items: dropdownItems,
 								selectedValue: selectedGroupInfo,
-								selectionChangedHandler: (selection: sysTypeRefs.GroupInfo) => (selectedGroupInfo = selection),
+								selectionChangedHandler: (selection: GroupInfo) => (selectedGroupInfo = selection),
 								dropdownWidth: 250,
 							}),
 					},
@@ -360,11 +360,11 @@ export class UserViewer implements UpdatableSettingsDetailsViewer {
 		}
 	}
 
-	private getTeamMemberships(user: sysTypeRefs.User, customer: sysTypeRefs.Customer): sysTypeRefs.GroupMembership[] {
+	private getTeamMemberships(user: User, customer: Customer): GroupMembership[] {
 		return user.memberships.filter((m) => m.groupInfo[0] === customer.teamGroups)
 	}
 
-	private isAdminUser(user: sysTypeRefs.User): boolean {
+	private isAdminUser(user: User): boolean {
 		return user.memberships.some((m) => m.groupType === GroupType.Admin)
 	}
 
@@ -409,18 +409,18 @@ export class UserViewer implements UpdatableSettingsDetailsViewer {
 		}
 	}
 
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) {
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>) {
 		for (const update of updates) {
 			const { instanceListId, instanceId, operation } = update
 			if (
-				entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.GroupInfoTypeRef, update) &&
+				isUpdateForTypeRef(GroupInfoTypeRef, update) &&
 				operation === OperationType.UPDATE &&
 				isSameId(this.userGroupInfo._id, [neverNull(instanceListId), instanceId])
 			) {
-				this.userGroupInfo = await locator.entityClient.load(sysTypeRefs.GroupInfoTypeRef, this.userGroupInfo._id)
+				this.userGroupInfo = await locator.entityClient.load(GroupInfoTypeRef, this.userGroupInfo._id)
 				await this.updateUsedStorageAndAdminFlag()
 				m.redraw()
-			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.GroupInfoTypeRef, update) && operation === OperationType.CREATE) {
+			} else if (isUpdateForTypeRef(GroupInfoTypeRef, update) && operation === OperationType.CREATE) {
 				await this.teamGroupInfos.reload()
 				// When getting a create event, if user has just bought a new shared mailbox, add it to the selected user
 				if (this.isPurchasingNewSharedMailboxGroup) {
@@ -429,7 +429,7 @@ export class UserViewer implements UpdatableSettingsDetailsViewer {
 				}
 				m.redraw()
 			} else if (
-				entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.UserTypeRef, update) &&
+				isUpdateForTypeRef(UserTypeRef, update) &&
 				operation === OperationType.UPDATE &&
 				this.user.isLoaded() &&
 				isSameId(this.user.getLoaded()._id, instanceId)
@@ -443,18 +443,18 @@ export class UserViewer implements UpdatableSettingsDetailsViewer {
 		m.redraw()
 	}
 
-	private loadUser(): Promise<sysTypeRefs.User> {
-		return locator.entityClient.load(sysTypeRefs.GroupTypeRef, this.userGroupInfo.group).then((userGroup) => {
-			return locator.entityClient.load(sysTypeRefs.UserTypeRef, neverNull(userGroup.user))
+	private loadUser(): Promise<User> {
+		return locator.entityClient.load(GroupTypeRef, this.userGroupInfo.group).then((userGroup) => {
+			return locator.entityClient.load(UserTypeRef, neverNull(userGroup.user))
 		})
 	}
 
-	private loadCustomer(): Promise<sysTypeRefs.Customer> {
+	private loadCustomer(): Promise<Customer> {
 		return locator.logins.getUserController().reloadCustomer()
 	}
 
-	private loadTeamGroupInfos(): Promise<Array<sysTypeRefs.GroupInfo>> {
-		return this.customer.getAsync().then((customer) => locator.entityClient.loadAll(sysTypeRefs.GroupInfoTypeRef, customer.teamGroups))
+	private loadTeamGroupInfos(): Promise<Array<GroupInfo>> {
+		return this.customer.getAsync().then((customer) => locator.entityClient.loadAll(GroupInfoTypeRef, customer.teamGroups))
 	}
 }
 

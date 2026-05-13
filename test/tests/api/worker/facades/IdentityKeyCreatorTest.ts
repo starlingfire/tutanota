@@ -85,12 +85,12 @@ o.spec("IdentityKeyCreatorTest", function () {
 			object: object(),
 		}
 		const adminEncPrivateKey: VersionedEncryptedKey = { encryptingKeyVersion: adminKeyVersion, key: object() }
-		let userGroup: sysTypeRefs.Group
-		const publicKeySignature: sysTypeRefs.PublicKeySignature = object()
+		let userGroup: Group
+		const publicKeySignature: PublicKeySignature = object()
 
 		o.beforeEach(function () {
 			userGroupKeyPair = object()
-			userGroup = createTestEntity(sysTypeRefs.GroupTypeRef, {
+			userGroup = createTestEntity(GroupTypeRef, {
 				_id: userGroupId,
 				currentKeys: object(),
 				groupKeyVersion: currentUserGroupKeyVersion.toString(),
@@ -119,7 +119,7 @@ o.spec("IdentityKeyCreatorTest", function () {
 				}),
 			).thenReturn(tag)
 
-			when(entityClient.load(sysTypeRefs.GroupTypeRef, userGroupId)).thenResolve(userGroup)
+			when(entityClient.load(GroupTypeRef, userGroupId)).thenResolve(userGroup)
 			when(
 				publicKeySignatureFacade.signPublicKey(userGroupKeyPair, {
 					object: identityKeyPair.private_key,
@@ -134,7 +134,7 @@ o.spec("IdentityKeyCreatorTest", function () {
 			verify(
 				serviceExecutor.post(
 					sysServices.IdentityKeyService,
-					argThat((data: sysTypeRefs.IdentityKeyPostIn) => {
+					argThat((data: IdentityKeyPostIn) => {
 						const identityKeyPairFromRequest = data.identityKeyPair
 						const keyMacFromRequest = identityKeyPairFromRequest.publicKeyMac
 						const signaturesFromRequest = data.signatures
@@ -173,7 +173,7 @@ o.spec("IdentityKeyCreatorTest", function () {
 			verify(
 				serviceExecutor.post(
 					sysServices.IdentityKeyService,
-					argThat((data: sysTypeRefs.IdentityKeyPostIn) => {
+					argThat((data: IdentityKeyPostIn) => {
 						const identityKeyPairFromRequest = data.identityKeyPair
 						const keyMacFromRequest = identityKeyPairFromRequest.publicKeyMac
 						const signaturesFromRequest = data.signatures
@@ -203,7 +203,7 @@ o.spec("IdentityKeyCreatorTest", function () {
 			verify(
 				serviceExecutor.post(
 					sysServices.IdentityKeyService,
-					argThat((data: sysTypeRefs.IdentityKeyPostIn) => {
+					argThat((data: IdentityKeyPostIn) => {
 						const identityKeyPairFromRequest = data.identityKeyPair
 						const keyMacFromRequest = identityKeyPairFromRequest.publicKeyMac
 						const signaturesFromRequest = data.signatures
@@ -244,7 +244,7 @@ o.spec("IdentityKeyCreatorTest", function () {
 					object: object(),
 					version: cryptoUtils.checkKeyVersionConstraints(currentUserGroupKeyVersion - 1),
 				}
-				const formerGroupKeyPairSignature: sysTypeRefs.PublicKeySignature = object()
+				const formerGroupKeyPairSignature: PublicKeySignature = object()
 				when(
 					publicKeySignatureFacade.signPublicKey(formerGroupKeyPair, {
 						object: identityKeyPair.private_key,
@@ -257,7 +257,7 @@ o.spec("IdentityKeyCreatorTest", function () {
 				verify(
 					serviceExecutor.post(
 						sysServices.IdentityKeyService,
-						argThat((data: sysTypeRefs.IdentityKeyPostIn) => {
+						argThat((data: IdentityKeyPostIn) => {
 							o(data.signatures.length).equals(2)
 							o(data.signatures[1]).equals(formerGroupKeyPairSignature)
 							return true
@@ -272,17 +272,17 @@ o.spec("IdentityKeyCreatorTest", function () {
 			const teamGroupId2 = "teamGroupId2"
 			const groupIds = [teamGroupId1, teamGroupId2]
 			let teamGroupData: {
-				group: sysTypeRefs.Group
-				signature: sysTypeRefs.PublicKeySignature
+				group: Group
+				signature: PublicKeySignature
 				encPrivIdentityKey: VersionedEncryptedKey
 			}[]
-			let user: sysTypeRefs.User
+			let user: User
 			let currentKeyPair: AsymmetricKeyPair
 
 			o.beforeEach(function () {
-				user = createTestEntity(sysTypeRefs.UserTypeRef, {
+				user = createTestEntity(UserTypeRef, {
 					memberships: [
-						createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+						createTestEntity(GroupMembershipTypeRef, {
 							group: adminGroupId,
 							groupType: GroupType.Admin,
 						}),
@@ -291,9 +291,9 @@ o.spec("IdentityKeyCreatorTest", function () {
 
 				teamGroupData = []
 				for (const groupId of groupIds) {
-					const group = createTestEntity(sysTypeRefs.GroupTypeRef, { identityKeyPair: null, _id: groupId })
+					const group = createTestEntity(GroupTypeRef, { identityKeyPair: null, _id: groupId })
 					group.currentKeys = object()
-					when(entityClient.load(sysTypeRefs.GroupTypeRef, groupId)).thenResolve(group)
+					when(entityClient.load(GroupTypeRef, groupId)).thenResolve(group)
 					when(cacheManagementFacade.reloadGroup(groupId)).thenResolve(group)
 					const currentGroupKey: VersionedKey = object()
 					when(keyLoaderFacade.loadAllFormerKeyPairs(group, currentGroupKey)).thenResolve([])
@@ -305,7 +305,7 @@ o.spec("IdentityKeyCreatorTest", function () {
 						version: 0,
 					}
 					when(keyLoaderFacade.loadCurrentKeyPair(groupId, currentGroupKey)).thenResolve(versionedCurrentKeyPair)
-					const signature = object<sysTypeRefs.PublicKeySignature>()
+					const signature = object<PublicKeySignature>()
 					when(publicKeySignatureFacade.signPublicKey(versionedCurrentKeyPair, anything())).thenResolve(signature)
 					const encPrivIdentityKey: VersionedEncryptedKey = {
 						key: object(),
@@ -330,7 +330,7 @@ o.spec("IdentityKeyCreatorTest", function () {
 				for (const { group, signature, encPrivIdentityKey } of teamGroupData) {
 					verify(asymmetricCryptoFacade.getOrMakeSenderX25519KeyPair(anything(), group._id))
 					o(captor.values?.length).equals(teamGroupData.length)
-					const expectedCalls = captor.values?.filter((requestData: sysTypeRefs.IdentityKeyPostIn) => {
+					const expectedCalls = captor.values?.filter((requestData: IdentityKeyPostIn) => {
 						const identityKeyPairFromRequest = requestData.identityKeyPair
 						const signaturesFromRequest = requestData.signatures
 						o(signaturesFromRequest.length).equals(1)
@@ -347,8 +347,8 @@ o.spec("IdentityKeyCreatorTest", function () {
 			})
 
 			o("skips shared mailboxes that already have identity key", async function () {
-				const group1 = createTestEntity(sysTypeRefs.GroupTypeRef, { identityKeyPair: object(), _id: teamGroupId1 })
-				when(entityClient.load(sysTypeRefs.GroupTypeRef, group1._id)).thenResolve(group1)
+				const group1 = createTestEntity(GroupTypeRef, { identityKeyPair: object(), _id: teamGroupId1 })
+				when(entityClient.load(GroupTypeRef, group1._id)).thenResolve(group1)
 
 				await identityKeyCreator.createIdentityKeyPairForExistingTeamGroups([group1._id])
 

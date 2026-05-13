@@ -705,7 +705,7 @@ export class MailViewer implements Component<MailViewerAttrs> {
 		import("../../settings/AddSpamRuleDialog").then(async ({ showAddSpamRuleDialog }) => {
 			const value = address.trim().toLowerCase()
 			showAddSpamRuleDialog(
-				sysTypeRefs.createEmailSenderListElement({
+				createEmailSenderListElement({
 					value,
 					type: spamRuleType,
 					field: spamRuleField,

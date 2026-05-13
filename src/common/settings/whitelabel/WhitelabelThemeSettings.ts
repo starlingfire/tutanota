@@ -17,8 +17,8 @@ import { ThemeCustomizations } from "../../../ui/WhitelabelCustomizations"
 
 export type WhitelabelData = {
 	customTheme: ThemeCustomizations
-	whitelabelConfig: sysTypeRefs.WhitelabelConfig
-	whitelabelDomainInfo: sysTypeRefs.DomainInfo
+	whitelabelConfig: WhitelabelConfig
+	whitelabelDomainInfo: DomainInfo
 }
 export type WhitelabelThemeSettingsAttrs = {
 	whitelabelData: null | WhitelabelData
@@ -177,7 +177,7 @@ export class WhitelabelThemeSettings implements Component<WhitelabelThemeSetting
 		}
 	}
 
-	private saveCustomTheme(customTheme: ThemeCustomizations, whitelabelConfig: sysTypeRefs.WhitelabelConfig, whitelabelDomainInfo: sysTypeRefs.DomainInfo) {
+	private saveCustomTheme(customTheme: ThemeCustomizations, whitelabelConfig: WhitelabelConfig, whitelabelDomainInfo: DomainInfo) {
 		whitelabelConfig.jsonTheme = JSON.stringify(customTheme)
 		locator.entityClient.update(whitelabelConfig)
 		customTheme.themeId = whitelabelDomainInfo.domain

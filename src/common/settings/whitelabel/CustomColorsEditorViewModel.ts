@@ -21,8 +21,8 @@ export type CustomColor = {
 
 export class CustomColorsEditorViewModel {
 	private _customizations: ThemeCustomizations
-	private readonly _whitelabelConfig: sysTypeRefs.WhitelabelConfig
-	private readonly _whitelabelDomainInfo: sysTypeRefs.DomainInfo
+	private readonly _whitelabelConfig: WhitelabelConfig
+	private readonly _whitelabelDomainInfo: DomainInfo
 	private _sourceColor!: string
 	private _baseTheme!: BaseThemeId
 	private readonly _themeController: ThemeController
@@ -35,8 +35,8 @@ export class CustomColorsEditorViewModel {
 	constructor(
 		currentTheme: Theme,
 		themeCustomizations: ThemeCustomizations,
-		whitelabelConfig: sysTypeRefs.WhitelabelConfig,
-		whitelabelDomainInfo: sysTypeRefs.DomainInfo,
+		whitelabelConfig: WhitelabelConfig,
+		whitelabelDomainInfo: DomainInfo,
 		themeController: ThemeController,
 		entityClient: EntityClient,
 		loginController: LoginController,

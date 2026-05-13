@@ -88,14 +88,14 @@ o.spec("TutaSseFacade", () => {
 					matchers.argThat(async (opts: SseConnectOptions) => {
 						const actualUrl = opts.url
 						const actualBody: ServerModelUntypedInstance = JSON.parse(assertNotNull(actualUrl.searchParams.get("_body")))
-						const connectData = await nativeInstancePipeline.decryptAndMap(sysTypeRefs.SseConnectDataTypeRef, actualBody, null)
+						const connectData = await nativeInstancePipeline.decryptAndMap(SseConnectDataTypeRef, actualBody, null)
 						return (
 							actualUrl.origin === expectedUrl.origin &&
 							connectData.identifier === "id" &&
 							connectData.userIds.length === 1 &&
 							connectData.userIds[0].value === "userId" &&
 							deepEqual(opts.headers, {
-								v: sysTypeModels[sysTypeRefs.MissedNotificationTypeRef.typeId].version,
+								v: sysTypeModels[MissedNotificationTypeRef.typeId].version,
 								cv: env.versionNumber,
 							})
 						)
@@ -130,43 +130,43 @@ o.spec("TutaSseFacade", () => {
 		o.test("downloads and handles notification", async () => {
 			const headers: Record<string, string> = {
 				userIds: "userId",
-				v: sysTypeModels[sysTypeRefs.MissedNotificationTypeRef.typeId].version,
+				v: sysTypeModels[MissedNotificationTypeRef.typeId].version,
 				cv: env.versionNumber,
 			}
 			const sseInfo = setupSseInfo()
 			await sseFacade.connect()
-			const alarmNotification = sysTypeRefs.createAlarmNotification({
+			const alarmNotification = createAlarmNotification({
 				operation: OperationType.CREATE,
 				summary: "",
 				eventStart: new Date(),
 				eventEnd: new Date(),
-				alarmInfo: sysTypeRefs.createAlarmInfo({
+				alarmInfo: createAlarmInfo({
 					trigger: "",
 					alarmIdentifier: "",
-					calendarRef: sysTypeRefs.createCalendarEventRef({
+					calendarRef: createCalendarEventRef({
 						elementId: "",
 						listId: "",
 					}),
 				}),
 				repeatRule: null,
 				notificationSessionKeys: [
-					sysTypeRefs.createNotificationSessionKey({
+					createNotificationSessionKey({
 						pushIdentifier: ["pListId", "pElementId"],
 						pushIdentifierSessionEncSessionKey: stringToUtf8Uint8Array("sk"),
 					}),
 				],
 				user: "userId",
 			})
-			const notificationInfo = sysTypeRefs.createNotificationInfo({
+			const notificationInfo = createNotificationInfo({
 				_id: "notificationInfoId",
 				userId: "userId",
-				mailId: sysTypeRefs.createIdTupleWrapper({
+				mailId: createIdTupleWrapper({
 					listId: "mailListId",
 					listElementId: "mailElementId",
 				}),
 				mailAddress: "test@mail.address",
 			})
-			const missedNotification = sysTypeRefs.createMissedNotification({
+			const missedNotification = createMissedNotification({
 				_ownerEncSessionKey: null,
 				_ownerKeyVersion: null,
 				_kdfNonce: null,
@@ -178,7 +178,7 @@ o.spec("TutaSseFacade", () => {
 			})
 
 			const sk = aes256RandomKey()
-			const untypedInstance = await nativeInstancePipeline.mapAndEncrypt(sysTypeRefs.MissedNotificationTypeRef, missedNotification, sk)
+			const untypedInstance = await nativeInstancePipeline.mapAndEncrypt(MissedNotificationTypeRef, missedNotification, sk)
 			const jsonDefer = mockFetchRequest(fetch, "http://something.com/rest/sys/missednotification/aWQ", headers, 200, untypedInstance)
 
 			when(alarmStorage.getNotificationSessionKey(alarmNotification.notificationSessionKeys)).thenResolve({
@@ -215,22 +215,22 @@ o.spec("TutaSseFacade", () => {
 		})
 
 		o("handles alarm delete notification", async function () {
-			const missedNotification = createTestEntity(sysTypeRefs.MissedNotificationTypeRef, {
+			const missedNotification = createTestEntity(MissedNotificationTypeRef, {
 				_id: "id",
 				_permissions: "permissionsId",
 				alarmNotifications: [
-					createTestEntity(sysTypeRefs.AlarmNotificationTypeRef, {
+					createTestEntity(AlarmNotificationTypeRef, {
 						_id: "id",
 						operation: OperationType.DELETE,
-						alarmInfo: createTestEntity(sysTypeRefs.AlarmInfoTypeRef, {
+						alarmInfo: createTestEntity(AlarmInfoTypeRef, {
 							alarmIdentifier: "alarmId",
-							calendarRef: createTestEntity(sysTypeRefs.CalendarEventRefTypeRef, {
+							calendarRef: createTestEntity(CalendarEventRefTypeRef, {
 								listId: "listId",
 								elementId: "id",
 							}),
 						}),
 						notificationSessionKeys: [
-							createTestEntity(sysTypeRefs.NotificationSessionKeyTypeRef, {
+							createTestEntity(NotificationSessionKeyTypeRef, {
 								pushIdentifier: ["listId", "pid"],
 								pushIdentifierSessionEncSessionKey: stringToUtf8Uint8Array("dummy"),
 							}),
@@ -243,14 +243,14 @@ o.spec("TutaSseFacade", () => {
 			const sk = aes256RandomKey()
 			when(alarmStorage.getNotificationSessionKey(anything())).thenResolve({
 				sessionKey: sk,
-				notificationSessionKey: createTestEntity(sysTypeRefs.NotificationSessionKeyTypeRef, {
+				notificationSessionKey: createTestEntity(NotificationSessionKeyTypeRef, {
 					pushIdentifier: ["pushIdentifierList", "pid"],
 					pushIdentifierSessionEncSessionKey: stringToUtf8Uint8Array("dummy"),
 				}),
 			})
 			// casting here is fine, since we just want to mimic server response data
 			const untypedInstance = (await nativeInstancePipeline.mapAndEncrypt(
-				sysTypeRefs.MissedNotificationTypeRef,
+				MissedNotificationTypeRef,
 				missedNotification,
 				sk,
 			)) as unknown as ServerModelUntypedInstance
@@ -260,20 +260,20 @@ o.spec("TutaSseFacade", () => {
 		})
 
 		o("alarmnotification with unavailable pushIdentifierSessionKey", async function () {
-			const missedNotification = createTestEntity(sysTypeRefs.MissedNotificationTypeRef, {
+			const missedNotification = createTestEntity(MissedNotificationTypeRef, {
 				_id: "id",
 				_permissions: "permissionsId",
 				alarmNotifications: [
-					createTestEntity(sysTypeRefs.AlarmNotificationTypeRef, {
+					createTestEntity(AlarmNotificationTypeRef, {
 						_id: "id",
-						alarmInfo: createTestEntity(sysTypeRefs.AlarmInfoTypeRef, {
-							calendarRef: createTestEntity(sysTypeRefs.CalendarEventRefTypeRef, {
+						alarmInfo: createTestEntity(AlarmInfoTypeRef, {
+							calendarRef: createTestEntity(CalendarEventRefTypeRef, {
 								listId: "listId",
 								elementId: "id",
 							}),
 						}),
 						notificationSessionKeys: [
-							createTestEntity(sysTypeRefs.NotificationSessionKeyTypeRef, {
+							createTestEntity(NotificationSessionKeyTypeRef, {
 								pushIdentifier: ["listId", "pid"],
 								pushIdentifierSessionEncSessionKey: stringToUtf8Uint8Array("dummy"),
 							}),
@@ -287,7 +287,7 @@ o.spec("TutaSseFacade", () => {
 			when(alarmStorage.getNotificationSessionKey(anything())).thenResolve(null)
 			// casting here is fine, since we just want to mimic server response data
 			const untypedInstance = (await nativeInstancePipeline.mapAndEncrypt(
-				sysTypeRefs.MissedNotificationTypeRef,
+				MissedNotificationTypeRef,
 				missedNotification,
 				sk,
 			)) as unknown as ServerModelUntypedInstance
@@ -298,20 +298,20 @@ o.spec("TutaSseFacade", () => {
 		})
 
 		o("alarmnotification with corrupt fields", async function () {
-			const missedNotification = createTestEntity(sysTypeRefs.MissedNotificationTypeRef, {
+			const missedNotification = createTestEntity(MissedNotificationTypeRef, {
 				_id: "id",
 				_permissions: "permissionsId",
 				alarmNotifications: [
-					createTestEntity(sysTypeRefs.AlarmNotificationTypeRef, {
+					createTestEntity(AlarmNotificationTypeRef, {
 						_id: "id",
-						alarmInfo: createTestEntity(sysTypeRefs.AlarmInfoTypeRef, {
-							calendarRef: createTestEntity(sysTypeRefs.CalendarEventRefTypeRef, {
+						alarmInfo: createTestEntity(AlarmInfoTypeRef, {
+							calendarRef: createTestEntity(CalendarEventRefTypeRef, {
 								listId: "listId",
 								elementId: "id",
 							}),
 						}),
 						notificationSessionKeys: [
-							createTestEntity(sysTypeRefs.NotificationSessionKeyTypeRef, {
+							createTestEntity(NotificationSessionKeyTypeRef, {
 								pushIdentifier: ["listId", "pid"],
 								pushIdentifierSessionEncSessionKey: stringToUtf8Uint8Array("dummy"),
 							}),
@@ -324,7 +324,7 @@ o.spec("TutaSseFacade", () => {
 			const sk = aes256RandomKey()
 			when(alarmStorage.getNotificationSessionKey(anything())).thenResolve({
 				sessionKey: sk,
-				notificationSessionKey: createTestEntity(sysTypeRefs.NotificationSessionKeyTypeRef, {
+				notificationSessionKey: createTestEntity(NotificationSessionKeyTypeRef, {
 					pushIdentifier: ["pushIdentifierList", "pid"],
 					pushIdentifierSessionEncSessionKey: stringToUtf8Uint8Array("dummy"),
 				}),
@@ -335,12 +335,12 @@ o.spec("TutaSseFacade", () => {
 
 			// casting here is fine, since we just want to mimic server response data
 			const untypedInstance = (await nativeInstancePipeline.mapAndEncrypt(
-				sysTypeRefs.MissedNotificationTypeRef,
+				MissedNotificationTypeRef,
 				missedNotification,
 				sk,
 			)) as unknown as ServerModelUntypedInstance
-			const missedNotificationTypeModel = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.MissedNotificationTypeRef)
-			const alarmNotificationTypeModel = await typeModelResolver.resolveClientTypeReference(sysTypeRefs.AlarmNotificationTypeRef)
+			const missedNotificationTypeModel = await typeModelResolver.resolveClientTypeReference(MissedNotificationTypeRef)
+			const alarmNotificationTypeModel = await typeModelResolver.resolveClientTypeReference(AlarmNotificationTypeRef)
 			const anAttrId = assertNotNull(AttributeModel.getAttributeId(missedNotificationTypeModel, "alarmNotifications"))
 			const eventStartAttrId = assertNotNull(AttributeModel.getAttributeId(alarmNotificationTypeModel, "eventStart"))
 			downcast<Array<UntypedInstance>>(untypedInstance[anAttrId])[0][eventStartAttrId] = stringToBase64("newDate")
@@ -355,14 +355,14 @@ o.spec("TutaSseFacade", () => {
 			const newLastProcessedNotificationId = "newLastProcessedNotificationId"
 			const headers: Record<string, string> = {
 				userIds: "userId",
-				v: sysTypeModels[sysTypeRefs.MissedNotificationTypeRef.typeId].version,
+				v: sysTypeModels[MissedNotificationTypeRef.typeId].version,
 				cv: env.versionNumber,
 				lastProcessedNotificationId: previousLastProcessedNotificationId,
 			}
 			setupSseInfo()
 			when(sseStorage.getLastProcessedNotificationId()).thenResolve(previousLastProcessedNotificationId)
 
-			const missedNotification = sysTypeRefs.createMissedNotification({
+			const missedNotification = createMissedNotification({
 				_ownerEncSessionKey: null,
 				_ownerKeyVersion: null,
 				_kdfNonce: null,
@@ -374,7 +374,7 @@ o.spec("TutaSseFacade", () => {
 			})
 
 			const sk = aes256RandomKey()
-			const untypedInstance = await nativeInstancePipeline.mapAndEncrypt(sysTypeRefs.MissedNotificationTypeRef, missedNotification, sk)
+			const untypedInstance = await nativeInstancePipeline.mapAndEncrypt(MissedNotificationTypeRef, missedNotification, sk)
 
 			await sseFacade.connect()
 
@@ -453,7 +453,7 @@ o.spec("TutaSseFacade", () => {
 			const url = captor.values![1].url
 			const body = url.searchParams.get("_body")!
 
-			const instance = await nativeInstancePipeline.decryptAndMap(sysTypeRefs.SseConnectDataTypeRef, JSON.parse(body), null)
+			const instance = await nativeInstancePipeline.decryptAndMap(SseConnectDataTypeRef, JSON.parse(body), null)
 			o(instance.userIds.length).equals(1)
 			o(instance.userIds[0].value).equals("user1")
 		})

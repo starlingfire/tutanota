@@ -27,7 +27,7 @@ export class SecondFactorsEditForm {
 	_2FALineAttrs: TableLineAttrs[]
 
 	constructor(
-		private readonly user: LazyLoaded<sysTypeRefs.User>,
+		private readonly user: LazyLoaded<User>,
 		private readonly domainConfigProvider: DomainConfigProvider,
 		private readonly loginFacade: LoginFacade,
 		private askForPassword: boolean,
@@ -79,7 +79,7 @@ export class SecondFactorsEditForm {
 
 	async _updateSecondFactors(): Promise<void> {
 		const user = await this.user.getAsync()
-		const factors = await locator.entityClient.loadAll(sysTypeRefs.SecondFactorTypeRef, neverNull(user.auth).secondFactors)
+		const factors = await locator.entityClient.loadAll(SecondFactorTypeRef, neverNull(user.auth).secondFactors)
 		// If we have keys registered on multiple domains (read: whitelabel) then we display domain for each
 		const loginDomains = new Set<string>()
 
@@ -118,7 +118,7 @@ export class SecondFactorsEditForm {
 		m.redraw()
 	}
 
-	private formatSecondFactorName(factor: sysTypeRefs.SecondFactor, loginDomains: ReadonlySet<string>): string {
+	private formatSecondFactorName(factor: SecondFactor, loginDomains: ReadonlySet<string>): string {
 		const isU2F = factor.type === SecondFactorType.u2f || factor.type === SecondFactorType.webauthn
 		// we only show the domains when we have keys registered for different domains
 		const requiresDomainDisambiguation = isU2F && loginDomains.size > 1
@@ -160,7 +160,7 @@ export class SecondFactorsEditForm {
 		SecondFactorEditDialog.loadAndShow(locator.entityClient, this.user, token)
 	}
 
-	private removeSecondFactorWithPasswordCheck(secondFactorToRemove: sysTypeRefs.SecondFactor) {
+	private removeSecondFactorWithPasswordCheck(secondFactorToRemove: SecondFactor) {
 		const dialog = showRequestPasswordDialog({
 			action: async (passphrase) => {
 				let token = undefined
@@ -185,7 +185,7 @@ export class SecondFactorsEditForm {
 		})
 	}
 
-	private removeSecondFactor(secondFactorToRemove: sysTypeRefs.SecondFactor, token?: string) {
+	private removeSecondFactor(secondFactorToRemove: SecondFactor, token?: string) {
 		try {
 			let options = undefined
 			if (token) {
@@ -201,8 +201,8 @@ export class SecondFactorsEditForm {
 		}
 	}
 
-	entityEventReceived(update: entityUpdateUtils.EntityUpdateData): Promise<void> {
-		if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.SecondFactorTypeRef, update)) {
+	entityEventReceived(update: EntityUpdateData): Promise<void> {
+		if (isUpdateForTypeRef(SecondFactorTypeRef, update)) {
 			return this._updateSecondFactors()
 		} else {
 			return Promise.resolve()

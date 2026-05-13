@@ -253,7 +253,7 @@ export async function updatePaymentData(
 	confirmedCountry: countryList.Country | null,
 	isSignup: boolean,
 	price: string | null,
-	accountingInfo: sysTypeRefs.AccountingInfo,
+	accountingInfo: AccountingInfo,
 ): Promise<boolean> {
 	const paymentResult = await locator.customerFacade.updatePaymentData(paymentInterval, invoiceData, paymentData, confirmedCountry)
 	const statusCode = paymentResult.result
@@ -339,8 +339,8 @@ export async function updatePaymentData(
 /**
  * Displays a progress dialog that allows to cancel the verification and opens a new window to do the actual verification with the bank.
  */
-function verifyCreditCard(accountingInfo: sysTypeRefs.AccountingInfo, braintree3ds: sysTypeRefs.Braintree3ds2Request, price: string): Promise<boolean> {
-	return locator.entityClient.load(sysTypeRefs.InvoiceInfoTypeRef, neverNull(accountingInfo.invoiceInfo)).then((invoiceInfo) => {
+function verifyCreditCard(accountingInfo: AccountingInfo, braintree3ds: Braintree3ds2Request, price: string): Promise<boolean> {
+	return locator.entityClient.load(InvoiceInfoTypeRef, neverNull(accountingInfo.invoiceInfo)).then((invoiceInfo) => {
 		let invoiceInfoWrapper = {
 			invoiceInfo,
 		}
@@ -380,11 +380,11 @@ function verifyCreditCard(accountingInfo: sysTypeRefs.AccountingInfo, braintree3
 				exec: closeAction,
 				help: "close_alt",
 			})
-		let entityEventListener: entityUpdateUtils.EntityEventsListener = {
-			onEntityUpdatesReceived: (updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: Id) => {
+		let entityEventListener: EntityEventsListener = {
+			onEntityUpdatesReceived: (updates: ReadonlyArray<EntityUpdateData>, eventOwnerGroupId: Id) => {
 				return promiseMap(updates, (update) => {
-					if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.InvoiceInfoTypeRef, update)) {
-						return locator.entityClient.load(sysTypeRefs.InvoiceInfoTypeRef, update.instanceId).then((invoiceInfo) => {
+					if (isUpdateForTypeRef(InvoiceInfoTypeRef, update)) {
+						return locator.entityClient.load(InvoiceInfoTypeRef, update.instanceId).then((invoiceInfo) => {
 							invoiceInfoWrapper.invoiceInfo = invoiceInfo
 							if (!invoiceInfo.paymentErrorInfo) {
 								// user successfully verified the card
@@ -428,7 +428,7 @@ function verifyCreditCard(accountingInfo: sysTypeRefs.AccountingInfo, braintree3
 					}
 				}).then(noOp)
 			},
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		}
 
 		locator.eventController.addEntityListener(entityEventListener)

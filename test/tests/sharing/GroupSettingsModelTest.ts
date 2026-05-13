@@ -16,8 +16,8 @@ o.spec("GroupSettingsModel", function () {
 	let loginController: LoginController
 	let userController: Writeable<UserController>
 	let userSettingsGroupRoot: tutanotaTypeRefs.UserSettingsGroupRoot
-	let group: sysTypeRefs.Group
-	let groupInfo: sysTypeRefs.GroupInfo
+	let group: Group
+	let groupInfo: GroupInfo
 
 	const groupId = "groupId"
 	const ownerUserID: string = "userID"
@@ -33,13 +33,13 @@ o.spec("GroupSettingsModel", function () {
 		loginController = object()
 		userController = object()
 		userSettingsGroupRoot = createTestEntity(tutanotaTypeRefs.UserSettingsGroupRootTypeRef)
-		group = createTestEntity(sysTypeRefs.GroupTypeRef, { members: groupMembersListId, _id: groupId, user: ownerUserID })
-		groupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef, { name: groupName, group: groupId })
-		const ownerGroupMember = createTestEntity(sysTypeRefs.GroupMemberTypeRef, {
+		group = createTestEntity(GroupTypeRef, { members: groupMembersListId, _id: groupId, user: ownerUserID })
+		groupInfo = createTestEntity(GroupInfoTypeRef, { name: groupName, group: groupId })
+		const ownerGroupMember = createTestEntity(GroupMemberTypeRef, {
 			_id: [groupMembersListId, "groupMemberId1"],
 			userGroupInfo: ownerGroupInfoID,
 		})
-		const ownerGroupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef, { _id: ownerGroupInfoID })
+		const ownerGroupInfo = createTestEntity(GroupInfoTypeRef, { _id: ownerGroupInfoID })
 
 		entityRestClient.addElementInstances(group)
 		entityRestClient.addListInstances(groupInfo, ownerGroupMember, ownerGroupInfo)
@@ -53,14 +53,14 @@ o.spec("GroupSettingsModel", function () {
 
 	o.spec("getNameData", function () {
 		o.test("only returns one name when group is not shared", async function () {
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: ownerUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: ownerUserID })
 
 			const nameDataOutput = await groupSettingsModel.getGroupNameData(groupInfo)
 			o.check(nameDataOutput).deepEquals({ kind: "single", name: groupName })
 		})
 
 		o.test("only returns group name when the group is not shared and the custom name is empty", async function () {
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: ownerUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: ownerUserID })
 			userSettingsGroupRoot.groupSettings.push(
 				tutanotaTypeRefs.createGroupSettings({
 					group: groupId,
@@ -78,7 +78,7 @@ o.spec("GroupSettingsModel", function () {
 		o.test("returns both names when the group is not shared but there is custom name", async function () {
 			const customName = "Custom Name"
 
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: ownerUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: ownerUserID })
 			userSettingsGroupRoot.groupSettings.push(
 				tutanotaTypeRefs.createGroupSettings({
 					group: groupId,
@@ -99,13 +99,13 @@ o.spec("GroupSettingsModel", function () {
 		})
 
 		o.test("returns null custom name if there are no group settings", async function () {
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: ownerUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: ownerUserID })
 
-			const participantGroupMember = createTestEntity(sysTypeRefs.GroupMemberTypeRef, {
+			const participantGroupMember = createTestEntity(GroupMemberTypeRef, {
 				_id: [groupMembersListId, "groupMemberId"],
 				userGroupInfo: participantGroupInfoID,
 			})
-			const participantGroupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef, { _id: participantGroupInfoID })
+			const participantGroupInfo = createTestEntity(GroupInfoTypeRef, { _id: participantGroupInfoID })
 
 			entityRestClient.addListInstances(participantGroupMember, participantGroupInfo)
 
@@ -120,13 +120,13 @@ o.spec("GroupSettingsModel", function () {
 
 		o.test("returns custom name with shared group and editable if owner", async function () {
 			const groupSettingsName = "My Name"
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: ownerUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: ownerUserID })
 
-			const participantGroupMember = createTestEntity(sysTypeRefs.GroupMemberTypeRef, {
+			const participantGroupMember = createTestEntity(GroupMemberTypeRef, {
 				_id: [groupMembersListId, "groupMemberId"],
 				userGroupInfo: participantGroupInfoID,
 			})
-			const participantGroupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef, { _id: participantGroupInfoID })
+			const participantGroupInfo = createTestEntity(GroupInfoTypeRef, { _id: participantGroupInfoID })
 
 			userSettingsGroupRoot.groupSettings.push(
 				tutanotaTypeRefs.createGroupSettings({
@@ -150,13 +150,13 @@ o.spec("GroupSettingsModel", function () {
 
 		o.test("returns custom name with shared group and not editable if not owner", async function () {
 			const groupSettingsName = "My Name"
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: participantUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: participantUserID })
 
-			const participantGroupMember = createTestEntity(sysTypeRefs.GroupMemberTypeRef, {
+			const participantGroupMember = createTestEntity(GroupMemberTypeRef, {
 				_id: [groupMembersListId, "groupMemberId"],
 				userGroupInfo: participantGroupInfoID,
 			})
-			const participantGroupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef, { _id: participantGroupInfoID })
+			const participantGroupInfo = createTestEntity(GroupInfoTypeRef, { _id: participantGroupInfoID })
 
 			userSettingsGroupRoot.groupSettings.push(
 				tutanotaTypeRefs.createGroupSettings({
@@ -182,7 +182,7 @@ o.spec("GroupSettingsModel", function () {
 
 	o.spec("updateGroupNameData", function () {
 		o.test("When nameData is single, groupInfo is updated", async function () {
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: ownerUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: ownerUserID })
 
 			const newName = "newName"
 			const updateData: GroupNameData = { kind: "single", name: newName }
@@ -196,7 +196,7 @@ o.spec("GroupSettingsModel", function () {
 		})
 
 		o.test("When nameData is shared, and owner changes name groupInfo is updated", async function () {
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: ownerUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: ownerUserID })
 
 			const newName = "newName"
 			const updateData: GroupNameData = { kind: "shared", name: newName, editableName: true, customName: null }
@@ -210,7 +210,7 @@ o.spec("GroupSettingsModel", function () {
 		})
 
 		o.test("When nameData is shared, and owner can change groupInfo and groupSetting name at the same time", async function () {
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: ownerUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: ownerUserID })
 
 			const newName = "newName"
 			const newCustomName = "newCustomName"
@@ -231,7 +231,7 @@ o.spec("GroupSettingsModel", function () {
 		})
 
 		o.test("When nameData is shared, and owner changes name custom name groupSettings is updated", async function () {
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: ownerUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: ownerUserID })
 
 			const newName = "Custom name"
 			const updateData: GroupNameData = {
@@ -252,7 +252,7 @@ o.spec("GroupSettingsModel", function () {
 		})
 
 		o.test("When nameData is shared, and participant changes name custom name groupSettings is updated", async function () {
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: participantUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: participantUserID })
 
 			const newName = "Custom name"
 			const updateData: GroupNameData = {
@@ -273,7 +273,7 @@ o.spec("GroupSettingsModel", function () {
 		})
 
 		o.test("When nameData is shared, and participant changes name custom name existing groupSettings is updated", async function () {
-			userController.user = createTestEntity(sysTypeRefs.UserTypeRef, { _id: participantUserID })
+			userController.user = createTestEntity(UserTypeRef, { _id: participantUserID })
 
 			userSettingsGroupRoot.groupSettings.push(
 				tutanotaTypeRefs.createGroupSettings({

@@ -23,11 +23,11 @@ export class CalendarEventUpdateCoordinator {
 	private readonly fileIdToSkippedCalendarEventUpdates: Map<Id, CalendarEventUpdate> = new Map()
 
 	// create reference to the listener so it can be deleted from the event controller when the client stops being leader.
-	private readonly entityEventListener: entityUpdateUtils.EntityEventsListener = {
+	private readonly entityEventListener: EntityEventsListener = {
 		onEntityUpdatesReceived: (updates, eventOwnerGroupId) => {
 			return this.entityEventsReceived(updates, eventOwnerGroupId)
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 	constructor(
 		private readonly wsConnectivityModel: WebsocketConnectivityModel,
@@ -63,9 +63,9 @@ export class CalendarEventUpdateCoordinator {
 		}
 	}
 
-	public async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: Id) {
+	public async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>, eventOwnerGroupId: Id) {
 		for (const entityEventData of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(CalendarEventUpdateTypeRef, entityEventData) && entityEventData.operation === OperationType.CREATE) {
+			if (isUpdateForTypeRef(CalendarEventUpdateTypeRef, entityEventData) && entityEventData.operation === OperationType.CREATE) {
 				try {
 					const calendarEventUpdate = await this.entityClient.load(CalendarEventUpdateTypeRef, [
 						entityEventData.instanceListId!,
@@ -79,7 +79,7 @@ export class CalendarEventUpdateCoordinator {
 						throw e
 					}
 				}
-			} else if (entityUpdateUtils.isUpdateForTypeRef(FileTypeRef, entityEventData)) {
+			} else if (isUpdateForTypeRef(FileTypeRef, entityEventData)) {
 				// with a file update, the owner enc session key should be present now so we can try to process any skipped calendar event updates
 				// (see NoOwnerEncSessionKeyForCalendarEventError's comment)
 				const skippedCalendarEventUpdate = this.fileIdToSkippedCalendarEventUpdates.get(entityEventData.instanceId)

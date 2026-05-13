@@ -52,7 +52,7 @@ export async function loadUserExportData(
 	abortSignal?: AbortSignal,
 ): Promise<UserExportData[]> {
 	const customer = await logins.getUserController().reloadCustomer()
-	const groupsAdministeredByUser = await entityClient.loadAll(sysTypeRefs.GroupInfoTypeRef, customer.userGroups)
+	const groupsAdministeredByUser = await entityClient.loadAll(GroupInfoTypeRef, customer.userGroups)
 	const usedCustomerStorageCounterValues = await counterFacade.readAllCustomerCounterValues(CounterType.UserStorageLegacy, customer._id)
 
 	let isCancelled = false
@@ -68,7 +68,7 @@ export async function loadUserExportData(
 		}
 
 		const groups = await entityClient.loadMultiple(
-			sysTypeRefs.GroupTypeRef,
+			GroupTypeRef,
 			null,
 			infos.map((group) => group.group),
 		)

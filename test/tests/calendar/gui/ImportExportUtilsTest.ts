@@ -148,8 +148,8 @@ o.spec("ImportExportUtilsTest", function () {
 			eventA.repeatRule.advancedRules = [createTestEntity(tutanotaTypeRefs.AdvancedRepeatRuleTypeRef)]
 
 			eventB.repeatRule = clone(eventA.repeatRule)
-			eventB.repeatRule._type = sysTypeRefs.RepeatRuleTypeRef
-			eventB.repeatRule.advancedRules[0]._type = sysTypeRefs.CalendarAdvancedRepeatRuleTypeRef
+			eventB.repeatRule._type = RepeatRuleTypeRef
+			eventB.repeatRule.advancedRules[0]._type = CalendarAdvancedRepeatRuleTypeRef
 			o.check(eventHasSameFields(eventA, eventB)).equals(true)
 		})
 

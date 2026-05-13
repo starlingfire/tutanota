@@ -27,9 +27,9 @@ o.spec("BlobAccessTokenFacade", function () {
 	const archiveId = "archiveId1"
 	const blobId1 = "blobId1"
 	const blobs = [
-		createTestEntity(sysTypeRefs.BlobTypeRef, { archiveId, blobId: blobId1 }),
-		createTestEntity(sysTypeRefs.BlobTypeRef, { archiveId, blobId: "blobId2" }),
-		createTestEntity(sysTypeRefs.BlobTypeRef, { archiveId }),
+		createTestEntity(BlobTypeRef, { archiveId, blobId: blobId1 }),
+		createTestEntity(BlobTypeRef, { archiveId, blobId: "blobId2" }),
+		createTestEntity(BlobTypeRef, { archiveId }),
 	]
 	const now = DateTime.fromISO("2022-11-17T00:00:00")
 	const afterNow = now.plus({ minute: 1 })

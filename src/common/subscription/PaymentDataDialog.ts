@@ -26,7 +26,7 @@ function renderCCInput(ccViewModel: SimplifiedCreditCardViewModel): Children {
 
 function renderPaypalInput(
 	paypalButtonData: {
-		accountingInfo: sysTypeRefs.AccountingInfo
+		accountingInfo: AccountingInfo
 	},
 	payPalRequestUrl: LazyLoaded<string>,
 ): Children {
@@ -42,7 +42,7 @@ function renderPaypalInput(
 	})
 }
 
-function renderInvoiceInput(country: countryList.Country | null, accountingInfo: sysTypeRefs.AccountingInfo, isBusiness: boolean): Children {
+function renderInvoiceInput(country: countryList.Country | null, accountingInfo: AccountingInfo, isBusiness: boolean): Children {
 	return m(
 		".flex-center",
 		m(
@@ -77,12 +77,7 @@ function renderAccountBalanceInput(): Children {
 /**
  * @returns {boolean} true if the payment data update was successful
  */
-export async function show(
-	customer: sysTypeRefs.Customer,
-	accountingInfo: sysTypeRefs.AccountingInfo,
-	price: number,
-	defaultPaymentMethod: PaymentMethodType,
-): Promise<boolean> {
+export async function show(customer: Customer, accountingInfo: AccountingInfo, price: number, defaultPaymentMethod: PaymentMethodType): Promise<boolean> {
 	const paypalButtonData = { accountingInfo }
 	const payPalRequestUrl = getLazyLoadedPayPalUrl()
 	const invoiceData = {

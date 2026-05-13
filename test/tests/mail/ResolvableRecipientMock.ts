@@ -40,7 +40,7 @@ export class ResolvableRecipientMock implements ResolvableRecipient {
 		private internalAddresses: string[],
 		/** contacts that should be resolved as though they were found by the contact model */
 		private existingContacts: tutanotaTypeRefs.Contact[],
-		private user: sysTypeRefs.User,
+		private user: User,
 	) {
 		this.name = name ?? ""
 		this.type = type ?? (isTutaMailAddress(address) ? RecipientType.INTERNAL : RecipientType.UNKNOWN)

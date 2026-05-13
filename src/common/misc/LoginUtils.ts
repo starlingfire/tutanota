@@ -20,7 +20,7 @@ import { ApprovalStatus } from "@tutao/app-env"
 import { CacheMode } from "../../network/EntityRestClient"
 import { AvailablePlans, AvailablePlanType, NewBusinessPlans, SubscriptionType } from "@tutao/entities/sys"
 
-function getAccountAgeInMs(customer: sysTypeRefs.Customer) {
+function getAccountAgeInMs(customer: Customer) {
 	return new Date().getTime() - generatedIdToTimestamp(customer._id)
 }
 

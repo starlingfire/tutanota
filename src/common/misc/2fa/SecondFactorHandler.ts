@@ -42,20 +42,20 @@ export class SecondFactorHandler {
 		this.otherLoginListenerInitialized = true
 		this.eventController.addEntityListener({
 			onEntityUpdatesReceived: (updates) => this.entityEventsReceived(updates),
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		})
 	}
 
-	private async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) {
+	private async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>) {
 		for (const update of updates) {
 			const sessionId: IdTuple = [neverNull(update.instanceListId), update.instanceId]
 
-			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.SessionTypeRef, update)) {
+			if (isUpdateForTypeRef(SessionTypeRef, update)) {
 				if (update.operation === OperationType.CREATE) {
 					let session
 
 					try {
-						session = await this.entityClient.load(sysTypeRefs.SessionTypeRef, sessionId)
+						session = await this.entityClient.load(SessionTypeRef, sessionId)
 					} catch (e) {
 						if (e instanceof restError.NotFoundError) {
 							console.log("Failed to load session", e)
@@ -79,7 +79,7 @@ export class SecondFactorHandler {
 					let session
 
 					try {
-						session = await this.entityClient.load(sysTypeRefs.SessionTypeRef, sessionId)
+						session = await this.entityClient.load(SessionTypeRef, sessionId)
 					} catch (e) {
 						if (e instanceof restError.NotFoundError) {
 							console.log("Failed to load session", e)
@@ -112,7 +112,7 @@ export class SecondFactorHandler {
 		}
 	}
 
-	private showConfirmLoginDialog(session: sysTypeRefs.Session) {
+	private showConfirmLoginDialog(session: Session) {
 		let text: string
 
 		if (session.loginIpAddress) {
@@ -133,7 +133,7 @@ export class SecondFactorHandler {
 			},
 			okAction: async () => {
 				await this.loginFacade.authenticateWithSecondFactor(
-					sysTypeRefs.createSecondFactorAuthData({
+					createSecondFactorAuthData({
 						session: session._id,
 						type: null, // Marker for confirming another session
 						otpCode: null,
@@ -170,7 +170,7 @@ export class SecondFactorHandler {
 	/**
 	 * @inheritDoc
 	 */
-	async showSecondFactorAuthenticationDialog(sessionId: IdTuple, challenges: ReadonlyArray<sysTypeRefs.Challenge>, mailAddress: string | null) {
+	async showSecondFactorAuthenticationDialog(sessionId: IdTuple, challenges: ReadonlyArray<Challenge>, mailAddress: string | null) {
 		if (this.waitingForSecondFactorDialog) {
 			return
 		}

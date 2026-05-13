@@ -18,7 +18,7 @@ label: TranslationKey | lazy<string>,
 	maxWidth?: number,
 	class?: string,
 */
-export function showRejectedSendersInfoDialog(rejectedSender: sysTypeRefs.RejectedSender) {
+export function showRejectedSendersInfoDialog(rejectedSender: RejectedSender) {
 	const actionDialogProperties = {
 		title: "details_label",
 		child: {

@@ -41,7 +41,7 @@ o.spec("KeyVerificationFacadeTest", function () {
 			identifierType: PublicKeyIdentifierType.MAIL_ADDRESS,
 		}
 		maybeSignedPublicKey = {
-			signature: createTestEntity(sysTypeRefs.PublicKeySignatureTypeRef, { signature: object() }),
+			signature: createTestEntity(PublicKeySignatureTypeRef, { signature: object() }),
 			publicKey: object(),
 		}
 		trustDBEntry = {

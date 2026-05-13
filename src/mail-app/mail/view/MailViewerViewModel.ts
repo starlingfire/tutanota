@@ -175,10 +175,10 @@ export class MailViewerViewModel {
 		this.eventController.addEntityListener(this.entityListener)
 	}
 
-	private readonly entityListener: entityUpdateUtils.EntityEventsListener = {
-		onEntityUpdatesReceived: async (events: entityUpdateUtils.EntityUpdateData[]) => {
+	private readonly entityListener: EntityEventsListener = {
+		onEntityUpdatesReceived: async (events: EntityUpdateData[]) => {
 			for (const update of events) {
-				if (entityUpdateUtils.isUpdateForTypeRef(MailTypeRef, update)) {
+				if (isUpdateForTypeRef(MailTypeRef, update)) {
 					const { instanceListId, instanceId, operation } = update
 					if (operation === OperationType.UPDATE && isSameId(this.mail._id, [instanceListId, instanceId])) {
 						try {
@@ -195,7 +195,7 @@ export class MailViewerViewModel {
 				}
 			}
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.HIGH,
+		priority: OnEntityUpdateReceivedPriority.HIGH,
 	}
 
 	private async determineRelevantRecipient() {

@@ -24,7 +24,7 @@ o.spec("EventBusEventCoordinatorTest", () => {
 	let userId = "userId"
 	let userGroupId = "userGroupId"
 	let userGroupKeyVersion = "1"
-	let user: sysTypeRefs.User
+	let user: User
 	let userGroupKeyDistribution
 	let userFacade: UserFacade
 	let entityClient: EntityClient
@@ -39,21 +39,21 @@ o.spec("EventBusEventCoordinatorTest", () => {
 	let teamGroupIds: Id[]
 
 	o.beforeEach(function () {
-		user = createTestEntity(sysTypeRefs.UserTypeRef, {
-			userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, { group: userGroupId }),
+		user = createTestEntity(UserTypeRef, {
+			userGroup: createTestEntity(GroupMembershipTypeRef, { group: userGroupId }),
 			_id: userId,
 		})
 		userFacade = object()
 		when(userFacade.getUser()).thenReturn(user)
 		when(userFacade.getUserGroupId()).thenReturn(userGroupId)
 		entityClient = object()
-		const userGroup: sysTypeRefs.Group = object()
+		const userGroup: Group = object()
 		userGroup.currentKeys = object()
 		userGroup.groupKeyVersion = userGroupKeyVersion
-		when(entityClient.load(sysTypeRefs.GroupTypeRef, userGroupId)).thenResolve(userGroup)
-		when(entityClient.load(sysTypeRefs.UserTypeRef, userId)).thenResolve(user)
-		userGroupKeyDistribution = createTestEntity(sysTypeRefs.UserGroupKeyDistributionTypeRef, { _id: userGroupId })
-		when(entityClient.load(sysTypeRefs.UserGroupKeyDistributionTypeRef, userGroupId)).thenResolve(userGroupKeyDistribution)
+		when(entityClient.load(GroupTypeRef, userGroupId)).thenResolve(userGroup)
+		when(entityClient.load(UserTypeRef, userId)).thenResolve(user)
+		userGroupKeyDistribution = createTestEntity(UserGroupKeyDistributionTypeRef, { _id: userGroupId })
+		when(entityClient.load(UserGroupKeyDistributionTypeRef, userGroupId)).thenResolve(userGroupKeyDistribution)
 		mailFacade = object()
 		let lazyMailFacade: lazyAsync<MailFacade> = lazyMemoized(async () => mailFacade)
 		eventController = object()
@@ -183,16 +183,16 @@ o.spec("EventBusEventCoordinatorTest", () => {
 	})
 
 	o("updateUser and UserGroupKeyDistribution", async function () {
-		const updates: Array<entityUpdateUtils.EntityUpdateData> = [
+		const updates: Array<EntityUpdateData> = [
 			{
-				typeRef: sysTypeRefs.UserTypeRef,
+				typeRef: UserTypeRef,
 				instanceId: userId,
 				instanceListId: null,
 				operation: OperationType.UPDATE,
 				...noPatchesAndInstance,
 			},
 			{
-				typeRef: sysTypeRefs.UserGroupKeyDistributionTypeRef,
+				typeRef: UserGroupKeyDistributionTypeRef,
 				instanceId: userGroupId,
 				instanceListId: null,
 				operation: OperationType.CREATE,
@@ -209,9 +209,9 @@ o.spec("EventBusEventCoordinatorTest", () => {
 	})
 
 	o("updateUser only user update", async function () {
-		const updates: Array<entityUpdateUtils.EntityUpdateData> = [
+		const updates: Array<EntityUpdateData> = [
 			{
-				typeRef: sysTypeRefs.UserTypeRef,
+				typeRef: UserTypeRef,
 				instanceId: userId,
 				instanceListId: null,
 				operation: OperationType.UPDATE,
@@ -230,9 +230,9 @@ o.spec("EventBusEventCoordinatorTest", () => {
 	o("groupKeyUpdate", async function () {
 		const instanceListId = "updateListId"
 		const instanceId = "updateElementId"
-		const updates: Array<entityUpdateUtils.EntityUpdateData> = [
+		const updates: Array<EntityUpdateData> = [
 			{
-				typeRef: sysTypeRefs.GroupKeyUpdateTypeRef,
+				typeRef: GroupKeyUpdateTypeRef,
 				instanceListId,
 				instanceId,
 				operation: OperationType.CREATE,

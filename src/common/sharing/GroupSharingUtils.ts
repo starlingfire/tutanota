@@ -6,7 +6,7 @@ import { getDefaultSender, getSenderNameForUser, isAliasEnabledWithUser } from "
 import { PartialRecipient, Recipients, sysTypeRefs } from "../../meta"
 import { MailMethod } from "@tutao/entities/tutanota"
 
-export function sendShareNotificationEmail(sharedGroupInfo: sysTypeRefs.GroupInfo, recipients: Array<PartialRecipient>, texts: GroupSharingTexts) {
+export function sendShareNotificationEmail(sharedGroupInfo: GroupInfo, recipients: Array<PartialRecipient>, texts: GroupSharingTexts) {
 	locator.mailboxModel.getUserMailboxDetails().then((mailboxDetails) => {
 		const senderMailAddress = getDefaultSender(locator.logins, mailboxDetails)
 		const userName = getSenderNameForUser(mailboxDetails, locator.logins.getUserController())
@@ -36,7 +36,7 @@ export function sendShareNotificationEmail(sharedGroupInfo: sysTypeRefs.GroupInf
 	})
 }
 
-export function sendAcceptNotificationEmail(invitation: sysTypeRefs.ReceivedGroupInvitation, texts: GroupSharingTexts) {
+export function sendAcceptNotificationEmail(invitation: ReceivedGroupInvitation, texts: GroupSharingTexts) {
 	const to = [
 		{
 			name: invitation.inviterName,
@@ -58,7 +58,7 @@ export function sendAcceptNotificationEmail(invitation: sysTypeRefs.ReceivedGrou
 	)
 }
 
-export function sendRejectNotificationEmail(invitation: sysTypeRefs.ReceivedGroupInvitation, texts: GroupSharingTexts) {
+export function sendRejectNotificationEmail(invitation: ReceivedGroupInvitation, texts: GroupSharingTexts) {
 	const to = [
 		{
 			name: invitation.inviterName,

@@ -34,7 +34,7 @@ o.spec("FileControllerTest", function () {
 
 		o("should download non-legacy file natively using the blob service", async function () {
 			const transferId = "abcd" as TransferId
-			const blobs = [createTestEntity(sysTypeRefs.BlobTypeRef)]
+			const blobs = [createTestEntity(BlobTypeRef)]
 			const file = createTestEntity(tutanotaTypeRefs.FileTypeRef, {
 				blobs: blobs,
 				name: "test.txt",
@@ -61,7 +61,7 @@ o.spec("FileControllerTest", function () {
 		o.spec("download with connection errors", function () {
 			o("immediately no connection", async function () {
 				const testableFileController = new FileControllerNative(blobFacadeMock, fileAppMock)
-				const blobs = [createTestEntity(sysTypeRefs.BlobTypeRef)]
+				const blobs = [createTestEntity(BlobTypeRef)]
 				const file = createTestEntity(tutanotaTypeRefs.FileTypeRef, {
 					blobs: blobs,
 					name: "test.txt",
@@ -79,7 +79,7 @@ o.spec("FileControllerTest", function () {
 			})
 			o("connection lost after 1 already downloaded attachment- already downloaded attachments are processed", async function () {
 				const testableFileController = new FileControllerNative(blobFacadeMock, fileAppMock)
-				const blobs = [createTestEntity(sysTypeRefs.BlobTypeRef)]
+				const blobs = [createTestEntity(BlobTypeRef)]
 				const fileWorks = createTestEntity(tutanotaTypeRefs.FileTypeRef, {
 					blobs: blobs,
 					name: "works.txt",
@@ -124,7 +124,7 @@ o.spec("FileControllerTest", function () {
 		})
 
 		o("should download non-legacy file non-natively using the blob service", async function () {
-			const blobs = [createTestEntity(sysTypeRefs.BlobTypeRef)]
+			const blobs = [createTestEntity(BlobTypeRef)]
 			const file = createTestEntity(tutanotaTypeRefs.FileTypeRef, {
 				blobs: blobs,
 				name: "test.txt",

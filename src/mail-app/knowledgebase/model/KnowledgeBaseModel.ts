@@ -34,7 +34,7 @@ export class KnowledgeBaseModel {
 	_filterValue: string
 	readonly _eventController: EventController
 	readonly _entityClient: EntityClient
-	readonly _entityEventReceived: entityUpdateUtils.EntityEventsListener
+	readonly _entityEventReceived: EntityEventsListener
 	_groupInstances: Array<TemplateGroupInstance>
 	_initialized: LazyLoaded<KnowledgeBaseModel>
 	readonly userController: UserController
@@ -54,7 +54,7 @@ export class KnowledgeBaseModel {
 			onEntityUpdatesReceived: (updates) => {
 				return this._entityUpdate(updates)
 			},
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		}
 
 		this._eventController.addEntityListener(this._entityEventReceived)
@@ -218,9 +218,9 @@ export class KnowledgeBaseModel {
 		return !instance || !hasCapabilityOnGroup(this.userController.user, instance.group, ShareCapability.Write)
 	}
 
-	_entityUpdate(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	_entityUpdate(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		return promiseMap(updates, (update) => {
-			if (entityUpdateUtils.isUpdateForTypeRef(KnowledgeBaseEntryTypeRef, update)) {
+			if (isUpdateForTypeRef(KnowledgeBaseEntryTypeRef, update)) {
 				if (update.operation === OperationType.CREATE) {
 					return this._entityClient.load(KnowledgeBaseEntryTypeRef, [update.instanceListId, update.instanceId]).then((entry) => {
 						this._allEntries.insert(entry)

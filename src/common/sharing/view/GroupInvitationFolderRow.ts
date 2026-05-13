@@ -10,7 +10,7 @@ import { getMailAddressDisplayText } from "../../mailFunctionality/SharedMailUti
 import { sysTypeRefs } from "../../../meta"
 
 export type GroupInvitationFolderRowAttrs = {
-	invitation: sysTypeRefs.ReceivedGroupInvitation
+	invitation: ReceivedGroupInvitation
 	icon?: AllIcons
 }
 

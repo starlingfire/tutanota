@@ -55,7 +55,7 @@ export class KnowledgeBaseListView implements UpdatableSettingsViewer {
 		private readonly entityClient: EntityClient,
 		private readonly logins: LoginController,
 		private readonly templateGroupRoot: TemplateGroupRoot,
-		private readonly templateGroup: sysTypeRefs.Group,
+		private readonly templateGroup: Group,
 		private readonly updateDetailsViewer: (viewer: KnowledgeBaseSettingsDetailsViewer | null) => unknown,
 		private readonly focusDetailsViewer: () => unknown,
 	) {
@@ -160,9 +160,9 @@ export class KnowledgeBaseListView implements UpdatableSettingsViewer {
 		)
 	}
 
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<any> {
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>): Promise<any> {
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(KnowledgeBaseEntryTypeRef, update) && isSameId(this.getListId(), update.instanceListId)) {
+			if (isUpdateForTypeRef(KnowledgeBaseEntryTypeRef, update) && isSameId(this.getListId(), update.instanceListId)) {
 				await this.listModel.entityEventReceived(update.instanceListId, update.instanceId, update.operation)
 			}
 		}
@@ -246,7 +246,7 @@ export class KnowledgeBaseSettingsDetailsViewer implements UpdatableSettingsDeta
 		)
 	}
 
-	entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<any> {
+	entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>): Promise<any> {
 		return Promise.resolve()
 	}
 }

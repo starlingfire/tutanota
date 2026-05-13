@@ -261,7 +261,7 @@ o.spec("OfflineStorageDb", function () {
 
 			o.test("put calls the cache handler", async function () {
 				const user = createTestEntity(
-					sysTypeRefs.UserTypeRef,
+					UserTypeRef,
 					{
 						_id: userId,
 						_ownerGroup: "ownerGroup",
@@ -272,16 +272,16 @@ o.spec("OfflineStorageDb", function () {
 				user._original = structuredClone(user)
 				const storableUser = await toStorableInstance(user)
 
-				const userCacheHandler: CustomCacheHandler<sysTypeRefs.User> = object()
-				when(customCacheHandlerMap.get(sysTypeRefs.UserTypeRef)).thenReturn(userCacheHandler)
+				const userCacheHandler: CustomCacheHandler<User> = object()
+				when(customCacheHandlerMap.get(UserTypeRef)).thenReturn(userCacheHandler)
 
-				await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+				await storage.put(UserTypeRef, storableUser)
 				verify(userCacheHandler.onBeforeCacheUpdate?.(user))
 			})
 
 			o.test("putMultiple calls the cache handler", async function () {
 				const user = createTestEntity(
-					sysTypeRefs.UserTypeRef,
+					UserTypeRef,
 					{
 						_id: userId,
 						_ownerGroup: "ownerGroup",
@@ -292,16 +292,16 @@ o.spec("OfflineStorageDb", function () {
 				user._original = structuredClone(user)
 				const storableUser = await toStorableInstance(user)
 
-				const userCacheHandler: CustomCacheHandler<sysTypeRefs.User> = object()
-				when(customCacheHandlerMap.get(sysTypeRefs.UserTypeRef)).thenReturn(userCacheHandler)
+				const userCacheHandler: CustomCacheHandler<User> = object()
+				when(customCacheHandlerMap.get(UserTypeRef)).thenReturn(userCacheHandler)
 
-				await storage.putMultiple(sysTypeRefs.UserTypeRef, [storableUser])
+				await storage.putMultiple(UserTypeRef, [storableUser])
 				verify(userCacheHandler.onBeforeCacheUpdate?.(user))
 			})
 
 			o.test("deleteIfExists calls the cache handler", async function () {
 				const user = createTestEntity(
-					sysTypeRefs.UserTypeRef,
+					UserTypeRef,
 					{
 						_id: userId,
 						_ownerGroup: "ownerGroup",
@@ -310,19 +310,19 @@ o.spec("OfflineStorageDb", function () {
 				)
 				const storableUser = await toStorableInstance(user)
 
-				const userCacheHandler: CustomCacheHandler<sysTypeRefs.User> = object()
-				when(customCacheHandlerMap.get(sysTypeRefs.UserTypeRef)).thenReturn(userCacheHandler)
+				const userCacheHandler: CustomCacheHandler<User> = object()
+				when(customCacheHandlerMap.get(UserTypeRef)).thenReturn(userCacheHandler)
 
-				await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+				await storage.put(UserTypeRef, storableUser)
 
-				await storage.deleteIfExists(sysTypeRefs.UserTypeRef, null, userId)
+				await storage.deleteIfExists(UserTypeRef, null, userId)
 				verify(userCacheHandler.onBeforeCacheDeletion?.(userId))
 			})
 
 			o.spec("deleteAllOfType", function () {
 				o.test("calls the cache handler for element types", async function () {
 					const user = createTestEntity(
-						sysTypeRefs.UserTypeRef,
+						UserTypeRef,
 						{
 							_id: userId,
 							_ownerGroup: "ownerGroup",
@@ -331,14 +331,14 @@ o.spec("OfflineStorageDb", function () {
 					)
 					const storableUser = await toStorableInstance(user)
 
-					const userCacheHandler: CustomCacheHandler<sysTypeRefs.User> = object()
-					when(customCacheHandlerMap.get(sysTypeRefs.UserTypeRef)).thenReturn(userCacheHandler)
+					const userCacheHandler: CustomCacheHandler<User> = object()
+					when(customCacheHandlerMap.get(UserTypeRef)).thenReturn(userCacheHandler)
 
 					await storage.init({ userId, databaseKey, timeRangeDate, forceNewDatabase: false })
 
-					await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+					await storage.put(UserTypeRef, storableUser)
 
-					await storage.deleteAllOfType(sysTypeRefs.UserTypeRef)
+					await storage.deleteAllOfType(UserTypeRef)
 					verify(userCacheHandler.onBeforeCacheDeletion?.(userId))
 				})
 
@@ -391,7 +391,7 @@ o.spec("OfflineStorageDb", function () {
 
 				o.test("calls the cache handler for element types", async function () {
 					const user = createTestEntity(
-						sysTypeRefs.UserTypeRef,
+						UserTypeRef,
 						{
 							_id: userId,
 							_ownerGroup: groupId,
@@ -400,10 +400,10 @@ o.spec("OfflineStorageDb", function () {
 					)
 					const storableUser = await toStorableInstance(user)
 
-					const userCacheHandler: CustomCacheHandler<sysTypeRefs.User> = object()
-					when(customCacheHandlerMap.get(sysTypeRefs.UserTypeRef)).thenReturn(userCacheHandler)
+					const userCacheHandler: CustomCacheHandler<User> = object()
+					when(customCacheHandlerMap.get(UserTypeRef)).thenReturn(userCacheHandler)
 
-					await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+					await storage.put(UserTypeRef, storableUser)
 
 					await storage.deleteAllOwnedBy(groupId)
 					verify(userCacheHandler.onBeforeCacheDeletion?.(userId))
@@ -478,11 +478,11 @@ o.spec("OfflineStorageDb", function () {
 			o.spec("ElementType", function () {
 				o.test("deleteAllOfType", async function () {
 					const userId = "id1"
-					const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+					const user = createTestEntity(UserTypeRef, {
 						_id: userId,
 						_ownerGroup: "ownerGroup",
 						_permissions: "permissions",
-						userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+						userGroup: createTestEntity(GroupMembershipTypeRef, {
 							group: "groupId",
 							groupInfo: ["groupInfoListId", "groupInfoElementId"],
 							groupMember: ["groupMemberListId", "groupMemberElementId"],
@@ -495,17 +495,17 @@ o.spec("OfflineStorageDb", function () {
 
 					await storage.init({ userId, databaseKey, timeRangeDate, forceNewDatabase: false })
 
-					let storedUser = await storage.get(sysTypeRefs.UserTypeRef, null, userId)
+					let storedUser = await storage.get(UserTypeRef, null, userId)
 					o.check(storedUser).equals(null)
 
-					await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+					await storage.put(UserTypeRef, storableUser)
 
-					storedUser = await storage.get(sysTypeRefs.UserTypeRef, null, userId)
+					storedUser = await storage.get(UserTypeRef, null, userId)
 					o.check(storedUser!._id).equals(user._id)
 
-					await storage.deleteAllOfType(sysTypeRefs.UserTypeRef)
+					await storage.deleteAllOfType(UserTypeRef)
 
-					storedUser = await storage.get(sysTypeRefs.UserTypeRef, null, userId)
+					storedUser = await storage.get(UserTypeRef, null, userId)
 					o.check(storedUser).equals(null)
 				})
 
@@ -513,11 +513,11 @@ o.spec("OfflineStorageDb", function () {
 					const userId1 = "id1"
 					const userId2 = "id2"
 					const storableUsers = [
-						createTestEntity(sysTypeRefs.UserTypeRef, {
+						createTestEntity(UserTypeRef, {
 							_id: userId1,
 							_ownerGroup: "ownerGroup",
 							_permissions: "permissions",
-							userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+							userGroup: createTestEntity(GroupMembershipTypeRef, {
 								group: "groupId",
 								groupInfo: ["groupInfoListId", "groupInfoElementId"],
 								groupMember: ["groupMemberListId", "groupMemberElementId"],
@@ -526,11 +526,11 @@ o.spec("OfflineStorageDb", function () {
 							failedLogins: "failedLogins",
 							secondFactorAuthentications: "secondFactorAuthentications",
 						}),
-						createTestEntity(sysTypeRefs.UserTypeRef, {
+						createTestEntity(UserTypeRef, {
 							_id: userId2,
 							_ownerGroup: "ownerGroup",
 							_permissions: "permissions",
-							userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+							userGroup: createTestEntity(GroupMembershipTypeRef, {
 								group: "groupId",
 								groupInfo: ["groupInfoListId", "groupInfoElementId"],
 								groupMember: ["groupMemberListId", "groupMemberElementId"],
@@ -543,18 +543,12 @@ o.spec("OfflineStorageDb", function () {
 
 					await storage.init({ userId: userId1, databaseKey, timeRangeDate, forceNewDatabase: false })
 
-					let storedUsers = [
-						await storage.get(sysTypeRefs.UserTypeRef, null, userId1),
-						await storage.get(sysTypeRefs.UserTypeRef, null, userId2),
-					].filter((u) => u != null)
+					let storedUsers = [await storage.get(UserTypeRef, null, userId1), await storage.get(UserTypeRef, null, userId2)].filter((u) => u != null)
 					o(storedUsers).deepEquals([])
 
-					await storage.putMultiple(sysTypeRefs.UserTypeRef, await Promise.all(storableUsers.map(async (u) => await toStorableInstance(u))))
+					await storage.putMultiple(UserTypeRef, await Promise.all(storableUsers.map(async (u) => await toStorableInstance(u))))
 
-					storedUsers = [
-						assertNotNull(await storage.get(sysTypeRefs.UserTypeRef, null, userId1)),
-						assertNotNull(await storage.get(sysTypeRefs.UserTypeRef, null, userId2)),
-					]
+					storedUsers = [assertNotNull(await storage.get(UserTypeRef, null, userId1)), assertNotNull(await storage.get(UserTypeRef, null, userId2))]
 					o(storedUsers.map(removeOriginals)).deepEquals(storableUsers)
 				})
 			})
@@ -1059,7 +1053,7 @@ o.spec("OfflineStorageDb", function () {
 				await storage.put(tutanotaTypeRefs.MailDetailsBlobTypeRef, storableDetails)
 				const storableUser = await toStorableInstance(
 					createTestEntity(
-						sysTypeRefs.UserTypeRef,
+						UserTypeRef,
 						{
 							_id: userId,
 							_ownerGroup: "ownerGroup",
@@ -1068,7 +1062,7 @@ o.spec("OfflineStorageDb", function () {
 						{ populateAggregates: true },
 					),
 				)
-				await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+				await storage.put(UserTypeRef, storableUser)
 
 				const lowerMailSetEntryIdForRange = offsetMailSetEntryId(twoDaysBeforeTimeRangeDays, GENERATED_MIN_ID)
 				const upperMailSetEntryIdForRange = offsetMailSetEntryId(oneDayBeforeTimeRangeDays, GENERATED_MAX_ID)
@@ -1192,7 +1186,7 @@ o.spec("OfflineStorageDb", function () {
 				await storage.put(tutanotaTypeRefs.MailDetailsBlobTypeRef, storableDetails2)
 				const storableUser = await toStorableInstance(
 					createTestEntity(
-						sysTypeRefs.UserTypeRef,
+						UserTypeRef,
 						{
 							_id: userId,
 							_ownerGroup: "ownerGroup",
@@ -1201,7 +1195,7 @@ o.spec("OfflineStorageDb", function () {
 						{ populateAggregates: true },
 					),
 				)
-				await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+				await storage.put(UserTypeRef, storableUser)
 
 				// Here we clear the excluded data
 				await storage.clearExcludedData(timeRangeDate, userId)
@@ -1234,7 +1228,7 @@ o.spec("OfflineStorageDb", function () {
 				await storage.put(tutanotaTypeRefs.MailSetTypeRef, storableInbox)
 				const storableUser = await toStorableInstance(
 					createTestEntity(
-						sysTypeRefs.UserTypeRef,
+						UserTypeRef,
 						{
 							_id: userId,
 							_ownerGroup: "ownerGroup",
@@ -1243,7 +1237,7 @@ o.spec("OfflineStorageDb", function () {
 						{ populateAggregates: true },
 					),
 				)
-				await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+				await storage.put(UserTypeRef, storableUser)
 
 				await storage.setNewRangeForList(tutanotaTypeRefs.MailSetEntryTypeRef, entriesListId, lowerMailSetEntryIdForRange, upperMailSetEntryIdForRange)
 
@@ -1266,7 +1260,7 @@ o.spec("OfflineStorageDb", function () {
 
 				const storableUser = await toStorableInstance(
 					createTestEntity(
-						sysTypeRefs.UserTypeRef,
+						UserTypeRef,
 						{
 							_id: userId,
 							_ownerGroup: "ownerGroup",
@@ -1275,7 +1269,7 @@ o.spec("OfflineStorageDb", function () {
 						{ populateAggregates: true },
 					),
 				)
-				await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+				await storage.put(UserTypeRef, storableUser)
 
 				const entriesListId = "mailSetEntriesListIdRanges"
 				const lowerMailSetEntryIdForRange = offsetMailSetEntryId(oneDayAfterTimeRangeDays, GENERATED_MIN_ID)
@@ -1374,7 +1368,7 @@ o.spec("OfflineStorageDb", function () {
 				await storage.put(tutanotaTypeRefs.MailDetailsBlobTypeRef, storableDetailsBlob)
 				const storableUser = await toStorableInstance(
 					createTestEntity(
-						sysTypeRefs.UserTypeRef,
+						UserTypeRef,
 						{
 							_id: userId,
 							_ownerGroup: "ownerGroup",
@@ -1383,7 +1377,7 @@ o.spec("OfflineStorageDb", function () {
 						{ populateAggregates: true },
 					),
 				)
-				await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+				await storage.put(UserTypeRef, storableUser)
 
 				// Here we clear the excluded data
 				await storage.clearExcludedData(timeRangeDate, userId)
@@ -1475,7 +1469,7 @@ o.spec("OfflineStorageDb", function () {
 				await storage.put(tutanotaTypeRefs.MailDetailsBlobTypeRef, storableDetails)
 				const storableUser = await toStorableInstance(
 					createTestEntity(
-						sysTypeRefs.UserTypeRef,
+						UserTypeRef,
 						{
 							_id: userId,
 							_ownerGroup: "ownerGroup",
@@ -1484,7 +1478,7 @@ o.spec("OfflineStorageDb", function () {
 						{ populateAggregates: true },
 					),
 				)
-				await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+				await storage.put(UserTypeRef, storableUser)
 
 				// Here we clear the excluded data
 				await storage.clearExcludedData(timeRangeDate, userId)
@@ -1684,7 +1678,7 @@ o.spec("OfflineStorageDb", function () {
 				await storage.put(tutanotaTypeRefs.MailDetailsBlobTypeRef, await toStorableInstance(trashSubDetails))
 
 				const user = createTestEntity(
-					sysTypeRefs.UserTypeRef,
+					UserTypeRef,
 					{
 						_id: userId,
 						_ownerGroup: "ownerGroup",
@@ -1692,7 +1686,7 @@ o.spec("OfflineStorageDb", function () {
 					},
 					{ populateAggregates: true },
 				)
-				await storage.put(sysTypeRefs.UserTypeRef, await toStorableInstance(user))
+				await storage.put(UserTypeRef, await toStorableInstance(user))
 
 				// Here we clear the excluded data
 				await storage.clearExcludedData(timeRangeDate, userId)
@@ -1798,7 +1792,7 @@ o.spec("OfflineStorageDb", function () {
 					entries: inboxFolderEntriesId,
 				})
 				const user = createTestEntity(
-					sysTypeRefs.UserTypeRef,
+					UserTypeRef,
 					{
 						_id: userId,
 						_ownerGroup: "ownerGroup",
@@ -1806,7 +1800,7 @@ o.spec("OfflineStorageDb", function () {
 					},
 					{ populateAggregates: true },
 				)
-				await storage.put(sysTypeRefs.UserTypeRef, await toStorableInstance(user))
+				await storage.put(UserTypeRef, await toStorableInstance(user))
 				await storage.put(tutanotaTypeRefs.MailSetTypeRef, await toStorableInstance(inboxFolder))
 				await storage.put(tutanotaTypeRefs.MailTypeRef, await toStorableInstance(mailBefore))
 				await storage.put(tutanotaTypeRefs.MailTypeRef, await toStorableInstance(mailAfter))
@@ -1907,7 +1901,7 @@ o.spec("OfflineStorageDb", function () {
 					entries: inboxFolderEntriesId,
 				})
 				const user = createTestEntity(
-					sysTypeRefs.UserTypeRef,
+					UserTypeRef,
 					{
 						_id: userId,
 						_ownerGroup: "ownerGroup",
@@ -1915,7 +1909,7 @@ o.spec("OfflineStorageDb", function () {
 					},
 					{ populateAggregates: true },
 				)
-				await storage.put(sysTypeRefs.UserTypeRef, await toStorableInstance(user))
+				await storage.put(UserTypeRef, await toStorableInstance(user))
 				await storage.put(tutanotaTypeRefs.MailSetTypeRef, await toStorableInstance(inboxFolder))
 				await storage.put(tutanotaTypeRefs.MailTypeRef, await toStorableInstance(mailOneDayBefore))
 				await storage.put(tutanotaTypeRefs.MailTypeRef, await toStorableInstance(mailTwoDaysBefore))
@@ -2028,7 +2022,7 @@ o.spec("OfflineStorageDb", function () {
 					entries: inboxFolderEntriesId,
 				})
 				const user = createTestEntity(
-					sysTypeRefs.UserTypeRef,
+					UserTypeRef,
 					{
 						_id: userId,
 						_ownerGroup: "ownerGroup",
@@ -2036,7 +2030,7 @@ o.spec("OfflineStorageDb", function () {
 					},
 					{ populateAggregates: true },
 				)
-				await storage.put(sysTypeRefs.UserTypeRef, await toStorableInstance(user))
+				await storage.put(UserTypeRef, await toStorableInstance(user))
 				await storage.put(tutanotaTypeRefs.MailSetTypeRef, await toStorableInstance(inboxFolder))
 				await storage.put(tutanotaTypeRefs.MailSetEntryTypeRef, await toStorableInstance(mailSetEntryBefore))
 				await storage.put(tutanotaTypeRefs.MailSetEntryTypeRef, await toStorableInstance(mailSetEntryAfter))
@@ -2309,7 +2303,7 @@ o.spec("OfflineStorageDb", function () {
 
 			const storableUser = await toStorableInstance(
 				createTestEntity(
-					sysTypeRefs.UserTypeRef,
+					UserTypeRef,
 					{
 						_id: userId,
 						_ownerGroup: "ownerGroup",
@@ -2318,7 +2312,7 @@ o.spec("OfflineStorageDb", function () {
 					{ populateAggregates: true },
 				),
 			)
-			await storage.put(sysTypeRefs.UserTypeRef, storableUser)
+			await storage.put(UserTypeRef, storableUser)
 
 			// Here we clear the excluded data
 			await storage.clearExcludedData(timeRangeDate, userId)

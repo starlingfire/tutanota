@@ -8,13 +8,13 @@ import { sysServices, sysTypeRefs } from "../../meta"
 assertMainOrNode()
 
 export class DomainDnsStatus {
-	status: LazyLoaded<sysTypeRefs.CustomDomainCheckGetOut>
+	status: LazyLoaded<CustomDomainCheckGetOut>
 	domain: string
 
 	constructor(cleanDomainName: string, customerId?: Id) {
 		this.domain = cleanDomainName
 		this.status = new LazyLoaded(() => {
-			let data = sysTypeRefs.createCustomDomainCheckGetIn({
+			let data = createCustomDomainCheckGetIn({
 				domain: cleanDomainName,
 				customer: customerId ?? null,
 			})
@@ -22,7 +22,7 @@ export class DomainDnsStatus {
 		})
 	}
 
-	getLoadedCustomDomainCheckGetOut(): sysTypeRefs.CustomDomainCheckGetOut {
+	getLoadedCustomDomainCheckGetOut(): CustomDomainCheckGetOut {
 		return this.status.getLoaded()
 	}
 

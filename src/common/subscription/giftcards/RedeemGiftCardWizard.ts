@@ -48,11 +48,11 @@ class RedeemGiftCardModel {
 	credentialsMethod = GetCredentialsMethod.Signup
 
 	// accountingInfo is loaded after the user logs in, before redeeming the gift card
-	accountingInfo: sysTypeRefs.AccountingInfo | null = null
+	accountingInfo: AccountingInfo | null = null
 
 	constructor(
 		private readonly config: {
-			giftCardInfo: sysTypeRefs.GiftCardRedeemGetReturn
+			giftCardInfo: GiftCardRedeemGetReturn
 			key: string
 			premiumPrice: number
 			storedCredentials: ReadonlyArray<CredentialsInfo>
@@ -66,7 +66,7 @@ class RedeemGiftCardModel {
 		private readonly entityClient: EntityClient,
 	) {}
 
-	get giftCardInfo(): sysTypeRefs.GiftCardRedeemGetReturn {
+	get giftCardInfo(): GiftCardRedeemGetReturn {
 		return this.config.giftCardInfo
 	}
 
@@ -168,8 +168,8 @@ class RedeemGiftCardModel {
 
 		await this.secondFactorHandler.closeWaitingForSecondFactorDialog()
 		const customer = await this.logins.getUserController().reloadCustomer()
-		const customerInfo = await this.entityClient.load(sysTypeRefs.CustomerInfoTypeRef, customer.customerInfo)
-		this.accountingInfo = await this.entityClient.load(sysTypeRefs.AccountingInfoTypeRef, customerInfo.accountingInfo)
+		const customerInfo = await this.entityClient.load(CustomerInfoTypeRef, customer.customerInfo)
+		this.accountingInfo = await this.entityClient.load(AccountingInfoTypeRef, customerInfo.accountingInfo)
 
 		if (PaymentMethodType.AppStore === this.accountingInfo.paymentMethod) {
 			throw new UserError("redeemGiftCardWithAppStoreSubscription_msg")

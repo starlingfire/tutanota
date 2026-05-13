@@ -64,7 +64,7 @@ o.spec("MailIndexer", () => {
 	let indexer: MailIndexer
 	const userId = "userId1"
 	const mailGroup1 = "mailGroup1"
-	let user: sysTypeRefs.User
+	let user: User
 	o.beforeEach(function () {
 		infoMessageHandler = object()
 		entityMock = new EntityRestClientMock()
@@ -74,10 +74,10 @@ o.spec("MailIndexer", () => {
 		bulkMailLoader = new BulkMailLoader(entityClient, new EntityClient(entityMock, clientTypeModelResolver), mailFacade)
 		dateProvider = new FixedDateProvider(now)
 		backend = object()
-		user = createTestEntity(sysTypeRefs.UserTypeRef, {
+		user = createTestEntity(UserTypeRef, {
 			_id: userId,
 			memberships: [
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					group: mailGroup1,
 					groupType: GroupType.Mail,
 				}),
@@ -137,7 +137,7 @@ o.spec("MailIndexer", () => {
 			const rangeEnd2 = getDayShifted(new Date(rangeEnd), -1).getTime() - 60 * 60 * 1000
 			const rangeEndShifted2Days = getDayShifted(new Date(rangeEnd), -2).getTime()
 			const userId = "userId1"
-			let user: sysTypeRefs.User
+			let user: User
 			const mailGroup = "mail-group-id"
 			let mailbox: tutanotaTypeRefs.MailBox
 			let folder1: tutanotaTypeRefs.MailSet, folder2: tutanotaTypeRefs.MailSet
@@ -159,10 +159,10 @@ o.spec("MailIndexer", () => {
 				mailEntry4: tutanotaTypeRefs.MailSetEntry
 			// let transaction, core, indexer, db
 			o.beforeEach(() => {
-				user = createTestEntity(sysTypeRefs.UserTypeRef, {
+				user = createTestEntity(UserTypeRef, {
 					_id: userId,
 					memberships: [
-						createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+						createTestEntity(GroupMembershipTypeRef, {
 							group: mailGroup,
 							groupType: GroupType.Mail,
 						}),

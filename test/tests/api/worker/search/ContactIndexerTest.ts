@@ -15,7 +15,7 @@ o.spec("ContactIndexer", () => {
 	let userFacade: UserFacade
 	let backend: ContactIndexerBackend
 	let indexer: ContactIndexer
-	let user: sysTypeRefs.User
+	let user: User
 	let contactList: tutanotaTypeRefs.ContactList
 	const group = "my user's group"
 	const contactsListId = "my contact list"
@@ -24,11 +24,11 @@ o.spec("ContactIndexer", () => {
 		entityClient = object()
 		userFacade = object()
 		backend = object()
-		user = createTestEntity(sysTypeRefs.UserTypeRef)
+		user = createTestEntity(UserTypeRef)
 		contactList = createTestEntity(tutanotaTypeRefs.ContactListTypeRef)
 		contactList.contacts = contactsListId
 
-		user.userGroup = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, { group })
+		user.userGroup = createTestEntity(GroupMembershipTypeRef, { group })
 
 		when(userFacade.getLoggedInUser()).thenReturn(user)
 		when(entityClient.loadRoot(tutanotaTypeRefs.ContactListTypeRef, group)).thenResolve(contactList)
@@ -104,7 +104,7 @@ function createUpdate(
 	instanceListId: NonEmptyString,
 	instanceId: Id,
 	typeRef: TypeRef<any> = tutanotaTypeRefs.ContactTypeRef,
-): entityUpdateUtils.EntityUpdateData {
+): EntityUpdateData {
 	return {
 		operation: operation,
 		instanceId: instanceId,

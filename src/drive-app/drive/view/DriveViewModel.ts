@@ -197,7 +197,7 @@ export class DriveViewModel {
 			onEntityUpdatesReceived: async (events) => {
 				await this.entityEventsReceived(events)
 			},
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		})
 
 		this.uploadProgressListener.addUploadListener((info: UploadProgressInfo) => {
@@ -291,9 +291,9 @@ export class DriveViewModel {
 		},
 	)
 
-	private async entityEventsReceived(events: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) {
+	private async entityEventsReceived(events: ReadonlyArray<EntityUpdateData>) {
 		for (const update of events) {
-			if (entityUpdateUtils.isUpdateForTypeRef(driveTypeRefs.DriveFileRefTypeRef, update) && update.instanceListId === this.currentFolder?.folder.files) {
+			if (isUpdateForTypeRef(driveTypeRefs.DriveFileRefTypeRef, update) && update.instanceListId === this.currentFolder?.folder.files) {
 				if (update.operation === OperationType.DELETE) {
 					await this.listModel.deleteLoadedItem(update.instanceId)
 				}
@@ -306,15 +306,12 @@ export class DriveViewModel {
 						}
 					})
 				}
-			} else if (
-				entityUpdateUtils.isUpdateForTypeRef(driveTypeRefs.DriveFileTypeRef, update) ||
-				entityUpdateUtils.isUpdateForTypeRef(driveTypeRefs.DriveFolderTypeRef, update)
-			) {
+			} else if (isUpdateForTypeRef(driveTypeRefs.DriveFileTypeRef, update) || isUpdateForTypeRef(driveTypeRefs.DriveFolderTypeRef, update)) {
 				if (this.currentFolder == null) {
 					continue
 				}
 				if (update.operation === OperationType.UPDATE || update.operation === OperationType.CREATE) {
-					const item = await this.loadItem(entityUpdateUtils.isUpdateForTypeRef(driveTypeRefs.DriveFolderTypeRef, update) ? "folder" : "file", [
+					const item = await this.loadItem(isUpdateForTypeRef(driveTypeRefs.DriveFolderTypeRef, update) ? "folder" : "file", [
 						update.instanceListId,
 						update.instanceId,
 					])

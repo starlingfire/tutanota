@@ -23,7 +23,7 @@ export class CaptchaDialogViewModel {
 	public readonly audioCaptchaDescription: string
 	public readonly visualCaptchaDescription: string
 
-	constructor(audioChallenge: sysTypeRefs.CaptchaChallenge, visualChallenge: sysTypeRefs.CaptchaChallenge) {
+	constructor(audioChallenge: CaptchaChallenge, visualChallenge: CaptchaChallenge) {
 		this.imageData = `data:image/png;base64,${uint8ArrayToBase64(visualChallenge.challenge)}`
 		const audioBlob = new Blob([audioChallenge.challenge], { type: "audio/wav" })
 		this.audioBlobUrl = URL.createObjectURL(audioBlob)
@@ -79,11 +79,7 @@ export class CaptchaDialogViewModel {
 	}
 }
 
-export function showCaptchaDialog(
-	audioChallenge: sysTypeRefs.CaptchaChallenge,
-	visualChallenge: sysTypeRefs.CaptchaChallenge,
-	token: string,
-): Promise<string | null> {
+export function showCaptchaDialog(audioChallenge: CaptchaChallenge, visualChallenge: CaptchaChallenge, token: string): Promise<string | null> {
 	const viewModel = new CaptchaDialogViewModel(audioChallenge, visualChallenge)
 	return newPromise<string | null>((resolve, reject) => {
 		let dialog: Dialog
@@ -108,7 +104,7 @@ export function showCaptchaDialog(
 			locator.serviceExecutor
 				.post(
 					sysServices.RegistrationCaptchaService,
-					sysTypeRefs.createRegistrationCaptchaServiceData({
+					createRegistrationCaptchaServiceData({
 						token,
 						visualChallengeResponse: viewModel.getSelectedCaptchaType() === CaptchaType.Visual ? parsedInput : null,
 						audioChallengeResponse: viewModel.getSelectedCaptchaType() === CaptchaType.Audio ? parsedInput : null,

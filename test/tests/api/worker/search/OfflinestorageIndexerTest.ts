@@ -29,9 +29,9 @@ o.spec("OfflineStorageIndexer", () => {
 	})
 
 	o.spec("fullLoginInit", () => {
-		let user: sysTypeRefs.User
+		let user: User
 		o.beforeEach(() => {
-			user = createTestEntity(sysTypeRefs.UserTypeRef, {})
+			user = createTestEntity(UserTypeRef, {})
 			when(userFacade.getUser()).thenReturn(user)
 		})
 
@@ -50,7 +50,7 @@ o.spec("OfflineStorageIndexer", () => {
 			}
 			when(persistence.getIndexedGroups()).thenResolve([removedGroup, groupThatStays])
 			user.memberships.push(
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					group: groupThatStaysId,
 					groupType: groupThatStays.type,
 				}),
@@ -78,12 +78,12 @@ o.spec("OfflineStorageIndexer", () => {
 			}
 			when(persistence.getIndexedGroups()).thenResolve([groupThatStays])
 			user.memberships.push(
-				createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				createTestEntity(GroupMembershipTypeRef, {
 					group: groupThatStaysId,
 					groupType: groupThatStays.type,
 				}),
 			)
-			const addedGroupMembership = createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+			const addedGroupMembership = createTestEntity(GroupMembershipTypeRef, {
 				group: addedGroupId,
 				groupType: addedGroup.type,
 			})

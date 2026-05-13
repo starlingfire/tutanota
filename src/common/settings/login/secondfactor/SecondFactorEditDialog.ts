@@ -79,17 +79,12 @@ export class SecondFactorEditDialog {
 		}
 	}
 
-	finalize(user: sysTypeRefs.User): void {
+	finalize(user: User): void {
 		this.dialog.close()
 		RecoverCodeDialog.showRecoverCodeDialogAfterPasswordVerificationAndInfoDialog(user)
 	}
 
-	static async loadAndShow(
-		entityClient: EntityClient,
-		lazyUser: LazyLoaded<sysTypeRefs.User>,
-		token?: string,
-		attrs?: SecondFactorEditDialogAttrs,
-	): Promise<void> {
+	static async loadAndShow(entityClient: EntityClient, lazyUser: LazyLoaded<User>, token?: string, attrs?: SecondFactorEditDialogAttrs): Promise<void> {
 		const dialog: SecondFactorEditDialog = await showProgressDialog("pleaseWait_msg", this.loadWebauthnClient(entityClient, lazyUser, token, attrs))
 		dialog.dialog.show()
 	}
@@ -200,7 +195,7 @@ export class SecondFactorEditDialog {
 
 	private static async loadWebauthnClient(
 		entityClient: EntityClient,
-		lazyUser: LazyLoaded<sysTypeRefs.User>,
+		lazyUser: LazyLoaded<User>,
 		token?: string,
 		attrs?: SecondFactorEditDialogAttrs,
 	): Promise<SecondFactorEditDialog> {

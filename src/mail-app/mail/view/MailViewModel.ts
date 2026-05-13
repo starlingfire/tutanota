@@ -439,7 +439,7 @@ export class MailViewModel {
 	private readonly onceInit = lazyMemoized(() => {
 		this.eventController.addEntityListener({
 			onEntityUpdatesReceived: (updates, _, isInitialSyncDone) => this.entityEventsReceived(updates, isInitialSyncDone),
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.HIGH,
+			priority: OnEntityUpdateReceivedPriority.HIGH,
 		})
 	})
 
@@ -689,7 +689,7 @@ export class MailViewModel {
 		return movedMailIds.flat()
 	}
 
-	private async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, isInitialSyncDone: boolean) {
+	private async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>, isInitialSyncDone: boolean) {
 		// capturing the state so that if we switch mailSets, we won't run into race conditions
 		const folder = this._folder
 		const listModel = this.listModel
@@ -699,17 +699,17 @@ export class MailViewModel {
 		}
 
 		for (const update of updates) {
-			if (update.operation === OperationType.CREATE && entityUpdateUtils.isUpdateForTypeRef(ImportMailStateTypeRef, update)) {
+			if (update.operation === OperationType.CREATE && isUpdateForTypeRef(ImportMailStateTypeRef, update)) {
 				await this.deleteMailSetEntryRangeForImportTargetFolder(update)
 			} else if (update.operation === OperationType.UPDATE) {
-				if (entityUpdateUtils.isUpdateForTypeRef(MailTypeRef, update) && isSameId(this.stickyMailId, [update.instanceListId, update.instanceId])) {
+				if (isUpdateForTypeRef(MailTypeRef, update) && isSameId(this.stickyMailId, [update.instanceListId, update.instanceId])) {
 					const mailId: IdTuple = [update.instanceListId, update.instanceId]
 					const mail = await this.entityClient.load(MailTypeRef, mailId)
 					const folderForMail = this.mailModel.getMailFolderForMail(mail)
 					if (folderForMail && !this.didStickyMailChange(mailId, "after loading mail from cache on entity update")) {
 						this.setListId(folderForMail)
 					}
-				} else if (entityUpdateUtils.isUpdateForTypeRef(ImportMailStateTypeRef, update)) {
+				} else if (isUpdateForTypeRef(ImportMailStateTypeRef, update)) {
 					await this.deleteMailSetEntryRangeForImportTargetFolder(update)
 				}
 			}
@@ -732,7 +732,7 @@ export class MailViewModel {
 		await this.debouncedListModelReloadPromise
 	})
 
-	private async deleteMailSetEntryRangeForImportTargetFolder(update: entityUpdateUtils.EntityUpdateData) {
+	private async deleteMailSetEntryRangeForImportTargetFolder(update: EntityUpdateData) {
 		// We delete the range of MailSetEntries for the targetFolder entries list of the import.
 		// This makes sure, that we keep already downloaded MailSetEntries in cache, but still show all mails inside the targetFolder correctly.
 		// The MailIndexer is downloading the MailSetEntries and Mails corresponding to this import in background

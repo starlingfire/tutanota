@@ -12,11 +12,11 @@ import { PlanType } from "@tutao/entities/sys"
 assertMainOrNode()
 
 export class ManagedCustomerViewer implements UpdatableSettingsDetailsViewer {
-	constructor(public customerInfo: sysTypeRefs.CustomerInfo) {
+	constructor(public customerInfo: CustomerInfo) {
 		this.customerInfo = customerInfo
 	}
 
-	private getDisplayValueForPlan({ plan }: sysTypeRefs.CustomerInfo) {
+	private getDisplayValueForPlan({ plan }: CustomerInfo) {
 		return getDisplayNameOfPlanType(plan as PlanType)
 	}
 
@@ -53,5 +53,5 @@ export class ManagedCustomerViewer implements UpdatableSettingsDetailsViewer {
 		])
 	}
 
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>) {}
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>) {}
 }

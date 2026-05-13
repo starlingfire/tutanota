@@ -91,9 +91,9 @@ o.spec("GroupManagementFacadeTest", function () {
 
 	o("loadTeamGroupIds - success", async function () {
 		when(userFacade.getUser()).thenReturn(object())
-		when(entityClient.load(sysTypeRefs.CustomerTypeRef, anything())).thenResolve(object())
+		when(entityClient.load(CustomerTypeRef, anything())).thenResolve(object())
 		const teamGroupIds = ["teamGroup1", "teamGroup2"]
-		when(entityClient.loadAll(sysTypeRefs.GroupInfoTypeRef, anything())).thenResolve(teamGroupIds.map((group) => ({ group })) as sysTypeRefs.GroupInfo[])
+		when(entityClient.loadAll(GroupInfoTypeRef, anything())).thenResolve(teamGroupIds.map((group) => ({ group })) as GroupInfo[])
 
 		const result = await groupManagementFacade.loadTeamGroupIds()
 

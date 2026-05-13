@@ -150,8 +150,8 @@ export class MailListModel implements MailSetListModel {
 		(mails) => mails.map(({ mail }) => mail),
 	)
 
-	async handleEntityUpdate(update: entityUpdateUtils.EntityUpdateData) {
-		if (entityUpdateUtils.isUpdateForTypeRef(MailSetTypeRef, update)) {
+	async handleEntityUpdate(update: EntityUpdateData) {
+		if (isUpdateForTypeRef(MailSetTypeRef, update)) {
 			// If a label is modified, we want to update all mails that reference it, which requires linearly iterating
 			// through all mails. There are more efficient ways we could do this, such as by keeping track of each label
 			// we've retrieved from the database and just update that, but we want to avoid adding more maps that we
@@ -172,7 +172,7 @@ export class MailListModel implements MailSetListModel {
 					this._updateSingleMail(newMailEntry)
 				}
 			}
-		} else if (entityUpdateUtils.isUpdateForTypeRef(MailSetEntryTypeRef, update) && isSameId(this.mailSet.entries, update.instanceListId)) {
+		} else if (isUpdateForTypeRef(MailSetEntryTypeRef, update) && isSameId(this.mailSet.entries, update.instanceListId)) {
 			// Adding/removing to this list (MailSetEntry doesn't have any fields to update, so we don't need to handle this)
 			if (update.operation === OperationType.DELETE) {
 				const mail = this.getLoadedMailByMailSetId(update.instanceId)
@@ -190,7 +190,7 @@ export class MailListModel implements MailSetListModel {
 					})
 				}
 			}
-		} else if (entityUpdateUtils.isUpdateForTypeRef(MailTypeRef, update)) {
+		} else if (isUpdateForTypeRef(MailTypeRef, update)) {
 			// We only need to handle updates for Mail.
 			// Mail deletion will also be handled in MailSetEntry delete/create.
 			const mailItem = this.mailMap.get(update.instanceId)

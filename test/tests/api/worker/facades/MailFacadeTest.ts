@@ -495,14 +495,14 @@ o.spec("MailFacade test", function () {
 
 		function setUpMail(mailIndex: number, attachmentCount: number): tutanotaTypeRefs.Mail {
 			const mail = createTestEntity(tutanotaTypeRefs.MailTypeRef, {
-				bucketKey: createTestEntity(sysTypeRefs.BucketKeyTypeRef, {
+				bucketKey: createTestEntity(BucketKeyTypeRef, {
 					_id: `hey I'm an ID for bucket key #${mailIndex}`,
 				}),
 			})
-			const instanceSessionKeys: sysTypeRefs.InstanceSessionKey[] = []
+			const instanceSessionKeys: InstanceSessionKey[] = []
 			for (const attachmentIndex of lazyNumberRange(0, attachmentCount)) {
 				const attachmentId = sessionKeyId(mailIndex, attachmentIndex)
-				const instanceSessionKey = createTestEntity(sysTypeRefs.InstanceSessionKeyTypeRef, {
+				const instanceSessionKey = createTestEntity(InstanceSessionKeyTypeRef, {
 					instanceId: attachmentId,
 					symEncSessionKey: new Uint8Array([mailIndex, attachmentIndex, 3, 4]),
 					symKeyVersion: `${mailIndex}`,
@@ -700,49 +700,49 @@ o.spec("MailFacade test", function () {
 
 	o.spec("getAllMailAddressesForUser", function () {
 		o("getAllMailAddressesForUser returns all mail addresses from all mail groups", async function () {
-			const mailGroupInfoUser = createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+			const mailGroupInfoUser = createTestEntity(GroupInfoTypeRef, {
 				mailAddressAliases: [
-					createTestEntity(sysTypeRefs.MailAddressAliasTypeRef, { mailAddress: "user@tutanota.de", enabled: true }),
-					createTestEntity(sysTypeRefs.MailAddressAliasTypeRef, { mailAddress: "deactivated-alias@tutanota.de", enabled: false }),
-					createTestEntity(sysTypeRefs.MailAddressAliasTypeRef, {
+					createTestEntity(MailAddressAliasTypeRef, { mailAddress: "user@tutanota.de", enabled: true }),
+					createTestEntity(MailAddressAliasTypeRef, { mailAddress: "deactivated-alias@tutanota.de", enabled: false }),
+					createTestEntity(MailAddressAliasTypeRef, {
 						mailAddress: "activated-alias-alias@tutanota.de",
 						enabled: true,
 					}),
 				],
 			})
 
-			const user = createTestEntity(sysTypeRefs.UserTypeRef, {
+			const user = createTestEntity(UserTypeRef, {
 				memberships: [
-					createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+					createTestEntity(GroupMembershipTypeRef, {
 						groupType: GroupType.Mail,
 						groupInfo: ["groupInfoListId", "mailGroupInfoElementId"],
 					}),
-					createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+					createTestEntity(GroupMembershipTypeRef, {
 						groupType: GroupType.Mail,
 						groupInfo: ["groupInfoListId", "mailGroupInfoElementIdEmpty"],
 					}),
-					createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+					createTestEntity(GroupMembershipTypeRef, {
 						groupType: GroupType.Contact,
 						groupInfo: ["groupInfoListId", "contactGroupInfoElementId2"],
 					}),
 				],
-				userGroup: createTestEntity(sysTypeRefs.GroupMembershipTypeRef, {
+				userGroup: createTestEntity(GroupMembershipTypeRef, {
 					groupInfo: ["groupInfoListId", "userGroupElementId"],
 				}),
 			})
-			when(entityClient.load(sysTypeRefs.GroupInfoTypeRef, ["groupInfoListId", "userGroupElementId"])).thenResolve(mailGroupInfoUser)
-			const mailGroupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+			when(entityClient.load(GroupInfoTypeRef, ["groupInfoListId", "userGroupElementId"])).thenResolve(mailGroupInfoUser)
+			const mailGroupInfo = createTestEntity(GroupInfoTypeRef, {
 				mailAddressAliases: [
-					createTestEntity(sysTypeRefs.MailAddressAliasTypeRef, { mailAddress: "alias1-mail-group@tutanota.de", enabled: true }),
-					createTestEntity(sysTypeRefs.MailAddressAliasTypeRef, { mailAddress: "alias2-mail-group@tutanota.de", enabled: true }),
+					createTestEntity(MailAddressAliasTypeRef, { mailAddress: "alias1-mail-group@tutanota.de", enabled: true }),
+					createTestEntity(MailAddressAliasTypeRef, { mailAddress: "alias2-mail-group@tutanota.de", enabled: true }),
 				],
 			})
-			when(entityClient.load(sysTypeRefs.GroupInfoTypeRef, ["groupInfoListId", "mailGroupInfoElementId"])).thenResolve(mailGroupInfo)
+			when(entityClient.load(GroupInfoTypeRef, ["groupInfoListId", "mailGroupInfoElementId"])).thenResolve(mailGroupInfo)
 
-			const mailGroupInfoEmpty = createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+			const mailGroupInfoEmpty = createTestEntity(GroupInfoTypeRef, {
 				mailAddressAliases: [],
 			})
-			when(entityClient.load(sysTypeRefs.GroupInfoTypeRef, ["groupInfoListId", "mailGroupInfoElementIdEmpty"])).thenResolve(mailGroupInfoEmpty)
+			when(entityClient.load(GroupInfoTypeRef, ["groupInfoListId", "mailGroupInfoElementIdEmpty"])).thenResolve(mailGroupInfoEmpty)
 			const mailAliases = await facade.getAllMailAddressesForUser(user)
 
 			o(mailAliases).deepEquals([

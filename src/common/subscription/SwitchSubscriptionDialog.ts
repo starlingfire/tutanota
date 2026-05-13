@@ -53,9 +53,9 @@ export async function showSwitchDialog({
 	acceptedPlans,
 	reason,
 }: {
-	customer: sysTypeRefs.Customer
-	accountingInfo: sysTypeRefs.AccountingInfo
-	lastBooking: sysTypeRefs.Booking
+	customer: Customer
+	accountingInfo: AccountingInfo
+	lastBooking: Booking
 	acceptedPlans: readonly AvailablePlanType[]
 	reason: TranslationKey | null
 }): Promise<void> {
@@ -190,7 +190,7 @@ export async function showSwitchDialog({
 	return deferred.promise
 }
 
-async function onSwitchToFree(customer: sysTypeRefs.Customer, dialog: Dialog, currentPlanInfo: CurrentPlanInfo) {
+async function onSwitchToFree(customer: Customer, dialog: Dialog, currentPlanInfo: CurrentPlanInfo) {
 	if (isIOSApp()) {
 		// We want the user to disable renewal in AppStore before they try to downgrade on our side
 		const ownership = await locator.mobilePaymentsFacade.queryAppStoreSubscriptionOwnership(base64ToUint8Array(base64ExtToBase64(customer._id)))
@@ -210,7 +210,7 @@ async function onSwitchToFree(customer: sysTypeRefs.Customer, dialog: Dialog, cu
 	const reason = await showLeavingUserSurveyWizard(true, true)
 	const data =
 		reason.submitted && reason.category && reason.reason
-			? sysTypeRefs.createSurveyData({
+			? createSurveyData({
 					category: reason.category,
 					reason: reason.reason,
 					details: reason.details,
@@ -240,7 +240,7 @@ async function waitUntilRenewalDisabled() {
 }
 
 async function doSwitchToPaidPlan(
-	accountingInfo: sysTypeRefs.AccountingInfo,
+	accountingInfo: AccountingInfo,
 	newPaymentInterval: PaymentInterval,
 	targetSubscription: PlanType,
 	dialog: Dialog,
@@ -272,7 +272,7 @@ function createPlanButton(
 	targetSubscription: PlanType,
 	currentPlanInfo: CurrentPlanInfo,
 	newPaymentInterval: stream<PaymentInterval>,
-	accountingInfo: sysTypeRefs.AccountingInfo,
+	accountingInfo: AccountingInfo,
 	shouldApplyDiscount: boolean = false,
 ): lazy<PrimaryButtonAttrs> {
 	return () => ({
@@ -301,15 +301,15 @@ function createPlanButton(
 }
 
 /** deletes all template group on the customer account (after confirmation) */
-async function runTemplateCleanupFlow(customer: sysTypeRefs.Customer) {
+async function runTemplateCleanupFlow(customer: Customer) {
 	if (!(await Dialog.confirm("autoDeleteTemplateGroupsConfirmation_msg", "delete_action"))) {
 		return false
 	}
 
 	try {
-		const groupInfos: Array<sysTypeRefs.GroupInfo> = await locator.entityClient.loadAll(sysTypeRefs.GroupInfoTypeRef, customer.userGroups)
+		const groupInfos: Array<GroupInfo> = await locator.entityClient.loadAll(GroupInfoTypeRef, customer.userGroups)
 		const userGroupIds = groupInfos.map((groupInfo) => groupInfo.group)
-		const userGroups = await locator.entityClient.loadMultiple(sysTypeRefs.GroupTypeRef, null, userGroupIds)
+		const userGroups = await locator.entityClient.loadMultiple(GroupTypeRef, null, userGroupIds)
 		const userIds: Array<Id> = userGroups
 			.map((g) => g.user)
 			.filter((userId) => userId !== null)
@@ -317,7 +317,7 @@ async function runTemplateCleanupFlow(customer: sysTypeRefs.Customer) {
 		if (userIds.length < userGroups.length) {
 			console.error("customer.userGroups contains groups without user? customer: ", customer)
 		}
-		const users = await locator.entityClient.loadMultiple(sysTypeRefs.UserTypeRef, null, userIds)
+		const users = await locator.entityClient.loadMultiple(UserTypeRef, null, userIds)
 		const deletedTemplateGroups = new Set<string>()
 		for (const user of users) {
 			const templateMemberships = getUserGroupMemberships(user, GroupType.Template)
@@ -345,7 +345,7 @@ async function runTemplateCleanupFlow(customer: sysTypeRefs.Customer) {
  * @returns boolean true if we should re-try the switch, false if the customer cancelled the sub-flow or we can't handle
  * the issue automatically
  */
-export async function handleSwitchAccountPreconditionFailed(customer: sysTypeRefs.Customer, e: restError.PreconditionFailedError): Promise<boolean> {
+export async function handleSwitchAccountPreconditionFailed(customer: Customer, e: restError.PreconditionFailedError): Promise<boolean> {
 	const reason = e.data
 
 	if (reason == null) {
@@ -447,12 +447,8 @@ export async function handleSwitchAccountPreconditionFailed(customer: sysTypeRef
  * @param surveyData
  * @returns the new plan type after the attempt.
  */
-export async function tryDowngradePremiumToFree(
-	customer: sysTypeRefs.Customer,
-	currentPlanType: PlanType,
-	surveyData: sysTypeRefs.SurveyData | null,
-): Promise<PlanType> {
-	const switchAccountTypeData = sysTypeRefs.createSwitchAccountTypePostIn({
+export async function tryDowngradePremiumToFree(customer: Customer, currentPlanType: PlanType, surveyData: SurveyData | null): Promise<PlanType> {
+	const switchAccountTypeData = createSwitchAccountTypePostIn({
 		accountType: AccountType.FREE,
 		date: Const.CURRENT_DATE,
 		customer: customer._id,
@@ -483,8 +479,8 @@ export async function tryDowngradePremiumToFree(
 async function cancelSubscription(
 	dialog: Dialog,
 	currentPlanInfo: CurrentPlanInfo,
-	customer: sysTypeRefs.Customer,
-	surveyData: sysTypeRefs.SurveyData | null = null,
+	customer: Customer,
+	surveyData: SurveyData | null = null,
 ): Promise<PlanType> {
 	const confirmCancelSubscription = Dialog.confirm("unsubscribeConfirm_msg", "ok_action", () => {
 		return m(
@@ -529,7 +525,7 @@ async function switchSubscription(targetSubscription: PlanType, dialog: Dialog, 
 	}
 
 	try {
-		const postIn = sysTypeRefs.createSwitchAccountTypePostIn({
+		const postIn = createSwitchAccountTypePostIn({
 			accountType: AccountType.PAID,
 			plan: targetSubscription,
 			date: Const.CURRENT_DATE,

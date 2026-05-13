@@ -31,7 +31,7 @@ export function serializeCalendar(
 	versionNumber: string,
 	events: Array<{
 		event: CalendarEvent
-		alarms: Array<sysTypeRefs.UserAlarmInfo>
+		alarms: Array<UserAlarmInfo>
 	}>,
 	now: Date,
 	zone: string,
@@ -44,7 +44,7 @@ export function serializeCalendar(
 //
 
 /** importer internals exported for testing, should always be used through serializeCalendar */
-export function serializeEvent(event: CalendarEvent, alarms: Array<sysTypeRefs.UserAlarmInfo>, now: Date, timeZone: string): Array<string> {
+export function serializeEvent(event: CalendarEvent, alarms: Array<UserAlarmInfo>, now: Date, timeZone: string): Array<string> {
 	const repeatRule = event.repeatRule
 	const isAllDay = isAllDayEvent(event)
 	const localZone = getTimeZone()
@@ -90,7 +90,7 @@ export function serializeEvent(event: CalendarEvent, alarms: Array<sysTypeRefs.U
 		.concat("END:VEVENT")
 }
 
-function serializeAdvancedRepeatRules(advancedRules: sysTypeRefs.CalendarAdvancedRepeatRule[]): string {
+function serializeAdvancedRepeatRules(advancedRules: CalendarAdvancedRepeatRule[]): string {
 	let advancedRepeatRules = ""
 
 	if (isNotEmpty(advancedRules)) {
@@ -109,7 +109,7 @@ function serializeAdvancedRepeatRules(advancedRules: sysTypeRefs.CalendarAdvance
 }
 
 /** importer internals exported for testing */
-export function serializeRepeatRule(repeatRule: sysTypeRefs.RepeatRule | null, isAllDayEvent: boolean, localTimeZone: string) {
+export function serializeRepeatRule(repeatRule: RepeatRule | null, isAllDayEvent: boolean, localTimeZone: string) {
 	if (repeatRule) {
 		let endType = ""
 
@@ -159,7 +159,7 @@ export function serializeRepeatRule(repeatRule: sysTypeRefs.RepeatRule | null, i
 }
 
 /** importer internals exported for testing */
-export function serializeExcludedDates(excludedDates: sysTypeRefs.DateWrapper[], timeZone: string): string[] {
+export function serializeExcludedDates(excludedDates: DateWrapper[], timeZone: string): string[] {
 	if (excludedDates.length > 0) {
 		let dates = ""
 		for (let i = 0; i < excludedDates.length; i++) {
@@ -267,7 +267,7 @@ function wrapIntoCalendar(versionNumber: string, method: string, contents: Array
 	return value.join("\r\n")
 }
 
-function serializeAlarm(event: CalendarEvent, alarm: sysTypeRefs.UserAlarmInfo): Array<string> {
+function serializeAlarm(event: CalendarEvent, alarm: UserAlarmInfo): Array<string> {
 	// prettier-ignore
 	return [
 		"BEGIN:VALARM",

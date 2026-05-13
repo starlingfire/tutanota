@@ -65,9 +65,9 @@ export async function computePatchPayload(
 	typeModel: TypeModel,
 	typeReferenceResolver: ClientTypeReferenceResolver,
 	isNetworkDebuggingEnabled: boolean,
-): Promise<sysTypeRefs.PatchList> {
+): Promise<PatchList> {
 	const patches = await computePatches(originalInstance, currentInstance, currentUntypedInstance, typeModel, typeReferenceResolver, isNetworkDebuggingEnabled)
-	return sysTypeRefs.createPatchList({ patches: patches })
+	return createPatchList({ patches: patches })
 }
 
 // visible for testing
@@ -78,8 +78,8 @@ export async function computePatches(
 	typeModel: TypeModel,
 	typeReferenceResolver: ClientTypeReferenceResolver,
 	isNetworkDebuggingEnabled: boolean,
-): Promise<sysTypeRefs.Patch[]> {
-	let patches: sysTypeRefs.Patch[] = []
+): Promise<Patch[]> {
+	let patches: Patch[] = []
 	for (const [valueIdStr, modelValue] of Object.entries(typeModel.values)) {
 		if (IDENTITY_FIELDS.includes(modelValue.name) || modelValue.final) {
 			continue
@@ -99,7 +99,7 @@ export async function computePatches(
 				value = typeof modifiedUntypedValue === "object" ? JSON.stringify(modifiedUntypedValue) : modifiedUntypedValue
 			}
 			patches.push(
-				sysTypeRefs.createPatch({
+				createPatch({
 					attributePath: attributeIdStr,
 					value: value,
 					patchOperation: PatchOperationType.REPLACE,
@@ -170,7 +170,7 @@ export async function computePatches(
 				(!isEmpty(originalAggregatedEntities) && !isEmpty(modifiedAggregatedEntities) && isEmpty(commonItems))
 			) {
 				patches.push(
-					sysTypeRefs.createPatch({
+					createPatch({
 						attributePath: attributeIdStr,
 						value: JSON.stringify(modifiedAggregatedUntypedEntities),
 						patchOperation: PatchOperationType.REPLACE,
@@ -223,7 +223,7 @@ export async function computePatches(
 					(instance) => instance[assertNotNull(AttributeModel.getAttributeId(aggregateTypeModel, "_id"))] as Id,
 				)
 				patches.push(
-					sysTypeRefs.createPatch({
+					createPatch({
 						attributePath: attributeIdStr,
 						value: JSON.stringify(removedAggregateIds),
 						patchOperation: PatchOperationType.REMOVE_ITEM,
@@ -232,7 +232,7 @@ export async function computePatches(
 			}
 			if (addedItems.length > 0) {
 				patches.push(
-					sysTypeRefs.createPatch({
+					createPatch({
 						attributePath: attributeIdStr,
 						value: JSON.stringify(addedItems),
 						patchOperation: PatchOperationType.ADD_ITEM,
@@ -247,7 +247,7 @@ export async function computePatches(
 				!arrayEqualsWithPredicate(originalAggregatedEntities, modifiedAggregatedEntities, deepEqual)
 			) {
 				patches.push(
-					sysTypeRefs.createPatch({
+					createPatch({
 						attributePath: attributeIdStr,
 						value: JSON.stringify(modifiedAggregatedUntypedEntities),
 						patchOperation: PatchOperationType.REPLACE,
@@ -266,7 +266,7 @@ export async function computePatches(
 			if (modelAssociation.cardinality === Cardinality.Any) {
 				if (removedItems.length > 0) {
 					patches.push(
-						sysTypeRefs.createPatch({
+						createPatch({
 							attributePath: attributeIdStr,
 							value: JSON.stringify(removedItems),
 							patchOperation: PatchOperationType.REMOVE_ITEM,
@@ -275,7 +275,7 @@ export async function computePatches(
 				}
 				if (addedItems.length > 0) {
 					patches.push(
-						sysTypeRefs.createPatch({
+						createPatch({
 							attributePath: attributeIdStr,
 							value: JSON.stringify(addedItems),
 							patchOperation: PatchOperationType.ADD_ITEM,
@@ -284,7 +284,7 @@ export async function computePatches(
 				}
 			} else if (!deepEqual(originalAssociationValue, modifiedAssociationValue)) {
 				patches.push(
-					sysTypeRefs.createPatch({
+					createPatch({
 						attributePath: attributeIdStr,
 						value: JSON.stringify(modifiedAssociationValue),
 						patchOperation: PatchOperationType.REPLACE,

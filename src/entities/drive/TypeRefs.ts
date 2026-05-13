@@ -3,8 +3,8 @@ import { create, StrippedEntity } from "../../meta/EntityUtils.js"
 import { default as typeModels } from "./TypeModels.js"
 import * as sysTypeRefs from "../sys/TypeRefs.js"
 
-type Blob = sysTypeRefs.Blob
-type BlobReferenceTokenWrapper = sysTypeRefs.BlobReferenceTokenWrapper
+type Blob = Blob
+type BlobReferenceTokenWrapper = BlobReferenceTokenWrapper
 
 export const DriveFolderTypeRef: TypeRef<DriveFolder> = new TypeRef("drive", 0)
 

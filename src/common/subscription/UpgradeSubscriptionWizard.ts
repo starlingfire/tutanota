@@ -50,9 +50,9 @@ export type UpgradeSubscriptionData = {
 	targetPlanType: PlanType
 	price: SubscriptionPrice | null
 	nextYearPrice: SubscriptionPrice | null
-	accountingInfo: sysTypeRefs.AccountingInfo | null
+	accountingInfo: AccountingInfo | null
 	// not initially set for signup but loaded in InvoiceAndPaymentDataPage
-	customer: sysTypeRefs.Customer | null
+	customer: Customer | null
 	// not initially set for signup but loaded in InvoiceAndPaymentDataPage
 	newAccountData: NewAccountData | null
 	registrationDataId: string | null

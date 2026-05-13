@@ -434,9 +434,9 @@ export class SimplifiedCreditCardViewModel implements CCViewModel {
 		return CardSpecs[this.creditCardType].cvvName
 	}
 
-	getCreditCardData(): sysTypeRefs.CreditCard {
+	getCreditCardData(): CreditCard {
 		const expiration = getExpirationMonthAndYear(this._expirationDate)
-		let cc = sysTypeRefs.createCreditCard({
+		let cc = createCreditCard({
 			number: stripWhitespace(this._creditCardNumber),
 			cardHolderName: this._cardHolderName,
 			cvv: this._cvv,
@@ -446,7 +446,7 @@ export class SimplifiedCreditCardViewModel implements CCViewModel {
 		return cc
 	}
 
-	setCreditCardData(data: sysTypeRefs.CreditCard | null): void {
+	setCreditCardData(data: CreditCard | null): void {
 		if (data) {
 			this.creditCardNumber = data.number
 			this.cvv = data.cvv

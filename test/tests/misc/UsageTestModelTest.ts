@@ -93,7 +93,7 @@ o.spec("UsageTestModel", function () {
 			clientModelResolver,
 		)
 
-		replace(usageTestModel, "customerProperties", createTestEntity(sysTypeRefs.CustomerPropertiesTypeRef, { usageDataOptedOut: false }))
+		replace(usageTestModel, "customerProperties", createTestEntity(CustomerPropertiesTypeRef, { usageDataOptedOut: false }))
 		replace(userControllerMock, "userSettingsGroupRoot", createTestEntity(tutanotaTypeRefs.UserSettingsGroupRootTypeRef, { usageDataOptedIn: true }))
 	})
 
@@ -360,7 +360,7 @@ o.spec("UsageTestModel", function () {
 			})
 
 			o("nothing is stored if customer has opted out", async function () {
-				replace(usageTestModel, "customerProperties", createTestEntity(sysTypeRefs.CustomerPropertiesTypeRef, { usageDataOptedOut: true }))
+				replace(usageTestModel, "customerProperties", createTestEntity(CustomerPropertiesTypeRef, { usageDataOptedOut: true }))
 
 				usageTestModel.setStorageBehavior(StorageBehavior.Persist)
 

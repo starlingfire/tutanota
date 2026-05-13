@@ -29,7 +29,7 @@ o.spec("ConversationViewModel", function () {
 	let prefProvider: ConversationPrefProvider
 	let redraw: () => unknown
 	let loadingDefer: DeferredObject<void>
-	let eventCallback: entityUpdateUtils.EntityEventsListener
+	let eventCallback: EntityEventsListener
 	let canUseConversationView: boolean
 
 	const listId = "listId"

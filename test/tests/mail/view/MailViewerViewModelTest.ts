@@ -220,7 +220,7 @@ o.spec("MailViewerViewModel", function () {
 	o.spec("unsubscribe", function () {
 		function initUnsubscribeHeaders(headers: string) {
 			const viewModel = makeViewModelWithHeaders(headers)
-			const mailGroupInfo = createTestEntity(sysTypeRefs.GroupInfoTypeRef, {
+			const mailGroupInfo = createTestEntity(GroupInfoTypeRef, {
 				mailAddressAliases: [],
 				mailAddress: "ma@tuta.com",
 			})

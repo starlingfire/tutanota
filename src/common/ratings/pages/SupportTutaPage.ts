@@ -137,7 +137,7 @@ export class SupportTutaPage implements Component<SupportTutaPageAttrs> {
 		const customerInfo = await userController.loadCustomerInfo()
 		const customer = await userController.reloadCustomer()
 		const accountingInfo = await userController.loadAccountingInfo()
-		const bookings = await locator.entityClient.loadRange(sysTypeRefs.BookingTypeRef, assertNotNull(customerInfo.bookings).items, GENERATED_MAX_ID, 1, true)
+		const bookings = await locator.entityClient.loadRange(BookingTypeRef, assertNotNull(customerInfo.bookings).items, GENERATED_MAX_ID, 1, true)
 		const lastBooking = last(bookings)
 
 		const { showSwitchDialog } = await import("../../subscription/SwitchSubscriptionDialog.js")

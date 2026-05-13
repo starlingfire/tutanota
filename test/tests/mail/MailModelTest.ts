@@ -239,7 +239,7 @@ o.spec("MailModelTest", function () {
 		instanceListId: NonEmptyString
 		instanceId: Id
 		operation: OperationType
-	}): entityUpdateUtils.EntityUpdateData {
+	}): EntityUpdateData {
 		return {
 			typeRef: tutanotaTypeRefs.MailTypeRef,
 			operation,

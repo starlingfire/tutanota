@@ -155,13 +155,13 @@ export class CalendarSearchViewModel {
 		this.eventController.addEntityListener(this.entityEventsListener)
 	})
 
-	private readonly entityEventsListener: entityUpdateUtils.EntityEventsListener = {
+	private readonly entityEventsListener: EntityEventsListener = {
 		onEntityUpdatesReceived: async (updates) => {
 			for (const update of updates) {
 				await this.entityEventReceived(update)
 			}
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 
 	onNewUrl(args: Record<string, any>, requestedPath: string) {
@@ -422,8 +422,8 @@ export class CalendarSearchViewModel {
 		return encodeCalendarSearchKey(element)
 	}
 
-	private isPossibleABirthdayContactUpdate(update: entityUpdateUtils.EntityUpdateData): update is entityUpdateUtils.EntityUpdateData {
-		if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update)) {
+	private isPossibleABirthdayContactUpdate(update: EntityUpdateData): update is EntityUpdateData {
+		if (isUpdateForTypeRef(ContactTypeRef, update)) {
 			const { instanceListId, instanceId } = update
 			const encodedContactId = stringToBase64(`${instanceListId}/${instanceId}`)
 
@@ -433,8 +433,8 @@ export class CalendarSearchViewModel {
 		}
 	}
 
-	private isSelectedEventAnUpdatedBirthday(update: entityUpdateUtils.EntityUpdateData): boolean {
-		if (entityUpdateUtils.isUpdateForTypeRef(ContactTypeRef, update)) {
+	private isSelectedEventAnUpdatedBirthday(update: EntityUpdateData): boolean {
+		if (isUpdateForTypeRef(ContactTypeRef, update)) {
 			const { instanceListId, instanceId } = update
 			const encodedContactId = stringToBase64(`${instanceListId}/${instanceId}`)
 
@@ -449,10 +449,10 @@ export class CalendarSearchViewModel {
 		return false
 	}
 
-	private async entityEventReceived(update: entityUpdateUtils.EntityUpdateData): Promise<void> {
+	private async entityEventReceived(update: EntityUpdateData): Promise<void> {
 		const isPossibleABirthdayContactUpdate = this.isPossibleABirthdayContactUpdate(update)
 
-		if (!entityUpdateUtils.isUpdateForTypeRef(CalendarEventTypeRef, update) && !isPossibleABirthdayContactUpdate) {
+		if (!isUpdateForTypeRef(CalendarEventTypeRef, update) && !isPossibleABirthdayContactUpdate) {
 			return
 		}
 

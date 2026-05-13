@@ -387,7 +387,7 @@ o.spec("CalendarViewModel", function () {
 	})
 	o.spec("entityEventsReceived", function () {
 		o("transient event is removed on update", async function () {
-			const entityListeners: entityUpdateUtils.EntityEventsListener[] = []
+			const entityListeners: EntityEventsListener[] = []
 			const eventController: EventController = downcast({
 				addEntityListener(listener) {
 					entityListeners.push(listener)
@@ -412,7 +412,7 @@ o.spec("CalendarViewModel", function () {
 			await simulateEndDrag(originalDateForDraggedEvent, newData, viewModel)
 			o(viewModel.temporaryEvents.some((eventWrapper) => eventWrapper.event.uid === wrapperToDrag.event.uid)).equals(true)("Has transient event")
 			o(entityListeners.length).equals(1)("Listener was added")
-			const entityUpdate: entityUpdateUtils.EntityUpdateData = {
+			const entityUpdate: EntityUpdateData = {
 				typeRef: tutanotaTypeRefs.CalendarEventTypeRef,
 				instanceListId: getListId(wrapperToDrag.event) as NonEmptyString,
 				instanceId: getElementId(wrapperToDrag.event),
