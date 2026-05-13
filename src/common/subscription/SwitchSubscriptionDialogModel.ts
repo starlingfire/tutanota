@@ -1,7 +1,7 @@
 import { FeatureType } from "@tutao/app-env"
 import { asPaymentInterval, PaymentInterval } from "./utils/PriceUtils"
 import { isCustomizationEnabledForCustomer } from "../api/common/utils/CustomerUtils.js"
-import { sysTypeRefs } from "../../meta"
+import {} from "../../meta"
 import { BookingItemFeatureType, LegacyPlans, PlanType } from "@tutao/entities/sys"
 
 export type CurrentPlanInfo = {

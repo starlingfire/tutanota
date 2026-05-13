@@ -3,14 +3,12 @@ import { validateWebauthnDisplayName, WebauthnClient } from "../../../misc/2fa/w
 import type { TotpSecret } from "@tutao/crypto"
 import { assertNotNull, LazyLoaded, neverNull, singleAsync } from "@tutao/utils"
 import { TranslationKey } from "../../../../ui/utils/LanguageViewModel.js"
-import { SecondFactorType } from "@tutao/app-env"
-import { ProgrammingError } from "@tutao/app-env"
+import { isApp, ProgrammingError, SecondFactorType } from "@tutao/app-env"
 import { LoginFacade } from "../../../../base/facades/LoginFacade.js"
 import { UserError } from "../../../api/main/UserError.js"
 import { getHtmlSanitizer } from "../../../gui/utils/HtmlSanitizer.js"
 import QRCode from "qrcode-svg"
-import { sysTypeRefs } from "../../../../meta"
-import { isApp } from "@tutao/app-env"
+import { createSecondFactor, GroupInfoTypeRef, U2fRegisteredDevice, User } from "@tutao/entities/sys"
 
 export const enum VerificationStatus {
 	Initial = "Initial",

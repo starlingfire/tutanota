@@ -4,7 +4,7 @@ import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import * as restError from "@tutao/rest-client/error"
 import { UserError } from "../../common/api/main/UserError"
-import { clone, tutanotaTypeRefs } from "../../meta"
+import { clone } from "../../meta"
 
 export class KnowledgeBaseEditorModel {
 	title: Stream<string>

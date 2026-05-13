@@ -1,6 +1,24 @@
 import m, { Children, Component, Vnode } from "mithril"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
+import {
+	Contact,
+	ContactTypeRef,
+	ConversationEntry,
+	ConversationEntryTypeRef,
+	ConversationType,
+	createTranslationGetIn,
+	DataFile,
+	ExternalImageRule,
+	FileReference,
+	Mail,
+	MailboxProperties,
+	MailDetails,
+	MailMethod,
+	Recipients,
+	RecipientType,
+	TranslationService,
+} from "@tutao/entities/tutanota"
 import { Editor, ImagePasteEvent } from "../../../ui/editor/Editor"
 import {
 	InitAsResponseArgs,
@@ -16,6 +34,7 @@ import { checkApprovalStatus } from "../../../common/misc/LoginUtils"
 import { locator } from "../../../common/api/main/CommonLocator"
 import {
 	ALLOWED_IMAGE_FORMATS,
+	CancelledError,
 	FeatureType,
 	isApp,
 	isBrowser,
@@ -29,6 +48,7 @@ import {
 	UpgradePromptType,
 } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
+import { isOfflineError } from "@tutao/rest-client/error"
 import type { DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar"
 import { Button, ButtonColor, ButtonType } from "../../../ui/base/Button.js"
 import { attachDropdown, createDropdown, DropdownChildAttrs } from "../../../ui/base/Dropdown.js"
@@ -64,7 +84,6 @@ import { showMinimizedMailEditor } from "../view/MinimizedMailEditorOverlay"
 import { MinimizedMailEditorViewModel, SaveErrorReason, SaveStatus, SaveStatusEnum } from "../model/MinimizedMailEditorViewModel"
 import { fileListToArray } from "../../../ui/utils/FileUtils"
 import { parseMailtoUrl } from "../../../common/misc/parsing/MailAddressParser"
-import { CancelledError } from "@tutao/app-env"
 import { Shortcut } from "../../../ui/utils/KeyManager"
 import { showUserError } from "../../../common/misc/ErrorHandlerImpl"
 import { MailRecipientsTextField } from "../../contacts/view/MailRecipientsTextField.js"
@@ -109,25 +128,10 @@ import { showNotAvailableForFreeDialog } from "../../../common/misc/Subscription
 import { deviceConfig } from "../../../common/misc/DeviceConfig"
 import { showInfoSnackbar } from "../../../ui/base/SnackBar"
 import { loadMailDetails } from "../view/MailViewerUtils"
-import {
-	Contact,
-	ContactTypeRef,
-	ConversationEntry,
-	ConversationEntryTypeRef,
-	ConversationType,
-	createTranslationGetIn,
-	DataFile,
-	ExternalImageRule,
-	FileReference,
-	Mail,
-	MailDetails,
-	MailMethod,
-	RecipientType,
-} from "@tutao/entities/tutanota"
 import { isTutanotaFile } from "../../../entities/tutanota/Utils"
-import { isOfflineError } from "@tutao/rest-client/error"
 import { canSeeTutaLinks } from "../../../common/gui/base/TutaLinkUtils"
 import { Attachment } from "@tutao/oxmsg"
+import { createDataFile } from "../../../common/api/worker/utils/DataFile"
 
 // Interval where we save drafts locally.
 //
@@ -1763,7 +1767,7 @@ export async function writeInviteMail(referralLink: string) {
 		"{registrationLink}": referralLink,
 		"{username}": username,
 	})
-	const { invitationSubject } = await locator.serviceExecutor.get(tutanotaServices.TranslationService, createTranslationGetIn({ lang: lang.code }))
+	const { invitationSubject } = await locator.serviceExecutor.get(TranslationService, createTranslationGetIn({ lang: lang.code }))
 	const dialog = await newMailEditorFromTemplate(detailsProperties.mailboxDetails, {}, invitationSubject, body, [], false)
 	dialog?.show()
 }
@@ -1783,7 +1787,7 @@ export async function writeGiftCardMail(link: string, mailboxDetails?: MailboxDe
 		})
 		.split("\n")
 		.join("<br />")
-	const { giftCardSubject } = await locator.serviceExecutor.get(tutanotaServices.TranslationService, createTranslationGetIn({ lang: lang.code }))
+	const { giftCardSubject } = await locator.serviceExecutor.get(TranslationService, createTranslationGetIn({ lang: lang.code }))
 	locator
 		.sendMailModel(detailsProperties.mailboxDetails, detailsProperties.mailboxProperties)
 		.then((model) => model.initWithTemplate({}, giftCardSubject, appendEmailSignature(bodyText, locator.logins.getUserController().props), [], false))

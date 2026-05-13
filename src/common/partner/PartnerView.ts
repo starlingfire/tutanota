@@ -3,7 +3,7 @@ import { assertMainOrNode } from "@tutao/app-env"
 import { ColumnType, ViewColumn } from "../../ui/base/ViewColumn"
 import { ViewSlider } from "../../ui/nav/ViewSlider.js"
 import { SettingsFolder } from "../settings/SettingsFolder.js"
-import { AppHeaderAttrs, Header } from "../../ui/Header.js"
+import { AppHeaderAttrs } from "../../ui/Header.js"
 import { theme } from "../../ui/theme"
 import { locator } from "../api/main/CommonLocator"
 import type { NavButtonAttrs } from "../../ui/base/NavButton.js"
@@ -19,12 +19,12 @@ import { LoginController } from "../api/main/LoginController.js"
 import { BackgroundColumnLayout } from "../../ui/BackgroundColumnLayout.js"
 import { styles } from "../../ui/styles.js"
 import { MobileHeader } from "../../ui/MobileHeader.js"
-
+import { Header } from "@tutao/entities/tutanota"
 import { SettingsViewAttrs, UpdatableSettingsDetailsViewer, UpdatableSettingsViewer } from "../settings/Interfaces.js"
 import { DrawerMenuAttrs } from "../gui/nav/DrawerMenu"
 import { ManagedCustomerListView } from "./ManagedCustomersListView"
 import { Icons } from "../../ui/base/icons/Icons"
-import { entityUpdateUtils } from "../../meta"
+import { EntityEventsListener, EntityUpdateData, OnEntityUpdateReceivedPriority } from "../../instance-pipeline/EntityUpdateUtils"
 
 assertMainOrNode()
 

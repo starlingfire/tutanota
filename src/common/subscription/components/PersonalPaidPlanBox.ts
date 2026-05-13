@@ -11,14 +11,12 @@ import { Icon, IconSize } from "../../../ui/base/Icon.js"
 import { Icons } from "../../../ui/base/icons/Icons.js"
 import { TranslationKeyType } from "../../../ui/utils/TranslationKey.js"
 import { styles } from "../../../ui/styles.js"
-import { getFeaturePlaceholderReplacement } from "../utils/SubscriptionUtils.js"
+import { getFeaturePlaceholderReplacement, PlanTypeToName } from "../utils/SubscriptionUtils.js"
 import { PlanBadge } from "./PlanBadge.js"
 import { PlanConfig } from "./BusinessPlanContainer"
 import { boxShadowHigh } from "../../../ui/main-styles"
 import { DiscountDetail, getBorderColor, getBorderRadius, getBorderWidth, getCampaignTheme, getHasCampaign, PlanBoxPosition } from "../utils/PlanSelectorUtils"
 import { PromotionRibbon } from "./PromotionRibbon"
-import { PlanTypeToName } from "../../../meta"
-
 import { PlanType } from "@tutao/entities/sys"
 
 type PersonalPlanBoxAttrs = {

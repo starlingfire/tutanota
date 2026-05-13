@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
 import { _findMatchingRule, _matchesRegularExpression } from "../../../src/mail-app/mail/model/InboxRuleHandler.js"
-import { tutanotaTypeRefs } from "../../../src/meta"
+import {} from "../../../src/meta"
 import { EntityRestClientMock } from "../api/worker/rest/EntityRestClientMock.js"
 import { createTestEntity } from "../TestUtils.js"
 

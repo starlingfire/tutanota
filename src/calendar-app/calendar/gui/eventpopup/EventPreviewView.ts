@@ -1,4 +1,4 @@
-import { getAttendeeStatus, hasError, tutanotaTypeRefs } from "../../../../meta"
+import { getAttendeeStatus, hasError } from "../../../../meta"
 import m, { Children, Component, Vnode } from "mithril"
 import { AllIcons, Icon, IconSize } from "../../../../ui/base/Icon.js"
 import { theme } from "../../../../ui/theme.js"
@@ -26,7 +26,7 @@ import { font_size, px, size } from "../../../../ui/size.js"
 import { SearchToken } from "../../../../ui/utils/QueryTokenUtils"
 import { highlightTextInQueryAsChildren } from "../../../../ui/TextHighlightViewUtils"
 import { ExpandableTextArea, ExpandableTextAreaAttrs } from "../../../../ui/base/ExpandableTextArea.js"
-import { sysTypeRefs } from "../../../../meta"
+import {} from "../../../../meta"
 import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
 
 export type EventPreviewViewAttrs = {

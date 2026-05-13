@@ -1,7 +1,6 @@
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
 import { locator } from "../api/main/CommonLocator.js"
-import { sysServices } from "../../meta"
-import { sysTypeRefs } from "../../meta"
+import { AffiliatePartnerKpiService, AffiliatePartnerKpiServiceGetOut } from "@tutao/entities/sys"
 
 /**
  * Class containing state of the affiliate model.
@@ -24,7 +23,7 @@ export class AffiliateViewModel {
 
 	public async load() {
 		try {
-			this._data = await this.serviceExecutor.get(sysServices.AffiliatePartnerKpiService, null)
+			this._data = await this.serviceExecutor.get(AffiliatePartnerKpiService, null)
 		} finally {
 			this._isLoading = false
 		}

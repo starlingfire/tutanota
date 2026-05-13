@@ -20,7 +20,7 @@ import { createSystemMail } from "../../api/common/mail/CommonMailUtilsTest"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { aes256RandomKey } from "@tutao/crypto"
 import { assertNotNull } from "@tutao/utils"
-import { sysTypeRefs, tutanotaModelInfo, tutanotaTypeRefs } from "../../../../src/meta"
+import { tutanotaModelInfo } from "../../../../src"
 
 type UndiciFetch = typeof undiciFetch
 

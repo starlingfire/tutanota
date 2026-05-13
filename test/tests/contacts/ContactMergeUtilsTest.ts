@@ -20,7 +20,7 @@ import { downcast, neverNull } from "@tutao/utils"
 import { _contactToVCard } from "../../../src/mail-app/contacts/VCardExporter.js"
 import { birthdayToIsoDate } from "../../../src/common/api/common/utils/BirthdayUtils.js"
 import { createTestEntity } from "../TestUtils.js"
-import { tutanotaTypeRefs } from "../../../src/meta"
+import {} from "../../../src/meta"
 import { ContactComparisonResult, IndifferentContactComparisonResult } from "../../../src/app-env"
 import { ContactAddressType, ContactPhoneNumberType, ContactSocialType } from "../../../src/entities/tutanota"
 

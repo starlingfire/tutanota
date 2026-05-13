@@ -12,7 +12,7 @@ import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { completeSupportTutaStage, SupportTutaButtonType } from "../UserSatisfactionUtils.js"
 import { px } from "../../../ui/size.js"
 import { assertNotNull, last, neverNull } from "@tutao/utils"
-import { GENERATED_MAX_ID, sysTypeRefs } from "../../../meta"
+import { GENERATED_MAX_ID } from "../../../meta"
 import { getReferralLink, ReferralLinkViewer } from "../../misc/news/items/ReferralLinkViewer"
 import { LegacyPrivatePlans, NewPaidPlans, PlanType } from "@tutao/entities/sys"
 

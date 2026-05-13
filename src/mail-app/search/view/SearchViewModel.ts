@@ -6,20 +6,18 @@ import {
 	assertIsEntity,
 	assertIsEntity2,
 	elementIdPart,
-	entityUpdateUtils,
 	GENERATED_MAX_ID,
 	getElementId,
-	isPermanentDeleteAllowedForFolder,
 	isSameId,
 	isSameTypeRef,
 	ListElement,
 	ListElementEntity,
 	listIdPart,
+	OperationType,
 	sortCompareByReverseId,
-	tutanotaTypeRefs,
 	TypeRef,
-} from "../../../meta"
-import { FULL_INDEXED_TIMESTAMP, isAdminClient, isBrowser, Mode, NOTHING_INDEXED_TIMESTAMP, OperationType, ProgrammingError } from "@tutao/app-env"
+} from "@tutao/meta"
+import { FULL_INDEXED_TIMESTAMP, isAdminClient, isBrowser, NOTHING_INDEXED_TIMESTAMP, ProgrammingError } from "@tutao/app-env"
 import { ListLoadingState, ListState } from "../../../ui/base/List.js"
 import {
 	assertNotNull,
@@ -79,11 +77,12 @@ import { getStartOfTheWeekOffsetForUser } from "../../../common/misc/weekOffset"
 import { Indexer } from "../../workerUtils/index/Indexer"
 import { SearchToken } from "../../../ui/utils/QueryTokenUtils"
 import { isMailDeletable } from "../../mail/model/MailChecks"
-import { MailSetKind } from "@tutao/entities/tutanota"
+import { CalendarEvent, CalendarEventTypeRef, Contact, ContactTypeRef, Mail, MailSet, MailSetKind, MailTypeRef } from "@tutao/entities/tutanota"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "@tutao/instance-pipeline"
+import { isPermanentDeleteAllowedForFolder } from "../../mail/MailUtils"
 
 const SEARCH_PAGE_SIZE = 100
 
-type Mail = Mail
 export type SearchableTypes = Mail | Contact | CalendarEvent
 
 export enum PaidFunctionResult {

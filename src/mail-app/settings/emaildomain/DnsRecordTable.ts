@@ -1,7 +1,7 @@
 import { DnsRecordType } from "@tutao/app-env"
 import m, { Children } from "mithril"
 import { ColumnWidth, Table } from "../../../ui/base/Table.js"
-import { sysTypeRefs } from "../../../meta"
+import {} from "../../../meta"
 
 const enum ActualDnsRecordType {
 	MX = "MX",

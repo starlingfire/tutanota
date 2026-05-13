@@ -1,5 +1,5 @@
 import { NewsListItem } from "../NewsListItem.js"
-import { tutanotaTypeRefs } from "../../../../meta"
+import {} from "../../../../meta"
 import m, { Children } from "mithril"
 import { NewsModel } from "../NewsModel.js"
 import { NativePushServiceApp } from "../../../native/NativePushServiceApp.js"

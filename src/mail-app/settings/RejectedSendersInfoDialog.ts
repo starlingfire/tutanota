@@ -1,7 +1,7 @@
 import m from "mithril"
 import { LegacyTextField } from "../../ui/base/LegacyTextField.js"
 import { Dialog } from "../../ui/base/Dialog"
-import { sysTypeRefs } from "../../meta"
+import { RejectedSender } from "@tutao/entities/sys"
 
 /*
 label: TranslationKey | lazy<string>,

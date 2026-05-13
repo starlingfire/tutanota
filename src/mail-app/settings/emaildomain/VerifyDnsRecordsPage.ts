@@ -16,7 +16,7 @@ import { DnsRecordTable } from "./DnsRecordTable.js"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { MoreInfoLink } from "../../../common/misc/news/MoreInfoLink.js"
 import { Icons } from "../../../ui/base/icons/Icons"
-import { assertEnumValue, sysTypeRefs } from "../../../meta"
+import { assertEnumValue } from "../../../meta"
 
 assertMainOrNode()
 

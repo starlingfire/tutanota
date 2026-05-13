@@ -5,7 +5,7 @@ import { EndType, RepeatPeriod } from "../../../../src/app-env"
 import { createTestEntity } from "../../TestUtils.js"
 import { CalendarEventWhenModel, getDefaultEndCountValue } from "../../../../src/calendar-app/calendar/gui/eventeditor-model/CalendarEventWhenModel.js"
 import { Time } from "../../../../src/common/calendar/date/Time.js"
-import { sysTypeRefs, tutanotaTypeRefs } from "../../../../src/meta"
+import {} from "../../../../src"
 
 o.spec("CalendarEventWhenModel", function () {
 	const getModelBerlin = (initialValues: Partial<tutanotaTypeRefs.CalendarEvent>) => new CalendarEventWhenModel(initialValues, "Europe/Berlin", noOp)

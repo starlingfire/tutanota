@@ -1,4 +1,4 @@
-import { GENERATED_MAX_ID, sysTypeRefs } from "../../meta"
+import { GENERATED_MAX_ID } from "../../meta"
 import { HtmlEditor } from "../../ui/editor/HtmlEditor.js"
 import { InfoLink, lang, languages } from "../../ui/utils/LanguageViewModel.js"
 import stream from "mithril/stream"

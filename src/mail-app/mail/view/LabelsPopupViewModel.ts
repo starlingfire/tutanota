@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "../../../meta"
+import {} from "../../../meta"
 import { LabelState } from "../model/MailModel"
 import { MAX_LABELS_PER_MAIL } from "@tutao/app-env"
 import { getElementId } from "../../../meta"

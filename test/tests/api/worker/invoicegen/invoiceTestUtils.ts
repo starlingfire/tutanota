@@ -1,5 +1,5 @@
 import { createTestEntity } from "../../../TestUtils.js"
-import { sysTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src/meta"
 
 /**
  * Produces a bulk list of mocked InvoiceItems

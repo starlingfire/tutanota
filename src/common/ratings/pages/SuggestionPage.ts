@@ -11,7 +11,7 @@ import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { noOp } from "@tutao/utils"
 import { client } from "../../../app-env/boot/ClientDetector.js"
 import { SURVEY_VERSION_NUMBER } from "../../subscription/LeavingUserSurveyConstants"
-import { sysTypeRefs } from "../../../meta"
+import {} from "../../../meta"
 import { DynamicColorSvg } from "../../../ui/base/DynamicColorSvg.js"
 
 interface SuggestionPageAttrs {

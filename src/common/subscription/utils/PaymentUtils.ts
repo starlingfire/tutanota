@@ -17,7 +17,7 @@ import { DefaultAnimationTime } from "../../../ui/animation/Animations"
 import m from "mithril"
 import { Button, ButtonType } from "../../../ui/base/Button"
 
-import { entityUpdateUtils, PaymentData, sysTypeRefs } from "../../../meta"
+import { PaymentData } from "../../../meta"
 import { PaymentMethodType, PlanType } from "@tutao/entities/sys"
 
 export function isOnAccountAllowed(country: countryList.Country | null, accountingInfo: AccountingInfo, isBusiness: boolean): boolean {

@@ -7,7 +7,7 @@ import { formatEventTime, getDisplayEventTitle } from "../gui/CalendarGuiUtils.j
 import { LegacyCalendarEventBubble } from "./LegacyCalendarEventBubble"
 import { px } from "../../../ui/size"
 import { normalizeColorHex } from "../../../ui/base/GuiUtils"
-import { sysTypeRefs } from "../../../meta"
+import {} from "../../../meta"
 
 export type LegacyContinuingCalendarEventBubbleAttrs = {
 	eventWrapper: EventWrapper

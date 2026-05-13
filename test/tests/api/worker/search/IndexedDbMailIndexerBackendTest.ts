@@ -16,7 +16,7 @@ import { AttributeHandler, SearchIndexEntry } from "../../../../../src/common/ap
 import { Metadata } from "../../../../../src/common/api/worker/search/IndexTables"
 import { _createNewIndexUpdate, typeRefToTypeInfo } from "../../../../../src/common/api/common/utils/IndexUtils"
 import { assertNotNull } from "@tutao/utils"
-import { tutanotaTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src/meta"
 
 o.spec("IndexedDbMailIndexerBackend", () => {
 	let core: IndexerCore

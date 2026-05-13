@@ -4,7 +4,7 @@ import { KeyVersion } from "@tutao/utils"
 import { PublicKeyIdentifierType } from "@tutao/app-env"
 import { createTestEntity } from "../../../TestUtils"
 import { MaybeSignedPublicKey, PublicEncryptionKeyCache } from "../../../../../src/local-store/PublicEncryptionKeyCache"
-import { sysTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src/meta"
 import { SYSTEM_GROUP_MAIL_ADDRESS } from "../../../../../src/entities/sys"
 
 import { PublicKeyIdentifier } from "@tutao/crypto"

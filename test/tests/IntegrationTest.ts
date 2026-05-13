@@ -2,7 +2,7 @@ import o from "@tutao/otest"
 import { initLocator, locator } from "../../src/mail-app/workerUtils/worker/WorkerLocator.js"
 import { browserDataStub, createTestEntity } from "./TestUtils.js"
 import { SessionType } from "../../src/app-env/SessionType.js"
-import { tutanotaTypeRefs } from "../../src/meta"
+import {} from "../../src/meta"
 import { GroupType } from "../../src/app-env"
 
 function loadFolders(folderListId: Id): Promise<tutanotaTypeRefs.MailSet[]> {

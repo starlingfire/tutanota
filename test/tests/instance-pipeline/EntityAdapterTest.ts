@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
+import {} from "../../../src"
 import { clientInitializedTypeModelResolver, createTestEntity, instancePipelineFromTypeModelResolver } from "../TestUtils"
 import { stringToUtf8Uint8Array } from "@tutao/utils"
 import { EntityAdapter, InstancePipeline } from "@tutao/instance-pipeline"

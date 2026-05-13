@@ -1,7 +1,7 @@
 import { assertMainOrNode, isWebClient, Keys } from "@tutao/app-env"
 import { LoginController } from "../api/main/LoginController.js"
 import Stream from "mithril/stream"
-import { DataFile, tutanotaTypeRefs } from "../../meta"
+import { DataFile } from "../../meta"
 import { locator } from "../api/main/CommonLocator.js"
 import { client } from "../../app-env/boot/ClientDetector"
 import { isSupportVisibilityEnabled, SupportVisibilityMask } from "./SupportVisibilityMask"

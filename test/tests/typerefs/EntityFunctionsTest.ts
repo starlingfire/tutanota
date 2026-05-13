@@ -6,7 +6,7 @@ import { ProgrammingError } from "@tutao/app-env"
 import { ApplicationTypesFacade } from "../../../src/instance-pipeline/ApplicationTypesFacade"
 import { object } from "testdouble"
 import { TypeModel } from "../../../src/meta"
-import { tutanotaTypeRefs } from "../../../src/meta"
+import {} from "../../../src/meta"
 import { clientModelAsServerModel } from "../TestUtils"
 
 o.spec("EntityFunctionsTest", function () {

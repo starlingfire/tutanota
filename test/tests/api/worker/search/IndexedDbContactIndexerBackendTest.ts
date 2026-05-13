@@ -9,7 +9,7 @@ import { IndexedDbContactIndexerBackend } from "../../../../../src/mail-app/work
 import { IndexerCore } from "../../../../../src/mail-app/workerUtils/index/IndexerCore"
 import { SuggestionFacade } from "../../../../../src/mail-app/workerUtils/index/SuggestionFacade"
 import { assertNotNull, neverNull } from "@tutao/utils"
-import { tutanotaTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src/meta"
 
 o.spec("IndexedDbContactIndexerBackend", () => {
 	let entityClient: EntityClient

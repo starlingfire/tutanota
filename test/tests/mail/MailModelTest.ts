@@ -1,7 +1,7 @@
 import o, { mock, Spy, spy, verify } from "@tutao/otest"
 import { Notifications } from "../../../src/ui/Notifications.js"
 import { OperationType } from "../../../src/app-env"
-import { ClientModelInfo, entityUpdateUtils, tutanotaTypeRefs } from "../../../src/meta"
+import { ClientModelInfo } from "../../../src/meta"
 import { EntityClient } from "../../../src/network/EntityClient.js"
 import { EntityRestClientMock } from "../api/worker/rest/EntityRestClientMock.js"
 import { downcast } from "@tutao/utils"

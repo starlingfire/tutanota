@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "../../../../meta"
+import {} from "../../../../meta"
 import m, { Children, Component, Vnode } from "mithril"
 import { AllIcons, Icon, IconSize } from "../../../../ui/base/Icon.js"
 import { theme } from "../../../../ui/theme.js"

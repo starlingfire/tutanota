@@ -28,7 +28,7 @@ import {
 	shouldShowApplePrices,
 	UpgradeType,
 } from "./utils/SubscriptionUtils.js"
-import { PlanTypeToName, sysTypeRefs } from "../../meta"
+import { PlanTypeToName } from "../../meta"
 import { isIOSApp } from "@tutao/app-env"
 import { PrimaryButton, PrimaryButtonAttrs } from "../../ui/base/buttons/VariantButtons.js"
 import { AvailablePlanType, LegacyPlans, LegacyPrivatePlans, NewBusinessPlans, NewPersonalPlans, PaymentMethodType, PlanType } from "@tutao/entities/sys"

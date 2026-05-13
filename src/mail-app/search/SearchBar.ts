@@ -4,7 +4,7 @@ import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import type { PositionRect } from "../../ui/base/Overlay"
 import { displayOverlay } from "../../ui/base/Overlay"
-import { assertIsEntity, getElementId, isSameTypeRef, ListElementEntity, sysTypeRefs, tutanotaTypeRefs, TypeRef } from "../../meta"
+import { assertIsEntity, getElementId, isSameTypeRef, ListElementEntity, TypeRef } from "../../meta"
 import type { Shortcut } from "../../ui/utils/KeyManager"
 import { isKeyPressed, keyManager } from "../../ui/utils/KeyManager"
 import { encodeCalendarSearchKey, getRestriction, hasMoreResults } from "./model/SearchUtils"
@@ -26,6 +26,8 @@ import { generateCalendarInstancesInRange, isBirthdayCalendar, retrieveBirthdayE
 import { loadMultipleFromLists } from "../../network/EntityClient.js"
 import { mailLocator } from "../mailLocator.js"
 import { compareMails } from "../mail/model/MailUtils"
+import { CalendarEvent, CalendarEventTypeRef, Contact, ContactTypeRef, Mail, MailTypeRef } from "@tutao/entities/tutanota"
+import { WhitelabelChild } from "@tutao/entities/sys"
 
 assertMainOrNode()
 export type ShowMoreAction = {

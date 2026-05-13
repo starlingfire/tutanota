@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { CaptchaDialogViewModel } from "../../../src/common/subscription/captcha/CaptchaDialog.js"
 import { createTestEntity } from "../TestUtils.js"
-import { sysTypeRefs } from "../../../src/meta"
+import {} from "../../../src/meta"
 
 const challenge = createTestEntity(CaptchaChallengeTypeRef)
 const viewModel = new CaptchaDialogViewModel(challenge, challenge)

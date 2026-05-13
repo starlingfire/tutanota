@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
 import { matchers, object, verify, when } from "testdouble"
-import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
+import { isSameId } from "../../../src"
 import { ClientClassifierType } from "../../../src/common/api/common/ClientClassifierType"
 import { assertNotNull, delay } from "@tutao/utils"
 import { MailFacade } from "../../../src/common/api/worker/facades/lazy/MailFacade"

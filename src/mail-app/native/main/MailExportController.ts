@@ -1,21 +1,21 @@
 import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
-import { GENERATED_MAX_ID, getElementId, isSameId } from "../../../meta"
+import { GENERATED_MAX_ID, getElementId, isSameId } from "@tutao/meta"
 import { assertNotNull, delay, filterInt, isNotNull, lastThrow } from "@tutao/utils"
 import { HtmlSanitizer } from "../../../common/gui/utils/HtmlSanitizer.js"
 import { ExportFacade } from "../../../native-bridge/common/generatedipc/types/ExportFacade.js"
 import { LoginController } from "../../../common/api/main/LoginController.js"
-import { CancelledError } from "@tutao/app-env"
+import { assertMainOrNode, CancelledError } from "@tutao/app-env"
 import { FileOpenError } from "../../../common/api/common/error/FileOpenError.js"
 import { MailExportFacade } from "../../../common/api/worker/facades/lazy/MailExportFacade.js"
 import { SuspensionError } from "../../../common/api/common/error/SuspensionError"
 import { Scheduler } from "../../../common/api/common/utils/Scheduler"
 import { ExportError, ExportErrorReason } from "../../../common/api/common/error/ExportError"
-import { assertMainOrNode } from "@tutao/app-env"
 import { MailModel } from "../../mail/model/MailModel"
-
 import { isOfflineError } from "@tutao/rest-client/error"
+import { BlobServerUrl } from "@tutao/entities/storage"
+import { MailBag, MailboxExportState } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

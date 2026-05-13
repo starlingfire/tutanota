@@ -14,7 +14,7 @@ import { AlarmScheduler } from "../../../../src/common/calendar/date/AlarmSchedu
 import { createTestEntity } from "../../TestUtils"
 import { EncryptedAlarmNotification } from "../../../../src/native-bridge/common/EncryptedAlarmNotification"
 import { ClientModelInfo } from "../../../../src/meta"
-import { sysTypeRefs } from "../../../../src/meta"
+import {} from "../../../../src/meta"
 
 import { formatNotificationForDisplay } from "../../../../src/ui/utils/Formatter"
 

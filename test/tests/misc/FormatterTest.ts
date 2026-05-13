@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { lang, languageCodeToTag, languages } from "../../../src/ui/utils/LanguageViewModel.js"
 import { formatDate, urlEncodeHtmlTags } from "../../../src/ui/utils/Formatter.js"
-import { tutanotaTypeRefs } from "../../../src/meta"
+import {} from "../../../src/meta"
 import { _getNumDaysInMonth, parseBirthday, parseDate } from "../../../src/common/misc/DateParser.js"
 import { createTestEntity } from "../TestUtils.js"
 

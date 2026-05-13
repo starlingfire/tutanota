@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { tutanotaTypeRefs } from "../../../src/meta"
+import {} from "../../../src/meta"
 import { TemplateEditorModel } from "../../../src/mail-app/settings/TemplateEditorModel.js"
 import { EntityClient } from "../../../src/network/EntityClient.js"
 import { downcast } from "@tutao/utils"

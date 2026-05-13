@@ -1,6 +1,6 @@
 import { LoginController, PostLoginAction } from "../api/main/LoginController.js"
 import { CalendarModel } from "../../calendar-app/calendar/model/CalendarModel.js"
-import { CUSTOM_MIN_ID, tutanotaTypeRefs } from "../../meta"
+import { CUSTOM_MIN_ID } from "../../meta"
 import { EntityClient } from "../../network/EntityClient.js"
 import { ProgressTracker } from "../api/main/ProgressTracker.js"
 import { promiseMap } from "@tutao/utils"

@@ -1,7 +1,7 @@
 import { CalendarSearchBarState, Entry, ShowMoreAction } from "./CalendarSearchBar.js"
 import m, { Children, Component, Vnode } from "mithril"
 import { downcast, isEmpty } from "@tutao/utils"
-import { isSameTypeRef, tutanotaTypeRefs, TypeRef } from "../../../meta"
+import { isSameTypeRef, TypeRef } from "../../../meta"
 import { px, size } from "../../../ui/size.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"

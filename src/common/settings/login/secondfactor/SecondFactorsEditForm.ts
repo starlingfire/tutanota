@@ -5,6 +5,8 @@ import { Icons } from "../../../../ui/base/icons/Icons.js"
 import { InfoLink, lang } from "../../../../ui/utils/LanguageViewModel.js"
 import type { TableAttrs, TableLineAttrs } from "../../../../ui/base/Table.js"
 import { ColumnWidth, Table } from "../../../../ui/base/Table.js"
+import { EntityUpdateData, isUpdateForTypeRef } from "@tutao/instance-pipeline"
+import { SecondFactor, SecondFactorTypeRef, User } from "@tutao/entities/sys"
 import * as restError from "@tutao/rest-client/error"
 import { locator } from "../../../api/main/CommonLocator.js"
 import { SecondFactorEditDialog } from "./SecondFactorEditDialog.js"
@@ -18,7 +20,7 @@ import { showRequestPasswordDialog } from "../../../misc/passwords/PasswordReque
 import { LoginFacade } from "../../../../base/facades/LoginFacade"
 import { showProgressDialog } from "../../../../ui/dialogs/ProgressDialog"
 import { Dialog } from "../../../../ui/base/Dialog"
-import { assertEnumValue, entityUpdateUtils, sysTypeRefs } from "../../../../meta"
+import { assertEnumValue } from "../../../../meta"
 import { ifAllowedTutaLinks } from "../../../gui/base/TutaLinkUtils"
 
 assertMainOrNode()

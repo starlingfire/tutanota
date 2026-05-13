@@ -5,7 +5,7 @@ import { assertNotNull, isEmpty, LazyLoaded, neverNull, newPromise, noOp, ofClas
 import { windowFacade } from "../misc/WindowFacade.js"
 import { checkApprovalStatus } from "../misc/LoginUtils.js"
 import { locator } from "../api/main/CommonLocator"
-import { GENERATED_MIN_ID, tutanotaTypeRefs } from "../../meta"
+import { GENERATED_MIN_ID } from "../../meta"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { isNotificationCurrentlyActive, loadOutOfOfficeNotification } from "../misc/OutOfOfficeNotificationUtils.js"
 import * as notificationOverlay from "../../ui/base/NotificationOverlay"

@@ -6,7 +6,7 @@ import { AlarmInterval, alarmIntervalToLuxonDurationLikeObject, parseAlarmInterv
 import { Duration } from "luxon"
 import { AlarmInfoTemplate } from "../../../../common/api/worker/facades/lazy/CalendarFacade.js"
 import { isSameId } from "../../../../meta"
-import { tutanotaTypeRefs } from "../../../../meta"
+import {} from "../../../../meta"
 
 export type CalendarEventAlarmModelResult = {
 	alarms: Array<AlarmInfoTemplate>

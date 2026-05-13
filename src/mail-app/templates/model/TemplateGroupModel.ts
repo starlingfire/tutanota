@@ -1,5 +1,5 @@
-import { tutanotaTypeRefs } from "../../../meta"
-import { sysTypeRefs } from "../../../meta"
+import {} from "../../../meta"
+import {} from "../../../meta"
 
 export type TemplateGroupInstance = {
 	group: Group

@@ -1,7 +1,6 @@
 import m, { Children } from "mithril"
 import * as restError from "@tutao/rest-client/error"
 import { component_size } from "../../ui/size.js"
-import { elementIdPart, entityUpdateUtils, listIdPart, sysTypeRefs } from "../../meta"
 import { assertNotNull, noOp } from "@tutao/utils"
 import { assertMainOrNode, FeatureType } from "@tutao/app-env"
 import { Icon } from "../../ui/base/Icon.js"
@@ -22,6 +21,9 @@ import { ListAutoSelectBehavior } from "../misc/DeviceConfig.js"
 import { UpdatableSettingsViewer } from "../settings/Interfaces.js"
 import { ListElementListModel } from "../misc/ListElementListModel"
 import { ManagedCustomerViewer } from "./ManagedCustomerViewer"
+import { CustomerInfo, CustomerInfoTypeRef, PartnerManagedCustomerTypeRef } from "@tutao/entities/sys"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../instance-pipeline/EntityUpdateUtils"
+import { elementIdPart, listIdPart } from "@tutao/meta"
 
 assertMainOrNode()
 

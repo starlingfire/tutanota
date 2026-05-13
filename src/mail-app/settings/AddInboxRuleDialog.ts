@@ -4,7 +4,7 @@ import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { assertMainOrNode, UpgradePromptType } from "@tutao/app-env"
 import { isDomainName, isMailAddress, isRegularExpression } from "../../utils/FormatUtils"
 import { getInboxRuleTypeNameMapping } from "../mail/model/InboxRuleHandler"
-import { elementIdPart, isSameId, tutanotaTypeRefs } from "../../meta"
+import { elementIdPart, isSameId } from "../../meta"
 import type { MailboxDetail } from "../../common/mailFunctionality/MailboxModel.js"
 import stream from "mithril/stream"
 import { DropDownSelector } from "../../ui/base/DropDownSelector.js"
@@ -23,7 +23,7 @@ import {
 } from "../mail/model/MailUtils.js"
 import type { IndentedFolder } from "../../common/api/common/mail/FolderSystem.js"
 import { Checkbox } from "../../ui/base/Checkbox"
-import { InboxRuleType, MailSetKind } from "@tutao/entities/tutanota"
+import { createInboxRule, InboxRule, InboxRuleType, MailSetKind } from "@tutao/entities/tutanota"
 import { isOfflineError } from "@tutao/rest-client/error"
 
 assertMainOrNode()

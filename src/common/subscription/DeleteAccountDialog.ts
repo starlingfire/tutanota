@@ -6,7 +6,7 @@ import { Autocomplete, LegacyTextField, LegacyTextFieldType } from "../../ui/bas
 import { neverNull } from "@tutao/utils"
 import { getCleanedMailAddress } from "../misc/parsing/MailAddressParser"
 import { locator } from "../api/main/CommonLocator"
-import { getEtId, sysTypeRefs } from "../../meta"
+import { getEtId } from "../../meta"
 import { CloseEventBusOption, isIOSApp } from "@tutao/app-env"
 import { PasswordField } from "../misc/passwords/PasswordField.js"
 import { client } from "../../app-env/boot/ClientDetector"

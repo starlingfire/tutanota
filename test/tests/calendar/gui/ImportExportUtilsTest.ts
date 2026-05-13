@@ -10,7 +10,7 @@ import {
 } from "../../../../src/common/calendar/gui/ImportExportUtils"
 import { object } from "testdouble"
 import { clone } from "@tutao/utils"
-import { sysTypeRefs, tutanotaTypeRefs } from "../../../../src/meta"
+import {} from "../../../../src"
 import { CalendarAttendeeStatus } from "../../../../src/entities/tutanota"
 
 o.spec("ImportExportUtilsTest", function () {

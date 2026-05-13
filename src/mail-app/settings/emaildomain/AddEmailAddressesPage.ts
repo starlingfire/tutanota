@@ -18,7 +18,7 @@ import { Icons } from "../../../ui/base/icons/Icons"
 import { ButtonSize } from "../../../ui/base/ButtonSize.js"
 import { UpgradeRequiredError } from "../../../common/api/main/UpgradeRequiredError.js"
 import { showPlanUpgradeRequiredDialog } from "../../../common/misc/SubscriptionDialogs.js"
-import { sysTypeRefs } from "../../../meta"
+import { CustomerTypeRef, GroupInfoTypeRef } from "@tutao/entities/sys"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 
 assertMainOrNode()

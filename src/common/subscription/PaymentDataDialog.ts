@@ -16,7 +16,7 @@ import { lang } from "../../ui/utils/LanguageViewModel"
 import { PaypalButton } from "./PaypalButton"
 import { getVisiblePaymentMethods, isOnAccountAllowed, validatePaymentData } from "./utils/PaymentUtils"
 import { MessageBox } from "../../ui/base/MessageBox"
-import { sysTypeRefs } from "../../meta"
+import {} from "../../meta"
 
 import { PaymentMethodType } from "@tutao/entities/sys"
 

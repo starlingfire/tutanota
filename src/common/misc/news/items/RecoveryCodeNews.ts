@@ -1,6 +1,6 @@
 import { NewsListItem } from "../NewsListItem.js"
 import m, { Children } from "mithril"
-import { tutanotaTypeRefs } from "../../../../meta"
+import {} from "../../../../meta"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { Button, ButtonType } from "../../../../ui/base/Button.js"
 import { NewsModel } from "../NewsModel.js"

@@ -1,14 +1,13 @@
 import { newPromise, uint8ArrayToBase64 } from "@tutao/utils"
 import { Dialog, DialogType } from "../../../ui/base/Dialog.js"
 import { locator } from "../../api/main/CommonLocator.js"
-import { sysServices } from "../../../meta"
 import { DialogHeaderBar, DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar.js"
 import { Button, ButtonAttrs, ButtonType } from "../../../ui/base/Button.js"
 import m, { Children } from "mithril"
 import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { px } from "../../../ui/size"
-import { sysTypeRefs } from "../../../meta"
+import { Blob, CaptchaChallenge, createRegistrationCaptchaServiceData, RegistrationCaptchaService } from "@tutao/entities/sys"
 
 const enum CaptchaType {
 	Visual,
@@ -103,7 +102,7 @@ export function showCaptchaDialog(audioChallenge: CaptchaChallenge, visualChalle
 			viewModel.revokeBlobUrl()
 			locator.serviceExecutor
 				.post(
-					sysServices.RegistrationCaptchaService,
+					RegistrationCaptchaService,
 					createRegistrationCaptchaServiceData({
 						token,
 						visualChallengeResponse: viewModel.getSelectedCaptchaType() === CaptchaType.Visual ? parsedInput : null,

@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { NotificationSettingsViewerModel } from "../../../src/mail-app/settings/NotificationSettingsViewerModel"
 import { NativePushServiceApp } from "../../../src/native-bridge/main/NativePushServiceApp"
-import { sysTypeRefs } from "../../../src/meta"
+import {} from "../../../src/meta"
 import { EntityClient } from "../../../src/network/EntityClient"
 import { object, when } from "testdouble"
 import { createTestEntity } from "../TestUtils"

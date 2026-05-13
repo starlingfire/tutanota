@@ -1,5 +1,5 @@
 import { FontIcons } from "../../../ui/base/icons/FontIcons"
-import { getMailFolderType, tutanotaTypeRefs } from "../../../meta"
+import { getMailFolderType } from "../../../meta"
 import { formatTimeOrDateOrYesterday } from "../../../ui/utils/Formatter.js"
 import m, { Children } from "mithril"
 import Badge from "../../../ui/base/Badge"

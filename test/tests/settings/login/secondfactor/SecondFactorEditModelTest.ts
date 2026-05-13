@@ -13,7 +13,7 @@ import { noOp } from "@tutao/utils"
 import { LoginFacade } from "../../../../../src/base/facades/LoginFacade.js"
 import { SecondFactorType } from "../../../../../src/app-env"
 import { createTestEntity, domainConfigStub } from "../../../TestUtils.js"
-import { sysTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src/meta"
 
 function createTotpKeys(): TotpSecret {
 	const key = new Uint8Array(16)

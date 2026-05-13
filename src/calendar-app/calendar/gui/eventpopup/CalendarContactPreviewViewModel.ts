@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "../../../../meta"
+import {} from "../../../../meta"
 import { isNotNull } from "@tutao/utils"
 
 /**

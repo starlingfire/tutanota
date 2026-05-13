@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { CalendarInviteHandler, ReplyResult } from "../../../src/calendar-app/calendar/view/CalendarInvites.js"
 import { createTestEntity } from "../TestUtils.js"
-import { sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
+import {} from "../../../src"
 import { findAttendeeInAddresses } from "../../../src/common/api/common/utils/CommonCalendarUtils.js"
 import { instance, matchers, verify, when } from "testdouble"
 import { CalendarModel } from "../../../src/calendar-app/calendar/model/CalendarModel.js"

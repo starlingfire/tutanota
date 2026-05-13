@@ -9,7 +9,7 @@ import * as restError from "@tutao/rest-client/error"
 import { asPaymentInterval, formatPrice, getPriceItem, PaymentInterval } from "./utils/PriceUtils.js"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog.js"
 import { locator } from "../api/main/CommonLocator.js"
-import { sysTypeRefs } from "../../meta"
+import {} from "../../meta"
 import { BookingItemFeatureType } from "@tutao/entities/sys"
 
 assertMainOrNode()

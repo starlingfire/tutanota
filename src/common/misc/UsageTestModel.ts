@@ -1,4 +1,4 @@
-import { ClientTypeModelResolver, entityUpdateUtils, sysTypeRefs, tutanotaTypeRefs, usageServices, usageTypeRefs } from "../../meta"
+import { ClientTypeModelResolver, tutanotaTypeRefs, usageServices, usageTypeRefs } from "../../meta"
 import { PingAdapter, PingIdTuple, Stage, UsageTest, UsageTestController } from "@tutao/usagetests"
 import { assertNotNull, neverNull } from "@tutao/utils"
 import { UsageTestMetricType } from "@tutao/app-env"

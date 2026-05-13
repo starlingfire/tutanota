@@ -1,16 +1,13 @@
 import m, { Children } from "mithril"
-
 import { showTemplateEditor } from "./TemplateEditor"
-import { entityUpdateUtils, isSameId, tutanotaTypeRefs } from "../../meta"
 import { EntityClient } from "../../network/EntityClient"
 import { searchInTemplates, TEMPLATE_SHORTCUT_PREFIX } from "../templates/model/TemplatePopupModel"
 import { hasCapabilityOnGroup } from "../../common/sharing/GroupUtils"
-import { ShareCapability } from "@tutao/app-env"
+import { assertMainOrNode, ShareCapability } from "@tutao/app-env"
 import type { TemplateGroupInstance } from "../templates/model/TemplateGroupModel"
 import type { LoginController } from "../../common/api/main/LoginController"
 import { ListColumnWrapper } from "../../ui/ListColumnWrapper"
 import { memoized, noOp } from "@tutao/utils"
-import { assertMainOrNode } from "@tutao/app-env"
 import { SelectableRowContainer, SelectableRowSelectedSetter } from "../../ui/SelectableRowContainer.js"
 import { ListElementListModel } from "../../common/misc/ListElementListModel.js"
 import Stream from "mithril/stream"
@@ -27,10 +24,12 @@ import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { keyManager } from "../../ui/utils/KeyManager.js"
 import { ListAutoSelectBehavior } from "../../common/misc/DeviceConfig.js"
 import { UpdatableSettingsViewer } from "../../common/settings/Interfaces.js"
+import { isSameId } from "@tutao/meta"
+import { isUpdateForTypeRef } from "@tutao/instance-pipeline"
+import { EmailTemplate, EmailTemplateTypeRef } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 
-type EmailTemplate = EmailTemplate
 /**
  *  List that is rendered within the template Settings
  */

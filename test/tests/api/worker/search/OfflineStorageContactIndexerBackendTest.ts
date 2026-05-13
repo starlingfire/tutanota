@@ -4,7 +4,7 @@ import { OfflineStoragePersistence } from "../../../../../src/mail-app/workerUti
 import { EntityClient } from "../../../../../src/network/EntityClient"
 import { matchers, object, verify, when } from "testdouble"
 import { createTestEntity } from "../../../TestUtils"
-import { tutanotaTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src/meta"
 
 o.spec("OfflineStorageContactIndexerBackend", () => {
 	let persistence: OfflineStoragePersistence

@@ -1,5 +1,5 @@
 import o, { verify } from "@tutao/otest"
-import { clone, elementIdPart, entityUpdateUtils, getListId, listIdPart, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
+import { clone, elementIdPart, getListId, listIdPart } from "../../../src"
 import { getFirstOrThrow, neverNull, Require } from "@tutao/utils"
 import { CalendarModel } from "../../../src/calendar-app/calendar/model/CalendarModel.js"
 import { GroupType, RepeatPeriod } from "../../../src/app-env"

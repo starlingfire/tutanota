@@ -9,7 +9,7 @@ import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { locator } from "../api/main/CommonLocator"
 import { sysServices } from "../../meta"
-import { sysTypeRefs } from "../../meta"
+import {} from "../../meta"
 import { renderCountryDropdown } from "../gui/CountryDropdown"
 
 export enum InvoiceDataInputLocation {

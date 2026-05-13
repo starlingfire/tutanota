@@ -1,7 +1,7 @@
 import { InfoLink, lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
 import { makeInvitationCalendarFile } from "../export/CalendarExporter.js"
 import { getTimeZone } from "../../../common/calendar/date/CalendarUtils.js"
-import { getAttendeeStatus, tutanotaTypeRefs } from "../../../meta"
+import { getAttendeeStatus } from "../../../meta"
 import { difference, noOp, ofClass } from "@tutao/utils"
 import type { SendMailModel } from "../../../common/mailFunctionality/SendMailModel.js"
 import { windowFacade } from "../../../common/misc/WindowFacade.js"

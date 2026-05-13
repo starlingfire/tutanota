@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "../../../meta"
+import {} from "../../../meta"
 import { MailAuthenticationStatus } from "@tutao/app-env"
 import { SpamClassifier } from "../../workerUtils/spamClassification/SpamClassifier"
 import { assertNotNull } from "@tutao/utils"

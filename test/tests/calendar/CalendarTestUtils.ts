@@ -1,6 +1,6 @@
 import { FeatureType, PresentableKeyVerificationState, ShareCapability, TimeFormat } from "../../../src/app-env"
 import type { UserController } from "../../../src/common/api/main/UserController.js"
-import { GENERATED_MAX_ID, Recipient, RecipientType, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
+import { GENERATED_MAX_ID, Recipient, RecipientType } from "../../../src"
 import { downcast, LazyLoaded } from "@tutao/utils"
 import type { CalendarInfo } from "../../../src/calendar-app/calendar/model/CalendarModel"
 import { DateTime } from "luxon"

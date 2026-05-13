@@ -9,7 +9,7 @@ import { ofClass } from "@tutao/utils"
 import { locator } from "../api/main/CommonLocator.js"
 import { assertMainOrNode } from "@tutao/app-env"
 import { getWhitelabelDomainInfo } from "../api/common/utils/CustomerUtils.js"
-import { sysTypeRefs } from "../../meta"
+import { CustomerInfo } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

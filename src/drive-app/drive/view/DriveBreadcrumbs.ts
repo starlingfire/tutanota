@@ -1,7 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { driveTypeRefs } from "../../../meta"
 import { lang, Translation } from "../../../ui/utils/LanguageViewModel"
-import { getElementId, getListId } from "../../../meta"
+import { getElementId, getListId } from "@tutao/meta"
 import { isKeyPressed } from "../../../ui/utils/KeyManager"
 import { Keys } from "@tutao/app-env"
 import { Dropdown } from "../../../ui/base/Dropdown"
@@ -12,13 +11,14 @@ import { FolderItem } from "./DriveUtils"
 import { Icon, IconSize } from "../../../ui/base/Icon"
 import { Icons } from "../../../ui/base/icons/Icons"
 import { modal } from "../../../ui/base/Modal"
+import { DriveFolder } from "@tutao/entities/drive"
 
 export interface DriveBreadcrumbsAttrs {
-	currentFolder: driveTypeRefs.DriveFolder | null
-	parents: readonly driveTypeRefs.DriveFolder[]
-	loadParents: () => Promise<driveTypeRefs.DriveFolder[]>
+	currentFolder: DriveFolder | null
+	parents: readonly DriveFolder[]
+	loadParents: () => Promise<DriveFolder[]>
 	onDropInto?: (f: FolderItem, event: DragEvent) => unknown
-	onClick?: (f: driveTypeRefs.DriveFolder, event: MouseEvent) => unknown
+	onClick?: (f: DriveFolder, event: MouseEvent) => unknown
 }
 
 export interface BreadcrumbLinkAttrs {
@@ -68,7 +68,7 @@ class BreadcrumbLink implements Component<BreadcrumbLinkAttrs> {
 	}
 }
 
-function folderRoute(entry: driveTypeRefs.DriveFolder): string {
+function folderRoute(entry: DriveFolder): string {
 	return `/drive/${getListId(entry)}/${getElementId(entry)}`
 }
 
@@ -139,7 +139,7 @@ export class DriveBreadcrumbs implements Component<DriveBreadcrumbsAttrs> {
 	}
 	private async onLoadParents(
 		dom: HTMLElement,
-		loadParents: () => Promise<driveTypeRefs.DriveFolder[]>,
+		loadParents: () => Promise<DriveFolder[]>,
 		onClick: DriveBreadcrumbsAttrs["onClick"],
 		onDropInto: DriveBreadcrumbsAttrs["onDropInto"],
 	) {

@@ -1,6 +1,6 @@
 import o, { assertThrows, verify } from "@tutao/otest"
 import { MailFacade, phishingMarkerValue, validateMimeTypesForAttachments } from "../../../../../src/common/api/worker/facades/lazy/MailFacade.js"
-import { DataFile, elementIdPart, getElementId, Recipient, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../../../../src/meta"
+import { DataFile, elementIdPart, getElementId, Recipient, tutanotaServices } from "../../../../../src"
 import { CryptoProtocolVersion, GroupType, MailAuthenticationStatus } from "../../../../../src/app-env"
 import { matchers, object, when } from "testdouble"
 import { CryptoFacade } from "../../../../../src/base/crypto/CryptoFacade.js"

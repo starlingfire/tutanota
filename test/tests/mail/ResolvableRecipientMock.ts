@@ -2,7 +2,7 @@ import { ResolvableRecipient } from "../../../src/common/api/main/RecipientsMode
 import { LazyLoaded } from "@tutao/utils"
 import { createNewContact, isTutaMailAddress } from "../../../src/common/mailFunctionality/SharedMailUtils.js"
 import { PresentableKeyVerificationState } from "../../../src/app-env"
-import { Recipient, RecipientType, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
+import { Recipient, RecipientType } from "../../../src"
 
 /**
  * Creating actual ResolvableRecipients is annoying because you have to mock a bunch of stuff in other model classes

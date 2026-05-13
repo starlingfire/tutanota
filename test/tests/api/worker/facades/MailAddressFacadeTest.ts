@@ -7,7 +7,7 @@ import { createTestEntity } from "../../../TestUtils.js"
 import { arrayEquals, freshVersioned } from "@tutao/utils"
 import { AdminKeyLoaderFacade } from "../../../../../src/base/crypto/AdminKeyLoaderFacade"
 import { DateProvider } from "../../../../../src/utils/DateProvider"
-import { sysTypeRefs, tutanotaTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src"
 import { IServiceExecutor } from "../../../../../src/network/ServiceRequest"
 import { EntityRestClientLoadOptions } from "../../../../../src/network/EntityRestClient"
 

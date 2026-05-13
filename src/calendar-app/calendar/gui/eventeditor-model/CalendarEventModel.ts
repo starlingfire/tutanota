@@ -54,7 +54,7 @@
  *     * etc.
  */
 
-import { getStrippedClone, PartialRecipient, Stripped, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "../../../../meta"
+import { getStrippedClone, PartialRecipient, Stripped, StrippedEntity } from "../../../../meta"
 import type { MailboxDetail } from "../../../../common/mailFunctionality/MailboxModel.js"
 import {
 	AlarmInterval,

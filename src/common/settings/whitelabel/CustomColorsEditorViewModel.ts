@@ -8,7 +8,7 @@ import { ThemeController } from "../../../ui/ThemeController"
 import { EntityClient } from "../../../network/EntityClient"
 import type { LoginController } from "../../api/main/LoginController"
 import type { WhitelabelThemeGenerator } from "../../../ui/WhitelabelThemeGenerator"
-import { clone, sysTypeRefs } from "../../../meta"
+import { clone } from "../../../meta"
 import { CustomizationKey, ThemeCustomizations, ThemeKey, WHITELABEL_CUSTOMIZATION_VERSION } from "../../../ui/WhitelabelCustomizations"
 
 assertMainOrNode()

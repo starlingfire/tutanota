@@ -24,7 +24,7 @@ import { createAccount, getVisiblePaymentMethods, validateInvoiceData, validateP
 import { SimplifiedCreditCardViewModel } from "./SimplifiedCreditCardInputModel"
 import { SimplifiedCreditCardInput } from "./SimplifiedCreditCardInput"
 import { PaypalButton } from "./PaypalButton"
-import { entityUpdateUtils, PaymentData, sysTypeRefs } from "../../meta"
+import { PaymentData } from "../../meta"
 import { PaymentDataResultType } from "@tutao/app-env"
 import { AvailablePlanType, PaymentMethodType } from "@tutao/entities/sys"
 

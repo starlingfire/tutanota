@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { EventBusEventCoordinator } from "../../../../src/common/api/worker/EventBusEventCoordinator.js"
 import { func, matchers, object, verify, when } from "testdouble"
-import { entityUpdateUtils, sysTypeRefs } from "../../../../src/meta"
+import {} from "../../../../src/meta"
 import { createTestEntity } from "../../TestUtils.js"
 import { RolloutType } from "../../../../src/app-env"
 import { UserFacade } from "../../../../src/base/facades/UserFacade.js"

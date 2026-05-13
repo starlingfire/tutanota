@@ -2,7 +2,7 @@ import o, { spy } from "@tutao/otest"
 import { EventQueue, QueuedBatch } from "../../../../../src/common/api/worker/EventQueue.js"
 import { defer, delay } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
-import { entityUpdateUtils, tutanotaTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src/meta"
 import { OperationType } from "../../../../../src/app-env"
 
 o.spec("EventQueueTest", function () {

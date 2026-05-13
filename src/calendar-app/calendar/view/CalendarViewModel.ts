@@ -15,7 +15,7 @@ import {
 	millisToDays,
 	noOp,
 } from "@tutao/utils"
-import { clone, entityUpdateUtils, getElementId, getListId, getWeekStart, isSameId, listIdPart, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
+import { clone, getElementId, getListId, getWeekStart, isSameId, listIdPart } from "../../../meta"
 import {
 	DEFAULT_CALENDAR_COLOR,
 	EndType,

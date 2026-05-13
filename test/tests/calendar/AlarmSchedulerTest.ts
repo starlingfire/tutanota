@@ -4,7 +4,7 @@ import { DateTime } from "luxon"
 import { EndType, RepeatPeriod } from "../../../src/app-env"
 import { DateProvider } from "../../../src/utils/DateProvider.js"
 import { createTestEntity, SchedulerMock } from "../TestUtils.js"
-import { sysTypeRefs } from "../../../src/meta"
+import {} from "../../../src/meta"
 
 o.spec("AlarmScheduler", function () {
 	let alarmScheduler: AlarmScheduler

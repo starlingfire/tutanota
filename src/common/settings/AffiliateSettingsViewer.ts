@@ -14,7 +14,7 @@ import { mailLocator } from "../../mail-app/mailLocator.js"
 import { showInfoSnackbar } from "../../ui/base/SnackBar.js"
 import { LazyLoaded } from "@tutao/utils"
 import { AffiliateViewModel } from "./AffiliateViewModel.js"
-import { entityUpdateUtils } from "../../meta"
+import { EntityUpdateData } from "@tutao/instance-pipeline"
 
 /**
  * Section in user settings to display the referral link and let users share it.

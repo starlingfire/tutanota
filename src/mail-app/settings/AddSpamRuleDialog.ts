@@ -11,7 +11,7 @@ import { DropDownSelector } from "../../ui/base/DropDownSelector.js"
 import { Autocapitalize, LegacyTextField } from "../../ui/base/LegacyTextField.js"
 import { locator } from "../../common/api/main/CommonLocator"
 import { assertMainOrNode } from "@tutao/app-env"
-import { getSpamRuleField, getSpamRuleType, sysTypeRefs } from "../../meta"
+import { getSpamRuleField, getSpamRuleType } from "../../meta"
 import { SpamRuleFieldType, SpamRuleType } from "@tutao/entities/tutanota"
 import { isOfflineError } from "@tutao/rest-client/error"
 

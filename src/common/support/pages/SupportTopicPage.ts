@@ -15,7 +15,7 @@ import { PrimaryButton, SecondaryButton } from "../../../ui/base/buttons/Variant
 import { isSupportVisibilityEnabled, SupportVisibilityMask } from "../SupportVisibilityMask"
 import { fastTrackAction } from "../../misc/ApprovalNeededMessageDialog"
 import { ApprovalStatus } from "@tutao/app-env"
-import { getCustomerApprovalStatus, tutanotaTypeRefs } from "../../../meta"
+import { getCustomerApprovalStatus } from "../../../meta"
 
 type Props = {
 	data: SupportDialogState

@@ -6,7 +6,7 @@ import { BlobFacade } from "../../../../../src/common/api/worker/facades/lazy/Bl
 import { CryptoFacade } from "../../../../../src/base/crypto/CryptoFacade.js"
 import { instance, object, when } from "testdouble"
 import { createTestEntity } from "../../../TestUtils.js"
-import { createReferencingInstance, tutanotaTypeRefs } from "../../../../../src/meta"
+import { createReferencingInstance } from "../../../../../src/meta"
 import { BlobAccessTokenFacade } from "../../../../../src/network/BlobAccessTokenFacade"
 import { SuspensionBehavior } from "@tutao/rest-client/types"
 import { ArchiveDataType } from "../../../../../src/entities/sys"

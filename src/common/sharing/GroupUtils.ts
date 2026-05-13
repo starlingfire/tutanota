@@ -1,5 +1,5 @@
-import { getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
-import { GroupType, reverse, ShareCapability } from "@tutao/app-env"
+import { getEtId, isSameId } from "../../meta"
+import { reverse, ShareCapability } from "@tutao/app-env"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { downcast, ofClass, promiseMap } from "@tutao/utils"
 import type { EntityClient } from "../../network/EntityClient"

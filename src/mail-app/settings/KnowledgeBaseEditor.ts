@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { tutanotaTypeRefs } from "../../meta"
+import {} from "../../meta"
 import { ButtonColor, ButtonType } from "../../ui/base/Button.js"
 import { KnowledgeBaseEditorModel } from "./KnowledgeBaseEditorModel"
 import { noOp, ofClass } from "@tutao/utils"

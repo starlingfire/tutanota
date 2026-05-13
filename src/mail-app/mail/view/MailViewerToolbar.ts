@@ -1,5 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { tutanotaTypeRefs } from "../../../meta"
+import {} from "../../../meta"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { isEmpty } from "@tutao/utils"
 import { Icons } from "../../../ui/base/icons/Icons.js"

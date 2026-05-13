@@ -1,7 +1,7 @@
 import { EntityClient, loadMultipleFromLists } from "../../../network/EntityClient"
 import { BreadcrumbEntry, DriveFacade, DriveFolderType, DriveRootFolders } from "../../../common/api/worker/facades/lazy/DriveFacade"
 import { Router } from "../../../ui/ScopedRouter"
-import { driveTypeRefs, elementIdPart, entityUpdateUtils, getElementId, isSameId, listIdPart } from "../../../meta"
+import { driveTypeRefs, elementIdPart, getElementId, isSameId, listIdPart } from "../../../meta"
 import m from "mithril"
 import * as restError from "@tutao/rest-client/error"
 import { assertNotNull, debounceStart, filterInt, last, memoizedWithHiddenArgument, noOp, partition } from "@tutao/utils"
@@ -9,7 +9,7 @@ import { DriveTransferController, DriveTransferState } from "./DriveTransferCont
 import { getDefaultSenderFromUser } from "../../../common/mailFunctionality/SharedMailUtils"
 import { EventController } from "../../../common/api/main/EventController"
 
-import { Const, OperationStatus, OperationType, SECOND_IN_MILLIS } from "@tutao/app-env"
+import { Const, OperationStatus, SECOND_IN_MILLIS } from "@tutao/app-env"
 import { ListModel } from "../../../common/misc/ListModel"
 import { ListAutoSelectBehavior } from "../../../common/misc/DeviceConfig"
 import { ListFetchResult } from "../../../ui/base/ListUtils"

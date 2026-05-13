@@ -2,7 +2,7 @@ import m, { Children, Component, Vnode } from "mithril"
 import { Autocomplete, LegacyTextField } from "../../ui/base/LegacyTextField.js"
 import { SimplifiedCreditCardViewModel } from "./SimplifiedCreditCardInputModel.js"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
-import { sysTypeRefs } from "../../meta"
+import {} from "../../meta"
 
 export type SimplifiedCreditCardAttrs = {
 	viewModel: SimplifiedCreditCardViewModel

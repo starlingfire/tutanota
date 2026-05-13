@@ -3,7 +3,7 @@ import { matchers, object, verify, when } from "testdouble"
 import { getFirstOrThrow, hexToUint8Array, KeyVersion, uint8ArrayToHex, Versioned } from "@tutao/utils"
 import PublicEncryptionKeyProvider from "../../../../../src/base/crypto/PublicEncryptionKeyProvider.js"
 import { ServiceExecutor } from "@tutao/network"
-import { sysServices, sysTypeRefs } from "../../../../../src/meta"
+import { sysServices } from "../../../../../src/meta"
 import testData from "../../../api/worker/crypto/CompatibilityTestData.json"
 import {
 	bytesToKyberPublicKey,

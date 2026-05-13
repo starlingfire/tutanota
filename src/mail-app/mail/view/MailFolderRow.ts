@@ -9,7 +9,7 @@ import { Icon, IconSize } from "../../../ui/base/Icon.js"
 import { Icons } from "../../../ui/base/icons/Icons.js"
 import { client } from "../../../app-env/boot/ClientDetector.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
-import { tutanotaTypeRefs } from "../../../meta"
+import {} from "../../../meta"
 import { getFolderIcon } from "./MailGuiUtils"
 
 export type MailFolderRowAttrs = {

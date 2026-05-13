@@ -1,6 +1,6 @@
 import type { Language, LanguageCode, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { lang, languageByCode, languages } from "../../ui/utils/LanguageViewModel"
-import { clone, getElementId, isSameId, tutanotaTypeRefs } from "../../meta"
+import { clone, getElementId, isSameId } from "../../meta"
 import { difference, downcast, getFirstOrThrow, remove } from "@tutao/utils"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"

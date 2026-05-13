@@ -33,7 +33,7 @@ import {
 import { KeyLoaderFacade } from "../../../../src/base/crypto/KeyLoaderFacade.js"
 import { IServiceExecutor } from "../../../../src/network/ServiceRequest.js"
 import { KeyVersion, Versioned } from "@tutao/utils"
-import { sysServices, sysTypeRefs } from "../../../../src/meta"
+import { sysServices } from "../../../../src/meta"
 import { createTestEntity } from "../../TestUtils.js"
 import { VerifiedPublicEncryptionKey } from "../../../../src/base/facades/lazy/KeyVerificationFacade"
 import PublicEncryptionKeyProvider from "../../../../src/base/crypto/PublicEncryptionKeyProvider.js"

@@ -8,7 +8,7 @@ import { getCleanedMailAddress } from "../../common/misc/parsing/MailAddressPars
 import { PushServiceType, UpgradePromptType } from "@tutao/app-env"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog.js"
 import { LoginController } from "../../common/api/main/LoginController.js"
-import { sysTypeRefs } from "../../meta"
+import {} from "../../meta"
 import { AppType } from "@tutao/app-env"
 import { EntityClient } from "../../network/EntityClient"
 

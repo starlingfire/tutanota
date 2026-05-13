@@ -9,7 +9,7 @@ import { timestampToGeneratedId } from "../../../../../src/meta"
 import { UserController } from "../../../../../src/common/api/main/UserController.js"
 import { initCommonLocator } from "../../../../../src/common/api/main/CommonLocator.js"
 import { IMailLocator } from "../../../../../src/mail-app/mailLocator.js"
-import { sysTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src/meta"
 
 o.spec("ReferralLinkNews", function () {
 	let dateProvider: DateProvider

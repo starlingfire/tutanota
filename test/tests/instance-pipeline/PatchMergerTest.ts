@@ -19,7 +19,7 @@ import { ServiceExecutor } from "@tutao/network"
 import { DefaultEntityRestCache } from "../../../src/common/api/worker/rest/DefaultEntityRestCache"
 import { AsymmetricCryptoFacade } from "../../../src/base/crypto/AsymmetricCryptoFacade"
 import { KeyRotationFacade } from "../../../src/base/crypto/KeyRotationFacade"
-import { AttributeModel, Entity, ModelValue, PatchOperationType, ServerModelParsedInstance, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
+import { AttributeModel, Entity, ModelValue, PatchOperationType, ServerModelParsedInstance } from "../../../src"
 import { assertNotNull, base64ToUint8Array, downcast, noOp, Nullable, stringToBase64, stringToUtf8Uint8Array } from "@tutao/utils"
 import { RestClient } from "@tutao/rest-client"
 import {

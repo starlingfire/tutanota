@@ -30,7 +30,7 @@ import {
 	StandardAlarmInterval,
 } from "../../../src/common/calendar/date/CalendarUtils.js"
 import { lang } from "../../../src/ui/utils/LanguageViewModel.js"
-import { clone, StrippedEntity, sysTypeRefs, tutanotaTypeRefs } from "../../../src/meta"
+import { clone, StrippedEntity } from "../../../src"
 import { EndType, GroupType, RepeatPeriod, ShareCapability } from "../../../src/app-env"
 import { timeStringFromParts } from "../../../src/ui/utils/Formatter.js"
 import { DateTime } from "luxon"

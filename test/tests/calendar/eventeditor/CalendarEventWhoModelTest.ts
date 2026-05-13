@@ -1,5 +1,5 @@
 import o from "@tutao/otest"
-import { Recipient, RecipientType, sysTypeRefs, tutanotaTypeRefs } from "../../../../src/meta"
+import { Recipient, RecipientType } from "../../../../src"
 import { matchers, object, replace, verify, when } from "testdouble"
 import { RecipientsModel } from "../../../../src/common/api/main/RecipientsModel.js"
 import { PresentableKeyVerificationState, ShareCapability } from "../../../../src/app-env"

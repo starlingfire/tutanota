@@ -2,7 +2,6 @@ import { Const, reverse } from "@tutao/app-env"
 import { assertTranslation, lang, TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import { assertNotNull, downcast, neverNull } from "@tutao/utils"
 import { UpgradePriceType, WebsitePlanPrices } from "../FeatureListProvider"
-import { PlanTypeToName, sysServices, sysTypeRefs } from "../../../meta"
 import { IServiceExecutor } from "../../../network/ServiceRequest"
 import { ProgrammingError } from "@tutao/app-env"
 import { UserError } from "../../api/main/UserError.js"
@@ -11,7 +10,19 @@ import { locator } from "../../api/main/CommonLocator.js"
 import { UpgradeSubscriptionData } from "../UpgradeSubscriptionWizard.js"
 import { SignupViewModel } from "../../signup/SignupView"
 import { isIOSApp } from "@tutao/app-env"
-import { BookingItemFeatureType, PaymentMethodType, PlanType } from "@tutao/entities/sys"
+import {
+	AccountingInfo,
+	BookingItemFeatureType,
+	createUpgradePriceServiceData,
+	PaymentMethodType,
+	PlanPrices,
+	PlanType,
+	PriceData,
+	PriceItemData,
+	UpgradePriceService,
+	UpgradePriceServiceReturn,
+} from "@tutao/entities/sys"
+import { PlanTypeToName } from "./SubscriptionUtils"
 
 export enum PaymentInterval {
 	Monthly = 1,
@@ -150,7 +161,7 @@ export class PriceAndConfigProvider {
 			campaign: registrationDataId,
 			referralCode: referralCode,
 		})
-		this.upgradePriceData = await serviceExecutor.get(sysServices.UpgradePriceService, data)
+		this.upgradePriceData = await serviceExecutor.get(UpgradePriceService, data)
 		if (isIOSApp()) {
 			this.mobilePrices = new Map()
 

@@ -21,7 +21,7 @@ import { UnencryptedCredentials } from "../../../src/native-bridge/common/genera
 import { stringToUtf8Uint8Array, utf8Uint8ArrayToString } from "@tutao/utils"
 import { AppLock } from "../../../src/common/login/AppLock.js"
 import { lang } from "../../../src/ui/utils/LanguageViewModel.js"
-import { sysTypeRefs } from "../../../src/meta"
+import {} from "../../../src/meta"
 
 import { Credentials } from "../../../src/network/types"
 

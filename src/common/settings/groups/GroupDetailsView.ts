@@ -10,13 +10,13 @@ import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog.js"
 import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
 import type { DropDownSelectorAttrs } from "../../../ui/base/DropDownSelector.js"
 import { DropDownSelector } from "../../../ui/base/DropDownSelector.js"
-import { assertMainOrNode, GroupType } from "@tutao/app-env"
+import { assertMainOrNode } from "@tutao/app-env"
 import { IconButton, IconButtonAttrs } from "../../../ui/base/IconButton.js"
 import { ButtonSize } from "../../../ui/base/ButtonSize.js"
 import { GroupDetailsModel } from "../../../mail-app/settings/groups/GroupDetailsModel.js"
 import { showBuyDialog } from "../../subscription/BuyDialog.js"
 import { UpdatableSettingsDetailsViewer } from "../Interfaces.js"
-import { entityUpdateUtils } from "../../../meta"
+import {} from "../../../meta"
 
 assertMainOrNode()
 

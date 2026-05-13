@@ -1,19 +1,30 @@
-import { ApprovalStatus, assertMainOrNode, daysToMillis, minutesToMillis, OperationType, ProgrammingError } from "@tutao/app-env"
+import { ApprovalStatus, assertMainOrNode, daysToMillis, minutesToMillis, ProgrammingError } from "@tutao/app-env"
+import { elementIdPart, getElementId, isSameId, OperationType } from "@tutao/meta"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "@tutao/instance-pipeline"
 import {
 	Attachment,
-	elementIdPart,
-	entityUpdateUtils,
-	getElementId,
-	isSameId,
-	monitorTypeRefs,
+	CalendarAttendeeStatus,
+	ContactTypeRef,
+	ConversationEntry,
+	ConversationEntryTypeRef,
+	ConversationType,
+	File,
+	Mail,
+	MailboxProperties,
+	MailboxPropertiesTypeRef,
+	MailDetails,
+	MailDetailsDraftTypeRef,
+	MailMethod,
+	MailTypeRef,
+	MAX_ATTACHMENT_SIZE,
 	PartialRecipient,
 	Recipient,
 	RecipientList,
 	Recipients,
 	RecipientType,
-	sysTypeRefs,
-	tutanotaTypeRefs,
-} from "../../meta"
+	ReplyType,
+} from "@tutao/entities/tutanota"
+import { CustomerPropertiesTypeRef, FileTypeRef, GroupInfoTypeRef } from "@tutao/entities/sys"
 import {
 	assertNotNull,
 	cleanMailAddress,
@@ -53,7 +64,6 @@ import { EntityClient } from "../../network/EntityClient.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { EventController } from "../api/main/EventController.js"
 import { DateProvider } from "../../utils/DateProvider.js"
-
 import { UserController } from "../api/main/UserController.js"
 import { findRecipientWithAddress } from "../api/common/utils/CommonCalendarUtils.js"
 import { getPasswordStrengthForUser, isSecurePassword, PASSWORD_MIN_SECURE_VALUE } from "../misc/passwords/PasswordUtils.js"
@@ -77,7 +87,7 @@ import { AutosaveFacade } from "../api/worker/facades/lazy/AutosaveFacade"
 import { Time } from "../calendar/date/Time"
 import { UndoModel } from "../../mail-app/UndoModel"
 import { isAliasEnabledForGroupInfo } from "../../network/GroupUtils"
-import { CalendarAttendeeStatus, ConversationType, MailMethod, MAX_ATTACHMENT_SIZE, ReplyType } from "@tutao/entities/tutanota"
+import { createApprovalMail } from "@tutao/entities/monitor"
 
 assertMainOrNode()
 
@@ -1237,7 +1247,7 @@ export class SendMailModel {
 
 	private sendApprovalMail(body: string): Promise<unknown> {
 		const listId = "---------c--"
-		const m = monitorTypeRefs.createApprovalMail({
+		const m = createApprovalMail({
 			_id: [listId, stringToCustomId(this.senderAddress)],
 			_ownerGroup: this.user().user.userGroup.group,
 			text: `Subject: ${this.getSubject()}<br>${body}`,

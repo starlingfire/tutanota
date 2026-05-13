@@ -8,7 +8,7 @@ import * as restError from "@tutao/rest-client/error"
 import type { InvoiceData } from "@tutao/app-env"
 import { ofClass } from "@tutao/utils"
 import { asPaymentInterval } from "./utils/PriceUtils.js"
-import { sysTypeRefs } from "../../meta"
+import {} from "../../meta"
 
 export function show(
 	businessUse: boolean,

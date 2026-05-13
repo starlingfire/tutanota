@@ -1,7 +1,7 @@
 import o from "@tutao/otest"
 import { searchInTemplates } from "../../../src/mail-app/templates/model/TemplatePopupModel.js"
 import { createTestEntity } from "../TestUtils.js"
-import { tutanotaTypeRefs } from "../../../src/meta"
+import {} from "../../../src/meta"
 
 o.spec("TemplateSearchFilter", function () {
 	const abcTemplate = createTestEntity(tutanotaTypeRefs.EmailTemplateTypeRef, {

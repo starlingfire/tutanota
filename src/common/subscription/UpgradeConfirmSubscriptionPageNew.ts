@@ -14,7 +14,7 @@ import {
 } from "./utils/SubscriptionUtils"
 import { assertNotNull, base64ExtToBase64, base64ToUint8Array, ofClass } from "@tutao/utils"
 import { locator } from "../api/main/CommonLocator"
-import { sysServices, sysTypeRefs } from "../../meta"
+import { sysServices } from "../../meta"
 import { getDisplayNameOfPlanType, SelectedSubscriptionOptions } from "./FeatureListProvider"
 import { PrimaryButton } from "../../ui/base/buttons/VariantButtons.js"
 import { MobilePaymentResultType } from "../../native-bridge/common/generatedipc/types/MobilePaymentResultType.js"

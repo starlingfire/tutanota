@@ -10,7 +10,7 @@ import { assertNotNull, uint8ArrayToBase64 } from "@tutao/utils"
 import { InstancePipeline } from "@tutao/instance-pipeline"
 import { TypeModelResolver } from "../../../../src/meta"
 import { aes256RandomKey, encryptKey, keyToUint8Array, uint8ArrayToKey } from "@tutao/crypto"
-import { sysTypeRefs, hasError } from "../../../../src/meta"
+import { hasError } from "../../../../src"
 
 o.spec("DesktopAlarmStorageTest", function () {
 	let cryptoMock: DesktopNativeCryptoFacade

@@ -9,7 +9,7 @@ import { createTestEntity } from "../../TestUtils.js"
 import { WhitelabelThemeGenerator } from "../../../../src/ui/WhitelabelThemeGenerator"
 import { matchers, object, when } from "testdouble"
 import { BaseThemeId, MaterialPalette, Theme } from "../../../../src/ui/theme"
-import { sysTypeRefs } from "../../../../src/meta"
+import {} from "../../../../src/meta"
 import { ThemeCustomizations, WHITELABEL_CUSTOMIZATION_VERSION } from "../../../../src/ui/WhitelabelCustomizations"
 
 o.spec("CustomColorEditorViewModel", () => {

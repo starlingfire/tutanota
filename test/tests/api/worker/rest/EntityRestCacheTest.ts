@@ -38,7 +38,7 @@ import { clientInitializedTypeModelResolver, createTestEntity, modelMapperFromTy
 import { CacheMode, collapseId, EntityRestClient, LastProcessedEventBatchProvider } from "@tutao/network"
 import { CustomCacheHandler, CustomCacheHandlerMap } from "../../../../../src/local-store/CustomCacheHandler"
 import { ModelMapper, PatchMerger } from "@tutao/instance-pipeline"
-import { OperationType } from "@tutao/app-env"
+import {} from "@tutao/app-env"
 import { CacheStorage } from "../../../../../src/local-store/CacheStorage"
 
 const { anything } = matchers

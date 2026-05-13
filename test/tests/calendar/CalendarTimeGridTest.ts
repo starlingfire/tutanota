@@ -14,7 +14,7 @@ import { MIN_ROW_SPAN } from "../../../src/common/calendar/gui/CalendarEventBubb
 import { incrementDate } from "@tutao/utils"
 import { makeEvent } from "./CalendarTestUtils"
 import { createTestEntity } from "../TestUtils"
-import { clone, tutanotaTypeRefs } from "../../../src/meta"
+import { clone } from "../../../src/meta"
 import { RepeatPeriod } from "../../../src/app-env"
 
 o.spec("CalendarTimeGrid", function () {

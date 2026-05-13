@@ -6,7 +6,7 @@ import { matchers, object, when } from "testdouble"
 import { formatDateTimeUTC } from "../../../src/calendar-app/calendar/export/CalendarExporter.js"
 import { CounterFacade } from "../../../src/network/CounterFacade.js"
 import { createTestEntity } from "../TestUtils.js"
-import { monitorTypeRefs, sysTypeRefs, TypeRef } from "../../../src/meta"
+import { monitorTypeRefs, TypeRef } from "../../../src"
 import { CounterType } from "../../../src/entities/monitor"
 
 o.spec("user data export", function () {

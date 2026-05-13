@@ -1,7 +1,7 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { assertMainOrNode, FULL_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import { downcast, YEAR_IN_MILLIS } from "@tutao/utils"
-import { isSameTypeRef, tutanotaTypeRefs, TypeRef } from "../../../meta"
+import { isSameTypeRef, TypeRef } from "../../../meta"
 import { MailRow } from "../../mail/view/MailRow"
 import { ListElementListModel } from "../../../common/misc/ListElementListModel.js"
 import { List, ListAttrs, ListLoadingState, MultiselectMode, RenderConfig } from "../../../ui/base/List.js"

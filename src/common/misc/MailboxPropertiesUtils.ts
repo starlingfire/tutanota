@@ -1,4 +1,4 @@
-import { tutanotaTypeRefs } from "../../meta"
+import {} from "../../meta"
 import { downcast } from "@tutao/utils"
 import { ReportMovedMailsType } from "@tutao/entities/tutanota"
 

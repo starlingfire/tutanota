@@ -1,6 +1,6 @@
 import o from "@tutao/otest"
 import { downloadMailBundle } from "../../../../src/mail-app/mail/export/Bundler.js"
-import { DataFile, tutanotaTypeRefs } from "../../../../src/meta"
+import { DataFile } from "../../../../src/meta"
 import { HtmlSanitizer } from "../../../../src/common/gui/utils/HtmlSanitizer.js"
 import { EntityClient } from "../../../../src/network/EntityClient.js"
 import { FileController } from "../../../../src/common/file/FileController.js"

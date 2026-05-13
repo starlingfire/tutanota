@@ -8,7 +8,7 @@ import { CacheManagementFacade } from "../../../../../src/common/api/worker/faca
 import { AsymmetricCryptoFacade } from "../../../../../src/base/crypto/AsymmetricCryptoFacade.js"
 import { matchers, object, verify, when } from "testdouble"
 import { createTestEntity } from "../../../TestUtils.js"
-import { sysServices, sysTypeRefs } from "../../../../../src/meta"
+import { sysServices } from "../../../../../src/meta"
 import { KeyAuthenticationFacade } from "@tutao/crypto"
 import { Ed25519Facade } from "../../../../../src/base/crypto/Ed25519Facade"
 import { PublicKeySignatureFacade } from "../../../../../src/base/crypto/PublicKeySignatureFacade"
@@ -16,7 +16,7 @@ import { IdentityKeyCreator } from "../../../../../src/base/crypto/IdentityKeyCr
 import { AdminKeyLoaderFacade } from "../../../../../src/base/crypto/AdminKeyLoaderFacade"
 import { Versioned } from "@tutao/utils"
 import { ProgrammingError } from "@tutao/app-env"
-import { GroupType } from "@tutao/app-env"
+import {} from "@tutao/app-env"
 
 const { anything, argThat, captor } = matchers
 

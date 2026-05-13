@@ -9,7 +9,7 @@ import {
 } from "../../../../src/calendar-app/calendar/gui/eventeditor-model/CalendarEventModel.js"
 import { CalendarNotificationSender } from "../../../../src/calendar-app/calendar/view/CalendarNotificationSender.js"
 import { CalendarModel } from "../../../../src/calendar-app/calendar/model/CalendarModel.js"
-import { clone, sysTypeRefs, tutanotaTypeRefs } from "../../../../src/meta"
+import { clone } from "../../../../src"
 import { EntityClient } from "../../../../src/network/EntityClient.js"
 import { calendars, getDateInZone, makeUserController, otherAddress, ownerAddress, ownerAlias, ownerId, ownerMailAddress } from "../CalendarTestUtils.js"
 import { identity, noOp } from "@tutao/utils"

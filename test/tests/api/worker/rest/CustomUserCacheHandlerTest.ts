@@ -4,7 +4,7 @@ import { matchers, object, verify, when } from "testdouble"
 import { CustomUserCacheHandler } from "../../../../../src/common/api/worker/rest/CustomUserCacheHandler"
 import { SpamClassifierStorageFacade } from "../../../../../src/common/api/worker/facades/lazy/SpamClassifierStorageFacade"
 import { GroupType } from "../../../../../src/app-env"
-import { sysTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src/meta"
 import { CacheStorage } from "../../../../../src/local-store/CacheStorage"
 
 o.spec("CustomUserCacheHandler", () => {

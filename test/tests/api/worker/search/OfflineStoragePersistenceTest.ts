@@ -5,10 +5,10 @@ import { DesktopSqlCipher } from "../../../../../src/common/desktop/db/DesktopSq
 import { assertNotNull, typedValues } from "@tutao/utils"
 import { untagSqlObject, untagSqlValue } from "../../../../../src/local-store/SqlValue"
 import { sql } from "../../../../../src/local-store/Sql"
-import { ClientModelInfo, ensureBase64Ext, getElementId, getListId, getTypeString, ListElementEntity, tutanotaTypeRefs } from "../../../../../src/meta"
+import { ClientModelInfo, ensureBase64Ext, getElementId, getListId, getTypeString, ListElementEntity } from "../../../../../src/meta"
 import { createTestEntity } from "../../../TestUtils"
 import { object } from "testdouble"
-import { GroupType } from "@tutao/app-env"
+import {} from "@tutao/app-env"
 import { CacheStorage } from "../../../../../src/local-store/CacheStorage"
 
 const offlineDatabaseTestKey = new Uint8Array([3957386659, 354339016, 3786337319, 3366334248])

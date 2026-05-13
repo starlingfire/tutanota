@@ -5,7 +5,7 @@ import { clientInitializedTypeModelResolver, createTestEntity, modelMapperFromTy
 import { ModelMapper } from "@tutao/instance-pipeline"
 import { CustomCacheHandler, CustomCacheHandlerMap } from "../../../../../src/local-store/CustomCacheHandler"
 import { object, when } from "testdouble"
-import { tutanotaTypeRefs, sysTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src"
 
 o.spec("EphemeralCacheStorage", function () {
 	const userId = "userId"

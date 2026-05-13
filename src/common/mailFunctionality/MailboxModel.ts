@@ -1,4 +1,4 @@
-import { entityUpdateUtils, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
+import { isSameId } from "../../meta"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { EventController } from "../api/main/EventController.js"
@@ -10,7 +10,7 @@ import * as restError from "@tutao/rest-client/error"
 
 import m from "mithril"
 import { ProgrammingError } from "@tutao/app-env"
-import { OperationType } from "@tutao/app-env"
+import {} from "@tutao/app-env"
 
 export type MailboxDetail = {
 	mailbox: MailBox

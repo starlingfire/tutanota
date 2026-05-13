@@ -2,7 +2,7 @@ import o from "@tutao/otest"
 import { getElementId } from "../../../../src/meta"
 import { FolderSystem } from "../../../../src/common/api/common/mail/FolderSystem.js"
 import { createTestEntity } from "../../TestUtils.js"
-import { tutanotaTypeRefs } from "../../../../src/meta"
+import {} from "../../../../src/meta"
 import { MailSetKind } from "../../../../src/entities/tutanota"
 
 o.spec("FolderSystem", function () {

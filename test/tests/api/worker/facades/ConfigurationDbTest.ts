@@ -16,7 +16,7 @@ import { matchers, object, verify, when } from "testdouble"
 import { UserFacade } from "../../../../../src/base/facades/UserFacade.js"
 import { DbFacade, DbTransaction } from "../../../../../src/common/api/worker/search/DbFacade.js"
 import { Metadata } from "../../../../../src/common/api/worker/search/IndexTables.js"
-import { sysTypeRefs } from "../../../../../src/meta"
+import {} from "../../../../../src/meta"
 import { ExternalImageRule, NewsletterBannerRule } from "../../../../../src/entities/tutanota"
 
 o.spec("ConfigurationDbTest", function () {

@@ -5,7 +5,7 @@ import { CalendarModel, NoOwnerEncSessionKeyForCalendarEventError } from "../../
 import { WebsocketConnectivityModel } from "../../../src/common/misc/WebsocketConnectivityModel"
 import { EventController } from "../../../src/common/api/main/EventController"
 import { EntityClient } from "../../../src/network/EntityClient"
-import { elementIdPart, entityUpdateUtils, listIdPart, tutanotaTypeRefs } from "../../../src/meta"
+import { elementIdPart, listIdPart } from "../../../src/meta"
 import { MailboxDetail, MailboxModel } from "../../../src/common/mailFunctionality/MailboxModel"
 import { createTestEntity } from "../TestUtils"
 import { defer } from "@tutao/utils"

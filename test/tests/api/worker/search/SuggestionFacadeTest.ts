@@ -11,7 +11,7 @@ import { DbEncryptionData } from "../../../../../src/common/api/worker/search/Se
 import { object } from "testdouble"
 import { EncryptedDbWrapper } from "../../../../../src/common/api/worker/search/EncryptedDbWrapper"
 import { ClientModelInfo, ClientTypeModelResolver } from "../../../../../src/meta"
-import { TypeModel, tutanotaTypeRefs } from "../../../../../src/meta"
+import { TypeModel } from "../../../../../src/meta"
 
 o.spec("SuggestionFacade test", () => {
 	let db: EncryptedDbWrapper
