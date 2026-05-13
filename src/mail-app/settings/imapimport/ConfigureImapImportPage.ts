@@ -104,7 +104,7 @@ export class ConfigureImapImportPage implements WizardPageN<ImapImportData> {
 			(data.imapSyncLabelData !== null && data.imapSyncLabelData.name !== "" && isValidCSSHexColor(data.imapSyncLabelData.color))
 		const shouldAllowContinuing = isFolderMappingCompleted && isLabelCorrectlySet && this.successfullyLoadedMailboxes
 
-		return m(".mt-24", [
+		return m(".mt-24", { style: { maxHeight: "65vh" } }, [
 			this.shouldDisplayHover
 				? this.renderHoverInfo(this.hoverPosition.left, this.hoverPosition.top, lang.getTranslationText("imapConfigurationLinkFoldersInfo_msg"))
 				: null,
