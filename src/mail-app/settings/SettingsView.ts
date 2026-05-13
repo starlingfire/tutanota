@@ -1,6 +1,6 @@
 import m, { Children, Vnode, VnodeDOM } from "mithril"
 import stream from "mithril/stream"
-import { assertMainOrNode, FeatureType, GroupType, isApp, isDesktop, isIOSApp } from "@tutao/app-env"
+import { assertMainOrNode, CancelledError, FeatureType, isApp, isDesktop, isIOSApp } from "@tutao/app-env"
 import { ColumnType, ViewColumn } from "../../ui/base/ViewColumn"
 import { ViewSlider } from "../../ui/nav/ViewSlider.js"
 import { SettingsFolder } from "../../common/settings/SettingsFolder.js"
@@ -11,7 +11,7 @@ import { GlobalSettingsViewer } from "./GlobalSettingsViewer"
 import { DesktopSettingsViewer } from "./DesktopSettingsViewer"
 import { MailSettingsViewer } from "./MailSettingsViewer"
 import { UserListView } from "../../common/settings/UserListView.js"
-import { clone, entityUpdateUtils, getEtId, sysTypeRefs, tutanotaServices, tutanotaTypeRefs } from "../../meta"
+import { clone, getEtId } from "../../meta"
 import { GroupListView } from "./groups/GroupListView.js"
 import { WhitelabelSettingsViewer } from "../../common/settings/whitelabel/WhitelabelSettingsViewer"
 import { Icons } from "../../ui/base/icons/Icons"
@@ -71,9 +71,11 @@ import { MailExportViewer } from "./MailExportViewer"
 import { getSupportUsageTestStage } from "../../common/support/SupportUsageTestUtils.js"
 import { shouldHideBusinessPlans } from "../../common/subscription/utils/SubscriptionUtils"
 import { ButtonType } from "../../ui/base/Button"
-import { CancelledError } from "@tutao/app-env"
 import { GroupNameData } from "../../common/sharing/model/GroupSettingsModel"
 import { GroupSettingNameInputFields } from "../../common/sharing/view/GroupSettingNameInputFields"
+import { createUserAreaGroupDeleteData, TemplateGroupService, UserSettingsGroupRootTypeRef } from "@tutao/entities/tutanota"
+import { CustomerInfoTypeRef, CustomerTypeRef, GroupInfoTypeRef, GroupType, ReceivedGroupInvitation, User } from "@tutao/entities/sys"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../instance-pipeline/EntityUpdateUtils"
 
 assertMainOrNode()
 
@@ -540,11 +542,11 @@ export class SettingsView extends BaseTopLevelView implements TopLevelView<Setti
 		locator.eventController.removeEntityListener(this.entityListener)
 	}
 
-	private entityListener: entityUpdateUtils.EntityEventsListener = {
-		onEntityUpdatesReceived: (updates: entityUpdateUtils.EntityUpdateData[], eventOwnerGroupId: Id) => {
+	private entityListener: EntityEventsListener = {
+		onEntityUpdatesReceived: (updates: EntityUpdateData[], eventOwnerGroupId: Id) => {
 			return this.entityEventsReceived(updates, eventOwnerGroupId)
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 
 	view({ attrs }: Vnode<SettingsViewAttrs>): Children {
@@ -552,6 +554,8 @@ export class SettingsView extends BaseTopLevelView implements TopLevelView<Setti
 			"#settings.main-view",
 			m(this.viewSlider, {
 				header: m(Header, {
+					isInternalUserLoggedIn: locator.logins.isInternalUserLoggedIn(),
+					isFeatureEnabled: locator.logins.isEnabled,
 					...attrs.header,
 				}),
 				bottomNav: m(BottomNav),
@@ -622,7 +626,7 @@ export class SettingsView extends BaseTopLevelView implements TopLevelView<Setti
 			showProgressDialog(
 				"pleaseWait_msg",
 				locator.serviceExecutor.delete(
-					tutanotaServices.TemplateGroupService,
+					TemplateGroupService,
 					createUserAreaGroupDeleteData({
 						group: templateInfo.groupInfo.group,
 					}),
@@ -631,7 +635,7 @@ export class SettingsView extends BaseTopLevelView implements TopLevelView<Setti
 		)
 	}
 
-	_renderTemplateInvitationFolderRow(invitation: sysTypeRefs.ReceivedGroupInvitation): Children {
+	_renderTemplateInvitationFolderRow(invitation: ReceivedGroupInvitation): Children {
 		return m(GroupInvitationFolderRow, {
 			invitation: invitation,
 			icon: Icons.MailFilled,
@@ -746,7 +750,7 @@ export class SettingsView extends BaseTopLevelView implements TopLevelView<Setti
 		m.route.set(url + location.hash)
 	}
 
-	_isGlobalAdmin(user: sysTypeRefs.User): boolean {
+	_isGlobalAdmin(user: User): boolean {
 		return user.memberships.some((m) => m.groupType === GroupType.Admin)
 	}
 
@@ -758,9 +762,9 @@ export class SettingsView extends BaseTopLevelView implements TopLevelView<Setti
 		this.showBusinessSettings((await this.logins.getUserController().reloadCustomer()).businessUse === true)
 	}
 
-	async entityEventsReceived<T>(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: Id): Promise<void> {
+	async entityEventsReceived<T>(updates: ReadonlyArray<EntityUpdateData>, eventOwnerGroupId: Id): Promise<void> {
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerTypeRef, update)) {
+			if (isUpdateForTypeRef(CustomerTypeRef, update)) {
 				await this.updateShowBusinessSettings()
 			} else if (this.logins.getUserController().isUpdateForLoggedInUserInstance(update, eventOwnerGroupId)) {
 				const user = this.logins.getUserController().user
@@ -791,7 +795,7 @@ export class SettingsView extends BaseTopLevelView implements TopLevelView<Setti
 					}
 				}
 				m.redraw()
-			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerInfoTypeRef, update)) {
+			} else if (isUpdateForTypeRef(CustomerInfoTypeRef, update)) {
 				this._customDomains.reset()
 				this._adminFolders.length = 0
 				// When switching a plan we hide/show certain admin settings.
@@ -799,10 +803,7 @@ export class SettingsView extends BaseTopLevelView implements TopLevelView<Setti
 
 				await this._customDomains.getAsync()
 				m.redraw()
-			} else if (
-				entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update) ||
-				entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.GroupInfoTypeRef, update)
-			) {
+			} else if (isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update) || isUpdateForTypeRef(GroupInfoTypeRef, update)) {
 				await this.reloadTemplateData()
 				m.redraw()
 			}

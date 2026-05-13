@@ -10,7 +10,6 @@ import { CalendarViewType } from "../api/common/utils/CommonCalendarUtils.js"
 import { SyncStatus } from "../calendar/gui/ImportExportUtils.js"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
-import { DeviceUIConfigurator } from "../../ui/LanguageDropdown"
 
 assertMainOrNodeBoot()
 export const defaultThemePreference: ThemePreference = "auto:light|dark"
@@ -97,7 +96,7 @@ interface ConfigObject {
 /**
  * Device config for internal user auto login. Only one config per device is stored.
  */
-export class DeviceConfig implements UsageTestStorage, NewsItemStorage, DeviceUIConfigurator {
+export class DeviceConfig implements UsageTestStorage, NewsItemStorage {
 	public static readonly Version = 7
 	public static readonly LocalStorageKey = "tutanotaConfig"
 

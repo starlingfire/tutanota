@@ -4,7 +4,7 @@ import { CalendarSearchViewModel, PaidFunctionResult } from "./CalendarSearchVie
 import { BaseTopLevelView } from "../../../../ui/BaseTopLevelView.js"
 import { ColumnType, ViewColumn } from "../../../../ui/base/ViewColumn.js"
 import { ViewSlider } from "../../../../ui/nav/ViewSlider.js"
-import { PartialRecipient, tutanotaTypeRefs } from "../../../../meta"
+import { isSameId } from "../../../../meta"
 import { assertNotNull, isSameDayOfDate, last, LazyLoaded, lazyMemoized, memoized, stringToBase64 } from "@tutao/utils"
 import { CalendarEventPreviewViewModel } from "../../gui/eventpopup/CalendarEventPreviewViewModel.js"
 import m, { Children, Vnode } from "mithril"
@@ -22,6 +22,7 @@ import { MobileHeader } from "../../../../ui/MobileHeader.js"
 import { searchBar } from "../CalendarSearchBar.js"
 import { ProgressBar } from "../../../../ui/base/ProgressBar.js"
 import ColumnEmptyMessageBox from "../../../../ui/base/ColumnEmptyMessageBox.js"
+import { CalendarEvent, Contact, PartialRecipient } from "@tutao/entities/tutanota"
 import {
 	EventDetailsView,
 	EventDetailsViewAttrs,
@@ -30,7 +31,7 @@ import {
 	handleSendUpdatesClick,
 } from "../../view/EventDetailsView.js"
 import { Icons } from "../../../../ui/base/icons/Icons.js"
-import { FeatureType, Keys, UpgradePromptType } from "@tutao/app-env"
+import { assertMainOrNode, FeatureType, Keys, ProgrammingError, UpgradePromptType } from "@tutao/app-env"
 import { IconButton } from "../../../../ui/base/IconButton.js"
 import { showNotAvailableForFreeDialog } from "../../../../common/misc/SubscriptionDialogs.js"
 import { listSelectionKeyboardShortcuts } from "../../../../ui/base/ListUtils.js"
@@ -39,7 +40,6 @@ import { showProgressDialog } from "../../../../ui/dialogs/ProgressDialog.js"
 import { CalendarOperation } from "../../gui/eventeditor-model/CalendarEventModel.js"
 import { getEventWithDefaultTimes, setNextHalfHour } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
 import { MobileActionAttrs, MobileActionBar } from "../../../../ui/MobileActionBar.js"
-import { assertMainOrNode } from "@tutao/app-env"
 import { calendarLocator } from "../../../calendarLocator.js"
 import { client } from "../../../../app-env/boot/ClientDetector.js"
 import { CALENDAR_PREFIX } from "../../../../ui/utils/RouteChange.js"
@@ -53,10 +53,9 @@ import { EventEditorDialog } from "../../gui/eventeditor-view/CalendarEventEditD
 import { FilterChip } from "../../../../ui/base/FilterChip"
 import { formatDate } from "../../../../ui/utils/Formatter"
 import { createDropdown } from "../../../../ui/base/Dropdown"
-import { ProgrammingError } from "@tutao/app-env"
 import { showDateRangeSelectionDialog } from "../../gui/pickers/DatePickerDialog"
-import { isSameId } from "../../../../meta"
 import { CalendarInfo } from "../../model/CalendarModel"
+import { locator } from "../../../../common/api/main/CommonLocator"
 
 assertMainOrNode()
 
@@ -464,6 +463,8 @@ export class CalendarSearchView extends BaseTopLevelView implements TopLevelView
 							returnListener: () => this.resultListColumn.focus(),
 						}),
 					...attrs.header,
+					isFeatureEnabled: locator.logins.isEnabled,
+					isInternalUserLoggedIn: locator.logins.isInternalUserLoggedIn(),
 				}),
 			}),
 		)

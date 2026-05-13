@@ -4,7 +4,8 @@ import { ColumnType, ViewColumn } from "../../../ui/base/ViewColumn"
 import { InfoLink, lang, TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import { assertMainOrNode, FeatureType, isApp, isBrowser, Keys, ProgrammingError, UpgradePromptType } from "@tutao/app-env"
 import { keyManager, Shortcut } from "../../../ui/utils/KeyManager"
-import { getElementId, getIds, isSameId, isSameTypeRef, SimpleMoveMailTarget, tutanotaTypeRefs, TypeRef } from "../../../meta"
+import { getElementId, getIds, isSameId, isSameTypeRef, TypeRef } from "../../../meta"
+import { CalendarEvent, CalendarEventTypeRef, Contact, ContactTypeRef, Mail, MailReportType, MailSetKind, MailTypeRef } from "@tutao/entities/tutanota"
 import { SearchListView, SearchListViewAttrs } from "./SearchListView"
 import { layout_size } from "../../../ui/size"
 import { SEARCH_MAIL_FIELDS, SearchCategoryTypes } from "../model/SearchUtils"
@@ -115,7 +116,7 @@ import { deviceConfig } from "../../../common/misc/DeviceConfig"
 import { CalendarInfo } from "../../../calendar-app/calendar/model/CalendarModel"
 
 import { PosRect } from "../../../ui/utils/PosRect"
-import { MailReportType, MailSetKind } from "@tutao/entities/tutanota"
+import { SimpleMoveMailTarget } from "../../mail/MailUtils"
 
 assertMainOrNode()
 
@@ -984,6 +985,8 @@ export class SearchView extends BaseTopLevelView implements TopLevelView<SearchV
 							returnListener: () => this.resultListColumn.focus(),
 						}),
 					...attrs.header,
+					isFeatureEnabled: locator.logins.isEnabled,
+					isInternalUserLoggedIn: locator.logins.isUserLoggedIn(),
 				}),
 				bottomNav: this.renderBottomNav(),
 			}),

@@ -1,22 +1,15 @@
 import m, { Component, Vnode } from "mithril"
-import { DropDownSelector, type DropDownSelectorAttrs, SelectorItemList } from "./base/DropDownSelector"
-import { getLanguage, lang, LanguageCode, languageCodeToTag, languageNative } from "./utils/LanguageViewModel"
-import { locator } from "../common/api/main/CommonLocator"
-import { styles } from "./styles"
-import { DropDownSelectorLink } from "./base/DropDownSelectorLink"
+import { DropDownSelector, type DropDownSelectorAttrs, SelectorItemList } from "../../ui/base/DropDownSelector"
+import { getLanguage, lang, LanguageCode, languageCodeToTag, languageNative } from "../../ui/utils/LanguageViewModel"
+import { locator } from "../api/main/CommonLocator"
+import { styles } from "../../ui/styles"
+import { DropDownSelectorLink } from "../../ui/base/DropDownSelectorLink"
 import { isDesktop } from "@tutao/app-env"
-import type { ThemeId, ThemePreference } from "./theme"
-
-export interface DeviceUIConfigurator {
-	getLanguage(): LanguageCode | null
-	setLanguage(language: LanguageCode | null): void
-	getTheme(): ThemePreference
-	setTheme(theme: ThemeId): void
-}
+import { DeviceConfig } from "../misc/DeviceConfig"
 
 interface LanguageDropdownAttrs {
 	variant: "Link" | "TextField"
-	deviceConfig: DeviceUIConfigurator
+	deviceConfig: DeviceConfig
 }
 
 export class LanguageDropdown implements Component<LanguageDropdownAttrs> {

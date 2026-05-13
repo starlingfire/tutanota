@@ -5,15 +5,15 @@ import { DropDownSelector, SelectorItemList } from "../../ui/base/DropDownSelect
 import { deviceConfig } from "../misc/DeviceConfig.js"
 import { TimeFormat, WeekStart } from "@tutao/app-env"
 import { downcast, incrementDate, noOp, ofClass, promiseMap } from "@tutao/utils"
-import { entityUpdateUtils } from "../../meta"
 import { ThemeId, themeOptions, ThemePreference } from "../../ui/theme"
 import type { UpdatableSettingsViewer } from "./Interfaces.js"
 import { locator } from "../../common/api/main/CommonLocator"
 import { client } from "../../app-env/boot/ClientDetector.js"
 import { DateTime } from "luxon"
 import * as restError from "@tutao/rest-client/error"
-import { LanguageDropdown } from "../../ui/LanguageDropdown"
-import { UserSettingsGroupRoot } from "../../entities/tutanota/TypeRefs"
+import { LanguageDropdown } from "./LanguageDropdown"
+import { UserSettingsGroupRoot, UserSettingsGroupRootTypeRef } from "../../entities/tutanota/TypeRefs"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../instance-pipeline/EntityUpdateUtils"
 
 export function getHourCycle(userSettings: UserSettingsGroupRoot): "h12" | "h23" {
 	return userSettings.timeFormat === TimeFormat.TWELVE_HOURS ? "h12" : "h23"
@@ -94,7 +94,7 @@ export class AppearanceSettingsViewer implements UpdatableSettingsViewer {
 		}
 		return m(".fill-absolute.scroll.plr-24.pb-48", [
 			m("#devicesettings.h4.mt-32", lang.get("settingsForDevice_label")),
-			m("#language", m(LanguageDropdown, { variant: "TextField" })),
+			m("#language", m(LanguageDropdown, { variant: "TextField", deviceConfig })),
 			this._renderThemeSelector(),
 			this.renderScrollTimeSelector(),
 			m("#usersettings.h4.mt-32", lang.get("userSettings_label")),
@@ -143,9 +143,9 @@ export class AppearanceSettingsViewer implements UpdatableSettingsViewer {
 		return m("#weekscrolltime", m(DropDownSelector, themeDropDownAttrs))
 	}
 
-	entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>): Promise<void> {
+	entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>): Promise<void> {
 		return promiseMap(updates, (update) => {
-			if (entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)) {
+			if (isUpdateForTypeRef(UserSettingsGroupRootTypeRef, update)) {
 				return locator.entityClient.load(UserSettingsGroupRootTypeRef, update.instanceId).then((settings) => {
 					lang.updateFormats({
 						hourCycle: getHourCycle(settings),

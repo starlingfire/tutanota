@@ -4,7 +4,6 @@ import { isSelectedPrefix, NavButton, NavButtonColor } from "../../ui/base/NavBu
 import { assertMainOrNode, FeatureType } from "@tutao/app-env"
 import { CALENDAR_PREFIX, CONTACTLIST_PREFIX, CONTACTS_PREFIX, DRIVE_PREFIX, MAIL_PREFIX } from "../../ui/utils/RouteChange.js"
 import { OfflineIndicator } from "../../ui/base/OfflineIndicator.js"
-import { locator } from "../api/main/CommonLocator.js"
 import { ProgressBar } from "../../ui/base/ProgressBar.js"
 import { DesktopBaseHeader } from "../../ui/base/DesktopBaseHeader.js"
 import { layout_size } from "../../ui/size"
@@ -29,7 +28,8 @@ export interface HeaderAttrs extends AppHeaderAttrs {
 	centerContent?: () => Children
 	/** adjusts the width of the logo display area, mostly so that the search bar is in the right place*/
 	firstColWidth?: number
-	isDriveEnabled: boolean
+	isInternalUserLoggedIn: boolean
+	isFeatureEnabled: (feature: FeatureType) => boolean
 }
 
 export class Header implements ClassComponent<HeaderAttrs> {
@@ -50,12 +50,12 @@ export class Header implements ClassComponent<HeaderAttrs> {
 			m(".flex-grow.flex.justify-end.items-center.pr-8", [
 				m(OfflineIndicator, attrs.offlineIndicatorModel.getCurrentAttrs()),
 				m(".nav-bar-spacer"),
-				m(NavBar, this.renderButtons(attrs.isDriveEnabled)),
+				m(NavBar, this.renderButtons(attrs)),
 			]),
 		]
 	}
 
-	private renderButtons(isDriveEnabled: boolean): Children {
+	private renderButtons(attrs: HeaderAttrs): Children {
 		// We assign click listeners to buttons to move focus correctly if the view is already open
 		return [
 			m(NavButton, {
@@ -66,7 +66,7 @@ export class Header implements ClassComponent<HeaderAttrs> {
 				colors: NavButtonColor.Header,
 			}),
 			// not available for external mailboxes
-			locator.logins.isInternalUserLoggedIn() && !locator.logins.isEnabled(FeatureType.DisableContacts)
+			attrs.isInternalUserLoggedIn && !attrs.isFeatureEnabled(FeatureType.DisableContacts)
 				? m(NavButton, {
 						label: "contacts_label",
 						icon: () => Icons.PeopleFilled,
@@ -76,7 +76,7 @@ export class Header implements ClassComponent<HeaderAttrs> {
 					})
 				: null,
 			// not available for external mailboxes
-			locator.logins.isInternalUserLoggedIn() && !locator.logins.isEnabled(FeatureType.DisableCalendar)
+			attrs.isInternalUserLoggedIn && !attrs.isFeatureEnabled(FeatureType.DisableCalendar)
 				? m(NavButton, {
 						label: "calendar_label",
 						icon: () => Icons.CalendarFilled,
@@ -85,7 +85,7 @@ export class Header implements ClassComponent<HeaderAttrs> {
 						click: () => m.route.get().startsWith(CALENDAR_PREFIX),
 					})
 				: null,
-			isDriveEnabled
+			attrs.isFeatureEnabled(FeatureType.DriveInternalBeta)
 				? m(NavButton, {
 						label: "driveView_action",
 						icon: () => Icons.DriveFilled,

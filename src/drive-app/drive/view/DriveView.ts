@@ -4,7 +4,6 @@ import { AppHeaderAttrs, Header, HeaderAttrs } from "../../../common/gui/Header"
 import m, { Children, Vnode } from "mithril"
 import { DriveOperationType, DriveViewModel } from "./DriveViewModel"
 import { BaseTopLevelView } from "../../../ui/BaseTopLevelView"
-import { DataFile, driveTypeRefs, FileReference } from "../../../meta"
 import { getFileBaseNameAndExtensions } from "../../../ui/utils/FileUtils"
 import { ViewSlider } from "../../../ui/nav/ViewSlider"
 import { ColumnType, ViewColumn } from "../../../ui/base/ViewColumn"
@@ -50,6 +49,8 @@ import { FabMenu, FabMenuAttrs } from "../../../ui/FabMenu"
 import { DriveFilePicker } from "./DriveFilePicker"
 import { NewPaidPlans } from "@tutao/entities/sys"
 import { WebFile } from "../../../entities/tutanota/Utils"
+import { locator } from "../../../common/api/main/CommonLocator"
+import { DriveFolder } from "@tutao/entities/drive"
 
 export interface DriveViewAttrs extends TopLevelAttrs {
 	drawerAttrs: DrawerMenuAttrs
@@ -226,7 +227,7 @@ export class DriveView extends BaseTopLevelView implements TopLevelView<DriveVie
 				exec: () => {
 					const selectedItems = this.driveViewModel.listState().selectedItems
 
-					vnode.attrs.showMoveItemDialog(Array.from(selectedItems), (items: readonly FolderItemId[], destination: driveTypeRefs.DriveFolder) =>
+					vnode.attrs.showMoveItemDialog(Array.from(selectedItems), (items: readonly FolderItemId[], destination: DriveFolder) =>
 						this.driveViewModel.moveItems(items, destination._id),
 					)
 				},
@@ -259,6 +260,8 @@ export class DriveView extends BaseTopLevelView implements TopLevelView<DriveVie
 		return m("#drive.main-view", {}, [
 			m(this.viewSlider, {
 				header: m(Header, {
+					isFeatureEnabled: locator.logins.isEnabled,
+					isInternalUserLoggedIn: locator.logins.isInternalUserLoggedIn(),
 					firstColWidth: this.driveNavColumn.width,
 					rightView: null,
 					...attrs.header,
@@ -408,7 +411,7 @@ export class DriveView extends BaseTopLevelView implements TopLevelView<DriveVie
 		return m(".mlr-8.mt-8.mb-8.flex.col", [m(DriveProgressBar, { percentage: usedPercentage }), m(".small.mt-4", [usedStorage, " / ", totalStorage])])
 	}
 
-	private createCurrentFolderColumn(headerAttrs: HeaderAttrs, showMoveItemDialog: DriveViewAttrs["showMoveItemDialog"]) {
+	private createCurrentFolderColumn(headerAttrs: AppHeaderAttrs, showMoveItemDialog: DriveViewAttrs["showMoveItemDialog"]) {
 		return new ViewColumn(
 			{
 				view: () => {
@@ -452,7 +455,7 @@ export class DriveView extends BaseTopLevelView implements TopLevelView<DriveVie
 		} satisfies FabMenuAttrs)
 	}
 
-	private renderMobileHeader(headerAttrs: HeaderAttrs, showMoveItemDialog: DriveViewAttrs["showMoveItemDialog"]): Children {
+	private renderMobileHeader(headerAttrs: AppHeaderAttrs, showMoveItemDialog: DriveViewAttrs["showMoveItemDialog"]): Children {
 		const listState = this.driveViewModel.listState()
 		const actions = this.selectedItemsActions(listState, showMoveItemDialog)
 		const { onPaste } = actions

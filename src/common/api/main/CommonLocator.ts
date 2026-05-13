@@ -54,7 +54,6 @@ import { lazy } from "@tutao/utils"
 import { Router } from "../../../ui/ScopedRouter.js"
 import { NativeInterfaceMain } from "../../native/NativeInterfaceMain.js"
 import { NativePushServiceApp } from "../../native/NativePushServiceApp.js"
-import { tutanotaTypeRefs } from "../../../meta"
 import { SendMailModel } from "../../mailFunctionality/SendMailModel.js"
 import { RecipientsSearchModel } from "../../misc/RecipientsSearchModel.js"
 import type { CalendarInfo, CalendarModel } from "../../../calendar-app/calendar/model/CalendarModel.js"
@@ -80,6 +79,7 @@ import { DriveFacade } from "../worker/facades/lazy/DriveFacade.js"
 import { TransferProgressDispatcher } from "./TransferProgressDispatcher"
 import { CalendarEventUpdateCoordinator } from "../../../calendar-app/calendar/model/CalendarEventUpdateCoordinator"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
+import { CalendarEvent, Contact, Mail, MailboxProperties } from "@tutao/entities/tutanota"
 
 export interface CommonLocator {
 	worker: WorkerClient

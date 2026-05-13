@@ -4,7 +4,6 @@ import { ColumnType, ViewColumn } from "../../../ui/base/ViewColumn"
 import { AppHeaderAttrs, Header } from "../../../common/gui/Header.js"
 import { Button, ButtonColor, ButtonType } from "../../../ui/base/Button.js"
 import { ContactEditor } from "../ContactEditor"
-import { PartialRecipient } from "../../../meta"
 import { ContactListView } from "./ContactListView"
 import { lang, Translation, TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import { assertNotNull, clear, getFirstOrThrow, isEmpty, isNotEmpty, noOp, ofClass } from "@tutao/utils"
@@ -65,6 +64,7 @@ import { client } from "../../../app-env/boot/ClientDetector"
 import { GroupNameData } from "../../../common/sharing/model/GroupSettingsModel"
 import { ReceivedGroupInvitation } from "../../../entities/sys/TypeRefs"
 import { Contact, ContactTypeRef } from "../../../entities/tutanota/TypeRefs"
+import { PartialRecipient } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 
@@ -298,6 +298,8 @@ export class ContactView extends BaseTopLevelView implements TopLevelView<Contac
 				header: styles.isSingleColumnLayout()
 					? null
 					: m(Header, {
+							isInternalUserLoggedIn: locator.logins.isUserLoggedIn(),
+							isFeatureEnabled: locator.logins.isEnabled,
 							firstColWidth: this.folderColumn.width,
 							searchBar: () =>
 								this.inContactListView()

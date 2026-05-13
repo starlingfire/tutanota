@@ -6,8 +6,20 @@ import { ViewSlider } from "../../../ui/nav/ViewSlider.js"
 import { isKeyPressed, Key, keyboardEventToKeyPress, keyManager, Shortcut } from "../../../ui/utils/KeyManager"
 import { Icons } from "../../../ui/base/icons/Icons"
 import { base64ToBase64Url, base64UrlToBase64, decodeBase64, downcast, getStartOfDay, last, noOp, ofClass, stringToBase64 } from "@tutao/utils"
-import { elementIdPart, PartialRecipient, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
-import { DEFAULT_CALENDAR_COLOR, GroupType, isApp, isDesktop, Keys, reverse, ShareCapability, TimeFormat, UpgradePromptType, WeekStart } from "@tutao/app-env"
+import { elementIdPart } from "../../../meta"
+import { Group, GroupInfo, GroupType, NewPaidPlans, User } from "@tutao/entities/sys"
+import {
+	DEFAULT_CALENDAR_COLOR,
+	isApp,
+	isDesktop,
+	Keys,
+	ProgrammingError,
+	reverse,
+	ShareCapability,
+	TimeFormat,
+	UpgradePromptType,
+	WeekStart,
+} from "@tutao/app-env"
 import { locator } from "../../../common/api/main/CommonLocator"
 import {
 	CalendarType,
@@ -37,7 +49,6 @@ import { getSharedGroupName, hasCapabilityOnGroup, loadGroupMembers } from "../.
 import { GroupInvitationFolderRow } from "../../../common/sharing/view/GroupInvitationFolderRow"
 import { SidebarSection } from "../../../ui/SidebarSection"
 import { HtmlSanitizer } from "../../../common/gui/utils/HtmlSanitizer"
-import { ProgrammingError } from "@tutao/app-env"
 import { calendarNavConfiguration, daysHaveEvents, shouldDefaultToAmPmTimeFormat, showDeletePopup } from "../gui/CalendarGuiUtils.js"
 import { CalendarEventBubbleKeyDownHandler, CalendarPreviewModels, CalendarViewModel, MouseOrPointerEvent, ScrollByListener } from "./CalendarViewModel"
 import { CalendarEventPopup } from "../gui/eventpopup/CalendarEventPopup.js"
@@ -83,9 +94,17 @@ import { simulateMailToClick } from "../gui/eventpopup/ContactPreviewView.js"
 import { CalendarSidebarRow, CalendarSidebarRowAttrs } from "../gui/CalendarSidebarRow"
 import { showGroupSharingDialog } from "../../../common/sharing/view/GroupSharingDialog"
 import { UserController } from "../../../common/api/main/UserController"
-
 import { PosRect } from "../../../ui/utils/PosRect"
-import { NewPaidPlans } from "@tutao/entities/sys"
+import {
+	CalendarEvent,
+	CalendarGroupRoot,
+	CalendarGroupRootTypeRef,
+	Contact,
+	ContactTypeRef,
+	createDefaultAlarmInfo,
+	GroupSettings,
+	PartialRecipient,
+} from "@tutao/entities/tutanota"
 
 export type GroupColors = Map<Id, string>
 
@@ -1120,6 +1139,8 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 					firstColWidth: this.sidebarColumn.width,
 					searchBar: attrs.lazySearchBar,
 					...attrs.header,
+					isFeatureEnabled: locator.logins.isEnabled,
+					isInternalUserLoggedIn: locator.logins.isUserLoggedIn(),
 				}),
 				bottomNav: attrs.bottomNav?.(),
 			}),
@@ -1408,7 +1429,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		return actions
 	}
 
-	private canImport(group: sysTypeRefs.Group, user: sysTypeRefs.User, groupSettings?: GroupSettings) {
+	private canImport(group: Group, user: User, groupSettings?: GroupSettings) {
 		return (
 			group.type === GroupType.Calendar &&
 			hasCapabilityOnGroup(user, group, ShareCapability.Write) &&
@@ -1421,7 +1442,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		return !isExternal
 	}
 
-	private canExport(group: sysTypeRefs.Group, user: sysTypeRefs.User): boolean {
+	private canExport(group: Group, user: User): boolean {
 		return !isApp() && group.type === GroupType.Calendar && hasCapabilityOnGroup(user, group, ShareCapability.Read)
 	}
 
@@ -1429,7 +1450,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		return (isApp() || isDesktop()) && isExternal
 	}
 
-	private handleShare(userController: UserController, groupInfo: sysTypeRefs.GroupInfo, shared: boolean) {
+	private handleShare(userController: UserController, groupInfo: GroupInfo, shared: boolean) {
 		if (userController.isFreeAccount()) {
 			showNotAvailableForFreeDialog(UpgradePromptType.CALENDAR_SHARING)
 		} else {
@@ -1437,7 +1458,7 @@ export class CalendarView extends BaseTopLevelView implements TopLevelView<Calen
 		}
 	}
 
-	private handleExport(groupInfo: sysTypeRefs.GroupInfo, groupRoot: CalendarGroupRoot, shared: boolean, userController: UserController) {
+	private handleExport(groupInfo: GroupInfo, groupRoot: CalendarGroupRoot, shared: boolean, userController: UserController) {
 		const alarmInfoList = userController.user.alarmInfoList
 		if (alarmInfoList) {
 			exportCalendar(

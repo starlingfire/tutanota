@@ -1,16 +1,15 @@
 import m, { Children, Vnode, VnodeDOM } from "mithril"
 import stream from "mithril/stream"
-import { assertMainOrNode, GroupType, isApp, isIOSApp } from "@tutao/app-env"
+import { assertMainOrNode, FeatureType, isApp, isIOSApp } from "@tutao/app-env"
 
 import { TopLevelView } from "../../../ui/base/TopLevelView.js"
-import { Header } from "../../../common/gui/Header.js"
+import { CustomerInfoTypeRef, CustomerTypeRef, GroupType, User } from "@tutao/entities/sys"
 import { LoginController } from "../../../common/api/main/LoginController.js"
 import { BaseTopLevelView } from "../../../ui/BaseTopLevelView.js"
 import { ViewSlider } from "../../../ui/nav/ViewSlider.js"
 import { ColumnType, ViewColumn } from "../../../ui/base/ViewColumn.js"
 import { SettingsFolder } from "../../../common/settings/SettingsFolder.js"
 import { LazyLoaded, lazyStringValue } from "@tutao/utils"
-import { FeatureType } from "@tutao/app-env"
 import { LoginSettingsViewer } from "../../../common/settings/login/LoginSettingsViewer.js"
 import { Icons } from "../../../ui/base/icons/Icons.js"
 import { AppearanceSettingsViewer } from "../../../common/settings/AppearanceSettingsViewer.js"
@@ -41,7 +40,8 @@ import { Icon, IconSize } from "../../../ui/base/Icon.js"
 import { showSupportDialog } from "../../../common/support/SupportDialog.js"
 import { getSupportUsageTestStage } from "../../../common/support/SupportUsageTestUtils.js"
 import { shouldHideBusinessPlans } from "../../../common/subscription/utils/SubscriptionUtils"
-import { entityUpdateUtils, sysTypeRefs } from "../../../meta"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
+import { Header } from "../../../common/gui/Header"
 
 assertMainOrNode()
 
@@ -344,11 +344,11 @@ export class CalendarSettingsView extends BaseTopLevelView implements TopLevelVi
 		calendarLocator.eventController.removeEntityListener(this.entityListener)
 	}
 
-	private entityListener: entityUpdateUtils.EntityEventsListener = {
-		onEntityUpdatesReceived: (updates: entityUpdateUtils.EntityUpdateData[], eventOwnerGroupId: Id) => {
+	private entityListener: EntityEventsListener = {
+		onEntityUpdatesReceived: (updates: EntityUpdateData[], eventOwnerGroupId: Id) => {
 			return this.entityEventsReceived(updates, eventOwnerGroupId)
 		},
-		priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+		priority: OnEntityUpdateReceivedPriority.NORMAL,
 	}
 
 	view({ attrs }: Vnode<CalendarSettingsViewAttrs>): Children {
@@ -357,6 +357,8 @@ export class CalendarSettingsView extends BaseTopLevelView implements TopLevelVi
 			m(this.viewSlider, {
 				header: m(Header, {
 					...attrs.header,
+					isInternalUserLoggedIn: locator.logins.isUserLoggedIn(),
+					isFeatureEnabled: locator.logins.isEnabled,
 				}),
 			}),
 		)
@@ -455,7 +457,7 @@ export class CalendarSettingsView extends BaseTopLevelView implements TopLevelVi
 		m.route.set(url + location.hash)
 	}
 
-	_isGlobalAdmin(user: sysTypeRefs.User): boolean {
+	_isGlobalAdmin(user: User): boolean {
 		return user.memberships.some((m) => m.groupType === GroupType.Admin)
 	}
 
@@ -463,9 +465,9 @@ export class CalendarSettingsView extends BaseTopLevelView implements TopLevelVi
 		this.showBusinessSettings((await this.logins.getUserController().reloadCustomer()).businessUse)
 	}
 
-	async entityEventsReceived<T>(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: Id): Promise<void> {
+	async entityEventsReceived<T>(updates: ReadonlyArray<EntityUpdateData>, eventOwnerGroupId: Id): Promise<void> {
 		for (const update of updates) {
-			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerTypeRef, update)) {
+			if (isUpdateForTypeRef(CustomerTypeRef, update)) {
 				await this.updateShowBusinessSettings()
 			} else if (this.logins.getUserController().isUpdateForLoggedInUserInstance(update, eventOwnerGroupId)) {
 				const user = this.logins.getUserController().user
@@ -479,7 +481,7 @@ export class CalendarSettingsView extends BaseTopLevelView implements TopLevelVi
 					this._setUrl(this.userFolders[0].url)
 				}
 				m.redraw()
-			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.CustomerInfoTypeRef, update)) {
+			} else if (isUpdateForTypeRef(CustomerInfoTypeRef, update)) {
 				this.customDomains.reset()
 				this.adminFolders.length = 0
 				this.subscriptionFolders.length = 0
