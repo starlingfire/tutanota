@@ -22,7 +22,6 @@ import {
 	FeatureType,
 	isApp,
 	isDesktop,
-	OperationType,
 	TutanotaError,
 } from "@tutao/app-env"
 import { EventController } from "../../../common/api/main/EventController"
@@ -31,16 +30,14 @@ import {
 	clone,
 	DELETE_MULTIPLE_LIMIT,
 	elementIdPart,
-	entityUpdateUtils,
 	getElementId,
 	isSameId,
 	listIdPart,
+	OperationType,
 	POST_MULTIPLE_LIMIT,
 	removeTechnicalFields,
-	sysServices,
-	sysTypeRefs,
-	tutanotaTypeRefs,
-} from "../../../meta"
+	TypeRef,
+} from "@tutao/meta"
 import type { LoginController } from "../../../common/api/main/LoginController"
 import * as restError from "@tutao/rest-client/error"
 import { ParserError } from "../../../common/misc/parsing/ParserCombinator"
@@ -105,10 +102,38 @@ import { NoopProgressMonitor, ProgressMonitorInterface } from "../../../network/
 import { getEnabledMailAddressesForGroupInfo } from "../../../network/GroupUtils"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel"
 import { formatNotificationForDisplay } from "../../../ui/utils/Formatter"
-import { CalendarAttendeeStatus, CalendarMethod } from "@tutao/entities/tutanota"
+import {
+	CalendarAttendeeStatus,
+	CalendarEvent,
+	CalendarEventAttendee,
+	CalendarEventTypeRef,
+	CalendarEventUpdate,
+	CalendarGroupRoot,
+	CalendarGroupRootTypeRef,
+	CalendarMethod,
+	createDefaultAlarmInfo,
+	createGroupSettings,
+	GroupSettings,
+	UserSettingsGroupRoot,
+	UserSettingsGroupRootTypeRef,
+	File,
+	FileTypeRef,
+} from "@tutao/entities/tutanota"
+import {
+	createDateWrapper,
+	createMembershipRemoveData,
+	Group,
+	GroupInfo,
+	GroupInfoTypeRef,
+	GroupMembership,
+	GroupTypeRef,
+	MembershipService,
+	User,
+	UserAlarmInfo,
+	UserAlarmInfoTypeRef,
+} from "@tutao/entities/sys"
+import { EntityUpdateData, isUpdateFor, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
 
-type CalendarEvent = CalendarEvent
-type CalendarGroupRoot = CalendarGroupRoot
 const TAG = "[CalendarModel]"
 const EXTERNAL_CALENDAR_RETRY_LIMIT = 3
 const EXTERNAL_CALENDAR_RETRY_DELAY_MS = 1000
@@ -122,8 +147,8 @@ export type CalendarInfoBase = {
 
 export type CalendarInfo = CalendarInfoBase & {
 	groupRoot: CalendarGroupRoot
-	groupInfo: sysTypeRefs.GroupInfo
-	group: sysTypeRefs.Group
+	groupInfo: GroupInfo
+	group: Group
 	hasMultipleMembers: boolean
 	userIsOwner: boolean
 	isExternal: boolean
@@ -223,7 +248,7 @@ export class CalendarModel {
 		this.readProgressMonitor = oneShotProgressMonitorGenerator(progressTracker, logins.getUserController())
 		eventController.addEntityListener({
 			onEntityUpdatesReceived: (updates, eventOwnerGroupId) => this.entityEventsReceived(updates, eventOwnerGroupId),
-			priority: entityUpdateUtils.OnEntityUpdateReceivedPriority.NORMAL,
+			priority: OnEntityUpdateReceivedPriority.NORMAL,
 		})
 
 		syncTracker.addSyncDoneListener({
@@ -339,14 +364,14 @@ export class CalendarModel {
 	private async loadCalendarInfos(progressMonitor: ProgressMonitorInterface): Promise<ReadonlyMap<Id, CalendarInfo>> {
 		const userController = this.logins.getUserController()
 
-		const notFoundMemberships: sysTypeRefs.GroupMembership[] = []
-		const groupInstances: Array<[CalendarGroupRoot, sysTypeRefs.GroupInfo, sysTypeRefs.Group]> = []
+		const notFoundMemberships: GroupMembership[] = []
+		const groupInstances: Array<[CalendarGroupRoot, GroupInfo, Group]> = []
 		for (const membership of userController.getCalendarMemberships()) {
 			try {
 				const result = await Promise.all([
 					this.entityClient.load(CalendarGroupRootTypeRef, membership.group),
-					this.entityClient.load(sysTypeRefs.GroupInfoTypeRef, membership.groupInfo),
-					this.entityClient.load(sysTypeRefs.GroupTypeRef, membership.group),
+					this.entityClient.load(GroupInfoTypeRef, membership.groupInfo),
+					this.entityClient.load(GroupTypeRef, membership.group),
 				])
 				groupInstances.push(result)
 			} catch (e) {
@@ -378,8 +403,8 @@ export class CalendarModel {
 			// noinspection ES6MissingAwait
 			this.serviceExecutor
 				.delete(
-					sysServices.MembershipService,
-					sysTypeRefs.createMembershipRemoveData({
+					MembershipService,
+					createMembershipRemoveData({
 						user: userController.userId,
 						group: membership.group,
 					}),
@@ -391,10 +416,10 @@ export class CalendarModel {
 
 	private async makeCalendarInfo(
 		userId: Id,
-		group: sysTypeRefs.Group,
+		group: Group,
 		userSettingsGroupRoot: UserSettingsGroupRoot,
 		groupRoot: CalendarGroupRoot,
-		groupInfo: sysTypeRefs.GroupInfo,
+		groupInfo: GroupInfo,
 	): Promise<CalendarInfo> {
 		const groupMembers = await loadGroupMembers(group, this.entityClient)
 		const shared = groupMembers.length > 1
@@ -670,7 +695,7 @@ export class CalendarModel {
 			event._kdfNonce = null
 
 			if (event.repeatRule != null) {
-				event.repeatRule.excludedDates = event.repeatRule.excludedDates.map(({ date }) => sysTypeRefs.createDateWrapper({ date }))
+				event.repeatRule.excludedDates = event.repeatRule.excludedDates.map(({ date }) => createDateWrapper({ date }))
 			}
 			// Reset permissions because server will assign them
 			downcast(event)._permissions = null
@@ -701,7 +726,7 @@ export class CalendarModel {
 		return await this.loadCalendarInfos(progressMonitor)
 	}
 
-	async createCalendar(name: string, color: string | null, alarms: AlarmInterval[], sourceUrl: string | null): Promise<sysTypeRefs.Group> {
+	async createCalendar(name: string, color: string | null, alarms: AlarmInterval[], sourceUrl: string | null): Promise<Group> {
 		// when a calendar group is added, a group membership is added to the user. we might miss this websocket event
 		// during startup if the websocket is not connected fast enough. Therefore, we explicitly update the user
 		// this should be removed once we handle missed events during startup
@@ -746,7 +771,7 @@ export class CalendarModel {
 		event._ownerEncSessionKey = null
 		event._kdfNonce = null
 		if (event.repeatRule != null) {
-			event.repeatRule.excludedDates = event.repeatRule.excludedDates.map(({ date }) => sysTypeRefs.createDateWrapper({ date }))
+			event.repeatRule.excludedDates = event.repeatRule.excludedDates.map(({ date }) => createDateWrapper({ date }))
 		}
 
 		event.pendingInvitation = this.isPendingInvitation(event)
@@ -776,7 +801,7 @@ export class CalendarModel {
 		newEvent._ownerEncSessionKey = null
 		newEvent._kdfNonce = null
 		if (newEvent.repeatRule != null) {
-			newEvent.repeatRule.excludedDates = newEvent.repeatRule.excludedDates.map(({ date }) => sysTypeRefs.createDateWrapper({ date }))
+			newEvent.repeatRule.excludedDates = newEvent.repeatRule.excludedDates.map(({ date }) => createDateWrapper({ date }))
 		}
 
 		newEvent.pendingInvitation = this.isPendingInvitation(newEvent)
@@ -1303,7 +1328,7 @@ export class CalendarModel {
 	 *
 	 * @return Promise<Array<UserAlarmInfo>>
 	 */
-	async loadAlarms(alarmInfos: Array<IdTuple>, user: sysTypeRefs.User): Promise<Array<sysTypeRefs.UserAlarmInfo>> {
+	async loadAlarms(alarmInfos: Array<IdTuple>, user: User): Promise<Array<UserAlarmInfo>> {
 		const { alarmInfoList } = user
 
 		if (alarmInfoList == null) {
@@ -1316,7 +1341,7 @@ export class CalendarModel {
 			return []
 		}
 
-		return this.entityClient.loadMultiple(sysTypeRefs.UserAlarmInfoTypeRef, listIdPart(ids[0]), ids.map(elementIdPart))
+		return this.entityClient.loadMultiple(UserAlarmInfoTypeRef, listIdPart(ids[0]), ids.map(elementIdPart))
 	}
 
 	async deleteCalendar(calendar: CalendarInfo): Promise<void> {
@@ -1329,14 +1354,14 @@ export class CalendarModel {
 	}
 
 	// Visible for testing
-	async entityEventsReceived(updates: ReadonlyArray<entityUpdateUtils.EntityUpdateData>, eventOwnerGroupId: Id): Promise<void> {
+	async entityEventsReceived(updates: ReadonlyArray<EntityUpdateData>, eventOwnerGroupId: Id): Promise<void> {
 		const calendarInfos = await this.calendarInfos.getAsync()
 		// We iterate over the alarms twice: once to collect them and to set the counter correctly and the second time to actually process them.
-		const alarmEventsToProcess: sysTypeRefs.UserAlarmInfo[] = []
+		const alarmEventsToProcess: UserAlarmInfo[] = []
 		for (const entityEventData of updates) {
 			// apps handle alarms natively. this code is a candidate to move into
 			// a generic web/native alarm handler
-			if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.UserAlarmInfoTypeRef, entityEventData) && !isApp()) {
+			if (isUpdateForTypeRef(UserAlarmInfoTypeRef, entityEventData) && !isApp()) {
 				if (entityEventData.operation === OperationType.CREATE) {
 					// Updates for UserAlarmInfo and CalendarEvent come in a
 					// separate batches and there's a race between loading of the
@@ -1346,10 +1371,7 @@ export class CalendarModel {
 					// and load it.
 					// All alarms for the same event come in the same batch so
 					try {
-						const userAlarmInfo = await this.entityClient.load(sysTypeRefs.UserAlarmInfoTypeRef, [
-							entityEventData.instanceListId,
-							entityEventData.instanceId,
-						])
+						const userAlarmInfo = await this.entityClient.load(UserAlarmInfoTypeRef, [entityEventData.instanceListId, entityEventData.instanceId])
 						alarmEventsToProcess.push(userAlarmInfo)
 						const deferredEvent = this.getPendingAlarmRequest(userAlarmInfo.alarmInfo.calendarRef.elementId)
 						deferredEvent.pendingAlarmCounter++
@@ -1363,7 +1385,7 @@ export class CalendarModel {
 				} else if (entityEventData.operation === OperationType.DELETE && !isApp()) {
 					await this.cancelUserAlarmInfo(entityEventData.instanceId)
 				}
-			} else if (entityUpdateUtils.isUpdateForTypeRef(CalendarEventTypeRef, entityEventData)) {
+			} else if (isUpdateForTypeRef(CalendarEventTypeRef, entityEventData)) {
 				if (entityEventData.operation === OperationType.CREATE || entityEventData.operation === OperationType.UPDATE) {
 					const deferredEvent = this.getPendingAlarmRequest(entityEventData.instanceId)
 					deferredEvent.deferred.resolve(undefined)
@@ -1377,15 +1399,15 @@ export class CalendarModel {
 				if (diff.size !== 0) {
 					this.calendarInfos.reload()
 				}
-			} else if (entityUpdateUtils.isUpdateForTypeRef(sysTypeRefs.GroupInfoTypeRef, entityEventData)) {
+			} else if (isUpdateForTypeRef(GroupInfoTypeRef, entityEventData)) {
 				// the batch does not belong to that group so we need to find if we actually care about the related GroupInfo
 				for (const { groupInfo } of calendarInfos.values()) {
-					if (entityUpdateUtils.isUpdateFor(groupInfo, entityEventData)) {
+					if (isUpdateFor(groupInfo, entityEventData)) {
 						this.calendarInfos.reload()
 						break
 					}
 				}
-			} else if (entityUpdateUtils.isUpdateForTypeRef(UserSettingsGroupRootTypeRef, entityEventData)) {
+			} else if (isUpdateForTypeRef(UserSettingsGroupRootTypeRef, entityEventData)) {
 				// Usually this type of update comes alone after all other calendar updates,
 				// and user might have subscribed to a new calendar, so we must reload
 				// calendar infos to make sure that the calendar has been put in the correct section
@@ -1444,7 +1466,7 @@ export class CalendarModel {
 	 * @param scheduler - An instance of {@link AlarmScheduler}
 	 * @private
 	 */
-	private scheduleUserAlarmInfo(event: CalendarEvent, userAlarmInfo: sysTypeRefs.UserAlarmInfo, scheduler: AlarmScheduler): void {
+	private scheduleUserAlarmInfo(event: CalendarEvent, userAlarmInfo: UserAlarmInfo, scheduler: AlarmScheduler): void {
 		this.userAlarmToAlarmInfo.set(getElementId(userAlarmInfo), userAlarmInfo.alarmInfo.alarmIdentifier)
 
 		scheduler.scheduleAlarm(event, userAlarmInfo.alarmInfo, event.repeatRule, (eventTime, summary) => {

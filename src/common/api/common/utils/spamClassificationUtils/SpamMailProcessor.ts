@@ -20,9 +20,9 @@ import {
 } from "./PreprocessPatterns"
 import { SparseVectorCompressor } from "./SparseVectorCompressor"
 import { assertNotNull, lazyAsync, lazyMemoized, splitUint8Array, tokenize } from "@tutao/utils"
-import { tutanotaTypeRefs } from "../../../../../meta"
 import { getMailBodyText } from "../../CommonMailUtils"
 import { DEFAULT_VECTOR_MAX_LENGTH, MailAuthenticationStatus } from "@tutao/app-env"
+import { ClientSpamTrainingDatum, Mail, MailAddress, MailDetails } from "@tutao/entities/tutanota"
 
 export type PreprocessConfiguration = {
 	isPreprocessMails: boolean
@@ -273,7 +273,7 @@ export function createSpamMailDatum(mail: Mail, mailDetails: MailDetails) {
 	return spamMailDatum
 }
 
-export function extractSpamHeaderFeatures(mail: Mail, mailDetails: MailDetails) {
+function extractSpamHeaderFeatures(mail: Mail, mailDetails: MailDetails) {
 	const sender = joinNamesAndMailAddresses([mail?.sender])
 	const { toRecipients, ccRecipients, bccRecipients } = extractRecipients(mailDetails)
 	const authStatus = convertAuthStatusToSpamCategorizationToken(mail.authStatus)
