@@ -4,7 +4,7 @@ import { assertNotNull } from "@tutao/utils"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { assertMainOrNode, isApp, isAppleDevice, isDesktop } from "@tutao/app-env"
 import { locator } from "../api/main/CommonLocator.js"
-import { PermissionType } from "../../native-bridge/common/generatedipc/PermissionType.js"
+import { PermissionType } from "../../native-bridge/common/generatedipc/types/PermissionType.js"
 
 assertMainOrNode()
 

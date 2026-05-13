@@ -1,6 +1,6 @@
 import { PermissionError } from "../api/common/error/PermissionError"
-import { ContactSuggestion } from "../../native-bridge/common/generatedipc/ContactSuggestion.js"
-import { MobileContactsFacade } from "../../native-bridge/common/generatedipc/MobileContactsFacade.js"
+import { ContactSuggestion } from "../../native-bridge/common/generatedipc/types/ContactSuggestion.js"
+import { MobileContactsFacade } from "../../native-bridge/common/generatedipc/types/MobileContactsFacade.js"
 import { ContactSuggestionProvider } from "../misc/RecipientsSearchModel"
 
 export class MobileContactSuggestionProvider implements ContactSuggestionProvider {

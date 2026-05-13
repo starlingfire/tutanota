@@ -3,7 +3,7 @@ import { MessageDispatcher } from "../../native-bridge/shared/MessageDispatcher.
 import type { DeferredObject } from "@tutao/utils"
 import { defer } from "@tutao/utils"
 import { NativeInterface } from "../../native-bridge/common/NativeInterface.js"
-import { WebGlobalDispatcher } from "../../native-bridge/common/generatedipc/WebGlobalDispatcher.js"
+import { WebGlobalDispatcher } from "../../native-bridge/common/generatedipc/dispatchers/WebGlobalDispatcher.js"
 import { AndroidNativeTransport } from "../../native-bridge/main/AndroidNativeTransport.js"
 import { DesktopNativeTransport } from "../../native-bridge/main/DesktopNativeTransport.js"
 import { IosNativeTransport } from "../../native-bridge/main/IosNativeTransport.js"

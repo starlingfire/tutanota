@@ -5,7 +5,7 @@ import { OfflineDbClosedError } from "../../api/common/error/OfflineDbClosedErro
 import { CryptoError } from "@tutao/crypto/error"
 import { CredentialEncryptionMode } from "@tutao/app-env"
 import { UntaggedQuery, usql } from "../../../local-store/Sql.js"
-import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/PersistedCredentials.js"
+import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/types/PersistedCredentials.js"
 import { CredentialType } from "@tutao/network/types"
 import { SqlValue } from "../../../local-store/types"
 

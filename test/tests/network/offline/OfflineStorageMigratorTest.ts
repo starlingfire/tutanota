@@ -11,7 +11,7 @@ import { func, instance, matchers, object, when } from "testdouble"
 import { ProgrammingError } from "@tutao/app-env"
 import { maxBy } from "@tutao/utils"
 import { ApplicationTypesFacade } from "../../../../src/instance-pipeline/ApplicationTypesFacade"
-import { SqlCipherFacade } from "../../../../src/native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { SqlCipherFacade } from "../../../../src/native-bridge/common/generatedipc/types/SqlCipherFacade.js"
 
 o.spec("OfflineStorageMigrator", function () {
 	let migrations: OfflineMigration[]

@@ -1,7 +1,7 @@
 import { Dialog } from "../../../ui/base/Dialog"
 import { IdentityKeySourceOfTrust, IdentityKeyVerificationMethod, Keys } from "@tutao/app-env"
 import { KeyVerificationFacade } from "../../../base/facades/lazy/KeyVerificationFacade"
-import { MobileSystemFacade } from "../../../native-bridge/common/generatedipc/MobileSystemFacade.js"
+import { MobileSystemFacade } from "../../../native-bridge/common/generatedipc/types/MobileSystemFacade.js"
 import { UsageTestController } from "@tutao/usagetests"
 import { MultiPageDialog } from "../../../ui/dialogs/MultiPageDialog"
 import m from "mithril"
@@ -18,7 +18,7 @@ import { PublicIdentityKeyProvider } from "../../../base/crypto/PublicIdentityKe
 import { FingerprintMismatchInfoPage } from "./dialogpages/FingerprintMismatchInfoPage"
 import { FingerprintMismatchKeepPage } from "./dialogpages/FingerprintMismatchKeepPage"
 import { assertNotNull } from "@tutao/utils"
-import { DesktopSystemFacade } from "../../../native-bridge/common/generatedipc/DesktopSystemFacade.js"
+import { DesktopSystemFacade } from "../../../native-bridge/common/generatedipc/types/DesktopSystemFacade.js"
 import { IdentityKeyQrVerificationResult } from "@tutao/app-env"
 
 enum KeyVerificationDialogPages {

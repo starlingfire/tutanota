@@ -6,7 +6,7 @@ import { CryptoError } from "@tutao/crypto/error"
 import { CancelledError } from "@tutao/app-env"
 import { DesktopNativeCryptoFacade } from "../DesktopNativeCryptoFacade.js"
 import { DesktopConfig } from "../config/DesktopConfig.js"
-import { CommonNativeFacade } from "../../../native-bridge/common/generatedipc/CommonNativeFacade.js"
+import { CommonNativeFacade } from "../../../native-bridge/common/generatedipc/types/CommonNativeFacade.js"
 import { LanguageViewModel } from "../../../ui/utils/LanguageViewModel.js"
 import { DesktopCredentialsMode } from "./CredentialCommons.js"
 

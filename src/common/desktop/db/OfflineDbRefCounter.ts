@@ -1,5 +1,5 @@
 import { DeferredObject, delay } from "@tutao/utils"
-import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/types/SqlCipherFacade.js"
 import { log } from "../DesktopLog.js"
 import { OfflineDbFactory } from "./PerWindowSqlCipherFacade.js"
 

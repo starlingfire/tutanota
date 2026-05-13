@@ -1,6 +1,6 @@
 import { NativePushServiceApp } from "../native/NativePushServiceApp.js"
 import { ConfigurationDatabase } from "../api/worker/facades/lazy/ConfigurationDatabase.js"
-import { CredentialsInfo } from "../../native-bridge/common/generatedipc/CredentialsInfo.js"
+import { CredentialsInfo } from "../../native-bridge/common/generatedipc/types/CredentialsInfo.js"
 import { DeviceStorageUnavailableError } from "../api/common/error/DeviceStorageUnavailableError"
 
 export interface CredentialRemovalHandler {

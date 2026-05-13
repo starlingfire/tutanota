@@ -1,4 +1,4 @@
-import { ExportFacade } from "../../../native-bridge/common/generatedipc/ExportFacade.js"
+import { ExportFacade } from "../../../native-bridge/common/generatedipc/types/ExportFacade.js"
 import { DataFile, MailboxExportState } from "@tutao/entities/tutanota"
 import { fileExists } from "../PathUtils.js"
 import path from "node:path"

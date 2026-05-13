@@ -1,4 +1,4 @@
-import { ExternalCalendarFacade } from "../../../native-bridge/common/generatedipc/ExternalCalendarFacade.js"
+import { ExternalCalendarFacade } from "../../../native-bridge/common/generatedipc/types/ExternalCalendarFacade.js"
 
 /**
  * this receives inter window events and dispatches them to all other windows

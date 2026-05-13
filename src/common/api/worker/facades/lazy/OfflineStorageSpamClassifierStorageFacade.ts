@@ -1,4 +1,4 @@
-import { SqlCipherFacade } from "../../../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { SqlCipherFacade } from "../../../../../native-bridge/common/generatedipc/types/SqlCipherFacade.js"
 import { sql } from "../../../../../local-store/Sql"
 import type { OfflineStorageTable } from "../../../../../local-store/OfflineStorage"
 import type { SpamClassificationModel } from "../../../../../mail-app/workerUtils/spamClassification/SpamClassifier"

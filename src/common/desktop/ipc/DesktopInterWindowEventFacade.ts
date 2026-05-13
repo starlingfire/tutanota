@@ -1,4 +1,4 @@
-import { InterWindowEventFacade } from "../../../native-bridge/common/generatedipc/InterWindowEventFacade.js"
+import { InterWindowEventFacade } from "../../../native-bridge/common/generatedipc/types/InterWindowEventFacade.js"
 import { ApplicationWindow } from "../ApplicationWindow.js"
 import { WindowManager } from "../DesktopWindowManager.js"
 

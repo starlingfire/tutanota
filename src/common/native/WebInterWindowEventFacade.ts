@@ -1,4 +1,4 @@
-import { InterWindowEventFacade } from "../../native-bridge/common/generatedipc/InterWindowEventFacade.js"
+import { InterWindowEventFacade } from "../../native-bridge/common/generatedipc/types/InterWindowEventFacade.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { WindowFacade } from "../misc/WindowFacade.js"
 import { DeviceConfig } from "../misc/DeviceConfig.js"

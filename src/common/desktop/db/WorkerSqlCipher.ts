@@ -5,7 +5,7 @@ import { SqlCipherCommandNames, WorkerLogCommandNames } from "../sqlworker.js"
 import { NodeWorkerTransport } from "../../../native-bridge/common/threading/NodeWorkerTransport.js"
 import { createRequire } from "node:module"
 import { objToError } from "../../api/common/utils/ErrorUtils"
-import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/types/SqlCipherFacade.js"
 import { TaggedSqlValue } from "../../../local-store/types"
 
 const TAG = "[WorkerSqlCipher]"

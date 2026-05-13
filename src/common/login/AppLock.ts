@@ -1,6 +1,6 @@
-import { AppLockMethod } from "../../native-bridge/common/generatedipc/AppLockMethod.js"
-import { MobileSystemFacade } from "../../native-bridge/common/generatedipc/MobileSystemFacade.js"
-import { NativeCredentialsFacade } from "../../native-bridge/common/generatedipc/NativeCredentialsFacade.js"
+import { AppLockMethod } from "../../native-bridge/common/generatedipc/types/AppLockMethod.js"
+import { MobileSystemFacade } from "../../native-bridge/common/generatedipc/types/MobileSystemFacade.js"
+import { NativeCredentialsFacade } from "../../native-bridge/common/generatedipc/types/NativeCredentialsFacade.js"
 import { CredentialEncryptionMode } from "@tutao/app-env"
 
 /**

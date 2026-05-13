@@ -1,6 +1,6 @@
 import { ImporterApi, ImportErrorKind, ImportOkKind, MailImportErrorMessage, MailImportMessage, PreparationError, TutaCredentials } from "@tutao/mimimi"
-import { NativeMailImportFacade } from "../../../native-bridge/common/generatedipc/NativeMailImportFacade.js"
-import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
+import { NativeMailImportFacade } from "../../../native-bridge/common/generatedipc/types/NativeMailImportFacade.js"
+import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/types/UnencryptedCredentials.js"
 import { CredentialType, ProgrammingError } from "@tutao/app-env"
 import { assertNotNull, clear, defer, DeferredObject } from "@tutao/utils"
 import { ElectronExports } from "../ElectronExportTypes.js"

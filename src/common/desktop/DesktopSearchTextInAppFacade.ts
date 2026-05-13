@@ -1,5 +1,5 @@
-import { Result } from "../../native-bridge/common/generatedipc/Result.js"
-import { SearchTextInAppFacade } from "../../native-bridge/common/generatedipc/SearchTextInAppFacade.js"
+import { Result } from "../../native-bridge/common/generatedipc/types/Result.js"
+import { SearchTextInAppFacade } from "../../native-bridge/common/generatedipc/types/SearchTextInAppFacade.js"
 import { ApplicationWindow } from "./ApplicationWindow.js"
 
 export class DesktopSearchTextInAppFacade implements SearchTextInAppFacade {

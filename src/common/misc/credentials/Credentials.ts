@@ -1,5 +1,5 @@
 import { ProgrammingError } from "@tutao/app-env"
-import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/UnencryptedCredentials.js"
+import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/types/UnencryptedCredentials.js"
 
 import { Credentials } from "@tutao/network/types"
 

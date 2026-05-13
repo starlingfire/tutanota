@@ -10,10 +10,10 @@ import { SetupLockPage, SetupLockPageAttrs } from "./setupwizardpages/SetupLockP
 import { SystemPermissionHandler } from "../SystemPermissionHandler.js"
 import { WebMobileFacade } from "../WebMobileFacade.js"
 import { ContactImporter } from "../../../mail-app/contacts/ContactImporter.js"
-import { MobileSystemFacade } from "../../../native-bridge/common/generatedipc/MobileSystemFacade.js"
+import { MobileSystemFacade } from "../../../native-bridge/common/generatedipc/types/MobileSystemFacade.js"
 import { NativeContactsSyncManager } from "../../../mail-app/contacts/model/NativeContactsSyncManager.js"
 import { locator } from "../../api/main/CommonLocator.js"
-import { PermissionType } from "../../../native-bridge/common/generatedipc/PermissionType.js"
+import { PermissionType } from "../../../native-bridge/common/generatedipc/types/PermissionType.js"
 import { CredentialsProvider } from "../../misc/credentials/CredentialsProvider.js"
 
 export async function showSetupWizard(

@@ -1,6 +1,6 @@
 import { elementIdPart, entityUpdateUtils, getElementId, StrippedEntity, tutanotaTypeRefs } from "../../../meta"
 import { assert, defer, getFirstOrThrow, getFromMap, ofClass } from "@tutao/utils"
-import { StructuredContact } from "../../../native-bridge/common/generatedipc/StructuredContact.js"
+import { StructuredContact } from "../../../native-bridge/common/generatedipc/types/StructuredContact.js"
 import {
 	extractStructuredAddresses,
 	extractStructuredCustomDates,
@@ -16,8 +16,8 @@ import { EventController } from "../../../common/api/main/EventController.js"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel.js"
 import { DeviceConfig } from "../../../common/misc/DeviceConfig.js"
 import { PermissionError } from "../../../common/api/common/error/PermissionError.js"
-import { MobileContactsFacade } from "../../../native-bridge/common/generatedipc/MobileContactsFacade.js"
-import { ContactSyncResult } from "../../../native-bridge/common/generatedipc/ContactSyncResult.js"
+import { MobileContactsFacade } from "../../../native-bridge/common/generatedipc/types/MobileContactsFacade.js"
+import { ContactSyncResult } from "../../../native-bridge/common/generatedipc/types/ContactSyncResult.js"
 import { assertMainOrNode, GroupType, isApp, isIOSApp, OperationType } from "@tutao/app-env"
 import { ContactStoreError } from "../../../common/api/common/error/ContactStoreError.js"
 import * as restError from "@tutao/rest-client/error"
@@ -25,7 +25,7 @@ import { Dialog } from "../../../ui/base/Dialog.js"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog.js"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import { locator } from "../../../common/api/main/CommonLocator"
-import { PermissionType } from "../../../native-bridge/common/generatedipc/PermissionType.js"
+import { PermissionType } from "../../../native-bridge/common/generatedipc/types/PermissionType.js"
 import { ProgrammingError } from "@tutao/app-env"
 
 assertMainOrNode()

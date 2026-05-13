@@ -1,14 +1,14 @@
-import { DesktopFacade } from "../../native-bridge/common/generatedipc/DesktopFacade.js"
-import { ElectronResult } from "../../native-bridge/common/generatedipc/ElectronResult.js"
-import { ErrorInfo } from "../../native-bridge/common/generatedipc/ErrorInfo.js"
-import { NativeShortcut } from "../../native-bridge/common/generatedipc/NativeShortcut.js"
+import { DesktopFacade } from "../../native-bridge/common/generatedipc/types/DesktopFacade.js"
+import { ElectronResult } from "../../native-bridge/common/generatedipc/types/ElectronResult.js"
+import { ErrorInfo } from "../../native-bridge/common/generatedipc/types/ErrorInfo.js"
+import { NativeShortcut } from "../../native-bridge/common/generatedipc/types/NativeShortcut.js"
 import { Shortcut } from "../../ui/utils/KeyManager.js"
 import { Keys } from "@tutao/app-env"
 import { LoginController } from "../api/main/LoginController.js"
 import { lazyAsync } from "@tutao/utils"
 import { NativeInterfaceMain } from "./NativeInterfaceMain.js"
 import { SpellcheckLanguageDialog } from "../../ui/dialogs/SpellcheckLanguageDialog"
-import { SettingsFacade } from "../../native-bridge/common/generatedipc/SettingsFacade"
+import { SettingsFacade } from "../../native-bridge/common/generatedipc/types/SettingsFacade"
 
 export class WebDesktopFacade implements DesktopFacade {
 	constructor(

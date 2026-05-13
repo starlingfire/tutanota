@@ -10,8 +10,8 @@ import { defer } from "@tutao/utils"
 import { CancelledError } from "@tutao/app-env"
 import { Keys } from "@tutao/app-env"
 import { BaseButton } from "../../ui/base/buttons/BaseButton.js"
-import { MobileSystemFacade } from "../../native-bridge/common/generatedipc/MobileSystemFacade.js"
-import { AppLockMethod } from "../../native-bridge/common/generatedipc/AppLockMethod.js"
+import { MobileSystemFacade } from "../../native-bridge/common/generatedipc/types/MobileSystemFacade.js"
+import { AppLockMethod } from "../../native-bridge/common/generatedipc/types/AppLockMethod.js"
 import { type RadioSelectorOption } from "../../ui/base/RadioSelectorItem"
 
 export async function showAppLockMethodDialog(mobileSystemFacade: MobileSystemFacade): Promise<void> {

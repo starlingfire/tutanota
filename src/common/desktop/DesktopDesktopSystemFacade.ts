@@ -1,4 +1,4 @@
-import { DesktopSystemFacade } from "../../native-bridge/common/generatedipc/DesktopSystemFacade.js"
+import { DesktopSystemFacade } from "../../native-bridge/common/generatedipc/types/DesktopSystemFacade.js"
 import { WindowManager } from "./DesktopWindowManager.js"
 import { ApplicationWindow } from "./ApplicationWindow.js"
 import { Socketeer } from "./Socketeer.js"

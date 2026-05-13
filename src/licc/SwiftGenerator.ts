@@ -1,5 +1,6 @@
 import {
 	camelCaseToSnakeCase,
+	DefinationType,
 	EnumDefinition,
 	FacadeDefinition,
 	getArgs,
@@ -225,7 +226,7 @@ export class SwiftGenerator implements LangGenerator {
 		return acc.finish()
 	}
 
-	generateExtraFiles(_platform: Platform, _generatedSymbols: Array<string>): Record<string, string> {
+	generateExtraFiles(_platform: Platform, _generatedSymbols: Array<{ symbol: string; defType: DefinationType }>): Record<string, string> {
 		return {
 			NativeInterface: SwiftGenerator.generateNativeInterface(),
 		}

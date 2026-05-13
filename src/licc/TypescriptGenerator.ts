@@ -1,5 +1,16 @@
 import { Accumulator } from "./Accumulator.js"
-import { EnumDefinition, FacadeDefinition, getArgs, LangGenerator, minusculize, Platform, RenderedType, StructDefinition, TypeRefDefinition } from "./common.js"
+import {
+	DefinationType,
+	EnumDefinition,
+	FacadeDefinition,
+	getArgs,
+	LangGenerator,
+	minusculize,
+	Platform,
+	RenderedType,
+	StructDefinition,
+	TypeRefDefinition,
+} from "./common.js"
 import { ParsedType, parseType } from "./Parser.js"
 import path from "node:path"
 
@@ -98,7 +109,7 @@ export class TypescriptGenerator implements LangGenerator {
 
 	generateReceiveDispatcher(definition: FacadeDefinition): string {
 		const acc = new Accumulator()
-		acc.line(`import {${definition.name}} from "./${definition.name}.js"`)
+		acc.line(`import {${definition.name}} from "@tutao/native-bridge/generatedIpc/types"`)
 		acc.line()
 		acc.line(`export class ${definition.name}ReceiveDispatcher {`)
 		acc.indent().line(`constructor(private readonly facade: ${definition.name}) {}`)
@@ -135,7 +146,7 @@ export class TypescriptGenerator implements LangGenerator {
 
 	generateSendDispatcher(definition: FacadeDefinition): string {
 		const acc = new Accumulator()
-		acc.line(`import {${definition.name}} from "./${definition.name}.js"`)
+		acc.line(`import {${definition.name}} from "@tutao/native-bridge/generatedIpc/types"`)
 		acc.line()
 		TypescriptGenerator.generateNativeInterface(acc)
 		acc.line(`export class ${definition.name}SendDispatcher implements ${definition.name} {`)
@@ -151,13 +162,25 @@ export class TypescriptGenerator implements LangGenerator {
 		return acc.finish()
 	}
 
-	generateExtraFiles(platform: Platform, generatedSymbols: Array<string>): Record<string, string> {
-		const reexportAcc = new Accumulator()
-		for (const genSym of generatedSymbols) {
-			reexportAcc.line(`export * from "./${genSym}.js"`)
+	generateExtraFiles(platform: Platform, generatedSymbols: Array<{ symbol: string; defType: DefinationType }>): Record<string, string> {
+		const dispatchersReexportAcc = new Accumulator()
+		const typesReexportAcc = new Accumulator()
+		for (const { symbol, defType } of generatedSymbols) {
+			if (defType === DefinationType.Dispatcher) {
+				dispatchersReexportAcc.line(`export * from "./${symbol}.js"`)
+			} else {
+				typesReexportAcc.line(`export type {${symbol}} from "./${symbol}"`)
+			}
 		}
+
+		const typesIndexReexportAcc = new Accumulator().line(`export type * from "./index-web"`).line(`export type * from "./index-desktop"`)
+		const dispatchersIndexReexportAcc = new Accumulator().line(`export type * from "./index-web.js"`).line(`export type * from "./index-desktop.js"`)
+
 		return {
-			["index-" + platform]: reexportAcc.finish(),
+			["dispatchers/index-" + platform]: dispatchersReexportAcc.finish(),
+			["types/index-" + platform + ".d"]: typesReexportAcc.finish(),
+			["dispatchers/index"]: dispatchersIndexReexportAcc.finish(),
+			["types/index.d"]: typesIndexReexportAcc.finish(),
 		}
 	}
 
@@ -228,7 +251,7 @@ function typeNameTypescript(name: string): RenderedType {
 function renderTypeAndAddImports(name: string, acc: Accumulator) {
 	const rendered = typeNameTypescript(name)
 	for (const external of rendered.externals) {
-		acc.addImport(`import {${external}} from "./${external}.js"`)
+		acc.addImport(`import {${external}} from "@tutao/native-bridge/generatedIpc/types"`)
 	}
 	return rendered.name
 }

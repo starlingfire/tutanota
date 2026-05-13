@@ -23,7 +23,7 @@ import { HttpMethod, MediaType } from "@tutao/rest-client/types"
 import { compressString, decompressString } from "@tutao/instance-pipeline"
 import { withOverriddenEnv } from "../TestUtils"
 import { Mode } from "@tutao/app-env"
-import { FileFacade } from "../../../src/native-bridge/common/generatedipc/FileFacade.js"
+import { FileFacade } from "../../../src/native-bridge/common/generatedipc/types/FileFacade.js"
 
 const { anything } = matchers
 

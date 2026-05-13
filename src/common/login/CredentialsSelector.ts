@@ -1,7 +1,7 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { Button, ButtonType } from "../../ui/base/Button.js"
 import { PrimaryButton } from "../../ui/base/buttons/VariantButtons.js"
-import { CredentialsInfo } from "../../native-bridge/common/generatedipc/CredentialsInfo.js"
+import { CredentialsInfo } from "../../native-bridge/common/generatedipc/types/CredentialsInfo.js"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 
 export type CredentialsSelectorAttrs = {

@@ -21,7 +21,7 @@ import {
 	stringToSubscriptionType,
 } from "../misc/LoginUtils"
 import { FeatureListProvider, SelectedSubscriptionOptions, UpgradePriceType } from "../subscription/FeatureListProvider"
-import { MobilePaymentSubscriptionOwnership } from "../../native-bridge/common/generatedipc/MobilePaymentSubscriptionOwnership.js"
+import { MobilePaymentSubscriptionOwnership } from "../../native-bridge/common/generatedipc/types/MobilePaymentSubscriptionOwnership.js"
 import { PowSolution } from "../api/common/pow-worker"
 import { PlanSelectorPage } from "./PlanSelectorPage"
 import { SignupFormPage } from "./SignupFormPage"

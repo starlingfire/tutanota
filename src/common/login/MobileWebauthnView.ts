@@ -6,9 +6,9 @@ import { progressIcon } from "../../ui/base/Icon.js"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { ButtonType } from "../../ui/base/Button.js"
 import { BrowserWebauthn } from "../misc/2fa/webauthn/BrowserWebauthn.js"
-import { WebAuthnSignChallenge } from "../../native-bridge/common/generatedipc/WebAuthnSignChallenge.js"
+import { WebAuthnSignChallenge } from "../../native-bridge/common/generatedipc/types/WebAuthnSignChallenge.js"
 import { stringToBase64 } from "@tutao/utils"
-import { WebAuthnRegistrationChallenge } from "../../native-bridge/common/generatedipc/WebAuthnRegistrationChallenge.js"
+import { WebAuthnRegistrationChallenge } from "../../native-bridge/common/generatedipc/types/WebAuthnRegistrationChallenge.js"
 import { TopLevelAttrs, TopLevelView } from "../../ui/base/TopLevelView.js"
 
 export interface MobileWebauthnAttrs extends TopLevelAttrs {

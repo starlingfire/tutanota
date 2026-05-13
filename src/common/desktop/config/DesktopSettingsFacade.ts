@@ -1,5 +1,5 @@
-import { IntegrationInfo } from "../../../native-bridge/common/generatedipc/IntegrationInfo.js"
-import { SettingsFacade } from "../../../native-bridge/common/generatedipc/SettingsFacade.js"
+import { IntegrationInfo } from "../../../native-bridge/common/generatedipc/types/IntegrationInfo.js"
+import { SettingsFacade } from "../../../native-bridge/common/generatedipc/types/SettingsFacade.js"
 import { DesktopConfig } from "./DesktopConfig.js"
 import { DesktopConfigKey } from "@tutao/app-env"
 import { DesktopUtils } from "../DesktopUtils.js"

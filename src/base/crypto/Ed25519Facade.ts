@@ -15,10 +15,10 @@ import {
 	verifyEd25519Signature,
 } from "@tutao/crypto"
 import { LazyLoaded } from "@tutao/utils"
-import { IPCEd25519PrivateKey } from "../../native-bridge/common/generatedipc/IPCEd25519PrivateKey.js"
-import { IPCEd25519PublicKey } from "../../native-bridge/common/generatedipc/IPCEd25519PublicKey.js"
-import { IPCEd25519Signature } from "../../native-bridge/common/generatedipc/IPCEd25519Signature.js"
-import { NativeCryptoFacade } from "../../native-bridge/common/generatedipc/NativeCryptoFacade.js"
+import { IPCEd25519PrivateKey } from "../../native-bridge/common/generatedipc/types/IPCEd25519PrivateKey.js"
+import { IPCEd25519PublicKey } from "../../native-bridge/common/generatedipc/types/IPCEd25519PublicKey.js"
+import { IPCEd25519Signature } from "../../native-bridge/common/generatedipc/types/IPCEd25519Signature.js"
+import { NativeCryptoFacade } from "../../native-bridge/common/generatedipc/types/NativeCryptoFacade.js"
 import { EncodedEd25519Signature } from "../../crypto/encryption/Ed25519"
 
 assertWorkerOrNode()

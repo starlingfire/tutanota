@@ -12,13 +12,13 @@ import { parseUrlOrNull } from "./PathUtils"
 import type { LocalShortcutManager } from "./electron-localshortcut/LocalShortcut"
 import { DesktopThemeFacade } from "./DesktopThemeFacade"
 import { CancelledError } from "@tutao/app-env"
-import { DesktopFacade } from "../../native-bridge/common/generatedipc/DesktopFacade.js"
-import { CommonNativeFacade } from "../../native-bridge/common/generatedipc/CommonNativeFacade.js"
+import { DesktopFacade } from "../../native-bridge/common/generatedipc/types/DesktopFacade.js"
+import { CommonNativeFacade } from "../../native-bridge/common/generatedipc/types/CommonNativeFacade.js"
 import { RemoteBridge, WindowCleanup } from "./ipc/RemoteBridge.js"
-import { InterWindowEventFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/InterWindowEventFacadeSendDispatcher.js"
+import { InterWindowEventFacadeSendDispatcher } from "../../native-bridge/common/generatedipc/dispatchers/InterWindowEventFacadeSendDispatcher.js"
 import { handleProtocols } from "./net/ProtocolProxy.js"
 import { DesktopMailImportFacade } from "./mailimport/DesktopMailImportFacade"
-import { CalendarOpenAction } from "../../native-bridge/common/generatedipc/CalendarOpenAction.js"
+import { CalendarOpenAction } from "../../native-bridge/common/generatedipc/types/CalendarOpenAction.js"
 
 const MINIMUM_WINDOW_SIZE: number = 350
 export type UserInfo = {

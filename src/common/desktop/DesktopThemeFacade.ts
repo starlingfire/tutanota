@@ -1,7 +1,7 @@
 import type { Theme, ThemeId, ThemePreference } from "../../ui/theme"
 import { DesktopConfig } from "./config/DesktopConfig"
 import { DesktopConfigKey } from "@tutao/app-env"
-import { ThemeFacade } from "../../native-bridge/common/generatedipc/ThemeFacade.js"
+import { ThemeFacade } from "../../native-bridge/common/generatedipc/types/ThemeFacade.js"
 import { WindowManager } from "./DesktopWindowManager"
 import electron from "electron"
 

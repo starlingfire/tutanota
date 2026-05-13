@@ -1,5 +1,5 @@
 import { OfflineStorage } from "../../local-store/OfflineStorage.js"
-import { SqlCipherFacade } from "../../native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { SqlCipherFacade } from "../../native-bridge/common/generatedipc/types/SqlCipherFacade.js"
 import { OfflineMigration } from "../../local-store/OfflineStorageMigrator.js"
 import { AppType, NOTHING_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import { sql } from "../../local-store/Sql"

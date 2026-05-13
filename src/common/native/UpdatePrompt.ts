@@ -3,7 +3,7 @@ import { lang } from "../../ui/utils/LanguageViewModel"
 import { ButtonType } from "../../ui/base/Button.js"
 import { assertMainOrNode } from "@tutao/app-env"
 import { show } from "../../ui/base/NotificationOverlay"
-import { SettingsFacade } from "../../native-bridge/common/generatedipc/SettingsFacade.js"
+import { SettingsFacade } from "../../native-bridge/common/generatedipc/types/SettingsFacade.js"
 
 assertMainOrNode()
 

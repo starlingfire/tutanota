@@ -1,13 +1,13 @@
 import { COSEAlgorithmIdentifier } from "./WebauthnTypes.js"
 import { ProgrammingError } from "@tutao/app-env"
-import { WebAuthnFacade } from "../../../../native-bridge/common/generatedipc/WebAuthnFacade.js"
+import { WebAuthnFacade } from "../../../../native-bridge/common/generatedipc/types/WebAuthnFacade.js"
 import { stringToUtf8Uint8Array } from "@tutao/utils"
 import { CancelledError } from "@tutao/app-env"
 import { WebauthnError } from "../../../api/common/error/WebauthnError.js"
-import { WebAuthnRegistrationChallenge } from "../../../../native-bridge/common/generatedipc/WebAuthnRegistrationChallenge.js"
-import { WebAuthnRegistrationResult } from "../../../../native-bridge/common/generatedipc/WebAuthnRegistrationResult.js"
-import { WebAuthnSignChallenge } from "../../../../native-bridge/common/generatedipc/WebAuthnSignChallenge.js"
-import { WebAuthnSignResult } from "../../../../native-bridge/common/generatedipc/WebAuthnSignResult.js"
+import { WebAuthnRegistrationChallenge } from "../../../../native-bridge/common/generatedipc/types/WebAuthnRegistrationChallenge.js"
+import { WebAuthnRegistrationResult } from "../../../../native-bridge/common/generatedipc/types/WebAuthnRegistrationResult.js"
+import { WebAuthnSignChallenge } from "../../../../native-bridge/common/generatedipc/types/WebAuthnSignChallenge.js"
+import { WebAuthnSignResult } from "../../../../native-bridge/common/generatedipc/types/WebAuthnSignResult.js"
 import { isApp } from "@tutao/app-env"
 
 const WEBAUTHN_TIMEOUT_MS = 60000

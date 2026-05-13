@@ -46,7 +46,7 @@ import { BlobElementEntity, ElementEntity, Entity, ListElementEntity, ServerMode
 import { TypeModelResolver } from "@tutao/instance-pipeline"
 import { tagSqlValue, untagSqlObject, untagSqlValue } from "./SqlValue"
 import type { SqlValue } from "./types.d.ts"
-import { SqlCipherFacade } from "../native-bridge/common/generatedipc/SqlCipherFacade"
+import { SqlCipherFacade } from "../native-bridge/common/generatedipc/types/SqlCipherFacade"
 
 /**
  * this is the value of SQLITE_MAX_VARIABLE_NUMBER in sqlite3.c

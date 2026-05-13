@@ -1,6 +1,6 @@
 import { OfflineMigration } from "../../local-store/OfflineStorageMigrator.js"
 import { OfflineStorage } from "../../local-store/OfflineStorage.js"
-import { SqlCipherFacade } from "../../native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { SqlCipherFacade } from "../../native-bridge/common/generatedipc/types/SqlCipherFacade.js"
 
 const VERSION = 8
 export class offline8 extends OfflineMigration {

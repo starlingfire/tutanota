@@ -19,7 +19,7 @@ import { UserManagementFacade } from "../../../common/api/worker/facades/lazy/Us
 import { DelayedImpls, exposeLocalDelayed, exposeRemote } from "../../../common/api/common/WorkerProxy.js"
 import { CryptoWrapper, random } from "@tutao/crypto"
 import { NativeInterface } from "../../../native-bridge/common/NativeInterface.js"
-import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/SqlCipherFacade.js"
+import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/types/SqlCipherFacade.js"
 import { Commands, Request } from "../../../native-bridge/shared/MessageTypes"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import { BlobFacade } from "../../../common/api/worker/facades/lazy/BlobFacade.js"

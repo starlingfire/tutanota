@@ -79,7 +79,7 @@ import {
 	isBirthdayCalendar,
 } from "../../../common/calendar/date/CalendarUtils.js"
 import { getSharedGroupName, isSharedGroupOwner, loadGroupMembers } from "../../../common/sharing/GroupUtils.js"
-import { ExternalCalendarFacade } from "../../../native-bridge/common/generatedipc/ExternalCalendarFacade.js"
+import { ExternalCalendarFacade } from "../../../native-bridge/common/generatedipc/types/ExternalCalendarFacade.js"
 import { DeviceConfig } from "../../../common/misc/DeviceConfig.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import {
