@@ -1,4 +1,17 @@
-import { client } from "@tutao/app-env"
+import {
+	AppType,
+	assertMainOrNodeBoot,
+	bootFinished,
+	client,
+	FeatureType,
+	isAdminClient,
+	isApp,
+	isBrowser,
+	isDesktop,
+	isIOSApp,
+	ProgrammingError,
+	SessionType,
+} from "@tutao/app-env"
 import m from "mithril"
 import Mithril, { Children, ClassComponent, Component, RouteDefs, RouteResolver, Vnode, VnodeDOM } from "mithril"
 import { lang, languageCodeToTag, languages } from "../ui/utils/LanguageViewModel.js"
@@ -9,19 +22,6 @@ import { styles } from "../ui/styles.js"
 import { deviceConfig } from "../common/misc/DeviceConfig.js"
 import { Logger, replaceNativeLogger } from "../common/api/common/Logger.js"
 import { applicationPaths } from "./ApplicationPaths.js"
-import {
-	AppType,
-	assertMainOrNodeBoot,
-	bootFinished,
-	FeatureType,
-	isAdminClient,
-	isApp,
-	isBrowser,
-	isDesktop,
-	isIOSApp,
-	ProgrammingError,
-	SessionType,
-} from "@tutao/app-env"
 import { LoginView, LoginViewAttrs } from "../common/login/LoginView.js"
 import { LoginViewModel } from "../common/login/LoginViewModel.js"
 import { TerminationView, TerminationViewAttrs } from "../common/termination/TerminationView.js"
@@ -54,8 +54,7 @@ import { DriveViewModel } from "../drive-app/drive/view/DriveViewModel"
 import { PartnerView, PartnerViewAttrs } from "../common/partner/PartnerView"
 import type { DriveFilePicker } from "../drive-app/drive/view/DriveFilePicker"
 import { CacheMode } from "../network/EntityRestClient"
-import { MainStyles } from "../ui/main-styles"
-import { ThemeId } from "../ui/theme"
+import { initUiSingletons } from "../common/app-common"
 
 assertMainOrNodeBoot()
 bootFinished()
@@ -128,9 +127,7 @@ import("../ui/translations/en.js")
 		const { mailLocator } = await import("./mailLocator.js")
 		await mailLocator.init()
 		initCommonLocator(mailLocator)
-
-		const mainStyles = new MainStyles(mailLocator.themeController, windowFacade)
-		mainStyles.init()
+		initUiSingletons(windowFacade, mailLocator.themeController)
 
 		const { setupNavShortcuts } = await import("../common/misc/NavShortcuts.js")
 		setupNavShortcuts({ quickActionsModel: () => mailLocator.quickActionsModel(), logins: mailLocator.logins })

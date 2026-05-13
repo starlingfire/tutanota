@@ -3,10 +3,10 @@ import { alpha, AlphaEnum, animations } from "../animation/Animations"
 import { theme } from "../theme"
 import type { Shortcut } from "../utils/KeyManager"
 import { keyManager } from "../utils/KeyManager"
-import { windowFacade } from "../../common/misc/WindowFacade"
 import { insideRect, lastIndex, remove } from "@tutao/utils"
 import { LayerType } from "./RootView"
-import { assertMainOrNodeBoot } from "@tutao/app-env"
+import { assertMainOrNodeBoot, ProgrammingError } from "@tutao/app-env"
+import { IWindowFacade } from "../IWindowFacade"
 
 assertMainOrNodeBoot()
 
@@ -24,6 +24,9 @@ class Modal implements Component {
 	currentKey: number
 	private closingComponents: Array<ModalComponent>
 	private readonly historyEventListener = (e: Event) => this.popState(e)
+
+	// is initialized  via singeleton.ts suring app startup
+	private windowFacade: IWindowFacade | null = null
 
 	constructor() {
 		this.currentKey = 0
@@ -111,6 +114,14 @@ class Modal implements Component {
 		}
 	}
 
+	init(windowFacade: IWindowFacade) {
+		if ((this.windowFacade = null)) {
+			this.windowFacade = windowFacade
+		} else {
+			throw new ProgrammingError("Initializing Modal twice!")
+		}
+	}
+
 	private getComponentLayer(componentIndex: number) {
 		return LayerType.Modal + componentIndex
 	}
@@ -124,8 +135,8 @@ class Modal implements Component {
 
 	display(component: ModalComponent, needsBg: boolean = true) {
 		// move the handler to the top of the handler stack
-		windowFacade.removeHistoryEventListener(this.historyEventListener)
-		windowFacade.addHistoryEventListener(this.historyEventListener)
+		this.windowFacade!.removeHistoryEventListener(this.historyEventListener)
+		this.windowFacade!.addHistoryEventListener(this.historyEventListener)
 		if (this.components.length > 0) {
 			keyManager.unregisterModalShortcuts(this.components[this.components.length - 1].component.shortcuts())
 		}
@@ -178,7 +189,6 @@ class Modal implements Component {
 				return false
 			}
 		}
-
 		return true
 	}
 

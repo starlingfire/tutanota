@@ -7,10 +7,11 @@ import { WebsocketConnectivityModel } from "./WebsocketConnectivityModel.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { KeyboardSizeListener, WindowSizeListener } from "../../ui/utils/WindowUtils"
 import { Dialog } from "../../ui/base/Dialog"
+import { IWindowFacade } from "../../ui/IWindowFacade"
 
 assertMainOrNodeBoot()
 
-export class WindowFacade {
+export class WindowFacade implements IWindowFacade {
 	private _windowSizeListeners: WindowSizeListener[]
 	resizeTimeout: (AnimationFrameID | null) | (TimeoutID | null)
 	windowCloseConfirmation: boolean
@@ -49,10 +50,6 @@ export class WindowFacade {
 		window.onorientationchange = onresize
 	}
 
-	/**
-	 * Add a window resize listener with a listenerId
-	 * @param listener Provides the new width and height of the window if the values change.
-	 */
 	addResizeListener(listener: WindowSizeListener) {
 		this._windowSizeListeners.push(listener)
 	}
@@ -169,11 +166,6 @@ export class WindowFacade {
 		}
 	}
 
-	/**
-	 * add a function to call when onpopstate event occurs
-	 * @param listener: return true if this popstate may go ahead
-	 * @returns {Function}
-	 */
 	addHistoryEventListener(listener: (e: Event) => boolean): () => void {
 		this._historyStateEventListeners.push(listener)
 
