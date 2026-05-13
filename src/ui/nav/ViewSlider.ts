@@ -1,6 +1,5 @@
 import m, { Children, Component } from "mithril"
 import { ColumnType, ViewColumn } from "../base/ViewColumn.js"
-import { windowFacade } from "../../common/misc/WindowFacade.js"
 import { px, size } from "../size.js"
 import { alpha, AlphaEnum, animations, transform, TransformEnum } from "../animation/Animations.js"
 import { ease } from "../animation/Easing.js"
@@ -12,6 +11,7 @@ import { LayerType } from "../base/RootView.js"
 import { assertMainOrNode } from "@tutao/app-env"
 import { client } from "../../app-env/boot/ClientDetector.js"
 import { WindowSizeListener } from "../utils/WindowUtils"
+import { IWindowFacade } from "../IWindowFacade"
 
 assertMainOrNode()
 export type GestureInfo = {
@@ -62,20 +62,21 @@ export class ViewSlider implements Component<ViewSliderAttrs> {
 	oncreate: () => void = () => {
 		this.updateVisibleBackgroundColumns()
 
-		windowFacade.addResizeListener(this.resizeListener)
-		windowFacade.addHistoryEventListener(this.handleHistoryEvent)
+		this.windowFacade.addResizeListener(this.resizeListener)
+		this.windowFacade.addHistoryEventListener(this.handleHistoryEvent)
 	}
 
 	/** Removes the registered event listeners as soon as this component is unloaded (invoked by mithril)*/
 	onremove: () => void = () => {
-		windowFacade.removeResizeListener(this.resizeListener)
-		windowFacade.removeHistoryEventListener(this.handleHistoryEvent)
+		this.windowFacade.removeResizeListener(this.resizeListener)
+		this.windowFacade.removeHistoryEventListener(this.handleHistoryEvent)
 	}
 	private getSideColDom: () => HTMLElement | null = () => this.viewColumns[0].domColumn
 
 	constructor(
 		private readonly viewColumns: ViewColumn[],
 		private readonly enableDrawer: boolean = true,
+		private readonly windowFacade: IWindowFacade,
 	) {
 		// the first background column is the main column
 		this.mainColumn = assertNotNull(
