@@ -5,7 +5,6 @@ import ColumnEmptyMessageBox from "../../../ui/base/ColumnEmptyMessageBox.js"
 import { theme } from "../../../ui/theme.js"
 import { Icons } from "../../../ui/base/icons/Icons.js"
 import { List, MultiselectMode, RenderConfig } from "../../../ui/base/List.js"
-import { tutanotaTypeRefs } from "../../../meta"
 import { noOp } from "@tutao/utils"
 import { ContactListViewModel } from "./ContactListViewModel.js"
 import { VirtualRow } from "../../../ui/base/ListUtils.js"
@@ -22,9 +21,10 @@ import { component_size, px } from "../../../ui/size.js"
 import { shiftByForCheckbox, translateXHide, translateXShow } from "./ContactRow.js"
 import { styles } from "../../../ui/styles.js"
 
+import { ContactListEntry } from "@tutao/entities/tutanota"
+
 assertMainOrNode()
 
-type ContactListEntry = ContactListEntry
 export interface ContactListViewAttrs {
 	viewModel: ContactListViewModel
 	focusDetailsViewer: () => unknown

@@ -1,6 +1,5 @@
 import { Dialog, DialogType } from "../../../ui/base/Dialog.js"
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
-import { tutanotaTypeRefs } from "../../../meta"
 import m from "mithril"
 import { List, ListAttrs, ListState, MultiselectMode, RenderConfig } from "../../../ui/base/List.js"
 import { component_size, px } from "../../../ui/size.js"
@@ -16,8 +15,8 @@ import { elementIdPart, isSameId, sortCompareById } from "../../../meta"
 import { noOp } from "@tutao/utils"
 import { ListAutoSelectBehavior } from "../../../common/misc/DeviceConfig"
 import Stream from "mithril/stream"
+import { Contact } from "@tutao/entities/tutanota"
 
-type Contact = Contact
 export enum ContactSelectionDialogSize {
 	Medium,
 	Large,

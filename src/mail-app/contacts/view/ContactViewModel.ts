@@ -2,14 +2,15 @@ import { ContactModel } from "../../../common/contactsFunctionality/ContactModel
 import { EntityClient } from "../../../network/EntityClient.js"
 import { EventController } from "../../../common/api/main/EventController.js"
 import { ListElementListModel } from "../../../common/misc/ListElementListModel.js"
-import { entityUpdateUtils, getElementId, tutanotaTypeRefs } from "../../../meta"
 import { compareContacts } from "./ContactGuiUtils.js"
 import { ListState } from "../../../ui/base/List.js"
 import { assertNotNull, lazyMemoized } from "@tutao/utils"
 import Stream from "mithril/stream"
 import { Router } from "../../../ui/ScopedRouter.js"
-
+import { Contact, ContactTypeRef } from "@tutao/entities/tutanota"
 import { ListAutoSelectBehavior } from "../../../common/misc/DeviceConfig.js"
+import { getElementId } from "@tutao/meta"
+import { EntityEventsListener, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
 
 /** ViewModel for the overall contact view. */
 export class ContactViewModel {

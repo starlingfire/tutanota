@@ -1,9 +1,9 @@
 import m, { Children, Component, Vnode, VnodeDOM } from "mithril"
-import { tutanotaTypeRefs } from "../../../meta"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { Icons } from "../../../ui/base/icons/Icons.js"
 import { keyManager, Shortcut } from "../../../ui/utils/KeyManager.js"
 import { Keys } from "@tutao/app-env"
+import { CalendarEvent } from "@tutao/entities/tutanota"
 
 export interface CalendarViewToolbarAttrs {
 	event: CalendarEvent | null

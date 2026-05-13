@@ -3,9 +3,9 @@ import ColumnEmptyMessageBox from "../../../ui/base/ColumnEmptyMessageBox"
 import { lang, Translation } from "../../../ui/utils/LanguageViewModel"
 import { theme } from "../../../ui/theme"
 import { assertMainOrNode } from "@tutao/app-env"
-import { tutanotaTypeRefs } from "../../../meta"
 import { Button, ButtonType } from "../../../ui/base/Button.js"
 import { Icons } from "../../../ui/base/icons/Icons"
+import { Contact } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

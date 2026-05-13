@@ -1,6 +1,6 @@
-import { isMailAddress } from "../../../utils/FormatUtils"
+import { isMailAddress } from "@tutao/utils"
 import { convertTextToHtml } from "../../../ui/utils/Formatter.js"
-import { PartialRecipient } from "../../../meta"
+import { PartialRecipient } from "@tutao/entities/tutanota"
 
 export type ParsedMailto = {
 	recipients: {

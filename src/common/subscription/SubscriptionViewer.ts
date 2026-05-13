@@ -1,6 +1,6 @@
 import m, { Children } from "mithril"
-import { ApprovalStatus, assertMainOrNode, Const, isIOSApp, OperationType, UpgradePromptType } from "@tutao/app-env"
-import { elementIdPart, entityUpdateUtils, GENERATED_MAX_ID, getEtId, getPaymentMethodType, sysServices, sysTypeRefs } from "../../meta"
+import { ApprovalStatus, assertMainOrNode, client, Const, isIOSApp, ProgrammingError, UpgradePromptType } from "@tutao/app-env"
+import { elementIdPart, GENERATED_MAX_ID, getEtId, OperationType } from "../../meta"
 import { assertNotNull, base64ExtToBase64, base64ToUint8Array, downcast, incrementDate, neverNull, promiseMap, stringToBase64 } from "@tutao/utils"
 import { InfoLink, lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { Icons } from "../../ui/base/icons/Icons"
@@ -13,8 +13,36 @@ import Stream from "mithril/stream"
 import * as SignOrderAgreementDialog from "./SignOrderProcessingAgreementDialog"
 import * as restError from "@tutao/rest-client/error"
 import {
+	AccountingInfo,
+	AccountingInfoTypeRef,
+	AccountType,
+	AccountTypeNames,
+	AppStoreSubscriptionService,
+	AvailablePlans,
+	Booking,
+	BookingItemFeatureType,
+	BookingTypeRef,
+	createAppStoreSubscriptionGetIn,
+	Customer,
+	CustomerInfo,
+	CustomerInfoTypeRef,
+	CustomerTypeRef,
+	GiftCard,
+	GiftCardTypeRef,
+	GroupInfoTypeRef,
+	LegacyPlans,
+	NewPaidPlans,
+	OrderProcessingAgreement,
+	OrderProcessingAgreementTypeRef,
+	PaymentMethodType,
+	PlanConfiguration,
+	PlanType,
+	UserTypeRef,
+} from "@tutao/entities/sys"
+import {
 	appStorePlanName,
 	getCurrentCount,
+	getPaymentMethodType,
 	getTotalStorageCapacityPerCustomer,
 	isAppStorePayment,
 	isAutoResponderActive,
@@ -51,19 +79,8 @@ import { MobilePaymentSubscriptionOwnership } from "../../native-bridge/common/g
 import { MobilePaymentError } from "../api/common/error/MobilePaymentError"
 import { showManageThroughAppStoreDialog } from "./PaymentViewer.js"
 import type { UpdatableSettingsViewer } from "../settings/Interfaces.js"
-import { client } from "../../app-env/boot/ClientDetector.js"
-import { ProgrammingError } from "@tutao/app-env"
 import { showUserSatisfactionDialogAfterUpgrade } from "../ratings/UserSatisfactionUtils"
-import {
-	AccountType,
-	AccountTypeNames,
-	AvailablePlans,
-	BookingItemFeatureType,
-	LegacyPlans,
-	NewPaidPlans,
-	PaymentMethodType,
-	PlanType,
-} from "@tutao/entities/sys"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../instance-pipeline/EntityUpdateUtils"
 
 assertMainOrNode()
 const DAY = 1000 * 60 * 60 * 24
@@ -393,7 +410,7 @@ export class SubscriptionViewer implements UpdatableSettingsViewer {
 		}
 
 		const appStoreSubscriptionData = await locator.serviceExecutor.get(
-			sysServices.AppStoreSubscriptionService,
+			AppStoreSubscriptionService,
 			createAppStoreSubscriptionGetIn({ subscriptionId: elementIdPart(assertNotNull(accountingInfo.appStoreSubscription)) }),
 		)
 

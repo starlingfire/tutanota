@@ -4,11 +4,11 @@ import { lang } from "../../ui/utils/LanguageViewModel"
 import { PayPalLogo } from "../../ui/base/icons/Icons"
 import { ClickHandler } from "../../ui/base/GuiUtils"
 import { noOp, promiseMap } from "@tutao/utils"
-
 import { locator } from "../api/main/CommonLocator"
 import { SignupViewModel } from "../signup/SignupView"
 import { component_size, px } from "../../ui/size"
-import { entityUpdateUtils, sysTypeRefs } from "../../meta"
+import { EntityEventsListener, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../instance-pipeline/EntityUpdateUtils"
+import { AccountingInfoTypeRef } from "@tutao/entities/sys"
 
 export interface PaypalButtonNewAttrs {
 	data: Pick<SignupViewModel, "accountingInfo">

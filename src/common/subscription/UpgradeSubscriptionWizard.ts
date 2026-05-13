@@ -1,6 +1,5 @@
 import { defer } from "@tutao/utils"
 import { InvoiceData, UpgradePromptType } from "@tutao/app-env"
-import { countryList } from "@tutao/app-env"
 import stream from "mithril/stream"
 import { InfoLink, lang, MaybeTranslation, Translation, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { createWizardDialog, wizardPageWrapper } from "../../ui/base/WizardDialog.js"
@@ -11,7 +10,14 @@ import { assertMainOrNode, isIOSApp } from "@tutao/app-env"
 import { locator } from "../api/main/CommonLocator"
 import { StorageBehavior } from "../misc/UsageTestModel"
 import { FeatureListProvider, SelectedSubscriptionOptions } from "./FeatureListProvider"
-import { queryAppStoreSubscriptionOwnership, UpgradeType } from "./utils/SubscriptionUtils"
+import {
+	getDefaultPaymentMethod,
+	getPaymentMethodType,
+	PaymentData,
+	queryAppStoreSubscriptionOwnership,
+	UpgradePromptTypeByName,
+	UpgradeType,
+} from "./utils/SubscriptionUtils"
 import { UpgradeConfirmSubscriptionPage, UpgradeConfirmSubscriptionPageAttrs } from "./UpgradeConfirmSubscriptionPage.js"
 import { asPaymentInterval, PaymentInterval, PriceAndConfigProvider, SubscriptionPrice } from "./utils/PriceUtils"
 import { formatNameAndAddress } from "../api/common/utils/CommonFormatter.js"
@@ -26,8 +32,8 @@ import { isPersonalPlanAvailable } from "./utils/PlanSelectorUtils"
 import { PowSolution } from "../api/common/pow-worker"
 import { windowFacade } from "../misc/WindowFacade"
 import type { UsageTest } from "@tutao/usagetests"
-import { getDefaultPaymentMethod, getPaymentMethodType, PaymentData, sysTypeRefs, UpgradePromptTypeByName } from "../../meta"
-import { AvailablePlans, AvailablePlanType, NewPaidPlans, PlanType, SubscriptionType } from "@tutao/entities/sys"
+import { AccountingInfo, AvailablePlans, AvailablePlanType, Customer, NewPaidPlans, PlanType, SubscriptionType } from "@tutao/entities/sys"
+import { getByAbbreviation } from "../gui/CountryList"
 
 assertMainOrNode()
 export type SubscriptionParameters = {
@@ -116,7 +122,7 @@ export async function showUpgradeWizard({
 		},
 		invoiceData: {
 			invoiceAddress: formatNameAndAddress(accountingInfo.invoiceName, accountingInfo.invoiceAddress),
-			country: accountingInfo.invoiceCountry ? countryList.getByAbbreviation(accountingInfo.invoiceCountry) : null,
+			country: accountingInfo.invoiceCountry ? getByAbbreviation(accountingInfo.invoiceCountry) : null,
 			vatNumber: accountingInfo.invoiceVatIdNo, // only for EU countries otherwise empty
 		},
 		paymentData: {

@@ -1,5 +1,4 @@
 import { ListElementListModel } from "../../../common/misc/ListElementListModel.js"
-import { entityUpdateUtils, getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { GroupManagementFacade } from "../../../base/facades/lazy/GroupManagementFacade.js"
 import { LoginController } from "../../../common/api/main/LoginController.js"
@@ -11,10 +10,20 @@ import { Router } from "../../../ui/ScopedRouter.js"
 import { ContactListInfo, ContactModel } from "../../../common/contactsFunctionality/ContactModel.js"
 import { ReceivedGroupInvitationsModel } from "../../../common/sharing/model/ReceivedGroupInvitationsModel.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
-
 import { ListAutoSelectBehavior } from "../../../common/misc/DeviceConfig.js"
 import { GroupNameData, GroupSettingsModel } from "../../../common/sharing/model/GroupSettingsModel"
-import { GroupType } from "@tutao/app-env"
+import {
+	Contact,
+	ContactListEntry,
+	ContactListEntryTypeRef,
+	ContactListGroupRoot,
+	ContactListGroupRootTypeRef,
+	ContactTypeRef,
+	createContactListEntry,
+} from "@tutao/entities/tutanota"
+import { GroupInfo, GroupType, ReceivedGroupInvitation } from "@tutao/entities/sys"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
+import { getEtId, isSameId } from "@tutao/meta"
 
 export class ContactListViewModel {
 	private selectedContactList: Id | null = null

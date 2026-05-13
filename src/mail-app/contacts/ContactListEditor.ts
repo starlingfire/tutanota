@@ -1,4 +1,3 @@
-import { clone, isSameId, tutanotaTypeRefs } from "../../meta"
 import { locator } from "../../common/api/main/CommonLocator.js"
 import { DialogHeaderBarAttrs } from "../../ui/base/DialogHeaderBar.js"
 import { ButtonType } from "../../ui/base/Button.js"
@@ -16,6 +15,8 @@ import { Keys } from "@tutao/app-env"
 import { isMailAddress } from "../../utils/FormatUtils.js"
 import { GroupNameData } from "../../common/sharing/model/GroupSettingsModel"
 import { ContactListEditorModel } from "./ContactListEditorModel"
+import { ContactListGroupRoot } from "@tutao/entities/tutanota"
+import { clone, isSameId } from "@tutao/meta"
 
 export async function showContactListEditor(
 	contactListGroupRoot: ContactListGroupRoot | null,

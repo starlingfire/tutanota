@@ -1,17 +1,17 @@
-import { getElementId, sysModelInfo, sysTypeRefs } from "../../meta"
 import { assertNotNull } from "@tutao/utils"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { LoginController } from "../api/main/LoginController"
-import { client } from "../../app-env/boot/ClientDetector"
+import { AppType, client, isAndroidApp, isApp, isDesktop, isIOSApp, PushServiceType } from "@tutao/app-env"
 import { DeviceConfig } from "../misc/DeviceConfig"
 import { locator } from "../api/main/CommonLocator"
 import { DeviceStorageUnavailableError } from "../api/common/error/DeviceStorageUnavailableError"
 import { ExtendedNotificationMode } from "../../native-bridge/common/generatedipc/types/ExtendedNotificationMode.js"
 import { NativePushFacade } from "../../native-bridge/common/generatedipc/types/NativePushFacade.js"
 import { CalendarFacade } from "../api/worker/facades/lazy/CalendarFacade.js"
-import { AppType, isAndroidApp, isApp, isDesktop, isIOSApp, PushServiceType } from "@tutao/app-env"
 import { CryptoFacade } from "../../base/crypto/CryptoFacade"
 import { EntityClient } from "../../network/EntityClient"
+import { createPushIdentifier, PushIdentifier, PushIdentifierTypeRef, sysModelInfo } from "@tutao/entities/sys"
+import { getElementId } from "@tutao/meta"
 
 // keep in sync with SYS_MODEL_VERSION in app-android/app/build.gradle
 // keep in sync with SYS_MODEL_VERSION in app-android/calendar/build.gradle.kts

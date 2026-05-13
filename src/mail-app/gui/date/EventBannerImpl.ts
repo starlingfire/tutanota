@@ -1,9 +1,7 @@
-import { clone, GENERATED_MIN_ID, tutanotaTypeRefs } from "../../../meta"
 import { DateTime } from "luxon"
 import { findAttendeeInAddresses, formatJSDate, isAllDayEvent, isSameExternalEvent } from "../../../common/api/common/utils/CommonCalendarUtils"
 import { ParsedIcalFileContentData } from "../../../calendar-app/calendar/view/CalendarInvites"
 import { CalendarEventsRepository } from "../../../common/calendar/date/CalendarEventsRepository"
-import { Keys, ProgrammingError, SECOND_MS, TabIndex } from "@tutao/app-env"
 import m, { ChildArray, Children, ClassComponent, Vnode, VnodeDOM } from "mithril"
 import { base64ToBase64Url, filterNull, getStartOfDay, isNotNull, isSameDay, partition, stringToBase64 } from "@tutao/utils"
 import {
@@ -38,7 +36,9 @@ import { CalendarTimeColumn, CalendarTimeColumnAttrs } from "../../../common/cal
 import { AriaRole } from "../../../ui/AriaUtils"
 import { isKeyPressed } from "../../../ui/utils/KeyManager"
 import { fromStrippedCalendarEventAttendee, IcsCalendarEvent, makeCalendarEventFromIcsCalendarEvent } from "../../../common/calendar/gui/ImportExportUtils"
-import { CalendarAttendeeStatus, CalendarMethod } from "@tutao/entities/tutanota"
+import { CalendarAttendeeStatus, CalendarEvent, CalendarMethod, createCalendarEventAttendee, Mail } from "@tutao/entities/tutanota"
+import { Keys, ProgrammingError, SECOND_IN_MILLIS, TabIndex } from "@tutao/app-env"
+import { clone, GENERATED_MIN_ID } from "@tutao/meta"
 
 export type EventBannerImplAttrs = Omit<EventBannerAttrs, "iCalContents"> & {
 	iCalContents: ParsedIcalFileContentData
@@ -636,7 +636,7 @@ export async function loadEventsAroundInvite(
 			})),
 		}
 
-		const oneHour = SECOND_MS * 3600
+		const oneHour = SECOND_IN_MILLIS * 3600
 		if (!closestConflictingEventBeforeStartTime) {
 			const eventBefore = normalEvents
 				.sort((a, b) => b.event.startTime.getTime() - a.event.startTime.getTime())

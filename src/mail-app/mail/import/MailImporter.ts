@@ -1,4 +1,3 @@
-import { elementIdPart, entityUpdateUtils, GENERATED_MIN_ID, isSameId, tutanotaTypeRefs } from "../../../meta"
 import { assertNotNull, first, isEmpty } from "@tutao/utils"
 import { NativeMailImportFacade } from "../../../native-bridge/common/generatedipc/types/NativeMailImportFacade.js"
 import { CredentialsProvider } from "../../../common/misc/credentials/CredentialsProvider"
@@ -8,8 +7,8 @@ import m from "mithril"
 import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { EstimatingProgressMonitor } from "../../../common/api/common/utils/EstimatingProgressMonitor.js"
-import { ProgrammingError } from "@tutao/app-env"
-
+import { getApiBaseUrl, ProgrammingError } from "@tutao/app-env"
+import { ImportMailState, ImportMailStateTypeRef, ImportStatus, MailBox, MailSet, MailSetKind, MailSetTypeRef } from "@tutao/entities/tutanota"
 import { EventController } from "../../../common/api/main/EventController"
 import { ImportErrorCategories, MailImportError } from "../../../common/api/common/error/MailImportError.js"
 import { showSnackBar, SnackBarButtonAttrs } from "../../../ui/base/SnackBar.js"
@@ -17,8 +16,8 @@ import { OpenSettingsHandler } from "../../../common/native/OpenSettingsHandler.
 import { Dialog } from "../../../ui/base/Dialog"
 import { FolderSystem } from "../../../common/api/common/mail/FolderSystem"
 import { mailLocator } from "../../mailLocator"
-import { getApiBaseUrl } from "@tutao/app-env"
-import { ImportStatus, MailSetKind } from "@tutao/entities/tutanota"
+import { EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
+import { elementIdPart, GENERATED_MIN_ID, isSameId } from "@tutao/meta"
 
 // keep in sync with napi binding.d.cts
 export const enum ImportProgressAction {

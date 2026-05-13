@@ -3,7 +3,7 @@
  * the scenarios are mostly divided into deciding the type of operation (edit, delete, create)
  * and the scope of the operation (only the clicked instance or all instances)
  * */
-import { clone, getAsEnumValue, RecipientList, StrippedEntity, tutanotaTypeRefs } from "../../../../meta"
+import { clone, getAsEnumValue, StrippedEntity } from "../../../../meta"
 import { assertEventValidity, CalendarModel } from "../../model/CalendarModel.js"
 import { CalendarNotificationModel } from "./CalendarNotificationModel.js"
 import { assertNotNull, identity, incrementDate, isNotEmpty } from "@tutao/utils"
@@ -21,8 +21,7 @@ import { isAllDayEvent, isBefore } from "../../../../common/api/common/utils/Com
 import { Time } from "../../../../common/calendar/date/Time"
 import { CalendarInviteHandler } from "../../view/CalendarInvites"
 import { RecipientField } from "../../../../common/mailFunctionality/SharedMailUtils"
-
-import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
+import { CalendarAttendeeStatus, CalendarEvent, createEncryptedMailAddress } from "@tutao/entities/tutanota"
 
 /** when starting an edit or delete operation of an event, we
  * need to know how to apply it and whether to send updates. */

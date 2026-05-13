@@ -1,4 +1,3 @@
-import { clone, getAttendeeStatus, haveSameId, PartialRecipient, Recipient, RecipientType, Stripped, tutanotaTypeRefs } from "../../../../meta"
 import { findRecipientWithAddress } from "../../../../common/api/common/utils/CommonCalendarUtils.js"
 import { assertNotNull, cleanMailAddress, contains, defer, DeferredObject, findAll, lazy, noOp, trisectingDiff } from "@tutao/utils"
 import { PresentableKeyVerificationState, ProgrammingError, ShareCapability } from "@tutao/app-env"
@@ -15,7 +14,20 @@ import { CalendarNotificationSendModels } from "./CalendarNotificationModel.js"
 import { getContactDisplayName } from "../../../../common/contactsFunctionality/ContactUtils.js"
 import { RecipientField } from "../../../../common/mailFunctionality/SharedMailUtils.js"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
-import { CalendarAttendeeStatus, ConversationType } from "@tutao/entities/tutanota"
+import {
+	CalendarAttendeeStatus,
+	CalendarEvent,
+	CalendarEventAttendee,
+	ConversationType,
+	createCalendarEventAttendee,
+	createEncryptedMailAddress,
+	EncryptedMailAddress,
+	Mail,
+	PartialRecipient,
+	Recipient,
+	RecipientType,
+} from "@tutao/entities/tutanota"
+import { clone, haveSameId, Stripped } from "@tutao/meta"
 
 /** there is no point in returning recipients, the SendMailModel will re-resolve them anyway. */
 type AttendanceModelResult = {

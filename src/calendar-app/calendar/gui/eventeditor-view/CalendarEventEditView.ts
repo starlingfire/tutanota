@@ -22,12 +22,12 @@ import { deepEqual } from "@tutao/utils"
 import { ButtonColor, getColors } from "../../../../ui/base/Button.js"
 import stream from "mithril/stream"
 import { RepeatRuleEditor, RepeatRuleEditorAttrs } from "./RepeatRuleEditor.js"
-import { tutanotaTypeRefs } from "../../../../meta"
 import { formatRepetitionEnd, formatRepetitionFrequency } from "../eventpopup/EventPreviewView.js"
 import { LegacyTextFieldType } from "../../../../ui/base/LegacyTextField.js"
 import { DefaultAnimationTime } from "../../../../ui/animation/Animations.js"
 import { Icons } from "../../../../ui/base/icons/Icons.js"
 import { SectionButton } from "../../../../ui/base/buttons/SectionButton.js"
+import { CalendarRepeatRule } from "@tutao/entities/tutanota"
 
 export type CalendarEventEditViewAttrs = {
 	model: CalendarEventModel

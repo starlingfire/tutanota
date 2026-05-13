@@ -4,10 +4,10 @@ import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import { Dialog } from "../../../ui/base/Dialog.js"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel.js"
-import { tutanotaTypeRefs } from "../../../meta"
 import { exportContacts } from "../VCardExporter.js"
 import { mailLocator } from "../../mailLocator.js"
 import { isApp } from "@tutao/app-env"
+import { ContactTypeRef } from "@tutao/entities/tutanota"
 
 export async function importAsVCard() {
 	const allowedExtensions = ["vcf"]

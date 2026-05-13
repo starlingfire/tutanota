@@ -3,8 +3,8 @@ import { base64ToBase64Url, base64UrlToBase64, decodeBase64, filterInt, getEndOf
 import { RouteSetFn, throttleRoute } from "../../../../ui/utils/RouteChange"
 import type { SearchRestriction } from "../../../../common/api/worker/search/SearchTypes"
 import { assertMainOrNode } from "@tutao/app-env"
-import { tutanotaTypeRefs } from "../../../../meta"
 import { getElementId } from "../../../../meta"
+import { CalendarEvent, CalendarEventTypeRef } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

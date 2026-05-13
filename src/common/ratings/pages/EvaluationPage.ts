@@ -1,5 +1,4 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { client } from "../../../app-env/boot/ClientDetector.js"
 import { Dialog } from "../../../ui/base/Dialog.js"
 import { deviceConfig } from "../../misc/DeviceConfig.js"
 import { locator } from "../../api/main/CommonLocator.js"
@@ -9,7 +8,7 @@ import { ImageWithOptionsDialog } from "../../../ui/dialogs/ImageWithOptionsDial
 import { UserSatisfactionDialogPage } from "../UserSatisfactionDialog.js"
 import { px } from "../../../ui/size.js"
 import { isApp, isIOSApp } from "@tutao/app-env"
-import { getCurrentDate } from "../../../meta"
+import { getCurrentDate } from "../../../mail-app/mail/MailUtils"
 
 interface EvaluationPageAttrs {
 	triggerType: TriggerType

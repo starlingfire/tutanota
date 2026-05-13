@@ -1,6 +1,5 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { KnowledgeBaseModel } from "../model/KnowledgeBaseModel.js"
-import { tutanotaTypeRefs } from "../../../meta"
 import { KNOWLEDGEBASE_LIST_ENTRY_HEIGHT, KnowledgeBaseListEntry } from "./KnowledgeBaseListEntry.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import stream from "mithril/stream"
@@ -11,6 +10,7 @@ import { Dialog } from "../../../ui/base/Dialog.js"
 import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
 import { makeListSelectionChangedScrollHandler } from "../../../ui/base/GuiUtils.js"
 import { ofClass } from "@tutao/utils"
+import { EmailTemplate, KnowledgeBaseEntry } from "@tutao/entities/tutanota"
 
 export type KnowledgebaseDialogContentAttrs = {
 	readonly onTemplateSelect: (arg0: EmailTemplate) => void

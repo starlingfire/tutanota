@@ -1,6 +1,5 @@
 import type { LanguageCode } from "../../../ui/utils/LanguageViewModel"
 import { lang } from "../../../ui/utils/LanguageViewModel"
-import { entityUpdateUtils, getElementId, getEtId, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import type { EntityClient } from "../../../network/EntityClient"
@@ -9,7 +8,10 @@ import { LazyLoaded, promiseMap, SortedArray } from "@tutao/utils"
 import type { TemplateGroupInstance } from "./TemplateGroupModel.js"
 import { search } from "../../../common/api/common/utils/PlainTextSearch.js"
 import { EventController } from "../../../common/api/main/EventController.js"
-import { OperationType } from "@tutao/app-env"
+import { EmailTemplate, EmailTemplateContent, EmailTemplateTypeRef, TemplateGroupRootTypeRef } from "@tutao/entities/tutanota"
+import { GroupInfoTypeRef, GroupMembership, GroupTypeRef } from "@tutao/entities/sys"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
+import { getElementId, getEtId, isSameId, OperationType } from "@tutao/meta"
 
 /**
  *   Model that holds main logic for the Template Feature.

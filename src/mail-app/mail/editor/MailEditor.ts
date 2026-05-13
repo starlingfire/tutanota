@@ -43,7 +43,6 @@ import { UserError } from "../../../common/api/main/UserError"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
 import { getHtmlSanitizer, HtmlSanitizer } from "../../../common/gui/utils/HtmlSanitizer"
 import { DropDownSelector } from "../../../ui/base/DropDownSelector.js"
-import { Attachment, createDataFile, DataFile, FileReference, Recipients, RecipientType, tutanotaServices, tutanotaTypeRefs } from "../../../meta"
 import { FileOpenError } from "../../../common/api/common/error/FileOpenError"
 import { assertNotNull, cleanMatch, debounce, downcast, isNotNull, lazy, noOp, ofClass, throttle, typedValues } from "@tutao/utils"
 import {
@@ -110,10 +109,25 @@ import { showNotAvailableForFreeDialog } from "../../../common/misc/Subscription
 import { deviceConfig } from "../../../common/misc/DeviceConfig"
 import { showInfoSnackbar } from "../../../ui/base/SnackBar"
 import { loadMailDetails } from "../view/MailViewerUtils"
-import { ConversationType, ExternalImageRule, MailMethod } from "@tutao/entities/tutanota"
+import {
+	Contact,
+	ContactTypeRef,
+	ConversationEntry,
+	ConversationEntryTypeRef,
+	ConversationType,
+	createTranslationGetIn,
+	DataFile,
+	ExternalImageRule,
+	FileReference,
+	Mail,
+	MailDetails,
+	MailMethod,
+	RecipientType,
+} from "@tutao/entities/tutanota"
 import { isTutanotaFile } from "../../../entities/tutanota/Utils"
 import { isOfflineError } from "@tutao/rest-client/error"
 import { canSeeTutaLinks } from "../../../common/gui/base/TutaLinkUtils"
+import { Attachment } from "@tutao/oxmsg"
 
 // Interval where we save drafts locally.
 //

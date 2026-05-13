@@ -27,10 +27,8 @@ import { PasswordInput } from "../../../../common/misc/passwords/PasswordInput.j
 import { Switch } from "../../../../ui/base/Switch.js"
 import { Divider } from "../../../../ui/Divider.js"
 import { getContactDisplayName } from "../../../../common/contactsFunctionality/ContactUtils"
-import { RecipientType, tutanotaTypeRefs } from "../../../../meta"
-
 import { cleanMailAddress } from "@tutao/utils"
-import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
+import { CalendarAttendeeStatus, createEncryptedMailAddress, RecipientType } from "@tutao/entities/tutanota"
 import { AccountType } from "@tutao/entities/sys"
 
 export type AttendeeListEditorAttrs = {

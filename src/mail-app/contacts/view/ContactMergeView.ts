@@ -9,15 +9,14 @@ import { formatContactDate } from "../../../common/contactsFunctionality/Contact
 import { defer, DeferredObject, delay, downcast, Thunk } from "@tutao/utils"
 import { HtmlEditor, HtmlEditorMode } from "../../../ui/editor/HtmlEditor"
 import { ButtonType } from "../../../ui/base/Button.js"
-import { getContactSocialType } from "../../../meta"
 import { getContactAddressTypeLabel, getContactPhoneNumberTypeLabel, getContactSocialTypeLabel } from "./ContactGuiUtils"
 import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
 import { TextDisplayArea } from "../../../ui/base/TextDisplayArea"
 import { DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
-import { Contact } from "../../../entities/tutanota/TypeRefs"
-import { ContactAddressType } from "@tutao/entities/tutanota"
+import { Contact, ContactAddressType } from "@tutao/entities/tutanota"
+import { getContactSocialType } from "../ContactUtils"
 
 export class ContactMergeView {
 	dialog: Dialog

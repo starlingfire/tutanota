@@ -4,11 +4,11 @@ import { isMailAddress } from "../../utils/FormatUtils.js"
 import { ofClass } from "@tutao/utils"
 import { DbError } from "../api/common/error/DbError.js"
 import { locator } from "../api/main/CommonLocator.js"
-import { PartialRecipient, Recipient, tutanotaTypeRefs } from "../../meta"
 import { findRecipientWithAddress } from "../api/common/utils/CommonCalendarUtils.js"
 import { EntityClient } from "../../network/EntityClient.js"
 import { ContactSuggestion } from "../../native-bridge/common/generatedipc/types/ContactSuggestion.js"
 import { LoginIncompleteError } from "@tutao/rest-client/error"
+import { ContactListEntryTypeRef, ContactTypeRef, PartialRecipient, Recipient } from "@tutao/entities/tutanota"
 
 const MaxNativeSuggestions = 10
 

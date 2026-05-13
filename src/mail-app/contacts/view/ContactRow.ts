@@ -1,4 +1,3 @@
-import { tutanotaTypeRefs } from "../../../meta"
 import {
 	checkboxOpacity,
 	scaleXHide,
@@ -12,7 +11,8 @@ import { NBSP, noOp } from "@tutao/utils"
 import m, { Children } from "mithril"
 import { component_size, px, size } from "../../../ui/size.js"
 import { setHTMLElementTextWithHighlighting, VirtualRow } from "../../../ui/base/ListUtils.js"
-import { splitTextForHighlighting, SearchToken } from "../../../ui/utils/QueryTokenUtils"
+import { SearchToken } from "../../../ui/utils/QueryTokenUtils"
+import { Contact } from "@tutao/entities/tutanota"
 
 export const shiftByForCheckbox = px(component_size.checkbox_size + size.spacing_12)
 export const translateXShow = `translateX(${shiftByForCheckbox})`

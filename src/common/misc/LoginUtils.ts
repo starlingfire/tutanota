@@ -1,9 +1,9 @@
 import type { LoginController } from "../api/main/LoginController"
 import { Dialog } from "../../ui/base/Dialog"
-import { generatedIdToTimestamp, getCustomerApprovalStatus, sysTypeRefs } from "../../meta"
+import { generatedIdToTimestamp } from "../../meta"
 import { lang, LanguageCode, languageCodeToTag, LanguageNames, MaybeTranslation } from "../../ui/utils/LanguageViewModel"
 import * as restError from "@tutao/rest-client/error"
-import { CancelledError } from "@tutao/app-env"
+import { ApprovalStatus, CancelledError } from "@tutao/app-env"
 import type { ResetAction } from "../login/recover/RecoverLoginDialog"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
 import { UserError } from "../api/main/UserError"
@@ -16,9 +16,9 @@ import { Params } from "mithril"
 import { LoginState } from "../login/LoginViewModel.js"
 import { showApprovalNeededMessageDialog } from "./ApprovalNeededMessageDialog.js"
 import { deviceConfig } from "./DeviceConfig"
-import { ApprovalStatus } from "@tutao/app-env"
 import { CacheMode } from "../../network/EntityRestClient"
-import { AvailablePlans, AvailablePlanType, NewBusinessPlans, SubscriptionType } from "@tutao/entities/sys"
+import { AvailablePlans, AvailablePlanType, Customer, NewBusinessPlans, SubscriptionType } from "@tutao/entities/sys"
+import { getCustomerApprovalStatus } from "../subscription/utils/SubscriptionUtils"
 
 function getAccountAgeInMs(customer: Customer) {
 	return new Date().getTime() - generatedIdToTimestamp(customer._id)

@@ -1,5 +1,4 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { tutanotaTypeRefs } from "../../../meta"
 import { memoized, neverNull, noOp, ofClass, startsWith } from "@tutao/utils"
 import { getHtmlSanitizer, HtmlSanitizer } from "../../../common/gui/utils/HtmlSanitizer.js"
 import { Icons } from "../../../ui/base/icons/Icons.js"
@@ -7,6 +6,7 @@ import { locator } from "../../../common/api/main/CommonLocator.js"
 import { getConfirmation } from "../../../ui/base/GuiUtils.js"
 import * as restError from "@tutao/rest-client/error"
 import { IconButton } from "../../../ui/base/IconButton.js"
+import { KnowledgeBaseEntry, TemplateGroupRootTypeRef } from "@tutao/entities/tutanota"
 
 type KnowledgeBaseEntryViewAttrs = {
 	entry: KnowledgeBaseEntry

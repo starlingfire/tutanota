@@ -1,16 +1,5 @@
 import { applyInboxRulesAndSpamPrediction, LoadedMail, MailSetListModel, resolveMailSetEntries } from "./MailSetListModel"
 import { ListLoadingState, ListState } from "../../../ui/base/List"
-import {
-	CUSTOM_MAX_ID,
-	customIdToUint8array,
-	deconstructMailSetEntryId,
-	elementIdPart,
-	entityUpdateUtils,
-	getElementId,
-	isSameId,
-	listIdPart,
-	tutanotaTypeRefs,
-} from "../../../meta"
 import { ListFilter, ListModel } from "../../../common/misc/ListModel"
 import Stream from "mithril/stream"
 import { ConversationPrefProvider } from "../view/ConversationViewModel"
@@ -32,11 +21,12 @@ import {
 import { ListFetchResult } from "../../../ui/base/ListUtils"
 import { ProcessInboxHandler } from "./ProcessInboxHandler"
 import { WebsocketConnectivityModel } from "../../../common/misc/WebsocketConnectivityModel"
-import { OperationType } from "@tutao/app-env"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
 import { isExpectedErrorForSynchronization, isOfflineError } from "@tutao/rest-client/error"
+import { Mail, MailSet, MailSetEntry, MailSetEntryTypeRef, MailSetTypeRef, MailTypeRef } from "@tutao/entities/tutanota"
+import { CUSTOM_MAX_ID, customIdToUint8array, deconstructMailSetEntryId, elementIdPart, getElementId, isSameId, listIdPart, OperationType } from "@tutao/meta"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../../instance-pipeline/EntityUpdateUtils"
 
-type Mail = Mail
 /**
  * Organizes mails into conversations and handles state upkeep.
  */

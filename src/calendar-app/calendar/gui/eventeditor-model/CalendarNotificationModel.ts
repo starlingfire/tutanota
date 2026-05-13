@@ -1,13 +1,13 @@
 import { SendMailModel } from "../../../../common/mailFunctionality/SendMailModel.js"
 import { CalendarNotificationSender } from "../../view/CalendarNotificationSender.js"
 import { LoginController } from "../../../../common/api/main/LoginController.js"
-import { clone, tutanotaTypeRefs } from "../../../../meta"
+import { clone } from "../../../../meta"
 import { ProgrammingError } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { UserError } from "../../../../common/api/main/UserError.js"
 import { getNonOrganizerAttendees } from "./CalendarEventModel.js"
 import { UpgradeRequiredError } from "../../../../common/api/main/UpgradeRequiredError.js"
-import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
+import { CalendarAttendeeStatus, CalendarEvent } from "@tutao/entities/tutanota"
 import { AccountType } from "@tutao/entities/sys"
 
 /** all the people that may be interested in changes to an event get stored in these models.

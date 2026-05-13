@@ -1,4 +1,4 @@
-import { SecondFactorType } from "@tutao/app-env"
+import { CancelledError, SecondFactorType } from "@tutao/app-env"
 import type { Thunk } from "@tutao/utils"
 import { assertNotNull, getFirstOrThrow } from "@tutao/utils"
 import type { TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
@@ -8,12 +8,10 @@ import m from "mithril"
 import { SecondFactorAuthView } from "./SecondFactorAuthView.js"
 import { WebauthnClient } from "./webauthn/WebauthnClient.js"
 import type { LoginFacade } from "../../../base/facades/LoginFacade.js"
-import { CancelledError } from "@tutao/app-env"
 import { WebauthnError } from "../../api/common/error/WebauthnError.js"
 import { appIdToLoginUrl } from "./SecondFactorUtils.js"
-
+import { Challenge, createSecondFactorAuthData } from "@tutao/entities/sys"
 import { DomainConfigProvider } from "../../api/common/DomainConfigProvider.js"
-import { sysTypeRefs } from "../../../meta"
 
 type AuthData = {
 	readonly sessionId: IdTuple

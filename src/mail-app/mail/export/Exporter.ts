@@ -1,16 +1,16 @@
 import { noOp, promiseMap, sortableTimestamp, splitInChunks } from "@tutao/utils"
-import { DataFile, elementIdPart, tutanotaTypeRefs } from "../../../meta"
 import { downloadMailBundle } from "./Bundler"
 import type { EntityClient } from "../../../network/EntityClient"
 import { locator } from "../../../common/api/main/CommonLocator"
 import { FileController, zipDataFiles } from "../../../common/file/FileController"
 import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade.js"
 import { OperationId } from "../../../common/api/main/OperationProgressTracker.js"
-import { CancelledError } from "@tutao/app-env"
+import { CancelledError, isDesktop } from "@tutao/app-env"
 import { CryptoFacade } from "../../../base/crypto/CryptoFacade.js"
 import { MailBundle, MailExportMode } from "../../../common/mailFunctionality/SharedMailUtils.js"
 import { generateExportFileName, mailToEmlFile } from "./emlUtils.js"
-import { isDesktop } from "@tutao/app-env"
+import { DataFile, Mail } from "@tutao/entities/tutanota"
+import { elementIdPart } from "@tutao/meta"
 
 const EXPORT_CHUNK_SIZE = 10000
 

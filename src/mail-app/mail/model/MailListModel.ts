@@ -1,18 +1,7 @@
 import { ListFilter, ListModel } from "../../../common/misc/ListModel"
-import {
-	CUSTOM_MAX_ID,
-	customIdToUint8array,
-	deconstructMailSetEntryId,
-	elementIdPart,
-	entityUpdateUtils,
-	getElementId,
-	isSameId,
-	listIdPart,
-	tutanotaTypeRefs,
-} from "../../../meta"
 import { EntityClient } from "../../../network/EntityClient"
 import { ConversationPrefProvider } from "../view/ConversationViewModel"
-import { assertMainOrNode, OperationType } from "@tutao/app-env"
+import { assertMainOrNode } from "@tutao/app-env"
 import { assertNotNull, compare, first, last, memoizedWithHiddenArgument } from "@tutao/utils"
 import { ListLoadingState, ListState } from "../../../ui/base/List"
 import Stream from "mithril/stream"
@@ -23,10 +12,11 @@ import { ProcessInboxHandler } from "./ProcessInboxHandler"
 import { WebsocketConnectivityModel } from "../../../common/misc/WebsocketConnectivityModel"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
 import { isExpectedErrorForSynchronization, isOfflineError } from "@tutao/rest-client/error"
+import { Mail, MailSet, MailSetEntry, MailSetEntryTypeRef, MailSetTypeRef, MailTypeRef } from "@tutao/entities/tutanota"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../../instance-pipeline/EntityUpdateUtils"
+import { CUSTOM_MAX_ID, customIdToUint8array, deconstructMailSetEntryId, elementIdPart, getElementId, isSameId, listIdPart, OperationType } from "@tutao/meta"
 
 assertMainOrNode()
-
-type Mail = Mail
 
 /**
  * Handles fetching and resolving mail set entries into mails as well as handling sorting.

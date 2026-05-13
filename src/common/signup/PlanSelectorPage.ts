@@ -1,7 +1,7 @@
 import m, { ClassComponent, Vnode } from "mithril"
 import { WizardStepComponentAttrs } from "../../ui/base/wizard/WizardStep"
 import { SignupViewModel } from "./SignupView"
-import { getCurrentPaymentInterval, shouldShowApplePrices, UpgradeType } from "../subscription/utils/SubscriptionUtils"
+import { getCurrentPaymentInterval, PlanTypeToName, shouldShowApplePrices, UpgradeType } from "../subscription/utils/SubscriptionUtils"
 import { anyHasGlobalFirstYearCampaign, getDiscountDetails } from "../subscription/utils/PlanSelectorUtils"
 import { TranslationKeyType } from "../../ui/utils/TranslationKey"
 import { PrimaryButtonAttrs } from "../../ui/base/buttons/VariantButtons.js"
@@ -12,7 +12,6 @@ import { px } from "../../ui/size"
 import { styles } from "../../ui/styles"
 import { MessageBanner } from "../../ui/base/MessageBanner"
 import { Icons } from "../../ui/base/icons/Icons"
-import { PlanTypeToName } from "../../meta"
 import { AvailablePlanType, PlanType } from "@tutao/entities/sys"
 
 export class PlanSelectorPage implements ClassComponent<WizardStepComponentAttrs<SignupViewModel>> {

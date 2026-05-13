@@ -1,9 +1,7 @@
 import { neverNull } from "@tutao/utils"
 import { isoDateToBirthday } from "../../common/api/common/utils/BirthdayUtils"
-import { tutanotaTypeRefs } from "../../meta"
 import { ContactComparisonResult, IndifferentContactComparisonResult } from "@tutao/app-env"
-
-type Contact = Contact
+import { Birthday, Contact, ContactAddress, ContactMailAddress, ContactPhoneNumber, ContactSocialId } from "@tutao/entities/tutanota"
 
 /**
  * returns all contacts that are deletable because another contact exists that is exactly the same, and all contacts that look similar and therfore may be merged.

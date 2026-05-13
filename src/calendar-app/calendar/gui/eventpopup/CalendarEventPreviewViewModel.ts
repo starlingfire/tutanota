@@ -1,4 +1,5 @@
-import { clone, tutanotaTypeRefs } from "../../../../meta"
+import { clone } from "../../../../meta"
+import { CalendarAttendeeStatus, CalendarEvent, CalendarEventAttendee } from "@tutao/entities/tutanota"
 import {
 	addDaysForRecurringEvent,
 	calendarEventHasMoreThanOneOccurrencesLeft,
@@ -19,7 +20,6 @@ import { SearchToken } from "../../../../ui/utils/QueryTokenUtils"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { EventWrapper } from "../../view/CalendarViewModel"
 import { CalendarInviteHandler } from "../../view/CalendarInvites"
-import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
 
 /**
  * makes decisions about which operations are available from the popup and knows how to implement them depending on the event's type.

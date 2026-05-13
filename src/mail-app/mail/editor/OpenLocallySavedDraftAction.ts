@@ -4,13 +4,13 @@ import type { MailboxModel } from "../../../common/mailFunctionality/MailboxMode
 import type { Dialog } from "../../../ui/base/Dialog"
 import type { MailViewerViewModel } from "../view/MailViewerViewModel"
 import type { EntityClient } from "../../../network/EntityClient"
-import { tutanotaTypeRefs } from "../../../meta"
 import type { CreateMailViewerOptions } from "../view/MailViewer"
 import m from "mithril"
 import { SessionType } from "@tutao/app-env"
 import { LoggedInEvent } from "../../../native-bridge/common/PostLoginAction.js"
 
 import { isOfflineError } from "@tutao/rest-client/error"
+import { MailTypeRef } from "@tutao/entities/tutanota"
 
 export interface OpenDraftFunctions {
 	newMailEditorFromLocalDraftData(mailboxModel: MailboxModel, draft: LocalAutosavedDraftData): Promise<Dialog | null>

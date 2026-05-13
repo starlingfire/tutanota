@@ -1,8 +1,8 @@
 import { formatDate } from "../../ui/utils/Formatter"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { locator } from "../api/main/CommonLocator"
-import { tutanotaTypeRefs } from "../../meta"
 import { getDayShifted } from "@tutao/utils"
+import { MailboxGroupRootTypeRef, OutOfOfficeNotification, OutOfOfficeNotificationTypeRef } from "@tutao/entities/tutanota"
 
 /**
  * Returns true if notifications are currently sent.

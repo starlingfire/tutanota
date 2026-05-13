@@ -7,7 +7,6 @@ import type { ButtonAttrs } from "../../../ui/base/Button.js"
 import { ButtonType } from "../../../ui/base/Button.js"
 import type { DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
-import { tutanotaTypeRefs } from "../../../meta"
 import type { lazy } from "@tutao/utils"
 import { createDropdown } from "../../../ui/base/Dropdown.js"
 import stream from "mithril/stream"
@@ -16,6 +15,7 @@ import type { DialogInjectionRightAttrs } from "../../../ui/base/DialogInjection
 import { TemplatePopupModel } from "../../templates/model/TemplatePopupModel.js"
 
 import { getSharedGroupName } from "../../../common/sharing/GroupUtils.js"
+import { KnowledgeBaseEntry, TemplateGroupRoot } from "@tutao/entities/tutanota"
 
 export function createKnowledgeBaseDialogInjection(
 	knowledgeBase: KnowledgeBaseModel,

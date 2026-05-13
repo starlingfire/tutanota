@@ -4,7 +4,6 @@ import { MailViewer } from "./MailViewer.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { theme } from "../../../ui/theme.js"
 import { Button, ButtonType } from "../../../ui/base/Button.js"
-import { elementIdPart, isSameId, isSameTypeRef, tutanotaTypeRefs } from "../../../meta"
 import { CollapsedMailView } from "./CollapsedMailView.js"
 import { MailViewerViewModel } from "./MailViewerViewModel.js"
 import { component_size, px, size } from "../../../ui/size.js"
@@ -18,6 +17,8 @@ import { UserError } from "../../../common/api/main/UserError"
 import { showUserError } from "../../../common/misc/ErrorHandlerImpl"
 import { MailViewerMoreActions } from "./MailViewerUtils"
 import { MailHeaderActions } from "./MailViewerHeader"
+import { MailTypeRef } from "@tutao/entities/tutanota"
+import { elementIdPart, isSameId, isSameTypeRef } from "@tutao/meta"
 
 export interface ConversationViewerAttrs {
 	viewModel: ConversationViewModel

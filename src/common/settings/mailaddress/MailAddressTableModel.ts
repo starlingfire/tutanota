@@ -1,5 +1,4 @@
 import { EntityClient } from "../../../network/EntityClient.js"
-import { entityUpdateUtils, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { MailAddressFacade } from "../../api/worker/facades/lazy/MailAddressFacade.js"
 import { LoginController } from "../../api/main/LoginController.js"
 import { EventController } from "../../api/main/EventController.js"
@@ -10,9 +9,17 @@ import { UserError } from "../../api/main/UserError.js"
 import { UpgradeRequiredError } from "../../api/main/UpgradeRequiredError.js"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import { getAvailableMatchingPlans } from "../../subscription/utils/SubscriptionUtils.js"
-
+import { MailboxPropertiesTypeRef } from "@tutao/entities/tutanota"
+import { GroupInfo, GroupInfoTypeRef, MailAddressAliasServiceReturn, User } from "@tutao/entities/sys"
 import { isTutaMailAddress } from "../../mailFunctionality/SharedMailUtils.js"
-import { OperationType } from "@tutao/app-env"
+import {
+	EntityEventsListener,
+	EntityUpdateData,
+	isUpdateFor,
+	isUpdateForTypeRef,
+	OnEntityUpdateReceivedPriority,
+} from "../../../instance-pipeline/EntityUpdateUtils"
+import { OperationType } from "@tutao/meta"
 
 export enum AddressStatus {
 	Primary,

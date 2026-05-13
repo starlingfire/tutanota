@@ -1,10 +1,9 @@
 import stream from "mithril/stream"
 import { identity } from "@tutao/utils"
-import { CloseEventBusOption } from "@tutao/app-env"
 import { ExposedEventBus } from "../api/worker/workerInterfaces.js"
-import { sysTypeRefs } from "../../meta"
-import { WsConnectionState } from "../../network/Constants"
+import { CloseEventBusOption, WsConnectionState } from "../../network/Constants"
 import { WebsocketConnectivityListener } from "../../network/WebsocketConnectivityListener"
+import { WebsocketLeaderStatus } from "@tutao/entities/sys"
 
 const TAG = "[WebsocketConnectivityModel]"
 

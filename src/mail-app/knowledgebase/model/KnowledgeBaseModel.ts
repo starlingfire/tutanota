@@ -1,4 +1,3 @@
-import { entityUpdateUtils, getElementId, getEtId, getLetId, isSameId, tutanotaTypeRefs } from "../../../meta"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { knowledgeBaseSearch } from "./KnowledgeBaseSearchFilter.js"
 import type { LanguageCode } from "../../../ui/utils/LanguageViewModel.js"
@@ -11,11 +10,11 @@ import type { TemplateGroupInstance } from "../../templates/model/TemplateGroupM
 import { loadTemplateGroupInstance } from "../../templates/model/TemplatePopupModel.js"
 import type { UserController } from "../../../common/api/main/UserController.js"
 import { hasCapabilityOnGroup } from "../../../common/sharing/GroupUtils.js"
-
 import { EventController } from "../../../common/api/main/EventController.js"
-import { OperationType } from "@tutao/app-env"
+import { EmailTemplate, EmailTemplateTypeRef, KnowledgeBaseEntry, KnowledgeBaseEntryTypeRef } from "@tutao/entities/tutanota"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
+import { getElementId, getEtId, getLetId, isSameId, OperationType } from "@tutao/meta"
 
-type KnowledgeBaseEntry = KnowledgeBaseEntry
 export const SELECT_NEXT_ENTRY = "next"
 
 function compareKnowledgeBaseEntriesForSort(entry1: KnowledgeBaseEntry, entry2: KnowledgeBaseEntry): number {

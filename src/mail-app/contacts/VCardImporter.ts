@@ -2,8 +2,31 @@ import { decodeBase64, decodeQuotedPrintable } from "@tutao/utils"
 import { birthdayToIsoDate, isValidBirthday } from "../../common/api/common/utils/BirthdayUtils"
 import { ParsingError } from "../../common/api/common/error/ParsingError"
 import { assertMainOrNode } from "@tutao/app-env"
-import { tutanotaTypeRefs } from "../../meta"
-import { ContactAddressType, ContactMessengerHandleType, ContactPhoneNumberType, ContactRelationshipType, ContactWebsiteType } from "@tutao/entities/tutanota"
+import {
+	Birthday,
+	Contact,
+	ContactAddress,
+	ContactAddressType,
+	ContactMailAddress,
+	ContactMessengerHandle,
+	ContactMessengerHandleType,
+	ContactPhoneNumber,
+	ContactPhoneNumberType,
+	ContactPronouns,
+	ContactRelationship,
+	ContactRelationshipType,
+	ContactWebsite,
+	ContactWebsiteType,
+	createBirthday,
+	createContact,
+	createContactAddress,
+	createContactMailAddress,
+	createContactMessengerHandle,
+	createContactPhoneNumber,
+	createContactPronouns,
+	createContactRelationship,
+	createContactWebsite,
+} from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

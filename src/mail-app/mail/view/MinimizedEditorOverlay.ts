@@ -8,12 +8,13 @@ import { px } from "../../../ui/size"
 import { Icons } from "../../../ui/base/icons/Icons"
 import { styles } from "../../../ui/styles"
 import { trashMails } from "./MailGuiUtils"
-import { entityUpdateUtils, isSameId, tutanotaTypeRefs } from "../../../meta"
 import { promiseMap } from "@tutao/utils"
 import { EventController } from "../../../common/api/main/EventController.js"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { mailLocator } from "../../mailLocator.js"
-import { OperationType } from "@tutao/app-env"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
+import { MailTypeRef } from "@tutao/entities/tutanota"
+import { isSameId, OperationType } from "@tutao/meta"
 
 const COUNTER_POS_OFFSET = px(-8)
 export type MinimizedEditorOverlayAttrs = {

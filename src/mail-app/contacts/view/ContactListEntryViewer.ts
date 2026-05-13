@@ -1,14 +1,11 @@
 import m, { Children, Component, Vnode } from "mithril"
-import { PartialRecipient, tutanotaTypeRefs } from "../../../meta"
 import { theme } from "../../../ui/theme.js"
 import { Button, ButtonType } from "../../../ui/base/Button.js"
 import { responsiveCardHMargin } from "../../../ui/cards.js"
 import { ContactCardViewer } from "./ContactCardViewer.js"
 import { lang, Translation } from "../../../ui/utils/LanguageViewModel.js"
+import { Contact, ContactAddressType, ContactListEntry, createContact, createContactMailAddress, PartialRecipient } from "@tutao/entities/tutanota"
 
-import { ContactAddressType } from "@tutao/entities/tutanota"
-
-type Contact = Contact
 export interface ContactListEntryViewerAttrs {
 	entry: ContactListEntry
 	contacts: Contact[]

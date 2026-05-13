@@ -1,5 +1,4 @@
 import m from "mithril"
-import type { Attachment, FileReference } from "../../../meta"
 import { SendMailModel } from "../../../common/mailFunctionality/SendMailModel.js"
 import { debounce, findAllAndRemove, isNotNull, ofClass, remove } from "@tutao/utils"
 import { PermissionError } from "../../../common/api/common/error/PermissionError"
@@ -10,12 +9,13 @@ import { FileOpenError } from "../../../common/api/common/error/FileOpenError"
 import { UserError } from "../../../common/api/main/UserError"
 import { showUserError } from "../../../common/misc/ErrorHandlerImpl"
 import { locator } from "../../../common/api/main/CommonLocator"
-import { DataFile } from "../../../meta"
 import { showFileChooser } from "../../../common/file/FileController.js"
 import { Mode, ProgrammingError } from "@tutao/app-env"
 import { AttachmentBubbleAttrs, AttachmentType } from "../../../ui/AttachmentBubble.js"
 import { showDownloadProgressDialog } from "../view/MailGuiUtils"
-import { isDataFile, isFileReference, isTutanotaFile } from "../../../entities/tutanota/Utils"
+import { FileReference, isDataFile, isFileReference, isTutanotaFile } from "../../../entities/tutanota/Utils"
+import { DataFile } from "@tutao/entities/tutanota"
+import { Attachment } from "@tutao/oxmsg"
 
 export async function chooseAndAttachFile(
 	model: SendMailModel,

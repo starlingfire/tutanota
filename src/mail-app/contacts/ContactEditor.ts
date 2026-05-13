@@ -4,8 +4,6 @@ import type { Translation, TranslationKey } from "../../ui/utils/LanguageViewMod
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { isMailAddress } from "../../utils/FormatUtils"
 import { formatBirthdayNumeric, formatContactDate } from "../../common/contactsFunctionality/ContactUtils.js"
-import { assertMainOrNode, GroupType, Keys, ProgrammingError } from "@tutao/app-env"
-import { clone, timestampToGeneratedId, tutanotaTypeRefs } from "../../meta"
 import { assertNotNull, downcast, findAndRemove, lastIndex, lastThrow, noOp, typedEntries } from "@tutao/utils"
 import { windowFacade } from "../../common/misc/WindowFacade"
 import * as restError from "@tutao/rest-client/error"
@@ -39,14 +37,38 @@ import { locator } from "../../common/api/main/CommonLocator.js"
 import { formatDate } from "../../ui/utils/Formatter.js"
 import { PasswordField } from "../../common/misc/passwords/PasswordField.js"
 import {
+	Contact,
+	ContactAddress,
 	ContactAddressType,
+	ContactCustomDate,
 	ContactCustomDateType,
+	ContactMailAddress,
+	ContactMessengerHandle,
 	ContactMessengerHandleType,
+	ContactPhoneNumber,
 	ContactPhoneNumberType,
+	ContactPronouns,
+	ContactRelationship,
 	ContactRelationshipType,
+	ContactSocialId,
 	ContactSocialType,
+	ContactWebsite,
 	ContactWebsiteType,
+	createBirthday,
+	createContact,
+	createContactAddress,
+	createContactCustomDate,
+	createContactMailAddress,
+	createContactMessengerHandle,
+	createContactPhoneNumber,
+	createContactPronouns,
+	createContactRelationship,
+	createContactSocialId,
+	createContactWebsite,
 } from "@tutao/entities/tutanota"
+import { clone, timestampToGeneratedId } from "@tutao/meta"
+import { assertMainOrNode, Keys, ProgrammingError } from "@tutao/app-env"
+import { GroupType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

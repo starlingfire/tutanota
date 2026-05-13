@@ -1,5 +1,4 @@
 import m, { Children, ClassComponent, Vnode } from "mithril"
-import { tutanotaTypeRefs } from "../../../meta"
 import { component_size } from "../../../ui/size"
 import { ListColumnWrapper } from "../../../ui/ListColumnWrapper"
 import { assertMainOrNode } from "@tutao/app-env"
@@ -12,6 +11,7 @@ import { styles } from "../../../ui/styles.js"
 import { shouldAlwaysShowMultiselectCheckbox } from "../../../ui/SelectableRowContainer.js"
 import { SearchToken } from "../../../ui/utils/QueryTokenUtils"
 import { Icons } from "../../../ui/base/icons/Icons"
+import { Contact } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 
@@ -19,8 +19,6 @@ export interface ContactListViewAttrs {
 	onSingleSelection: () => unknown
 	contactViewModel: ContactViewModel
 }
-
-type Contact = Contact
 
 export class ContactListView implements ClassComponent<ContactListViewAttrs> {
 	private contactViewModel: ContactViewModel | null = null

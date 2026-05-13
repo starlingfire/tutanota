@@ -14,15 +14,26 @@ import { ContactBook } from "../../native-bridge/common/generatedipc/types/Conta
 import { PermissionType } from "../../native-bridge/common/generatedipc/types/PermissionType.js"
 import { SystemPermissionHandler } from "../../common/native/SystemPermissionHandler.js"
 import { mailLocator } from "../mailLocator.js"
-import { FileReference } from "../../meta"
 import { AttachmentType, getAttachmentType } from "../../ui/AttachmentBubble.js"
 import { NativeFileApp } from "../../native-bridge/common/FileApp.js"
 import { MobileContactsFacade } from "../../native-bridge/common/generatedipc/types/MobileContactsFacade.js"
 import { NativeContactsSyncManager } from "./model/NativeContactsSyncManager"
 import { _compareContactsForMerge } from "./ContactMergeUtils"
 import { ContactSelectionDialogAttrs, ContactSelectionDialogSize, showContactSelectionDialog } from "./view/ContactSelectionDialog"
-import { tutanotaTypeRefs } from "../../meta"
 import { ContactComparisonResult, isIOSApp } from "@tutao/app-env"
+import {
+	Contact,
+	ContactTypeRef,
+	createContact,
+	createContactAddress,
+	createContactCustomDate,
+	createContactMailAddress,
+	createContactMessengerHandle,
+	createContactPhoneNumber,
+	createContactRelationship,
+	createContactWebsite,
+	FileReference,
+} from "@tutao/entities/tutanota"
 
 export class ContactImporter {
 	constructor(

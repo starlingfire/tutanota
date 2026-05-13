@@ -3,7 +3,6 @@ import { modal, ModalComponent } from "../../../ui/base/Modal.js"
 import { focusNext, focusPrevious, Shortcut } from "../../../ui/utils/KeyManager.js"
 import { BaseButton, BaseButtonAttrs } from "../../../ui/base/buttons/BaseButton.js"
 import { showDropdown } from "../../../ui/base/Dropdown.js"
-import { tutanotaTypeRefs } from "../../../meta"
 import { component_size, size } from "../../../ui/size.js"
 import { AllIcons, Icon, IconSize } from "../../../ui/base/Icon.js"
 import { Icons } from "../../../ui/base/icons/Icons.js"
@@ -18,6 +17,7 @@ import { noOp } from "@tutao/utils"
 import { LabelsPopupViewModel } from "./LabelsPopupViewModel"
 
 import { PosRect } from "../../../ui/utils/PosRect"
+import { MailSet } from "@tutao/entities/tutanota"
 
 /**
  * Popup that displays assigned labels and allows changing them

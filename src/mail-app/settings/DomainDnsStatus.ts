@@ -1,9 +1,8 @@
-import { CustomDomainCheckResult, DnsRecordType, DnsRecordValidation } from "@tutao/app-env"
+import { assertMainOrNode, CustomDomainCheckResult, DnsRecordType, DnsRecordValidation } from "@tutao/app-env"
 import { LazyLoaded, noOp } from "@tutao/utils"
 import { lang } from "../../ui/utils/LanguageViewModel"
-import { assertMainOrNode } from "@tutao/app-env"
 import { locator } from "../../common/api/main/CommonLocator"
-import { sysServices, sysTypeRefs } from "../../meta"
+import { createCustomDomainCheckGetIn, CustomDomainCheckGetOut, CustomDomainCheckService } from "@tutao/entities/sys"
 
 assertMainOrNode()
 
@@ -18,7 +17,7 @@ export class DomainDnsStatus {
 				domain: cleanDomainName,
 				customer: customerId ?? null,
 			})
-			return locator.serviceExecutor.get(sysServices.CustomDomainCheckService, data)
+			return locator.serviceExecutor.get(CustomDomainCheckService, data)
 		})
 	}
 

@@ -1,15 +1,4 @@
-import {
-	elementIdPart,
-	entityUpdateUtils,
-	firstBiggerThanSecond,
-	getElementId,
-	haveSameId,
-	isSameId,
-	isSameTypeRef,
-	listIdPart,
-	tutanotaTypeRefs,
-	TypeRef,
-} from "../../../meta"
+import { elementIdPart, firstBiggerThanSecond, getElementId, haveSameId, isSameId, isSameTypeRef, listIdPart, OperationType, TypeRef } from "../../../meta"
 import { MailViewerViewModel } from "./MailViewerViewModel.js"
 import { CreateMailViewerOptions } from "./MailViewer.js"
 import { assertNotNull, findLast, findLastIndex, groupBy, makeSingleUse, memoizedWithHiddenArgument, ofClass, settledThen } from "@tutao/utils"
@@ -17,15 +6,14 @@ import { EntityClient } from "../../../network/EntityClient.js"
 import { LoadingStateTracker } from "../../../common/offline/LoadingState.js"
 import { EventController } from "../../../common/api/main/EventController.js"
 import * as restError from "@tutao/rest-client/error"
-
+import { ConversationEntry, ConversationEntryTypeRef, ConversationType, Mail, MailSetKind, MailTypeRef } from "@tutao/entities/tutanota"
 import { ListAutoSelectBehavior, MailListDisplayMode } from "../../../common/misc/DeviceConfig.js"
 
 import { MailModel } from "../model/MailModel.js"
 
 import { isDraft, isOfTypeOrSubfolderOf } from "../model/MailChecks.js"
 import { compareMails } from "../model/MailUtils"
-import { OperationType } from "@tutao/app-env"
-import { ConversationType, MailSetKind } from "@tutao/entities/tutanota"
+import { EntityEventsListener, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
 
 export type MailViewerViewModelFactory = (options: CreateMailViewerOptions) => MailViewerViewModel
 

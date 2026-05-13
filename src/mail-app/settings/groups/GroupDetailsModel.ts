@@ -1,4 +1,3 @@
-import { entityUpdateUtils, GENERATED_MIN_ID, isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import { assertNotNull, getFirstOrThrow, LazyLoaded, neverNull, promiseMap } from "@tutao/utils"
 import { EntityClient } from "../../../network/EntityClient.js"
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
@@ -9,9 +8,21 @@ import { compareGroupInfos, getGroupInfoDisplayName } from "../../../network/Gro
 import { UserError } from "../../../common/api/main/UserError.js"
 import { BookingParams } from "../../../common/subscription/BuyDialog.js"
 import { toFeatureType } from "../../../common/subscription/utils/SubscriptionUtils.js"
-import { GroupType, OperationType } from "@tutao/app-env"
-import { TypeRef, isSameTypeRefByAttr, isSameTypeRef, getTypeString, parseTypeString, isSameTypeRefNullable, AppNameEnum, type AppName } from "../../../meta"
-import { BookingItemFeatureType } from "@tutao/entities/sys"
+import {
+	BookingItemFeatureType,
+	createGroupInfo,
+	CustomerTypeRef,
+	Group,
+	GroupInfo,
+	GroupInfoTypeRef,
+	GroupMemberTypeRef,
+	GroupType,
+	GroupTypeRef,
+	UserTypeRef,
+} from "@tutao/entities/sys"
+import { MailboxPropertiesTypeRef } from "@tutao/entities/tutanota"
+import { GENERATED_MIN_ID, isSameId, OperationType } from "@tutao/meta"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../../instance-pipeline/EntityUpdateUtils"
 
 export class GroupDetailsModel {
 	groupInfo: GroupInfo
