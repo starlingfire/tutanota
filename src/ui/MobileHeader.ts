@@ -1,7 +1,7 @@
 import { pureComponent } from "./base/PureComponent.js"
 import m, { Children, Component, Vnode } from "mithril"
 import { NBSP } from "@tutao/utils"
-import { AppHeaderAttrs } from "../common/gui/Header.js"
+import { AppHeaderAttrs } from "./Header.js"
 import { BaseMobileHeader } from "./BaseMobileHeader.js"
 import { IconButton } from "./base/IconButton.js"
 import { styles } from "./styles.js"

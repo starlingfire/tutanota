@@ -27,7 +27,7 @@ import {
 	setDifference,
 } from "@tutao/utils"
 import { Icons } from "../../../ui/base/icons/Icons"
-import { AppHeaderAttrs, Header } from "../../../common/gui/Header.js"
+import { AppHeaderAttrs, Header } from "../../../ui/Header.js"
 import { PermissionError } from "../../../common/api/common/error/PermissionError"
 import { ContactEditor } from "../../contacts/ContactEditor"
 import { styles } from "../../../ui/styles"

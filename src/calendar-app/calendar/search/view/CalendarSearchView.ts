@@ -1,5 +1,5 @@
 import { TopLevelAttrs, TopLevelView } from "../../../../ui/base/TopLevelView.js"
-import { AppHeaderAttrs, Header } from "../../../../common/gui/Header.js"
+import { AppHeaderAttrs, Header } from "../../../../ui/Header.js"
 import { CalendarSearchViewModel, PaidFunctionResult } from "./CalendarSearchViewModel.js"
 import { BaseTopLevelView } from "../../../../ui/BaseTopLevelView.js"
 import { ColumnType, ViewColumn } from "../../../../ui/base/ViewColumn.js"

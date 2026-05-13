@@ -1,7 +1,7 @@
 import m, { Children, Vnode } from "mithril"
 import { ViewSlider } from "../../../ui/nav/ViewSlider.js"
 import { ColumnType, ViewColumn } from "../../../ui/base/ViewColumn"
-import { AppHeaderAttrs, Header } from "../../../common/gui/Header.js"
+import { AppHeaderAttrs, Header } from "../../../ui/Header.js"
 import { Button, ButtonColor, ButtonType } from "../../../ui/base/Button.js"
 import { ContactEditor } from "../ContactEditor"
 import { ContactListView } from "./ContactListView"

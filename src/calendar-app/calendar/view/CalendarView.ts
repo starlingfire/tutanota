@@ -1,5 +1,5 @@
 import m, { Children, Component, redraw, Vnode } from "mithril"
-import { AppHeaderAttrs, Header } from "../../../common/gui/Header.js"
+import { AppHeaderAttrs, Header } from "../../../ui/Header.js"
 import { ColumnType, ViewColumn } from "../../../ui/base/ViewColumn"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import { ViewSlider } from "../../../ui/nav/ViewSlider.js"

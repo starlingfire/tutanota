@@ -1,6 +1,6 @@
 import { TopLevelAttrs, TopLevelView } from "../../../ui/base/TopLevelView"
 import { DrawerMenuAttrs } from "../../../common/gui/nav/DrawerMenu"
-import { AppHeaderAttrs, Header, HeaderAttrs } from "../../../common/gui/Header"
+import { AppHeaderAttrs, Header, HeaderAttrs } from "../../../ui/Header"
 import m, { Children, Vnode } from "mithril"
 import { DriveOperationType, DriveViewModel } from "./DriveViewModel"
 import { BaseTopLevelView } from "../../../ui/BaseTopLevelView"
