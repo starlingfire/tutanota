@@ -1,4 +1,4 @@
-import { groupBy } from "@tutao/utils"
+import { assertNotNull, groupBy } from "@tutao/utils"
 import { elementIdPart, getElementId, isSameId, isTopLevelMailSet, isVisibleSystemMailSet, tutanotaTypeRefs } from "@tutao/typerefs"
 import { MailSetKind, SystemFolderType } from "@tutao/app-env"
 
@@ -11,24 +11,34 @@ export interface IndentedFolder {
 export class FolderSystem {
 	readonly systemSubtrees: ReadonlyArray<FolderSubtree>
 	readonly customSubtrees: ReadonlyArray<FolderSubtree>
+	readonly orphanSubtrees: ReadonlyArray<FolderSubtree>
 	readonly importedMailSet: Readonly<tutanotaTypeRefs.MailSet | null>
 
 	constructor(mailSets: readonly tutanotaTypeRefs.MailSet[]) {
-		const mailsetByParent = groupBy(mailSets, (mailSet) => (mailSet.parentFolder ? elementIdPart(mailSet.parentFolder) : null))
+		const mailSetByParent = groupBy(mailSets, (mailSet) => (mailSet.parentFolder ? elementIdPart(mailSet.parentFolder) : null))
 		const systemMailSets: tutanotaTypeRefs.MailSet[] = []
 		const topLevelCustomFolders: tutanotaTypeRefs.MailSet[] = []
+		const topLevelOrphanedFolders: tutanotaTypeRefs.MailSet[] = []
+		// FIXME use idToKey instead of .join("/")
+		const existingMailSets = new Set(mailSets.map((mailset) => mailset._id.join("/")))
 
 		for (const mailSet of mailSets) {
 			if (isVisibleSystemMailSet(mailSet)) {
 				systemMailSets.push(mailSet)
-			} else if (mailSet.folderType === MailSetKind.CUSTOM && isTopLevelMailSet(mailSet)) {
-				topLevelCustomFolders.push(mailSet)
+			} else if (mailSet.folderType === MailSetKind.CUSTOM) {
+				if (isTopLevelMailSet(mailSet)) {
+					topLevelCustomFolders.push(mailSet)
+					// FIXME use idToKey instead of .join("/")
+				} else if (!existingMailSets.has(assertNotNull(mailSet.parentFolder).join("/"))) {
+					topLevelOrphanedFolders.push(mailSet)
+				}
 			}
 		}
 
 		this.importedMailSet = mailSets.find((f) => f.folderType === MailSetKind.IMPORTED) || null
-		this.systemSubtrees = systemMailSets.sort(compareSystem).map((f) => this.makeSubtree(mailsetByParent, f, compareCustom))
-		this.customSubtrees = topLevelCustomFolders.sort(compareCustom).map((f) => this.makeSubtree(mailsetByParent, f, compareCustom))
+		this.systemSubtrees = systemMailSets.sort(compareSystem).map((f) => this.makeSubtree(mailSetByParent, f, compareCustom))
+		this.customSubtrees = topLevelCustomFolders.sort(compareCustom).map((f) => this.makeSubtree(mailSetByParent, f, compareCustom))
+		this.orphanSubtrees = topLevelOrphanedFolders.sort(compareCustom).map((f) => this.makeSubtree(mailSetByParent, f, compareCustom))
 	}
 
 	getIndentedList(excludeFolder: tutanotaTypeRefs.MailSet | null = null): IndentedFolder[] {
@@ -41,7 +51,10 @@ export class FolderSystem {
 	}
 
 	getFolderById(folderId: Id): tutanotaTypeRefs.MailSet | null {
-		const subtree = this.getFolderByIdInSubtrees(this.systemSubtrees, folderId) ?? this.getFolderByIdInSubtrees(this.customSubtrees, folderId)
+		const subtree =
+			this.getFolderByIdInSubtrees(this.systemSubtrees, folderId) ??
+			this.getFolderByIdInSubtrees(this.customSubtrees, folderId) ??
+			this.getFolderByIdInSubtrees(this.orphanSubtrees, folderId)
 		return subtree?.folder ?? null
 	}
 

@@ -8,7 +8,7 @@ import { canHaveDescendents, elementIdPart, getElementId, isEditableMailSet, isN
 import { isSelectedPrefix, NavButtonAttrs, NavButtonColor } from "../../../common/gui/base/NavButton.js"
 import { MAIL_PREFIX } from "../../../common/misc/RouteChange.js"
 import { MailFolderRow } from "./MailFolderRow.js"
-import { last, Thunk } from "@tutao/utils"
+import { isNotEmpty, last, Thunk } from "@tutao/utils"
 import { attachDropdown, DropdownButtonAttrs } from "../../../common/gui/base/Dropdown.js"
 import { Icons } from "../../../common/gui/base/icons/Icons.js"
 import { ButtonColor } from "../../../common/gui/base/Button.js"
@@ -53,6 +53,7 @@ export class MailFoldersView implements Component<MailFolderViewAttrs> {
 		// Important: this array is keyed so each item must have a key and `null` cannot be in the array
 		// So instead we push or not push into array
 		const customSystems = folders?.customSubtrees ?? []
+		const orphanedSystems = folders?.orphanSubtrees ?? []
 		const systemSystems = folders?.systemSubtrees ?? []
 		const children: Children = []
 		const selectedFolder = folders
@@ -79,7 +80,24 @@ export class MailFoldersView implements Component<MailFolderViewAttrs> {
 				),
 			)
 			children.push(this.renderAddFolderButtonRow(attrs))
+
+			const orphanedChildren = folders ? this.renderFolderTree(orphanedSystems, groupCounters, folders, attrs, path, isInternalUser).children : []
+			if (isNotEmpty(orphanedChildren)) {
+				children.push(
+					m(
+						SidebarSection,
+						{
+							// FIXME add translation
+							name: lang.makeTranslation("orphanFolders_label", "Orphaned folders"),
+							button: attrs.inEditMode ? this.renderCreateFolderAddButton(null, attrs) : this.renderEditFoldersButton(attrs),
+							key: "orphanedFolders", // we need to set a key because folder rows also have a key.
+						},
+						orphanedChildren,
+					),
+				)
+			}
 		}
+
 		return children
 	}
 
