@@ -23,7 +23,6 @@ export class DesktopImapImportSystemFacade implements ImapImportSystemFacade {
 				return this.win.imapImportFacade.onFinish(accountSyncId, quota)
 			},
 			onError: (err) => {
-				this.activeSyncs.delete(idKey)
 				return this.win.imapImportFacade.onError(accountSyncId, err)
 			},
 		}

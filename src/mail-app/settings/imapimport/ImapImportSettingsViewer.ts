@@ -105,46 +105,47 @@ class ImapImportSettingsViewer implements UpdatableSettingsViewer {
 		return m(MenuTitle, { content: lang.getTranslationText("imapImportActiveSync_label") })
 	}
 
-	private renderSyncProgress(imapAccountController: ImapImportController) {
-		return Array.from(imapAccountController.getActiveImports().entries()).map(([accountSyncStateIdString, activeImport]) => {
+	private renderSyncProgress(imapImportController: ImapImportController) {
+		console.log(imapImportController.getActiveImports())
+		return Array.from(imapImportController.getActiveImports().entries()).map(([accountSyncStateIdString, activeImport]) => {
 			const accountSyncStateId = activeImport.remoteStateId!
-			if (!imapAccountController.shouldRenderCancelButton(accountSyncStateId)) {
+			if (!imapImportController.shouldRenderCancelButton(accountSyncStateId)) {
 				return null
 			}
 
 			const buttons: any[] = []
-			if (imapAccountController.shouldRenderPauseButton(accountSyncStateId)) {
+			if (imapImportController.shouldRenderPauseButton(accountSyncStateId)) {
 				buttons.push(
 					m(IconButton, {
 						title: "pauseImapImport_action",
 						icon: Icons.PauseOutline,
 						size: ButtonSize.Normal,
 						click: () => {
-							imapAccountController.pauseImport(accountSyncStateId).then(() => this.updateUiState())
+							imapImportController.pauseImport(accountSyncStateId).then(() => this.updateUiState())
 						},
 					}),
 				)
 			}
-			if (imapAccountController.shouldRenderResumeButton(accountSyncStateId)) {
+			if (imapImportController.shouldRenderResumeButton(accountSyncStateId)) {
 				buttons.push(
 					m(IconButton, {
 						title: "resumeMailImport_action",
 						icon: Icons.PlayOutline,
 						size: ButtonSize.Normal,
 						click: () => {
-							imapAccountController.continueImport(accountSyncStateId).then(() => this.updateUiState())
+							imapImportController.continueImport(accountSyncStateId).then(() => this.updateUiState())
 						},
 					}),
 				)
 			}
-			if (imapAccountController.shouldRenderCancelButton(accountSyncStateId)) {
+			if (imapImportController.shouldRenderCancelButton(accountSyncStateId)) {
 				buttons.push(
 					m(IconButton, {
 						title: "cancel_action",
 						icon: Icons.X,
 						size: ButtonSize.Normal,
 						click: () => {
-							imapAccountController.deleteImport(accountSyncStateId).then(() => this.updateUiState())
+							imapImportController.deleteImport(accountSyncStateId).then(() => this.updateUiState())
 						},
 					}),
 				)
