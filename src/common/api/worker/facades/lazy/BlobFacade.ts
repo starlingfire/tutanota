@@ -1,5 +1,6 @@
 import { addParamsToUrl, MAX_BLOB_SIZE_BYTES, RestClient, restSuspension } from "@tutao/rest-client"
 import * as restError from "@tutao/rest-client/error"
+import { ArchiveDataType, Blob, BlobReferenceTokenWrapper, createBlobReferenceTokenWrapper } from "@tutao/entities/sys"
 import { HttpMethod, MediaType } from "@tutao/rest-client/types"
 import { CryptoFacade } from "../../../../../base/crypto/CryptoFacade.js"
 import {
@@ -30,7 +31,6 @@ import { InstancePipeline } from "@tutao/instance-pipeline"
 import { CryptoError } from "@tutao/crypto/error"
 import { TransferProgressDispatcher } from "../../../main/TransferProgressDispatcher"
 import { doBlobRequestWithRetry, tryServers } from "../../../../../network/EntityRestClient"
-import { ArchiveDataType, BlobReferenceTokenWrapper, createBlobReferenceTokenWrapper } from "@tutao/entities/sys"
 import { TransferId, UploadProgressInfo } from "@tutao/entities/drive"
 import {
 	BlobGetInTypeRef,

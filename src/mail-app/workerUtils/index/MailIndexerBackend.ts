@@ -1,4 +1,4 @@
-import { Mail, MailDetails } from "@tutao/entities/tutanota"
+import { File, Mail, MailDetails } from "@tutao/entities/tutanota"
 
 export interface MailWithDetailsAndAttachments {
 	mail: Mail

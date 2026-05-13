@@ -4,8 +4,7 @@ import { lazy, noOp, ofClass } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
 import { KeyLoaderFacade } from "../crypto/KeyLoaderFacade.js"
-import * as tutanotaTypeRefs from "@tutao/entities/tutanota"
-import { EntropyService } from "@tutao/entities/tutanota"
+import { createEntropyData, EntropyService, TutanotaProperties } from "@tutao/entities/tutanota"
 
 export interface EntropyDataChunk {
 	source: EntropySource

@@ -75,8 +75,8 @@ export class ViewSlider implements Component<ViewSliderAttrs> {
 
 	constructor(
 		private readonly viewColumns: ViewColumn[],
-		private readonly enableDrawer: boolean = true,
 		private readonly windowFacade: IWindowFacade,
+		private readonly enableDrawer: boolean = true,
 	) {
 		// the first background column is the main column
 		this.mainColumn = assertNotNull(

@@ -13,9 +13,8 @@ import { showFileChooser } from "../../../common/file/FileController.js"
 import { Mode, ProgrammingError } from "@tutao/app-env"
 import { AttachmentBubbleAttrs, AttachmentType } from "../../../ui/AttachmentBubble.js"
 import { showDownloadProgressDialog } from "../view/MailGuiUtils"
-import { FileReference, isDataFile, isFileReference, isTutanotaFile } from "../../../entities/tutanota/Utils"
+import { Attachment, FileReference, isDataFile, isFileReference, isTutanotaFile } from "../../../entities/tutanota/Utils"
 import { DataFile } from "@tutao/entities/tutanota"
-import { Attachment } from "@tutao/oxmsg"
 
 export async function chooseAndAttachFile(
 	model: SendMailModel,

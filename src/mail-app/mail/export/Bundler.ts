@@ -8,8 +8,7 @@ import { getDisplayedSender, getMailBodyText, MailAddressAndName } from "../../.
 import { loadMailDetails } from "../view/MailViewerUtils.js"
 import { MailBundle } from "../../../common/mailFunctionality/SharedMailUtils.js"
 import { isDraft } from "../model/MailChecks.js"
-import { DataFile, Mail, MailDetails } from "@tutao/entities/tutanota"
-import { FileTypeRef } from "@tutao/entities/sys"
+import { DataFile, FileTypeRef, Mail, MailDetails } from "@tutao/entities/tutanota"
 import { getLetId } from "@tutao/meta"
 
 export function makeMailBundle(sanitizer: HtmlSanitizer, mail: Mail, mailDetails: MailDetails, attachments: Array<DataFile>): MailBundle {

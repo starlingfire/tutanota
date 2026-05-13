@@ -9,6 +9,7 @@ import {
 	ConversationEntryTypeRef,
 	ConversationType,
 	File,
+	FileTypeRef,
 	Mail,
 	MailboxProperties,
 	MailboxPropertiesTypeRef,
@@ -17,21 +18,27 @@ import {
 	MailMethod,
 	MailTypeRef,
 	MAX_ATTACHMENT_SIZE,
-	Recipients,
+	PartialRecipient,
+	Recipient,
+	RecipientList,
+	RecipientType,
 	ReplyType,
+	VerificationRecipients,
 } from "@tutao/entities/tutanota"
-import { CustomerPropertiesTypeRef, File, FileTypeRef, GroupInfoTypeRef } from "@tutao/entities/sys"
+import { CustomerPropertiesTypeRef, GroupInfoTypeRef } from "@tutao/entities/sys"
 import {
 	assertNotNull,
 	cleanMailAddress,
 	cleanMatch,
 	contains,
+	DateProvider,
 	deduplicate,
 	defer,
 	DeferredObject,
 	downcast,
 	findAndRemove,
 	getFromMap,
+	isMailAddress,
 	LazyLoaded,
 	neverNull,
 	noOp,
@@ -59,7 +66,6 @@ import { MailFacade } from "../api/worker/facades/lazy/MailFacade.js"
 import { EntityClient } from "../../network/EntityClient.js"
 import { LoginController } from "../api/main/LoginController.js"
 import { EventController } from "../api/main/EventController.js"
-import { DateProvider } from "../../utils/DateProvider.js"
 import { UserController } from "../api/main/UserController.js"
 import { findRecipientWithAddress } from "../api/common/utils/CommonCalendarUtils.js"
 import { getPasswordStrengthForUser, isSecurePassword, PASSWORD_MIN_SECURE_VALUE } from "../misc/passwords/PasswordUtils.js"
@@ -71,7 +77,6 @@ import { RecipientsNotFoundError } from "../../network/error/RecipientsNotFoundE
 import { checkApprovalStatus } from "../misc/LoginUtils.js"
 import { FileNotFoundError } from "../api/common/error/FileNotFoundError.js"
 import { MailBodyTooLargeError } from "../api/common/error/MailBodyTooLargeError.js"
-import { isMailAddress } from "../../utils/FormatUtils.js"
 import { MailboxDetail, MailboxModel } from "./MailboxModel.js"
 import { ContactModel } from "../contactsFunctionality/ContactModel.js"
 import { getContactDisplayName } from "../contactsFunctionality/ContactUtils.js"
@@ -84,7 +89,6 @@ import { Time } from "../calendar/date/Time"
 import { UndoModel } from "../../mail-app/UndoModel"
 import { isAliasEnabledForGroupInfo } from "../../network/GroupUtils"
 import { createApprovalMail } from "@tutao/entities/monitor"
-import { PartialRecipient, Recipient, RecipientList, Recipients, RecipientType } from "../api/common/recipients/Recipient.js"
 
 assertMainOrNode()
 
@@ -106,7 +110,7 @@ export type InitAsResponseArgs = {
 	previousMail: Mail
 	conversationType: ConversationType
 	senderMailAddress: string
-	recipients: Recipients
+	recipients: VerificationRecipients
 	attachments: File[]
 	subject: string
 	bodyText: string

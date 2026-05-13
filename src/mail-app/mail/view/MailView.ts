@@ -85,6 +85,7 @@ import { PosRect } from "../../../ui/utils/PosRect"
 import { Mail, MailBox, MailReportType, MailSet, MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
 import { getElementId, isSameId } from "@tutao/meta"
 import { getMailFolderType, isFolder, isFolderReadOnly } from "../MailUtils"
+import { windowFacade } from "../../../common/misc/WindowFacade"
 
 assertMainOrNode()
 
@@ -264,7 +265,7 @@ export class MailView extends BaseTopLevelView implements TopLevelView<MailViewA
 				testId: "mail-area",
 			},
 		)
-		this.viewSlider = new ViewSlider([this.folderColumn, this.listColumn, this.mailColumn])
+		this.viewSlider = new ViewSlider([this.folderColumn, this.listColumn, this.mailColumn], windowFacade)
 		this.viewSlider.focusedColumn = this.listColumn
 
 		const shortcuts = this.getShortcuts()

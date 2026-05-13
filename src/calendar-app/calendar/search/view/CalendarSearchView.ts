@@ -126,7 +126,7 @@ export class CalendarSearchView extends BaseTopLevelView implements TopLevelView
 				maxWidth: layout_size.third_col_max_width,
 			},
 		)
-		this.viewSlider = new ViewSlider([this.resultListColumn, this.resultDetailsColumn], false)
+		this.viewSlider = new ViewSlider([this.resultListColumn, this.resultDetailsColumn], undefined, false)
 	}
 
 	private getResultColumnLayout() {

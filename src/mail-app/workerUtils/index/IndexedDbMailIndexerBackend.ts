@@ -16,7 +16,7 @@ import { getDisplayedSender, getMailBodyText, MailAddressAndName } from "../../.
 import { GroupTimestamps, MailIndexerBackend, MailWithDetailsAndAttachments } from "./MailIndexerBackend"
 import { ProgrammingError } from "@tutao/app-env"
 import { ClientTypeModelResolver } from "@tutao/instance-pipeline"
-import { Mail, MailDetails, MailTypeRef } from "@tutao/entities/tutanota"
+import { File, Mail, MailDetails, MailTypeRef } from "@tutao/entities/tutanota"
 
 export class IndexedDbMailIndexerBackend implements MailIndexerBackend {
 	constructor(

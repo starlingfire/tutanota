@@ -97,7 +97,7 @@ export class CalendarSettingsView extends BaseTopLevelView implements TopLevelVi
 
 		this.settingsCategoriesColumn = this.renderSettingsCategoriesColumn(vnode)
 		this.settingsColumn = this.renderSettingsColumn(vnode)
-		this.viewSlider = new ViewSlider([this.settingsCategoriesColumn, this.settingsColumn], false)
+		this.viewSlider = new ViewSlider([this.settingsCategoriesColumn, this.settingsColumn], undefined, false)
 
 		this.customDomains = new LazyLoaded(async () => {
 			const domainInfos = await getAvailableDomains(this.logins, true)
