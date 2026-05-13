@@ -49,7 +49,7 @@ import { EntityUpdateData, isUpdateForTypeRef } from "@tutao/instance-pipeline"
 import { GENERATED_MAX_ID } from "@tutao/meta"
 import { getByAbbreviation } from "../gui/CountryList"
 import { CustomerAccountPosting } from "@tutao/entities/accounting"
-import { CustomerAccountService } from "@tutao/entities/tutanota"
+import { CustomerAccountService } from "../../entities/tutanota/Services"
 import { getHtmlSanitizer } from "../gui/utils/HtmlSanitizer"
 
 assertMainOrNode()

@@ -4,7 +4,7 @@ import type { GroupSharingTexts } from "./GroupGuiUtils"
 import { getDefaultGroupName, getInvitationGroupType, getSharedGroupName } from "./GroupUtils"
 import { getDefaultSender, getSenderNameForUser, isAliasEnabledWithUser } from "../mailFunctionality/SharedMailUtils.js"
 import { GroupInfo, ReceivedGroupInvitation } from "@tutao/entities/sys"
-import { MailMethod, PartialRecipient, Recipients } from "@tutao/entities/tutanota"
+import { MailMethod, PartialRecipient, VerificationRecipients } from "@tutao/entities/tutanota"
 
 export function sendShareNotificationEmail(sharedGroupInfo: GroupInfo, recipients: Array<PartialRecipient>, texts: GroupSharingTexts) {
 	locator.mailboxModel.getUserMailboxDetails().then((mailboxDetails) => {
@@ -80,7 +80,7 @@ export function sendRejectNotificationEmail(invitation: ReceivedGroupInvitation,
 	)
 }
 
-function _sendNotificationEmail(recipients: Recipients, subject: string, body: string, senderMailAddress: string) {
+function _sendNotificationEmail(recipients: VerificationRecipients, subject: string, body: string, senderMailAddress: string) {
 	import("../gui/utils/HtmlSanitizer").then(({ getHtmlSanitizer }) => {
 		const sanitizedBody = getHtmlSanitizer().sanitizeHTML(body, {
 			blockExternalContent: false,

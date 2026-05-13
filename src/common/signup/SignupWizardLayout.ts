@@ -21,6 +21,7 @@ import { windowFacade } from "../misc/WindowFacade"
 import { SignupFlowStage, SignupFlowUsageTestController } from "../subscription/usagetest/UpgradeSubscriptionWizardUsageTestUtils"
 import { AvailablePlanType, PlanType } from "@tutao/entities/sys"
 import { PlanTypeToName } from "../subscription/utils/SubscriptionUtils"
+import { deviceConfig } from "../misc/DeviceConfig"
 
 const INFO_BOX_TRANSITION_MS = 500
 const SIGNUP_PROGRESS_LABEL_MAX_LENGTH = 24
@@ -366,7 +367,7 @@ class SignupWizardLayout<TViewModel> implements Component<WizardLayoutAttrs<TVie
 						{ style: { height: px(32), width: styles.isMobileLayout() ? px(32) : px(90) } },
 						m.trust(styles.isMobileLayout() ? getTutaLogoSignetSvg() : getTutaLogo()),
 					),
-					m(LanguageDropdown, { variant: "Link" }),
+					m(LanguageDropdown, { variant: "Link", deviceConfig }),
 				],
 			),
 			ctx.controller.currentStep === 0 && this.shouldFixButtonPos && m("", { style: { "padding-top": px(72) } }),

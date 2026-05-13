@@ -5,7 +5,7 @@ import { lang } from "../../../ui/utils/LanguageViewModel"
 import { Dialog } from "../../../ui/base/Dialog"
 import { assertMainOrNode, CancelledError, FeatureType, isApp, Keys } from "@tutao/app-env"
 import { AppHeaderAttrs, Header } from "../../../ui/Header.js"
-import { assertNotNull, first, getFirstOrThrow, isEmpty, isNotEmpty, noOp, ofClass } from "@tutao/utils"
+import { assertNotNull, first, getFirstOrThrow, isEmpty, isNotEmpty, localeCompare, noOp, ofClass } from "@tutao/utils"
 import { MailListView } from "./MailListView"
 import type { Shortcut } from "../../../ui/utils/KeyManager"
 import { keyManager } from "../../../ui/utils/KeyManager"
@@ -589,6 +589,8 @@ export class MailView extends BaseTopLevelView implements TopLevelView<MailViewA
 								})
 							: null,
 					...attrs.header,
+					isFeatureEnabled: locator.logins.isEnabled,
+					isInternalUserLoggedIn: locator.logins.isInternalUserLoggedIn(),
 				}),
 				bottomNav:
 					styles.isSingleColumnLayout() && this.viewSlider.focusedColumn === this.mailColumn && this.conversationViewModel

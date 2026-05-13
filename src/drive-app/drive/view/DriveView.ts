@@ -51,6 +51,7 @@ import { NewPaidPlans } from "@tutao/entities/sys"
 import { WebFile } from "../../../entities/tutanota/Utils"
 import { locator } from "../../../common/api/main/CommonLocator"
 import { DriveFolder } from "@tutao/entities/drive"
+import { windowFacade } from "../../../common/misc/WindowFacade"
 
 export interface DriveViewAttrs extends TopLevelAttrs {
 	drawerAttrs: DrawerMenuAttrs
@@ -148,7 +149,7 @@ export class DriveView extends BaseTopLevelView implements TopLevelView<DriveVie
 		}
 		this.driveNavColumn = this.createDriveNavColumn(vnode.attrs.drawerAttrs, onTrash, onMove) // this is where we see the left bar
 		this.currentFolderColumn = this.createCurrentFolderColumn(vnode.attrs.header, vnode.attrs.showMoveItemDialog) // this where we see the files of the selected folder being listed
-		this.viewSlider = new ViewSlider([this.driveNavColumn, this.currentFolderColumn])
+		this.viewSlider = new ViewSlider([this.driveNavColumn, this.currentFolderColumn], windowFacade)
 
 		this.shortcuts = [
 			...listSelectionKeyboardShortcuts(MultiselectMode.Enabled, () => this.driveViewModel),

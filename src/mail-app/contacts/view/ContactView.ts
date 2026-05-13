@@ -65,6 +65,7 @@ import { GroupNameData } from "../../../common/sharing/model/GroupSettingsModel"
 import { ReceivedGroupInvitation } from "../../../entities/sys/TypeRefs"
 import { Contact, ContactTypeRef } from "../../../entities/tutanota/TypeRefs"
 import { PartialRecipient } from "@tutao/entities/tutanota"
+import { windowFacade } from "../../../common/misc/WindowFacade"
 
 assertMainOrNode()
 
@@ -169,7 +170,7 @@ export class ContactView extends BaseTopLevelView implements TopLevelView<Contac
 			},
 		)
 
-		this.viewSlider = new ViewSlider([this.folderColumn, this.listColumn, this.detailsColumn])
+		this.viewSlider = new ViewSlider([this.folderColumn, this.listColumn, this.detailsColumn], windowFacade)
 
 		const shortcuts = this.getShortcuts()
 		this.oncreate = (vnode) => {

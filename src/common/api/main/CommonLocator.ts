@@ -66,7 +66,6 @@ import { WorkerRandomizer } from "../worker/workerInterfaces.js"
 import { CommonSearchModel } from "../../search/CommonSearchModel.js"
 import { DeviceConfig } from "../../misc/DeviceConfig.js"
 // fine
-
 import type { CalendarContactPreviewViewModel } from "../../../calendar-app/calendar/gui/eventpopup/CalendarContactPreviewViewModel.js"
 import { SyncTracker } from "./SyncTracker.js"
 import { KeyVerificationFacade } from "../../../base/facades/lazy/KeyVerificationFacade"
@@ -82,6 +81,11 @@ import { TransferProgressDispatcher } from "./TransferProgressDispatcher"
 import { CalendarEventUpdateCoordinator } from "../../../calendar-app/calendar/model/CalendarEventUpdateCoordinator"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
 import { CalendarEvent, Contact, Mail, MailboxProperties } from "@tutao/entities/tutanota"
+import { ThemeController } from "../../../ui/ThemeController"
+import { WhitelabelThemeGenerator } from "../../../ui/WhitelabelThemeGenerator"
+import { Header } from "../../../ui/Header"
+import { Router } from "../../../ui/ScopedRouter"
+import { SearchToken } from "../../../ui/utils/QueryTokenUtils"
 
 export interface CommonLocator {
 	worker: WorkerClient

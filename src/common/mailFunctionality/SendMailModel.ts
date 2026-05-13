@@ -21,6 +21,7 @@ import {
 	PartialRecipient,
 	Recipient,
 	RecipientList,
+	Recipients,
 	RecipientType,
 	ReplyType,
 	VerificationRecipients,

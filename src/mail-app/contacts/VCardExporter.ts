@@ -10,8 +10,8 @@ import {
 	ContactPhoneNumber,
 	ContactPhoneNumberType,
 	ContactSocialId,
+	createFile,
 } from "@tutao/entities/tutanota"
-import { createFile } from "@tutao/entities/sys"
 import { convertToDataFile } from "../../common/api/worker/utils/DataFile"
 
 assertMainOrNode()
