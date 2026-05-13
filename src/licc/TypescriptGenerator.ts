@@ -173,8 +173,8 @@ export class TypescriptGenerator implements LangGenerator {
 			}
 		}
 
+		const dispatchersIndexReexportAcc = new Accumulator().line(`export * from "./index-web.js"`).line(`export * from "./index-desktop.js"`)
 		const typesIndexReexportAcc = new Accumulator().line(`export type * from "./index-web"`).line(`export type * from "./index-desktop"`)
-		const dispatchersIndexReexportAcc = new Accumulator().line(`export type * from "./index-web.js"`).line(`export type * from "./index-desktop.js"`)
 
 		return {
 			["dispatchers/index-" + platform]: dispatchersReexportAcc.finish(),
