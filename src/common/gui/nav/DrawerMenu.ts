@@ -142,7 +142,7 @@ export class DrawerMenu implements Component<DrawerMenuAttrs> {
 					click: () =>
 						mailLocator
 							.imapImportController()
-							.then((controller) => controller.pauseImport())
+							.then((controller) => controller.pauseImports())
 							.then(() => m.route.set(LogoutUrl)),
 					colors: ButtonColor.DrawerNav,
 				}),

@@ -23,22 +23,20 @@ import { MenuTitle } from "../../../common/gui/titles/MenuTitle"
 assertMainOrNode()
 
 class ImapImportSettingsViewer implements UpdatableSettingsViewer {
-	private imapImportState: ImapImportState
+	private imapImportStates: Map<string, ImapImportState> = new Map()
 	private imapImportController: ImapImportController | null = null
 
-	constructor() {
-		this.imapImportState = new ImapImportState(ImportState.NOT_INITIALIZED)
-	}
+	constructor() {}
 
 	async oninit() {
 		await this.updateUiState()
 		this.imapImportController = await mailLocator.imapImportController()
-		this.imapImportState = await this.imapImportController.initImapAccountSyncStates()
+		this.imapImportStates = await this.imapImportController.initImapAccountSyncStates()
 		m.redraw()
 	}
 
 	view(): Children {
-		const hasActiveSync = this.imapImportController?.shouldRenderCancelButton() ?? false
+		const hasActiveSync = this.imapImportStates.size > 0
 		return this.imapImportController !== null
 			? [
 					m(
@@ -54,7 +52,7 @@ class ImapImportSettingsViewer implements UpdatableSettingsViewer {
 						[
 							this.renderTitleSection(),
 							hasActiveSync ? this.renderActiveSyncTitle() : this.renderInfo(),
-							this.renderSyncProgress(this.imapImportController, this.getImapImportData()),
+							this.renderSyncProgress(this.imapImportController),
 							this.renderButton(this.getImapImportData()),
 						],
 					),
@@ -70,7 +68,7 @@ class ImapImportSettingsViewer implements UpdatableSettingsViewer {
 			imapAccountUsername: "user@test.com",
 			imapAccountPassword: "password",
 			rootImportMailFolderName: "root",
-			imapImportState: this.imapImportState,
+			imapImportState: new ImapImportState(ImportState.NOT_INITIALIZED),
 			matchImportFoldersToTutanotaFolders: false,
 			isModifyingExistingImport: false,
 			isImapServerSupportingOAuth: false,
@@ -107,72 +105,76 @@ class ImapImportSettingsViewer implements UpdatableSettingsViewer {
 		return m(MenuTitle, { content: lang.getTranslationText("imapImportActiveSync_label") })
 	}
 
-	private renderSyncProgress(imapAccountController: ImapImportController, imapImportData: ImapImportData) {
-		if (!imapAccountController.shouldRenderCancelButton()) {
-			return null
-		}
+	private renderSyncProgress(imapAccountController: ImapImportController) {
+		return Array.from(imapAccountController.getActiveImports().entries()).map(([accountSyncStateIdString, activeImport]) => {
+			const accountSyncStateId = activeImport.remoteStateId!
+			if (!imapAccountController.shouldRenderCancelButton(accountSyncStateId)) {
+				return null
+			}
 
-		const buttons: any[] = []
-		if (imapAccountController.shouldRenderPauseButton()) {
-			buttons.push(
-				m(IconButton, {
-					title: "pauseImapImport_action",
-					icon: Icons.PauseOutline,
-					size: ButtonSize.Normal,
-					click: () => {
-						imapAccountController.pauseImport().then(() => this.updateUiState())
-					},
-				}),
-			)
-		}
-		if (imapAccountController.shouldRenderResumeButton()) {
-			buttons.push(
-				m(IconButton, {
-					title: "resumeMailImport_action",
-					icon: Icons.PlayOutline,
-					size: ButtonSize.Normal,
-					click: () => {
-						imapAccountController.continueImport(imapAccountController.getActiveImportRemoteStateId()!).then(() => this.updateUiState())
-					},
-				}),
-			)
-		}
-		if (imapAccountController.shouldRenderCancelButton()) {
-			buttons.push(
-				m(IconButton, {
-					title: "cancel_action",
-					icon: Icons.X,
-					size: ButtonSize.Normal,
-					click: () => {
-						imapAccountController.deleteImport().then(() => this.updateUiState())
-					},
-				}),
-			)
-		}
+			const buttons: any[] = []
+			if (imapAccountController.shouldRenderPauseButton(accountSyncStateId)) {
+				buttons.push(
+					m(IconButton, {
+						title: "pauseImapImport_action",
+						icon: Icons.PauseOutline,
+						size: ButtonSize.Normal,
+						click: () => {
+							imapAccountController.pauseImport(accountSyncStateId).then(() => this.updateUiState())
+						},
+					}),
+				)
+			}
+			if (imapAccountController.shouldRenderResumeButton(accountSyncStateId)) {
+				buttons.push(
+					m(IconButton, {
+						title: "resumeMailImport_action",
+						icon: Icons.PlayOutline,
+						size: ButtonSize.Normal,
+						click: () => {
+							imapAccountController.continueImport(accountSyncStateId).then(() => this.updateUiState())
+						},
+					}),
+				)
+			}
+			if (imapAccountController.shouldRenderCancelButton(accountSyncStateId)) {
+				buttons.push(
+					m(IconButton, {
+						title: "cancel_action",
+						icon: Icons.X,
+						size: ButtonSize.Normal,
+						click: () => {
+							imapAccountController.deleteImport(accountSyncStateId).then(() => this.updateUiState())
+						},
+					}),
+				)
+			}
 
-		let syncMessage = lang.getTranslation("imapSyncInProgressInfo_msg")
-		if (this.imapImportState.state === ImportState.POSTPONED) {
-			syncMessage = lang.getTranslation("imapSyncPostponed_msg", { "{postponedUntil}": this.imapImportState.postponedUntil.toLocaleTimeString() })
-		}
-		const mailboxDetail = assertNotNull(this.imapImportController?.getActiveImportMailboxDetail())
-		const destinationTutaMailbox = getMailboxName(mailLocator.logins, mailboxDetail)
-		const syncSourceAndDestinationMessage = lang.getTranslation("imapSyncInProgressAccounts_msg", {
-			"{sourceAddress}": imapImportData.imapAccountUsername,
-			"{tutaMailbox}": destinationTutaMailbox,
+			let syncMessage = lang.getTranslation("imapSyncInProgressInfo_msg")
+			const imapImportState = this.imapImportStates.get(accountSyncStateIdString)
+			if (imapImportState && imapImportState.state === ImportState.POSTPONED) {
+				syncMessage = lang.getTranslation("imapSyncPostponed_msg", { "{postponedUntil}": imapImportState.postponedUntil.toLocaleTimeString() })
+			}
+			const mailboxDetail = assertNotNull(this.imapImportController?.getActiveImportMailboxDetail(accountSyncStateId))
+			const destinationTutaMailbox = getMailboxName(mailLocator.logins, mailboxDetail)
+			const syncSourceAndDestinationMessage = lang.getTranslation("imapSyncInProgressAccounts_msg", {
+				"{sourceAddress}": activeImport.remoteMailAddress,
+				"{tutaMailbox}": destinationTutaMailbox,
+			})
+			return m(".nav-bg.border-radius.flex.items-center.justify-between.p-16.surface-background", [
+				m(".flex.items-center.gap-16", [
+					m(Icon, {
+						icon: Icons.Sync,
+						size: IconSize.PX24,
+						style: {
+							fill: theme.on_surface,
+						},
+					}),
+					m(".pl-4.pr-32.flex.items-base.flex-column", [m("", syncSourceAndDestinationMessage.text), m(".small", syncMessage.text)]),
+				]),
+				m(".flex.items-center.gap-16", [...buttons]),
+			])
 		})
-		return m(".nav-bg.border-radius.flex.items-center.justify-between.p-16.surface-background", [
-			m(".flex.items-center.gap-16", [
-				m(Icon, {
-					icon: Icons.Sync,
-					size: IconSize.PX24,
-					style: {
-						fill: theme.on_surface,
-					},
-				}),
-				m(".pl-4.pr-32.flex.items-base.flex-column", [m("", syncSourceAndDestinationMessage.text), m(".small", syncMessage.text)]),
-			]),
-			m(".flex.items-center.gap-16", [...buttons]),
-		])
 	}
 
 	private renderButton(imapImportData: ImapImportData): Children {
@@ -187,8 +189,8 @@ class ImapImportSettingsViewer implements UpdatableSettingsViewer {
 	}
 
 	private async updateUiState() {
-		this.imapImportState = await (await mailLocator.imapImportController()).loadImapImportState()
-		await (await mailLocator.imapImportController()).updateFolderSyncProgressForActiveImport()
+		this.imapImportStates = await (await mailLocator.imapImportController()).loadImapImportStates()
+		await (await mailLocator.imapImportController()).updateFolderSyncProgressForActiveImports()
 		m.redraw()
 	}
 

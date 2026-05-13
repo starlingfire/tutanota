@@ -12,30 +12,36 @@ export class ImapImportFacadeReceiveDispatcher {
 	async dispatch(method: string, arg: Array<any>): Promise<any> {
 		switch (method) {
 			case "onMailbox": {
-				const imapMailbox: ImapMailbox = arg[0]
-				const eventType: AdSyncEventType = arg[1]
-				return this.facade.onMailbox(imapMailbox, eventType)
+				const accountSyncId: IdTuple = arg[0]
+				const imapMailbox: ImapMailbox = arg[1]
+				const eventType: AdSyncEventType = arg[2]
+				return this.facade.onMailbox(accountSyncId, imapMailbox, eventType)
 			}
 			case "onMailboxStatus": {
-				const imapMailboxStatus: ImapMailboxStatus = arg[0]
-				return this.facade.onMailboxStatus(imapMailboxStatus)
+				const accountSyncId: IdTuple = arg[0]
+				const imapMailboxStatus: ImapMailboxStatus = arg[1]
+				return this.facade.onMailboxStatus(accountSyncId, imapMailboxStatus)
 			}
 			case "onMultipleMails": {
-				const imapMails: ReadonlyArray<ImapMail> = arg[0]
-				const eventType: AdSyncEventType = arg[1]
-				return this.facade.onMultipleMails(imapMails, eventType)
+				const accountSyncId: IdTuple = arg[0]
+				const imapMails: ReadonlyArray<ImapMail> = arg[1]
+				const eventType: AdSyncEventType = arg[2]
+				return this.facade.onMultipleMails(accountSyncId, imapMails, eventType)
 			}
 			case "onPostpone": {
-				const postponedUntil: number = arg[0]
-				return this.facade.onPostpone(postponedUntil)
+				const accountSyncId: IdTuple = arg[0]
+				const postponedUntil: number = arg[1]
+				return this.facade.onPostpone(accountSyncId, postponedUntil)
 			}
 			case "onFinish": {
-				const downloadedQuota: number = arg[0]
-				return this.facade.onFinish(downloadedQuota)
+				const accountSyncId: IdTuple = arg[0]
+				const downloadedQuota: number = arg[1]
+				return this.facade.onFinish(accountSyncId, downloadedQuota)
 			}
 			case "onError": {
-				const imapError: ImapError = arg[0]
-				return this.facade.onError(imapError)
+				const accountSyncId: IdTuple = arg[0]
+				const imapError: ImapError = arg[1]
+				return this.facade.onError(accountSyncId, imapError)
 			}
 		}
 	}

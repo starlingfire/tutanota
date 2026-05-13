@@ -9,15 +9,17 @@ export class ImapImportSystemFacadeReceiveDispatcher {
 	async dispatch(method: string, arg: Array<any>): Promise<any> {
 		switch (method) {
 			case "startImport": {
-				const imapSyncState: ImapSyncState = arg[0]
-				return this.facade.startImport(imapSyncState)
+				const accountSyncId: IdTuple = arg[0]
+				const imapSyncState: ImapSyncState = arg[1]
+				return this.facade.startImport(accountSyncId, imapSyncState)
 			}
 			case "getImapMailboxesFromServer": {
 				const imapAccount: ImapAccount = arg[0]
 				return this.facade.getImapMailboxesFromServer(imapAccount)
 			}
 			case "stopImport": {
-				return this.facade.stopImport()
+				const accountSyncId: IdTuple = arg[0]
+				return this.facade.stopImport(accountSyncId)
 			}
 		}
 	}

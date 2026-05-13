@@ -393,7 +393,9 @@ export class ImapSummaryPageAttrs implements WizardPageAttrs<ImapImportData> {
 			if (initializeResult.error.cause === ImapErrorCause.AUTH_FAILED) {
 				this.data.isModifyingExistingImport = true
 			}
-			this.data.imapImportState = await imapImportController.loadImapImportState()
+			if (initializeResult.result && initializeResult.result.remoteStateId) {
+				this.data.imapImportState = await imapImportController.loadImapImportState(initializeResult.result.remoteStateId)
+			}
 
 			return showErrorDialog ? Dialog.message("imapImportAuthFailed_msg" as TranslationKey).then(() => false) : Promise.resolve(false)
 		} else if (initializeResult.result.state) {

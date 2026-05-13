@@ -9,9 +9,9 @@ import { ImapGetMailboxResult } from "./ImapGetMailboxResult.js"
  */
 export interface ImapImportSystemFacade {
 	/**
-	 * Start the IMAP import.
+	 * Start the IMAP import for a specific account.
 	 */
-	startImport(imapSyncState: ImapSyncState): Promise<ImapError | null>
+	startImport(accountSyncId: IdTuple, imapSyncState: ImapSyncState): Promise<ImapError | null>
 
 	/**
 	 * Fetches the folders from the IMAP server, to be used for the folder mapping step
@@ -19,7 +19,7 @@ export interface ImapImportSystemFacade {
 	getImapMailboxesFromServer(imapAccount: ImapAccount): Promise<ImapGetMailboxResult>
 
 	/**
-	 * Stop a running IMAP import.
+	 * Stop a specific running IMAP import.
 	 */
-	stopImport(): Promise<void>
+	stopImport(accountSyncId: IdTuple): Promise<void>
 }

@@ -22,6 +22,7 @@ import { ImapImportFacade } from "../../../common/native/common/generatedipc/Ima
 import { ImapImportSystemFacade } from "../../../common/native/common/generatedipc/ImapImportSystemFacade"
 import { ImportImapFacade } from "../../../common/api/worker/facades/lazy/ImportImapFacade"
 import { ImapGetMailboxResult } from "../../../common/desktop/imapimport/adsync/imapmail/ImapGetMailboxResult"
+import { ImapImportSession } from "./ImapImportSession"
 
 const DEFAULT_TUTANOTA_SERVER_POSTPONE_TIME = 120 * 1000 // 120 seconds
 
@@ -57,12 +58,7 @@ export type ImportResult = {
 
 // fixme since this class is so stateful, it is difficult to refactor it to make multiple simultaneous imports work
 export class ImapImporter implements ImapImportFacade {
-	private imapImportState: ImapImportState = new ImapImportState(ImportState.NOT_INITIALIZED)
-	private importImapAccountSyncState: tutanotaTypeRefs.ImportImapAccountSyncState | null = null
-	private importImapFolderSyncStates?: tutanotaTypeRefs.ImportImapFolderSyncState[]
-	private imapMailboxesToTutaFolders?: Map<string, Id> = new Map()
-	private deduplicatedImportedAttachmentHashToFileId?: Map<string, MaybePromise<IdTuple | undefined>>
-	private importedMessageIds: Set<string> = new Set()
+	private sessions: Map<string, ImapImportSession> = new Map()
 
 	constructor(
 		private readonly imapImportSystemFacade: ImapImportSystemFacade,
@@ -74,21 +70,26 @@ export class ImapImporter implements ImapImportFacade {
 		TODO: This function has side effects *AND* returns data, perhaps do only one of those?
 	 */
 	async initializeImport(initializeParams: InitializeImapImportParams): Promise<ImportResult> {
-		const importImapAccountSyncState = await this.getImportImapAccountSyncState(initializeParams)
-		this.imapMailboxesToTutaFolders = initializeParams.imapMailboxesToTutaFolders
-		if (importImapAccountSyncState == null) {
-			this.importImapAccountSyncState = await this.importImapFacade.initializeImapImport(initializeParams)
+		const syncState = await this.getImportImapAccountSyncState(initializeParams)
+		let accountSyncState: tutanotaTypeRefs.ImportImapAccountSyncState
+
+		if (syncState == null) {
+			accountSyncState = await this.importImapFacade.initializeImapImport(initializeParams)
 		} else {
-			this.importImapAccountSyncState = await this.importImapFacade.updateImapImport(initializeParams, importImapAccountSyncState)
+			accountSyncState = await this.importImapFacade.updateImapImport(initializeParams, syncState)
 		}
 
-		if (importImapAccountSyncState?.postponedUntil) {
-			this.imapImportState = new ImapImportState(ImportState.PAUSED, new Date(parseInt(importImapAccountSyncState?.postponedUntil)))
-		} else {
-			this.imapImportState = new ImapImportState(ImportState.PAUSED)
+		// Create the session object immediately
+		const session = new ImapImportSession(accountSyncState)
+		session.imapMailboxesToTutaFolders = initializeParams.imapMailboxesToTutaFolders ?? new Map()
+
+		if (accountSyncState.postponedUntil) {
+			session.imapImportState = new ImapImportState(ImportState.PAUSED, new Date(parseInt(accountSyncState.postponedUntil)))
 		}
 
-		return Promise.resolve({ result: { state: this.imapImportState, remoteStateId: this.importImapAccountSyncState!._id } })
+		this.sessions.set(this.getSessionsMapKey(accountSyncState._id), session)
+
+		return { result: { state: session.imapImportState, remoteStateId: accountSyncState._id } }
 	}
 
 	private async getImportImapAccountSyncState(initializeParams: InitializeImapImportParams) {
@@ -103,83 +104,73 @@ export class ImapImporter implements ImapImportFacade {
 	 * Attempts to continue an import from existing state, may return errors in case of failure.
 	 */
 	async continueImport(imapAccountSyncStateId: IdTuple): Promise<ImportResult> {
-		if (this.imapImportState.state === ImportState.RUNNING) {
-			return { result: { state: this.imapImportState, remoteStateId: this.importImapAccountSyncState!._id } }
+		const session = this.getSessionOrThrow(imapAccountSyncStateId)
+		if (session.imapImportState.state === ImportState.RUNNING) {
+			return { result: { state: session.imapImportState, remoteStateId: session.importImapAccountSyncState!._id } }
 		}
 
-		if (this.imapImportState.state === ImportState.POSTPONED && this.imapImportState.postponedUntil.getTime() > Date.now()) {
-			this.imapImportState.state = ImportState.POSTPONED
-			return { result: { state: this.imapImportState, remoteStateId: this.importImapAccountSyncState!._id } }
+		if (session.imapImportState.state === ImportState.POSTPONED && session.imapImportState.postponedUntil.getTime() > Date.now()) {
+			session.imapImportState.state = ImportState.POSTPONED
+			return { result: { state: session.imapImportState, remoteStateId: session.importImapAccountSyncState!._id } }
 		}
 
-		this.importImapAccountSyncState = await this.loadImportImapAccountSyncStateById(imapAccountSyncStateId)
+		session.importImapAccountSyncState = await this.loadImportImapAccountSyncStateById(imapAccountSyncStateId)
 
-		if (this.importImapAccountSyncState == null) {
-			this.imapImportState = new ImapImportState(ImportState.NOT_INITIALIZED)
-			return { result: { state: this.imapImportState } }
-		}
-
-		const postponedUntil = this.importImapAccountSyncState?.postponedUntil
+		const postponedUntil = session.importImapAccountSyncState?.postponedUntil
 		if (postponedUntil) {
-			this.imapImportState.postponedUntil = new Date(Number.parseInt(postponedUntil))
+			session.imapImportState.postponedUntil = new Date(Number.parseInt(postponedUntil))
 		}
 
-		if (this.imapImportState.postponedUntil.getTime() > Date.now()) {
-			this.imapImportState.state = ImportState.POSTPONED
-			return { result: { state: this.imapImportState, remoteStateId: this.importImapAccountSyncState!._id } }
+		if (session.imapImportState.postponedUntil.getTime() > Date.now()) {
+			session.imapImportState.state = ImportState.POSTPONED
+			return { result: { state: session.imapImportState, remoteStateId: session.importImapAccountSyncState._id } }
 		}
 
-		const imapAccount = importImapAccountToImapAccount(this.importImapAccountSyncState.imapAccount)
-		const maxQuota = parseInt(this.importImapAccountSyncState.maxQuota)
-		const imapMailboxStates = await this.getAllImapMailboxStates(this.importImapAccountSyncState.imapFolderSyncStateList)
+		const imapAccount = importImapAccountToImapAccount(session.importImapAccountSyncState.imapAccount)
+		const maxQuota = parseInt(session.importImapAccountSyncState.maxQuota)
+		const imapMailboxStates = await this.getAllImapMailboxStates(session)
 		const imapSyncState = new ImapSyncState(imapAccount, maxQuota, imapMailboxStates)
 
-		this.deduplicatedImportedAttachmentHashToFileId = await this.getImportedImapAttachmentHashToIdMap()
+		session.deduplicatedImportedAttachmentHashToFileId = await this.getImportedImapAttachmentHashToIdMap(session)
 
-		const startImportResult = await this.imapImportSystemFacade.startImport(imapSyncState)
+		const startImportResult = await this.imapImportSystemFacade.startImport(imapAccountSyncStateId, imapSyncState)
 
 		if (startImportResult !== null) {
-			this.imapImportState = new ImapImportState(ImportState.PAUSED)
-			return Promise.resolve({ error: startImportResult, result: { state: this.imapImportState } })
+			session.imapImportState = new ImapImportState(ImportState.PAUSED)
+			return Promise.resolve({ error: startImportResult, result: { state: session.imapImportState } })
 		} else {
-			this.imapImportState = new ImapImportState(ImportState.RUNNING)
-			return Promise.resolve({ result: { state: this.imapImportState, remoteStateId: this.importImapAccountSyncState!._id } })
+			session.imapImportState = new ImapImportState(ImportState.RUNNING)
+			return Promise.resolve({ result: { state: session.imapImportState, remoteStateId: session.importImapAccountSyncState!._id } })
 		}
 	}
 
-	async pauseImport(): Promise<ImapImportState> {
-		if (this.importImapAccountSyncState !== null) {
-			await this.imapImportSystemFacade.stopImport()
-			await this.importImapFacade.pauseImapImport(this.importImapAccountSyncState._id)
-			this.imapImportState = new ImapImportState(ImportState.PAUSED)
+	async pauseImport(accountSyncStateId: IdTuple): Promise<ImapImportState> {
+		const session = this.getSessionOrThrow(accountSyncStateId)
+		if (session.importImapAccountSyncState !== null) {
+			await this.imapImportSystemFacade.stopImport(session.importImapAccountSyncState._id)
+			await this.importImapFacade.pauseImapImport(session.importImapAccountSyncState._id)
+			session.imapImportState = new ImapImportState(ImportState.PAUSED)
 		}
-		return Promise.resolve(this.imapImportState)
+		return Promise.resolve(session.imapImportState)
 	}
 
-	async postponeImport(postponedUntil: Date): Promise<ImapImportState> {
-		await this.imapImportSystemFacade.stopImport()
-
-		if (this.importImapAccountSyncState != null) {
-			await this.importImapFacade.postponeImapImport(postponedUntil, this.importImapAccountSyncState?._id)
-			this.imapImportState = new ImapImportState(ImportState.POSTPONED, postponedUntil)
+	async postponeImport(accountSyncStateId: IdTuple, postponedUntil: Date): Promise<ImapImportState> {
+		const session = this.getSessionOrThrow(accountSyncStateId)
+		if (session.importImapAccountSyncState != null) {
+			await this.imapImportSystemFacade.stopImport(session.importImapAccountSyncState._id)
+			await this.importImapFacade.postponeImapImport(postponedUntil, session.importImapAccountSyncState?._id)
+			session.imapImportState = new ImapImportState(ImportState.POSTPONED, postponedUntil)
 		} else {
-			this.imapImportState = new ImapImportState(ImportState.NOT_INITIALIZED)
+			session.imapImportState = new ImapImportState(ImportState.NOT_INITIALIZED)
 		}
 
-		return this.imapImportState
+		return session.imapImportState
 	}
 
-	async deleteImport(importImapAccountSyncStateId?: IdTuple): Promise<boolean> {
-		const importImapAccountSyncStateIdToDelete = importImapAccountSyncStateId ?? this.importImapAccountSyncState?._id
-		if (importImapAccountSyncStateIdToDelete == null) {
-			return Promise.resolve(false)
-		}
-		await this.importImapFacade.deleteImapImport(importImapAccountSyncStateIdToDelete)
-		await this.imapImportSystemFacade.stopImport()
-		this.importImapAccountSyncState = null
-		this.importImapFolderSyncStates = undefined
-		this.deduplicatedImportedAttachmentHashToFileId = new Map()
-		this.importedMessageIds = new Set()
+	async deleteImport(importImapAccountSyncStateId: IdTuple): Promise<boolean> {
+		await this.importImapFacade.deleteImapImport(importImapAccountSyncStateId)
+		await this.imapImportSystemFacade.stopImport(importImapAccountSyncStateId)
+		this.sessions.delete(this.getSessionsMapKey(importImapAccountSyncStateId))
 		return Promise.resolve(true)
 	}
 
@@ -191,26 +182,24 @@ export class ImapImporter implements ImapImportFacade {
 		return Promise.resolve(this.importImapFacade.getImportImapAccountSyncStatesForMailGroup(mailGroupId))
 	}
 
-	async loadImportImapAccountSyncStateById(importImapAccountSyncStateId: IdTuple): Promise<tutanotaTypeRefs.ImportImapAccountSyncState | null> {
+	async loadImportImapAccountSyncStateById(importImapAccountSyncStateId: IdTuple): Promise<tutanotaTypeRefs.ImportImapAccountSyncState> {
 		return Promise.resolve(this.importImapFacade.getImportImapAccountSyncStateById(importImapAccountSyncStateId))
 	}
 
-	loadImapImportState(): Promise<ImapImportState> {
-		return Promise.resolve(this.imapImportState)
+	loadImapImportState(accountSyncStateId: IdTuple): Promise<ImapImportState> {
+		const session = this.getSessionOrThrow(accountSyncStateId)
+		return Promise.resolve(session.imapImportState)
 	}
 
 	async loadAllImportImapFolderSyncStates(importImapFolderSyncStateListId: Id): Promise<tutanotaTypeRefs.ImportImapFolderSyncState[]> {
-		if (this.importImapAccountSyncState == null) {
-			throw new ProgrammingError("ImportImapAccountSyncState not initialized!")
-		}
 		return this.importImapFacade.getAllImportImapFolderSyncStates(importImapFolderSyncStateListId)
 	}
 
-	private async getAllImapMailboxStates(importImapFolderSyncStateListId: Id): Promise<ImapMailboxState[]> {
+	private async getAllImapMailboxStates(session: ImapImportSession): Promise<ImapMailboxState[]> {
 		const imapMailboxStates: ImapMailboxState[] = []
-		this.importImapFolderSyncStates = await this.loadAllImportImapFolderSyncStates(importImapFolderSyncStateListId)
+		session.importImapFolderSyncStates = await this.loadAllImportImapFolderSyncStates(session.importImapAccountSyncState.imapFolderSyncStateList)
 
-		for (const folderSyncState of this.importImapFolderSyncStates) {
+		for (const folderSyncState of session.importImapFolderSyncStates) {
 			const importedImapUidToImapMailId = new Map<number, ImapMailId>()
 			const importedImapMails = await this.importImapFacade.getImportedMails(folderSyncState.importedMails)
 			for (const importedImapMail of importedImapMails) {
@@ -220,7 +209,7 @@ export class ImapImporter implements ImapImportFacade {
 					importedImapMailId.modSeq = BigInt(importedImapMail.imapModSeq)
 				}
 				importedImapMailId.messageId = importedImapMail.messageId
-				this.importedMessageIds.add(importedImapMail.messageId)
+				session.importedMessageIds.add(importedImapMail.messageId)
 
 				importedImapUidToImapMailId.set(imapUid, importedImapMailId)
 			}
@@ -236,13 +225,10 @@ export class ImapImporter implements ImapImportFacade {
 		return imapMailboxStates
 	}
 
-	private async getImportedImapAttachmentHashToIdMap(): Promise<Map<string, MaybePromise<IdTuple>>> {
+	private async getImportedImapAttachmentHashToIdMap(session: ImapImportSession): Promise<Map<string, MaybePromise<IdTuple>>> {
 		const importedImapAttachmentHashToIdMap = new Map<string, MaybePromise<IdTuple>>()
-		if (this.importImapAccountSyncState == null) {
-			return importedImapAttachmentHashToIdMap
-		}
 		const importedImapAttachmentHashToIdMapList = await this.importImapFacade.getDeduplicatedImportedAttachmentsList(
-			assertNotNull(this.importImapAccountSyncState._ownerGroup),
+			assertNotNull(session.importImapAccountSyncState._ownerGroup),
 		)
 
 		for (const importedImapAttachmentHashToId of importedImapAttachmentHashToIdMapList) {
@@ -254,13 +240,13 @@ export class ImapImporter implements ImapImportFacade {
 		return importedImapAttachmentHashToIdMap
 	}
 
-	private async performAttachmentDeduplication(imapMailAttachments: ImapMailAttachment[]) {
+	private async performAttachmentDeduplication(session: ImapImportSession, imapMailAttachments: ImapMailAttachment[]) {
 		const deduplicatedAttachments = imapMailAttachments.map(async (imapMailAttachment) => {
 			// calculate fileHash to perform IMAP import attachment de-duplication
 			const fileHash = uint8ArrayToString("utf-8", sha256Hash(imapMailAttachment.content))
 
-			if (this.deduplicatedImportedAttachmentHashToFileId?.has(fileHash)) {
-				const attachmentId = await this.deduplicatedImportedAttachmentHashToFileId.get(fileHash)
+			if (session.deduplicatedImportedAttachmentHashToFileId?.has(fileHash)) {
+				const attachmentId = await session.deduplicatedImportedAttachmentHashToFileId.get(fileHash)
 				if (attachmentId) {
 					const imapImportTutanotaFileId: ImapImportTutanotaFileId = {
 						_type: "ImapImportTutanotaFileId",
@@ -272,11 +258,11 @@ export class ImapImporter implements ImapImportFacade {
 
 			// eslint-disable-next-line no-async-promise-executor
 			const deferredAttachmentId: Promise<IdTuple | undefined> = new Promise(async (resolve) => {
-				this.deduplicatedImportedAttachmentHashToFileId = await this.getImportedImapAttachmentHashToIdMap()
-				resolve(this.deduplicatedImportedAttachmentHashToFileId.get(fileHash))
+				session.deduplicatedImportedAttachmentHashToFileId = await this.getImportedImapAttachmentHashToIdMap(session)
+				resolve(session.deduplicatedImportedAttachmentHashToFileId.get(fileHash))
 			})
 
-			this.deduplicatedImportedAttachmentHashToFileId?.set(fileHash, deferredAttachmentId)
+			session.deduplicatedImportedAttachmentHashToFileId?.set(fileHash, deferredAttachmentId)
 			const importDataFile: ImapImportDataFile = {
 				_type: "DataFile",
 				name: imapMailAttachment.filename ?? fileHash,
@@ -292,30 +278,28 @@ export class ImapImporter implements ImapImportFacade {
 		return Promise.all(deduplicatedAttachments)
 	}
 
-	async onMailbox(imapMailbox: ImapMailbox, eventType: AdSyncEventType): Promise<void> {
-		if (this.importImapAccountSyncState == null) {
-			throw new ProgrammingError("onMailbox event received but importImapAccountSyncState not initialized!")
-		}
+	async onMailbox(accountSyncStateId: IdTuple, imapMailbox: ImapMailbox, eventType: AdSyncEventType): Promise<void> {
+		const session = this.getSessionOrThrow(accountSyncStateId)
 
 		switch (eventType) {
 			case AdSyncEventType.CREATE: {
-				let parentFolderId = this.importImapAccountSyncState.rootImportMailFolder
+				let parentFolderId = session.importImapAccountSyncState.rootImportMailFolder
 				if (imapMailbox.parentFolder) {
-					const parentFolderSyncState = getFolderSyncStateForMailboxPath(imapMailbox.parentFolder.path, this.importImapFolderSyncStates ?? [])
+					const parentFolderSyncState = getFolderSyncStateForMailboxPath(imapMailbox.parentFolder.path, session.importImapFolderSyncStates ?? [])
 					parentFolderId = parentFolderSyncState?.mailFolder ? parentFolderSyncState.mailFolder : null
 				}
 
 				const newFolderSyncState = await this.importImapFacade.createImportMailFolder(
 					imapMailbox,
-					this.importImapAccountSyncState,
+					session.importImapAccountSyncState,
 					parentFolderId,
-					this.imapMailboxesToTutaFolders ?? undefined,
+					session.imapMailboxesToTutaFolders ?? undefined,
 				)
 
 				if (newFolderSyncState) {
-					this.importImapFolderSyncStates?.push(newFolderSyncState)
-					if (this.imapMailboxesToTutaFolders && !this.imapMailboxesToTutaFolders.has(imapMailbox.path)) {
-						this.imapMailboxesToTutaFolders.set(imapMailbox.path, elementIdPart(newFolderSyncState.mailFolder))
+					session.importImapFolderSyncStates?.push(newFolderSyncState)
+					if (session.imapMailboxesToTutaFolders && !session.imapMailboxesToTutaFolders.has(imapMailbox.path)) {
+						session.imapMailboxesToTutaFolders.set(imapMailbox.path, elementIdPart(newFolderSyncState.mailFolder))
 					}
 				}
 				break
@@ -331,40 +315,39 @@ export class ImapImporter implements ImapImportFacade {
 		return Promise.resolve()
 	}
 
-	async onMailboxStatus(imapMailboxStatus: ImapMailboxStatus): Promise<void> {
-		if (this.importImapFolderSyncStates === undefined) {
+	async onMailboxStatus(accountSyncStateId: IdTuple, imapMailboxStatus: ImapMailboxStatus): Promise<void> {
+		const session = this.getSessionOrThrow(accountSyncStateId)
+		if (session.importImapFolderSyncStates === undefined) {
 			throw new ProgrammingError("onMailboxStatus event received but importImapFolderSyncStates not initialized!")
 		}
 
-		const folderSyncState = getFolderSyncStateForMailboxPath(imapMailboxStatus.path, this.importImapFolderSyncStates)
+		const folderSyncState = getFolderSyncStateForMailboxPath(imapMailboxStatus.path, session.importImapFolderSyncStates)
 		if (folderSyncState) {
 			const newFolderSyncState = await this.importImapFacade.updateImportImapFolderSyncState(imapMailboxStatus, folderSyncState)
 
-			const index = this.importImapFolderSyncStates.findIndex((folderSyncState) => folderSyncState.path === newFolderSyncState.path)
-			this.importImapFolderSyncStates[index] = newFolderSyncState
+			const index = session.importImapFolderSyncStates.findIndex((folderSyncState) => folderSyncState.path === newFolderSyncState.path)
+			session.importImapFolderSyncStates[index] = newFolderSyncState
 		}
 
 		return Promise.resolve()
 	}
 
-	async onMultipleMails(imapMails: ImapMail[], eventType: AdSyncEventType) {
+	async onMultipleMails(accountSyncStateId: IdTuple, imapMails: ImapMail[], eventType: AdSyncEventType) {
+		const session = this.getSessionOrThrow(accountSyncStateId)
 		if (isEmpty(imapMails)) {
 			return Promise.resolve()
 		}
-		if (this.importImapFolderSyncStates === undefined) {
-			throw new ProgrammingError("onMail event received but importImapFolderSyncStates not initialized!")
-		}
 
-		const folderSyncState = getFolderSyncStateForMailboxPath(getFirstOrThrow(imapMails).belongsToMailbox.path, this.importImapFolderSyncStates)
+		const folderSyncState = getFolderSyncStateForMailboxPath(getFirstOrThrow(imapMails).belongsToMailbox.path, session.importImapFolderSyncStates)
 		const importMailParamsList: ImportMailParams[] = []
 		for (const imapMail of imapMails) {
 			if (folderSyncState) {
-				const deduplicatedAttachments = imapMail.attachments ? await this.performAttachmentDeduplication(imapMail.attachments) : []
+				const deduplicatedAttachments = imapMail.attachments ? await this.performAttachmentDeduplication(session, imapMail.attachments) : []
 				const importMailParams = imapMailToImportMailParams(imapMail, folderSyncState._id, deduplicatedAttachments)
 				// we don't want to import mails that are already imported
 				// CREATE events are also triggered if the mail has been moved or copied
 				const messageId = imapMail.envelope?.messageId
-				if (messageId && !this.importedMessageIds.has(messageId)) {
+				if (messageId && !session.importedMessageIds.has(messageId)) {
 					importMailParamsList.push(importMailParams)
 				}
 			}
@@ -373,7 +356,10 @@ export class ImapImporter implements ImapImportFacade {
 			case AdSyncEventType.CREATE: {
 				this.importMailFacade.importMails(importMailParamsList, folderSyncState?._ownerGroup!).catch((error: Error) => {
 					if (error instanceof SuspensionError) {
-						this.postponeImport(new Date(Date.now() + (error.data ? parseInt(error.data) : DEFAULT_TUTANOTA_SERVER_POSTPONE_TIME)))
+						this.postponeImport(
+							accountSyncStateId,
+							new Date(Date.now() + (error.data ? parseInt(error.data) : DEFAULT_TUTANOTA_SERVER_POSTPONE_TIME)),
+						)
 					} else {
 						//FIXME: Keep this for now as there was no other error warning when failing.
 						console.log("There was some other error while importing...", error)
@@ -392,22 +378,36 @@ export class ImapImporter implements ImapImportFacade {
 		return Promise.resolve()
 	}
 
-	async onPostpone(postponedUntil: number): Promise<void> {
-		await this.postponeImport(new Date(postponedUntil))
+	async onPostpone(accountSyncStateId: IdTuple, postponedUntil: number): Promise<void> {
+		await this.postponeImport(accountSyncStateId, new Date(postponedUntil))
 		return Promise.resolve()
 	}
 
-	async onFinish(downloadedQuota: number): Promise<void> {
-		this.imapImportState = new ImapImportState(ImportState.FINISHED)
-		if (this.importImapAccountSyncState) {
-			await this.importImapFacade.setAllImportImapFolderSyncStatesToFinished(this.importImapAccountSyncState._id)
+	async onFinish(accountSyncStateId: IdTuple, downloadedQuota: number): Promise<void> {
+		const session = this.getSessionOrThrow(accountSyncStateId)
+		session.imapImportState = new ImapImportState(ImportState.FINISHED)
+		if (session.importImapAccountSyncState) {
+			await this.importImapFacade.setAllImportImapFolderSyncStatesToFinished(accountSyncStateId)
 		}
 		return Promise.resolve()
 	}
 
-	onError(imapError: ImapError): Promise<void> {
-		this.imapImportState = new ImapImportState(ImportState.NOT_INITIALIZED)
-		console.error("IMAP error:", imapError)
+	onError(accountSyncStateId: IdTuple, imapError: ImapError): Promise<void> {
+		const session = this.getSessionOrThrow(accountSyncStateId)
+		session.imapImportState = new ImapImportState(ImportState.NOT_INITIALIZED)
+		console.error("IMAP error:", accountSyncStateId, imapError)
 		return Promise.resolve()
+	}
+
+	private getSessionsMapKey(id: IdTuple): string {
+		return id.join("/")
+	}
+
+	private getSessionOrThrow(accountSyncId: IdTuple): ImapImportSession {
+		const session = this.sessions.get(this.getSessionsMapKey(accountSyncId))
+		if (!session) {
+			throw new ProgrammingError(`No active session found for sync ID: ${this.getSessionsMapKey(accountSyncId)}`)
+		}
+		return session
 	}
 }

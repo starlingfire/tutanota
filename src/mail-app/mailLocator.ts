@@ -692,7 +692,7 @@ class MailLocator implements CommonLocator {
 					}
 					await mailLocator.indexerFacade.deleteIndex(userId)
 					if (isDesktop()) {
-						await (await mailLocator.imapImportController()).deleteImport()
+						await (await mailLocator.imapImportController()).pauseImports()
 						await mailLocator.exportFacade.clearExportState(userId)
 					}
 				})

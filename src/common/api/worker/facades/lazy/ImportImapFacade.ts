@@ -176,7 +176,7 @@ export class ImportImapFacade {
 		return await this.entityClient.loadAll(tutanotaTypeRefs.ImportImapAccountSyncStateTypeRef, mailbox.imapAccountSyncStates)
 	}
 
-	async getImportImapAccountSyncStateById(importImapAccountSyncStateId: IdTuple): Promise<tutanotaTypeRefs.ImportImapAccountSyncState | null> {
+	async getImportImapAccountSyncStateById(importImapAccountSyncStateId: IdTuple): Promise<tutanotaTypeRefs.ImportImapAccountSyncState> {
 		return await this.entityClient.load(tutanotaTypeRefs.ImportImapAccountSyncStateTypeRef, importImapAccountSyncStateId)
 	}
 

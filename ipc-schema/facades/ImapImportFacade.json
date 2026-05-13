@@ -9,6 +9,9 @@
 			"doc": "onMailbox IMAP import event.",
 			"arg": [
 				{
+					"accountSyncId": "IdTuple"
+				},
+				{
 					"imapMailbox": "ImapMailbox"
 				},
 				{
@@ -21,6 +24,9 @@
 			"doc": "onMailboxStatus IMAP import event.",
 			"arg": [
 				{
+					"accountSyncId": "IdTuple"
+				},
+				{
 					"imapMailboxStatus": "ImapMailboxStatus"
 				}
 			],
@@ -29,6 +35,9 @@
 		"onMultipleMails": {
 			"doc": "onMultipleMails IMAP import event.",
 			"arg": [
+				{
+					"accountSyncId": "IdTuple"
+				},
 				{
 					"imapMails": "List<ImapMail>"
 				},
@@ -42,6 +51,9 @@
 			"doc": "onPostpone IMAP import event.",
 			"arg": [
 				{
+					"accountSyncId": "IdTuple"
+				},
+				{
 					"postponedUntil": "number"
 				}
 			],
@@ -51,6 +63,9 @@
 			"doc": "onFinish IMAP import event.",
 			"arg": [
 				{
+					"accountSyncId": "IdTuple"
+				},
+				{
 					"downloadedQuota": "number"
 				}
 			],
@@ -59,6 +74,9 @@
 		"onError": {
 			"doc": "onError IMAP import event.",
 			"arg": [
+				{
+					"accountSyncId": "IdTuple"
+				},
 				{
 					"imapError": "ImapError"
 				}

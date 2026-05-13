@@ -6,8 +6,11 @@
 	"doc": "Facade implemented by the native desktop client starting and stopping an IMAP import.",
 	"methods": {
 		"startImport": {
-			"doc": "Start the IMAP import.",
+			"doc": "Start the IMAP import for a specific account.",
 			"arg": [
+				{
+					"accountSyncId": "IdTuple"
+				},
 				{
 					"imapSyncState": "ImapSyncState"
 				}
@@ -24,8 +27,12 @@
 			"ret": "ImapGetMailboxResult"
 		},
 		"stopImport": {
-			"doc": "Stop a running IMAP import.",
-			"arg": [],
+			"doc": "Stop a specific running IMAP import.",
+			"arg": [
+				{
+					"accountSyncId": "IdTuple"
+				}
+			],
 			"ret": "void"
 		}
 	}

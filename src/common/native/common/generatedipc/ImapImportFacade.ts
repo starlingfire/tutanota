@@ -12,30 +12,30 @@ export interface ImapImportFacade {
 	/**
 	 * onMailbox IMAP import event.
 	 */
-	onMailbox(imapMailbox: ImapMailbox, eventType: AdSyncEventType): Promise<void>
+	onMailbox(accountSyncId: IdTuple, imapMailbox: ImapMailbox, eventType: AdSyncEventType): Promise<void>
 
 	/**
 	 * onMailboxStatus IMAP import event.
 	 */
-	onMailboxStatus(imapMailboxStatus: ImapMailboxStatus): Promise<void>
+	onMailboxStatus(accountSyncId: IdTuple, imapMailboxStatus: ImapMailboxStatus): Promise<void>
 
 	/**
 	 * onMultipleMails IMAP import event.
 	 */
-	onMultipleMails(imapMails: ReadonlyArray<ImapMail>, eventType: AdSyncEventType): Promise<void>
+	onMultipleMails(accountSyncId: IdTuple, imapMails: ReadonlyArray<ImapMail>, eventType: AdSyncEventType): Promise<void>
 
 	/**
 	 * onPostpone IMAP import event.
 	 */
-	onPostpone(postponedUntil: number): Promise<void>
+	onPostpone(accountSyncId: IdTuple, postponedUntil: number): Promise<void>
 
 	/**
 	 * onFinish IMAP import event.
 	 */
-	onFinish(downloadedQuota: number): Promise<void>
+	onFinish(accountSyncId: IdTuple, downloadedQuota: number): Promise<void>
 
 	/**
 	 * onError IMAP import event.
 	 */
-	onError(imapError: ImapError): Promise<void>
+	onError(accountSyncId: IdTuple, imapError: ImapError): Promise<void>
 }
