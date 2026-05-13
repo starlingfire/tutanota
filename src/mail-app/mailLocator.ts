@@ -26,7 +26,7 @@ import { SecondFactorHandler } from "../common/misc/2fa/SecondFactorHandler.js"
 import { WebauthnClient } from "../common/misc/2fa/webauthn/WebauthnClient.js"
 import { LoginFacade } from "../base/facades/LoginFacade.js"
 import { LoginController } from "../common/api/main/LoginController.js"
-import { AppHeaderAttrs } from "../ui/Header.js"
+import { AppHeaderAttrs, Header } from "../ui/Header.js"
 import { CustomerFacade } from "../common/api/worker/facades/lazy/CustomerFacade.js"
 import { GiftCardFacade } from "../common/api/worker/facades/lazy/GiftCardFacade.js"
 import { GroupManagementFacade } from "../base/facades/lazy/GroupManagementFacade.js"
@@ -164,7 +164,7 @@ import { NativePushServiceApp } from "../common/native/NativePushServiceApp"
 import { DriveFilePicker } from "../drive-app/drive/view/DriveFilePicker"
 import { ExposedCacheStorage } from "../local-store/CacheStorage"
 import { CALENDAR_MIME_TYPE, MAIL_MIME_TYPES, VCARD_MIME_TYPES } from "../utils/FileConstants"
-import { CalendarEvent, CalendarEventAttendee, Contact, Header, Mail, MailboxProperties } from "@tutao/entities/tutanota"
+import { CalendarEvent, CalendarEventAttendee, Contact, Mail, MailboxProperties } from "@tutao/entities/tutanota"
 import { GroupType } from "@tutao/entities/sys"
 import { ClientModelInfo, ClientTypeModelResolver } from "../instance-pipeline/EntityFunctions"
 
@@ -281,7 +281,7 @@ class MailLocator implements CommonLocator {
 	async appHeaderAttrs(): Promise<AppHeaderAttrs> {
 		return {
 			offlineIndicatorModel: await this.offlineIndicatorViewModel(),
-			newsModel: this.newsModel,
+			newsItemsCount: () => this.newsModel.liveNewsIds.length,
 		}
 	}
 

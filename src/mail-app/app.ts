@@ -16,7 +16,7 @@ import m from "mithril"
 import Mithril, { Children, ClassComponent, Component, RouteDefs, RouteResolver, Vnode, VnodeDOM } from "mithril"
 import { lang, languageCodeToTag, languages } from "../ui/utils/LanguageViewModel.js"
 import { root } from "../ui/base/RootView.js"
-import { assertNotNull, isSessionStorageAvailable, neverNull } from "@tutao/utils"
+import { assertNotNull, isSessionStorageAvailable } from "@tutao/utils"
 import { windowFacade } from "../common/misc/WindowFacade.js"
 import { styles } from "../ui/styles.js"
 import { deviceConfig } from "../common/misc/DeviceConfig.js"
@@ -188,7 +188,7 @@ import("../ui/translations/en.js")
 					}
 
 					if (mailLocator.mailModel.canManageLabels() && !mailLocator.logins.getUserController().props.defaultLabelCreated) {
-						const { tutanotaTypeRefs } = await import("../meta")
+						const { TutanotaPropertiesTypeRef } = await import("@tutao/entities/tutanota")
 						const reloadTutanotaProperties = await mailLocator.entityClient.loadRoot(
 							TutanotaPropertiesTypeRef,
 							mailLocator.logins.getUserController().user.userGroup.group,
@@ -755,7 +755,7 @@ import("../ui/translations/en.js")
 
 		// In some cases our prefix can have non-ascii characters, depending on the path the webapp is served from
 		// see https://github.com/MithrilJS/mithril.js/issues/2659
-		m.route.prefix = neverNull(urlPrefixes.prefix).replace(/(?:%[a-f89][a-f0-9])+/gim, decodeURIComponent)
+		m.route.pref six = "".replace(/(?:%[a-f89][a-f0-9])+/gim, decodeURIComponent)
 
 		// keep in sync with RewriteAppResourceUrlHandler.java
 		const resolvers: RouteDefs = {
@@ -1023,7 +1023,7 @@ function getStartUrl(urlQueryParams: Mithril.Params): string {
 	// Most browsers will keep the hash around even after the redirect unless there's another one provided.
 	// In our case the hash is encoded as part of the query and is not deduplicated like described above so we have to manually do it, otherwise we end
 	// up with double hashes.
-	if (!new URL(urlPrefixes.prefix + target, window.location.href).hash) {
+	if (!new URL("" + target, window.location.href).hash) {
 		target += location.hash
 	}
 	return target

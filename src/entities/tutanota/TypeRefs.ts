@@ -3,14 +3,14 @@ import { create, StrippedEntity } from "../../meta/EntityUtils.js"
 import { default as typeModels } from "./TypeModels.js"
 import * as sysTypeRefs from "../sys/TypeRefs.js"
 
-type Blob = Blob
-type BucketKey = BucketKey
-type BlobReferenceTokenWrapper = BlobReferenceTokenWrapper
-type DateWrapper = DateWrapper
-type StringWrapper = StringWrapper
-type GeneratedIdWrapper = GeneratedIdWrapper
-type IdTupleWrapper = IdTupleWrapper
-type InstanceSessionKey = InstanceSessionKey
+type Blob = sysTypeRefs.Blob
+type BucketKey = sysTypeRefs.BucketKey
+type BlobReferenceTokenWrapper = sysTypeRefs.BlobReferenceTokenWrapper
+type DateWrapper = sysTypeRefs.DateWrapper
+type StringWrapper = sysTypeRefs.StringWrapper
+type GeneratedIdWrapper = sysTypeRefs.GeneratedIdWrapper
+type IdTupleWrapper = sysTypeRefs.IdTupleWrapper
+type InstanceSessionKey = sysTypeRefs.InstanceSessionKey
 
 export const SubfilesTypeRef: TypeRef<Subfiles> = new TypeRef("tutanota", 11)
 
