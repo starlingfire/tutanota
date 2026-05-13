@@ -35,7 +35,7 @@ import { DriveFolderType } from "../../../common/api/worker/facades/lazy/DriveFa
 import { showSnackBar } from "../../../ui/base/SnackBar"
 import Stream from "mithril/stream"
 import { assertNotNull, isNotEmpty } from "@tutao/utils"
-import { handleUncaughtError } from "../../../utils/ErrorHandler"
+import { handleUncaughtError } from "../../../common/misc/ErrorHandler"
 import { MoveItems } from "./DriveMoveItemDialog"
 import { showUpgradeWizardOrSwitchSubscriptionDialog } from "../../../common/misc/SubscriptionDialogs"
 import { MAIL_PREFIX } from "../../../ui/utils/RouteChange"

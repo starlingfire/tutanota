@@ -44,7 +44,7 @@ import { SearchViewModel } from "./search/view/SearchViewModel.js"
 import { ContactViewModel } from "./contacts/view/ContactViewModel.js"
 import { ContactListViewModel } from "./contacts/view/ContactListViewModel.js"
 import { SettingsViewAttrs } from "../common/settings/Interfaces.js"
-import { disableErrorHandlingDuringLogout, handleUncaughtError } from "../utils/ErrorHandler.js"
+import { disableErrorHandlingDuringLogout, handleUncaughtError } from "../common/misc/ErrorHandler.js"
 import { ContactModel } from "../common/contactsFunctionality/ContactModel.js"
 import { UndoModel } from "./UndoModel"
 import { CommonLocator } from "../common/api/main/CommonLocator"
@@ -129,7 +129,7 @@ import("../ui/translations/en.js")
 		await mailLocator.init()
 		initCommonLocator(mailLocator)
 
-		const mainStyles = new MainStyles(mailLocator.themeController)
+		const mainStyles = new MainStyles(mailLocator.themeController, windowFacade)
 		mainStyles.init()
 
 		const { setupNavShortcuts } = await import("../common/misc/NavShortcuts.js")

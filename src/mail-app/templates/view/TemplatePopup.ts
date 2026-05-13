@@ -30,7 +30,7 @@ import { IconButton, IconButtonAttrs } from "../../../ui/base/IconButton.js"
 import { TEMPLATE_LIST_ENTRY_WIDTH, TEMPLATE_POPUP_HEIGHT, TEMPLATE_POPUP_TWO_COLUMN_MIN_WIDTH } from "./TemplateConstants.js"
 
 import { PosRect } from "../../../ui/utils/PosRect"
-import { windowSizeListener } from "../../../ui/utils/WindowUtils"
+import { WindowSizeListener } from "../../../ui/utils/WindowUtils"
 
 type EmailTemplate = EmailTemplate
 
@@ -72,7 +72,7 @@ export class TemplatePopup implements ModalComponent {
 	private _shortcuts: Shortcut[]
 	private _onSelect: (_: string) => void
 	private _initialWindowWidth: number
-	private _resizeListener: windowSizeListener
+	private _resizeListener: WindowSizeListener
 	private _redrawStream: Stream<any>
 	private readonly _templateModel: TemplatePopupModel
 	private readonly _searchBarValue: Stream<string>

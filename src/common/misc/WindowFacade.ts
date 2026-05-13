@@ -5,13 +5,13 @@ import { client } from "../../app-env/boot/ClientDetector"
 import { isSessionStorageAvailable, remove } from "@tutao/utils"
 import { WebsocketConnectivityModel } from "./WebsocketConnectivityModel.js"
 import { LoginController } from "../api/main/LoginController.js"
-import { KeyboardSizeListener, windowSizeListener } from "../../ui/utils/WindowUtils"
+import { KeyboardSizeListener, WindowSizeListener } from "../../ui/utils/WindowUtils"
 import { Dialog } from "../../ui/base/Dialog"
 
 assertMainOrNodeBoot()
 
 export class WindowFacade {
-	private _windowSizeListeners: windowSizeListener[]
+	private _windowSizeListeners: WindowSizeListener[]
 	resizeTimeout: (AnimationFrameID | null) | (TimeoutID | null)
 	windowCloseConfirmation: boolean
 	private _windowCloseListeners: Set<(e: Event) => unknown>
@@ -53,11 +53,11 @@ export class WindowFacade {
 	 * Add a window resize listener with a listenerId
 	 * @param listener Provides the new width and height of the window if the values change.
 	 */
-	addResizeListener(listener: windowSizeListener) {
+	addResizeListener(listener: WindowSizeListener) {
 		this._windowSizeListeners.push(listener)
 	}
 
-	removeResizeListener(listener: windowSizeListener) {
+	removeResizeListener(listener: WindowSizeListener) {
 		remove(this._windowSizeListeners, listener)
 	}
 

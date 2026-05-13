@@ -1,5 +1,4 @@
 import m, { Children, Component, RouteLinkAttrs, Vnode } from "mithril"
-import { handleUncaughtError } from "../../utils/ErrorHandler"
 import { component_size, px } from "../size"
 import type { lazy } from "@tutao/utils"
 import { lazyStringValue, neverNull } from "@tutao/utils"
@@ -9,12 +8,10 @@ import { theme } from "../theme"
 import { styles } from "../styles"
 import type { MaybeTranslation } from "../utils/LanguageViewModel"
 import { lang } from "../utils/LanguageViewModel"
-import { Keys } from "@tutao/app-env"
+import { assertMainOrNode, isDesktop, Keys } from "@tutao/app-env"
 import { isKeyPressed } from "../utils/KeyManager"
 import { DragStartHandler, DropData, DropHandler, DropType } from "./GuiUtils"
-import { assertMainOrNode } from "@tutao/app-env"
 import { fileListToArray } from "../utils/FileUtils.js"
-import { isDesktop } from "@tutao/app-env"
 
 assertMainOrNode()
 export type NavButtonAttrs = {
@@ -205,15 +202,11 @@ export class NavButton implements Component<NavButtonAttrs> {
 		if (!this._isExternalUrl(a.href)) {
 			m.route.set(this._getUrl(a.href))
 
-			try {
-				if (a.click != null) {
-					a.click(event, dom)
-				}
-
-				event.preventDefault()
-			} catch (e) {
-				handleUncaughtError(e)
+			if (a.click != null) {
+				a.click(event, dom)
 			}
+
+			event.preventDefault()
 		}
 	}
 

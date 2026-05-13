@@ -9,6 +9,7 @@ import { goEuropeanBlue } from "./builtinThemes"
 import { DefaultAnimationTime } from "./animation/Animations"
 import { FontIcons } from "./base/icons/FontIcons"
 import type { ThemeController } from "./ThemeController"
+import type { IWindowFacade } from "./IWindowFacade.js"
 
 assertMainOrNode()
 
@@ -38,8 +39,16 @@ export const boxShadowLow = "0px 2px 4px rgb(0, 0, 0, 0.08)"
 const scrollbarWidthHeight = px(18)
 
 export class MainStyles {
-	constructor(private readonly themeController: ThemeController) {}
+	constructor(
+		private readonly themeController: ThemeController,
+		private readonly windowFacade: IWindowFacade,
+	) {}
 	public init() {
+		this.windowFacade.addResizeListener((width: number, height: number) => {
+			styles.bodyWidth = width
+			styles.bodyHeight = height
+		})
+
 		styles.registerStyle("main", () => {
 			const lightTheme = this.themeController.getBaseTheme("light")
 			return {

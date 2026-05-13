@@ -11,7 +11,7 @@ import { AriaLandmarks } from "../AriaUtils.js"
 import { LayerType } from "../base/RootView.js"
 import { assertMainOrNode } from "@tutao/app-env"
 import { client } from "../../app-env/boot/ClientDetector.js"
-import { windowSizeListener } from "../utils/WindowUtils"
+import { WindowSizeListener } from "../utils/WindowUtils"
 
 assertMainOrNode()
 export type GestureInfo = {
@@ -45,7 +45,7 @@ export class ViewSlider implements Component<ViewSliderAttrs> {
 	view: Component<ViewSliderAttrs>["view"]
 	private busy: Promise<unknown>
 	private isModalBackgroundVisible: boolean
-	private readonly resizeListener: windowSizeListener = () => this.updateVisibleBackgroundColumns()
+	private readonly resizeListener: WindowSizeListener = () => this.updateVisibleBackgroundColumns()
 	private readonly handleHistoryEvent = () => {
 		const prev = this.getPreviousColumn()
 		if (prev != null && prev.columnType !== ColumnType.Foreground) {

@@ -1,4 +1,5 @@
 import * as restError from "@tutao/rest-client/error"
+import { isOfflineError } from "@tutao/rest-client/error"
 import { Dialog } from "../../ui/base/Dialog"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { assertMainOrNode, CancelledError, InvalidModelError, isAdminClient, isBrowser, isDesktop } from "@tutao/app-env"
@@ -18,10 +19,8 @@ import { SessionType } from "../../app-env/SessionType.js"
 import { OfflineDbClosedError } from "../api/common/error/OfflineDbClosedError.js"
 import { showRequestPasswordDialog } from "./passwords/PasswordRequestDialog.js"
 import { ServerModelsUnavailableError } from "../../instance-pipeline/ServerModelsUnavailableError"
-import { sysTypeRefs } from "../../meta"
 
 import { Credentials } from "@tutao/network/types"
-import { isOfflineError } from "@tutao/rest-client/error"
 
 assertMainOrNode()
 
@@ -189,7 +188,7 @@ export async function reloginForExpiredSession() {
 	// Fetch old credentials to preserve database key if it's there
 	const oldCredentials = await credentialsProvider.getDecryptedCredentialsByUserId(userId)
 	// we're deleting the outdated user here because before resetSession() the cache is still open and can be modified.
-	await cacheStorage?.deleteIfExists(UserTypeRef, null, userId)
+	await cacheStorage?.deleteIfExists(null, userId)
 	const sessionReset = loginFacade.resetSession()
 	loginDialogActive = true
 

@@ -10,7 +10,7 @@ import { ProgrammingError } from "@tutao/app-env"
 import { windowFacade } from "../../common/misc/WindowFacade.js"
 import { DialogHeaderBarAttrs } from "../base/DialogHeaderBar.js"
 import { lang } from "../utils/LanguageViewModel.js"
-import { windowSizeListener } from "../utils/WindowUtils"
+import { WindowSizeListener } from "../utils/WindowUtils"
 
 type Pages<PageKey extends string> = {
 	[key in PageKey]: {
@@ -255,7 +255,7 @@ class MultiPageDialogViewWrapper implements Component<Props> {
 		})
 	}
 
-	private readonly resizeListener: windowSizeListener = () => {
+	private readonly resizeListener: WindowSizeListener = () => {
 		this.setPageWidth(this.pagesWrapperDomElement)
 		m.redraw()
 	}

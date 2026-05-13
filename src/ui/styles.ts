@@ -1,7 +1,6 @@
 import { Cat, log, timer } from "./utils/Log"
 import { layout_size } from "./size"
 import { assertMainOrNodeBoot, isAdminClient, isTest } from "@tutao/app-env"
-import { windowFacade } from "../common/misc/WindowFacade"
 import { theme } from "./theme"
 import { assertNotNull, neverNull } from "@tutao/utils"
 import { client } from "@tutao/app-env"
@@ -39,11 +38,6 @@ class Styles {
 			this.themeColorMeta.content = theme.surface_container
 			document.head.appendChild(this.themeColorMeta)
 		}
-
-		windowFacade.addResizeListener((width: number, height: number) => {
-			this.bodyWidth = width
-			this.bodyHeight = height
-		})
 	}
 
 	init(themeController: ThemeController) {

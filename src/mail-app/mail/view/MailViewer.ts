@@ -33,7 +33,7 @@ import { createNewContact, isTutaTeamMail } from "../../../common/mailFunctional
 import { getExistingRuleForType } from "../model/MailUtils.js"
 import { SearchToken } from "../../../ui/utils/QueryTokenUtils"
 import { highlightTextInQueryAsChildren } from "../../../ui/TextHighlightViewUtils"
-import { windowSizeListener } from "../../../ui/utils/WindowUtils"
+import { WindowSizeListener } from "../../../ui/utils/WindowUtils"
 import { InboxRuleType, MailSetKind, SpamRuleFieldType, SpamRuleType } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
@@ -71,7 +71,7 @@ export class MailViewer implements Component<MailViewerAttrs> {
 	 */
 	private delayProgressSpinner = true
 
-	private readonly resizeListener: windowSizeListener
+	private readonly resizeListener: WindowSizeListener
 	private resizeObserverViewport: ResizeObserver | null = null // needed to detect orientation change to recreate pinchzoom at the right time
 	private resizeObserverZoomable: ResizeObserver | null = null // needed to recreate pinchzoom e.g. when loading images
 

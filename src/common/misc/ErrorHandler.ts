@@ -3,7 +3,7 @@
  * ErrorHandler is decoupled from ErrorHandlerImpl to reduce boot bundle size.
  */
 import { assertMainOrNodeBoot, isTest } from "@tutao/app-env"
-import { delay } from "./index"
+import { delay } from "@tutao/utils"
 
 assertMainOrNodeBoot()
 
@@ -38,7 +38,7 @@ function produceThrottledFunction<R>(ms: number, fn: () => Promise<R>): () => Pr
  * Throttled error handler. We have issues with error loops when reloading the page in Firefox and this gives browser a break of event
  * loop to be able to reload the page properly.
  * */
-const importErrorHandler = produceThrottledFunction(200, () => import("../common/misc/ErrorHandlerImpl.js"))
+const importErrorHandler = produceThrottledFunction(200, () => import("./ErrorHandlerImpl.js"))
 
 export async function handleUncaughtError(e: Error) {
 	if (isTest()) {

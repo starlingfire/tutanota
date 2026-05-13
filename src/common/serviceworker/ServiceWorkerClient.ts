@@ -1,7 +1,7 @@
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { windowFacade } from "../misc/WindowFacade"
 import m, { Component } from "mithril"
-import { handleUncaughtError } from "../../utils/ErrorHandler"
+import { handleUncaughtError } from "../misc/ErrorHandler"
 import { isNotSupportedError, isSecurityError, objToError } from "../api/common/utils/ErrorUtils.js"
 import { isApp, isDesktop } from "@tutao/app-env"
 
