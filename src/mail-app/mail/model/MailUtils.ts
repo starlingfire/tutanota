@@ -1,11 +1,11 @@
 import { FolderSystem, IndentedFolder } from "../../../common/api/common/mail/FolderSystem.js"
-import { isFolderReadOnly, isSameId, MOVE_SYSTEM_FOLDERS, sortCompareByReverseId, tutanotaTypeRefs } from "../../../meta"
 import { assertNotNull, first } from "@tutao/utils"
 import { MailModel } from "./MailModel.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
-import { MailSetKind, ReplyType, SystemFolderType } from "@tutao/entities/tutanota"
+import { Header, InboxRule, Mail, MailDetails, MailSet, MailSetKind, ReplyType, SystemFolderType, TutanotaProperties } from "@tutao/entities/tutanota"
+import { isSameId, sortCompareByReverseId } from "@tutao/meta"
+import { isFolderReadOnly, MOVE_SYSTEM_FOLDERS } from "../MailUtils"
 
-type MailSet = MailSet
 export type FolderInfo = { level: number; folder: MailSet }
 
 export const enum MoveService {

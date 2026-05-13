@@ -26,6 +26,7 @@ import { isApp, isIOSApp, TUTA_MAIL_APP_STORE_URL, TUTA_MAIL_GOOGLE_PLAY_URL } f
 import { isEmpty, noOp } from "@tutao/utils"
 import { Dialog } from "../../ui/base/Dialog.js"
 import { SupportCategory, SupportTopic } from "@tutao/entities/tutanota"
+import { getCurrentDate } from "../../mail-app/mail/MailUtils"
 
 export type UserSatisfactionDialogPage = "evaluation" | "dissatisfaction" | "androidPlayStore" | "supportTuta" | "suggestion" | "contactSupport"
 

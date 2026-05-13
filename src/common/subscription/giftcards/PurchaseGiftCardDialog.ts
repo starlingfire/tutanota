@@ -16,7 +16,6 @@ import { GiftCardMessageEditorField } from "./GiftCardMessageEditorField"
 import { client } from "../../../app-env/boot/ClientDetector"
 import { count, filterInt, noOp, ofClass } from "@tutao/utils"
 import { formatPrice, PaymentInterval, PriceAndConfigProvider } from "../utils/PriceUtils"
-import { sysServices, sysTypeRefs } from "../../../meta"
 import { UpgradePriceType } from "../FeatureListProvider"
 import { TranslationKeyType } from "../../../ui/utils/TranslationKey.js"
 import { px } from "../../../ui/size"
@@ -24,7 +23,7 @@ import { Icon, IconSize } from "../../../ui/base/Icon"
 import { Icons } from "../../../ui/base/icons/Icons"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { MessageBanner } from "../../../ui/base/MessageBanner"
-import { PaymentMethodType, PlanType } from "@tutao/entities/sys"
+import { GiftCard, GiftCardOption, GiftCardService, GiftCardTypeRef, PaymentMethodType, PlanType } from "@tutao/entities/sys"
 
 class PurchaseGiftCardModel {
 	message = lang.get("defaultGiftCardMessage_msg")
@@ -270,7 +269,7 @@ async function loadGiftCardModel(): Promise<PurchaseGiftCardModel> {
 	}
 
 	const [giftCardInfo, customerInfo] = await Promise.all([
-		locator.serviceExecutor.get(sysServices.GiftCardService, null),
+		locator.serviceExecutor.get(GiftCardService, null),
 		locator.logins.getUserController().loadCustomerInfo(),
 	])
 

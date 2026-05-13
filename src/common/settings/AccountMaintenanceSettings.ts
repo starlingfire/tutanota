@@ -1,7 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { DropDownSelector } from "../../ui/base/DropDownSelector.js"
-import { entityUpdateUtils, GENERATED_MAX_ID, sysTypeRefs } from "../../meta"
 import { ExpandableTable } from "./ExpandableTable.js"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog.js"
 import { SettingsExpander } from "./SettingsExpander.js"
@@ -20,6 +19,20 @@ import * as restError from "@tutao/rest-client/error"
 import { Dialog } from "../../ui/base/Dialog.js"
 import { locator } from "../api/main/CommonLocator.js"
 import { client } from "../../app-env/boot/ClientDetector"
+import {
+	AuditLogEntry,
+	AuditLogEntryTypeRef,
+	createSurveyData,
+	Customer,
+	CustomerInfo,
+	CustomerPropertiesTypeRef,
+	CustomerServerProperties,
+	CustomerTypeRef,
+	GroupInfo,
+	GroupInfoTypeRef,
+} from "@tutao/entities/sys"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../instance-pipeline/EntityUpdateUtils"
+import { GENERATED_MAX_ID } from "@tutao/meta"
 
 export type AccountMaintenanceUpdateNotifier = (updates: ReadonlyArray<EntityUpdateData>) => void
 

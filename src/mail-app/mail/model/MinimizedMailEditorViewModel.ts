@@ -1,9 +1,9 @@
 import type { Dialog } from "../../../ui/base/Dialog"
 import type { SendMailModel } from "../../../common/mailFunctionality/SendMailModel.js"
 import { lastThrow, remove } from "@tutao/utils"
-import { tutanotaTypeRefs } from "../../../meta"
-import { isSameId } from "../../../meta"
 import Stream from "mithril/stream"
+import { Mail } from "@tutao/entities/tutanota"
+import { isSameId } from "@tutao/meta"
 
 export const enum SaveStatusEnum {
 	Saving = 0,

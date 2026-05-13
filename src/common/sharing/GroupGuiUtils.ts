@@ -2,8 +2,7 @@ import type { MaybeTranslation, TranslationKey } from "../../ui/utils/LanguageVi
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { getDefaultGroupName, ShareableGroupType } from "./GroupUtils"
 import type { lazy } from "@tutao/utils"
-import { sysTypeRefs } from "../../meta"
-import { GroupType } from "@tutao/app-env"
+import { GroupType, ReceivedGroupInvitation } from "@tutao/entities/sys"
 
 export type GroupSharingTexts = {
 	readonly groupNameLabel: TranslationKey

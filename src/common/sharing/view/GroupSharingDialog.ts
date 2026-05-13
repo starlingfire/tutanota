@@ -8,7 +8,6 @@ import { Icons } from "../../../ui/base/icons/Icons"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import { ButtonType } from "../../../ui/base/Button.js"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
-import { GroupType, ShareCapability, UpgradePromptType } from "@tutao/app-env"
 import { DropDownSelector } from "../../../ui/base/DropDownSelector.js"
 import * as restError from "@tutao/rest-client/error"
 import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
@@ -28,7 +27,8 @@ import { showPlanUpgradeRequiredDialog } from "../../misc/SubscriptionDialogs.js
 import { getMailAddressDisplayText } from "../../mailFunctionality/SharedMailUtils.js"
 import { IconButtonAttrs } from "../../../ui/base/IconButton.js"
 import { KeyVerificationMismatchError } from "../../../network/error/KeyVerificationMismatchError"
-import { sysTypeRefs } from "../../../meta"
+import { GroupInfo, GroupType } from "@tutao/entities/sys"
+import { ShareCapability, UpgradePromptType } from "@tutao/app-env"
 
 export async function showGroupSharingDialog(groupInfo: GroupInfo, allowGroupNameOverride: boolean) {
 	const groupType = downcast(assertNotNull(groupInfo.groupType))

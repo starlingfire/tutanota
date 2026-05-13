@@ -1,4 +1,3 @@
-import { isSameId, sysTypeRefs, tutanotaTypeRefs } from "../../../meta"
 import m, { Children } from "mithril"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { LegacyTextField } from "../../../ui/base/LegacyTextField.js"
@@ -11,7 +10,6 @@ import { getCapabilityText, getDefaultGroupName, getInvitationGroupType, isTempl
 import { showPlanUpgradeRequiredDialog } from "../../misc/SubscriptionDialogs.js"
 import type { GroupSharingTexts } from "../GroupGuiUtils.js"
 import { getTextsForGroupType } from "../GroupGuiUtils.js"
-import { GroupType, UpgradePromptType } from "@tutao/app-env"
 import { locator } from "../../api/main/CommonLocator.js"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { AlarmInterval } from "../../calendar/date/CalendarUtils.js"
@@ -19,6 +17,10 @@ import { getMailAddressDisplayText } from "../../mailFunctionality/SharedMailUti
 import { serializeAlarmInterval } from "../../api/common/utils/CommonCalendarUtils.js"
 import { ColorPickerView } from "../../../ui/base/colorPicker/ColorPickerView"
 import * as restError from "@tutao/rest-client/error"
+import { GroupType, ReceivedGroupInvitation } from "@tutao/entities/sys"
+import { isSameId } from "@tutao/meta"
+import { createDefaultAlarmInfo, createGroupSettings } from "@tutao/entities/tutanota"
+import { UpgradePromptType } from "@tutao/app-env"
 
 export function showGroupInvitationDialog(invitation: ReceivedGroupInvitation) {
 	const groupType = getInvitationGroupType(invitation)

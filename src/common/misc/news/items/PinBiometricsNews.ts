@@ -1,5 +1,4 @@
 import { NewsListItem } from "../NewsListItem.js"
-import { tutanotaTypeRefs } from "../../../../meta"
 import Mithril from "mithril"
 import m from "mithril"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
@@ -10,6 +9,7 @@ import { CredentialsProvider } from "../../credentials/CredentialsProvider.js"
 import { Dialog } from "../../../../ui/base/Dialog.js"
 import { ExternalLink } from "../../../../ui/base/ExternalLink.js"
 import { isAndroidApp, isIOSApp } from "@tutao/app-env"
+import { NewsId } from "@tutao/entities/tutanota"
 
 const playstoreLink = "https://play.google.com/store/apps/details?id=de.tutao.tutanota"
 const appstoreLink = "https://apps.apple.com/app/tutanota/id922429609"

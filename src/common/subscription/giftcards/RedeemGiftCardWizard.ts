@@ -12,10 +12,9 @@ import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
 import { SignupForm } from "../SignupForm"
 import { UserError } from "../../api/main/UserError"
 import { showUserError } from "../../misc/ErrorHandlerImpl"
-import { elementIdPart, isSameId, sysTypeRefs } from "../../../meta"
 import { locator } from "../../api/main/CommonLocator"
 import { getTokenFromUrl, renderAcceptGiftCardTermsCheckbox, renderGiftCardSvg } from "./GiftCardUtils"
-import { CancelledError } from "@tutao/app-env"
+import { CancelledError, Country } from "@tutao/app-env"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import { getLoginErrorMessage, handleExpectedLoginError } from "../../misc/LoginUtils"
 import { RecoverCodeField } from "../../settings/login/RecoverCodeDialog.js"
@@ -27,15 +26,16 @@ import { SessionType } from "../../../app-env/SessionType.js"
 import * as restError from "@tutao/rest-client/error"
 import { GiftCardFacade } from "../../api/worker/facades/lazy/GiftCardFacade.js"
 import { EntityClient } from "../../../network/EntityClient.js"
-import { countryList } from "@tutao/app-env"
 import { UpgradePriceType } from "../FeatureListProvider"
 import { SecondFactorHandler } from "../../misc/2fa/SecondFactorHandler.js"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { CredentialsInfo } from "../../../native-bridge/common/generatedipc/types/CredentialsInfo.js"
 import { signup } from "../utils/PaymentUtils"
 import { MessageBanner } from "../../../ui/base/MessageBanner"
-import { PaymentMethodType, PlanType } from "@tutao/entities/sys"
+import { AccountingInfo, AccountingInfoTypeRef, CustomerInfoTypeRef, GiftCardRedeemGetReturn, PaymentMethodType, PlanType } from "@tutao/entities/sys"
 import { renderCountryDropdown } from "../../gui/CountryDropdown"
+import { elementIdPart, isSameId } from "@tutao/meta"
+import { getByAbbreviation } from "../../gui/CountryList"
 
 const enum GetCredentialsMethod {
 	Login,
@@ -142,7 +142,7 @@ class RedeemGiftCardModel {
 		}
 	}
 
-	async redeemGiftCard(country: countryList.Country | null): Promise<void> {
+	async redeemGiftCard(country: Country | null): Promise<void> {
 		if (country == null) {
 			throw new UserError("invoiceCountryInfoBusiness_msg")
 		}
@@ -386,13 +386,13 @@ class GiftCardCredentialsPage implements WizardPageN<RedeemGiftCardModel> {
 class RedeemGiftCardPage implements WizardPageN<RedeemGiftCardModel> {
 	private confirmed = false
 	private showCountryDropdown: boolean
-	private country: countryList.Country | null
+	private country: Country | null
 	private dom!: HTMLElement
 
 	constructor({ attrs }: Vnode<GiftCardRedeemAttrs>) {
 		// we expect that the accounting info is actually available by now,
 		// but we optional chain because invoiceCountry is nullable anyway
-		this.country = mapNullable(attrs.data.accountingInfo?.invoiceCountry, countryList.getByAbbreviation)
+		this.country = mapNullable(attrs.data.accountingInfo?.invoiceCountry, getByAbbreviation)
 
 		// if a country is already set, then we don't need to ask for one
 		this.showCountryDropdown = this.country == null

@@ -1,18 +1,25 @@
+import { SpamRuleFieldType, SpamRuleType } from "@tutao/entities/tutanota"
+import {
+	createEmailSenderListElement,
+	Customer,
+	CustomerInfo,
+	CustomerInfoTypeRef,
+	CustomerPropertiesTypeRef,
+	CustomerServerProperties,
+	CustomerServerPropertiesTypeRef,
+	CustomerTypeRef,
+	DomainInfo,
+	GroupType,
+	GroupTypeRef,
+	RejectedSenderTypeRef,
+	UserTypeRef,
+} from "@tutao/entities/sys"
 import m, { Children } from "mithril"
 import { LazyLoaded, neverNull, noOp, ofClass, promiseMap } from "@tutao/utils"
 import { InfoLink, lang } from "../../ui/utils/LanguageViewModel"
 import { getSpamRuleFieldToName, getSpamRuleTypeNameMapping, showAddSpamRuleDialog } from "./AddSpamRuleDialog"
-import { assertMainOrNode, DAY_IN_MILLIS, GroupType, OperationType, UpgradePromptType } from "@tutao/app-env"
-import {
-	entityUpdateUtils,
-	GENERATED_MAX_ID,
-	generatedIdToTimestamp,
-	getElementId,
-	getSpamRuleField,
-	sortCompareByReverseId,
-	sysTypeRefs,
-	timestampToGeneratedId,
-} from "../../meta"
+import { assertMainOrNode, DAY_IN_MILLIS, UpgradePromptType } from "@tutao/app-env"
+import { GENERATED_MAX_ID, generatedIdToTimestamp, getElementId, OperationType, sortCompareByReverseId, timestampToGeneratedId } from "../../meta"
 import stream from "mithril/stream"
 import { formatDateTime } from "../../ui/utils/Formatter"
 import { Dialog } from "../../ui/base/Dialog"
@@ -36,7 +43,8 @@ import { getCustomMailDomains } from "../../common/api/common/utils/CustomerUtil
 import { AccountMaintenanceSettings, AccountMaintenanceUpdateNotifier } from "../../common/settings/AccountMaintenanceSettings.js"
 import type { UpdatableSettingsViewer } from "../../common/settings/Interfaces.js"
 import { ExpandableTable } from "../../common/settings/ExpandableTable.js"
-import { SpamRuleFieldType, SpamRuleType } from "@tutao/entities/tutanota"
+import { getSpamRuleField } from "../mail/MailUtils"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../instance-pipeline/EntityUpdateUtils"
 
 assertMainOrNode()
 // Number of days for that we load rejected senders

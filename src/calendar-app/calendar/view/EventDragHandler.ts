@@ -1,4 +1,3 @@
-import { tutanotaTypeRefs } from "../../../meta"
 import m from "mithril"
 import { getAllDayDateUTC, isAllDayEvent } from "../../../common/api/common/utils/CommonCalendarUtils"
 import { Time } from "../../../common/calendar/date/Time.js"
@@ -9,6 +8,7 @@ import { isKeyPressed, isModifierKeyPressed, Key } from "../../../ui/utils/KeyMa
 import { Keys } from "@tutao/app-env"
 import { EventWrapper } from "./CalendarViewModel"
 import { isAppleDevice } from "@tutao/app-env"
+import { CalendarEvent } from "@tutao/entities/tutanota"
 
 const DRAG_THRESHOLD = 10
 export type MousePos = {

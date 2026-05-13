@@ -69,7 +69,6 @@ import { AllIcons } from "../../../ui/base/Icon.js"
 import { SelectorItemList } from "../../../ui/base/DropDownSelector.js"
 import { DateTime, Duration } from "luxon"
 import { CalendarEventTimes, CalendarViewType, isAllDayEvent } from "../../../common/api/common/utils/CommonCalendarUtils.js"
-import { clone, tutanotaTypeRefs } from "../../../meta"
 import { layout_size } from "../../../ui/size.js"
 import { hslToHex, MAX_HUE_ANGLE } from "../../../ui/base/Color.js"
 import { GroupColors } from "../view/CalendarView.js"
@@ -90,8 +89,9 @@ import { getStartOfTheWeekOffset } from "../../../common/misc/weekOffset"
 import { EventInviteEmailType } from "../view/CalendarNotificationSender.js"
 import { Key } from "../../../ui/utils/KeyManager.js"
 import { IcsCalendarEvent } from "../../../common/calendar/gui/ImportExportUtils.js"
-import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
+import { AdvancedRepeatRule, CalendarAttendeeStatus, CalendarEvent } from "@tutao/entities/tutanota"
 import { AccountType } from "@tutao/entities/sys"
+import { clone } from "@tutao/meta"
 
 export interface IntervalOption {
 	value: number

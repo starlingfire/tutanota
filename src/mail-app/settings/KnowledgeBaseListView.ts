@@ -1,16 +1,15 @@
 import m, { Children } from "mithril"
-import { entityUpdateUtils, isSameId, listIdPart, sysTypeRefs, tutanotaTypeRefs } from "../../meta"
 import { lang } from "../../ui/utils/LanguageViewModel"
-
+import { KnowledgeBaseEntry, KnowledgeBaseEntryTypeRef, TemplateGroupRoot } from "@tutao/entities/tutanota"
+import { Group } from "@tutao/entities/sys"
 import { component_size } from "../../ui/size"
 import { EntityClient } from "../../network/EntityClient"
 import { hasCapabilityOnGroup } from "../../common/sharing/GroupUtils"
-import { ShareCapability } from "@tutao/app-env"
+import { assertMainOrNode, ShareCapability } from "@tutao/app-env"
 import type { LoginController } from "../../common/api/main/LoginController"
 import { ListColumnWrapper } from "../../ui/ListColumnWrapper"
 import { KnowledgeBaseEntryView } from "../knowledgebase/view/KnowledgeBaseEntryView"
 import { memoized, NBSP, noOp } from "@tutao/utils"
-import { assertMainOrNode } from "@tutao/app-env"
 import { SelectableRowContainer, SelectableRowSelectedSetter } from "../../ui/SelectableRowContainer.js"
 import { ListElementListModel } from "../../common/misc/ListElementListModel.js"
 import { listSelectionKeyboardShortcuts, onlySingleSelection, VirtualRow } from "../../ui/base/ListUtils.js"
@@ -26,10 +25,11 @@ import { showKnowledgeBaseEditor } from "./KnowledgeBaseEditor.js"
 import { keyManager } from "../../ui/utils/KeyManager.js"
 import { ListAutoSelectBehavior } from "../../common/misc/DeviceConfig.js"
 import { UpdatableSettingsDetailsViewer, UpdatableSettingsViewer } from "../../common/settings/Interfaces.js"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../instance-pipeline/EntityUpdateUtils"
+import { isSameId, listIdPart } from "@tutao/meta"
 
 assertMainOrNode()
 
-type KnowledgeBaseEntry = KnowledgeBaseEntry
 /**
  *  List that is rendered within the knowledgeBase Settings
  */

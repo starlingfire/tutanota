@@ -3,14 +3,13 @@ import { Dialog, DialogType } from "../../ui/base/Dialog"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import { assertMainOrNode, FeatureType, isApp } from "@tutao/app-env"
 import { HtmlEditor } from "../../ui/editor/HtmlEditor"
-import { tutanotaTypeRefs } from "../../meta"
 import * as restError from "@tutao/rest-client/error"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
 import { downcast, neverNull, ofClass } from "@tutao/utils"
 import { locator } from "../../common/api/main/CommonLocator"
 import { DropDownSelector } from "../../ui/base/DropDownSelector.js"
 import { insertInlineImageB64ClickHandler } from "../../common/mailFunctionality/SharedMailUtils.js"
-import { EmailSignatureType } from "@tutao/entities/tutanota"
+import { EmailSignatureType, TutanotaProperties } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 // signatures can become large, for example if they include a base64 embedded image. we ask for confirmation in such cases

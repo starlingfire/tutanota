@@ -1,8 +1,7 @@
 import { neverNull, promiseMap } from "@tutao/utils"
 import { getGroupInfoDisplayName, getUserGroupMemberships } from "../../network/GroupUtils"
 import { locator } from "../../common/api/main/CommonLocator"
-import { sysTypeRefs } from "../../meta"
-import { GroupType } from "@tutao/app-env"
+import { Customer, GroupInfoTypeRef, GroupType, GroupTypeRef, UserTypeRef } from "@tutao/entities/sys"
 
 /**
  * As users personal mail group infos do not contain name and mail address we use this wrapper to store group ids together with name and mail address.

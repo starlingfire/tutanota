@@ -1,5 +1,3 @@
-import { entityUpdateUtils, haveSameId, isPermanentDeleteAllowedMailSetKind, isSameId, tutanotaTypeRefs } from "../../../meta"
-import { EncryptionAuthStatus, FeatureType, isBrowser, MailAuthenticationStatus, OperationType } from "@tutao/app-env"
 import { EntityClient } from "../../../network/EntityClient"
 import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel.js"
@@ -25,6 +23,7 @@ import { lang } from "../../../ui/utils/LanguageViewModel"
 import { LoginController } from "../../../common/api/main/LoginController"
 import m from "mithril"
 import * as restError from "@tutao/rest-client/error"
+import { isOfflineError } from "@tutao/rest-client/error"
 import { getReferencedAttachments, loadInlineImages, moveMails, moveMailsToSystemFolder, showDownloadProgressDialog } from "./MailGuiUtils"
 import { FileController } from "../../../common/file/FileController"
 import { exportMails } from "../export/Exporter.js"
@@ -36,7 +35,6 @@ import { formatDateTime, urlEncodeHtmlTags } from "../../../ui/utils/Formatter"
 import { UserError } from "../../../common/api/main/UserError"
 import { showUserError } from "../../../common/misc/ErrorHandlerImpl"
 import { LoadingStateTracker } from "../../../common/offline/LoadingState"
-import { ProgrammingError } from "@tutao/app-env"
 import { InitAsResponseArgs } from "../../../common/mailFunctionality/SendMailModel.js"
 import { EventController } from "../../../common/api/main/EventController.js"
 import { WorkerFacade } from "../../../common/api/worker/facades/WorkerFacade.js"
@@ -65,15 +63,26 @@ import { SanitizedFragment } from "../../../ui/utils/HtmlSanitizerInterface"
 import { ArchiveDataType } from "@tutao/entities/sys"
 import {
 	ConversationType,
+	createMailAddress,
+	EncryptedMailAddress,
 	ExternalImageRule,
+	File,
+	Mail,
+	MailAddress,
+	MailDetails,
 	MailMethod,
 	MailPhishingStatus,
 	MailReportType,
+	MailSet,
 	MailSetKind,
 	MailState,
+	MailTypeRef,
 	NewsletterBannerRule,
 } from "@tutao/entities/tutanota"
-import { isOfflineError } from "@tutao/rest-client/error"
+import { isPermanentDeleteAllowedMailSetKind } from "../MailUtils"
+import { haveSameId, isSameId, OperationType } from "@tutao/meta"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "../../../instance-pipeline/EntityUpdateUtils"
+import { EncryptionAuthStatus, FeatureType, isBrowser, MailAuthenticationStatus, ProgrammingError } from "@tutao/app-env"
 
 export const enum ContentBlockingStatus {
 	Block = "0",

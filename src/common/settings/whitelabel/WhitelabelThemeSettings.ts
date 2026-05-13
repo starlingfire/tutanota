@@ -12,7 +12,7 @@ import { showFileChooser } from "../../file/FileController.js"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { ButtonSize } from "../../../ui/base/ButtonSize.js"
 import type { WhitelabelThemeGenerator } from "../../../ui/WhitelabelThemeGenerator"
-import { sysTypeRefs } from "../../../meta"
+import { DomainInfo, WhitelabelConfig } from "@tutao/entities/sys"
 import { ThemeCustomizations } from "../../../ui/WhitelabelCustomizations"
 
 export type WhitelabelData = {

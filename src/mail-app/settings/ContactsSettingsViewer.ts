@@ -1,17 +1,18 @@
 import m, { Child, Children } from "mithril"
-import { assertMainOrNode, isApp, OperationType } from "@tutao/app-env"
 import { lang } from "../../ui/utils/LanguageViewModel"
 import type { DropDownSelectorAttrs } from "../../ui/base/DropDownSelector.js"
 import { DropDownSelector } from "../../ui/base/DropDownSelector.js"
 import { locator } from "../../common/api/main/CommonLocator.js"
-import { FeatureType } from "@tutao/app-env"
-import { entityUpdateUtils, tutanotaTypeRefs } from "../../meta"
+import { assertMainOrNode, FeatureType, isApp } from "@tutao/app-env"
 import { Button, ButtonType } from "../../ui/base/Button.js"
 import { Dialog } from "../../ui/base/Dialog.js"
 import { mailLocator } from "../mailLocator.js"
 import { UpdatableSettingsViewer } from "../../common/settings/Interfaces.js"
 import { assert } from "@tutao/utils"
 import { CURRENT_PRIVACY_VERSION, renderTermsAndConditionsButton, TermsSection } from "../../common/subscription/TermsAndConditions"
+import { TutanotaProperties, TutanotaPropertiesTypeRef } from "@tutao/entities/tutanota"
+import { EntityUpdateData, isUpdateForTypeRef } from "../../instance-pipeline/EntityUpdateUtils"
+import { OperationType } from "@tutao/meta"
 
 assertMainOrNode()
 

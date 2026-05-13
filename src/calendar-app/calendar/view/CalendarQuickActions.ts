@@ -11,9 +11,9 @@ import { showNotAvailableForFreeDialog } from "../../../common/misc/Subscription
 import { type CalendarProperties, showCreateEditCalendarDialog } from "../gui/EditCalendarDialog"
 import { CalendarType } from "../../../common/calendar/date/CalendarUtils"
 import { Dialog } from "../../../ui/base/Dialog"
-import { tutanotaTypeRefs } from "../../../meta"
 import { QuickAction } from "../../../common/misc/quickactions/QuickActionsModel"
 import { UpgradePromptType } from "@tutao/app-env"
+import { CalendarEvent, Mail, MailboxProperties } from "@tutao/entities/tutanota"
 
 export async function quickCalendarActions(
 	router: Router,

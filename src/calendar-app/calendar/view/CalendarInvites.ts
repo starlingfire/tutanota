@@ -1,5 +1,4 @@
 import { parseCalendarFile } from "../../../common/calendar/gui/CalendarImporter.js"
-import { clone, DataFile, getAsEnumValue, Recipient, RecipientList, tutanotaTypeRefs } from "../../../meta"
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import { assert, assertNotNull, filterInt, Require } from "@tutao/utils"
 import { CalendarNotificationSender } from "./CalendarNotificationSender.js"
@@ -17,8 +16,20 @@ import { RecipientField } from "../../../common/mailFunctionality/SharedMailUtil
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { IcsCalendarEvent, makeCalendarEventFromIcsCalendarEvent } from "../../../common/calendar/gui/ImportExportUtils"
 import { CalendarEventUidIndexEntry } from "../../../common/api/worker/facades/lazy/CalendarFacade"
-import { CalendarAttendeeStatus, CalendarMethod, ConversationType } from "@tutao/entities/tutanota"
-
+import {
+	CalendarAttendeeStatus,
+	CalendarEvent,
+	CalendarEventAttendee,
+	CalendarMethod,
+	ConversationType,
+	DataFile,
+	File,
+	Mail,
+	MailboxProperties,
+	Recipient,
+	RecipientList,
+} from "@tutao/entities/tutanota"
+import { clone, getAsEnumValue } from "@tutao/meta"
 // not picking the status directly from CalendarEventAttendee because it's a NumberString
 export type Guest = Recipient & { status: CalendarAttendeeStatus }
 

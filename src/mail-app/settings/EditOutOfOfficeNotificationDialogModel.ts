@@ -1,4 +1,3 @@
-import { tutanotaTypeRefs } from "../../meta"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { getDayShifted, getStartOfDay, getStartOfNextDay, ofClass } from "@tutao/utils"
@@ -13,7 +12,13 @@ import { IServiceExecutor } from "../../network/ServiceRequest.js"
 
 import { getAvailablePlansWithAutoResponder } from "../../common/subscription/utils/SubscriptionUtils.js"
 
-import { OutOfOfficeNotificationMessageType } from "@tutao/entities/tutanota"
+import {
+	createOutOfOfficeNotification,
+	createOutOfOfficeNotificationMessage,
+	OutOfOfficeNotification,
+	OutOfOfficeNotificationMessage,
+	OutOfOfficeNotificationMessageType,
+} from "@tutao/entities/tutanota"
 
 export const enum RecipientMessageType {
 	EXTERNAL_TO_EVERYONE = 0,
