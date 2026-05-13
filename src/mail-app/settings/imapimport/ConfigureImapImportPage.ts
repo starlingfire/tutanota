@@ -44,10 +44,11 @@ export class ConfigureImapImportPage implements WizardPageN<ImapImportData> {
 	private folderSystem: FolderSystem = new FolderSystem([])
 	private titleSectionParams = {
 		icon: Icons.GearWheelFilled,
-		iconOptions: { color: theme.on_surface_variant },
+		iconOptions: { color: theme.on_surface_variant, class: "icon-progress" },
 		subTitle: lang.getTranslationText("imapSyncConfigInfo_msg"),
 	}
 	private shouldDisplayHover: boolean = false
+	private successfullyLoadedMailboxes: boolean = false
 	private hoverPosition: { left: number; top: number } = { left: 0, top: 0 }
 
 	oncreate(vnode: VnodeDOM<WizardPageAttrs<ImapImportData>>) {
@@ -72,6 +73,8 @@ export class ConfigureImapImportPage implements WizardPageN<ImapImportData> {
 		if (imapMailboxResult.result) {
 			this.imapMailboxes.push(...imapMailboxResult.result)
 			this.imapMailboxesToTutaFolders = await this.controller.constructImapMailboxesToTutaFoldersMap(imapMailboxResult.result)
+			this.successfullyLoadedMailboxes = true
+			this.titleSectionParams.iconOptions.class = ""
 		} else if (imapMailboxResult.error) {
 			// TODO: Perhaps we can remove this
 			if (imapMailboxResult.error.cause !== ImapErrorCause.LIST_MAILBOX_FAILED) {
@@ -79,7 +82,7 @@ export class ConfigureImapImportPage implements WizardPageN<ImapImportData> {
 			}
 			this.titleSectionParams = {
 				icon: Icons.FailureFilled,
-				iconOptions: { color: theme.error },
+				iconOptions: { color: theme.error, class: "" },
 				subTitle: lang.getTranslation("imapImportMailBoxListFailure_msg", {
 					"{error}": imapMailboxResult.error.error,
 				}).text,
@@ -99,7 +102,7 @@ export class ConfigureImapImportPage implements WizardPageN<ImapImportData> {
 		const isLabelCorrectlySet =
 			!data.addLabelToImportedMails ||
 			(data.imapSyncLabelData !== null && data.imapSyncLabelData.name !== "" && isValidCSSHexColor(data.imapSyncLabelData.color))
-		const shouldAllowContinuing = isFolderMappingCompleted && isLabelCorrectlySet
+		const shouldAllowContinuing = isFolderMappingCompleted && isLabelCorrectlySet && this.successfullyLoadedMailboxes
 
 		return m(".mt-24", [
 			this.shouldDisplayHover

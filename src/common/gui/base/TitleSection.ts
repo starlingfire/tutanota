@@ -4,7 +4,7 @@ import { Card } from "./Card"
 
 export type SettingsTitleSectionAttrsType = {
 	icon?: AllIcons
-	iconOptions?: { color: string }
+	iconOptions?: { color: string; class?: string }
 	title: string
 	subTitle: Children
 	style?: Record<string, any>
@@ -30,6 +30,7 @@ export class TitleSection implements Component<SettingsTitleSectionAttrsType> {
 						? m(Icon, {
 								icon: attrs.icon,
 								size: IconSize.PX64,
+								class: attrs.iconOptions?.class,
 								style: {
 									fill: attrs.iconOptions?.color,
 								},
