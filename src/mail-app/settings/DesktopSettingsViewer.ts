@@ -21,6 +21,7 @@ import { MoreInfoLink } from "../../common/misc/news/MoreInfoLink.js"
 import { UpdatableSettingsViewer } from "../../common/settings/Interfaces.js"
 import { MailExportMode } from "../../common/mailFunctionality/SharedMailUtils.js"
 import { ifAllowedTutaLinks } from "../../common/gui/base/TutaLinkUtils"
+import { SpellcheckLanguageDialog } from "../../ui/dialogs/SpellcheckLanguageDialog"
 
 assertMainOrNode()
 
@@ -42,6 +43,7 @@ export class DesktopSettingsViewer implements UpdatableSettingsViewer {
 	private readonly mailExportMode: Stream<MailExportMode>
 	private isPathDialogOpen: boolean = false
 	private offlineStorageValue: Stream<boolean>
+	private spellCheckLanguageDialog: SpellcheckLanguageDialog
 
 	constructor() {
 		this.isDefaultMailtoHandler = stream<boolean | null>(false)
@@ -54,6 +56,7 @@ export class DesktopSettingsViewer implements UpdatableSettingsViewer {
 		this.updateAvailable = stream<boolean>(false)
 		this.mailExportMode = stream<MailExportMode>("msg") // msg is just a dummy value here, it will be overwritten in requestDesktopConfig
 		this.offlineStorageValue = stream<boolean>(false)
+		this.spellCheckLanguageDialog = new SpellcheckLanguageDialog(locator.desktopSettingsFacade)
 	}
 
 	oninit() {
@@ -132,7 +135,7 @@ export class DesktopSettingsViewer implements UpdatableSettingsViewer {
 		}
 		const editSpellcheckLanguageButtonAttrs: IconButtonAttrs = {
 			title: "checkSpelling_action",
-			click: () => showSpellcheckLanguageDialog().then((newLabel) => this.spellCheckLang(newLabel)),
+			click: () => this.spellCheckLanguageDialog.showSpellcheckLanguageDialog().then((newLabel) => this.spellCheckLang(newLabel)),
 			icon: Icons.PenFilled,
 			size: ButtonSize.Compact,
 		}
@@ -279,7 +282,7 @@ export class DesktopSettingsViewer implements UpdatableSettingsViewer {
 				locator.desktopSettingsFacade.getBooleanConfigValue(DesktopConfigKey.showAutoUpdateOption),
 				locator.desktopSettingsFacade.getBooleanConfigValue(DesktopConfigKey.enableAutoUpdate),
 				locator.desktopSettingsFacade.getStringConfigValue(DesktopConfigKey.mailExportMode),
-				getCurrentSpellcheckLanguageLabel(),
+				this.spellCheckLanguageDialog.getCurrentSpellcheckLanguageLabel(),
 			],
 		)
 		const { isMailtoHandler, isAutoLaunchEnabled, isIntegrated, isUpdateAvailable } = integrationInfo
