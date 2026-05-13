@@ -1,5 +1,4 @@
 import { FontIcons } from "../../../ui/base/icons/FontIcons"
-import { getMailFolderType } from "../../../meta"
 import { formatTimeOrDateOrYesterday } from "../../../ui/utils/Formatter.js"
 import m, { Children } from "mithril"
 import Badge from "../../../ui/base/Badge"
@@ -29,7 +28,8 @@ import { getFolderName } from "../model/MailUtils"
 import { client } from "../../../app-env/boot/ClientDetector"
 import { isTutaTeamMail } from "../../../common/mailFunctionality/SharedMailUtils"
 import { isEditableDraft } from "../model/MailChecks"
-import { MailSetKind, ReplyType } from "@tutao/entities/tutanota"
+import { Mail, MailSet, MailSetKind, ReplyType } from "@tutao/entities/tutanota"
+import { getMailFolderType } from "../MailUtils"
 
 const iconMap: Record<MailSetKind, string> = {
 	[MailSetKind.CUSTOM]: FontIcons.FolderFilled,

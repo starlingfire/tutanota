@@ -7,7 +7,6 @@ import { Icons } from "../../ui/base/icons/Icons"
 import { createDropdown, DropdownButtonAttrs } from "../../ui/base/Dropdown.js"
 import type { Language } from "../../ui/utils/LanguageViewModel"
 import { lang } from "../../ui/utils/LanguageViewModel"
-import {} from "../../meta"
 import { getLanguageName, TemplateEditorModel } from "./TemplateEditorModel"
 import { locator } from "../../common/api/main/CommonLocator"
 import { showUserError } from "../../common/misc/ErrorHandlerImpl"
@@ -16,6 +15,7 @@ import { HtmlEditor } from "../../ui/editor/HtmlEditor"
 import { ofClass } from "@tutao/utils"
 import { IconButton } from "../../ui/base/IconButton.js"
 import { ButtonSize } from "../../ui/base/ButtonSize.js"
+import { EmailTemplate, TemplateGroupRoot } from "@tutao/entities/tutanota"
 
 /**
  * Creates an Editor Popup in which you can create a new template or edit an existing one

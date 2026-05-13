@@ -13,14 +13,14 @@ import { isApp, isBrowser, isDesktop, Keys, Mode, PresentableKeyVerificationStat
 import { copyToClipboard } from "../../ui/utils/ClipboardUtils"
 import { px } from "../../ui/size"
 import { createLogFile } from "../api/common/Logger.js"
-import { DataFile, monitorServices, monitorTypeRefs, RecipientType } from "../../meta"
 import { convertTextToHtml } from "../../ui/utils/Formatter.js"
-import { ErrorReportClientType } from "../../app-env/boot/ClientConstants.js"
-import { client } from "../../app-env/boot/ClientDetector.js"
+import { ErrorReportClientType } from "@tutao/app-env"
+import { client } from "@tutao/app-env"
 import { BubbleButton } from "../../ui/base/buttons/BubbleButton.js"
 import { getTimeZone } from "../calendar/date/CalendarUtils.js"
-import { ConversationType, MailMethod } from "@tutao/entities/tutanota"
+import { ConversationType, DataFile, MailMethod, RecipientType } from "@tutao/entities/tutanota"
 import { AccountType } from "@tutao/entities/sys"
+import { createErrorReportData, createErrorReportFile, createReportErrorIn, ReportErrorService } from "@tutao/entities/monitor"
 
 type FeedbackContent = {
 	message: string
@@ -343,8 +343,8 @@ async function sendToServer(error: ErrorInfo, userMessage: string | null, logs: 
 
 	const clientType = getReportingClientType()
 
-	const errorData = monitorTypeRefs.createReportErrorIn({
-		data: monitorTypeRefs.createErrorReportData({
+	const errorData = createReportErrorIn({
+		data: createErrorReportData({
 			clientType,
 			appVersion: env.versionNumber,
 			userId: locator.logins.getUserController().userId,
@@ -357,13 +357,13 @@ async function sendToServer(error: ErrorInfo, userMessage: string | null, logs: 
 		}),
 		files: logs.map((log) => {
 			const stringData = uint8ArrayToString("utf-8", log.data)
-			return monitorTypeRefs.createErrorReportFile({
+			return createErrorReportFile({
 				name: log.name,
 				content: stringData,
 			})
 		}),
 	})
-	await locator.serviceExecutor.post(monitorServices.ReportErrorService, errorData)
+	await locator.serviceExecutor.post(ReportErrorService, errorData)
 }
 
 function prepareFeedbackContent(error: ErrorInfo, loggedIn: boolean): FeedbackContent {

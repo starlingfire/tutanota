@@ -1,5 +1,6 @@
 import {} from "../../../../meta"
 import { isNotNull } from "@tutao/utils"
+import { CalendarEvent, Contact } from "@tutao/entities/tutanota"
 
 /**
  * makes decisions about which operations are available from the popup and knows how to implement them depending on the event's type.

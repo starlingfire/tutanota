@@ -1,10 +1,19 @@
 import { EntityClient } from "../../network/EntityClient"
 import { deduplicate, LazyLoaded, localeCompare, noOp, ofClass } from "@tutao/utils"
+import type Stream from "mithril/stream"
 import stream from "mithril/stream"
-import Stream from "mithril/stream"
 import * as restError from "@tutao/rest-client/error"
 import { UserError } from "../../common/api/main/UserError"
-import { clone } from "../../meta"
+import {
+	createKnowledgeBaseEntry,
+	createKnowledgeBaseEntryKeyword,
+	EmailTemplate,
+	EmailTemplateTypeRef,
+	KnowledgeBaseEntry,
+	KnowledgeBaseEntryKeyword,
+	TemplateGroupRoot,
+} from "@tutao/entities/tutanota"
+import { clone } from "@tutao/meta"
 
 export class KnowledgeBaseEditorModel {
 	title: Stream<string>

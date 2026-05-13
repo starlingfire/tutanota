@@ -1,4 +1,3 @@
-import { isSameId } from "../../meta"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { EventController } from "../api/main/EventController.js"
@@ -7,10 +6,21 @@ import { LoginController } from "../api/main/LoginController.js"
 import { assertNotNull, lazyMemoized, newPromise, ofClass } from "@tutao/utils"
 import { getEnabledMailAddressesWithUser } from "./SharedMailUtils.js"
 import * as restError from "@tutao/rest-client/error"
-
+import { isSameId, OperationType } from "@tutao/meta"
+import { EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "@tutao/instance-pipeline"
+import {
+	createMailAddressProperties,
+	createMailboxProperties,
+	MailBox,
+	MailboxGroupRoot,
+	MailboxGroupRootTypeRef,
+	MailboxProperties,
+	MailboxPropertiesTypeRef,
+	MailBoxTypeRef,
+} from "@tutao/entities/tutanota"
+import { Group, GroupInfo, GroupInfoTypeRef, GroupMembership, GroupTypeRef } from "@tutao/entities/sys"
 import m from "mithril"
 import { ProgrammingError } from "@tutao/app-env"
-import {} from "@tutao/app-env"
 
 export type MailboxDetail = {
 	mailbox: MailBox

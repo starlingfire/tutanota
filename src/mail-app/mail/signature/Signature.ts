@@ -1,10 +1,9 @@
 import { InfoLink, lang } from "../../../ui/utils/LanguageViewModel"
-import {} from "../../../meta"
 import { getHtmlSanitizer } from "../../../common/gui/utils/HtmlSanitizer"
 import type { LoginController } from "../../../common/api/main/LoginController"
 import { assertMainOrNode } from "@tutao/app-env"
 import { LINE_BREAK } from "../../../common/mailFunctionality/SharedMailUtils.js"
-import { EmailSignatureType } from "@tutao/entities/tutanota"
+import { EmailSignatureType, TutanotaProperties } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

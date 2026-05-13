@@ -2,7 +2,7 @@ import { LanguageViewModel, TranslationKey } from "../../ui/utils/LanguageViewMo
 import { CCViewModel } from "./SimplifiedCreditCardInput.js"
 import { isValidCreditCardNumber } from "../../utils/FormatUtils.js"
 import { typedValues } from "@tutao/utils"
-import {} from "../../meta"
+import { createCreditCard, CreditCard } from "@tutao/entities/sys"
 
 // we're using string values to make it easy to iterate all card types
 export enum CardType {

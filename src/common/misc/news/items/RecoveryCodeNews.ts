@@ -1,6 +1,5 @@
 import { NewsListItem } from "../NewsListItem.js"
-import m, { Children } from "mithril"
-import {} from "../../../../meta"
+import { NewsId } from "@tutao/entities/tutanota"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { Button, ButtonType } from "../../../../ui/base/Button.js"
 import { NewsModel } from "../NewsModel.js"
@@ -13,6 +12,7 @@ import { progressIcon } from "../../../../ui/base/Icon.js"
 import { showRequestPasswordDialog } from "../../passwords/PasswordRequestDialog.js"
 import { RecoverCodeFacade } from "../../../../base/facades/lazy/RecoverCodeFacade.js"
 import { daysToMillis, isApp } from "@tutao/app-env"
+import m, { Children } from "mithril"
 
 /**
  * News item that informs admin users about their recovery code.

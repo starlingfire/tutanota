@@ -1,3 +1,5 @@
+import { AdvancedRepeatRule, CalendarEvent, CalendarRepeatRule, createAdvancedRepeatRule } from "@tutao/entities/tutanota"
+import { createDateWrapper, createRepeatRule, RepeatRule } from "@tutao/entities/sys"
 import {
 	CalendarEventTimes,
 	getAllDayDateUTC,
@@ -21,7 +23,7 @@ import {
 	incrementByRepeatPeriod,
 } from "../../../../common/calendar/date/CalendarUtils.js"
 import { assertNotNull, filterInt, incrementDate, noOp, TIMESTAMP_ZERO_YEAR } from "@tutao/utils"
-import { clone, Stripped } from "../../../../meta"
+import { clone, Stripped } from "@tutao/meta"
 import { EndType, RepeatPeriod, Weekday } from "@tutao/app-env"
 import { UserError } from "../../../../common/api/main/UserError.js"
 import m from "mithril"
@@ -30,7 +32,6 @@ export type CalendarEventWhenModelResult = CalendarEventTimes & {
 	repeatRule: CalendarRepeatRule | null
 }
 
-type AdvancedRepeatRule = AdvancedRepeatRule
 /*
  * start, end, repeat, exclusions, reschedulings
  */

@@ -1,5 +1,4 @@
 import { NewsListItem } from "../NewsListItem.js"
-import {} from "../../../../meta"
 import m, { Children } from "mithril"
 import { NewsModel } from "../NewsModel.js"
 import { NativePushServiceApp } from "../../../native/NativePushServiceApp.js"
@@ -9,6 +8,7 @@ import { Button, ButtonType } from "../../../../ui/base/Button.js"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { NotificationContentSelector } from "../../../../mail-app/settings/NotificationContentSelector.js"
 import { isApp } from "@tutao/app-env"
+import { NewsId } from "@tutao/entities/tutanota"
 
 export class RichNotificationsNews implements NewsListItem {
 	private notificationMode: ExtendedNotificationMode | null = null

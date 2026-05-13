@@ -1,5 +1,4 @@
 import type { MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
-import { DataFile, elementIdPart, getIdOfInstance, getIds, getMailFolderType, isSameId, SimpleMoveMailTarget } from "../../../meta"
 import * as restError from "@tutao/rest-client/error"
 import { Dialog } from "../../../ui/base/Dialog"
 import { AllIcons } from "../../../ui/base/Icon"
@@ -19,7 +18,7 @@ import {
 	noOp,
 	promiseMap,
 } from "@tutao/utils"
-import { EncryptionAuthStatus, isApp, isDesktop, MailAuthenticationStatus, ProgrammingError, secondsToMillis } from "@tutao/app-env"
+import { CancelledError, EncryptionAuthStatus, isApp, isDesktop, MailAuthenticationStatus, ProgrammingError, secondsToMillis } from "@tutao/app-env"
 import { getReportConfirmation } from "./MailReportDialog"
 import { lang, Translation } from "../../../ui/utils/LanguageViewModel"
 import { DownloadReturn, FileController, handleDownloadErrors } from "../../../common/file/FileController"
@@ -53,18 +52,16 @@ import { getDetachedDropdownBounds } from "../../../ui/base/GuiUtils"
 import { DownloadListener, TransferProgressDispatcher } from "../../../common/api/main/TransferProgressDispatcher"
 import stream from "mithril/stream"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
-import { CancelledError } from "@tutao/app-env"
 import { LabelsPopupViewModel } from "./LabelsPopupViewModel"
 import m from "mithril"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel"
 import { ContactSelectionDialogAttrs } from "../../contacts/view/ContactSelectionDialog"
-
 import { PosRect } from "../../../ui/utils/PosRect"
-import { MailReportType, MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
+import { Contact, DataFile, File, Mail, MailReportType, MailSet, MailSetKind, MovedMails, SystemFolderType } from "@tutao/entities/tutanota"
 import { TransferId } from "../../../entities/drive/Utils"
+import { elementIdPart, getIds, isSameId } from "@tutao/meta"
+import { getMailFolderType, SimpleMoveMailTarget } from "../MailUtils"
 
-type Mail = Mail
-type MailSet = MailSet
 const UNDO_SNACKBAR_SHOW_TIME = secondsToMillis(10)
 
 /**

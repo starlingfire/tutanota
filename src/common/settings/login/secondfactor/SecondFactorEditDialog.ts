@@ -1,5 +1,5 @@
 import { showProgressDialog } from "../../../../ui/dialogs/ProgressDialog.js"
-import { isApp, SecondFactorType } from "@tutao/app-env"
+import { isApp, ProgrammingError, SecondFactorType } from "@tutao/app-env"
 import type { DropDownSelectorAttrs } from "../../../../ui/base/DropDownSelector.js"
 import { DropDownSelector } from "../../../../ui/base/DropDownSelector.js"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
@@ -15,14 +15,13 @@ import { assertNotNull, LazyLoaded } from "@tutao/utils"
 import { locator } from "../../../api/main/CommonLocator.js"
 import * as RecoverCodeDialog from "../RecoverCodeDialog.js"
 import { EntityClient } from "../../../../network/EntityClient.js"
-import { ProgrammingError } from "@tutao/app-env"
 import { IconButton, IconButtonAttrs } from "../../../../ui/base/IconButton.js"
 import { ButtonSize } from "../../../../ui/base/ButtonSize.js"
 import { NameValidationStatus, SecondFactorEditModel, SecondFactorTypeToNameTextId, VerificationStatus } from "./SecondFactorEditModel.js"
 import { UserError } from "../../../api/main/UserError.js"
 import * as restError from "@tutao/rest-client/error"
-import {} from "../../../../meta"
 import { PrimaryButton } from "../../../../ui/base/buttons/VariantButtons.js"
+import { User } from "@tutao/entities/sys"
 
 export interface SecondFactorEditDialogAttrs {
 	allowCancel?: boolean

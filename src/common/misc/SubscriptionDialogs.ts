@@ -5,9 +5,8 @@ import type { ClickHandler } from "../../ui/base/GuiUtils"
 import { locator } from "../api/main/CommonLocator"
 import type { UserController } from "../api/main/UserController.js"
 import { GENERATED_MAX_ID } from "../../meta"
-import { Const, UpgradePromptType } from "@tutao/app-env"
-import { ProgrammingError } from "@tutao/app-env"
-import { AvailablePlanType, NewBusinessPlans, NewPaidPlans, NewPersonalPlans, PlanType } from "@tutao/entities/sys"
+import { Const, ProgrammingError, UpgradePromptType } from "@tutao/app-env"
+import { AvailablePlanType, BookingTypeRef, NewBusinessPlans, NewPaidPlans, NewPersonalPlans, PlanType } from "@tutao/entities/sys"
 
 let upgradeDialogShowing = false
 

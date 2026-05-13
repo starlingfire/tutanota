@@ -1,3 +1,4 @@
+import { createPushIdentifier, User } from "@tutao/entities/sys"
 import { showNotAvailableForFreeDialog } from "../../common/misc/SubscriptionDialogs.js"
 import { Dialog } from "../../ui/base/Dialog.js"
 import { lang, type TranslationKey } from "../../ui/utils/LanguageViewModel.js"
@@ -5,11 +6,9 @@ import m from "mithril"
 import { LegacyTextField, LegacyTextFieldType } from "../../ui/base/LegacyTextField.js"
 import { assertNotNull } from "@tutao/utils"
 import { getCleanedMailAddress } from "../../common/misc/parsing/MailAddressParser.js"
-import { PushServiceType, UpgradePromptType } from "@tutao/app-env"
+import { AppType, PushServiceType, UpgradePromptType } from "@tutao/app-env"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog.js"
 import { LoginController } from "../../common/api/main/LoginController.js"
-import {} from "../../meta"
-import { AppType } from "@tutao/app-env"
 import { EntityClient } from "../../network/EntityClient"
 
 export class AddNotificationEmailDialog {

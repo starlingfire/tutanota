@@ -1,11 +1,19 @@
 import type { Language, LanguageCode, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { lang, languageByCode, languages } from "../../ui/utils/LanguageViewModel"
-import { clone, getElementId, isSameId } from "../../meta"
 import { difference, downcast, getFirstOrThrow, remove } from "@tutao/utils"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import type { EntityClient } from "../../network/EntityClient"
 import { UserError } from "../../common/api/main/UserError"
+import { clone, getElementId, isSameId } from "@tutao/meta"
+import {
+	createEmailTemplate,
+	createEmailTemplateContent,
+	EmailTemplate,
+	EmailTemplateContent,
+	EmailTemplateTypeRef,
+	TemplateGroupRoot,
+} from "@tutao/entities/tutanota"
 
 export class TemplateEditorModel {
 	template: EmailTemplate

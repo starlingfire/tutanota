@@ -12,7 +12,6 @@ import * as notificationOverlay from "../../ui/base/NotificationOverlay"
 import { ButtonType } from "../../ui/base/Button.js"
 import { Dialog } from "../../ui/base/Dialog"
 import {
-	CloseEventBusOption,
 	Const,
 	CredentialEncryptionMode,
 	FeatureType,
@@ -45,6 +44,9 @@ import { showRequestPasswordDialog } from "../misc/passwords/PasswordRequestDial
 import { LoginFacade } from "../../base/facades/LoginFacade"
 import { LoggedInEvent } from "../../native-bridge/common/PostLoginAction.js"
 import { getHourCycle } from "../settings/AppearanceSettingsViewer"
+import { createReceiveInfoServiceData, OutOfOfficeNotification, ReceiveInfoService } from "@tutao/entities/tutanota"
+import { createCustomerProperties, SecondFactorTypeRef } from "@tutao/entities/sys"
+import { CloseEventBusOption } from "../../network/Constants"
 
 /**
  * This is a collection of all things that need to be initialized/global state to be set after a user has logged in successfully.
@@ -170,7 +172,7 @@ export class PostLoginActions implements PostLoginAction {
 			const receiveInfoData = createReceiveInfoServiceData({
 				language: lang.code,
 			})
-			const receiveInfoServicePostOut = await locator.serviceExecutor.post(tutanotaServices.ReceiveInfoService, receiveInfoData)
+			const receiveInfoServicePostOut = await locator.serviceExecutor.post(ReceiveInfoService, receiveInfoData)
 			if (receiveInfoServicePostOut && receiveInfoServicePostOut.outdatedVersion) {
 				return Dialog.updateReminder(true, () => {
 					this.updateClient()

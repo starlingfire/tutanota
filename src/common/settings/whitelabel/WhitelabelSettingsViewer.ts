@@ -1,12 +1,29 @@
 import m, { Children } from "mithril"
-import { assertMainOrNode } from "@tutao/app-env"
+import { assertMainOrNode, FeatureType } from "@tutao/app-env"
 import { clear, downcast, LazyLoaded, neverNull, noOp, promiseMap } from "@tutao/utils"
-import { GENERATED_MAX_ID, sysServices } from "../../../meta"
 import { InfoLink, lang } from "../../../ui/utils/LanguageViewModel.js"
-import { FeatureType } from "@tutao/app-env"
 import { progressIcon } from "../../../ui/base/Icon.js"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog.js"
-
+import { GENERATED_MAX_ID, OperationType } from "@tutao/meta"
+import { EntityUpdateData, isUpdateForTypeRef } from "@tutao/instance-pipeline"
+import {
+	Booking,
+	BookingTypeRef,
+	BrandingDomainService,
+	CertificateInfo,
+	createStringWrapper,
+	Customer,
+	CustomerInfo,
+	CustomerInfoTypeRef,
+	CustomerProperties,
+	CustomerPropertiesTypeRef,
+	CustomerTypeRef,
+	DomainInfo,
+	NotificationMailTemplate,
+	PlanConfiguration,
+	WhitelabelConfig,
+	WhitelabelConfigTypeRef,
+} from "@tutao/entities/sys"
 import * as EditNotificationEmailDialog from "../../settings/EditNotificationEmailDialog"
 import { isWhitelabelActive } from "../../subscription/utils/SubscriptionUtils.js"
 import { WhitelabelBrandingDomainSettings } from "./WhitelabelBrandingDomainSettings"
@@ -290,7 +307,7 @@ export class WhitelabelSettingsViewer implements UpdatableSettingsViewer {
 		if (domainInfo && domainInfo.whitelabelConfig) {
 			return Promise.all([
 				locator.entityClient.load(WhitelabelConfigTypeRef, domainInfo.whitelabelConfig),
-				locator.serviceExecutor.get(sysServices.BrandingDomainService, null).then((response) => neverNull(response.certificateInfo)),
+				locator.serviceExecutor.get(BrandingDomainService, null).then((response) => neverNull(response.certificateInfo)),
 			]).then(([whitelabelConfig, certificateInfo]) => ({
 				whitelabelConfig,
 				certificateInfo,

@@ -1,11 +1,10 @@
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel"
-import { countryList, getClientType, type InvoiceData, Keys, PaymentDataResultType } from "@tutao/app-env"
 import { PowSolution } from "../../api/common/pow-worker"
 import { NewAccountData, type UpgradeSubscriptionData } from "../UpgradeSubscriptionWizard"
 import { locator } from "../../api/main/CommonLocator"
 import { runCaptchaFlow } from "../captcha/Captcha"
 import { client } from "../../../app-env/boot/ClientDetector"
-import { getPreconditionFailedPaymentMsg, PaymentErrorCode, SubscriptionApp } from "./SubscriptionUtils"
+import { getPreconditionFailedPaymentMsg, PaymentData, PaymentErrorCode, SubscriptionApp } from "./SubscriptionUtils"
 import { SessionType } from "../../../app-env/SessionType"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
 import * as restError from "@tutao/rest-client/error"
@@ -16,17 +15,18 @@ import { PaymentInterval } from "./PriceUtils"
 import { DefaultAnimationTime } from "../../../ui/animation/Animations"
 import m from "mithril"
 import { Button, ButtonType } from "../../../ui/base/Button"
+import { AccountingInfo, AccountingInfoTypeRef, Braintree3ds2Request, InvoiceInfoTypeRef, PaymentMethodType, PlanType } from "@tutao/entities/sys"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "@tutao/instance-pipeline"
+import { Country, getClientType, InvoiceData, Keys, PaymentDataResultType } from "@tutao/app-env"
+import { CountryType } from "../../gui/CountryList"
 
-import { PaymentData } from "../../../meta"
-import { PaymentMethodType, PlanType } from "@tutao/entities/sys"
-
-export function isOnAccountAllowed(country: countryList.Country | null, accountingInfo: AccountingInfo, isBusiness: boolean): boolean {
+export function isOnAccountAllowed(country: Country | null, accountingInfo: AccountingInfo, isBusiness: boolean): boolean {
 	if (!country) {
 		return false
 	} else if (accountingInfo.paymentMethod === PaymentMethodType.Invoice) {
 		return true
 	} else {
-		return isBusiness && country.t !== countryList.CountryType.OTHER
+		return isBusiness && country.t !== CountryType.OTHER
 	}
 }
 
@@ -145,7 +145,7 @@ export async function updatePaymentData(
 	paymentInterval: PaymentInterval,
 	invoiceData: InvoiceData,
 	paymentData: PaymentData | null,
-	confirmedCountry: countryList.Country | null,
+	confirmedCountry: Country | null,
 	isSignup: boolean,
 	price: string | null,
 	accountingInfo: AccountingInfo,
@@ -238,7 +238,7 @@ export function validatePaymentData({
 	isBusiness,
 }: {
 	paymentMethod: PaymentMethodType
-	country: countryList.Country | null
+	country: Country | null
 	accountingInfo: AccountingInfo
 	isBusiness: boolean
 }): TranslationKey | null {
@@ -314,14 +314,14 @@ export function getInvoiceData({
 	vatNumber,
 }: {
 	address: string
-	country: countryList.Country
+	country: Country
 	isBusiness: boolean
 	vatNumber: string
 }): InvoiceData {
 	return {
 		invoiceAddress: address,
 		country: country,
-		vatNumber: country?.t === countryList.CountryType.EU && isBusiness ? vatNumber : "",
+		vatNumber: country?.t === CountryType.EU && isBusiness ? vatNumber : "",
 	}
 }
 

@@ -5,7 +5,8 @@ import { NativeCredentialsFacade } from "../../../native-bridge/common/generated
 import { PersistedCredentials } from "../../../native-bridge/common/generatedipc/types/PersistedCredentials.js"
 import { SqlCipherFacade } from "../../../native-bridge/common/generatedipc/types/SqlCipherFacade.js"
 import { UnencryptedCredentials } from "../../../native-bridge/common/generatedipc/types/UnencryptedCredentials.js"
-import { CredentialType, isAdminClient, isBrowser, Mode } from "@tutao/app-env"
+import { CredentialType } from "@tutao/network/types"
+import { isAdminClient, isBrowser } from "@tutao/app-env"
 
 /**
  * Main entry point to interact with credentials, i.e. storing and retrieving credentials from/to persistence.

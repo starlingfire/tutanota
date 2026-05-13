@@ -14,7 +14,7 @@ import { px } from "../../../ui/size.js"
 import { assertNotNull, last, neverNull } from "@tutao/utils"
 import { GENERATED_MAX_ID } from "../../../meta"
 import { getReferralLink, ReferralLinkViewer } from "../../misc/news/items/ReferralLinkViewer"
-import { LegacyPrivatePlans, NewPaidPlans, PlanType } from "@tutao/entities/sys"
+import { BookingTypeRef, LegacyPrivatePlans, NewPaidPlans, PlanType } from "@tutao/entities/sys"
 
 interface SupportTutaPageAttrs {
 	dialog: Dialog

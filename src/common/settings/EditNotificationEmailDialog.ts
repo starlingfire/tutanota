@@ -1,3 +1,14 @@
+import {
+	Booking,
+	BookingTypeRef,
+	createNotificationMailTemplate,
+	CustomerInfo,
+	CustomerInfoTypeRef,
+	CustomerProperties,
+	CustomerPropertiesTypeRef,
+	NotificationMailTemplate,
+	PlanType,
+} from "@tutao/entities/sys"
 import { GENERATED_MAX_ID } from "../../meta"
 import { HtmlEditor } from "../../ui/editor/HtmlEditor.js"
 import { InfoLink, lang, languages } from "../../ui/utils/LanguageViewModel.js"
@@ -22,7 +33,6 @@ import { UpgradePromptType } from "@tutao/app-env"
 import { getWhitelabelDomainInfo } from "../api/common/utils/CustomerUtils.js"
 
 import { insertInlineImageB64ClickHandler } from "../mailFunctionality/SharedMailUtils.js"
-import { PlanType } from "@tutao/entities/sys"
 
 export function showAddOrEditNotificationEmailDialog(userController: UserController, selectedNotificationLanguage?: string) {
 	let existingTemplate: NotificationMailTemplate | undefined = undefined

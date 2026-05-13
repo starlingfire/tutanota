@@ -1,3 +1,4 @@
+import { AccountingInfo, Customer } from "@tutao/entities/sys"
 import m from "mithril"
 import { Dialog } from "../../ui/base/Dialog"
 import { InvoiceDataInput, InvoiceDataInputLocation } from "./InvoiceDataInput"
@@ -5,10 +6,9 @@ import { updatePaymentData } from "./InvoiceAndPaymentDataPage"
 import * as restError from "@tutao/rest-client/error"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
 import type { InvoiceData } from "@tutao/app-env"
+import { ProgrammingError } from "@tutao/app-env"
 import { asPaymentInterval } from "./utils/PriceUtils.js"
 import { defer, ofClass } from "@tutao/utils"
-import { ProgrammingError } from "@tutao/app-env"
-import {} from "../../meta"
 
 /**
  * Shows a dialog to update the invoice data for business use. Switches the account to business use before actually saving the new invoice data

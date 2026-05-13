@@ -1,7 +1,6 @@
 import m, { Children } from "mithril"
 import stream from "mithril/stream"
 import { Dialog } from "../../ui/base/Dialog"
-import { countryList } from "@tutao/app-env"
 import { updatePaymentData } from "./InvoiceAndPaymentDataPage"
 import { px } from "../../ui/size"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
@@ -16,9 +15,9 @@ import { lang } from "../../ui/utils/LanguageViewModel"
 import { PaypalButton } from "./PaypalButton"
 import { getVisiblePaymentMethods, isOnAccountAllowed, validatePaymentData } from "./utils/PaymentUtils"
 import { MessageBox } from "../../ui/base/MessageBox"
-import {} from "../../meta"
-
-import { PaymentMethodType } from "@tutao/entities/sys"
+import { AccountingInfo, Customer, PaymentMethodType } from "@tutao/entities/sys"
+import { Country } from "@tutao/app-env"
+import { getByAbbreviation } from "../gui/CountryList"
 
 function renderCCInput(ccViewModel: SimplifiedCreditCardViewModel): Children {
 	return m(SimplifiedCreditCardInput, { viewModel: ccViewModel })
@@ -42,7 +41,7 @@ function renderPaypalInput(
 	})
 }
 
-function renderInvoiceInput(country: countryList.Country | null, accountingInfo: AccountingInfo, isBusiness: boolean): Children {
+function renderInvoiceInput(country: Country | null, accountingInfo: AccountingInfo, isBusiness: boolean): Children {
 	return m(
 		".flex-center",
 		m(
@@ -82,7 +81,7 @@ export async function show(customer: Customer, accountingInfo: AccountingInfo, p
 	const payPalRequestUrl = getLazyLoadedPayPalUrl()
 	const invoiceData = {
 		invoiceAddress: formatNameAndAddress(accountingInfo.invoiceName, accountingInfo.invoiceAddress),
-		country: accountingInfo.invoiceCountry ? countryList.getByAbbreviation(accountingInfo.invoiceCountry) : null,
+		country: accountingInfo.invoiceCountry ? getByAbbreviation(accountingInfo.invoiceCountry) : null,
 		vatNumber: accountingInfo.invoiceVatIdNo,
 	}
 	const subscriptionOptions = {

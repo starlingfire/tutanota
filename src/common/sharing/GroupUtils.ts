@@ -1,3 +1,17 @@
+import { UserSettingsGroupRoot } from "@tutao/entities/tutanota"
+import {
+	Group,
+	GroupInfo,
+	GroupInfoTypeRef,
+	GroupMember,
+	GroupMembership,
+	GroupMemberTypeRef,
+	GroupType,
+	ReceivedGroupInvitation,
+	ReceivedGroupInvitationTypeRef,
+	User,
+	UserGroupRootTypeRef,
+} from "@tutao/entities/sys"
 import { getEtId, isSameId } from "../../meta"
 import { reverse, ShareCapability } from "@tutao/app-env"
 import { lang } from "../../ui/utils/LanguageViewModel"
@@ -5,7 +19,6 @@ import { downcast, ofClass, promiseMap } from "@tutao/utils"
 import type { EntityClient } from "../../network/EntityClient"
 import * as restError from "@tutao/rest-client/error"
 import { UserController } from "../api/main/UserController"
-import * as sysTypeRefs from "../../entities/sys/TypeRefs"
 
 /**
  * Whether or not a user has a given capability for a shared group. If the group type is not shareable, this will always return false

@@ -2,7 +2,6 @@ import m, { Children, ClassComponent, Vnode } from "mithril"
 import { WizardStepComponentAttrs } from "../../ui/base/wizard/WizardStep"
 import { SignupViewModel } from "./SignupView"
 import { lang } from "../../ui/utils/LanguageViewModel"
-import { countryList } from "@tutao/app-env"
 import { locator } from "../api/main/CommonLocator"
 import { Dialog } from "../../ui/base/Dialog"
 import { assertNotNull, LazyLoaded, neverNull } from "@tutao/utils"
@@ -11,21 +10,21 @@ import { RadioSelectorOption } from "../../ui/base/RadioSelectorItem"
 import { RadioSelector, RadioSelectorAttrs } from "../../ui/base/RadioSelector"
 import { getVisiblePaymentMethods, updatePaymentData, validateInvoiceData, validatePaymentData } from "../subscription/utils/PaymentUtils"
 import { WizardStepContext } from "../../ui/base/wizard/WizardController"
-import { ProgrammingError } from "@tutao/app-env"
+import { Country, ProgrammingError } from "@tutao/app-env"
 import { PrimaryButton } from "../../ui/base/buttons/VariantButtons.js"
 import { theme } from "../../ui/theme"
 import { CreditCardInput } from "../subscription/CreditCardInput"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
 import { px, size } from "../../ui/size"
-import { sysServices } from "../../meta"
 import { TextField } from "../../ui/base/TextField"
 import { PaypalButtonNew } from "../subscription/PaypalButtonNew"
 import { styles } from "../../ui/styles"
 import { LegacyTextFieldType } from "../../ui/base/LegacyTextField"
 import { Icons } from "../../ui/base/icons/Icons"
 
-import { PaymentMethodType } from "@tutao/entities/sys"
+import { LocationService, LocationServiceGetReturn, PaymentMethodType } from "@tutao/entities/sys"
 import { renderCountryDropdownNew } from "../gui/CountryDropdown"
+import { Countries, CountryType } from "../gui/CountryList"
 
 class InvoiceAndPaymentDataPageNew implements ClassComponent<WizardStepComponentAttrs<SignupViewModel>> {
 	private _hasClickedNext: boolean = false
@@ -41,9 +40,9 @@ class InvoiceAndPaymentDataPageNew implements ClassComponent<WizardStepComponent
 	}
 
 	oncreate(vnode: Vnode<WizardStepComponentAttrs<SignupViewModel>>) {
-		locator.serviceExecutor.get(sysServices.LocationService, null).then((location: LocationServiceGetReturn) => {
+		locator.serviceExecutor.get(LocationService, null).then((location: LocationServiceGetReturn) => {
 			if (!vnode.attrs.ctx.viewModel.invoiceData.country) {
-				const country = countryList.Countries.find((c) => c.a === location.country)
+				const country = Countries.find((c) => c.a === location.country)
 
 				if (country) {
 					vnode.attrs.ctx.viewModel.invoiceData.country = country
@@ -132,12 +131,12 @@ class InvoiceAndPaymentDataPageNew implements ClassComponent<WizardStepComponent
 			}),
 			renderCountryDropdownNew({
 				selectedCountry: ctx.viewModel.invoiceData.country,
-				onSelectionChanged: (country: countryList.Country | null) => {
+				onSelectionChanged: (country: Country | null) => {
 					if (country == null) return
 					ctx.viewModel.updateInvoiceCountry(country)
 					ctx.markComplete(false)
 
-					if (country.t !== countryList.CountryType.EU) {
+					if (country.t !== CountryType.EU) {
 						ctx.viewModel.invoiceData.vatNumber = ""
 					}
 				},
@@ -233,11 +232,11 @@ class InvoiceAndPaymentDataPageNew implements ClassComponent<WizardStepComponent
 			m(`.flex.col${styles.isMobileLayout() ? ".items-center" : ".items-end"}${this.formGap}`, [
 				renderCountryDropdownNew({
 					selectedCountry: ctx.viewModel.invoiceData.country,
-					onSelectionChanged: (country: countryList.Country | null) => {
+					onSelectionChanged: (country: Country | null) => {
 						if (country == null) return
 						ctx.viewModel.updateInvoiceCountry(country)
 						ctx.markComplete(false)
-						if (country.t !== countryList.CountryType.EU) {
+						if (country.t !== CountryType.EU) {
 							ctx.viewModel.invoiceData.vatNumber = ""
 						}
 					},
@@ -304,11 +303,11 @@ class InvoiceAndPaymentDataPageNew implements ClassComponent<WizardStepComponent
 		return m(`.flex.col${this.formGap}`, [
 			renderCountryDropdownNew({
 				selectedCountry: ctx.viewModel.invoiceData.country,
-				onSelectionChanged: (country: countryList.Country | null) => {
+				onSelectionChanged: (country: Country | null) => {
 					if (country == null) return
 					ctx.viewModel.updateInvoiceCountry(country)
 					ctx.markComplete(false)
-					if (country.t !== countryList.CountryType.EU) {
+					if (country.t !== CountryType.EU) {
 						ctx.viewModel.invoiceData.vatNumber = ""
 					}
 				},
@@ -362,7 +361,7 @@ class InvoiceAndPaymentDataPageNew implements ClassComponent<WizardStepComponent
 
 	private isVatIdFieldVisible(ctx: WizardStepContext<SignupViewModel>): boolean {
 		const selectedCountry = ctx.viewModel.invoiceData.country
-		return ctx.viewModel.options.businessUse() && selectedCountry != null && selectedCountry.t === countryList.CountryType.EU
+		return ctx.viewModel.options.businessUse() && selectedCountry != null && selectedCountry.t === CountryType.EU
 	}
 }
 

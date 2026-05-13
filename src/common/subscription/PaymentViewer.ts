@@ -1,17 +1,7 @@
 import m, { Children } from "mithril"
-import { assertMainOrNode, isIOSApp, PostingType, UpgradePromptType } from "@tutao/app-env"
+import { assertMainOrNode, isIOSApp, PostingType, ProgrammingError, UpgradePromptType } from "@tutao/app-env"
 import { assertNotNull, last, neverNull, newPromise, ofClass } from "@tutao/utils"
 import { InfoLink, lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
-import {
-	accountingServices,
-	accountingTypeRefs,
-	entityUpdateUtils,
-	GENERATED_MAX_ID,
-	getDefaultPaymentMethod,
-	getPaymentMethodType,
-	sysServices,
-	sysTypeRefs,
-} from "../../meta"
 import { HtmlEditor, HtmlEditorMode } from "../../ui/editor/HtmlEditor"
 import { formatPrice, getPaymentMethodInfoText, getPaymentMethodName } from "./utils/PriceUtils"
 import * as InvoiceDataDialog from "./InvoiceDataDialog"
@@ -21,10 +11,9 @@ import { ButtonType } from "../../ui/base/Button.js"
 import { formatDate } from "../../ui/utils/Formatter"
 import * as restError from "@tutao/rest-client/error"
 import { Dialog, DialogType } from "../../ui/base/Dialog"
-import { countryList } from "@tutao/app-env"
 import * as PaymentDataDialog from "./PaymentDataDialog"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
-import { getPreconditionFailedPaymentMsg, hasRunningAppStoreSubscription } from "./utils/SubscriptionUtils"
+import { getDefaultPaymentMethod, getPaymentMethodType, getPreconditionFailedPaymentMsg, hasRunningAppStoreSubscription } from "./utils/SubscriptionUtils"
 import type { DialogHeaderBarAttrs } from "../../ui/base/DialogHeaderBar"
 import { DialogHeaderBar } from "../../ui/base/DialogHeaderBar"
 import { LegacyTextField } from "../../ui/base/LegacyTextField.js"
@@ -39,10 +28,28 @@ import { client } from "../../app-env/boot/ClientDetector.js"
 import { DeviceType } from "../../app-env/boot/ClientConstants.js"
 import { PrimaryButton } from "../../ui/base/buttons/VariantButtons.js"
 import type { UpdatableSettingsViewer } from "../settings/Interfaces.js"
-import { ProgrammingError } from "@tutao/app-env"
 import { showSwitchDialog } from "./SwitchSubscriptionDialog.js"
 import { createDropdown } from "../../ui/base/Dropdown.js"
-import { AccountType, AvailablePlans, NewPaidPlans, PaymentMethodType } from "@tutao/entities/sys"
+import {
+	AccountingInfo,
+	AccountingInfoTypeRef,
+	AccountType,
+	AvailablePlans,
+	BookingTypeRef,
+	createDebitServicePutData,
+	Customer,
+	CustomerTypeRef,
+	DebitService,
+	InvoiceInfo,
+	InvoiceInfoTypeRef,
+	NewPaidPlans,
+	PaymentMethodType,
+} from "@tutao/entities/sys"
+import { EntityUpdateData, isUpdateForTypeRef } from "@tutao/instance-pipeline"
+import { GENERATED_MAX_ID } from "@tutao/meta"
+import { getByAbbreviation } from "../gui/CountryList"
+import { CustomerAccountPosting } from "@tutao/entities/accounting"
+import { CustomerAccountService } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 
@@ -53,7 +60,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 	private readonly invoiceAddressField: HtmlEditor
 	private customer: Customer | null = null
 	private accountingInfo: AccountingInfo | null = null
-	private postings: readonly accountingTypeRefs.CustomerAccountPosting[] = []
+	private postings: readonly CustomerAccountPosting[] = []
 	private outstandingBookingsPrice: number | null = null
 	private balance: number = 0
 	private invoiceInfo: InvoiceInfo | null = null
@@ -197,7 +204,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 	private changeInvoiceData() {
 		if (this.accountingInfo) {
 			const accountingInfo = neverNull(this.accountingInfo)
-			const invoiceCountry = accountingInfo.invoiceCountry ? countryList.getByAbbreviation(accountingInfo.invoiceCountry) : null
+			const invoiceCountry = accountingInfo.invoiceCountry ? getByAbbreviation(accountingInfo.invoiceCountry) : null
 			InvoiceDataDialog.show(
 				neverNull(neverNull(this.customer).businessUse),
 				{
@@ -300,7 +307,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 						columnWidths: [ColumnWidth.Largest, ColumnWidth.Small, ColumnWidth.Small],
 						columnAlignments: [false, true, false],
 						showActionButtonColumn: true,
-						lines: this.postings.map((posting: accountingTypeRefs.CustomerAccountPosting) => this.postingLineAttrs(posting)),
+						lines: this.postings.map((posting: CustomerAccountPosting) => this.postingLineAttrs(posting)),
 					}),
 				),
 				m(".small", lang.get("invoiceSettingDescription_msg") + " " + lang.get("laterInvoicingInfo_msg")),
@@ -308,7 +315,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 		}
 	}
 
-	private postingLineAttrs(posting: accountingTypeRefs.CustomerAccountPosting): TableLineAttrs {
+	private postingLineAttrs(posting: CustomerAccountPosting): TableLineAttrs {
 		return {
 			cells: () => [
 				{
@@ -349,7 +356,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 		}
 	}
 
-	private async doPdfInvoiceDownload(posting: accountingTypeRefs.CustomerAccountPosting): Promise<unknown> {
+	private async doPdfInvoiceDownload(posting: CustomerAccountPosting): Promise<unknown> {
 		if (client.compressionStreamSupported()) {
 			return showProgressDialog("pleaseWait_msg", locator.customerFacade.generatePdfInvoice(neverNull(posting.invoiceNumber))).then((pdfInvoice) =>
 				locator.fileController.saveDataFile(pdfInvoice),
@@ -377,7 +384,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 		}
 	}
 
-	private async doXrechnungInvoiceDownload(posting: accountingTypeRefs.CustomerAccountPosting) {
+	private async doXrechnungInvoiceDownload(posting: CustomerAccountPosting) {
 		return showProgressDialog(
 			"pleaseWait_msg",
 			locator.customerFacade.generateXRechnungInvoice(neverNull(posting.invoiceNumber)).then((xInvoice) => locator.fileController.saveDataFile(xInvoice)),
@@ -415,7 +422,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 	}
 
 	private loadPostings(): Promise<void> {
-		return locator.serviceExecutor.get(accountingServices.CustomerAccountService, null).then((result) => {
+		return locator.serviceExecutor.get(CustomerAccountService, null).then((result) => {
 			this.postings = result.postings
 			this.outstandingBookingsPrice = Number(result.outstandingBookingsPrice)
 			this.balance = Number(result.balance)
@@ -459,7 +466,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 					return showProgressDialog(
 						"pleaseWait_msg",
 						locator.serviceExecutor
-							.put(sysServices.DebitService, createDebitServicePutData({}))
+							.put(DebitService, createDebitServicePutData({}))
 							.catch(ofClass(restError.LockedError, () => "operationStillActive_msg" as TranslationKey))
 							.catch(ofClass(restError.PreconditionFailedError, (error) => getPreconditionFailedPaymentMsg(error.data)))
 							.catch(ofClass(restError.TooManyRequestsError, () => "paymentProviderNotAvailableError_msg" as TranslationKey))
@@ -551,7 +558,7 @@ function showPayConfirmDialog(price: number): Promise<boolean> {
 	})
 }
 
-function getPostingTypeText(posting: accountingTypeRefs.CustomerAccountPosting): string {
+function getPostingTypeText(posting: CustomerAccountPosting): string {
 	switch (posting.type) {
 		case PostingType.UsageFee:
 			return lang.get("invoice_label")

@@ -1,8 +1,8 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { px } from "../../../ui/size"
-import {} from "../../../meta"
 import { TEMPLATE_SHORTCUT_PREFIX } from "../model/TemplatePopupModel.js"
 import { TEMPLATE_LIST_ENTRY_HEIGHT } from "./TemplateConstants.js"
+import { EmailTemplate } from "@tutao/entities/tutanota"
 
 export type TemplateResultRowAttrs = {
 	template: EmailTemplate

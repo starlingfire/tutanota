@@ -6,12 +6,12 @@ import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { IdentifierRow } from "../../../common/settings/IdentifierRow.js"
 import { noOp, ofClass } from "@tutao/utils"
 import * as restError from "@tutao/rest-client/error"
-import { isApp, isBrowser, isDesktop, PushServiceType } from "@tutao/app-env"
+import { AppType, isApp, isBrowser, isDesktop, PushServiceType } from "@tutao/app-env"
 import { NotificationTargetsList, NotificationTargetsListAttrs } from "../../../common/settings/NotificationTargetsList.js"
 import { calendarLocator } from "../../calendarLocator.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
-import {} from "../../../meta"
-import { AppType } from "@tutao/app-env"
+import { EntityUpdateData, isUpdateForTypeRef } from "@tutao/instance-pipeline"
+import { PushIdentifier, PushIdentifierTypeRef, User } from "@tutao/entities/sys"
 
 export class NotificationSettingsViewer implements UpdatableSettingsViewer {
 	private currentIdentifier: string | null = null

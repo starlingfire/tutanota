@@ -1,13 +1,15 @@
-import { EndType, RepeatPeriod, reverse, SECOND_MS } from "@tutao/app-env"
+import { CalendarAttendeeStatus, CalendarEvent, CalendarMethod, DataFile } from "@tutao/entities/tutanota"
+import { CalendarAdvancedRepeatRule, createFile, DateWrapper, RepeatRule, UserAlarmInfo } from "@tutao/entities/sys"
+import { EndType, RepeatPeriod, reverse, SECOND_IN_MILLIS } from "@tutao/app-env"
 import { assertNotNull, downcast, incrementDate, isNotEmpty, mapAndFilterNull, neverNull, pad, stringToUtf8Uint8Array } from "@tutao/utils"
 import { calendarAttendeeStatusToParstat, iCalReplacements, repeatPeriodToIcalFrequency } from "./CalendarParser"
 import { getAllDayDateLocal, isAllDayEvent } from "../../../common/api/common/utils/CommonCalendarUtils"
 import { AlarmIntervalUnit, ByRule, generateUid, getTimeZone, parseAlarmInterval } from "../../../common/calendar/date/CalendarUtils"
-import { assertEnumValue, convertToDataFile, DataFile, getLetId } from "../../../meta"
 import { DateTime } from "luxon"
 
 import { CALENDAR_MIME_TYPE } from "../../../utils/FileConstants"
-import { CalendarAttendeeStatus, CalendarMethod } from "@tutao/entities/tutanota"
+import { convertToDataFile } from "../../../common/api/worker/utils/DataFile"
+import { assertEnumValue, getLetId } from "@tutao/meta"
 
 /** create an ical data file that can be attached to an invitation/update/cancellation/response mail */
 export function makeInvitationCalendarFile(event: CalendarEvent, method: CalendarMethod, now: Date, zone: string): DataFile {
@@ -140,7 +142,7 @@ export function serializeRepeatRule(repeatRule: RepeatRule | null, isAllDayEvent
 			// We also differ in a way that we define end as exclusive (because it's so
 			// hard to find anything in this RFC).
 			const date = new Date(Number(repeatRule.endValue))
-			const value = isAllDayEvent ? formatDate(incrementDate(date, -1), localTimeZone) : formatDateTimeUTC(new Date(date.getTime() - SECOND_MS))
+			const value = isAllDayEvent ? formatDate(incrementDate(date, -1), localTimeZone) : formatDateTimeUTC(new Date(date.getTime() - SECOND_IN_MILLIS))
 			endType = `;UNTIL=${value}`
 		}
 

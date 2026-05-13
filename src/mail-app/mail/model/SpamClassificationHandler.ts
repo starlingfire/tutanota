@@ -1,9 +1,7 @@
-import {} from "../../../meta"
-import { MailAuthenticationStatus } from "@tutao/app-env"
+import { assertMainOrNode, MailAuthenticationStatus } from "@tutao/app-env"
 import { SpamClassifier } from "../../workerUtils/spamClassification/SpamClassifier"
 import { assertNotNull } from "@tutao/utils"
 import { FolderSystem } from "../../../common/api/common/mail/FolderSystem"
-import { assertMainOrNode } from "@tutao/app-env"
 import { UnencryptedProcessInboxDatum } from "./ProcessInboxHandler"
 import { ClientClassifierType } from "../../../common/api/common/ClientClassifierType"
 import { extractServerClassifiers } from "../../../common/api/common/utils/spamClassificationUtils/SpamMailProcessor"
@@ -11,8 +9,7 @@ import { ContactModel } from "../../../common/contactsFunctionality/ContactModel
 import { isTutaTeamMail } from "../../../common/mailFunctionality/SharedMailUtils"
 import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade"
 import { LoginController } from "../../../common/api/main/LoginController"
-import { transposeGradConfig } from "@tensorflow/tfjs-core/dist/gradients/Transpose_grad"
-import { MailPhishingStatus, MailSetKind } from "@tutao/entities/tutanota"
+import { Mail, MailDetails, MailPhishingStatus, MailSet, MailSetKind } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

@@ -1,13 +1,12 @@
 import { DomainDnsStatus } from "../DomainDnsStatus"
 import m, { Children, Vnode, VnodeDOM } from "mithril"
-import { CustomDomainCheckResult, DnsRecordType, DnsRecordValidation } from "@tutao/app-env"
+import { assertMainOrNode, CustomDomainCheckResult, DnsRecordType, DnsRecordValidation } from "@tutao/app-env"
 import { InfoLink, lang, TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import type { AddDomainData, ValidatedDnSRecord } from "./AddDomainWizard"
 import { ActionDialogProps, Dialog } from "../../../ui/base/Dialog"
 import type { WizardPageAttrs } from "../../../ui/base/WizardDialog.js"
 import { emitWizardEvent, WizardEventType, WizardPageN } from "../../../ui/base/WizardDialog.js"
 import { Button, ButtonType } from "../../../ui/base/Button.js"
-import { assertMainOrNode } from "@tutao/app-env"
 import { downcast } from "@tutao/utils"
 import { ButtonSize } from "../../../ui/base/ButtonSize.js"
 import { IconButtonAttrs } from "../../../ui/base/IconButton.js"
@@ -17,6 +16,7 @@ import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { MoreInfoLink } from "../../../common/misc/news/MoreInfoLink.js"
 import { Icons } from "../../../ui/base/icons/Icons"
 import { assertEnumValue } from "../../../meta"
+import { DnsRecord } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

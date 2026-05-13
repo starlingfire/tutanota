@@ -1,5 +1,6 @@
+import { EntityUpdateData, isUpdateForTypeRef } from "@tutao/instance-pipeline"
+import { GroupInfo, GroupInfoTypeRef, GroupMemberTypeRef } from "@tutao/entities/sys"
 import m, { Children } from "mithril"
-import {} from "../../../meta"
 import { LazyLoaded, memoized, noOp } from "@tutao/utils"
 import { GroupDetailsView } from "../../../common/settings/groups/GroupDetailsView.js"
 import * as AddGroupDialog from "./AddGroupDialog.js"

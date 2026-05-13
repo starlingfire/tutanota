@@ -1,3 +1,7 @@
+import { clone, getElementId, getListId, isSameId, listIdPart, OperationType } from "@tutao/meta"
+import { EntityUpdateData, isUpdateFor, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "@tutao/instance-pipeline"
+import { CalendarEvent, CalendarEventTypeRef, Contact, ContactTypeRef, GroupSettings } from "@tutao/entities/tutanota"
+import { CustomerInfoTypeRef, GroupInfo, GroupType, NewPaidPlans, ReceivedGroupInvitation } from "@tutao/entities/sys"
 import {
 	$Promisable,
 	assertNotNull,
@@ -15,18 +19,7 @@ import {
 	millisToDays,
 	noOp,
 } from "@tutao/utils"
-import { clone, getElementId, getListId, getWeekStart, isSameId, listIdPart } from "../../../meta"
-import {
-	DEFAULT_CALENDAR_COLOR,
-	EndType,
-	EXTERNAL_CALENDAR_SYNC_INTERVAL,
-	GroupType,
-	OperationType,
-	ProgrammingError,
-	TimeFormat,
-	UpgradePromptType,
-	WeekStart,
-} from "@tutao/app-env"
+import { DEFAULT_CALENDAR_COLOR, EndType, EXTERNAL_CALENDAR_SYNC_INTERVAL, ProgrammingError, TimeFormat, UpgradePromptType, WeekStart } from "@tutao/app-env"
 import * as restError from "@tutao/rest-client/error"
 import { LoginController } from "../../../common/api/main/LoginController"
 import stream from "mithril/stream"
@@ -57,7 +50,6 @@ import { deviceConfig, DeviceConfig } from "../../../common/misc/DeviceConfig"
 import type { EventDragHandlerCallbacks } from "./EventDragHandler"
 import { CalendarEventsRepository, DaysToEvents } from "../../../common/calendar/date/CalendarEventsRepository.js"
 import { CalendarEventPreviewViewModel } from "../gui/eventpopup/CalendarEventPreviewViewModel.js"
-
 import { MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { getEnabledMailAddressesWithUser } from "../../../common/mailFunctionality/SharedMailUtils.js"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel.js"
@@ -75,7 +67,7 @@ import { CalendarSidebarRowIconData } from "../gui/CalendarSidebarRow"
 import { Time } from "../../../common/calendar/date/Time"
 import { getTimeFormatForUser } from "../../../common/api/common/utils/UserUtils"
 import { ProgressMonitorInterface } from "../../../network/ProgressMonitorInterface"
-import { NewPaidPlans } from "@tutao/entities/sys"
+import { getWeekStart } from "../../../base/utils_todo_move_elsewhere/CalendarUtils"
 
 export interface EventWrapperFlags {
 	/**

@@ -1,6 +1,5 @@
-import {} from "../../meta"
 import { downcast } from "@tutao/utils"
-import { ReportMovedMailsType } from "@tutao/entities/tutanota"
+import { MailboxProperties, ReportMovedMailsType } from "@tutao/entities/tutanota"
 
 /**
  * @returns ALWAYS_ASK if not set yet.

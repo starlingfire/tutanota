@@ -19,8 +19,8 @@ import { PrimaryButton } from "../../ui/base/buttons/VariantButtons.js"
 import { CAMPAIGN_NAME, shouldFixButtonPosition } from "../subscription/utils/PlanSelectorUtils"
 import { windowFacade } from "../misc/WindowFacade"
 import { SignupFlowStage, SignupFlowUsageTestController } from "../subscription/usagetest/UpgradeSubscriptionWizardUsageTestUtils"
-import { PlanTypeToName } from "../../meta"
 import { AvailablePlanType, PlanType } from "@tutao/entities/sys"
+import { PlanTypeToName } from "../subscription/utils/SubscriptionUtils"
 
 const INFO_BOX_TRANSITION_MS = 500
 const SIGNUP_PROGRESS_LABEL_MAX_LENGTH = 24

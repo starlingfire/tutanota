@@ -1,4 +1,3 @@
-import { ClientTypeModelResolver, tutanotaTypeRefs, usageServices, usageTypeRefs } from "../../meta"
 import { PingAdapter, PingIdTuple, Stage, UsageTest, UsageTestController } from "@tutao/usagetests"
 import { assertNotNull, neverNull } from "@tutao/utils"
 import { UsageTestMetricType } from "@tutao/app-env"
@@ -14,9 +13,22 @@ import { LoginController } from "../api/main/LoginController.js"
 import { EntityClient } from "../../network/EntityClient.js"
 import { EventController } from "../api/main/EventController.js"
 import * as restError from "@tutao/rest-client/error"
-import { SuspensionBehavior } from "@tutao/rest-client/types"
-
 import { isOfflineError } from "@tutao/rest-client/error"
+import { SuspensionBehavior } from "@tutao/rest-client/types"
+import { ClientTypeModelResolver, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "@tutao/instance-pipeline"
+import { createUserSettingsGroupRoot, UserSettingsGroupRootTypeRef } from "@tutao/entities/tutanota"
+import {
+	createUsageTestAssignmentIn,
+	createUsageTestMetricData,
+	createUsageTestParticipationDeleteIn,
+	createUsageTestParticipationIn,
+	UsageTestAssignment,
+	UsageTestAssignmentOut,
+	UsageTestAssignmentService,
+	UsageTestAssignmentTypeRef,
+	UsageTestParticipationService,
+} from "@tutao/entities/usage"
+import { CustomerProperties, CustomerPropertiesTypeRef, CustomerTypeRef } from "@tutao/entities/sys"
 
 const PRESELECTED_LIKERT_VALUE = null
 
@@ -97,7 +109,7 @@ export async function showExperienceSamplingDialog(stage: Stage, experienceSampl
 
 export interface PersistedAssignmentData {
 	updatedAt: number
-	assignments: usageTypeRefs.UsageTestAssignment[]
+	assignments: UsageTestAssignment[]
 	usageModelVersion: number
 }
 
@@ -297,22 +309,22 @@ export class UsageTestModel implements PingAdapter {
 	}
 
 	private async modelVersion(): Promise<number> {
-		const model = await this.typeModelResolver.resolveClientTypeReference(usageTypeRefs.UsageTestAssignmentTypeRef)
+		const model = await this.typeModelResolver.resolveClientTypeReference(UsageTestAssignmentTypeRef)
 		return model.version
 	}
 
-	private async loadAssignments(): Promise<usageTypeRefs.UsageTestAssignment[]> {
+	private async loadAssignments(): Promise<UsageTestAssignment[]> {
 		const testDeviceId = await this.storage().getTestDeviceId()
-		const data = usageTypeRefs.createUsageTestAssignmentIn({
+		const data = createUsageTestAssignmentIn({
 			testDeviceId: testDeviceId,
 		})
 
 		try {
-			const response: usageTypeRefs.UsageTestAssignmentOut = testDeviceId
-				? await this.serviceExecutor.put(usageServices.UsageTestAssignmentService, data, {
+			const response: UsageTestAssignmentOut = testDeviceId
+				? await this.serviceExecutor.put(UsageTestAssignmentService, data, {
 						suspensionBehavior: SuspensionBehavior.Throw,
 					})
-				: await this.serviceExecutor.post(usageServices.UsageTestAssignmentService, data, {
+				: await this.serviceExecutor.post(UsageTestAssignmentService, data, {
 						suspensionBehavior: SuspensionBehavior.Throw,
 					})
 			await this.storage().storeTestDeviceId(response.testDeviceId)
@@ -336,7 +348,7 @@ export class UsageTestModel implements PingAdapter {
 		}
 	}
 
-	private assignmentsToTests(assignments: usageTypeRefs.UsageTestAssignment[]): UsageTest[] {
+	private assignmentsToTests(assignments: UsageTestAssignment[]): UsageTest[] {
 		return assignments.map((usageTestAssignment) => {
 			const test = new UsageTest(
 				usageTestAssignment.testId,
@@ -372,13 +384,13 @@ export class UsageTestModel implements PingAdapter {
 	async deletePing(testId: string, { pingId, pingListId }: PingIdTuple) {
 		const testDeviceId = await this.storage().getTestDeviceId()
 		if (!testDeviceId) return
-		const data = usageTypeRefs.createUsageTestParticipationDeleteIn({
+		const data = createUsageTestParticipationDeleteIn({
 			testId,
 			testDeviceId,
 			pingListId,
 			pingId,
 		})
-		await this.serviceExecutor.delete(usageServices.UsageTestParticipationService, data)
+		await this.serviceExecutor.delete(UsageTestParticipationService, data)
 		console.log(`Removed Ping: ${pingId}, ${pingListId}`)
 	}
 
@@ -400,13 +412,13 @@ export class UsageTestModel implements PingAdapter {
 		}
 
 		const metrics = Array.from(stage.collectedMetrics).map(([key, { name, value }]) =>
-			usageTypeRefs.createUsageTestMetricData({
+			createUsageTestMetricData({
 				name: name,
 				value: value,
 			}),
 		)
 
-		const data = usageTypeRefs.createUsageTestParticipationIn({
+		const data = createUsageTestParticipationIn({
 			testId: test.testId,
 			metrics,
 			stage: stage.number.toString(),
@@ -415,7 +427,7 @@ export class UsageTestModel implements PingAdapter {
 		})
 
 		try {
-			const { pingListId, pingId } = await this.serviceExecutor.post(usageServices.UsageTestParticipationService, data, {
+			const { pingListId, pingId } = await this.serviceExecutor.post(UsageTestParticipationService, data, {
 				suspensionBehavior: SuspensionBehavior.Throw,
 			})
 			return { pingListId, pingId }

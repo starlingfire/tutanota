@@ -3,7 +3,6 @@ import { assertMainOrNode } from "@tutao/app-env"
 import { downcast } from "@tutao/utils"
 import { List, ListAttrs, MultiselectMode, RenderConfig } from "../../../../ui/base/List.js"
 import { component_size } from "../../../../ui/size.js"
-import {} from "../../../../meta"
 import ColumnEmptyMessageBox from "../../../../ui/base/ColumnEmptyMessageBox.js"
 import { theme } from "../../../../ui/theme.js"
 import { VirtualRow } from "../../../../ui/base/ListUtils.js"
@@ -12,6 +11,7 @@ import { KindaCalendarRow } from "../../gui/CalendarRow.js"
 import { ListElementListModel } from "../../../../common/misc/ListElementListModel"
 import { CalendarInfoBase } from "../../model/CalendarModel"
 import { Icons } from "../../../../ui/base/icons/Icons"
+import { CalendarEvent } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

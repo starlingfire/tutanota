@@ -55,6 +55,7 @@ import { PartnerView, PartnerViewAttrs } from "../common/partner/PartnerView"
 import type { DriveFilePicker } from "../drive-app/drive/view/DriveFilePicker"
 import { CacheMode } from "../network/EntityRestClient"
 import { initUiSingletons } from "../common/app-common"
+import { TutanotaPropertiesTypeRef } from "@tutao/entities/tutanota"
 
 assertMainOrNodeBoot()
 bootFinished()
@@ -753,10 +754,6 @@ import("../ui/translations/en.js")
 			),
 		})
 
-		// In some cases our prefix can have non-ascii characters, depending on the path the webapp is served from
-		// see https://github.com/MithrilJS/mithril.js/issues/2659
-		m.route.pref six = "".replace(/(?:%[a-f89][a-f0-9])+/gim, decodeURIComponent)
-
 		// keep in sync with RewriteAppResourceUrlHandler.java
 		const resolvers: RouteDefs = {
 			"/": {
@@ -1023,7 +1020,7 @@ function getStartUrl(urlQueryParams: Mithril.Params): string {
 	// Most browsers will keep the hash around even after the redirect unless there's another one provided.
 	// In our case the hash is encoded as part of the query and is not deduplicated like described above so we have to manually do it, otherwise we end
 	// up with double hashes.
-	if (!new URL("" + target, window.location.href).hash) {
+	if (!new URL(target, window.location.href).hash) {
 		target += location.hash
 	}
 	return target

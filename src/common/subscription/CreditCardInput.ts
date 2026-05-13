@@ -1,3 +1,4 @@
+import { CreditCard } from "@tutao/entities/sys"
 import m, { Children, Component, Vnode } from "mithril"
 import { Autocomplete } from "../../ui/base/LegacyTextField.js"
 import { SimplifiedCreditCardViewModel } from "./SimplifiedCreditCardInputModel.js"
@@ -6,7 +7,6 @@ import { TextField, TextFieldAttrs } from "../../ui/base/TextField"
 import { Icons } from "../../ui/base/icons/Icons"
 import { theme } from "../../ui/theme"
 import { styles } from "../../ui/styles"
-import {} from "../../meta"
 
 export type SimplifiedCreditCardAttrs = {
 	viewModel: SimplifiedCreditCardViewModel

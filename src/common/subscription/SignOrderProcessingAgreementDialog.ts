@@ -1,15 +1,21 @@
 import m from "mithril"
 import { Dialog, DialogType } from "../../ui/base/Dialog"
 import { lang } from "../../ui/utils/LanguageViewModel"
-import { assertMainOrNode } from "@tutao/app-env"
+import { assertMainOrNode, isApp } from "@tutao/app-env"
 import { formatDate } from "../../ui/utils/Formatter"
 import { HtmlEditor, HtmlEditorMode } from "../../ui/editor/HtmlEditor"
 import { neverNull } from "@tutao/utils"
 import { locator } from "../api/main/CommonLocator"
-import { sysServices } from "../../meta"
 import { formatNameAndAddress } from "../api/common/utils/CommonFormatter.js"
 import { getMailAddressDisplayText } from "../mailFunctionality/SharedMailUtils.js"
-import { isApp } from "@tutao/app-env"
+import {
+	AccountingInfo,
+	createSignOrderProcessingAgreementData,
+	Customer,
+	GroupInfo,
+	OrderProcessingAgreement,
+	SignOrderProcessingAgreementService,
+} from "@tutao/entities/sys"
 
 assertMainOrNode()
 const PRINT_DIV_ID = "print-div"
@@ -44,7 +50,7 @@ export function showForSigning(customer: Customer, accountingInfo: AccountingInf
 		if (addressEditor.getValue().trim().split("\n").length < 3) {
 			Dialog.message("contractorInfo_msg")
 		} else {
-			locator.serviceExecutor.post(sysServices.SignOrderProcessingAgreementService, data).then(() => dialog.close())
+			locator.serviceExecutor.post(SignOrderProcessingAgreementService, data).then(() => dialog.close())
 		}
 	}
 

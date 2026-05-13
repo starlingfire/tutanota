@@ -1,18 +1,7 @@
 import { CalendarSearchResultListEntry } from "./CalendarSearchListView.js"
 import { SearchRestriction, SearchResult } from "../../../../common/api/worker/search/SearchTypes.js"
 import { EventController } from "../../../../common/api/main/EventController.js"
-import {
-	assertIsEntity2,
-	elementIdPart,
-	entityUpdateUtils,
-	GENERATED_MAX_ID,
-	getElementId,
-	isSameId,
-	isSameTypeRef,
-	ListElement,
-	tutanotaTypeRefs,
-	TypeRef,
-} from "../../../../meta"
+import { assertIsEntity2, elementIdPart, GENERATED_MAX_ID, getElementId, isSameId, isSameTypeRef, ListElement, TypeRef } from "@tutao/meta"
 import { ListLoadingState, ListState } from "../../../../ui/base/List.js"
 import {
 	deepEqual,
@@ -45,6 +34,8 @@ import { SearchRouter } from "../../../../common/search/view/SearchRouter.js"
 import { CalendarEventsRepository } from "../../../../common/calendar/date/CalendarEventsRepository"
 import { ListElementListModel } from "../../../../common/misc/ListElementListModel"
 import { getStartOfTheWeekOffsetForUser } from "../../../../common/misc/weekOffset"
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "@tutao/instance-pipeline"
+import { CalendarEvent, CalendarEventTypeRef, ContactTypeRef, MailTypeRef } from "@tutao/entities/tutanota"
 
 const SEARCH_PAGE_SIZE = 100
 
@@ -53,7 +44,6 @@ export enum PaidFunctionResult {
 	PaidSubscriptionNeeded,
 }
 
-type CalendarEvent = CalendarEvent
 export class CalendarSearchViewModel {
 	private _listModel: ListElementListModel<CalendarSearchResultListEntry>
 	get listModel(): ListElementListModel<CalendarSearchResultListEntry> {

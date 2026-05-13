@@ -17,14 +17,10 @@ import {
 	MailMethod,
 	MailTypeRef,
 	MAX_ATTACHMENT_SIZE,
-	PartialRecipient,
-	Recipient,
-	RecipientList,
 	Recipients,
-	RecipientType,
 	ReplyType,
 } from "@tutao/entities/tutanota"
-import { CustomerPropertiesTypeRef, FileTypeRef, GroupInfoTypeRef } from "@tutao/entities/sys"
+import { CustomerPropertiesTypeRef, File, FileTypeRef, GroupInfoTypeRef } from "@tutao/entities/sys"
 import {
 	assertNotNull,
 	cleanMailAddress,
@@ -88,6 +84,7 @@ import { Time } from "../calendar/date/Time"
 import { UndoModel } from "../../mail-app/UndoModel"
 import { isAliasEnabledForGroupInfo } from "../../network/GroupUtils"
 import { createApprovalMail } from "@tutao/entities/monitor"
+import { PartialRecipient, Recipient, RecipientList, Recipients, RecipientType } from "../api/common/recipients/Recipient.js"
 
 assertMainOrNode()
 

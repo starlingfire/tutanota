@@ -1,5 +1,4 @@
 import m, { Children, Component, Vnode } from "mithril"
-import {} from "../../../meta"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { isEmpty } from "@tutao/utils"
 import { Icons } from "../../../ui/base/icons/Icons.js"
@@ -9,6 +8,7 @@ import { multipleMailViewerMoreActions } from "./MailViewerUtils.js"
 import { ShowMoveMailsDropdownOpts } from "./MailGuiUtils"
 
 import { PosRect } from "../../../ui/utils/PosRect"
+import { Mail } from "@tutao/entities/tutanota"
 
 /*
 	note that mailViewerViewModel has a mailModel, so you do not need to pass both if you pass a mailViewerViewModel

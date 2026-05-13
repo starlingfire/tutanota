@@ -5,7 +5,7 @@ import { px } from "../../../ui/size"
 import type { Shortcut } from "../../../ui/utils/KeyManager"
 import { isKeyPressed } from "../../../ui/utils/KeyManager"
 import stream from "mithril/stream"
-import Stream from "mithril/stream"
+import type Stream from "mithril/stream"
 import { Keys, ShareCapability } from "@tutao/app-env"
 import { TemplatePopupResultRow } from "./TemplatePopupResultRow.js"
 import { Icons } from "../../../ui/base/icons/Icons"
@@ -13,7 +13,6 @@ import { TemplateExpander } from "./TemplateExpander.js"
 import type { LanguageCode } from "../../../ui/utils/LanguageViewModel"
 import { lang, languageByCode } from "../../../ui/utils/LanguageViewModel"
 import { windowFacade } from "../../../common/misc/WindowFacade"
-import {} from "../../../meta"
 import type { ButtonAttrs } from "../../../ui/base/Button.js"
 import { Button, ButtonColor, ButtonType } from "../../../ui/base/Button.js"
 import { SELECT_NEXT_TEMPLATE, SELECT_PREV_TEMPLATE, TEMPLATE_SHORTCUT_PREFIX, TemplatePopupModel } from "../model/TemplatePopupModel.js"
@@ -31,8 +30,7 @@ import { TEMPLATE_LIST_ENTRY_WIDTH, TEMPLATE_POPUP_HEIGHT, TEMPLATE_POPUP_TWO_CO
 
 import { PosRect } from "../../../ui/utils/PosRect"
 import { WindowSizeListener } from "../../../ui/utils/WindowUtils"
-
-type EmailTemplate = EmailTemplate
+import { EmailTemplate, TemplateGroupRoot, TemplateGroupRootTypeRef } from "@tutao/entities/tutanota"
 
 /**
  *    Creates a Modal/Popup that allows user to paste templates directly into the MailEditor.

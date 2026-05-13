@@ -4,15 +4,14 @@ import { Card } from "../../../ui/base/Card.js"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { locator } from "../../api/main/CommonLocator.js"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog.js"
-import { sysServices } from "../../../meta"
 import { px } from "../../../ui/size.js"
 import { showSnackBar } from "../../../ui/base/SnackBar.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { noOp } from "@tutao/utils"
 import { client } from "../../../app-env/boot/ClientDetector.js"
 import { SURVEY_VERSION_NUMBER } from "../../subscription/LeavingUserSurveyConstants"
-import {} from "../../../meta"
 import { DynamicColorSvg } from "../../../ui/base/DynamicColorSvg.js"
+import { createSurveyData, createSurveyDataPostIn, SurveyService } from "@tutao/entities/sys"
 
 interface SuggestionPageAttrs {
 	dialog: Dialog
@@ -80,7 +79,7 @@ export class SuggestionPage implements Component<SuggestionPageAttrs> {
 	private async onSendButtonClick() {
 		const send = async () => {
 			await locator.serviceExecutor.post(
-				sysServices.SurveyService,
+				SurveyService,
 				createSurveyDataPostIn({
 					surveyData: createSurveyData({
 						version: SURVEY_VERSION_NUMBER,

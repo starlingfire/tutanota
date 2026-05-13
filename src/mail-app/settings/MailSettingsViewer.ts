@@ -6,7 +6,6 @@ import {
 	FREE_OFFLINE_STORAGE_DEFAULT_TIME_RANGE_DAYS,
 	isApp,
 	isBrowser,
-	OperationType,
 	UNDO_SEND_TIMEOUT_SECONDS,
 	UpgradePromptType,
 } from "@tutao/app-env"
@@ -52,7 +51,21 @@ import { OfflineStorageSettingsModel } from "../../common/offline/OfflineStorage
 import { client } from "../../app-env/boot/ClientDetector"
 import { ProgressBar, ProgressBarType } from "../../ui/base/ProgressBar"
 import { PrimaryButton } from "../../ui/base/buttons/VariantButtons.js"
-import { InboxRuleType, ReportMovedMailsType } from "@tutao/entities/tutanota"
+import {
+	InboxRuleType,
+	MailboxGroupRoot,
+	MailboxProperties,
+	MailboxPropertiesTypeRef,
+	MailSetTypeRef,
+	OutOfOfficeNotification,
+	OutOfOfficeNotificationTypeRef,
+	ReportMovedMailsType,
+	TutanotaProperties,
+	TutanotaPropertiesTypeRef,
+} from "@tutao/entities/tutanota"
+import { OperationType } from "@tutao/meta"
+import { EntityUpdateData, isUpdateForTypeRef } from "@tutao/instance-pipeline"
+import { CustomerInfo } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

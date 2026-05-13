@@ -1,16 +1,15 @@
 import m, { Children, Component } from "mithril"
 import type { TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { lang } from "../../ui/utils/LanguageViewModel"
-import { countryList } from "@tutao/app-env"
 import { HtmlEditor, HtmlEditorMode } from "../../ui/editor/HtmlEditor"
 import { LegacyTextField } from "../../ui/base/LegacyTextField.js"
-import type { InvoiceData } from "@tutao/app-env"
+import type { Country, InvoiceData } from "@tutao/app-env"
 import Stream from "mithril/stream"
 import stream from "mithril/stream"
 import { locator } from "../api/main/CommonLocator"
-import { sysServices } from "../../meta"
-import {} from "../../meta"
 import { renderCountryDropdown } from "../gui/CountryDropdown"
+import { LocationService, LocationServiceGetReturn } from "@tutao/entities/sys"
+import { Countries, CountryType } from "../gui/CountryList"
 
 export enum InvoiceDataInputLocation {
 	InWizard = 0,
@@ -19,7 +18,7 @@ export enum InvoiceDataInputLocation {
 
 export class InvoiceDataInput implements Component {
 	private readonly invoiceAddressComponent: HtmlEditor
-	public readonly selectedCountry: Stream<countryList.Country | null>
+	public readonly selectedCountry: Stream<Country | null>
 	private vatNumber: string = ""
 
 	constructor(
@@ -66,9 +65,9 @@ export class InvoiceDataInput implements Component {
 	}
 
 	oncreate() {
-		locator.serviceExecutor.get(sysServices.LocationService, null).then((location: LocationServiceGetReturn) => {
+		locator.serviceExecutor.get(LocationService, null).then((location: LocationServiceGetReturn) => {
 			if (!this.selectedCountry()) {
-				const country = countryList.Countries.find((c) => c.a === location.country)
+				const country = Countries.find((c) => c.a === location.country)
 
 				if (country) {
 					this.selectedCountry(country)
@@ -105,13 +104,13 @@ export class InvoiceDataInput implements Component {
 		return {
 			invoiceAddress: address,
 			country: selectedCountry,
-			vatNumber: selectedCountry?.t === countryList.CountryType.EU && this.businessUse ? this.vatNumber : "",
+			vatNumber: selectedCountry?.t === CountryType.EU && this.businessUse ? this.vatNumber : "",
 		}
 	}
 
 	private isVatIdFieldVisible(): boolean {
 		const selectedCountry = this.selectedCountry()
-		return this.businessUse && selectedCountry != null && selectedCountry.t === countryList.CountryType.EU
+		return this.businessUse && selectedCountry != null && selectedCountry.t === CountryType.EU
 	}
 
 	public getAddress(): string {

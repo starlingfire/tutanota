@@ -2,10 +2,9 @@ import { decode } from "cborg"
 import { downcast, getFirstOrThrow, partitionAsync, stringToUtf8Uint8Array } from "@tutao/utils"
 import { WebAuthnFacade } from "../../../../native-bridge/common/generatedipc/types/WebAuthnFacade.js"
 import { WebauthnKeyDescriptor } from "../../../../native-bridge/common/generatedipc/types/WebauthnKeyDescriptor.js"
-import { Const } from "@tutao/app-env"
+import { Const, getApiBaseUrl } from "@tutao/app-env"
 import { DomainConfigProvider } from "../../../api/common/DomainConfigProvider.js"
-import {} from "../../../../meta"
-import { getApiBaseUrl } from "@tutao/app-env"
+import { createU2fRegisteredDevice, createWebauthnResponseData, U2fChallenge, U2fKey, U2fRegisteredDevice, WebauthnResponseData } from "@tutao/entities/sys"
 
 /** Web authentication entry point for the rest of the app. */
 export class WebauthnClient {

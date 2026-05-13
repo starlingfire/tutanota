@@ -7,7 +7,7 @@ import { Icons } from "../../../ui/base/icons/Icons"
 import { ReplacementKey } from "../FeatureListProvider"
 import { Icon, IconSize } from "../../../ui/base/Icon"
 import { lang } from "../../../ui/utils/LanguageViewModel"
-import { getFeaturePlaceholderReplacement } from "../utils/SubscriptionUtils"
+import { getFeaturePlaceholderReplacement, PlanTypeToName } from "../utils/SubscriptionUtils"
 import { PlanConfig } from "./BusinessPlanContainer"
 import { DefaultAnimationTime } from "../../../ui/animation/Animations"
 import { styles } from "../../../ui/styles"
@@ -16,8 +16,6 @@ import { PlanBadge } from "./PlanBadge"
 import { DiscountDetail, getCampaignTheme, getHasCampaign } from "../utils/PlanSelectorUtils"
 import { PromotionRibbon } from "./PromotionRibbon"
 import Stream from "mithril/stream"
-import { PlanTypeToName } from "../../../meta"
-
 import { PlanType } from "@tutao/entities/sys"
 
 type BusinessPlanBoxAttrs = {

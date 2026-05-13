@@ -1,4 +1,14 @@
-import { getAttendeeStatus, hasError } from "../../../../meta"
+import {
+	AdvancedRepeatRule,
+	CalendarAttendeeStatus,
+	CalendarEvent,
+	CalendarEventAttendee,
+	CalendarRepeatRule,
+	createCalendarEventAttendee,
+	createEncryptedMailAddress,
+	EncryptedMailAddress,
+} from "@tutao/entities/tutanota"
+import { RepeatRule } from "@tutao/entities/sys"
 import m, { Children, Component, Vnode } from "mithril"
 import { AllIcons, Icon, IconSize } from "../../../../ui/base/Icon.js"
 import { theme } from "../../../../ui/theme.js"
@@ -26,8 +36,7 @@ import { font_size, px, size } from "../../../../ui/size.js"
 import { SearchToken } from "../../../../ui/utils/QueryTokenUtils"
 import { highlightTextInQueryAsChildren } from "../../../../ui/TextHighlightViewUtils"
 import { ExpandableTextArea, ExpandableTextAreaAttrs } from "../../../../ui/base/ExpandableTextArea.js"
-import {} from "../../../../meta"
-import { CalendarAttendeeStatus } from "@tutao/entities/tutanota"
+import { hasError } from "@tutao/meta"
 
 export type EventPreviewViewAttrs = {
 	calendarEventPreviewModel: CalendarEventPreviewViewModel

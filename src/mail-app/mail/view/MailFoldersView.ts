@@ -4,7 +4,6 @@ import { locator } from "../../../common/api/main/CommonLocator.js"
 import { SidebarSection } from "../../../ui/SidebarSection.js"
 import { IconButton, IconButtonAttrs } from "../../../ui/base/IconButton.js"
 import { FolderSubtree, FolderSystem } from "../../../common/api/common/mail/FolderSystem.js"
-import { canHaveDescendents, elementIdPart, getElementId, isEditableMailSet, isNestableMailSet } from "../../../meta"
 import { isSelectedPrefix, NavButtonAttrs, NavButtonColor } from "../../../ui/base/NavButton.js"
 import { MAIL_PREFIX } from "../../../ui/utils/RouteChange.js"
 import { MailFolderRow } from "./MailFolderRow.js"
@@ -22,10 +21,10 @@ import { DropData, DropType } from "../../../ui/base/GuiUtils"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { getSafeAreaInsetBottom, getSafeAreaInsetTop } from "../../../ui/HtmlUtils"
 import { theme } from "../../../ui/theme.js"
+import { MailSet, MailSetKind } from "@tutao/entities/tutanota"
+import { elementIdPart, getElementId } from "@tutao/meta"
+import { canHaveDescendents, isEditableMailSet, isNestableMailSet } from "../MailUtils"
 
-import { MailSetKind } from "@tutao/entities/tutanota"
-
-type MailSet = MailSet
 export interface MailFolderViewAttrs {
 	mailModel: MailModel
 	mailboxDetail: MailboxDetail

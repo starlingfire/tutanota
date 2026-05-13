@@ -2,8 +2,28 @@ import m from "mithril"
 import { Dialog } from "../../ui/base/Dialog"
 import { lang, TranslationKey } from "../../ui/utils/LanguageViewModel"
 import { ButtonType } from "../../ui/base/Button.js"
-import { getPaymentMethodType, PlanTypeToName, sysServices, tutanotaServices } from "../../meta"
-import { BookingFailureReason, Const, InvoiceData, isIOSApp, Keys, UnsubscribeFailureReason } from "@tutao/app-env"
+import { createUserAreaGroupDeleteData, TemplateGroupService } from "@tutao/entities/tutanota"
+import {
+	AccountingInfo,
+	AccountType,
+	AvailablePlanType,
+	Booking,
+	createSurveyData,
+	createSwitchAccountTypePostIn,
+	Customer,
+	GroupInfo,
+	GroupInfoTypeRef,
+	GroupType,
+	GroupTypeRef,
+	LegacyPlans,
+	NewBusinessPlans,
+	PaymentMethodType,
+	PlanType,
+	SurveyData,
+	SwitchAccountTypeService,
+	UserTypeRef,
+} from "@tutao/entities/sys"
+import { BookingFailureReason, client, Const, InvoiceData, isIOSApp, Keys, UnsubscribeFailureReason } from "@tutao/app-env"
 import { SubscriptionActionButtons } from "./SubscriptionSelector"
 import stream from "mithril/stream"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
@@ -15,7 +35,6 @@ import * as restError from "@tutao/rest-client/error"
 import { PaymentInterval, PriceAndConfigProvider } from "./utils/PriceUtils"
 import { assertNotNull, base64ExtToBase64, base64ToUint8Array, defer, delay, downcast, lazy } from "@tutao/utils"
 import { showSwitchToBusinessInvoiceDataDialog } from "./SwitchToBusinessInvoiceDataDialog.js"
-import { countryList } from "@tutao/app-env"
 import { formatNameAndAddress } from "../api/common/utils/CommonFormatter.js"
 import { PrimaryButtonAttrs } from "../../ui/base/buttons/VariantButtons.js"
 import { showLeavingUserSurveyWizard } from "./LeavingUserSurveyWizard.js"
@@ -25,13 +44,14 @@ import { showManageThroughAppStoreDialog } from "./PaymentViewer.js"
 import {
 	appStorePlanName,
 	getCurrentPaymentInterval,
+	getPaymentMethodType,
 	hasRunningAppStoreSubscription,
+	PlanTypeToName,
 	shouldShowApplePrices,
 	SubscriptionApp,
 } from "./utils/SubscriptionUtils.js"
 import { MobilePaymentError } from "../api/common/error/MobilePaymentError.js"
 import { mailLocator } from "../../mail-app/mailLocator"
-import { client } from "../../app-env/boot/ClientDetector.js"
 import { completeUpgradeStage } from "../ratings/UserSatisfactionUtils"
 import { PlanSelector } from "./PlanSelector.js"
 import { getPrivateBusinessSwitchButton } from "./SubscriptionPage.js"
@@ -40,7 +60,7 @@ import { anyHasGlobalFirstYearCampaign, getDiscountDetails } from "./utils/PlanS
 import { px } from "../../ui/size"
 import { Icons } from "../../ui/base/icons/Icons"
 import { getUserGroupMemberships } from "../../network/GroupUtils"
-import { AccountType, AvailablePlanType, LegacyPlans, NewBusinessPlans, PaymentMethodType, PlanType } from "@tutao/entities/sys"
+import { getByAbbreviation } from "../gui/CountryList"
 
 /**
  * Allows cancelling the subscription (only private use) and switching the subscription to a different paid subscription.
@@ -325,7 +345,7 @@ async function runTemplateCleanupFlow(customer: Customer) {
 				if (deletedTemplateGroups.has(group)) {
 					continue
 				}
-				await locator.serviceExecutor.delete(tutanotaServices.TemplateGroupService, createUserAreaGroupDeleteData({ group }))
+				await locator.serviceExecutor.delete(TemplateGroupService, createUserAreaGroupDeleteData({ group }))
 				deletedTemplateGroups.add(group)
 			}
 		}
@@ -459,7 +479,7 @@ export async function tryDowngradePremiumToFree(customer: Customer, currentPlanT
 		app: client.isCalendarApp() ? SubscriptionApp.Calendar : SubscriptionApp.Mail,
 	})
 	try {
-		await locator.serviceExecutor.post(sysServices.SwitchAccountTypeService, switchAccountTypeData)
+		await locator.serviceExecutor.post(SwitchAccountTypeService, switchAccountTypeData)
 		return PlanType.Free
 	} catch (e) {
 		if (e instanceof restError.PreconditionFailedError) {
@@ -515,7 +535,7 @@ async function switchSubscription(targetSubscription: PlanType, dialog: Dialog, 
 		const accountingInfo = await userController.loadAccountingInfo()
 		const invoiceData: InvoiceData = {
 			invoiceAddress: formatNameAndAddress(accountingInfo.invoiceName, accountingInfo.invoiceAddress),
-			country: accountingInfo.invoiceCountry ? countryList.getByAbbreviation(accountingInfo.invoiceCountry) : null,
+			country: accountingInfo.invoiceCountry ? getByAbbreviation(accountingInfo.invoiceCountry) : null,
 			vatNumber: accountingInfo.invoiceVatIdNo, // only for EU countries otherwise empty
 		}
 		const updatedInvoiceData = await showSwitchToBusinessInvoiceDataDialog(customer, invoiceData, accountingInfo)
@@ -537,7 +557,7 @@ async function switchSubscription(targetSubscription: PlanType, dialog: Dialog, 
 		})
 
 		try {
-			await showProgressDialog("pleaseWait_msg", locator.serviceExecutor.post(sysServices.SwitchAccountTypeService, postIn))
+			await showProgressDialog("pleaseWait_msg", locator.serviceExecutor.post(SwitchAccountTypeService, postIn))
 			completeUpgradeStage(currentPlanInfo.planType, targetSubscription) // this is just a usage test
 			return
 		} catch (e) {

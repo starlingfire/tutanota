@@ -1,5 +1,13 @@
 import { locator } from "../../api/main/CommonLocator.js"
-import { sysServices } from "../../../meta"
+import {
+	createAdAttribution,
+	createClientPerformanceInfo,
+	createRegistrationCaptchaServiceGetData,
+	createTimelockCaptchaGetIn,
+	RegistrationCaptchaService,
+	TimelockCaptchaGetOut,
+	TimelockCaptchaService,
+} from "@tutao/entities/sys"
 import { deviceConfig } from "../../misc/DeviceConfig.js"
 import * as restError from "@tutao/rest-client/error"
 import { Dialog } from "../../../ui/base/Dialog.js"
@@ -9,10 +17,9 @@ import { PowChallengeParameters } from "../utils/ProofOfWorkCaptchaUtils.js"
 import { showCaptchaDialog } from "./CaptchaDialog.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { PowSolution } from "../../api/common/pow-worker"
-import { client } from "../../../app-env/boot/ClientDetector.js"
+import { client, isIOSApp } from "@tutao/app-env"
 import { mailLocator } from "../../../mail-app/mailLocator"
 import { AdAttributionType } from "../utils/SubscriptionUtils"
-import { isIOSApp } from "@tutao/app-env"
 
 function trackPromiseResolved<T>(promise: Promise<T>) {
 	const resolved = { state: false }
@@ -70,7 +77,7 @@ export async function runCaptchaFlow({
 			}
 
 			captchaReturn = await locator.serviceExecutor.get(
-				sysServices.RegistrationCaptchaService,
+				RegistrationCaptchaService,
 				createRegistrationCaptchaServiceGetData({
 					campaignToken: campaignToken,
 					mailAddress,
@@ -174,7 +181,7 @@ export async function runPowChallenge(signupToken: string): Promise<PowSolution>
 		deviceInfo: createClientPerformanceInfo({ isAutomatedBrowser: client.isAutomatedBrowser }),
 		timeToSolveCalibrationChallenge: powWorker.timeToSolveCalibrationChallenge.toString(),
 	})
-	const ret = await locator.serviceExecutor.get(sysServices.TimelockCaptchaService, data)
+	const ret = await locator.serviceExecutor.get(TimelockCaptchaService, data)
 	return await powWorker.solveChallenge({
 		base: BigInt(ret.base),
 		difficulty: Number(ret.difficulty),

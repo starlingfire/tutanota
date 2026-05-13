@@ -6,8 +6,8 @@ import { LegacyTextField } from "../../ui/base/LegacyTextField.js"
 import { UpdatableSettingsDetailsViewer } from "../settings/Interfaces.js"
 import { getDisplayNameOfPlanType } from "../subscription/FeatureListProvider"
 import { Button, ButtonType } from "../../ui/base/Button"
-import {} from "../../meta"
-import { PlanType } from "@tutao/entities/sys"
+import { CustomerInfo, PlanType } from "@tutao/entities/sys"
+import { EntityUpdateData } from "@tutao/instance-pipeline"
 
 assertMainOrNode()
 

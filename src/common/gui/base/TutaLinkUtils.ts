@@ -1,5 +1,6 @@
 import type { InfoLink } from "../../../ui/utils/LanguageViewModel"
 import { Children } from "mithril"
+import { LoginController } from "../../api/main/LoginController"
 
 /**
  * Executes the passed function if the user is allowed to see `tuta.com` links.

@@ -1,16 +1,12 @@
-import { elementIdPart, getElementId, listIdPart } from "../../../meta"
 import { ListFilter } from "../../../common/misc/ListModel"
 import { ListLoadingState, ListState } from "../../../ui/base/List"
 import Stream from "mithril/stream"
 import { MailModel } from "./MailModel"
 import { groupByAndMap, isEmpty, promiseFilter } from "@tutao/utils"
 import { ProcessInboxHandler } from "./ProcessInboxHandler"
-
-import { MailSetKind } from "@tutao/entities/tutanota"
-
-type Mail = Mail
-type MailSetEntry = MailSetEntry
-type MailSet = MailSet
+import { EntityUpdateData } from "@tutao/instance-pipeline"
+import { Mail, MailSet, MailSetEntry, MailSetKind } from "@tutao/entities/tutanota"
+import { elementIdPart, getElementId, listIdPart } from "@tutao/meta"
 
 /**
  * Interface for retrieving and listing mails

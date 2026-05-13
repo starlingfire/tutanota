@@ -9,7 +9,7 @@ import { Icons } from "../../../ui/base/icons/Icons"
 import { attachDropdown } from "../../../ui/base/Dropdown.js"
 import { downcast } from "@tutao/utils"
 import { ButtonSize } from "../../../ui/base/ButtonSize.js"
-import {} from "../../../meta"
+import { NotificationMailTemplate } from "@tutao/entities/sys"
 
 export type WhitelabelNotificationEmailSettingsAttrs = {
 	notificationMailTemplates: Array<NotificationMailTemplate>

@@ -2,8 +2,8 @@ import { assert, getDayShifted, getStartOfDay } from "@tutao/utils"
 import { UserController } from "../api/main/UserController"
 import { DeviceConfig } from "../misc/DeviceConfig"
 import { getStartOfTheWeekOffsetForUser } from "../misc/weekOffset"
-import { DAY_IN_MILLIS, isAdminClient, isBrowser, Mode } from "@tutao/app-env"
-import { getOfflineStorageDefaultTimeRangeDays } from "../../meta"
+import { DAY_IN_MILLIS, isAdminClient, isBrowser } from "@tutao/app-env"
+import { getOfflineStorageDefaultTimeRangeDays } from "../../mail-app/mail/MailUtils"
 
 /**
  * A model for handling offline storage configuration

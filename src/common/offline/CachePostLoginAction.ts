@@ -10,6 +10,7 @@ import { SyncDonePriority, SyncTracker } from "../api/main/SyncTracker"
 import { LoggedInEvent } from "../../native-bridge/common/PostLoginAction.js"
 import { ExposedCacheStorage } from "../../local-store/CacheStorage"
 import { NoopProgressMonitor } from "../../network/ProgressMonitorInterface"
+import { CalendarEventTypeRef } from "@tutao/entities/tutanota"
 
 export class CachePostLoginAction implements PostLoginAction {
 	constructor(

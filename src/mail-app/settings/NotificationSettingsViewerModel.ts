@@ -1,8 +1,7 @@
-import {} from "../../meta"
-import { assertMainOrNode } from "@tutao/app-env"
+import { AppType, assertMainOrNode } from "@tutao/app-env"
 import { EntityClient } from "../../network/EntityClient"
 import { NativePushServiceApp } from "../../common/native/NativePushServiceApp"
-import { AppType } from "@tutao/app-env"
+import { PushIdentifier, PushIdentifierTypeRef, User } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

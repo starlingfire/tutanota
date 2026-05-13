@@ -1,5 +1,5 @@
 import { DateTime } from "luxon"
-import {} from "../../meta"
+import { Birthday, createBirthday } from "@tutao/entities/tutanota"
 import { ProgrammingError } from "@tutao/app-env"
 
 /**

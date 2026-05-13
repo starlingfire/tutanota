@@ -7,7 +7,7 @@ import { Icons } from "../../../ui/base/icons/Icons"
 import type { AllIcons } from "../../../ui/base/Icon"
 import { IconButton } from "../../../ui/base/IconButton.js"
 import { getMailAddressDisplayText } from "../../mailFunctionality/SharedMailUtils.js"
-import {} from "../../../meta"
+import { ReceivedGroupInvitation } from "@tutao/entities/sys"
 
 export type GroupInvitationFolderRowAttrs = {
 	invitation: ReceivedGroupInvitation

@@ -22,7 +22,8 @@ import { mailLocator } from "../../mailLocator.js"
 import { elementIdPart, listIdPart } from "../../../meta"
 import { getDisplayedSender } from "../../../common/api/common/CommonMailUtils.js"
 import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade.js"
-
+import { ConversationEntry, ConversationEntryTypeRef, Mail, MailDetails, MailState, MailTypeRef } from "@tutao/entities/tutanota"
+import { SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/entities/sys"
 import { ListFilter } from "../../../common/misc/ListModel.js"
 import { isDraft } from "../model/MailChecks.js"
 import { DialogHeaderBar, DialogHeaderBarAttrs } from "../../../ui/base/DialogHeaderBar"
@@ -36,8 +37,6 @@ import { ContentWithOptionsDialog } from "../../../ui/dialogs/ContentWithOptions
 import { Card } from "../../../ui/base/Card"
 import { isDarkTheme, theme } from "../../../ui/theme"
 import { LocalAutosavedDraftData } from "../../../common/api/worker/facades/lazy/AutosaveFacade"
-import { MailState } from "@tutao/entities/tutanota"
-import { SYSTEM_GROUP_MAIL_ADDRESS } from "@tutao/entities/sys"
 import { ifAllowedTutaLinks } from "../../../common/gui/base/TutaLinkUtils"
 
 export type MailViewerMoreActions = {

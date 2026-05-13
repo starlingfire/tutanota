@@ -6,10 +6,16 @@ import { getLoginErrorStateAndMessage } from "../misc/LoginUtils.js"
 import { SecondFactorHandler } from "../misc/2fa/SecondFactorHandler.js"
 import { TerminationPeriodOptions } from "@tutao/app-env"
 import { IServiceExecutor } from "../../network/ServiceRequest.js"
-import { sysServices } from "../../meta"
 import { EntityClient } from "../../network/EntityClient.js"
 import * as restError from "@tutao/rest-client/error"
 import { incrementDate } from "@tutao/utils"
+import {
+	createCustomerAccountTerminationPostIn,
+	CustomerAccountTerminationRequest,
+	CustomerAccountTerminationRequestTypeRef,
+	CustomerAccountTerminationService,
+	SurveyData,
+} from "@tutao/entities/sys"
 
 export class TerminationViewModel {
 	mailAddress: string
@@ -51,7 +57,7 @@ export class TerminationViewModel {
 				terminationDate: this.getTerminationDate(),
 				surveyData: surveyData,
 			})
-			let serviceResponse = await this.serviceExecutor.post(sysServices.CustomerAccountTerminationService, inputData)
+			let serviceResponse = await this.serviceExecutor.post(CustomerAccountTerminationService, inputData)
 			this.acceptedTerminationRequest = await this.entityClient.load(CustomerAccountTerminationRequestTypeRef, serviceResponse.terminationRequest)
 		} catch (e) {
 			if (e instanceof restError.PreconditionFailedError) {

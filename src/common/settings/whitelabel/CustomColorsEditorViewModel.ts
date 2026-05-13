@@ -1,3 +1,4 @@
+import { DomainInfo, WhitelabelConfig } from "@tutao/entities/sys"
 import { assertMainOrNode } from "@tutao/app-env"
 import { BaseThemeId, MATERIAL_COLORS, Theme } from "../../../ui/theme"
 import { downcast } from "@tutao/utils"
@@ -8,7 +9,7 @@ import { ThemeController } from "../../../ui/ThemeController"
 import { EntityClient } from "../../../network/EntityClient"
 import type { LoginController } from "../../api/main/LoginController"
 import type { WhitelabelThemeGenerator } from "../../../ui/WhitelabelThemeGenerator"
-import { clone } from "../../../meta"
+import { clone } from "@tutao/meta"
 import { CustomizationKey, ThemeCustomizations, ThemeKey, WHITELABEL_CUSTOMIZATION_VERSION } from "../../../ui/WhitelabelCustomizations"
 
 assertMainOrNode()

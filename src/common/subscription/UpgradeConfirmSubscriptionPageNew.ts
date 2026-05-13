@@ -14,7 +14,7 @@ import {
 } from "./utils/SubscriptionUtils"
 import { assertNotNull, base64ExtToBase64, base64ToUint8Array, ofClass } from "@tutao/utils"
 import { locator } from "../api/main/CommonLocator"
-import { sysServices } from "../../meta"
+import { AccountType, AvailablePlanType, createSwitchAccountTypePostIn, PaymentMethodType, PlanType, SwitchAccountTypeService } from "@tutao/entities/sys"
 import { getDisplayNameOfPlanType, SelectedSubscriptionOptions } from "./FeatureListProvider"
 import { PrimaryButton } from "../../ui/base/buttons/VariantButtons.js"
 import { MobilePaymentResultType } from "../../native-bridge/common/generatedipc/types/MobilePaymentResultType.js"
@@ -34,7 +34,6 @@ import { WizardStepComponentAttrs } from "../../ui/base/wizard/WizardStep"
 import { AllIcons } from "../../ui/base/Icon"
 import { layout_size, px } from "../../ui/size"
 import { SignupFlowStage, SignupFlowUsageTestController } from "./usagetest/UpgradeSubscriptionWizardUsageTestUtils"
-import { AccountType, AvailablePlanType, PaymentMethodType, PlanType } from "@tutao/entities/sys"
 
 export class UpgradeConfirmSubscriptionPageNew implements ClassComponent<WizardStepComponentAttrs<SignupViewModel>> {
 	private iconByPlanType: Record<AvailablePlanType, AllIcons> = {
@@ -262,7 +261,7 @@ export class UpgradeConfirmSubscriptionPageNew implements ClassComponent<WizardS
 			surveyData: null,
 			app: client.isCalendarApp() ? SubscriptionApp.Calendar : SubscriptionApp.Mail,
 		})
-		showProgressDialog("pleaseWait_msg", locator.serviceExecutor.post(sysServices.SwitchAccountTypeService, serviceData))
+		showProgressDialog("pleaseWait_msg", locator.serviceExecutor.post(SwitchAccountTypeService, serviceData))
 			// Order confirmation (click on Buy), send selected payment method as an enum
 			.then(() => ctx.goNext())
 			.catch(

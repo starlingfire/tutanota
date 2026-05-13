@@ -1,11 +1,11 @@
 import { NewsListItem } from "../NewsListItem.js"
 import m, { Children } from "mithril"
-import {} from "../../../../meta"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { Button, ButtonType } from "../../../../ui/base/Button.js"
 import { NewsModel } from "../NewsModel.js"
 import { UserController } from "../../../api/main/UserController.js"
 import { Dialog } from "../../../../ui/base/Dialog.js"
+import { NewsId } from "@tutao/entities/tutanota"
 
 /**
  * This news item informs admin users that color customization may need updating.

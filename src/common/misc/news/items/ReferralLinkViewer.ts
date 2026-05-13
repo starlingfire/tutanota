@@ -2,7 +2,6 @@ import { InfoLink, lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { locator } from "../../../api/main/CommonLocator.js"
 import { copyToClipboard } from "../../../../ui/utils/ClipboardUtils.js"
 import { showInfoSnackbar } from "../../../../ui/base/SnackBar.js"
-import { sysServices } from "../../../../meta"
 import { LegacyTextField, LegacyTextFieldAttrs } from "../../../../ui/base/LegacyTextField.js"
 import m, { Children, Component, Vnode } from "mithril"
 import { IconButton } from "../../../../ui/base/IconButton.js"
@@ -12,6 +11,7 @@ import { UserController } from "../../../api/main/UserController.js"
 import { MoreInfoLink } from "../MoreInfoLink.js"
 import { isApp } from "@tutao/app-env"
 import { ifAllowedTutaLinks } from "../../../gui/base/TutaLinkUtils"
+import { createReferralCodePostIn, ReferralCodeService } from "@tutao/entities/sys"
 
 export type ReferralLinkAttrs = {
 	referralLink: string
@@ -97,6 +97,6 @@ export async function getReferralLink(userController: UserController, isCalledBy
 }
 
 async function requestNewReferralCode(): Promise<string> {
-	const { referralCode } = await locator.serviceExecutor.post(sysServices.ReferralCodeService, createReferralCodePostIn({}))
+	const { referralCode } = await locator.serviceExecutor.post(ReferralCodeService, createReferralCodePostIn({}))
 	return referralCode
 }

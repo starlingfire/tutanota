@@ -1,7 +1,6 @@
 import { assertMainOrNode, isWebClient, Keys } from "@tutao/app-env"
 import { LoginController } from "../api/main/LoginController.js"
 import Stream from "mithril/stream"
-import { DataFile } from "../../meta"
 import { locator } from "../api/main/CommonLocator.js"
 import { client } from "../../app-env/boot/ClientDetector"
 import { isSupportVisibilityEnabled, SupportVisibilityMask } from "./SupportVisibilityMask"
@@ -22,11 +21,10 @@ import { Thunk } from "@tutao/utils"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
 import { size } from "../../ui/size"
 import { CacheMode } from "../../network/EntityRestClient"
+import { DataFile, SupportCategory, SupportData, SupportDataTypeRef, SupportTopic } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 
-type SupportCategory = SupportCategory
-type SupportTopic = SupportTopic
 type SupportDialogPageName =
 	| "home"
 	| "categoryDetail"

@@ -1,5 +1,5 @@
 import m, { Vnode } from "mithril"
-import { assertMainOrNode, isDesktop, isIOSApp } from "@tutao/app-env"
+import { assertMainOrNode, Country, InvoiceData, isDesktop, isIOSApp } from "@tutao/app-env"
 import { InfoLink, lang, MaybeTranslation, Translation, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import { BaseTopLevelView } from "../../ui/BaseTopLevelView.js"
 import { TopLevelAttrs, TopLevelView } from "../../ui/base/TopLevelView.js"
@@ -8,8 +8,13 @@ import { NewAccountData, ReferralData, SubscriptionParameters } from "../subscri
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import { asPaymentInterval, PaymentInterval, PriceAndConfigProvider, SubscriptionPrice } from "../subscription/utils/PriceUtils"
-import { InvoiceData } from "@tutao/app-env"
-import { canSubscribeToPlan, queryAppStoreSubscriptionOwnership, UpgradeType } from "../subscription/utils/SubscriptionUtils"
+import {
+	canSubscribeToPlan,
+	getDefaultPaymentMethod,
+	PaymentData,
+	queryAppStoreSubscriptionOwnership,
+	UpgradeType,
+} from "../subscription/utils/SubscriptionUtils"
 import { locator } from "../api/main/CommonLocator"
 import {
 	getAvailablePlansFromSubscriptionParameters,
@@ -29,7 +34,6 @@ import InvoiceAndPaymentDataPageNew from "./InvoiceAndPaymentDataPageNew"
 import { SimplifiedCreditCardViewModel } from "../subscription/SimplifiedCreditCardInputModel"
 import { IconMessageBox, InfoMessaggeBoxAttrs } from "../../ui/base/ColumnEmptyMessageBox"
 import { theme } from "../../ui/theme"
-import { countryList } from "@tutao/app-env"
 import { RecoveryKitPage } from "../subscription/RecoveryKitPage"
 import { UpgradeConfirmSubscriptionPageNew } from "../subscription/UpgradeConfirmSubscriptionPageNew"
 import { ReferralType, SignupFlowStage, SignupFlowUsageTestController } from "../subscription/usagetest/UpgradeSubscriptionWizardUsageTestUtils"
@@ -38,9 +42,8 @@ import { windowFacade } from "../misc/WindowFacade"
 import SignupWizardLayout from "./SignupWizardLayout"
 import { noOp } from "@tutao/utils"
 import { Icons } from "../../ui/base/icons/Icons"
-import { getDefaultPaymentMethod, PaymentData } from "../../meta"
 import { mailLocator } from "../../mail-app/mailLocator"
-import { AvailablePlanType, PlanType, SubscriptionType } from "@tutao/entities/sys"
+import { AccountingInfo, AvailablePlanType, Customer, PlanType, SubscriptionType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 
@@ -155,7 +158,7 @@ export class SignupViewModel {
 		this.nextYearPrice = this.price.rawPrice !== nextYear.rawPrice ? nextYear : null
 	}
 
-	public updateInvoiceCountry(country: countryList.Country) {
+	public updateInvoiceCountry(country: Country) {
 		this.invoiceData.country = country
 		// We overwrite this flag only for th UI change, this does not affect anything for the stored data in the server.
 		// Actual paymentBillingAgreement is removed in PaymentDataService.put if the updated payment method is not PayPal.

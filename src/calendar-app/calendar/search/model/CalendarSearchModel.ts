@@ -2,12 +2,13 @@ import stream from "mithril/stream"
 import Stream from "mithril/stream"
 import type { SearchRestriction, SearchResult } from "../../../../common/api/worker/search/SearchTypes"
 import { arrayEquals, assertNonNull, assertNotNull, incrementMonth, isEmpty, lazyAsync, tokenize } from "@tutao/utils"
-import { isSameTypeRef, listIdPart } from "../../../../meta"
 import { assertMainOrNode } from "@tutao/app-env"
 import { ProgressTracker } from "../../../../common/api/main/ProgressTracker.js"
 import { CalendarEventsRepository } from "../../../../common/calendar/date/CalendarEventsRepository.js"
 import { EventWrapper } from "../../view/CalendarViewModel.js"
 import { ProgressMonitorInterface } from "../../../../network/ProgressMonitorInterface"
+import { CalendarEvent } from "@tutao/entities/tutanota"
+import { isSameTypeRef, listIdPart } from "@tutao/meta"
 
 assertMainOrNode()
 export type SearchQuery = {

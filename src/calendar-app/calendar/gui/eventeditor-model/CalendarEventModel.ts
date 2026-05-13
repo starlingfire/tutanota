@@ -54,7 +54,18 @@
  *     * etc.
  */
 
-import { getStrippedClone, PartialRecipient, Stripped, StrippedEntity } from "../../../../meta"
+import {
+	CalendarEvent,
+	CalendarEventAttendee,
+	createCalendarEvent,
+	createEncryptedMailAddress,
+	EncryptedMailAddress,
+	Mail,
+	MailboxProperties,
+	PartialRecipient,
+} from "@tutao/entities/tutanota"
+import { AccountType, User } from "@tutao/entities/sys"
+import { getStrippedClone, Stripped, StrippedEntity } from "@tutao/meta"
 import type { MailboxDetail } from "../../../../common/mailFunctionality/MailboxModel.js"
 import {
 	AlarmInterval,
@@ -90,8 +101,6 @@ import { AlarmInfoTemplate } from "../../../../common/api/worker/facades/lazy/Ca
 import { getEventType } from "../CalendarGuiUtils.js"
 import { getDefaultSender } from "../../../../common/mailFunctionality/SharedMailUtils.js"
 import { CalendarInviteHandler } from "../../view/CalendarInvites"
-
-import { AccountType } from "@tutao/entities/sys"
 
 /** the type of the event determines which edit operations are available to us. */
 export const enum EventType {

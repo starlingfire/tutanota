@@ -1,7 +1,7 @@
+import { createMail, createMailAddress, Mail, ProcessingState } from "@tutao/entities/tutanota"
 import m, { Children, Component } from "mithril"
 import { component_size, layout_size, px } from "../../../ui/size"
 import { Button, ButtonType } from "../../../ui/base/Button.js"
-import {} from "../../../meta"
 import { MailRow } from "../../../mail-app/mail/view/MailRow"
 import { noOp } from "@tutao/utils"
 import { IconButton } from "../../../ui/base/IconButton.js"
@@ -10,7 +10,6 @@ import { ToggleButton } from "../../../ui/base/buttons/ToggleButton.js"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { lang } from "../../../ui/utils/LanguageViewModel.js"
 import { isApp, isDesktop } from "@tutao/app-env"
-import { ProcessingState } from "@tutao/entities/tutanota"
 
 export const BUTTON_WIDTH = 270
 

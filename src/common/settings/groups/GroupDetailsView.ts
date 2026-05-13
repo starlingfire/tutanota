@@ -1,3 +1,4 @@
+import { EntityUpdateData } from "@tutao/instance-pipeline"
 import m, { ChildArray, Children } from "mithril"
 import { Dialog } from "../../../ui/base/Dialog.js"
 import { formatDateWithMonth, formatStorageSize } from "../../../ui/utils/Formatter.js"
@@ -16,7 +17,7 @@ import { ButtonSize } from "../../../ui/base/ButtonSize.js"
 import { GroupDetailsModel } from "../../../mail-app/settings/groups/GroupDetailsModel.js"
 import { showBuyDialog } from "../../subscription/BuyDialog.js"
 import { UpdatableSettingsDetailsViewer } from "../Interfaces.js"
-import {} from "../../../meta"
+import { GroupType } from "@tutao/entities/sys"
 
 assertMainOrNode()
 

@@ -1,7 +1,9 @@
+import { Mail, MailSet, MailSetKind, ProcessInboxDatum } from "@tutao/entities/tutanota"
+import { InstanceSessionKey } from "@tutao/entities/sys"
 import { SpamClassificationHandler } from "./SpamClassificationHandler"
 import { InboxRuleHandler, InboxRulesApplicationType } from "./InboxRuleHandler"
-import { isSameId, StrippedEntity } from "../../../meta"
-import { assertMainOrNode, FeatureType } from "@tutao/app-env"
+import { isSameId, StrippedEntity } from "@tutao/meta"
+import { assertMainOrNode } from "@tutao/app-env"
 import { assertNotNull, isEmpty, Nullable, throttle } from "@tutao/utils"
 import { MailFacade } from "../../../common/api/worker/facades/lazy/MailFacade"
 import { MailboxDetail } from "../../../common/mailFunctionality/MailboxModel"
@@ -9,7 +11,6 @@ import { FolderSystem } from "../../../common/api/common/mail/FolderSystem"
 import { LoginController } from "../../../common/api/main/LoginController"
 import { CryptoFacade } from "../../../base/crypto/CryptoFacade"
 import * as restError from "@tutao/rest-client/error"
-import { MailSetKind } from "@tutao/entities/tutanota"
 
 assertMainOrNode()
 

@@ -3,9 +3,8 @@ import { ViewSlider } from "../../../ui/nav/ViewSlider.js"
 import { ColumnType, ViewColumn } from "../../../ui/base/ViewColumn"
 import { lang } from "../../../ui/utils/LanguageViewModel"
 import { Dialog } from "../../../ui/base/Dialog"
-import { assertMainOrNode, FeatureType, isApp, Keys } from "@tutao/app-env"
+import { assertMainOrNode, CancelledError, FeatureType, isApp, Keys } from "@tutao/app-env"
 import { AppHeaderAttrs, Header } from "../../../ui/Header.js"
-import { getElementId, getMailFolderType, isFolder, isFolderReadOnly, isSameId } from "../../../meta"
 import { assertNotNull, first, getFirstOrThrow, isEmpty, isNotEmpty, noOp, ofClass } from "@tutao/utils"
 import { MailListView } from "./MailListView"
 import type { Shortcut } from "../../../ui/utils/KeyManager"
@@ -30,7 +29,6 @@ import {
 	showMoveMailsFromFolderDropdown,
 } from "./MailGuiUtils"
 import { isNewMailActionAvailable } from "../../../common/gui/nav/NavFunctions"
-import { CancelledError } from "@tutao/app-env"
 import Stream from "mithril/stream"
 import { readLocalFiles } from "../../../common/file/FileController.js"
 import { MobileMailActionBar } from "./MobileMailActionBar.js"
@@ -83,14 +81,13 @@ import * as restError from "@tutao/rest-client/error"
 import { MailViewerViewModel } from "./MailViewerViewModel"
 import { MoveMode } from "../model/MailModel"
 import { UndoModel } from "../../UndoModel"
-
 import { PosRect } from "../../../ui/utils/PosRect"
-import { MailReportType, MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
+import { Mail, MailBox, MailReportType, MailSet, MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
+import { getElementId, isSameId } from "@tutao/meta"
+import { getMailFolderType, isFolder, isFolderReadOnly } from "../MailUtils"
 
 assertMainOrNode()
 
-type Mail = Mail
-type MailSet = MailSet
 /** State persisted between re-creations. */
 export interface MailViewCache {
 	/** The preference for if conversation view was used, so we can reset if it was changed */

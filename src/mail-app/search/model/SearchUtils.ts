@@ -13,6 +13,13 @@ import {
 	isEmpty,
 	stringToBase64,
 } from "@tutao/utils"
+import { RouteSetFn, throttleRoute } from "../../../ui/utils/RouteChange"
+import { SearchRestriction, type SearchResult } from "../../../common/api/worker/search/SearchTypes"
+import { assertMainOrNode } from "@tutao/app-env"
+import { TranslationKey } from "../../../ui/utils/LanguageViewModel"
+import { locator } from "../../../common/api/main/CommonLocator.js"
+import { SearchQuery } from "./SearchModel"
+import { CalendarEvent, CalendarEventTypeRef, Contact, ContactTypeRef, Mail, MailTypeRef, tutanotaTypeModels } from "@tutao/entities/tutanota"
 import {
 	ATTACHMENTS_ID,
 	getElementId,
@@ -23,16 +30,8 @@ import {
 	LEGACY_TO_RECIPIENTS_ID,
 	SENDER_ID,
 	SUBJECT_ID,
-	tutanotaTypeModels,
-	tutanotaTypeRefs,
 	TypeRef,
-} from "../../../meta"
-import { RouteSetFn, throttleRoute } from "../../../ui/utils/RouteChange"
-import { SearchRestriction, type SearchResult } from "../../../common/api/worker/search/SearchTypes"
-import { assertMainOrNode } from "@tutao/app-env"
-import { TranslationKey } from "../../../ui/utils/LanguageViewModel"
-import { locator } from "../../../common/api/main/CommonLocator.js"
-import { SearchQuery } from "./SearchModel"
+} from "@tutao/meta"
 
 assertMainOrNode()
 

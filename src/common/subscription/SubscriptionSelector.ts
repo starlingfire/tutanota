@@ -14,7 +14,7 @@ import {
 	SelectedSubscriptionOptions,
 	UpgradePriceType,
 } from "./FeatureListProvider"
-import { ProgrammingError } from "@tutao/app-env"
+import { isIOSApp, ProgrammingError } from "@tutao/app-env"
 import { Button, ButtonType } from "../../ui/base/Button.js"
 import { assertNotNull, downcast, lazy, NBSP } from "@tutao/utils"
 import { px, size } from "../../ui/size.js"
@@ -24,14 +24,22 @@ import {
 	getFeaturePlaceholderReplacement,
 	getPriceStr,
 	hasAppleIntroOffer,
+	PlanTypeToName,
 	shouldHideBusinessPlans,
 	shouldShowApplePrices,
 	UpgradeType,
 } from "./utils/SubscriptionUtils.js"
-import { PlanTypeToName } from "../../meta"
-import { isIOSApp } from "@tutao/app-env"
+import {
+	AccountingInfo,
+	AvailablePlanType,
+	LegacyPlans,
+	LegacyPrivatePlans,
+	NewBusinessPlans,
+	NewPersonalPlans,
+	PaymentMethodType,
+	PlanType,
+} from "@tutao/entities/sys"
 import { PrimaryButton, PrimaryButtonAttrs } from "../../ui/base/buttons/VariantButtons.js"
-import { AvailablePlanType, LegacyPlans, LegacyPrivatePlans, NewBusinessPlans, NewPersonalPlans, PaymentMethodType, PlanType } from "@tutao/entities/sys"
 
 const BusinessUseItems: SegmentControlItem<boolean>[] = [
 	{

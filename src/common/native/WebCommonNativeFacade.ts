@@ -1,7 +1,7 @@
 import { CommonNativeFacade } from "../../native-bridge/common/generatedipc/types/CommonNativeFacade.js"
 import { lang, MaybeTranslation, TranslationKey } from "../../ui/utils/LanguageViewModel.js"
 import { decodeBase64, lazyAsync, newPromise, noOp, ofClass } from "@tutao/utils"
-import { CancelledError } from "@tutao/app-env"
+import { AppType, CancelledError, isDesktop } from "@tutao/app-env"
 import { UserError } from "../api/main/UserError.js"
 import m from "mithril"
 import { Dialog } from "../../ui/base/Dialog.js"
@@ -13,12 +13,10 @@ import { UsageTestController } from "@tutao/usagetests"
 import { NativeFileApp } from "../../native-bridge/common/FileApp.js"
 import { NativePushServiceApp } from "./NativePushServiceApp.js"
 import { locator } from "../api/main/CommonLocator.js"
-import {} from "../../meta"
 import { CalendarOpenAction } from "../../native-bridge/common/generatedipc/types/CalendarOpenAction.js"
 import { BlobFacade } from "../api/worker/facades/lazy/BlobFacade"
-import { isDesktop } from "@tutao/app-env"
-import { AppType } from "@tutao/app-env"
 import { isHighestTierPlan } from "@tutao/entities/sys"
+import { ContactTypeRef } from "@tutao/entities/tutanota"
 
 export class WebCommonNativeFacade implements CommonNativeFacade {
 	constructor(

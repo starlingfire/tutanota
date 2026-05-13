@@ -8,6 +8,7 @@ import { LegacyCalendarEventBubble } from "./LegacyCalendarEventBubble"
 import { px } from "../../../ui/size"
 import { normalizeColorHex } from "../../../ui/base/GuiUtils"
 import {} from "../../../meta"
+import { User } from "@tutao/entities/sys"
 
 export type LegacyContinuingCalendarEventBubbleAttrs = {
 	eventWrapper: EventWrapper

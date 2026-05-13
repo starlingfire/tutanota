@@ -1,12 +1,12 @@
 import { MailboxDetail, MailboxModel } from "../../../common/mailFunctionality/MailboxModel.js"
 import { EntityClient } from "../../../network/EntityClient.js"
-import { elementIdPart, getElementId, getMailSetKind, isPermanentDeleteAllowedForFolder, isSameId } from "../../../meta"
 import { $Promisable, assertNotNull, count, debounce, isEmpty, lazyMemoized, mapWith, mapWithout, ofClass } from "@tutao/utils"
 import { ListLoadingState, ListState } from "../../../ui/base/List.js"
 import { ConversationPrefProvider, ConversationViewModel, ConversationViewModelFactory } from "./ConversationViewModel.js"
 import { CreateMailViewerOptions } from "./MailViewer.js"
 import { WebsocketConnectivityModel } from "../../../common/misc/WebsocketConnectivityModel.js"
 import * as restError from "@tutao/rest-client/error"
+import { isOfflineError } from "@tutao/rest-client/error"
 import { UserError } from "../../../common/api/main/UserError.js"
 import { ProgrammingError } from "@tutao/app-env"
 import Stream from "mithril/stream"
@@ -26,15 +26,13 @@ import { mailLocator } from "../../mailLocator"
 import { moveMails } from "./MailGuiUtils"
 import { locator } from "../../../common/api/main/CommonLocator"
 import { UndoModel } from "../../UndoModel"
-import {} from "@tutao/app-env"
 import { ExposedCacheStorage } from "../../../local-store/CacheStorage"
 import { WsConnectionState } from "../../../network/Constants"
 import { CacheMode } from "../../../network/EntityRestClient"
-import { MailSetKind, SystemFolderType } from "@tutao/entities/tutanota"
-import { isOfflineError } from "@tutao/rest-client/error"
-
-type Mail = Mail
-type MailSet = MailSet
+import { ImportMailStateTypeRef, Mail, MailBox, MailSet, MailSetEntryTypeRef, MailSetKind, MailTypeRef, SystemFolderType } from "@tutao/entities/tutanota"
+import { elementIdPart, getElementId, isSameId, OperationType } from "@tutao/meta"
+import { EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "@tutao/instance-pipeline"
+import { getMailSetKind, isPermanentDeleteAllowedForFolder } from "../MailUtils"
 
 export interface MailOpenedListener {
 	onEmailOpened(mail: Mail): unknown

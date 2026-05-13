@@ -26,6 +26,8 @@ import { IdentityKeyCreator } from "../../../base/crypto/IdentityKeyCreator"
 import { isSameId } from "../../../meta"
 import { DesktopSystemFacade } from "../../../native-bridge/common/generatedipc/types/DesktopSystemFacade.js"
 import { SigningPublicKey } from "../../../crypto/encryption/Ed25519"
+import { EntityUpdateData, isUpdateForTypeRef } from "@tutao/instance-pipeline"
+import { GroupTypeRef } from "@tutao/entities/sys"
 
 /**
  * Our own identity key, which is not stored on the trust DB.

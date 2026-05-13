@@ -5,8 +5,8 @@ import { Stage } from "@tutao/usagetests"
 import { isEmpty } from "@tutao/utils"
 import { showUserSatisfactionDialog } from "./UserSatisfactionDialog.js"
 import { isAndroidApp, isApp, isBrowser, isDesktop } from "@tutao/app-env"
-import { PlanTypeToName } from "../../meta"
-import { AvailablePlanType, LegacyBusinessPlans, LegacyPrivatePlans, NewBusinessPlans, PlanType } from "@tutao/entities/sys"
+import { AvailablePlanType, LegacyBusinessPlans, NewBusinessPlans, PlanType } from "@tutao/entities/sys"
+import { PlanTypeToName } from "../subscription/utils/SubscriptionUtils"
 
 export function createEvent(deviceConfig: DeviceConfig): void {
 	const retentionPeriod: number = 30

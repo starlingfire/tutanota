@@ -1,7 +1,6 @@
 import m, { Children, Component, Vnode } from "mithril"
 import { assertMainOrNode, FULL_INDEXED_TIMESTAMP } from "@tutao/app-env"
 import { downcast, YEAR_IN_MILLIS } from "@tutao/utils"
-import { isSameTypeRef, TypeRef } from "../../../meta"
 import { MailRow } from "../../mail/view/MailRow"
 import { ListElementListModel } from "../../../common/misc/ListElementListModel.js"
 import { List, ListAttrs, ListLoadingState, MultiselectMode, RenderConfig } from "../../../ui/base/List.js"
@@ -25,6 +24,8 @@ import { Button, ButtonType } from "../../../ui/base/Button"
 import { mailLocator } from "../../mailLocator"
 import { CircleLoadingBar } from "../../../ui/ProgressSnackBar"
 import { formatDate } from "../../../ui/utils/Formatter"
+import { CalendarEvent, CalendarEventTypeRef, Contact, ContactTypeRef, Mail, MailSet, MailTypeRef } from "@tutao/entities/tutanota"
+import { isSameTypeRef, TypeRef } from "@tutao/meta"
 
 assertMainOrNode()
 

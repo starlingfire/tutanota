@@ -1,4 +1,3 @@
-import {} from "../../../../meta"
 import m, { Children, Component, Vnode } from "mithril"
 import { AllIcons, Icon, IconSize } from "../../../../ui/base/Icon.js"
 import { theme } from "../../../../ui/theme.js"
@@ -13,8 +12,9 @@ import { getLocationUrl } from "./EventPreviewView.js"
 import { isoDateToBirthday } from "../../../../common/api/common/utils/BirthdayUtils.js"
 import { createDropdown } from "../../../../ui/base/Dropdown.js"
 import { writeMail } from "../../../../mail-app/contacts/view/ContactView.js"
-import { client } from "../../../../app-env/boot/ClientDetector.js"
+import { client } from "@tutao/app-env"
 import { getContactTitle } from "../../../../common/contactsFunctionality/ContactUtils"
+import { CalendarEvent, Contact } from "@tutao/entities/tutanota"
 
 export type ContactPreviewViewAttrs = {
 	event: CalendarEvent

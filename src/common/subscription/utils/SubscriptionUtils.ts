@@ -1,7 +1,6 @@
 import type { TranslationKey } from "../../../ui/utils/LanguageViewModel"
 import { downcast, isEmpty, LazyLoaded } from "@tutao/utils"
 import { locator } from "../../api/main/CommonLocator"
-import { sysServices } from "../../../meta"
 import { ApprovalStatus, CertificateType, getClientType, isIOSApp, ProgrammingError, reverse, UpgradePromptType } from "@tutao/app-env"
 import { IServiceExecutor } from "../../../network/ServiceRequest.js"
 import { MobilePaymentSubscriptionOwnership } from "../../../native-bridge/common/generatedipc/types/MobilePaymentSubscriptionOwnership.js"
@@ -9,21 +8,32 @@ import { client } from "../../../app-env/boot/ClientDetector"
 import { formatMonthlyPrice, PaymentInterval, PriceAndConfigProvider } from "./PriceUtils.js"
 import { ReplacementKey, UpgradePriceType } from "../FeatureListProvider.js"
 import { CacheMode } from "../../../network/EntityRestClient"
-import * as sysTypeRefs from "../../../entities/sys/TypeRefs"
 import {
+	AccountingInfo,
 	AccountType,
 	AvailablePlans,
 	AvailablePlanType,
+	Booking,
 	BookingItemFeatureType,
+	CertificateInfo,
+	createPaymentDataServiceGetData,
+	CreditCard,
 	CustomDomainType,
 	CustomDomainTypeCount,
+	Customer,
+	CustomerInfo,
+	CustomerInfoTypeRef,
+	CustomerTypeRef,
 	LegacyPrivatePlans,
 	NewBusinessPlans,
 	NewPaidPlans,
+	PaymentDataService,
 	PaymentMethodType,
+	PlanConfiguration,
 	PlanName,
 	PlanType,
 } from "@tutao/entities/sys"
+import { EntityUpdateData, isUpdateFor, OnEntityUpdateReceivedPriority } from "@tutao/instance-pipeline"
 
 export const enum UpgradeType {
 	/**
@@ -169,7 +179,7 @@ export function getLazyLoadedPayPalUrl(): LazyLoaded<string> {
 		const clientType = getClientType()
 		const subscriptionApp = client.isCalendarApp() ? SubscriptionApp.Calendar : SubscriptionApp.Mail
 		const result = await locator.serviceExecutor.get(
-			sysServices.PaymentDataService,
+			PaymentDataService,
 			createPaymentDataServiceGetData({
 				clientType,
 				subscriptionApp,

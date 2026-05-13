@@ -1,11 +1,12 @@
+import { GroupInfoTypeRef, GroupTypeRef } from "@tutao/entities/sys"
 import { LoginController } from "../api/main/LoginController.js"
-import { createDataFile } from "../../meta"
 import { assertNotNull, mapNullable, pad, promiseMap, renderCsv, splitInChunks, stringToUtf8Uint8Array } from "@tutao/utils"
 import { EntityClient } from "../../network/EntityClient.js"
 import { FileController } from "../file/FileController.js"
 import { CounterFacade } from "../../network/CounterFacade.js"
 import { CancelledError } from "@tutao/app-env"
 import { CounterType } from "@tutao/entities/monitor"
+import { createDataFile } from "../api/worker/utils/DataFile"
 
 const GROUP_DOWNLOAD_SIZE = 50
 

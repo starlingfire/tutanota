@@ -18,7 +18,6 @@ import { emitWizardEvent, WizardEventType } from "../../ui/base/WizardDialog.js"
 import { LegacyTextField } from "../../ui/base/LegacyTextField.js"
 import { assertNotNull, base64ExtToBase64, base64ToUint8Array, neverNull, ofClass } from "@tutao/utils"
 import { locator } from "../api/main/CommonLocator"
-import { sysServices } from "../../meta"
 import { getDisplayNameOfPlanType, SelectedSubscriptionOptions } from "./FeatureListProvider"
 import { PrimaryButton } from "../../ui/base/buttons/VariantButtons.js"
 import { MobilePaymentResultType } from "../../native-bridge/common/generatedipc/types/MobilePaymentResultType.js"
@@ -30,7 +29,7 @@ import { DateTime } from "luxon"
 import { formatDate } from "../../ui/utils/Formatter.js"
 import { ReferralType, SignupFlowStage, SignupFlowUsageTestController } from "./usagetest/UpgradeSubscriptionWizardUsageTestUtils.js"
 import { completeUpgradeStage } from "../ratings/UserSatisfactionUtils"
-import { AccountType, PaymentMethodType } from "@tutao/entities/sys"
+import { AccountType, createSwitchAccountTypePostIn, PaymentMethodType, SwitchAccountTypeService } from "@tutao/entities/sys"
 
 export class UpgradeConfirmSubscriptionPage implements WizardPageN<UpgradeSubscriptionData> {
 	private dom!: HTMLElement
@@ -66,7 +65,7 @@ export class UpgradeConfirmSubscriptionPage implements WizardPageN<UpgradeSubscr
 			surveyData: null,
 			app: client.isCalendarApp() ? SubscriptionApp.Calendar : SubscriptionApp.Mail,
 		})
-		showProgressDialog("pleaseWait_msg", locator.serviceExecutor.post(sysServices.SwitchAccountTypeService, serviceData))
+		showProgressDialog("pleaseWait_msg", locator.serviceExecutor.post(SwitchAccountTypeService, serviceData))
 			.then(() => {
 				const stage = data.upgradeUsageTest?.getStage(1)
 

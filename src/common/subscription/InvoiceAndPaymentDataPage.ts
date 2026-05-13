@@ -1,3 +1,5 @@
+import { EntityEventsListener, EntityUpdateData, isUpdateForTypeRef, OnEntityUpdateReceivedPriority } from "@tutao/instance-pipeline"
+import { AccountingInfo, AvailablePlanType, Braintree3ds2Request, InvoiceInfoTypeRef, PaymentMethodType } from "@tutao/entities/sys"
 import m, { Children, Vnode, VnodeDOM } from "mithril"
 import { Dialog, DialogType } from "../../ui/base/Dialog"
 import { lang, type TranslationKey } from "../../ui/utils/LanguageViewModel"
@@ -5,15 +7,14 @@ import type { UpgradeSubscriptionData } from "./UpgradeSubscriptionWizard"
 import { InvoiceDataInput, InvoiceDataInputLocation } from "./InvoiceDataInput"
 import stream from "mithril/stream"
 import Stream from "mithril/stream"
-import { getClientType, InvoiceData, Keys } from "@tutao/app-env"
+import { Country, getClientType, InvoiceData, Keys, PaymentDataResultType } from "@tutao/app-env"
 import { showProgressDialog } from "../../ui/dialogs/ProgressDialog"
 import { assertNotNull, LazyLoaded, neverNull, newPromise, noOp, promiseMap } from "@tutao/utils"
-import { getLazyLoadedPayPalUrl, getPreconditionFailedPaymentMsg, PaymentErrorCode, UpgradeType } from "./utils/SubscriptionUtils"
+import { getLazyLoadedPayPalUrl, getPreconditionFailedPaymentMsg, PaymentData, PaymentErrorCode, UpgradeType } from "./utils/SubscriptionUtils"
 import { Button, ButtonType } from "../../ui/base/Button.js"
 import type { SegmentControlItem } from "../../ui/base/SegmentControl"
 import { SegmentControl } from "../../ui/base/SegmentControl"
 import { emitWizardEvent, WizardEventType, WizardPageAttrs, WizardPageN } from "../../ui/base/WizardDialog.js"
-import { countryList } from "@tutao/app-env"
 import { DefaultAnimationTime } from "../../ui/animation/Animations"
 import { locator } from "../api/main/CommonLocator"
 import { PaymentInterval } from "./utils/PriceUtils.js"
@@ -24,9 +25,6 @@ import { createAccount, getVisiblePaymentMethods, validateInvoiceData, validateP
 import { SimplifiedCreditCardViewModel } from "./SimplifiedCreditCardInputModel"
 import { SimplifiedCreditCardInput } from "./SimplifiedCreditCardInput"
 import { PaypalButton } from "./PaypalButton"
-import { PaymentData } from "../../meta"
-import { PaymentDataResultType } from "@tutao/app-env"
-import { AvailablePlanType, PaymentMethodType } from "@tutao/entities/sys"
 
 /**
  * Wizard page for editing invoice and payment data.
@@ -250,7 +248,7 @@ export async function updatePaymentData(
 	paymentInterval: PaymentInterval,
 	invoiceData: InvoiceData,
 	paymentData: PaymentData | null,
-	confirmedCountry: countryList.Country | null,
+	confirmedCountry: Country | null,
 	isSignup: boolean,
 	price: string | null,
 	accountingInfo: AccountingInfo,
