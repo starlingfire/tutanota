@@ -21,6 +21,7 @@ import { DialogHeaderBarAttrs } from "../../ui/base/DialogHeaderBar"
 import { UpgradeRequiredError } from "../../common/api/main/UpgradeRequiredError.js"
 import { getStartOfTheWeekOffsetForUser } from "../../common/misc/weekOffset"
 import { OUT_OF_OFFICE_SUBJECT_PREFIX, OutOfOfficeNotification } from "@tutao/entities/tutanota"
+import { getHtmlSanitizer } from "../../common/gui/utils/HtmlSanitizer"
 
 export function showEditOutOfOfficeNotificationDialog(outOfOfficeNotification: OutOfOfficeNotification | null) {
 	const dialogModel = new EditOutOfOfficeNotificationDialogModel(
@@ -30,12 +31,16 @@ export function showEditOutOfOfficeNotificationDialog(outOfOfficeNotification: O
 		lang,
 		locator.serviceExecutor,
 	)
-	const organizationMessageEditor = new HtmlEditor("message_label")
+	const organizationMessageEditor = new HtmlEditor(getHtmlSanitizer(), "message_label")
 		.setMinHeight(100)
 		.showBorders()
 		.setValue(dialogModel.organizationMessage())
 		.enableToolbar()
-	const defaultMessageEditor = new HtmlEditor("message_label").setMinHeight(100).showBorders().setValue(dialogModel.defaultMessage()).enableToolbar()
+	const defaultMessageEditor = new HtmlEditor(getHtmlSanitizer(), "message_label")
+		.setMinHeight(100)
+		.showBorders()
+		.setValue(dialogModel.defaultMessage())
+		.enableToolbar()
 
 	const saveOutOfOfficeNotification = () => {
 		dialogModel.organizationMessage(organizationMessageEditor.getValue())

@@ -13,7 +13,7 @@ import { showProgressDialog } from "../../ui/dialogs/ProgressDialog.js"
 import { isSameId, OperationType } from "@tutao/meta"
 import { EntityUpdateData, isUpdateForTypeRef } from "@tutao/instance-pipeline"
 import { BookingItemFeatureType, Customer, GroupInfo, GroupInfoTypeRef, GroupMembership, GroupType, GroupTypeRef, User, UserTypeRef } from "@tutao/entities/sys"
-import { HtmlEditor as Editor, HtmlEditorMode } from "../../ui/editor/HtmlEditor.js"
+import { HtmlEditor, HtmlEditorMode } from "../../ui/editor/HtmlEditor.js"
 import { checkAndImportUserData, CSV_USER_FORMAT } from "./ImportUsersViewer.js"
 import { MailAddressTable } from "./mailaddress/MailAddressTable.js"
 import { compareGroupInfos, getGroupInfoDisplayName } from "../../network/GroupUtils.js"
@@ -28,6 +28,7 @@ import { MailAddressTableModel } from "./mailaddress/MailAddressTableModel.js"
 import { progressIcon } from "../../ui/base/Icon.js"
 import { toFeatureType } from "../subscription/utils/SubscriptionUtils.js"
 import { UpdatableSettingsDetailsViewer } from "./Interfaces.js"
+import { getHtmlSanitizer } from "../gui/utils/HtmlSanitizer"
 
 assertMainOrNode()
 
@@ -462,7 +463,7 @@ export class UserViewer implements UpdatableSettingsDetailsViewer {
  * Show editor for adding the csv values of the users.
  */
 export function showUserImportDialog(customDomains: string[]) {
-	let editor = new Editor("enterAsCSV_msg").showBorders().setMode(HtmlEditorMode.HTML).setValue(CSV_USER_FORMAT).setMinHeight(200)
+	let editor = new HtmlEditor(getHtmlSanitizer(), "enterAsCSV_msg").showBorders().setMode(HtmlEditorMode.HTML).setValue(CSV_USER_FORMAT).setMinHeight(200)
 	let form = {
 		view: () => {
 			return [m(editor)]

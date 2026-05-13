@@ -8,6 +8,7 @@ import { CATEGORY_TO_IMAGE, CATEGORY_TO_REASON, getCategoryType } from "./Leavin
 import { lang } from "../../ui/utils/LanguageViewModel.js"
 import { styles } from "../../ui/styles.js"
 import { SetupLeavingUserSurveyPage } from "./SetupLeavingUserSurveyPage.js"
+import { getHtmlSanitizer } from "../gui/utils/HtmlSanitizer"
 
 export class LeavingUserSurveyReasonPage implements WizardPageN<LeavingUserSurveyData> {
 	private _dom: HTMLElement | null = null
@@ -16,7 +17,7 @@ export class LeavingUserSurveyReasonPage implements WizardPageN<LeavingUserSurve
 
 	constructor() {
 		let NUMBER_OF_EDITOR_LINES = styles.isDesktopLayout() ? 5 : 1
-		this.customReasonEditor = new HtmlEditor()
+		this.customReasonEditor = new HtmlEditor(getHtmlSanitizer())
 			.setStaticNumberOfLines(NUMBER_OF_EDITOR_LINES)
 			.showBorders()
 			.setPlaceholderId("enterDetails_msg")

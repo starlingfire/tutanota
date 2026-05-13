@@ -20,6 +20,7 @@ import { RecoverCodeDisplay } from "../../subscription/RecoverCodeDisplay"
 import { getDefaultSenderFromUser } from "../../mailFunctionality/SharedMailUtils"
 import { getEtId, isSameId } from "@tutao/meta"
 import { GroupType, User } from "@tutao/entities/sys"
+import { getHtmlSanitizer } from "../../gui/utils/HtmlSanitizer"
 
 type Action = "get" | "create"
 assertMainOrNode()
@@ -188,7 +189,7 @@ export class RecoverCodeInput implements Component<RecoverCodeInputAttrs> {
 	private isScanning = false
 
 	constructor() {
-		this.editor = new HtmlEditor("recoveryCode_label")
+		this.editor = new HtmlEditor(getHtmlSanitizer(), "recoveryCode_label")
 		this.editor.setMode(HtmlEditorMode.HTML)
 		this.editor.setHtmlMonospace(true)
 		this.editor.setMinHeight(80)

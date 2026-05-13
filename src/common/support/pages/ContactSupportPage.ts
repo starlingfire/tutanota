@@ -17,7 +17,6 @@ import { Icon } from "../../../ui/base/Icon.js"
 import { BaseButton } from "../../../ui/base/buttons/BaseButton.js"
 import { ButtonColor, getColors } from "../../../ui/base/Button.js"
 import { px, size } from "../../../ui/size.js"
-import type { HtmlEditor } from "../../../ui/editor/HtmlEditor.js"
 import { chooseAndAttachFile } from "../../../mail-app/mail/editor/MailEditorViewModel.js"
 import { getSupportUsageTestStage } from "../SupportUsageTestUtils.js"
 import { theme } from "../../../ui/theme"
@@ -25,6 +24,7 @@ import { MailMethod } from "@tutao/entities/tutanota"
 import { PlanTypeToName } from "../../subscription/utils/SubscriptionUtils"
 
 import { DataFile } from "../../../entities/tutanota/MailBundle"
+import type { HtmlEditor } from "../../../ui/editor/HtmlEditor"
 
 type Props = {
 	data: SupportDialogState
@@ -58,7 +58,7 @@ export class ContactSupportPage implements Component<Props> {
 
 	async oncreate({ attrs: { data } }: Vnode<Props>): Promise<void> {
 		const { HtmlEditor } = await import("../../../ui/editor/HtmlEditor")
-		this.htmlEditor = new HtmlEditor().setMinHeight(250).setEnabled(true)
+		this.htmlEditor = new HtmlEditor(getHtmlSanitizer()).setMinHeight(250).setEnabled(true)
 
 		// "Technical Issues" -> Other -> use contactTemplate from category - "Technical Issues"
 		// "Technical Issues" -> "I cannot log in" -> use contactTemplate from topic - "I cannot log in"

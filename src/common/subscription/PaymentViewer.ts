@@ -50,6 +50,7 @@ import { GENERATED_MAX_ID } from "@tutao/meta"
 import { getByAbbreviation } from "../gui/CountryList"
 import { CustomerAccountPosting } from "@tutao/entities/accounting"
 import { CustomerAccountService } from "@tutao/entities/tutanota"
+import { getHtmlSanitizer } from "../gui/utils/HtmlSanitizer"
 
 assertMainOrNode()
 
@@ -67,7 +68,7 @@ export class PaymentViewer implements UpdatableSettingsViewer {
 	private postingsExpanded: boolean = false
 
 	constructor() {
-		this.invoiceAddressField = new HtmlEditor()
+		this.invoiceAddressField = new HtmlEditor(getHtmlSanitizer())
 			.setMinHeight(140)
 			.showBorders()
 			.setMode(HtmlEditorMode.HTML)

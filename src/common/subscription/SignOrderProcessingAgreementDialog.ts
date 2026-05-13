@@ -16,6 +16,7 @@ import {
 	OrderProcessingAgreement,
 	SignOrderProcessingAgreementService,
 } from "@tutao/entities/sys"
+import { getHtmlSanitizer } from "../gui/utils/HtmlSanitizer"
 
 assertMainOrNode()
 const PRINT_DIV_ID = "print-div"
@@ -55,7 +56,7 @@ export function showForSigning(customer: Customer, accountingInfo: AccountingInf
 	}
 
 	const version = "1_" + (lang.code === "de" ? "de" : "en")
-	const addressEditor = new HtmlEditor()
+	const addressEditor = new HtmlEditor(getHtmlSanitizer())
 		.setMinHeight(120)
 		.showBorders()
 		.setPlaceholderId("contractor_label")

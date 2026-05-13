@@ -31,6 +31,7 @@ import { newPromise } from "@tutao/utils"
 import { getTimeFormatForUser } from "../../../../common/api/common/utils/UserUtils"
 
 import { PosRect } from "../../../../ui/utils/PosRect"
+import { getHtmlSanitizer } from "../../../../common/gui/utils/HtmlSanitizer"
 
 const enum ConfirmationResult {
 	Cancel,
@@ -103,7 +104,7 @@ export class EventEditorDialog {
 		}, new Map())
 
 		const descriptionText = convertTextToHtml(model.editModels.description.content)
-		const descriptionEditor: HtmlEditor = new HtmlEditor()
+		const descriptionEditor: HtmlEditor = new HtmlEditor(getHtmlSanitizer())
 			.setShowOutline(true)
 			.setMinHeight(200)
 			.setEnabled(true)

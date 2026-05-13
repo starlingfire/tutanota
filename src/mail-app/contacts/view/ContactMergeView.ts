@@ -17,6 +17,7 @@ import { IconButton } from "../../../ui/base/IconButton.js"
 import { PrimaryButton } from "../../../ui/base/buttons/VariantButtons.js"
 import { Contact, ContactAddressType } from "@tutao/entities/tutanota"
 import { getContactSocialType } from "../ContactUtils"
+import { getHtmlSanitizer } from "../../../common/gui/utils/HtmlSanitizer"
 
 export class ContactMergeView {
 	dialog: Dialog
@@ -75,7 +76,12 @@ export class ContactMergeView {
 			isReadOnly: true,
 		})
 		let emptyHTMLFieldPlaceholder = m(
-			new HtmlEditor("emptyString_msg").showBorders().setValue("").setReadOnly(false).setMode(HtmlEditorMode.HTML).setHtmlMonospace(false),
+			new HtmlEditor(getHtmlSanitizer(), "emptyString_msg")
+				.showBorders()
+				.setValue("")
+				.setReadOnly(false)
+				.setMode(HtmlEditorMode.HTML)
+				.setHtmlMonospace(false),
 		)
 
 		let titleFields = this._createTextFields(this.contact1.title, this.contact2.title, "title_placeholder")

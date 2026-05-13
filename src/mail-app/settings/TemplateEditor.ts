@@ -16,6 +16,7 @@ import { ofClass } from "@tutao/utils"
 import { IconButton } from "../../ui/base/IconButton.js"
 import { ButtonSize } from "../../ui/base/ButtonSize.js"
 import { EmailTemplate, TemplateGroupRoot } from "@tutao/entities/tutanota"
+import { getHtmlSanitizer } from "../../common/gui/utils/HtmlSanitizer"
 
 /**
  * Creates an Editor Popup in which you can create a new template or edit an existing one
@@ -70,7 +71,7 @@ class TemplateEditor implements Component<TemplateEditorAttrs> {
 
 	constructor(vnode: Vnode<TemplateEditorAttrs>) {
 		this.model = vnode.attrs.model
-		this.templateContentEditor = new HtmlEditor("content_label").showBorders().setMinHeight(500).enableToolbar()
+		this.templateContentEditor = new HtmlEditor(getHtmlSanitizer(), "content_label").showBorders().setMinHeight(500).enableToolbar()
 
 		this.model.setContentProvider(() => {
 			return this.templateContentEditor.getValue()

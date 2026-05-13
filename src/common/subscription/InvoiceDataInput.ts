@@ -10,6 +10,7 @@ import { locator } from "../api/main/CommonLocator"
 import { renderCountryDropdown } from "../gui/CountryDropdown"
 import { LocationService, LocationServiceGetReturn } from "@tutao/entities/sys"
 import { Countries, CountryType } from "../gui/CountryList"
+import { getHtmlSanitizer } from "../gui/utils/HtmlSanitizer"
 
 export enum InvoiceDataInputLocation {
 	InWizard = 0,
@@ -26,7 +27,7 @@ export class InvoiceDataInput implements Component {
 		invoiceData: InvoiceData,
 		private readonly location = InvoiceDataInputLocation.Other,
 	) {
-		this.invoiceAddressComponent = new HtmlEditor()
+		this.invoiceAddressComponent = new HtmlEditor(getHtmlSanitizer())
 			.setStaticNumberOfLines(5)
 			.showBorders()
 			.setPlaceholderId("invoiceAddress_label")

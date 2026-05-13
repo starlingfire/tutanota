@@ -19,6 +19,7 @@ import { IconButtonAttrs } from "../../ui/base/IconButton.js"
 import { Icons } from "../../ui/base/icons/Icons.js"
 import { ButtonSize } from "../../ui/base/ButtonSize.js"
 import { EmailTemplate, KnowledgeBaseEntry, TemplateGroupRoot } from "@tutao/entities/tutanota"
+import { getHtmlSanitizer } from "../../common/gui/utils/HtmlSanitizer"
 
 /**
  *  Editor to edit / add a knowledgeBase entry
@@ -75,7 +76,7 @@ class KnowledgeBaseEditor implements Component<KnowledgeBaseEditorModel> {
 			},
 			size: ButtonSize.Compact,
 		}
-		this.entryContentEditor = new HtmlEditor("content_label")
+		this.entryContentEditor = new HtmlEditor(getHtmlSanitizer(), "content_label")
 			.showBorders()
 			.setMinHeight(500)
 			.enableToolbar()
