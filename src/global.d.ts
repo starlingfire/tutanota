@@ -2,16 +2,6 @@
  * This file is used for *monkey-patching* existing declarations. Don't use it to declare global variables.
  */
 
-import { Logger } from "./api/common/Logger"
-import Mithril from "mithril"
-import { LanguageViewModel } from "./misc/LanguageViewModel"
-import { ClientDetector } from "./misc/ClientDetector"
-import { RootView } from "./ui/base/RootView"
-import { CommonLocator } from "./common/api/main/CommonLocator"
-import { WhitelabelCustomizations } from "./misc/WhitelabelUtils"
-import { WorkerLocatorType } from "./api/worker/WorkerLocator"
-import { TopLevelView } from "./ui/base/TopLevelView.js"
-
 export { NativeApp } from "../types/globals"
 
 type Tutao = {
