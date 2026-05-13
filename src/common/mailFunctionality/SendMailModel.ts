@@ -120,7 +120,7 @@ type InitArgs = {
 	conversationType: ConversationType
 	subject: string
 	bodyText: string
-	recipients: Recipients
+	recipients: Recipient
 	confidential: boolean | null
 	draft?: Mail | null
 	senderMailAddress?: string
@@ -523,7 +523,7 @@ export class SendMailModel {
 		this.loadedInlineImages = cloneInlineImages(inlineImages)
 		const { confidential, sender, subject } = draft
 		const { toRecipients, ccRecipients, bccRecipients } = draftDetails.recipients
-		const recipients: Recipients = {
+		const recipients: Recipient = {
 			to: toRecipients,
 			cc: ccRecipients,
 			bcc: bccRecipients,
