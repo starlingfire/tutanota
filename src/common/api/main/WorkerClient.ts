@@ -3,7 +3,7 @@ import { WebWorkerTransport } from "../../../native-bridge/common/threading/WebT
 import { assertMainOrNode, client } from "@tutao/app-env"
 import type { DeferredObject } from "@tutao/utils"
 import { defer, downcast } from "@tutao/utils"
-import { handleUncaughtError } from "../../misc/ErrorHandler"
+import { handleUncaughtError } from "../../../utils/ErrorHandler"
 import { DelayedImpls, exposeLocalDelayed, exposeRemote } from "../common/WorkerProxy"
 import type { RestClient } from "@tutao/rest-client"
 import { EntropyDataChunk } from "../../../base/facades/EntropyFacade.js"

@@ -1,12 +1,9 @@
 import { Shortcut } from "../utils/KeyManager.js"
-import { Keys } from "@tutao/app-env"
+import { isBrowser, Keys } from "@tutao/app-env"
 import { mapLazily, NBSP } from "@tutao/utils"
 import { ListState, MultiselectMode } from "./List.js"
 import { Children } from "mithril"
-import { ListElementListModel } from "../../common/misc/ListElementListModel"
 import { SearchToken, splitTextForHighlighting } from "../utils/QueryTokenUtils"
-import { isBrowser } from "@tutao/app-env"
-import { ListElement } from "@tutao/meta"
 
 export const ACTION_DISTANCE = 150
 export const PageSize = 100
@@ -28,8 +25,13 @@ export interface ListFetchResult<ElementType> {
 	/** Complete means that we loaded the whole list and additional requests will not yield any results. */
 	complete: boolean
 }
-
-export type ListSelectionCallbacks = Pick<ListElementListModel<ListElement>, "selectPrevious" | "selectNext" | "areAllSelected" | "selectAll" | "selectNone">
+export interface ListSelectionCallbacks {
+	selectPrevious(multiselect: boolean): void
+	selectNext(multiselect: boolean): void
+	areAllSelected(): boolean
+	selectNone(): void
+	selectAll(): void
+}
 
 export function listSelectionKeyboardShortcuts(multiselectMode: MultiselectMode, callbacks: () => ListSelectionCallbacks | null): Array<Shortcut> {
 	const multiselectionEnabled = multiselectMode === MultiselectMode.Enabled ? () => true : () => false

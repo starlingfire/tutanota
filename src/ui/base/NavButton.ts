@@ -1,5 +1,5 @@
 import m, { Children, Component, RouteLinkAttrs, Vnode } from "mithril"
-import { handleUncaughtError } from "../../common/misc/ErrorHandler"
+import { handleUncaughtError } from "../../utils/ErrorHandler"
 import { component_size, px } from "../size"
 import type { lazy } from "@tutao/utils"
 import { lazyStringValue, neverNull } from "@tutao/utils"

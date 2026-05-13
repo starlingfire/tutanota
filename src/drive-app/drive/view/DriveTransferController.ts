@@ -2,7 +2,7 @@ import { DriveFacade } from "../../../common/api/worker/facades/lazy/DriveFacade
 import { filterInt } from "@tutao/utils"
 import { BlobFacade } from "../../../common/api/worker/facades/lazy/BlobFacade"
 import { CancelledError } from "@tutao/app-env"
-import { handleUncaughtError } from "../../../common/misc/ErrorHandler"
+import { handleUncaughtError } from "../../../utils/ErrorHandler"
 import { driveTypeRefs } from "../../../meta"
 import { SECOND_IN_MILLIS } from "@tutao/app-env"
 import { FileController } from "../../../common/file/FileController"

@@ -9,12 +9,15 @@ import { getWhitelabelCustomizations } from "./utils/WhitelabelUtils"
 import { getCalendarLogoSvg, getMailLogoSvg } from "./base/Logo"
 import type { WhitelabelThemeGenerator } from "./WhitelabelThemeGenerator"
 import { ThemeCustomizations, UnknownThemeCustomizations, WHITELABEL_CUSTOMIZATION_VERSION } from "./WhitelabelCustomizations"
-import { DeviceUIConfigurator } from "../common/settings/LanguageDropdown"
 import { HtmlSanitizerInterface } from "./utils/HtmlSanitizerInterface"
 import { ThemeFacade } from "@tutao/native-bridge/generatedIpc/types"
 
 assertMainOrNodeBoot()
 
+export interface ThemeConfigurator {
+	getTheme(): ThemePreference
+	setTheme(theme: ThemePreference): void
+}
 export const defaultThemeId = "light" satisfies ThemeId
 
 export class ThemeController {
@@ -370,7 +373,7 @@ export class NativeThemeFacade implements ThemeFacade {
 export class WebThemeFacade implements ThemeFacade {
 	private readonly mediaQuery: MediaQueryList | undefined = window.matchMedia?.("(prefers-color-scheme: dark)")
 
-	constructor(private readonly deviceConfig: DeviceUIConfigurator) {}
+	constructor(private readonly deviceConfig: ThemeConfigurator) {}
 
 	async getThemePreference(): Promise<ThemeId | null> {
 		return this.deviceConfig.getTheme()
