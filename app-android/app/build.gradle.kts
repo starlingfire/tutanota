@@ -19,8 +19,8 @@ android {
 		applicationId = "de.tutao.tutanota"
 		minSdk = 26
 		targetSdk = 35
-		versionCode = 396645
-		versionName = "348.260512.0"
+		versionCode = 396647
+		versionName = "348.260519.0"
 
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

@@ -8,11 +8,11 @@ import { serializeCalendar } from "../../../calendar-app/calendar/export/Calenda
 import { parseCalendarFile, showEventsImportDialog } from "./CalendarImporter.js"
 import { convertToDataFile } from "../../api/common/DataFile.js"
 import { locator } from "../../api/main/CommonLocator.js"
-import { ofClass, promiseMap, stringToUtf8Uint8Array } from "@tutao/utils"
+import { getFirstOrThrow, isNotEmpty, ofClass, promiseMap, stringToUtf8Uint8Array } from "@tutao/utils"
 import { CalendarType, getTimeZone } from "../date/CalendarUtils.js"
 import { ImportError } from "../../api/common/error/ImportError.js"
 import { TranslationKeyType } from "../../misc/TranslationKey.js"
-import { EventAlarmsTuple, EventImportRejectionReason, ParsedEvent, sortOutParsedEvents } from "./ImportExportUtils.js"
+import { EventAlarmInfoTemplatesTuple, EventImportRejectionReason, ParsedEvent, sortOutParsedEvents } from "./ImportExportUtils.js"
 import { CalendarInfoBase } from "../../../calendar-app/calendar/model/CalendarModel"
 import { isApp } from "@tutao/app-env"
 
@@ -95,9 +95,19 @@ async function selectAndParseIcalFile(): Promise<ParsedEvent[]> {
 	}
 }
 
-async function importEvents(eventsForCreation: Array<EventAlarmsTuple>): Promise<void> {
+async function importEvents(eventsForCreation: Array<EventAlarmInfoTemplatesTuple>): Promise<void> {
 	const operation = locator.operationProgressTracker.startNewOperation()
-	return showProgressDialog("importCalendar_label", locator.calendarFacade.saveImportedCalendarEvents(eventsForCreation, operation.id), operation.progress)
+	const result = await showProgressDialog(
+		"importCalendar_label",
+		(async () => {
+			const result = await locator.calendarFacade.createCalendarEvents(eventsForCreation, operation.id)
+			if (isNotEmpty(result.failedEventErrors)) {
+				throw new ImportError(getFirstOrThrow(result.failedEventErrors), "failed to create calendar events", result.failedEvents.length)
+			}
+			return
+		})(),
+		operation.progress,
+	)
 		.catch(
 			ofClass(ImportError, (e) =>
 				Dialog.message(

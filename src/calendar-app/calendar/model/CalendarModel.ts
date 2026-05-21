@@ -10,6 +10,7 @@ import {
 	filterInt,
 	findAndRemove,
 	getFromMap,
+	isEmpty,
 	isNotEmpty,
 	LazyLoaded,
 	splitInChunks,
@@ -62,6 +63,7 @@ import {
 	CalendarEventProgenitor,
 	CalendarEventUidIndexEntry,
 	CalendarFacade,
+	CreateCalendarEventsResult,
 } from "../../../common/api/worker/facades/lazy/CalendarFacade.js"
 import { IServiceExecutor } from "../../../common/api/common/ServiceRequest"
 import { FileController } from "../../../common/file/FileController"
@@ -87,7 +89,7 @@ import { ExternalCalendarFacade } from "../../../common/native/common/generatedi
 import { DeviceConfig } from "../../../common/misc/DeviceConfig.js"
 import { locator } from "../../../common/api/main/CommonLocator.js"
 import {
-	EventAlarmsTuple,
+	EventAlarmInfoTemplatesTuple,
 	eventHasSameFields,
 	EventImportRejectionReason,
 	IcsCalendarEvent,
@@ -108,6 +110,8 @@ import { CacheMode } from "../../../common/api/worker/rest/EntityRestClient"
 import { getEnabledMailAddressesForGroupInfo } from "../../../common/api/common/utils/GroupUtils"
 import { ContactModel } from "../../../common/contactsFunctionality/ContactModel"
 import { formatNotificationForDisplay } from "../../../common/misc/Formatter"
+import { OperationProgressTracker } from "../../../common/api/main/OperationProgressTracker"
+import { errorsToString } from "../../../utils/Utils"
 
 type CalendarEvent = tutanotaTypeRefs.CalendarEvent
 type CalendarGroupRoot = tutanotaTypeRefs.CalendarGroupRoot
@@ -209,6 +213,7 @@ export class CalendarModel {
 		private readonly serviceExecutor: IServiceExecutor,
 		private readonly logins: LoginController,
 		private readonly progressTracker: ProgressTracker,
+		private readonly operationProgressTracker: OperationProgressTracker,
 		private readonly entityClient: EntityClient,
 		private readonly mailboxModel: MailboxModel,
 		private readonly calendarFacade: CalendarFacade,
@@ -335,6 +340,28 @@ export class CalendarModel {
 			this.requestWidgetRefresh()
 			return newEvent
 		}
+	}
+
+	/**
+	 * Checks the return type for the save calendar events call. Throws an error containing all collected errors.
+	 *
+	 * @param result The result of a save calendar events call
+	 * @throws Error in case the result contains an error.
+	 */
+	private handleSaveCalendarEventsErrorIfNeeded(result: CreateCalendarEventsResult) {
+		if (this.isSuccessfullResult(result)) {
+			// when there are no failed events or alarms there
+			return
+		}
+		let errorMessage = "Failed events: " + result.failedEvents.length + "\n"
+		errorMessage = errorMessage.concat(errorsToString(result.failedEventErrors))
+		errorMessage = "\nFailed alarms: " + result.failedAlarms.length + "\n"
+		errorMessage = errorMessage.concat(errorsToString(result.failedAlarmErrors))
+		throw new Error(errorMessage)
+	}
+
+	private isSuccessfullResult(result: CreateCalendarEventsResult) {
+		return isEmpty(result.failedEvents) && isEmpty(result.failedAlarms)
 	}
 
 	/** Load map from group/groupRoot ID to the calendar info */
@@ -612,7 +639,7 @@ export class CalendarModel {
 		eventsToUpdate: CalendarEvent[],
 		existingEventList: Array<CalendarEvent>,
 		duplicatesCount: number,
-		eventsForCreation: Array<EventAlarmsTuple>,
+		eventsForCreation: Array<EventAlarmInfoTemplatesTuple>,
 		currentCalendarGroupRoot: CalendarGroupRoot,
 		wipeCalendar: boolean,
 	) {
@@ -684,7 +711,10 @@ export class CalendarModel {
 			operationsLog.created++
 		}
 		if (isNotEmpty(eventsForCreation)) {
-			await this.calendarFacade.saveImportedCalendarEvents(eventsForCreation, 0)
+			let eventCreationOperation = this.operationProgressTracker.startNewOperation()
+			const result = await this.calendarFacade.createCalendarEvents(eventsForCreation, eventCreationOperation.id)
+			this.handleSaveCalendarEventsErrorIfNeeded(result)
+			eventCreationOperation.done()
 		}
 		console.log(TAG, `${operationsLog.created} events created`)
 	}
@@ -760,7 +790,9 @@ export class CalendarModel {
 		downcast(event)._permissions = null
 		event._ownerGroup = groupRoot._id
 
-		await this.calendarFacade.createCalendarEvent(event, alarmInfos ?? null)
+		const result = await this.calendarFacade.createCalendarEvent(event, alarmInfos ?? null)
+		this.handleSaveCalendarEventsErrorIfNeeded(result)
+
 		return this.requestWidgetRefresh()
 	}
 
@@ -789,7 +821,8 @@ export class CalendarModel {
 		downcast(newEvent)._permissions = null
 		newEvent._ownerGroup = groupRoot._id
 
-		await this.calendarFacade.replaceCalendarEvent(oldEvent, newEvent, alarmInfos ?? null)
+		const result = await this.calendarFacade.replaceCalendarEvent(oldEvent, newEvent, alarmInfos ?? null)
+		this.handleSaveCalendarEventsErrorIfNeeded(result)
 		return this.requestWidgetRefresh()
 	}
 
